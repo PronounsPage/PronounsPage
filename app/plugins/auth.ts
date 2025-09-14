@@ -37,6 +37,10 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     const store = useMainStore(nuxtApp.$pinia as Pinia);
 
     const tokenCookie = useCookie('token', longtimeCookieSetting);
+    watch(tokenCookie, (a, b) => {
+        console.log('token cookie changed', a, b);
+    });
+    console.log('setup', tokenCookie.value, document?.cookie, store.token);
     if (tokenCookie.value) {
         await store.setToken(tokenCookie.value);
         if (!store.token) {
@@ -68,12 +72,16 @@ export default defineNuxtPlugin(async (nuxtApp) => {
                 accounts[account.username] = { token, account };
             }
         }
+        console.log('getAccounts', fallback, localStorage.getItem('account-tokens'), accounts, tokenCookie.value, document?.cookie, store.token);
         return accounts;
     };
     const saveAccounts = (accounts: Record<string, Account>): void => {
         store.setAccounts(accounts);
+        console.log('saveAccounts', accounts, localStorage.getItem('account-tokens'));
+        console.trace();
         window.localStorage.setItem('account-tokens', Object.values(accounts).map((x) => x.token)
             .join('|'));
+        console.log('saveAccounts, done', accounts, localStorage.getItem('account-tokens'));
     };
 
     const accounts = async (): Promise<void> => {
@@ -105,6 +113,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     };
     const removeToken = async (username: string | null = null): Promise<void> => {
         const accounts = await getAccounts();
+        console.log('removeToken', username, accounts, toRaw(store.user), localStorage.getItem('account-tokens'), tokenCookie.value, document?.cookie, store.token);
+        console.trace();
 
         if (store.user) {
             delete accounts[username || store.user.username];
@@ -113,12 +123,15 @@ export default defineNuxtPlugin(async (nuxtApp) => {
             if (Object.keys(accounts).length === 0) {
                 await store.setToken(null);
                 tokenCookie.value = null;
+                console.log('removeToken, set cookie', tokenCookie.value, document?.cookie, store.token);
             } else {
                 await store.setToken(Object.values(accounts)[0].token);
                 tokenCookie.value = store.token;
             }
         }
+        console.log('removeToken, saving', accounts, toRaw(store.user), localStorage.getItem('account-tokens'), tokenCookie.value, document?.cookie, store.token);
         saveAccounts(accounts);
+        console.log('removeToken, done', toRaw(store.user), localStorage.getItem('account-tokens'), tokenCookie.value, document?.cookie, store.token);
     };
     return {
         provide: {
