@@ -72,8 +72,11 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     };
     const saveAccounts = (accounts: Record<string, Account>): void => {
         store.setAccounts(accounts);
+        console.log('saveAccounts', accounts, localStorage.getItem('account-tokens'));
+        console.trace();
         window.localStorage.setItem('account-tokens', Object.values(accounts).map((x) => x.token)
             .join('|'));
+        console.log('saveAccounts, done', accounts, localStorage.getItem('account-tokens'));
     };
 
     const accounts = async (): Promise<void> => {
@@ -105,6 +108,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     };
     const removeToken = async (username: string | null = null): Promise<void> => {
         const accounts = await getAccounts();
+        console.log('removeToken', username, accounts, toRaw(store.user), localStorage.getItem('account-tokens'), tokenCookie.value);
+        console.trace();
 
         if (store.user) {
             delete accounts[username || store.user.username];
@@ -118,7 +123,9 @@ export default defineNuxtPlugin(async (nuxtApp) => {
                 tokenCookie.value = store.token;
             }
         }
+        console.log('removeToken, saving', accounts, toRaw(store.user), localStorage.getItem('account-tokens'), tokenCookie.value);
         saveAccounts(accounts);
+        console.log('removeToken, done', toRaw(store.user), localStorage.getItem('account-tokens'), tokenCookie.value);
     };
     return {
         provide: {
