@@ -1209,7 +1209,8 @@ crud:
     author: 'Lagt aftrat av'
     saved: 'Broytingar vóru goymdar!'
     loginRequired: '{/brúkari=Rita in} fyri at senda uppskot inn'
-    copy: 'Avrita leinkið'
+    copyLink: 'Avrita leinkið'
+    copy: 'Avrita'
     download: 'Tak niður %name%'
     loadAll: 'Heinta alt…'
     validation:

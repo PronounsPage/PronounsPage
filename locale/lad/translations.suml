@@ -532,7 +532,8 @@ crud:
     author: 'Adisyonado por'
     saved: 'Los trokamientos se guadraron kon sukseso!'
     loginRequired: '{/kuento=Konektarte} para embiar una propozision'
-    copy: 'Kopiar atadijo'
+    copyLink: 'Kopiar atadijo'
+    copy: 'Kopiar'
     download: 'Abashar %name%'
 
 footer:

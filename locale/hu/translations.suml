@@ -850,7 +850,8 @@ crud:
     author: 'által hozzáadott'
     saved: 'A változtatások sikeresen el lettek mentve!'
     loginRequired: '{/fiók=Jelentkezzen be} ahoz hogy egy elemet küldhessen'
-    copy: 'Link másolása'
+    copyLink: 'Link másolása'
+    copy: 'Másolása'
     download: 'Letöltés %name%'
     loadAll: 'Minden betöltése…'
     validation:

@@ -1806,6 +1806,8 @@ profile:
                 description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę.'
         always: 'Twoja nazwa użytkownicza, awatar i zaimki pozostaną widoczne niezależnie od ustawień widoczności.'
         accessDenied: 'Ta wizytówka jest widoczna wyłącznie dla zalogowanych osób.'
+    embed:
+        header: 'Kod osadzania'
 
 pronunciation:
     play: 'Odtwórz dźwięk'
@@ -1909,7 +1911,8 @@ crud:
     author: 'Dodane przez'
     saved: 'Zmiany zapisane!'
     loginRequired: '{/konto=Zaloguj się}, aby zgłosić wpis'
-    copy: 'Skopiuj link'
+    copyLink: 'Skopiuj link'
+    copy: 'Skopiuj'
     download: 'Ściągnij %name%'
     loadAll: 'Załaduj wszystko…'
     validation:

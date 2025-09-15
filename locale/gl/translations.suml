@@ -495,7 +495,8 @@ crud:
     author: 'Adicionado por'
     saved: 'Alterações salvas com sucesso!'
     loginRequired: 'Faça {/conta=login} para participar do nosso banco de dados'
-    copy: 'Copiar link'
+    copyLink: 'Copiar link'
+    copy: 'Copiar'
     download: 'Baixar %name%'
 
 footer:

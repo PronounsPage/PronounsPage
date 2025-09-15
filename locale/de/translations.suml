@@ -1107,7 +1107,8 @@ crud:
     author: 'Hinzugefügt von'
     saved: 'Änderungen erfolgreich gespeichert!'
     loginRequired: '{/account=Log dich ein} um Eintrag einzureichen'
-    copy: 'Link kopieren'
+    copyLink: 'Link kopieren'
+    copy: 'Kopieren'
     download: '%name% herunterladen'
     loadAll: 'Alle laden...'
     validation:

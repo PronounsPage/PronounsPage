@@ -987,7 +987,8 @@ crud:
     author: 'Added by'
     saved: 'Changes saved successfully!'
     loginRequired: '{/account=Log in} to submit an entry'
-    copy: 'Copy link'
+    copyLink: 'Copy link'
+    copy: 'Copy'
     download: 'Download %name%'
     loadAll: 'Load all…'
     validation:

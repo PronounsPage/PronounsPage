@@ -769,7 +769,8 @@ crud:
     author: 'Tillagd av'
     saved: 'Ändringarna har sparats!'
     loginRequired: '{/konto=Logga in} För att skicka in ett nytt inlägg'
-    copy: 'Kopiera länk'
+    copyLink: 'Kopiera länk'
+    copy: 'Kopiera'
     download: 'Ladda ner %name%'
     loadAll: 'Ladda alla...'
     validation:

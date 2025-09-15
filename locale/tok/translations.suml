@@ -416,7 +416,7 @@ crud:
     filter: 'o alasa…'
     filterLong: 'o alasa…'
     search: 'o alasa…'
-    copy: 'o jo e nasin pi lipu ni'
+    copyLink: 'o jo e nasin pi lipu ni'
     download: 'o kama jo %name%'
     alt: 'toki sitelen:'
 

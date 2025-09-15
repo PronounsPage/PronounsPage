@@ -744,7 +744,8 @@ crud:
     author: 'Lisas'
     saved: 'Muudatused edukalt salvestatud!'
     loginRequired: 'Kirjete esitamiseks {/account=logi sisse}'
-    copy: 'Kopeeri link'
+    copyLink: 'Kopeeri link'
+    copy: 'Kopeeri'
     download: 'Laadi alla %name%'
     loadAll: 'Laadi kõik…'
     validation:

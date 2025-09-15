@@ -848,7 +848,8 @@ crud:
     all: 'الجميع'
     saved: 'التغييرات تم حفظها بنجاح!'
     loginRequired: 'يجب عليك {/الحساب=تسجيل الدخول} لإرسال إدخال'
-    copy: 'نسخ الرابط'
+    copyLink: 'نسخ الرابط'
+    copy: 'نسخ'
     download: 'تحميل %name%'
     loadAll: 'تحميل الكل...'
     validation:

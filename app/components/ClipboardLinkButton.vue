@@ -3,6 +3,7 @@ import { useClipboard } from '@vueuse/core';
 
 const props = defineProps<{
     link: string;
+    label?: string;
 }>();
 
 const { copy, copied } = useClipboard({ source: props.link });
@@ -11,6 +12,6 @@ const { copy, copied } = useClipboard({ source: props.link });
 <template>
     <button type="button" :class="['btn', copied ? 'btn-success' : 'btn-outline-primary', 'm-1']" @click="copy()">
         <Icon :v="copied ? 'clipboard-check' : 'clipboard'" />
-        <T>crud.copy</T>
+        <T>{{ label || 'crud.copy'}}</T>
     </button>
 </template>

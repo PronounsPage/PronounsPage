@@ -1075,7 +1075,8 @@ crud:
     author: 'Aggiunto da'
     saved: 'Modifiche salvate con successo!'
     loginRequired: '{/account=Log in} per inviare una proposta'
-    copy: 'Copia link'
+    copyLink: 'Copia link'
+    copy: 'Copia'
     download: 'Download %name%'
     loadAll: 'Carica tutti...'
     validation:

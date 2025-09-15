@@ -678,7 +678,7 @@ crud:
     author: 'によって追加'
     saved: '変更の保存に成功しました！'
     loginRequired: '記入を送信するには、{/アカウント=ログイン}する必要があります。'
-    copy: 'リンクをコピー'
+    copyLink: 'リンクをコピー'
     download: 'ダウンロード %name%'
     alt: '代替テキスト'
 

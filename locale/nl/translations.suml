@@ -614,7 +614,8 @@ crud:
     author: 'Toegevoegd door'
     saved: 'Veranderingen succesvol opgeslagen!'
     loginRequired: '{/account=Login} om een toevoeging in te dienen'
-    copy: 'Kopieer link'
+    copyLink: 'Kopieer link'
+    copy: 'Kopieer'
     download: 'Download %name%'
 
 footer:

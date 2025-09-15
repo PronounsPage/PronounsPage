@@ -91,6 +91,7 @@ const user = userAsyncData.data;
 
 const terms = ref<TermsEntryRaw[]>([]);
 const cardMenuVisible = ref(false);
+const embedMenuVisible = ref(false);
 const icsMenuVisible = ref(false);
 
 const cardsEnabled = ref(true);
@@ -223,6 +224,10 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
 }, {
     lazy: true,
+});
+
+const embedCode = computed(() => {
+    return `<iframe src="${getUrlForLocale(config.locale)}/card/@${username.value}" style="border:0; width:100%; height:400px;" loading="lazy" referrerpolicy="no-referrer"><a href="${getUrlForLocale(config.locale)}/@${username.value}" target="_blank" rel="noopener">@${username.value}</a></iframe>`;
 });
 </script>
 
@@ -385,6 +390,18 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
                                 </span>
                             </div>
                         </template>
+                        <a v-if="!embedMenuVisible" href="#" class="list-group-item list-group-item-action list-group-item-hoverable" @click.prevent="embedMenuVisible = true">
+                            <Icon v="box-full" />
+                            <T>profile.embed.header</T>
+                        </a>
+                        <div v-else class="list-group-item">
+                            <p class="small">
+                                <Icon v="box-full" />
+                                <T>profile.embed.header</T><T>quotation.colon</T>
+                            </p>
+                            <textarea class="form-control form-control-sm mb-2" rows="3" readonly v-model="embedCode"></textarea>
+                            <ClipboardLinkButton :link="embedCode" class="w-100" />
+                        </div>
                         <template v-if="(profile.events?.length ?? 0) + (profile.customEvents?.length ?? 0) > 0">
                             <a
                                 v-if="!icsMenuVisible"

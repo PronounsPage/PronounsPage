@@ -1169,6 +1169,8 @@ profile:
                 description: 'Only logged in users can see your full card.'
         always: 'Your username, avatar and pronouns will remain public regardless of the visibility settings.'
         accessDenied: 'This card is only visible to logged in users.'
+    embed:
+        header: 'Embed code'
 
 share: 'Share'
 
@@ -1187,7 +1189,8 @@ crud:
     author: 'Added by'
     saved: 'Changes saved successfully!'
     loginRequired: '{/account=Log in} to submit an entry'
-    copy: 'Copy link'
+    copyLink: 'Copy link'
+    copy: 'Copy'
     download: 'Download %name%'
     loadAll: 'Load all…'
     validation:

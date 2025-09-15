@@ -1132,7 +1132,8 @@ crud:
     author: 'Lagt til av'
     saved: 'Endringer er lagret!'
     loginRequired: '{/konto=Logg in} for å sende inn et bidrag'
-    copy: 'Kopier lenke'
+    copyLink: 'Kopier lenke'
+    copy: 'Kopier'
     download: 'Last ned %name%'
     loadAll: 'Last inn alle…'
     validation:

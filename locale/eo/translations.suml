@@ -880,7 +880,8 @@ crud:
         listMaxLength: 'La maksimuma kvanto de elementoj en ĉi tiu listo estas %maxlength%.'
         invalidLink: 'Nevalida URL-aranĝo'
         genericForm: 'La alsendita folmuralo estas nevalida. Bonvolu korekti la erarojn kaj realsendi ĝin.'
-    copy: 'Kopii ligilon'
+    copyLink: 'Kopii ligilon'
+    copy: 'Kopii'
     alt: 'Alternativa teksto'
 
 search:

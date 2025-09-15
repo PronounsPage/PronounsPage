@@ -861,7 +861,7 @@ crud:
     author: 'Đã được thêm bởi'
     saved: 'Đã lưu thay đổi thành công!'
     loginRequired: '{/tài-khoản=Đăng nhập} để gửi mục'
-    copy: 'Sao chép đường link'
+    copyLink: 'Sao chép đường link'
     download: 'Tải xuống %name%'
     loadAll: 'Hiện tất cả…'
     validation:

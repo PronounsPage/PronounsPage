@@ -9,7 +9,7 @@ const onlyFirst = ref(true);
 
 <template>
     <div>
-        <ClipboardLinkButton :link="url + (onlyFirst ? '?only_first_days' : '')" :class="small ? 'btn-sm' : ''" />
+        <ClipboardLinkButton :link="url + (onlyFirst ? '?only_first_days' : '')" :class="small ? 'btn-sm' : ''" label="crud.copyLink" />
         <a :href="url + (onlyFirst ? '?only_first_days' : '')" :class="['btn', 'btn-outline-primary', 'm-1', small ? 'btn-sm' : '']">
             <Icon v="calendar-plus" />
             <T :params="{ name: '.ics' }">crud.download</T>

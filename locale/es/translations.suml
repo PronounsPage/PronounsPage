@@ -913,7 +913,8 @@ crud:
     author: 'Añadido por'
     saved: 'Los cambios se guardaron exitosamente!'
     loginRequired: '{/cuenta=Iniciar sesión} para enviar un ítem'
-    copy: 'Copiar enlace'
+    copyLink: 'Copiar enlace'
+    copy: 'Copiar'
     download: 'Descargar %name%'
     loadAll: 'Cargar todo…'
     validation:

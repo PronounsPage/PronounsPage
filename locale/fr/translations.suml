@@ -671,7 +671,8 @@ crud:
     author: 'Ajouté par'
     saved: 'Modifications enregistrées !'
     loginRequired: '{/compte=Connectez-vous} pour proposer un mot'
-    copy: 'Copier le lien'
+    copyLink: 'Copier le lien'
+    copy: 'Copier'
     download: 'Télécharger %name%'
     alt: 'Texte alternatif'
 

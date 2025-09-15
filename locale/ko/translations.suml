@@ -696,7 +696,7 @@ crud:
     author: '추가한 사람'
     saved: '저장 성공!'
     loginRequired: '{/account=로그인}하고 항목 제출하세요'
-    copy: '링크 복사'
+    copyLink: '링크 복사'
     download: '다운로드 %name%'
     loadAll: '모두 보기…'
     validation:

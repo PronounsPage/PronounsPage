@@ -1049,7 +1049,8 @@ crud:
     author: 'Tarafından eklendi'
     saved: 'Değişiklikler başarıyla kaydedildi!'
     loginRequired: 'Bir girdi açmak için {/hesap=Kayıt ol}'
-    copy: 'Bağlantı kopyala'
+    copyLink: 'Bağlantı kopyala'
+    copy: 'Kopyala'
     download: 'İndir %name%'
     loadAll: 'Hepsini yükle…'
     validation:
