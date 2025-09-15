@@ -465,13 +465,16 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         </p>
                         <OpinionListInput
                             v-model="formData.names"
-                            :prototype="{ value: '', opinion: 'meh', pronunciation: null }"
+                            :prototype="{ value: '', opinion: 'meh', pronunciation: null, voice: null }"
                             :custom-opinions="formData.opinions"
                             :maxitems="128"
                             :maxlength="config.profile.longNames ? 255 : 32"
                         >
                             <template #additional="s">
-                                <PronunciationInput v-model="s.val.pronunciation" />
+                                <PronunciationInput
+                                    v-model:pronounciation="s.val.pronunciation"
+                                    v-model:voice="s.val.voice"
+                                />
                             </template>
                         </OpinionListInput>
                         <InlineMarkdownInstructions v-model="formData.markdown" />
