@@ -460,9 +460,12 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.names</T>
                     </template>
                     <template #names>
-                        <p v-if="$te('profile.namesInfo')" class="small text-muted">
-                            <T>profile.namesInfo</T>
-                        </p>
+                        <div class="alert alert-info">
+                            <p class="small mb-0">
+                                <Icon v="info-circle" />
+                                <T>profile.namesInfo</T>
+                            </p>
+                        </div>
                         <OpinionListInput
                             v-model="formData.names"
                             :prototype="{ value: '', opinion: 'meh', pronunciation: null, voice: null }"
