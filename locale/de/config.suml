@@ -488,11 +488,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        DE:
-            language: 'de-DE'
-            voice: 'Vicki'
-            engine: 'standard'
+    voices: ['de']
 
 sources:
     enabled: true

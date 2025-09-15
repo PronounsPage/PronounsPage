@@ -728,6 +728,8 @@ profile:
     names: 'Names'
     pronunciation:
         ipa: 'Pronunciation using IPA'
+        voice:
+            without: '(without voice)'
     pronouns: 'Pronouns'
     pronounsInfo: >
         You can enter a <strong>pronoun</strong> (eg. “they” or “she/her”)
