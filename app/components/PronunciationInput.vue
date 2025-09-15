@@ -46,8 +46,8 @@ watch(pronounciationModelValue, (value, oldValue) => {
 const sortedVoices = computed(() => {
     const voicesOfLocale = config.pronunciation?.enabled ? config.pronunciation.voices : [];
 
-    return (Object.keys(voices) as VoiceKey[]).toSorted((a, b) => {
-        return (voicesOfLocale.includes(b) ? 1 : 0) - (voicesOfLocale.includes(a) ? 1 : 0);
+    return entriesWithKeys(voices).toSorted((a, b) => {
+        return (voicesOfLocale.includes(b.key as VoiceKey) ? 1 : 0) - (voicesOfLocale.includes(a.key as VoiceKey) ? 1 : 0);
     });
 });
 </script>
@@ -71,8 +71,8 @@ const sortedVoices = computed(() => {
                 <option :value="null">
                     <T>profile.pronunciation.voice.without</T>
                 </option>
-                <option v-for="voice of sortedVoices" :key="voice" :value="voice">
-                    {{ voice.toUpperCase() }}
+                <option v-for="voice of sortedVoices" :key="voice.key" :value="voice.key">
+                    {{ voice.key.toUpperCase() }} – {{ voice.name }}
                 </option>
             </select>
             <PronunciationSpeaker
