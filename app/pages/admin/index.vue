@@ -5,7 +5,6 @@ import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { formatFonts } from '#shared/fonts.ts';
 import { newDate, PermissionAreas } from '#shared/helpers.ts';
-import type { LocaleCode } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadConfig } from '~/src/data.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -25,19 +24,17 @@ const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 const { data: stats } = await useFetch('/api/admin/stats');
 
 type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches' | 'fullName'> & { config: Config };
-const getVisibleLocales = async (): Promise<Record<string, LocalDescriptionWithConfig>> => {
+const getVisibleLocales = async (): Promise<LocalDescriptionWithConfig[]> => {
     const locales = buildLocaleList(config.locale, true);
-    return Object.fromEntries(await Promise.all(Object.entries(locales)
-        .filter(([locale, _]) => {
-            return isGranted(PermissionAreas.Panel, locale as LocaleCode) && stats.value?.locales[locale];
+    return await Promise.all(locales
+        .filter((localeDescription) => {
+            return isGranted(PermissionAreas.Panel, localeDescription.code) &&
+                stats.value?.locales[localeDescription.code];
         })
-        .map(async ([locale, localeDescription]) => [
-            locale,
-            {
-                ...localeDescription,
-                config: await loadConfig(locale),
-            },
-        ])));
+        .map(async (localeDescription) => ({
+            ...localeDescription,
+            config: await loadConfig(localeDescription.code),
+        })));
 };
 
 const visibleLocales = await getVisibleLocales();
@@ -203,14 +200,14 @@ const impersonate = async (email: string) => {
                 />
             </div>
 
-            <template v-for="({ name, extra, config, published }, locale) in visibleLocales" :key="locale">
+            <template v-for="{ name, extra, config, published, code: locale } in visibleLocales" :key="locale">
                 <h3 :style="`--font-headings: ${formatFonts(config.style.fontHeadings)}`">
                     {{ name }} {{ extra ? `(${extra})` : '' }}
                     <small v-if="!published" class="text-muted">(not published yet)</small>
                 </h3>
                 <div class="row mb-4">
                     <AdminDashboardCard
-                        v-if="stats && $isGranted(PermissionAreas.Users, locale as LocaleCode)"
+                        v-if="stats && $isGranted(PermissionAreas.Users, locale)"
                         v-show="!filterAttention"
                         :locale
                         icon="users"
@@ -224,7 +221,7 @@ const impersonate = async (email: string) => {
                         v-if="stats &&
                             config.nouns &&
                             config.nouns.enabled &&
-                            $isGranted(PermissionAreas.Nouns, locale as LocaleCode) &&
+                            $isGranted(PermissionAreas.Nouns, locale) &&
                             (stats.locales[locale].nouns.approved > 0 || stats.locales[locale].nouns.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].nouns.awaiting"
                         :locale
@@ -240,7 +237,7 @@ const impersonate = async (email: string) => {
                         v-if="stats &&
                             config.inclusive &&
                             config.inclusive.enabled &&
-                            $isGranted(PermissionAreas.Inclusive, locale as LocaleCode) &&
+                            $isGranted(PermissionAreas.Inclusive, locale) &&
                             (
                                 stats.locales[locale].inclusive.approved > 0 ||
                                 stats.locales[locale].inclusive.awaiting > 0
@@ -264,7 +261,7 @@ const impersonate = async (email: string) => {
                         v-if="stats &&
                             config.terminology &&
                             config.terminology.enabled &&
-                            $isGranted(PermissionAreas.Terms, locale as LocaleCode) &&
+                            $isGranted(PermissionAreas.Terms, locale) &&
                             (stats.locales[locale].terms.approved > 0 || stats.locales[locale].terms.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].terms.awaiting"
                         :locale
@@ -280,7 +277,7 @@ const impersonate = async (email: string) => {
                         v-if="stats &&
                             config.sources &&
                             config.sources.enabled &&
-                            $isGranted(PermissionAreas.Sources, locale as LocaleCode) &&
+                            $isGranted(PermissionAreas.Sources, locale) &&
                             (stats.locales[locale].sources.approved > 0 || stats.locales[locale].sources.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].sources.awaiting"
                         :locale
@@ -296,7 +293,7 @@ const impersonate = async (email: string) => {
                         v-if="stats &&
                             config.names &&
                             config.names.enabled &&
-                            $isGranted(PermissionAreas.Names, locale as LocaleCode) &&
+                            $isGranted(PermissionAreas.Names, locale) &&
                             (stats.locales[locale].names.approved > 0 || stats.locales[locale].names.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].names.awaiting"
                         :locale
@@ -311,7 +308,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="config.links.enabled &&
                             config.links.blog &&
-                            $isGranted(PermissionAreas.Blog, locale as LocaleCode)"
+                            $isGranted(PermissionAreas.Blog, locale)"
                         v-show="!filterAttention"
                         :locale
                         icon="pen-nib"
@@ -323,13 +320,13 @@ const impersonate = async (email: string) => {
                     </AdminDashboardCard>
                     <AdminDashboardCard
                         v-if="stats &&
-                            $isGranted(PermissionAreas.Translations, locale as LocaleCode) &&
+                            $isGranted(PermissionAreas.Translations, locale) &&
                             (
                                 stats.locales[locale].translations.missing > 0 ||
                                 stats.locales[locale].translations.awaitingApproval > 0
                             ) ||
                             stats &&
-                            $isGranted(PermissionAreas.Code, locale as LocaleCode) &&
+                            $isGranted(PermissionAreas.Code, locale) &&
                             stats.locales[locale].translations.awaitingMerge > 0"
                         v-show="!filterAttention ||
                             stats.locales[locale].translations.missing ||
@@ -345,7 +342,7 @@ const impersonate = async (email: string) => {
                                 count: stats.locales[locale].translations.missing,
                                 warning: 1,
                                 danger: 16,
-                                enabled: $isGranted(PermissionAreas.Translations, locale as LocaleCode),
+                                enabled: $isGranted(PermissionAreas.Translations, locale),
                             },
                             {
                                 name: 'proposed',
@@ -353,7 +350,7 @@ const impersonate = async (email: string) => {
                                 count: stats.locales[locale].translations.awaitingApproval,
                                 warning: 1,
                                 danger: 16,
-                                enabled: $isGranted(PermissionAreas.Translations, locale as LocaleCode),
+                                enabled: $isGranted(PermissionAreas.Translations, locale),
                             },
                             {
                                 name: 'not merged',
@@ -361,7 +358,7 @@ const impersonate = async (email: string) => {
                                 count: stats.locales[locale].translations.awaitingMerge,
                                 warning: 1,
                                 danger: 16,
-                                enabled: $isGranted(PermissionAreas.Code, locale as LocaleCode),
+                                enabled: $isGranted(PermissionAreas.Code, locale),
                             },
                         ]"
                     />

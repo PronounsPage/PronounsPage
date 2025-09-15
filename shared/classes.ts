@@ -17,6 +17,7 @@ import type {
 } from '#shared/nouns.ts';
 import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export class PronounExample {
     singular: Example;
@@ -117,7 +118,7 @@ export interface SourceRaw {
     base_id?: string | null;
     key?: string | null;
     versions?: SourceRaw[];
-    locale?: string;
+    locale?: LocaleCode;
     images?: string | null;
 }
 
@@ -138,7 +139,7 @@ export class Source implements Entry {
     base_id: string | null;
     key: string | null;
     versions: Source[];
-    locale: string;
+    locale: LocaleCode;
     images: string[];
     typePriority?: number;
     sortString?: string;
@@ -1161,7 +1162,7 @@ export interface TermsEntryRaw {
     images?: string;
     approved?: boolean;
     base_id?: string | null;
-    locale: string;
+    locale: LocaleCode;
     versions?: TermsEntryRaw[];
 }
 
@@ -1177,7 +1178,7 @@ export class TermsEntry implements Entry {
     images: string[];
     approved: boolean;
     base: string | null;
-    locale: string;
+    locale: LocaleCode;
     versions: TermsEntry[];
 
     constructor({
@@ -1316,7 +1317,7 @@ export class Name {
 export class Person {
     name: string;
     description: string;
-    pronouns: Record<string, { display: string; link: string }[]>;
+    pronouns: Partial<Record<LocaleCode, { display: string; link: string }[]>>;
     sources: string[];
 
     constructor(name: string, description: string, pronouns: string[], sources: string[] = []) {
@@ -1324,11 +1325,11 @@ export class Person {
         this.description = description;
         this.pronouns = {};
         for (const p of pronouns) {
-            const [language, display, link] = p.split(':');
-            if (this.pronouns[language] === undefined) {
-                this.pronouns[language] = [];
+            const [locale, display, link] = p.split(':') as [LocaleCode, string, string];
+            if (this.pronouns[locale] === undefined) {
+                this.pronouns[locale] = [];
             }
-            this.pronouns[language].push({ display, link });
+            this.pronouns[locale].push({ display, link });
         }
         this.sources = sources;
     }

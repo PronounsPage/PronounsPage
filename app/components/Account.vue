@@ -5,6 +5,7 @@ import { useCookie, useFetch } from 'nuxt/app';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
+import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
 import type { Profile } from '#shared/profile.ts';
@@ -16,6 +17,8 @@ import { useMainStore } from '~/store/index.ts';
 const { $translator: translator, $setToken: setToken, $removeToken: removeToken } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();
 const config = useConfig();
+
+const locales = buildLocaleList(config.locale);
 
 const dialogue = useDialogue();
 const { accounts, user } = storeToRefs(useMainStore());
@@ -91,7 +94,7 @@ const hasEmail = computed(() => {
 });
 
 const authMethodsCount = computed(() => {
-    if (!user.value || socialConnections.value === null) {
+    if (!user.value || socialConnections.value === undefined) {
         return null;
     }
     return Object.keys(socialConnections.value)
@@ -451,30 +454,40 @@ const addBrackets = (str: string): string => {
                 <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
                 <section class="mt-5">
-                    <a href="#" class="btn btn-outline-danger" @click.prevent="logout">
+                    <button type="button" class="btn btn-outline-danger" @click="logout">
                         <Icon v="sign-out" />
                         <T :params="{ username: user.username }">user.logout</T>
-                    </a>
+                    </button>
 
-                    <a
+                    <button
                         v-if="accounts && Object.keys(accounts).length > 1"
-                        href="#"
+                        type="button"
                         class="btn btn-outline-danger"
-                        @click.prevent="logoutAll"
+                        @click="logoutAll"
                     >
                         <Icon v="sign-out" />
                         <T>user.logoutAll</T>
-                    </a>
+                    </button>
 
-                    <a v-if="user.username !== 'example'" href="#" class="btn btn-outline-danger" @click.prevent="deleteAccount">
+                    <button
+                        v-if="user.username !== 'example'"
+                        type="button"
+                        class="btn btn-outline-danger"
+                        @click="deleteAccount"
+                    >
                         <Icon v="trash-alt" />
                         <T :params="{ username: user.username }">user.deleteAccount</T>
-                    </a>
+                    </button>
 
-                    <a v-if="impersonationActive" href="#" class="btn btn-outline-primary" @click.prevent="stopImpersonation">
+                    <button
+                        v-if="impersonationActive"
+                        type="button"
+                        class="btn btn-outline-primary"
+                        @click="stopImpersonation"
+                    >
                         <Icon v="user-secret" />
                         Stop impersonation
-                    </a>
+                    </button>
                 </section>
             </template>
 
@@ -489,11 +502,11 @@ const addBrackets = (str: string): string => {
                 <Loading :value="profiles">
                     <ul v-if="profiles !== undefined" class="list-group">
                         <li
-                            v-for="locale in Object.keys($locales)"
-                            :key="locale"
-                            :class="['list-group-item', locale === config.locale ? 'profile-current' : '']"
+                            v-for="locale in locales"
+                            :key="locale.code"
+                            :class="['list-group-item', locale.code === config.locale ? 'profile-current' : '']"
                         >
-                            <ProfileOverview :username="username" :profile="profiles[locale]" :locale="locale" @update="setProfiles" />
+                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @update="setProfiles" />
                         </li>
                     </ul>
                 </Loading>

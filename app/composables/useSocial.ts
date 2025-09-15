@@ -1,11 +1,12 @@
 import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export default () => {
     const store = useMainStore();
 
     const buildSocialLoginConnectLink = (
-        locale: string,
+        locale: LocaleCode,
         provider: string,
         providerOptions: Record<string, any>,
         instance: string | null = null,

@@ -9,7 +9,7 @@ import {
     isGrantedForUser,
     PermissionAreas,
 } from '#shared/helpers.ts';
-import type { LocaleCode } from '#shared/helpers.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 const controlSymbols = [
     {
@@ -151,7 +151,7 @@ describe('when converting pronunciation to Narakeet format', () => {
 class GrantTest {
     constructor(
         public readonly givenRoles: string,
-        public readonly requestedLocale: string,
+        public readonly requestedLocale: LocaleCode,
         public readonly requestedArea: PermissionAreas,
         public readonly granted: boolean,
     ) {}
@@ -225,7 +225,7 @@ describe('access control', () => {
         'user with roles $givenRoles requesting $requestedArea in $requestedLocale',
         ({ givenRoles, requestedLocale, requestedArea, granted }) => {
             expect(
-                isGrantedForUser({ roles: givenRoles }, requestedLocale as LocaleCode, requestedArea),
+                isGrantedForUser({ roles: givenRoles }, requestedLocale, requestedArea),
             ).toBe(granted);
         },
     );

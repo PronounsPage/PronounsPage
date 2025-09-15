@@ -26,11 +26,9 @@ import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
-import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import formatError from '#shared/error.ts';
 import { closeAuditLogConnection } from '~~/server/audit.ts';
-import { getLocale } from '~~/server/data.ts';
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
@@ -122,13 +120,10 @@ export class LazyDatabase implements Database {
 
 router.use(async function (req, res, next) {
     try {
-        const locale = getLocale(getH3Event(req));
-
         const authentication = await useAuthentication(getH3Event(req));
         req.rawUser = authentication.rawUser;
         req.user = authentication.user;
         req.isGranted = authentication.isGranted;
-        req.locales = buildLocaleList(locale, locale === '_');
         req.db = new LazyDatabase();
         res.on('finish', async () => {
             await req.db.close();

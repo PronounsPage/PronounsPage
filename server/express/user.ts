@@ -25,7 +25,6 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
-import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import {
     buildDict,
@@ -39,6 +38,8 @@ import {
 import type { Translator } from '#shared/translator.ts';
 import type { Authenticator, User } from '#shared/user.ts';
 import { usernameRegex, usernameUnsafeRegex } from '#shared/username.ts';
+import locales from '~~/locale/locales.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 
@@ -261,7 +262,7 @@ const fetchOrCreateUser = async (
 
 export const issueAuthentication = async (
     db: Database,
-    locale: string,
+    locale: LocaleCode,
     user: Pick<UserRow, 'email'>,
     fetch = true,
     guardMfa = false,
@@ -743,7 +744,7 @@ router.post('/user/:id/set-roles', handleErrorAsync(async (req, res) => {
 
 // happens on home
 router.get('/user/social-redirect/:provider/:locale', handleErrorAsync(async (req, res) => {
-    assert(Object.hasOwn(req.locales, req.params.locale));
+    assert(locales.some((locale) => locale.code === req.params.locale));
     req.session.socialRedirect = req.params.locale;
     if (req.query.token) {
         res.cookie('token', req.query.token, longtimeCookieSetting);
@@ -825,9 +826,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         if (!req.session.socialRedirect) {
             return `/${config.user.route}`;
         }
-        const host = env === 'development' || process.env.NUXT_PUBLIC_ENV === 'test'
-            ? getUrlForLocale(req.session.socialRedirect)
-            : buildLocaleList(config.locale, true)[req.session.socialRedirect].url;
+        const host = getUrlForLocale(req.session.socialRedirect);
         delete req.session.socialRedirect;
 
         return `${host}/api/user/social-redirect-callback/${encodeURIComponent(token)}`;
@@ -1081,7 +1080,7 @@ router.post('/user/block/:id', handleErrorAsync(async (req, res) => {
             to_userId = ${blockedUser.id}
         ) OR (
             from_profileId IN (
-                ELECT id FROM profiles WHERE userId = ${blockedUser.id}
+                SELECT id FROM profiles WHERE userId = ${blockedUser.id}
             ) AND
             to_userId = ${req.user.id}
         )

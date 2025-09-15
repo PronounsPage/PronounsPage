@@ -1,6 +1,5 @@
 import type { LocaleCode, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
 
 declare global {
@@ -9,7 +8,6 @@ declare global {
             rawUser: User | undefined;
             user: User | null;
             isGranted: (area?: PermissionAreas, locale?: LocaleCode) => boolean;
-            locales: Record<string, LocaleDescription>;
             db: Database;
         }
     }
@@ -17,7 +15,7 @@ declare global {
 
 declare module 'express-session' {
     interface SessionData {
-        socialRedirect: string;
+        socialRedirect: LocaleCode;
         grant: {
             instance: string;
             client_id?: string;

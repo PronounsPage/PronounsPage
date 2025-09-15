@@ -47,12 +47,9 @@ export default defineNuxtPlugin({
 
         const locales = buildDict(function* () {
             const locales = buildLocaleList(config.locale);
-            if (config.locale !== '_') {
-                yield [config.locale, locales[config.locale]];
-            }
-            for (const [locale, localeDescription] of Object.entries(locales)) {
-                if (locale !== config.locale) {
-                    yield [locale, localeDescription];
+            for (const locale of locales) {
+                if (config.locale !== '_' || locale.code !== '_') {
+                    yield [locale.code, locale];
                 }
             }
         });
