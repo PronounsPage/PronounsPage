@@ -842,6 +842,13 @@ user:
 profile:
     description: 'Beschreibung'
     names: 'Namen'
+    namesInfo: >
+        Du kannst deine <strong>Namen</strong> oder <strong>Initialen</strong> mit ihrer Schreibung
+        und optional ihrer Aussprache eingeben.
+        Beachte bitte, dass die Aussprache in IPA (Internationales Phonetisches Alphabet) eingegeben werden muss,
+        damit diese in einem universellen Format vorliegt.
+        Wenn die Sprachausgabe nicht die korrekte Aussprache erzeugt,
+        kannst du eine andere Sprachausgabe versuchen oder die Sprachausgabe komplett abschalten.
     pronunciation:
         ipa: 'Aussprache in IPA'
         voice:
@@ -849,7 +856,7 @@ profile:
     pronouns: 'Pronomen'
     pronounsInfo: >
         Du kannst entweder ein <strong>Pronomen</strong> (z.B. „sier“ oder „sie/ihr“) oder einen <strong>Link</strong> (z.B. „https://pronomen.net/dey“)
-        oder <strong>vier benutzerdefinierten Formen</strong> (z.B. „xier/xies/xiem/xien“).
+        oder <strong>vier benutzerdefinierten Formen</strong> (z.B. „xier/xies/xiem/xien“) eingeben.
         Du kannst auch den {/pronomen#generator=<strong>Generator</strong>} verwenden, um die Sätze mit benutzerdefinierten Formen auszufüllen.
     pronounsNotFound: 'Nicht erkennbares Format. Bitte beachte die oben genannte Anweisung.'
     words: 'Wörter'

@@ -942,6 +942,13 @@ user:
 profile:
     description: 'Description'
     names: 'Names'
+    namesInfo: >
+        You can enter your <strong>names</strong> or <strong>initials</strong> with the spelling
+        and optionally with their pronunciation.
+        Keep in mind that you need to specify pronunciation in IPA (International Phonetic Alphabet)
+        so that it is in an universally recognized format.
+        If the used voice synthesizers does not produce the correct pronunciation,
+        you can try switching to a different one or disabling the voice entirely if it is too far off.
     pronunciation:
         ipa: 'Pronunciation using IPA'
         voice:
