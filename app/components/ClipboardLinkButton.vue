@@ -12,6 +12,6 @@ const { copy, copied } = useClipboard({ source: props.link });
 <template>
     <button type="button" :class="['btn', copied ? 'btn-success' : 'btn-outline-primary', 'm-1']" @click="copy()">
         <Icon :v="copied ? 'clipboard-check' : 'clipboard'" />
-        <T>{{ label || 'crud.copy'}}</T>
+        <T>{{ label || 'crud.copy' }}</T>
     </button>
 </template>

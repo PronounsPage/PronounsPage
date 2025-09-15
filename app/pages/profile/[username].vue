@@ -396,7 +396,7 @@ const embedCode = computed(() => {
                                 <Icon v="box-full" />
                                 <T>profile.embed.header</T><T>quotation.colon</T>
                             </p>
-                            <textarea class="form-control form-control-sm mb-2" rows="3" readonly v-model="embedCode"></textarea>
+                            <textarea v-model="embedCode" class="form-control form-control-sm mb-2" rows="3" readonly></textarea>
                             <ClipboardLinkButton :link="embedCode" class="w-100" />
                         </div>
                         <template v-if="(profile.events?.length ?? 0) + (profile.customEvents?.length ?? 0) > 0">
