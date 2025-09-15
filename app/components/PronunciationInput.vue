@@ -2,16 +2,18 @@
 import useConfig from '../composables/useConfig.ts';
 
 import { escapePronunciationString, unescapePronunciationString } from '#shared/helpers.ts';
+import { voices } from '#shared/pronunciation/voices.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 
-const modelValue = defineModel<string | null>({ required: true });
+const pronounciationModelValue = defineModel<string | null>('pronounciation', { required: true });
+const voiceModelValue = defineModel<VoiceKey | null>('voice', { required: true });
 
 const config = useConfig();
 
 const rawPronunciation = computed({
     get(): string {
-        if (modelValue.value) {
-            const phonemes = modelValue.value.substring(1, modelValue.value.length - 1);
+        if (pronounciationModelValue.value) {
+            const phonemes = pronounciationModelValue.value.substring(1, pronounciationModelValue.value.length - 1);
             return unescapePronunciationString(phonemes);
         } else {
             return '';
@@ -25,20 +27,33 @@ const rawPronunciation = computed({
             pronunciation = null;
         }
 
-        modelValue.value = pronunciation;
+        pronounciationModelValue.value = pronunciation;
     },
 });
 
-const voices = computed((): VoiceKey[] => {
-    if (!config.pronunciation?.enabled) {
-        return [];
+watch(pronounciationModelValue, (value, oldValue) => {
+    if (oldValue !== null) {
+        return;
     }
-    return config.pronunciation.voices;
+    // reset voice to default voice
+    if (!config.pronunciation?.enabled) {
+        voiceModelValue.value = 'gb';
+    } else {
+        voiceModelValue.value = config.pronunciation.voices[0];
+    }
+});
+
+const sortedVoices = computed(() => {
+    const voicesOfLocale = config.pronunciation?.enabled ? config.pronunciation.voices : [];
+
+    return (Object.keys(voices) as VoiceKey[]).toSorted((a, b) => {
+        return (voicesOfLocale.includes(b) ? 1 : 0) - (voicesOfLocale.includes(a) ? 1 : 0);
+    });
 });
 </script>
 
 <template>
-    <div class="input-group input-group-sm w-auto">
+    <div class="input-group input-group-sm w-50">
         <span class="input-group-text">/</span>
         <input
             v-model="rawPronunciation"
@@ -47,12 +62,28 @@ const voices = computed((): VoiceKey[] => {
             maxlength="255"
         >
         <span class="input-group-text">/</span>
-        <PronunciationSpeaker
-            v-for="voice in voices"
-            :key="voice"
-            class="btn btn-sm rounded-start-0 btn-outline-secondary"
-            :pronunciation="modelValue"
-            :voice="voice"
-        />
+        <template v-if="pronounciationModelValue !== null">
+            <select
+                v-model="voiceModelValue"
+                class="form-control"
+                :class="voiceModelValue === null ? 'text-muted' : ''"
+            >
+                <option :value="null">
+                    <T>profile.pronunciation.voice.without</T>
+                </option>
+                <option v-for="voice of sortedVoices" :key="voice" :value="voice">
+                    {{ voice.toUpperCase() }}
+                </option>
+            </select>
+            <PronunciationSpeaker
+                v-if="voiceModelValue !== null"
+                class="btn btn-sm rounded-start-0 btn-outline-secondary"
+                :pronunciation="pronounciationModelValue"
+                :voice="voiceModelValue"
+            />
+            <button v-else class="btn btn-sm rounded-start-0 btn-outline-secondary" type="button" disabled>
+                <Icon v="volume-slash" />
+            </button>
+        </template>
     </div>
 </template>

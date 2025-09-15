@@ -3,18 +3,19 @@ import useConfig from '../composables/useConfig.ts';
 
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 
-defineProps<{
+withDefaults(defineProps<{
     pronunciation: string;
     text?: boolean;
-}>();
+    voices?: VoiceKey[];
+}>(), {
+    voices: () => {
+        const config = useConfig();
 
-const config = useConfig();
-
-const voices = computed((): VoiceKey[] => {
-    if (!config.pronunciation?.enabled) {
-        return [];
-    }
-    return config.pronunciation.voices;
+        if (!config.pronunciation?.enabled) {
+            return [];
+        }
+        return config.pronunciation.voices;
+    },
 });
 </script>
 

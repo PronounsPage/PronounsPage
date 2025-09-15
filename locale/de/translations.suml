@@ -844,6 +844,8 @@ profile:
     names: 'Namen'
     pronunciation:
         ipa: 'Aussprache in IPA'
+        voice:
+            without: '(ohne Sprachausgabe)'
     pronouns: 'Pronomen'
     pronounsInfo: >
         Du kannst entweder ein <strong>Pronomen</strong> (z.B. „sier“ oder „sie/ihr“) oder einen <strong>Link</strong> (z.B. „https://pronomen.net/dey“)

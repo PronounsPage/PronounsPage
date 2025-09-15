@@ -186,10 +186,16 @@ const usedOpinions = computed(() => {
                                 :opinion="s.el.opinion"
                                 :escape="false"
                                 :markdown="profile.markdown"
-                                :pronunciation="s.el.pronunciation"
                                 :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null"
                                 :custom-opinions="profile.opinions"
-                            />
+                            >
+                                <Pronunciation
+                                    v-if="s.el.pronunciation"
+                                    :pronunciation="s.el.pronunciation"
+                                    text
+                                    :voices="s.el.voice !== null ? [s.el.voice] : []"
+                                />
+                            </Opinion>
                         </template>
                     </ExpandableList>
                 </div>

@@ -348,7 +348,7 @@ const fetchProfiles = async (
             opinions: propv('opinions', () => JSON.parse(profile.opinions)),
             names: propv('names', () => {
                 return JSON.parse(profile.names).map((name: ValueOpinion) => {
-                    return { pronunciation: null, ...name };
+                    return { pronunciation: null, voice: null, ...name };
                 });
             }),
             pronouns: propv('pronouns', () => JSON.parse(profile.pronouns)),
