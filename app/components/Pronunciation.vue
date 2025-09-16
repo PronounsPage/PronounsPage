@@ -26,8 +26,9 @@ withDefaults(defineProps<{
         <PronunciationSpeaker
             v-for="voice in voices"
             :key="voice"
-            :pronunciation="pronunciation"
-            :voice="voice"
+            :pronunciation
+            :voice
+            :show-voice-label="voices.length > 1"
             class="btn btn-sm btn-link px-1 py-0"
         />
     </span>
