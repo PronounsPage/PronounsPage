@@ -3,9 +3,9 @@ lui,lui/gli	Maschile	TRUE	lui	gli	lo	o	i	il	l’	lo	i	gli	un	un 	uno	l	ll’	llo
 lei,lei/le	Femminile	TRUE	lei	le	la	a	e	la	l’	la	le	le	una	un’	una	lla	ll’	lla	lle	lle	lle	ua	ue	ia	ie	l		i	FALSE	FALSE	TRUE				
 loro,loro/gli	Maschile plurale	TRUE	loro	loro	li	i	i	i	l’	gli	i	gli	degli	die 	degli	i	ll’	gli	i	gli	gli	uoi	uoi	iei	iei		h		TRUE	FALSE	TRUE				
 loro/le	Femminile plurale	TRUE	loro	loro	le	e	e	le	l’	le	le	le	delle	delle 	delle	lle	ll’	lle	lle	lle	lle	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
-ləi,ləi/lɜ	Inclusivo con schwa (ləi)	FALSE	ləi	lɜ	lə	ə	ɜ	lə	l’	lə	lɜ	lɜ	unə	un*	unə	llə	ll’	llə	llɜ	llɜ	llɜ	uə	uɜ	iə	iɜ	l		i	FALSE	FALSE	TRUE	Forme proposte da {https://www.italianoinclusivo.it=Italiano Inclusivo}			
-lai,lai/lɜ	Inclusivo con schwa (lai)	FALSE	lai	lɜ	lə	ə	ɜ	lə	l’	lə	lɜ	lɜ	unə	un*	unə	llə	ll’	llə	llɜ	llɜ	llɜ	uə	uɜ	iə	iɜ	l		i	FALSE	FALSE	TRUE				
-loi,loi/lɜ	Inclusivo con schwa (loi)	FALSE	loi	lɜ	lə	ə	ɜ	lə	l’	lə	lɜ	lɜ	unə	un*	unə	llə	ll’	llə	llɜ	llɜ	llɜ	uə	uɜ	iə	iɜ	l		i	FALSE	FALSE	TRUE				
+ləi,ləi/lɜ	Inclusivo con schwa (ləi)	FALSE	ləi|ləi	lɜ|lɜ	lə|lə	ə|ə	ɜ|ɜ	lə|lə	l’	lə|lə	lɜ|lɜ	lɜ|lɜ	unə|unə	un*	unə|unə	llə|llə	ll’	llə|llə	llɜ|llɜ	llɜ|llɜ	llɜ|llɜ	uə|uə	uɜ|uɜ	iə|iə	iə|iə	l		i	FALSE	FALSE	TRUE	Forme proposte da {https://www.italianoinclusivo.it=Italiano Inclusivo}
+lai,lai/lɜ	Inclusivo con schwa (lai)	FALSE	lai	lɜ|lɜ	lə|lə	ə|ə	ɜ|ɜ	lə|lə	l’	lə|lə	lɜ|lɜ	lɜ|lɜ	unə|unə	un*	unə|unə	llə|llə	ll’	llə|llə	llɜ|llɜ	llɜ|llɜ	llɜ|llɜ	uə|uə	uɜ|uɜ	iə|iə	iə|iə	l		i	FALSE	FALSE	TRUE
+loi,loi/lɜ	Inclusivo con schwa (loi)	FALSE	loi	lɜ|lɜ	lə|lə	ə|ə	ɜ|ɜ	lə|lə	l’	lə|lə	lɜ|lɜ	lɜ|lɜ	unə|unə	un*	unə|unə	llə|llə	ll’	llə|llə	llɜ|llɜ	llɜ|llɜ	llɜ|llɜ	uə|uə	uɜ|uɜ	iə|iə	iə|iə	l		i	FALSE	FALSE	TRUE
 loi/li	Inclusivo in -i (loi)	FALSE	loi	li	li	i	i	i	l’	li	i	li	uni	uni 	uni	lli	ll’	lli	lli	lli	lli	uoi	uoi	iei	iei		h		FALSE	FALSE	TRUE
 lai/li	Inclusivo in -i (lai)	FALSE	lai	li	li	i	i	i	l’	li	i	li	uni	uni 	uni	lli	ll’	lli	lli	lli	lli	ui	ui	ii	ii		h		FALSE	FALSE	TRUE				
 loro/li/li	Inclusivo in -i (loro)	FALSE	loro	li	li	i	i	i	l’	li	i	li	uni	uni 	uni	lli	ll’	lli	lli	lli	lli	uoi	uoi	iei	iei		h		TRUE	FALSE	TRUE
