@@ -520,16 +520,53 @@ profile:
     defaultWords:
         -
             header: 'Honorifics'
-            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+            values:
+                - '[no honorific]'
+                - 'mx.'
+                - 'mr.'
+                - 'ms.'
+                - 'sir'
+                - 'ma"am'
+                - 'madam'
+                - 'sai'
+                - 'mir'
+                - 'shazam'
+                - 'zam'
+                - 'comrade'
         -
             header: 'Person and family descriptions'
-            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+            values:
+                - 'person'
+                - 'man'
+                - 'woman'
+                - 'lady'
+                - 'dude'
+                - 'enby'
+                - 'boy'
+                - 'girl'
+                - 'buddy'
+                - 'pal'
+                - 'bro'
+                - 'sis'
+                - 'sib'
         -
             header: 'Compliments'
             values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
         -
             header: 'Relationship descriptions'
-            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+            values:
+                - 'friend'
+                - 'partner'
+                - 'boyfriend'
+                - 'girlfriend'
+                - 'enbyfriend'
+                - 'joyfriend'
+                - 'husband'
+                - 'wife'
+                - 'kissmate'
+                - 'darling'
+                - 'beloved'
+                - 'boo'
     flags:
         defaultPronoun: 'they'
 
