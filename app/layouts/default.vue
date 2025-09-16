@@ -92,6 +92,20 @@ onMounted(executeUnlessPrerendering(() => {
             window.location.reload();
         }
     };
+
+    // making census reports print-friendly
+    window.addEventListener("beforeprint", () => {
+        document.querySelectorAll("iframe[loading=lazy]").forEach(iframe => {
+            iframe.removeAttribute("loading");
+            iframe.setAttribute("src", iframe.getAttribute("src")!);
+        });
+        document.querySelectorAll("iframe.graph").forEach(iframe => {
+            const graph = iframe as HTMLIFrameElement;
+            graph.style.width = "718px"; // A4 width - 1cm margins at 96dpi
+            graph.style.height = "400px";
+        });
+        document.querySelectorAll("details").forEach(d => d.setAttribute("open", ""));
+    });
 }));
 
 const dialogue = useDialogue();
