@@ -6,7 +6,7 @@ import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 const props = withDefaults(defineProps<{
     pronunciation?: string | null;
     voice: VoiceKey;
-    button?: boolean;
+    showVoiceLabel?: boolean;
 }>(), {
     pronunciation: null,
 });
@@ -58,7 +58,10 @@ const icon = computed((): string => {
 });
 
 const config = useConfig();
-const name = computed((): string | null => {
+const voiceLabel = computed((): string | null => {
+    if (!props.showVoiceLabel) {
+        return null;
+    }
     if (!config.pronunciation?.enabled) {
         return props.voice.toUpperCase();
     }
@@ -83,6 +86,6 @@ const name = computed((): string | null => {
         target="_blank"
         @click.prevent="pronounce"
     >
-        <Icon :v="icon" /><sub v-if="name">{{ name }}</sub>
+        <Icon :v="icon" /><sub v-if="voiceLabel">{{ voiceLabel }}</sub>
     </Tooltip>
 </template>
