@@ -1,0 +1,996 @@
+title: 'Pronouns.page'
+domain: 'et.pronouns.page'
+description: 'Sooneutraalse keele kasutamise näited.'
+
+home:
+    link: 'Koduleht'
+    header: 'Asesõnad'
+    headerLong: 'Asesõnade loetelu'
+    welcome: 'Tere tulemast lehele pronouns.page!'
+    intro: >
+        Loome mittebinaarse ja sooneutraalse keele infoallikat.
+    why: 'Mis värk sooneutraalsete sõnadega on?'
+    about:
+        - >
+            Asesõnad ("pronouns") on sõnad, mida kasutatakse kellelegi viitamiseks, kui nimi on teadmata või lauses juba kasutatud.
+            Eesti keeles kasutatakse neutraalset asesõna - <b>ta/tema/teda</b>, seega sellega meil probleeme ei ole.
+            Küll aga on palju nimisõnu, mis on jäänud igandina sooliseks, või mille puhul eeldatakse sobivat vormi vaid inimese välimuse põhjal.
+        - >
+            Sugu on keeruline. Mõned inimesed „ei näe välja“ nagu nende sugu. Mõned eelistavad, et neid kutsutaks teisiti.
+            Mõned inimesed ei sobitu kategooriasse „mees“ või „naine“ ning eelistavad neutraalsemaid sõnu.
+            See tööriist võimaldab sul jagada linki oma nime, eelistatud sõnade ja muu infoga,
+            mida pead oluliseks avalikult jagada.
+        - >
+            Miks see on oluline? Inimliku viisakuse jaoks.
+            Sa ei kutsuks Annat „Sandraks“ vaid sellepärast, et sulle meeldib see nimi rohkem või et „ta näeb välja nagu Sandra“.
+            Või siis kui ta nimi sünnitunnistusel <em>ongi</em> „Sandra“ aga ta vihkab seda ning eelistab selle asemel nime „Anna“.
+            Sama lugu on ka sooliste sõnadega – elementaarne viisakus on nimetada inimesi nii, nagu nad seda soovivad.
+        - >
+            Ainus erinevus on see, et me tavaliselt ei tea teiste eelistusi, kuna tutvustame end vaid oma nimega. Muutkem seda!
+    pronouns: 'Nimekiri populaarsetest asesõnadest'
+    generator:
+        header: 'Generaator'
+        button: 'Kuva generaator'
+        header2: 'Genereeri link'
+        base: 'Põhineb'
+    whatisit: 'Mis värk asesõnadega on?'
+    mission:
+        header: 'Meie missioon'
+        summary: 'Me võitleme keele vabaduse, austuse ja kaasamise eest.'
+        freedom: >
+            <strong>Vabadus</strong>
+            – et igaüks saaks <em>endale</em> viidata just nende sõnadega, mis teda kõige paremini kirjeldavad.
+        respect: >
+            <strong>Austus</strong>
+            – et <em>teiste inimeste</em> eelistatud sõnu austataks.
+        inclusivity: >
+            <strong>Kaasamine</strong>
+            – et tundmatule inimesele või inimestele viidates ei eeldaks me nende sugu
+            ega välistaks neid mistahes põhjusel.
+
+pronouns:
+    header: 'Asesõnad'
+    headerLong: 'Asesõnad'
+    examples:
+        header: 'Kasutuse näide lausetes'
+    plural: 'Mitmus'
+    intro: 'Minu asesõnad on'
+    normative: 'Normatiivne'
+    generated: 'Need asesõnad loodi generaatori abil, pronouns.page meeskond ei vastuta nende eest.'
+    any:
+        header: 'Mistahes asesõnad'
+        short: 'mistahes'
+    others: ''
+    othersRaw: ''
+    or: 'või'
+    grammarTable: 'Tabel'
+
+sources:
+    header: 'Allikad'
+    headerLong: 'Näited sõnaraamatutest, artiklitest, raamatutest'
+    headerLonger: 'Mittebinaarne ja sooneutraalne keel kultuurilistes tekstides'
+    subheader: 'Mittebinaarse ja sooneutraalse keele tekstikorpus'
+    toc: 'Peida see nupp'
+    type:
+        Book: 'Raamatud'
+        Article: 'Artiklid'
+        Movie: 'Filmid'
+        Series: 'Sarjad'
+        Song: 'Muusika'
+        Poetry: 'Luule'
+        Comics: 'Koomiksid'
+        Game: 'Mäng'
+        Other: 'Muu'
+    submit:
+        header: 'Esita lisatav näide'
+        action: 'Esita'
+        pronouns: 'Vajuta tekstikasti kõrval olevat nuppu <b>×</b>'
+        pronounsInfo: 'Palun ära täida seda kasti ega lisa kaste juurde. Vajalik tehnilise piirangu tõttu.'
+        type: 'Allika tüüp'
+        author: 'Autor'
+        title: 'Pealkiri'
+        extra: 'Täiendav info (tõlkija, ajakirja nimi, …)'
+        year: 'Väljalaske aasta (eestikeelsele versioonile)'
+        fragments: 'Tsitaadid'
+        fragmentsInfo: 'Lisa sõnakasutuse tsitaadid siia. Sõna ennast saab rõhutada nurksulgudega: „See on \[\[sõna]] kasutuse näide.”'
+        comment: 'Kommentaar'
+        link: 'Link sisule'
+        thanks: 'Täname panustamise eest!'
+        another: 'Esita veel üks'
+        moderation: 'Esitatud viited kinnitatakse enne avaldamist moderaatori poolt.'
+        key: 'Võti'
+        keyInfo: 'Identifikaator allikate sidumiseks keeleversioonide vahel ning sõnastikuga.'
+        images: 'Pildid'
+        spoiler: 'Spoiler'
+    otherVersions: 'Teistes keeltes'
+    referenced: 'Kasutuse näited'
+
+nouns:
+    header: 'Sõnastik'
+    headerLong: 'Sooneutraalne sõnastik'
+    headerLonger: 'Sooneutraalsete sõnade loend'
+    description: 'Vaadake meie sooneutraalsete nimisõnade sõnaraamatut.'
+    intro:
+        - >
+            Kaasav ja sooneutraalne on kirjeldada inimese tööd, ametikohta, suhet jne viisil, mis ei eelda ta sugu.
+            Näiteks „abikaasa“ on neutraalsem kui „mees“ või „naine“.
+        - >
+            Kui viitad teadmata sooga inimesele, segasooliste inimeste grupile
+            või mittebinaarsetele inimestele, kes sooneutraalseid termineid eelistavad,
+            kasuta neutraalseid vorme.
+        - >
+            Järgnevalt pakume loetelu sõnadest, mille kasutust tasub jälgida.
+            Loetellu saad ka oma soovitustega panustada.
+        - >
+            Pane tähele, et tegu on <em>ideede ja pakkumistega</em>.
+            Mitte kõik sõnavõrmid ei sobi igasse konteksti, mitte kõik ei ole <em>täielikult</em> sooneutraalsed
+            (kuid mõned mittebinaarsed inimesed kasutavad neid, et end soobinaarsusest väljaspool väljendada)
+            ning mitte iga siinset sõna ei saa kasutada iga mittebinaarse inimese puhul - küsi igaühe eelistust eraldi.
+
+    approved: 'vastuvõetud kirjet'
+    pending: 'ootab modereerimist'
+    edit: 'Paku muudatust'
+    edited: 'Pakutud muudatus sõnale'
+    editing: 'Muudad olemasolevat kirjet'
+    empty: 'Sinu kriteeriale vastavaid sõnu ei leitud.'
+
+    submit:
+        action: 'Esita'
+        actionLong: 'Esita sõna'
+        thanks: 'Täname panustamise eest!'
+        another: 'Esita veel üks'
+        moderation: 'Pakkumised kinnitatakse enne avaldamist moderaatori poolt.'
+
+    template:
+        header: 'Kasuta malli'
+        root: 'Juur'
+
+    masculine: 'mehelik'
+    masculineShort: 'meh.'
+    feminine: 'naiselik'
+    feminineShort: 'nais.'
+    neuter: 'neutraalne'
+    neuterShort: 'neutr.'
+
+    singular: 'ainsus'
+    singularShort: 'ains.'
+    plural: 'mitmus'
+    pluralShort: 'mitm.'
+
+    image: 'Pilt'
+
+community:
+    header: 'Kogukond'
+    headerLong: 'Kväärikogukond'
+
+terminology:
+    header: 'Terminid'
+    headerLong: 'Kvääriterminite sõnastik'
+    term: 'Termin'
+    original: 'Etümoloogia'
+    category: 'Kategooria'
+    images: 'Täiendavad pildid väljaspool lipukataloogi'
+    definition: 'Definitsioon'
+
+faq:
+    header: 'KKK'
+    headerLong: 'Korduma kippuvad küsimused'
+    questions:
+        nonbinary:
+            question: 'What is nonbinary?'
+            answer:
+                - >
+                    Gender is way more complicated than just a simple distinction male/female.
+                    Even from a purely biological standpoint we distinguish chromosomal sex,
+                    genetic sex, hormonal sex, phenotypic sex…
+                    They aren't necessarily congruent with each other, they don't have to be binary.
+                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(more info here)}.
+                    And when we get to the cultural aspect, “gender” is a social construct.
+                    Depending on time and location being “a woman” or “a man” can mean having radically different
+                    rights, duties, norms… In Europe men used to wear high heels and stockings,
+                    and native peoples of North America have been recognising a third gender for centuries
+                    {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}, etc. etc.
+                - >
+                    Nonbinary is an umbrella term describing the identity of people
+                    who don't fit the binary man/woman distinction.
+                    It includes for instance people who are
+                    {https://gender.wikia.org/wiki/Agender=agender},
+                    {https://gender.wikia.org/wiki/Gender_Fluid=gender fluid},
+                    {https://gender.wikia.org/wiki/Demigirl=demigirls},
+                    {https://gender.wikia.org/wiki/Demiboy=demiboys},
+                    and {https://gender.wikia.org/wiki/Non-binary=many many others}.
+                - >
+                    Nonbinary isn't necessarily something “between” masculinity and femininity. More like “beyond”.
+                    Nonbinary people don't have to be androgynous, don't have to use neutral pronouns, etc.
+                    It's about being free from gender roles, not about creating new ones.
+        why-respect:
+            question: 'Why should I respect some <em>strange</em> pronouns?'
+            answer:
+                - >
+                    Because addressing people in the way they want to be addressed is the basis of social relations.
+                    You wouldn't call Ashley “Samantha”, you wouldn't drop “sir”/“madam” when addressing your supervisor, etc.
+                    And there's people who don't want to be called either “{/he=he}” or “{/she=she}”.
+                    If you don't accept that, it only shows <em>you</em> in bad light.
+                - >
+                    “Strange pronouns” are just a matter of getting used to.
+        made-up:
+            question: 'Those pronouns are made up!'
+            answer:
+                - >
+                    Yes. Yes they are. And so is every single word in every language.
+                    Some words are just older than others.
+        how-to-know:
+            question: 'How do I know how to address someone?'
+            answer:
+                - >
+                    You can just ask! Yes, it might be a bit awkward, but the more we do it, the less awkward it gets.
+                    If we can ask somebody their name, why not their pronouns?
+                - >
+                    (Just please don't phrase it as “are you a boy or a girl?”.
+                    This question implies that there's just two correct answers,
+                    and it suggests unhealthy curiosity about someone's genitals.
+                    Instead, you could just ask “what are your pronouns?” or “how should I refer to you?”)
+                - >
+                    It's also important to normalise simply telling people your pronouns when you introduce yourself.
+                    “Hi, I'm Michæl, {/he=he/him}”. It's not hard – but for trans and nonbinary people it means so much!
+                    It's even easier done online: just put your pronouns (or a link to examples from our website) to your bio.
+                - >
+                    Remember also that many people might use a different name and a different set of pronouns depending on situation.
+                    They might not be out among friends or coworkers yet, but among friends be comfortable living their truth.
+                    Be mindful. You might for instance ask them “which pronouns should I use in front of your boss?”, etc.
+                - >
+                    Some people give multiple pronouns, eg. “{/he&she=he/she}” or “{/they&he=they/he}”.
+                    That means they like all of those forms. Usually, the first one is the preferred one.
+        who-uses-it:
+            question: 'Does anyone even use that?'
+            answer:
+                - >
+                    Yes! Millions of enbies all around the world.
+                    Every pronoun listed here has someone that actually uses it in everyday life.
+        authority:
+            question: 'Are those nonbinary pronouns approved by some kind of authority?'
+            answer:
+                - >
+                    Language is not some kind of god-given, ancient magic set in stone.
+                    It's just a tool that we use to communicate.
+                    When we change as a society, and when the world around us changes,
+                    we adjust the language we use to be able to better describe it.
+                    We're its users, so <em>we're the authority</em> on how we want to use it.
+                - >
+                    Dictionaries take their time to start including those changes,
+                    which doesn't make the change illegitimate in any way.
+                    But eventually the new forms, if used often enough, get included in dictionaries.
+                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, for example,
+                    accepts the use of {/they=singular “they”} as a nonbinary pronoun.
+                - >
+                    You can also read some {https://scholar.google.com/scholar?hl=en&q=neopronouns=academic papers}
+                    on neopronouns.
+        bio:
+            question: 'Why should I put my pronouns in bio on social media?'
+            answer:
+                - >
+                    If you're cis (= not trans) and you use “{/he=he}” or “{/she=she}” matching your gender,
+                    you might think that your pronouns are <em>obvious</em>.
+                    And yeah, maybe that's true – as long as your name is mentioned in the profile (and is traditionally male of female)
+                    or if you have your picture as avatar.
+                    Many people don't – so it's hard to guess how they want to be called.
+                - >
+                    But it's mostly about something more than that: your pronouns might be “obvious”,
+                    but there are people whose pronouns are not.
+                    They want to be addressed correctly, whether or not they “pass” as their gender,
+                    whether or not they have transitioned (or if they want to transition at all).
+                    Nonbinary people usually “don't look nonbinary”, we don't owe anyone androgyny.
+                - >
+                    Sharing our pronouns is very important for trans, nonbinary and gender nonconforming people.
+                    Alas, it also exposes and singles us out.
+                    But if cis people do the same, it means the world for us.
+                    It makes us feel more comfortable, safe and welcome
+                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(more reasons here).}
+        change:
+            question: 'Can I change my pronouns?'
+            answer:
+                - >
+                    Of course! Nobody is surprised when someone changes their views, style, hobbies…
+                    So why would it be strange that they discovered a part of their identity,
+                    stopped liking their name, discovered a label that fits them well, etc.?
+        get-used-to:
+            question: 'Is it strange that I can''t get used to <em>my own</em> new pronouns?'
+            answer:
+                - >
+                    Not at all! After many years of using pronouns congruent with one's gender assigned at birth
+                    it's easy to forget oneself when switching to different ones.
+                - >
+                    Pronouns ≠ gender.
+                    Your gender won't drastically change just because you got confused once when someone called you “them”.
+                    Don't worry. Experiment. See what fits you best.
+        preferred-pronouns:
+            question: 'Why shouldn''t I say “preferred pronouns”?'
+            answer:
+                - >
+                    Because this phrase suggests that someone's pronouns are just a whim.
+                    If someone just “prefers” to be called she, he won't <em>really</em> feel bad, if I call him a “he”, right?
+                    They look like a guy, after all, so it's gonna be easier for me!
+                - >
+                    No! It's our pronouns. Not our “preferred pronouns”. It's our names, not our “preferred names”.
+                    If you care about your trans and nonbinary friends and loved ones, then call them the right way.
+        gender-pronouns:
+            question: 'Why shouldn''t I say “gender pronouns”?'
+            answer:
+                - >
+                    Because gender ≠ pronouns. Pronouns are just grammar.
+                    Nonbinary folks can use binary pronouns, some lesbians use {/he=he/him} for cultural reasons, etc.
+                - >
+                    Simply say “pronouns”.
+        bigger-problems:
+            question: 'Aren''t there bigger problems to solve? Shouldn''t we focus on world hunger instead of some pronouns?'
+            answer:
+                - >
+                    The same issue might seem trivial for some while being very important to others.
+                    Imagine that almost every sentence you hear about yourself is grammatically built on a lie about your very identity.
+                    That even simple conversations make you dysphoric, no matter what they're about…
+                - >
+                    There are different kinds of problems in this world,
+                    but we shouldn't be comparing them as an excuse to dismiss those that we <em>don't really want to</em> solve.
+                    There's eight billion people on this planet – we can manage to work on multiple issues at once!
+                    Every person has different needs and different resources available.
+                - >
+                    Our collective doesn't have the resources to feed the world, to stop wars or global warming.
+                    What we do have, though, are the skills and energy to shape and promote a more inclusive language –
+                    so that's what we're doing, instead of giving up and doing nothing.
+                - >
+                    Respecting other people's pronouns and identity doesn't require much effort.
+                    Even if you're a person that's solving the biggest challenges that humanity is facing,
+                    you can easily manage to not be transphobic in the process.
+        flags:
+            question: 'Kas saaksite selle lipu lisada? Kas saaksite selle lipu eemaldada?'
+            answer:
+                - >
+                    Ei.
+                - >
+                    Lippude ja siltide nimekirja haldamine on meie meeskonnale üha aeganõudvam ülesanne.
+                    Samuti on keeruline trollide ja vandaalide välja filtreerimine kehtivatest, heausksetest identiteetidest.
+                    Me ei taha olla identiteedipolitsei. Samuti ei taha me kogu oma aega kulutada lippude haldamisele.
+                    Lõppude lõpuks on see projekt seotud keele ja asesõnadega, mitte lippudega. Need on lihtsalt boonuseks.
+                - >
+                    Me andsime endast parima, et valida nimekiri lippudest, mis on kõige populaarsemad ja meile teadaolevalt üldtunnustatud.
+                    Me ei kavatse seda nimekirja täiendada ega vähendada.
+                - >
+                    Oleme teadlikud, et mõned lipud ei pruugi mõnele meeldida (nt TERFide ajaloo tõttu,
+                    kes üritavad teatud terminit üle võtta ja transfoobseks muuta, mitmete segaste definitsioonide tõttu
+                    või isegi mõne müütilise tegelase eluaspektide tõttu). Me oleme ise kväär ja trans, me hoolime oma transsõpradest.
+                    Kahjuks on tõesti raske teha selliseid otsuseid, kui saame sõnumeid nii transinimestelt, kes paluvad lisada lipu,
+                    millega nad end tõsimeeli samastavad, kui ka teistelt transinimestelt, kes paluvad selle eemaldada, sest see kahjustab kuidagi transinimesi.
+                    Ei ole ju iga sildi ajalugu selge ning pole ka autoriteetset allikat, kust seda infot leida.
+                    Ja isegi kui kväärifoobid üritavad mõnda terminit haavavaks muuta, usume me kogukonna jõusse vihkavate terminite tagasivõitmiseks.
+                - >
+                    Kui sulle mõni lipp ei meeldi, lihtsalt ära kasuta seda.
+                    Kui su lipp on puudu, lihtsalt laadi see üles (vandalismi vältimiseks märgitakse see kui kasutaja-genereeritud).
+        custom-pronouns:
+            question: 'My pronouns aren''t listed'
+            answer:
+                - >
+                    There's a generator on the homepage, you can use it to create a link to any pronoun set you like.
+                - >
+                    You can also just list the five forms using slashes, eg. {/ze/zem/zir/zirs/zirself=ze/zem/zir/zirs/zirself}.
+                    Keep in mind that <strong>all five forms</strong> are required in that case, otherwise the app can only guess what exactly you mean.
+
+links:
+    header: 'Lingid'
+    headerLong: 'Täiendavad lingid'
+    recommended: 'Soovitame'
+    blog: 'Blogi'
+    mediaShort: 'Meedia'
+    media: 'Pronouns.page meedias'
+
+    social: 'Sotsiaalmeedia'
+
+    languageVersions: 'Teiste keelte versioonid'
+
+people: ~
+
+contact:
+    header: 'Kontakt'
+    authors: 'Veebilehe autorid'
+    groups:
+        calendar: 'Kväärikalendri bot'
+        shop: 'Fännikaup'
+    faq: >
+        Enne kirjutamist <strong>vaata üle meie </strong>{https://en.pronouns.page/faq=<strong>KKK</strong>} (inglise keeles) – võib-olla sinu küsimuse vastus on juba seal.
+    technical: >
+        Kas näed <strong>mõnda viga</strong> või on sul tehniline küsimus?
+        Palun kirjuta sõnumisse oma kasutajanimi ja <strong>nii palju detaile, kui võimalik</strong>
+        (mida veateade ütleb? kas oled telefonis või arvutis? millist brauserit kasutad?
+        kuidas saame viga taastekitada? kas sul on ka kuvatõmmis või ekraanisalvestus? jne)
+        Palun proovi ka lehte lõhkuvad <strong>laiendused keelata</strong>
+        (nt reklaamiblokeerijad, mis võivad tahtmatult eemaldada mitte-reklaame) ja vaata, kas see aitab.
+    hate: >
+        Soovid meile vihakirju saata?
+        Anna kohe alla, me trollidega ei suhtle.
+        Meil kulub sinu vaigistamiseks ja rämpspostist teatamiseks vähem aega, kui sul kulus selle kirjutamiseks.
+    language: >
+        Me oleme rahvusvaheline meeskond - inimesed, kes lõid konkreetse keeleversiooni
+        ei pruugi olla samad, kes sinu sõnumit loevad.
+        Seega võimalusel eelistame, et võtaksid meiega ühendust <strong>inglise või poola keeles</strong>.
+    team:
+        name: '„Neutraalse keelenõukogu” kollektiiv'
+        nameShort: 'Kollektiiv'
+        description: >
+            Me oleme kväär-kollektiiv, mis on pühendunud sooneutraalse ja mittebinaarse keele koostamisele, uurimisele, kujundamisele ja edendamisele.
+            Samuti toetame võrdõiguslikkuse ja sotsiaalse õigluse nimel tegutsemist.
+        extra: []
+        logo: 'Kollektiivi logo on kombinatsioon transsoolisuse sümbolist ja keelt sümboliseerivast jutumullist.'
+        members: 'Praegused liikmed'
+        member: 'Kollektiivi liige'
+        upcoming: 'Tulevased keeleversioonid'
+        join:
+            header: 'Liitu meiega!'
+            encouragement: >
+                Kas hoolid mittebinaarsest ja sooneutraalsest keelest?
+                Kas soovid aidata meie kollektiivi selle propageerimisel? Lahe!
+                Lisaabi on igati teretulnud!
+    contribute:
+        header: 'Panusta'
+        intro: >
+            Pronouns.page on vabatahtlike poolt loodud avaliku lähtekoodiga ühisprojekt.
+            Ka sina võid oma panuse lisada! Siin on mõned valdkonnad, kus oleksime tänulikud igasuguse abi eest.
+            Aktiivsed panustajad kutsutakse ka meie meeskonnaga liituma.
+        entries:
+            header: 'Lisa kirjeid'
+            description: >
+                Mõned veebilehe jaotised, s.h. sõnastik, omavad kirjete lisamise ja muutmise valikuid.
+                Kui näed, et midagi on puudu või valesti, võid julgelt sellele parandust pakkuda.
+        translations:
+            header: 'Lisa või paranda tõlkeid'
+            description: >
+                Tõlge on puudulik või vigane?
+                Klõpsa jaluses „Paku tõlkeid“ ja järgi juhiseid.
+        version:
+            header: 'Loo uus keeleversioon'
+            description: >
+                Uue keeleversiooni {https://en.pronouns.page/new-version=loomise juhised on saadaval siin}.
+                Enne alustamist palun {/contact=võta ühendust}, et koordineerida tööd teistega, kes võivad juba seda alustanud olla.
+        technical:
+            header: 'Esita <i>pull request</i>'
+            description: >
+                Tehnilisi ülesandeid hallatakse {https://gitlab.com/PronounsPage/PronounsPage/-/boards=sellel kanban-tahvlil}.
+                Lihtsalt vali „To Do“ veerust mõni määramata ülesanne, määra see endale ja hakka sellega tegelema.
+                Küsimuste korral küsi julgelt.
+            footer: 'Tehnilised tegevused'
+        design:
+            header: 'Disainisuunised ja -materjalid'
+
+support:
+    header: 'Toeta'
+    bankAccount: 'Pangaülekanne'
+
+user:
+    header: 'Konto'
+    headerLong: 'Sinu konto'
+    tokenExpired: 'Token on aegunud. Palun värskenda veebileht ning proovi uuesti.'
+    tooManyAttempts: 'Liiga palju katseid, kontole ligipääs on ajutiselt keelatud. Palun proovi hiljem uuesti.'
+    login:
+        help: 'Sisselogimiseks või konto loomiseks võid kasutada sotsiaalmeedia nuppe või sisestada allolevasse kasti oma e-posti aadress ning seejärel kinnitada meilile saadud kood.'
+        placeholder: 'E-post (või kasutajanimi, kui oled juba registreeritud)'
+        action: 'Logi sisse / registreeri'
+        emailSent: 'Saatsime su meilile <strong>%email%</strong> 6-kohalise koodi. Sisesta see siia. Kood kehtib vaid ühe korra ning tuleb sisestada 15 minuti jooksul.'
+        userNotFound: 'Kasutajat ei leitud.'
+        email:
+            subject: 'Sinu sisselogimiskood on {{code}}'
+            instruction: 'E-posti aadressi kinnitamiseks sisesta see ühekordselt kasutatav kood veebilehele:'
+            extra: 'Kui sa koodi ei soovinud, lihtsalt ignoreeri seda sõnumit.'
+        why: >
+            Registreerimine võimaldab sul kaarte hallata, {/@example=nagu see siin}.
+        passwordless: 'See veebileht ei salvesta ühtegi parooli. {https://avris.it/blog/passwords-are-passé=Lisateave}'
+        instancePlaceholder: 'Eksemplar'
+        domainPlaceholder: 'Domeen'
+        deprecated: 'Mittesoovitatav'
+        depreciationNotice: >
+            See ei ole töökindel autentimisteenuse pakkuja.
+            <a href="%link%" target="_blank" rel="noopener">Loe siit lisaks</a>.
+            Soovitame tungivalt mõne teise sisselogimismeetodi lisamist.
+    code:
+        action: 'Valideeri'
+        invalid: 'Sobimatu kood.'
+    account:
+        changeUsername:
+            header: 'Kasutajanimi'
+            action: 'Muuda kasutajanime'
+            invalid: 'Kasutajanimi peab olema 4-16 tähemärki pikk ning võib sisaldada vaid tähti, punkte, kriipse ja alakriipse.'
+            taken: 'See kasutajanimi on võetud.'
+            nonascii: >
+                Hoiatus: kui valid kasutajanime, millel on mitte-ASCII märgid,
+                viidatakse teatud kohtades sinu profiilile selliselt: “@%encoded%”.
+        changeEmail:
+            header: 'E-posti aadress'
+            action: 'Muuda e-posti'
+            invalid: 'Sobimatu e-posti aadress.'
+            taken: 'See aadress on võetud.'
+    accountSwitch:
+        add: 'Lisa konto'
+    logout: 'Logi välja @%username%'
+    avatar:
+        header: 'Avatar'
+        change: 'Muuda teenuses'
+        failed: 'Puuduva profiilipildi parandamiseks palun taasühenda sotsiaalmeedia.'
+    deleteAccount: 'Kustuta konto @%username%'
+    deleteAccountConfirm: 'Kas soovid kindlasti oma konto kustutada? Seda ei saa tagasi võtta!'
+    socialConnection:
+        header: 'Sisselogimismeetodid'
+        list: 'Sotsiaalmeedia ühendused'
+        connect: 'Ühenda'
+        refresh: 'Värskenda'
+        disconnect: 'Katkesta ühendus'
+        disconnectConfirm: 'Kas soovid kindlasti selle ühenduse katkestada? (Sa saad alati sisse logida, kasutades e-posti %email%)'
+    mfa:
+        header: 'Mitmetasemeline autentimine'
+        init: >
+            Skaneeri see QR-kood (või sisesta allolev tekstiline kood) oma TOTP-autentimise rakendusse, (nt {https://authy.com/=Authy})
+            seejärel sisesta siia seal genereeritud arv.
+        recovery:
+            header: 'Taastuskood'
+            save: >
+                Hoia neid taastuskoode turvalises kohas.
+                Neid saad kasutada mitmetasemelise autentimise vahelejätmiseks, kui kaotad oma autentimisseadme.
+            saved: 'OK, salvestasin kindlasse kohta!'
+            enter: 'Sisesta taastuskood'
+        cancel: 'Tühista sisselogimine'
+        enabled: 'Lubatud'
+        enable: 'Luba mitmetasemeline autentimine'
+        disable: 'Keela mitmetasemeline autentimine'
+        disableConfirm: 'Kas soovid kindlasti mitmetasemelise autentimise keelata?'
+    qr:
+        header: 'QR-kood'
+        download: 'Laadi QR-kood alla'
+    modMessage:
+        subject: 'Sõnum moderaatorilt'
+        intro: 'Tere! Üks meie moderaatoritest saatis sulle järgneva sõnumi:'
+        respond: 'Kui soovid vastata, vasta lihtsalt sellele kirjale.'
+    socialLookup: >
+        Luba minu profiili leidmist sotsiaalmeedia profiilide kaudu
+    socialLookupWhy: >
+        (see on kasulik integratsioonide, Discordi bottide, brauserilaienduste jms puhul)
+
+profile:
+    description: 'Kirjeldus'
+    names: 'Nimed'
+    pronouns: 'Asesõnad'
+    words: 'Sõnad'
+    wordsColumnHeader: 'Veeru päis'
+    birthday: 'Vanus'
+    birthdayInfo: 'Me ei avalikusta sinu sünnipäeva, ainult arvutatud vanust.'
+    timezone:
+        header: 'Ajatsoon'
+        placeholder: 'Vali oma ajatsoon'
+        info: >
+            Kui täidad selle välja, ütleb kaart inimestele, <strong>mis kell on sinu elukohas</strong>.
+            Valikuliselt võid ka avaldada oma ligikaudse asukoha.
+        detect: 'Tuvasta'
+        publishArea: 'Avalda kontinent oma kaardil'
+        publishLocation: 'Avalda ala oma kaardil'
+        time: 'Minu ajatsoonis on %weekday% kell %time%'
+        approximate: 'See on lihtsalt ligikaudne asukoht'
+        areas:
+            Africa: 'Aafrika'
+            America: 'Ameerika'
+            Antarctica: 'Antarktika'
+            Arctic: 'Arktika'
+            Asia: 'Aasia'
+            Atlantic: 'Atlandi ookean'
+            Australia: 'Austraalia'
+            Europe: 'Euroopa'
+            Indian: 'India ookean'
+            Pacific: 'Vaikne ookean'
+    flags: 'Lipud'
+    flagsInfo: 'Sikuta oma uhkuse lipud siia raami.'
+    flagsCustom: 'Laadi üles kohandatud lipud'
+    flagsCustomWarning: 'See lipp on kasutaja poolt üles laaditud. pronouns.page meeskond ei vastuta selle sisu eest.'
+    flagsAsterisk: 'See ei ole kväärilipp, kuid me lisasime siia inimeste jaoks, kes on kväärid mõnel teisel viisil (nt hetero-transinimesed).'
+    flagsCustomForm:
+        label: 'Sildi nimi'
+        description: '(valikuline) Sildi lühikirjeldus'
+        link: '(valikuline) Link rohkema info saamiseks'
+        alt: '(valikuline) Alternatiivtekst, mis kirjeldab lipu välimust (vt alt)'
+        altExample: 'Alternatiivteksti sõnastuse näide'
+    links: 'Lingid'
+    linksRecommended: 'Soovitame linkida'
+    verifiedLinks:
+        header: 'Kinnitatud lingid'
+    column: 'Veerg'
+    pronunciation:
+        ipa: 'Hääldus IPA-tähestikus'
+    opinions:
+        header: 'Legend/arvamused'
+        description: 'Kirjeldus…'
+        colours:
+            _: '(Fondi värv…)'
+            pink: 'Roosa'
+            red: 'Punane'
+            orange: 'Oranž'
+            green: 'Roheline'
+            blue: 'Sinine'
+            grey: 'Hall'
+            yellow: 'Kollane'
+            teal: 'Sinakasroheline'
+            purple: 'Lilla'
+            brown: 'Pruun'
+        styles:
+            _: '(Stiil…)'
+            bold-italics: 'Rasvane ja kursiivis'
+            bold: 'Rasvane'
+            italics: 'Kursiiv'
+            small: 'Väike'
+    expendableList:
+        more: '… ja veel %count% kirjet'
+        show: '(klõpsa kuvamiseks)'
+    header: 'Kaardid'
+    list: 'Sinu kaardid'
+    init: 'Loo kaart'
+    show: 'Kuva'
+    edit: 'Muuda'
+    delete: 'Kustuta'
+    deleteConfirm: 'Kas soovid kindlasti selle kaardi eemaldada?'
+    editor:
+        header: 'Kaardiredaktor'
+        save: 'Salvesta oma kaart'
+        defaults: 'Lähtesta vaikeväärtused'
+    opinion:
+        yes: 'Jah'
+        jokingly: 'Naljaga'
+        close: 'Ainult siis, kui oleme lähedased'
+        meh: 'Okei'
+        no: 'Ei'
+    bannerButton: 'Loo kaart'
+    card:
+        link: 'Kaardi pilt'
+        generate: 'Genereeri'
+        generating: 'Genereerimine töötab… See võib võtta paar minutit aega.'
+    empty: 'See isik ei ole ühtegi kaarti veel loonud.'
+    personal:
+        header: 'Isiklik'
+        description: 'Seda jaotist näed vaid sina'
+    language:
+        header: 'Keel'
+        description: '@%username% kaart on saadaval ka järgnevates keeltes'
+    circles:
+        header: 'Minu ringkond'
+        info: >
+            Siin saad sildistada <strong>endale lähedasi inimesi</strong> koos sõnadega, millega neile viitad
+            (nt „partner“ vs „tüdruksõber“ vs „poisssõber“).
+            Me ei ole sotsiaalmeedia, see <strong>ei ole sõbra- ega jälgijate nimekiri</strong>,
+            seega selle välja pikkus on üsna piiratud.
+            Pane tähele, et inimesed, keda siin mainid <strong>näevad seda</strong>
+            – ning võivad sind raporteerida kui ahistajat, kui otsustad midagi negatiivset nende kohta kirjutada.
+            Kui sinu ringkonna suhe on kahepoolne, märgitakse see linnukesega [s:shield-check].
+        relationship: 'Suhe (nt „partner“, „parim sõber“)'
+        mutual: 'See seos on kahepoolne'
+        yourMentions:
+            header: 'Sinu suhtlusringkonna mainimised'
+            description: >
+                Siin on nimekiri inimestest, kes on sind lisanud oma suhtlusringkonda.
+                Kui nad vastu lisad, kuvatakse linnuke [s:shield-check] teie mõlema kaartidel.
+        validation:
+            userNotFound: 'Sellist kasutajat ei eksisteeri'
+            required: 'Suhe on nõutud väli'
+        removeSelf:
+            action: 'Eemalda end'
+            confirm: 'Kas soovid kindlasti oma profiili @%username% ringkonnast eemaldada?'
+    sensitive:
+        header: 'Sisuhoiatus'
+        info: >
+            Teatud sisu võib olla meie {/terms=teenusetingimustes} lubatud,
+            kuid ei pruugi olla sobiv alaealistele, võib olla häiriv traumadega inimestele jne.
+            Palun austa inimesi, kes su kaarti külastavad, hoiatades neid varakult.
+            Sisuhoiatuse näideteks võib olla „alkoholi mainimine“, „seksuaalne vihje“, „kväärifoobse olukorra mainimine”…
+        display: 'Jätka kaardiga'
+        hide: 'Udusta kaart'
+        email:
+            subject: 'Sinu profiilile on rakendatud sisuhoiatus'
+            content: 'Moderaator on rakendanud järgnevad sisuhoiatused sinu kaardile:'
+        example: 'Vaata näitekaarti: @example'
+    share:
+        customise: 'Kohanda linki'
+        local: 'Lingi sellele keeleversioonile'
+        atAlternative: 'Kasuta /u/-tähistust'
+    backup:
+        header: 'Kaartide varundus'
+        headerShort: 'Kaartide varundus'
+        export:
+            action: 'Loo varundus'
+            success: 'Varundusfaili genereeritakse, allalaadimine algab varsti'
+        import:
+            action: 'Taasta varundusest'
+            success: 'Sinu varundus taastati edukalt! Kohe laaditakse leht uuesti.'
+        error:
+            signature: 'Kehtetu signatuur, faili terviklikkust ei saa kontrollida'
+    markdown:
+        enable: 'Luba oma kaardil Markdown-süntaks.'
+        features: 'Klõpsa toetatud Markdown-funktsioonide nägemiseks'
+        examples:
+            - 'mingi **rasvane** tekst'
+            - 'mingi _kaldkirjas_ tekst'
+            - 'mingi `koodifragment`'
+            - 'mingi ~~läbikriipsutatud~~ tekst'
+            - 'mingi ==esiletõstetud== tekst'
+            - 'mingi ^ülaindeks^'
+            - 'mingi ~alaindeks~'
+            - 'kasuta pööratud kaldkriipsu, et \_see süntaks\_ esialgsena kuvada'
+    calendar:
+        header: 'Kalender'
+        customEvents:
+            header: 'Kohandatud/isiklikud üritused'
+            name: 'Ürituse nimi (nt "alustasin HRT-ga")'
+            comment: 'Kommentaar (valikuline)'
+            validation:
+                missingName: 'Ürituse nimi on kohustuslik'
+                missingDate: 'Kuupäev on kohustuslik'
+                invalidDate: 'Antud kuupäev ei ole kehtiv'
+            disclaimer: 'See on kohandatud üritus, mille on lisanud kaardi omanik'
+        publicEvents:
+            header: 'Üritused kväärikalendrist'
+
+share: 'Jaga'
+
+crud:
+    approve: 'Kinnita'
+    hide: 'Peida'
+    remove: 'Eemalda'
+    removeConfirm: 'Kas soovid kindlasti selle kirje eemaldada?'
+    edit: 'Muuda'
+    add: 'Lisa'
+    filter: 'Otsi…'
+    filterLong: 'Otsi…'
+    search: 'Otsi…'
+    all: 'Kõik'
+    author: 'Lisas'
+    saved: 'Muudatused edukalt salvestatud!'
+    loginRequired: 'Kirjete esitamiseks {/account=logi sisse}'
+    copy: 'Kopeeri link'
+    download: 'Laadi alla %name%'
+    loadAll: 'Laadi kõik…'
+    validation:
+        invalidLink: 'Sobimatu URLi vorming'
+    alt: 'Alt. tekst'
+
+footer:
+    license: >
+        {https://gitlab.com/PronounsPage/PronounsPage=Lähtekood} ja sisu on {/license=OQL} litsentsi all.
+    using: >
+        Kasutame {https://www.gradientmagic.com/=gradientmagic.com} ning {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    links: 'Kontakt, sotsiaalmeedia'
+    legal: 'Legaalne'
+    financial: 'Finantside läbipaistvus'
+    technical: 'Tehniline'
+    version: 'Versioon:'
+    sibling: 'Sõberprojektid'
+    stats:
+        header: 'Statistika'
+        overall: 'kõigi keeleversioonide jaoks'
+        current: 'ainult selle versiooni jaoks'
+        keys:
+            users: 'Registreeritud kasutajaid'
+            cards: 'Kaarte'
+            visitors: 'Unikaalseid külastajaid'
+            pageviews: 'Lehekülastusi'
+            realTimeVisitors: 'Hetkel võrgus'
+            visitDuration: 'Keskmine külastuse kestus'
+            uptime: 'Aktiivaeg'
+            responseTime: 'Keskmine reageerimisaeg'
+        month: 'kuu'
+    source: 'Lähtekood'
+
+notFound:
+    message: 'Lehte ei leitud'
+    back: 'Pöördu kodulehele tagasi'
+
+authRequired:
+    message: 'Selle saidi nägemiseks pead sisse logima'
+    go: 'Mine sisselogimisvormile'
+
+confirm:
+    header: 'Kas oled kindel?'
+    yes: 'Jah, olen kindel'
+    no: 'Ei, tühista'
+    ok: 'OK'
+    save: 'Salvesta'
+    dismiss: 'Loobu'
+
+terms:
+    header: 'Teenusetingimused'
+    lastUpdate: 'Viimati uuendatud'
+    consent: 'Registreerides nõustud meie {/terms=teenusetingimustega}.'
+
+privacy:
+    header: 'Privaatsuspoliitika'
+
+admin:
+    header: 'Adminipaneel'
+
+table:
+    empty: 'Tühi…'
+    count: 'Arv'
+    sort: 'Sikuta sorteerimiseks'
+    scrollUp: 'Keri üles'
+    more: 'Kuva rohkem'
+
+api:
+    header: 'Avalik rakendusliides'
+    example: 'Näide'
+
+quotation:
+    start: '„'
+    end: '“'
+    colon: ':'
+
+localise:
+    shorter: 'Lisa juurde'
+    short: 'Keeleversioonide lisamine'
+    long: 'Soovid uut keeleversiooni lisada? Lahe! Palun loe'
+    longLink: 'neid juhiseid!'
+
+images:
+    upload:
+        instruction: 'Klõpsa siia või sikuta oma pildid siia'
+        instructionShort: 'Laadi üles'
+
+error:
+    generic: 'Midagi läks valesti, palun proovi uuesti…'
+    invalidImage: 'See fail ei tundu olevat korrektne. Veendu, et see on kehtiv pilt alla 10 MB.'
+
+captcha:
+    reason: 'Palun tõesta, et ei ole robot, vältimaks spammi ja DDoS-rünnakuid.'
+    invalid: 'Sobimatu CAPTCHA, palun proovi uuesti'
+
+mode:
+    light: 'Hele režiim'
+    automatic: 'Automaatne'
+    dark: 'Tume režiim'
+    accessibility: 'Juurdepääsetavuse sätted'
+    reducedColours: 'Vähendatud värvid'
+    reducedItems: 'Vähendatud üksuste arv'
+
+report:
+    action: 'Teata väärkasutusest'
+
+translationMode:
+    header: 'Tõlkerežiim'
+    action: 'Paku tõlkeid'
+    welcome: >
+        Kas tõlge on puudulik või olemasolev vajab parandust?
+        Tõlkerežiimi lülitamiseks vajuta sinist nuppu paremal allnurgas.
+        Selles režiimis saad sa klõpsata äärega piiritletud tekstil, et avada dialoogikast,
+        kus saad tõlget muuta ning seda inglise tekstiga võrrelda.
+        Kui valmis, ära unusta vajutada nuppu "Kinnita muudatused".
+    logIn: 'Tõlgete pakkumiseks pead olema sisse logitud'
+    changes: 'Muudatusi'
+    commit: 'Kinnita muudatused'
+    revert: 'Võta muudatused tagasi'
+    pause: 'Pausi tõlkerežiim'
+
+flags:
+    Abroromantic: 'Abroromantiline'
+    Abrosexual: 'Abroseksuaal'
+    Achillean: 'Achillean'
+    Alloromantic_Asexual: 'Alloromantiline aseksuaal'
+    Agender: 'Asooline'
+    Ambiamorous: 'Ambiamoorne'
+    Anarcha-Queer: 'Anarhist-kväär'
+    Androgyne: 'Androgüün'
+    Androsexual: 'Androseksuaal'
+    Aporagender: 'Aporasooline'
+    Archaeopronouns: 'Archaeo-asesõnad'
+    Aroace: 'Aromantiline aseksuaal'
+    Aromantic: 'Aromantiline'
+    Aromantic_Allosexual: 'Aromantiline alloseksuaal'
+    Asexual: 'Aseksuaal'
+    Autigender: 'Autisooline'
+    Bear: 'Karu'
+    Bicurious: 'Bi-uudishimulik'
+    Bigender: 'Bisooline'
+    Biromantic: 'Biromantiline'
+    Bisexual: 'Biseksuaal'
+    Butch: 'Butch'
+    Ceteroromantic: 'Tseteroromantiline'
+    Ceterosexual: 'Tseteroseksuaal'
+    Cis_Ally: 'Paiksooline liitlane'
+    Demiboy: 'Demipoiss'
+    Demigender: 'Demisooline'
+    Demigirl: 'Demitüdruk'
+    Demiromantic: 'Demiromantiline'
+    Demisexual: 'Demiseksuaal'
+    Diamoric: 'Diamorik'
+    Enbian: 'Enbian'
+    Fa*afafine: 'Fa''afafine'
+    Femme: 'Femme'
+    Gay: 'Gei'
+    Gender_Questioning: 'Sooliselt ebakindel'
+    Genderfae: 'Soo-fae'
+    Genderfaun: 'Soo-faun'
+    Genderfluid: 'Ujuva sooga'
+    Genderflux: 'Kõikuva sooga'
+    Genderqueer: 'Soo-kväär'
+    Greyasexual: 'Hall-aseksuaal'
+    Greyaromantic: 'Hall-aromantiline'
+    Gynesexual: 'Güneseksuaal'
+    Heteroflexible: 'Heteropaindlik'
+    Heteroromantic: 'Heteroromantiline'
+    Heterosexual: 'Heteroseksuaal'
+    Hijra: 'Hijra'
+    Homoflexible: 'Homopaindlik'
+    Homoromantic: 'Homoromantiline'
+    Intersex: 'Intersooline'
+    LGBTQ: 'LGBTQ'
+    Leather_Pride: 'Nahk-uhkus'
+    Lesbian: 'Lesbi'
+    Lesbiromantic: 'Lesbiromantiline'
+    Maverique: 'Maverique'
+    Monoamorous: 'Monoamoorne'
+    Monogamous: 'Monogaamne'
+    Muxe: 'Muxe'
+    Nebularomantic: 'Nebularomantiline'
+    Neopronouns: 'Neo-asesõnad'
+    Neutrois: 'Neutrois'
+    Nonbinary: 'Mittebinaarne'
+    Omnisexual: 'Omniseksuaal'
+    Omniromantic: 'Omniromantiline'
+    Oriented_Aroace: 'Orienteeritud aromantiline aseksuaal'
+    Pangender: 'Pansooline'
+    Panromantic: 'Panromantiline'
+    Pansexual: 'Panseksuaal'
+    Polyamorous: 'Polüamoorne'
+    Polyromantic: 'Polüromantiline'
+    Polysexual: 'Polüseksuaal'
+    Pomoromantic: 'Pomoromantiline'
+    Pomosexual: 'Pomoseksuaal'
+    Progress_Pride: 'Progress-uhkus'
+    Queer: 'Kväär'
+    Queerian: 'Kväärian'
+    Queerplatonic: 'Kväär-platooniline'
+    Quoiromantic: 'Quoiromantiline'
+    Sapphic: 'Saphiline'
+    Sexuality_Questioning: 'Seksuaalselt ebakindel'
+    Straight_Ally: 'Hetero liitlane'
+    Toric: 'Torik'
+    Transfeminine: 'Transnaiselik'
+    Transgender: 'Transsooline'
+    Transmasculine: 'Transmehelik'
+    Transneutral: 'Transneutraalne'
+    Trigender: 'Trisooline'
+    Trixic: 'Triksik'
+    Two_Spirit: 'Kahevaimuline'
+    Xenogender: 'Ksenosooline'
+
+calendar:
+    header: 'Kalender'
+    headerLong: 'Kväär-kalender'
+    date: '%date% %year%'
+    months:
+        1: 'Jaanuar'
+        2: 'Veebruar'
+        3: 'Märts'
+        4: 'Aprill'
+        5: 'Mai'
+        6: 'Juuni'
+        7: 'Juuli'
+        8: 'August'
+        9: 'September'
+        10: 'Oktoober'
+        11: 'November'
+        12: 'Detsember'
+    dates:
+        1: '%day%. jaanuar'
+        2: '%day%. veebruar'
+        3: '%day%. märts'
+        4: '%day%. aprill'
+        5: '%day%. mai'
+        6: '%day%. juuni'
+        7: '%day%. juuli'
+        8: '%day%. august'
+        9: '%day%. september'
+        10: '%day%. oktoober'
+        11: '%day%. november'
+        12: '%day%. detsember'
+    celebrating_custom: 'tähistatakse'
+    celebrating_day: 'tähistatakse'
+    celebrating_week: 'tähistatakse'
+    celebrating_month: 'tähistatakse'
+    link: 'Link'

@@ -1,0 +1,781 @@
+locale: 'de'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun_n'
+        - 'pronoun_d'
+        - 'pronoun_a'
+        - 'pronoun_g'
+        - 'possessive_determiner_f_n'
+        - 'possessive_determiner_f_d'
+        - 'possessive_determiner_f_a'
+        - 'possessive_determiner_f_g'
+        - 'possessive_determiner_m_n'
+        - 'possessive_determiner_m_d'
+        - 'possessive_determiner_m_a'
+        - 'possessive_determiner_m_g'
+        - 'possessive_determiner_n_n'
+        - 'possessive_determiner_n_d'
+        - 'possessive_determiner_n_a'
+        - 'possessive_determiner_n_g'
+        - 'possessive_determiner_x_n'
+        - 'possessive_determiner_x_d'
+        - 'possessive_determiner_x_a'
+        - 'possessive_determiner_x_g'
+        - 'possessive_determiner_pl_n'
+        - 'possessive_determiner_pl_d'
+        - 'possessive_determiner_pl_a'
+        - 'possessive_determiner_pl_g'
+        - 'possessive_pronoun_f_n'
+        - 'possessive_pronoun_f_d'
+        - 'possessive_pronoun_f_a'
+        - 'possessive_pronoun_f_g'
+        - 'possessive_pronoun_m_n'
+        - 'possessive_pronoun_m_d'
+        - 'possessive_pronoun_m_a'
+        - 'possessive_pronoun_m_g'
+        - 'possessive_pronoun_n_n'
+        - 'possessive_pronoun_n_d'
+        - 'possessive_pronoun_n_a'
+        - 'possessive_pronoun_n_g'
+        - 'possessive_pronoun_x_n'
+        - 'possessive_pronoun_x_d'
+        - 'possessive_pronoun_x_a'
+        - 'possessive_pronoun_x_g'
+        - 'possessive_pronoun_pl_n'
+        - 'possessive_pronoun_pl_d'
+        - 'possessive_pronoun_pl_a'
+        - 'possessive_pronoun_pl_g'
+        - 'relative_n'
+        - 'relative_d'
+        - 'relative_a'
+        - 'relative_g'
+        - 'demonstrative_n'
+        - 'demonstrative_d'
+        - 'demonstrative_a'
+        - 'demonstrative_g'
+        - 'pronoun_equal'
+        - 'possessive_pronoun_substantivized'
+        - 'adverb_because'
+        - 'adverb_back_then'
+        - 'adverb_by'
+        - 'adjective_back_then'
+    grammarTables:
+        simple:
+            -
+                columnHeader:
+                    -
+                        name: 'Nominativ'
+                        short: 'N'
+                    -
+                        name: 'Possessiv'
+                        short: 'P'
+                    -
+                        name: 'Dativ'
+                        short: 'D'
+                    -
+                        name: 'Akkusativ'
+                        short: 'A'
+                sections:
+                    -
+                        variants:
+                            -
+                                cells:
+                                    - 'pronoun_n'
+                                    -
+                                        morpheme: 'possessive_determiner_m_n'
+                                        highlightsMorphemes:
+                                            - 'possessive_determiner_f_n'
+                                            - 'possessive_determiner_f_d'
+                                            - 'possessive_determiner_f_a'
+                                            - 'possessive_determiner_f_g'
+                                            - 'possessive_determiner_m_n'
+                                            - 'possessive_determiner_m_d'
+                                            - 'possessive_determiner_m_a'
+                                            - 'possessive_determiner_m_g'
+                                            - 'possessive_determiner_n_n'
+                                            - 'possessive_determiner_n_d'
+                                            - 'possessive_determiner_n_a'
+                                            - 'possessive_determiner_n_g'
+                                            - 'possessive_determiner_x_n'
+                                            - 'possessive_determiner_x_d'
+                                            - 'possessive_determiner_x_a'
+                                            - 'possessive_determiner_x_g'
+                                            - 'possessive_determiner_pl_n'
+                                            - 'possessive_determiner_pl_d'
+                                            - 'possessive_determiner_pl_a'
+                                            - 'possessive_determiner_pl_g'
+                                            - 'possessive_pronoun_f_n'
+                                            - 'possessive_pronoun_f_d'
+                                            - 'possessive_pronoun_f_a'
+                                            - 'possessive_pronoun_f_g'
+                                            - 'possessive_pronoun_m_n'
+                                            - 'possessive_pronoun_m_d'
+                                            - 'possessive_pronoun_m_a'
+                                            - 'possessive_pronoun_m_g'
+                                            - 'possessive_pronoun_n_n'
+                                            - 'possessive_pronoun_n_d'
+                                            - 'possessive_pronoun_n_a'
+                                            - 'possessive_pronoun_n_g'
+                                            - 'possessive_pronoun_x_n'
+                                            - 'possessive_pronoun_x_d'
+                                            - 'possessive_pronoun_x_a'
+                                            - 'possessive_pronoun_x_g'
+                                            - 'possessive_pronoun_pl_n'
+                                            - 'possessive_pronoun_pl_d'
+                                            - 'possessive_pronoun_pl_a'
+                                            - 'possessive_pronoun_pl_g'
+                                    - 'pronoun_d'
+                                    - 'pronoun_a'
+        comprehensive:
+            -
+                columnHeader:
+                    -
+                        name: 'Nominativ'
+                        short: 'N'
+                    -
+                        name: 'Genitiv'
+                        short: 'G'
+                    -
+                        name: 'Dativ'
+                        short: 'D'
+                    -
+                        name: 'Akkusativ'
+                        short: 'A'
+                sections:
+                    -
+                        header:
+                            name: 'Personalpronomen'
+                            short: 'Personalp.'
+                        variants:
+                            base: 'pronoun'
+                            type: 'case'
+                    -
+                        header:
+                            name: 'Possessivartikel'
+                            short: 'Possessivart.'
+                        variants:
+                            base: 'possessive_determiner'
+                            type: 'declension-with-case'
+                    -
+                        header:
+                            name: 'Possessivpronomen'
+                            short: 'Possessivp.'
+                        variants:
+                            base: 'possessive_pronoun'
+                            type: 'declension-with-case'
+                    -
+                        header:
+                            name: 'Relativpronomen'
+                            short: 'Relativp.'
+                        variants:
+                            base: 'relative'
+                            type: 'case'
+                    -
+                        header:
+                            name: 'Demonstrativpronomen'
+                            short: 'Demonstrativp.'
+                        variants:
+                            base: 'demonstrative'
+                            type: 'case'
+            -
+                columnHeader:
+                    -
+                        name: ''
+                        short: ''
+                sections:
+                    -
+                        header:
+                            name: 'weitere Pronomen'
+                            short: 'weitere P.'
+                        variants:
+                            -
+                                name: 'gleicher Art'
+                                cells:
+                                    - 'pronoun_equal'
+                            -
+                                name: 'zugehörig'
+                                cells:
+                                    - 'possessive_pronoun_substantivized'
+                    -
+                        header:
+                            name: 'Adverbien'
+                            short: 'Adverb.'
+                        variants:
+                            -
+                                name: 'wegen'
+                                cells:
+                                    - 'adverb_because'
+                            -
+                                name: 'damals'
+                                cells:
+                                    - 'adverb_back_then'
+                            -
+                                name: 'von'
+                                cells:
+                                    - 'adverb_by'
+                    -
+                        header:
+                            name: 'spezifische Adjektive'
+                            short: 'spez. Adj.'
+                        variants:
+                            -
+                                cells:
+                                    - 'adjective_back_then'
+    route: 'pronomen'
+    any: 'beliebige'
+    comprehensive: 'erweitert'
+    plurals: true
+    honorifics: false
+    exampleCategories:
+        -
+            name: 'Personalpronomen im Nominativ'
+            morphemes: ['pronoun_n']
+        -
+            name: 'Possessiv'
+            morphemes:
+                - 'possessive_determiner_f_n'
+                - 'possessive_determiner_f_g'
+                - 'possessive_determiner_f_a'
+                - 'possessive_determiner_f_d'
+                - 'possessive_determiner_m_n'
+                - 'possessive_determiner_m_g'
+                - 'possessive_determiner_m_a'
+                - 'possessive_determiner_m_d'
+                - 'possessive_determiner_n_n'
+                - 'possessive_determiner_n_g'
+                - 'possessive_determiner_n_a'
+                - 'possessive_determiner_n_d'
+                - 'possessive_determiner_x_n'
+                - 'possessive_determiner_x_g'
+                - 'possessive_determiner_x_a'
+                - 'possessive_determiner_x_d'
+                - 'possessive_determiner_pl_n'
+                - 'possessive_determiner_pl_g'
+                - 'possessive_determiner_pl_a'
+                - 'possessive_determiner_pl_d'
+                - 'possessive_pronoun_f_n'
+                - 'possessive_pronoun_f_g'
+                - 'possessive_pronoun_f_a'
+                - 'possessive_pronoun_f_d'
+                - 'possessive_pronoun_m_n'
+                - 'possessive_pronoun_m_g'
+                - 'possessive_pronoun_m_a'
+                - 'possessive_pronoun_m_d'
+                - 'possessive_pronoun_n_n'
+                - 'possessive_pronoun_n_g'
+                - 'possessive_pronoun_n_a'
+                - 'possessive_pronoun_n_d'
+                - 'possessive_pronoun_x_n'
+                - 'possessive_pronoun_x_g'
+                - 'possessive_pronoun_x_a'
+                - 'possessive_pronoun_x_d'
+                - 'possessive_pronoun_pl_n'
+                - 'possessive_pronoun_pl_g'
+                - 'possessive_pronoun_pl_a'
+                - 'possessive_pronoun_pl_d'
+        -
+            name: 'Personalpronomen im Dativ'
+            morphemes: ['pronoun_d']
+        -
+            name: 'Personalpronomen im Akkusativ'
+            morphemes: ['pronoun_a']
+        -
+            name: 'Personalpronomen im Genitiv'
+            morphemes: ['pronoun_g']
+            comprehensive: true
+        -
+            name: 'Relativpronomen'
+            morphemes: ['relative_n', 'relative_g', 'relative_d', 'relative_a']
+            comprehensive: true
+        -
+            name: 'Demonstrativpronomen'
+            morphemes: ['demonstrative_n', 'demonstrative_g', 'demonstrative_d', 'demonstrative_a']
+            comprehensive: true
+        -
+            name: 'weitere Pronomen und Adjektive'
+            morphemes: ['pronoun_equal', 'possessive_pronoun_substantivized', 'adjective_back_then']
+            comprehensive: true
+        -
+            name: 'Adverbien'
+            morphemes: ['adverb_because', 'adverb_back_then', 'adverb_by']
+            comprehensive: true
+    generator:
+        enabled: true
+        startPronoun: 'er'
+        slashes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a']
+    multiple:
+        name: 'Austauschbare Pronomen'
+        description: 'Einige nichtbinäre Menschen nutzen mehr als eine Form von Pronomen und sind damit einverstanden, mit irgendwelchen dieser Pronomen angesprochen zu werden.'
+        examples: ['er&sie', 'er&dey', 'sie&xier']
+    null:
+        routes: ['name', 'initialen', 'keine-pronomen', 'vermeiden']
+        morphemes:
+            pronoun_n: '#'
+            pronoun_d: '#'
+            pronoun_a: '#'
+            pronoun_g: '#'
+            possessive_determiner_f_n: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_f_g: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_f_a: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_f_d: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_m_n: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_m_g: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_m_a: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_m_d: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_n_n: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_n_g: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_n_a: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_n_d: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_x_n: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_x_g: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_x_a: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_x_d: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_pl_n: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_pl_g: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_pl_a: '#/[sxzß]$/i#’|#s'
+            possessive_determiner_pl_d: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_f_n: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_f_g: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_f_a: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_f_d: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_m_n: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_m_g: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_m_a: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_m_d: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_n_n: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_n_g: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_n_a: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_n_d: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_x_n: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_x_g: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_x_a: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_x_d: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_pl_n: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_pl_g: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_pl_a: '#/[sxzß]$/i#’|#s'
+            possessive_pronoun_pl_d: '#/[sxzß]$/i#’|#s'
+            adverb_because: 'wegen #'
+        examples: [':Andrea', ':A', ':S']
+        ideas:
+            -
+                header: 'Name oder Initialen anstelle von Pronomen'
+                normative: true
+                examples:
+                    - ['Ich habe gestern mit ihm gesprochen', 'Ich habe gestern mit {/:Sky=Sky} gesprochen']
+                    - ['Sie ist sehr hübsch', '{/:Soph=Soph} ist sehr hübsch']
+                    - ['Ihre Abschlussfeier beginnt bald', '{/:K=K}s Abschlussfeier beginnt bald']
+            -
+                header: 'Passive Formulierung'
+                normative: true
+                examples:
+                    - ['Er hat das Telefon abgehoben', 'Das Telefon wurde abgehoben']
+                    - ['Nemo kümmert sich sehr gut um ihre Katze', 'Um Nemos Katze wird sich sehr gut gekümmert']
+            -
+                header: 'Umformulieren'
+                normative: true
+                examples:
+                    - ['Lior hat alles durch seine eigene Anstrengung geschafft', 'Lior hat alles alleine geschafft']
+                    - ['Gael spricht während er schläft', 'Gael spricht im Schlaf']
+            -
+                header: 'Pronomen ersetzen durch ein generisches Nomen'
+                normative: true
+                examples:
+                    - ['Sie hat das Flugzeug sicher gelandet', 'Der Mensch im Cockpit hat das Flugzeug sicher gelandet']
+                    - ['Das ist Lea, sie malt gerne', 'Das ist Lea. Meine Bekanntschaft malt gerne']
+                    - ['Sie argumentiert, dass…', 'Die Person, welche die Diskussion begonnen hat, argumentiert, dass…']
+            -
+                header: 'Pronomen weglassen'
+                normative: true
+                examples:
+                    - ['Hast du für Tex ihr Geschenk gekauft?', 'Hast du für Tex ein Geschenk gekauft?']
+                    -
+                        - 'Ja, ich habe es für sie gekauft. Ich werde ihr es morgen übergeben.'
+                        - 'Ja, ich habe es gekauft. Ich werde es morgen übergeben.'
+                    - ['Morgen erhält Jamie sein Zeugnis.', 'Morgen erhält Jamie das Zeugnis.']
+    emoji:
+        description: 'Emojipronomen'
+        history: >
+            Emoji als Pronomen sind für die schriftliche Kommunikation im Internet vorgesehen
+            und werden nicht ausgesprochen.
+        morphemes:
+            pronoun_n: '#'
+            pronoun_d: '#'
+            pronoun_a: '#'
+            pronoun_g: '#'
+            possessive_determiner_f_n: '#s'
+            possessive_determiner_f_g: '#s'
+            possessive_determiner_f_a: '#s'
+            possessive_determiner_f_d: '#s'
+            possessive_determiner_m_n: '#s'
+            possessive_determiner_m_g: '#s'
+            possessive_determiner_m_a: '#s'
+            possessive_determiner_m_d: '#s'
+            possessive_determiner_n_n: '#s'
+            possessive_determiner_n_g: '#s'
+            possessive_determiner_n_a: '#s'
+            possessive_determiner_n_d: '#s'
+            possessive_determiner_x_n: '#s'
+            possessive_determiner_x_g: '#s'
+            possessive_determiner_x_a: '#s'
+            possessive_determiner_x_d: '#s'
+            possessive_determiner_pl_n: '#s'
+            possessive_determiner_pl_g: '#s'
+            possessive_determiner_pl_a: '#s'
+            possessive_determiner_pl_d: '#s'
+            possessive_pronoun_f_n: '#s'
+            possessive_pronoun_f_g: '#s'
+            possessive_pronoun_f_a: '#s'
+            possessive_pronoun_f_d: '#s'
+            possessive_pronoun_m_n: '#s'
+            possessive_pronoun_m_g: '#s'
+            possessive_pronoun_m_a: '#s'
+            possessive_pronoun_m_d: '#s'
+            possessive_pronoun_n_n: '#s'
+            possessive_pronoun_n_g: '#s'
+            possessive_pronoun_n_a: '#s'
+            possessive_pronoun_n_d: '#s'
+            possessive_pronoun_x_n: '#s'
+            possessive_pronoun_x_g: '#s'
+            possessive_pronoun_x_a: '#s'
+            possessive_pronoun_x_d: '#s'
+            possessive_pronoun_pl_n: '#s'
+            possessive_pronoun_pl_g: '#s'
+            possessive_pronoun_pl_a: '#s'
+            possessive_pronoun_pl_d: '#s'
+            pronoun_equal: '#gleichen'
+            adverb_because: '#wegen'
+            adverb_back_then: '#zeit'
+            adverb_by: '#seits'
+        examples: ['💫', '🧡', '🦄']
+    mirror:
+        route: 'spiegelpronomen'
+        name: 'Spiegelpronomen / Mirror Pronouns'
+        description: >
+            Eine Person, die Spiegelpronomen verwendet, möchte mit den gleichen Pronomen angesprochen werden,
+            wie die Person, die gerade spricht.
+            Siehe {https://queer-lexikon.net/2023/03/14/kummerkastenantwort-3-378-wie-funktionieren-mirror-pronouns/=
+            <em>Wie funktionieren mirror pronouns?</em> im Queer Lexikon}
+        example:
+            - 'Person A benutzt Spiegelpronomen.'
+            - >
+                Person B benutzt {/er=er/ihm}, wenn er über Person A spricht,
+                benutzt er „er/ihm“ um über ihn zu sprechen.
+            - >
+                Person C benutzt {/dey=dey/denen} und {/en/em=en/em}, wenn dey über Person A spricht,
+                benutzt en entweder „dey/denen“ oder „en/em“.
+            - >
+                Person D benutzt keine Pronomen, wenn Person D über Person A spricht,
+                wird der Name von Person A verwendet oder die Sätze so umformuliert,
+                dass keine geschlechtsspezifischen Pronomen auftreten.
+    ask:
+        routes: ['nachfragen', 'frage-mich']
+    others: 'Andere Pronomen'
+    sentence:
+        subdomains: ['meine', 'unsere']
+        prefixes: ['/sind']
+        examples:
+            - 'meine.pronomen.net/sind/xier/xiem'
+            - 'meine.pronomen.net/sind/dej&sie'
+            - 'unsere.pronomen.net/sind/sie/:plural'
+
+pronunciation:
+    enabled: true
+    voices:
+        DE:
+            language: 'de-DE'
+            voice: 'Vicki'
+            engine: 'standard'
+
+sources:
+    enabled: true
+    route: 'quellen'
+    submit: true
+    mergePronouns:
+        dey/denen/dem: 'dey'
+        dey/denen/demm: 'dey'
+    extraTypes: ['name', 'initialen', 'keine-pronomen', 'vermeiden']
+
+nouns:
+    enabled: true
+    route: 'substantive' # worterbuch
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories:
+        -
+            key: 'bezeichnung'
+            text: 'Bezeichnung'
+            icon: 'user'
+        -
+            key: 'beziehung'
+            text: 'Beziehung'
+            icon: 'user-friends'
+        -
+            key: 'tätigkeit'
+            text: 'Tätigkeit'
+            icon: 'suitcase'
+        -
+            key: 'nationalität'
+            text: 'Nationalität'
+            icon: 'passport'
+        -
+            key: 'adjektiv'
+            text: 'Adjektiv'
+            icon: 'stream'
+        -
+            key: 'grammatik'
+            text: 'Grammatik'
+            icon: 'spell-check'
+    declension:
+        enabled: true
+    submit: true
+    templates:
+        enabled: true
+        filter: true
+    conventions:
+        enabled: true
+
+community:
+    route: 'kalender'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'sexuelle Orientierung'
+            text: 'sexuelle Orientierung'
+        -
+            key: 'romantische Orientierung'
+            text: 'romantische Orientierung'
+        -
+            key: 'tertiäre Orientierung'
+            text: 'tertiäre Orientierung'
+        -
+            key: 'Geschlecht'
+            text: 'Geschlecht'
+        -
+            key: 'Geschlechtsausdruck'
+            text: 'Geschlechtsausdruck'
+        -
+            key: 'Beziehungsmodell'
+            text: 'Beziehungsmodell'
+        -
+            key: 'Sprache'
+            text: 'Sprache'
+        -
+            key: 'Anziehung'
+            text: 'Anziehung'
+        -
+            key: 'Politik'
+            text: 'Politik'
+        -
+            key: 'Vorurteil'
+            text: 'Vorurteil'
+    route: 'terminologie'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'faq'
+
+links:
+    enabled: true
+    route: 'links'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'users'
+            url: 'https://geschlechtsneutral.net/'
+            headline: 'Verein für geschlechtsneutrales Deutsch'
+        -
+            icon: 'lightbulb-on'
+            url: 'https://www.annaheger.de/pronomen/'
+            headline: 'Pronomen ohne Geschlecht – Illi Anna Heger'
+        -
+            icon: 'atlas'
+            url: 'https://geschlechtsneutralesdeutsch.com'
+            headline: 'Das NoNa-System'
+            extra: ' – geschlechtsneutrale deutsche Grammatik'
+        -
+            lang: ['en']
+            icon: 'atlas'
+            url: 'https://nonbinary.wiki/wiki/Gender_neutral_language_in_German'
+            headline: 'Nonbinary.wiki: Gender neutral language in German'
+        -
+            icon: 'atlas'
+            url: 'https://nibi.space/pronomen'
+            headline: 'Nichtbinär-Wiki: Pronomen'
+        -
+            icon: 'newspaper'
+            url: 'https://www.luebeck.de/de/presse/pressemeldungen/view/134698'
+            headline: 'Lübeck führt einheitliche geschlechtergerechte Sprache ein'
+        -
+            icon: 'atlas'
+            url: 'https://geschicktgendern.de/schreibweisen/'
+            headline: 'Vor- und Nachteile Gängiger Schreibweisen'
+            extra: ' – GeschicktGendern.de'
+        -
+            icon: 'atlas'
+            url: 'https://www.genderleicht.de/'
+            headline: 'Genderleicht & Bildermächtig'
+        -
+            icon: 'file-alt'
+            url: 'https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik'
+            headline: 'Überlegungen zu einer genderneutralen deutschen Grammatik'
+        -
+            icon: 'users'
+            url: 'https://dgti.org/'
+            headline: 'Deutsche Gesellschaft für Trans*- und Inter*geschlechtlichkeit e.V. (dgti)'
+        -
+            icon: 'id-card'
+            url: 'https://dgti.org/2021/09/05/der-ergaenzungsausweis-der-dgti-e-v/'
+            headline: 'Der Ergänzungsausweis der dgti e.V.'
+        -
+            icon: 'users'
+            url: 'https://www.facebook.com/minas.offiziell'
+            headline: 'MinaS – Verein für Menschen im nichtbinären und agender Spektrum'
+        -
+            lang: ['en']
+            icon: 'play-circle'
+            url: 'https://youtu.be/8eIm8lUsdUY'
+            headline: 'Gendersternchen – This Asterisk Is Shaping German Politics'
+    academic:
+        generic:
+            name: ~
+            entries:
+                -
+                    icon: 'book'
+                    headline: 'Genderlinguistik: eine Einführung in Sprache, Gespräch und Geschlecht'
+                    extra: >
+                        – Helga Kotthoff, Damaris Nübling, Claudia Schmidt (2018). Narr Francke Attempto.
+                        ISBN: 978-3-8233-6913-4
+                -
+                    icon: 'book'
+                    headline: >
+                        Wie schreibe ich divers? Wie spreche ich gendergerecht?
+                        ein Praxis-Handbuch zu Gender und Sprache
+                    extra: >
+                        – Lann Hornscheidt, Ja’n Sammla (2021). w_orten & meer.
+                        ISBN: 978-3-945644-21-8
+                -
+                    icon: 'book'
+                    headline: >
+                        Genus und Geschlecht:
+                        zum Zusammenhang von grammatischer, biologischer und sozialer Kategorisierung
+                    extra: >
+                        – Damaris Nübling (2020). Akademie der Wissenschaften und der Literatur, Mainz.
+                        ISBN: 978-3-515-12679-3
+    mediaGuests: []
+    mediaMentions: []
+    recommended:
+        -
+            icon: 'cogs'
+            url: 'https://www.all-txt.de/'
+            headline: 'all-txt'
+            extra: ' – Ein Texteditor, der nicht nur Texte korrigiert, sondern auch Textbeispiele für gender-neutrale Sprache im Deutschen liefert.'
+    blog: false
+
+contact:
+    enabled: true
+    route: 'kontakt'
+    team:
+        enabled: true
+        route: 'kollektiv'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'account'
+    termsRoute: 'bedingungen'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'Substantive'
+            values:
+                - 'Weibliche Formen'
+                - 'Männliche Formen'
+                - 'Y-Formen'
+                - 'I-Formen'
+                - 'Inklusivum'
+                - 'Indefinitivum'
+                - 'ens-Formen'
+                - 'ex-Formen'
+                - 'Ojum'
+                - 'Person-Formen'
+                - 'Doppelpunkt-Formen'
+                - 'Unterstrich-Formen'
+                - 'Sternchen-Formen'
+                - 'Großbuchstabe-Formen'
+        -
+            header: 'Anrede'
+            values:
+                - '[ohne Anrede]'
+                - 'Herr'
+                - 'Frau'
+                - 'Fräulein'
+                - 'Dame'
+                - 'Ind.'
+                - 'Bruder'
+                - 'Schwester'
+                - 'Geschwisterchen'
+                - 'Mann'
+                - 'Frau'
+                - 'Person'
+        -
+            header: 'Komplimente'
+            values:
+                - 'schön'
+                - 'süß'
+                - 'sexy'
+                - 'hübsch'
+                - 'attraktiv'
+        -
+            header: 'Beziehungsbezeichnungen'
+            values:
+                - 'Freund'
+                - 'Freundin'
+                - 'Liebling'
+                - 'Schatz'
+                - 'Geliebte/r'
+                - 'Liebschaft'
+                - 'Süße/r'
+                - 'Partner/in'
+    flags:
+        defaultPronoun: 'er'
+
+calendar:
+    enabled: true
+    route: 'kalender'
+
+census:
+    enabled: false
+
+redirects:
+    - { from: '^/substantive/terminologie', to: '/terminologie' }
+    - { from: '^/deklinationsmuster', to: '/substantive' }

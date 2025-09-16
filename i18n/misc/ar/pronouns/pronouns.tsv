@@ -1,0 +1,5 @@
+key	description	normative	subject	absent_possesive	direct	direct_verb	direct_possessive	absent	verb_start	present	past	future	order	noun_end	plural	pluralHonorific	pronounceable	history
+هو,هو/له,هو/له/أنتَ	"المعياري ""هو/له"""	TRUE	هو	له	أنتَ	تَ	كَ	ه	ي						FALSE	FALSE	TRUE	
+هي,هي/لها,هي/لها/أنتِ	"المعياري ""هي/لها"""	TRUE	هي	لها	أنتِ	تِي	كِ	ها	ت		ت		ي	ة	FALSE	FALSE	TRUE	
+هم,هم/لهم,هم/لهم/أنتم	"المفرد ""هم"""	TRUE	هم	لهم	أنتم	توا	كوا	هم	ي	ون	وا	ون	وا	ون	FALSE	FALSE	TRUE	"لقد تم استخدام  ضمير""هم"" المفرد في اللغة العربية لوصف شخص غير محدد الجنس منذ أواخر القرن الثالث عشر (حتى أنه أقدم من ""أنت"" المفرد!). في الوقت الحاضر، هو الخيار الأكثر شيوعًا بين الأشخاص الذين يفضلون الأشكال المحايدة بين الجنسين. يبدأ {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they= قبوله من قِبَلْ القواميس} أيضًا."
+هن,هن/لهن,هن/لهن/أنت	"المفرد ""هن"""	TRUE	هن	لهن	أنتن	تن	كن	هن	ي	ن	ن	ن	ن	ات	FALSE	FALSE	TRUE	

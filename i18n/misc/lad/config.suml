@@ -1,0 +1,231 @@
+locale: 'lad'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun'
+        - 'direct_object_pronoun'
+        - 'definite_article'
+        - 'indefinite_article'
+        - 'plural_pronoun'
+        - 'plural_definite_article'
+        - 'plural_indefinite_article'
+        - 'plural_direct_object_pronoun'
+        - 'inflection'
+        - 'inflection_l'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Pronombre'
+                -
+                    name: 'Pr. de objekto direkto'
+                -
+                    name: 'Artikolo determinado'
+                -
+                    name: 'Artikolo indeterminado'
+                -
+                    name: 'Fleksyon'
+            sections:
+                -
+                    header:
+                        name: 'Singolar'
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun'
+                                - 'direct_object_pronoun'
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            cells:
+                                - 'plural_pronoun'
+                                - 'plural_direct_object_pronoun'
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
+    route: 'pronombres'
+    any: 'kualkiera'
+    plurals: false
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'el'
+        slashes: false
+    multiple:
+        name: 'Formas interkambiables'
+        description: 'Munchas personas no binarias uzan mas de una forma interkambiablemente i se sienten bien kon kualkiera de las opsiones.'
+        examples: ['el&eya', 'el&eye', 'eya&eye']
+    null: false
+    emoji: false
+    others: 'Otros pronombres'
+
+pronunciation:
+    enabled: false
+
+sources:
+    enabled: true
+    route: 'fuentes'
+    submit: true
+    mergePronouns: {}
+
+nouns:
+    enabled: true
+    route: 'diksionaryo'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'terminolojia'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'orientasion seksuala'
+            text: 'orientasion seksuala'
+        -
+            key: 'orientasion romantika'
+            text: 'orientasion romantika'
+        -
+            key: 'orientasion tertiaria'
+            text: 'orientasion tertiaria'
+        -
+            key: 'djenero'
+            text: 'djenero'
+        -
+            key: 'ekspresion de djenero'
+            text: 'ekspresion de djenero'
+        -
+            key: 'model de relasion'
+            text: 'model de relasion'
+        -
+            key: 'lingua'
+            text: 'lingua'
+        -
+            key: 'atraksion'
+            text: 'atraksion'
+        -
+            key: 'politika'
+            text: 'politika'
+        -
+            key: 'predjudisio'
+            text: 'predjudisio'
+    route: 'terminolojia'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'demandas'
+
+links:
+    enabled: true
+    route: 'atadijos'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspirasion para este sitio.'
+
+    academic: {}
+    mediaGuests:
+        -
+            icon: 'play-circle'
+            url: 'https://www.youtube.com/watch?v=m_6n2-ef1rw'
+            headline: 'Paweł Dembowski – Lenguaje inklusivo– tambyen en Ladino // Wrocław, Polonia'
+            extra: ' – Ladino 21'
+        # mediaMentions: (no separation yet, because there are too few links, but keeping the divider in the code)
+        -
+            icon: 'book'
+            url: 'https://www.taylorfrancis.com/books/oa-mono/10.4324/9781003473664/ladino-internet-carlos-yebra-l%C3%B3pez'
+            headline: 'Ladino on the Internet'
+            extra: ' – Carlos Yebra López'
+            lang: ['en']
+            quote: >
+                Nowadays there is also a Ladino 21 video on this issue (Dembowski 2022),
+                and even an edition on the Pronouns.page website which allows users to create a personal,
+                multilingual card (including in Ladino) with their names, pronouns, identity words, pride flags, etc.,
+                which one can then link in their bio or email footer (Kooperativa "Konsilyo de Lingua Neutrala" 2023).
+    mediaMentions: []
+    recommended: []
+    blog: false
+
+contact:
+    enabled: true
+    route: 'kontakto'
+    team:
+        enabled: true
+        route: 'taifa'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'kuento'
+    termsRoute: 'terminos'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['sinyor', 'sinyora', 'sinyore', 'musyu', 'madam', 'hanum', 'efendi', 'demuazel', 'bey', 'chilibi', 'bula', 'gospodin', 'gospoya']
+        -
+            header: ~
+            values: ['persona', 'ombre', 'mujer', 'chik_', 'muchach_', 'ij_', 'donzel_', 'benadam']
+        -
+            header: ~
+            values: ['lind_', 'luzi_', 'ermoz_', 'yakishikli_', 'sangrud_', 'kerid_', 'seksi']
+        -
+            header: ~
+            values: ['amig_', 'amigit_', 'espoz_', 'marid_', 'amigit_', 'hatan', 'haver', 'djanum', 'habibi']
+    flags:
+        defaultPronoun: 'ey_'
+
+calendar:
+    enabled: true
+    route: 'kalendario'
+
+census:
+    enabled: false
+
+redirects:
+    - { from: '^/diksionaryo/terminolojia', to: '/terminolojia' }

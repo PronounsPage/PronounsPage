@@ -6,6 +6,13 @@ import type { User } from './user.ts';
 import type locales from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
 
+export type Primitive = string | number | boolean | null | undefined;
+export type Nullable<Base> = Base | null | undefined;
+
+export interface DeepObject {
+    [key: string]: Primitive | DeepObject | DeepObject[];
+}
+
 const runningSnapshotTests = (() => {
     // Server or Node-like environment
     if (typeof process !== 'undefined' && process.env?.RUN_SNAPSHOT_TESTS) {

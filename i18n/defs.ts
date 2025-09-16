@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import type { LocaleObject, Directions } from '@nuxtjs/i18n';
 import YAML from 'yaml';
 
-type Nullable<Base> = Base | null | undefined;
+import type { DeepObject, Nullable } from '#shared/helpers.ts';
 
 interface LocaleCodeMap<C extends string> {
     /** ISO 639-1 code */
@@ -46,7 +46,7 @@ export interface LocaleInit<C extends string> {
     /** Language family */
     family: string;
     /** Extra information about the localization */
-    extra?: string | null;
+    extra?: Nullable<string>;
     /** Miscellaneous information */
     misc?: LocaleMisc;
 }
@@ -57,7 +57,7 @@ export interface LocaleInterface<C extends string> extends LocaleInit<C> {
     /** i18n locale object */
     i18nLocale: LocaleObject<C>;
     /** Configuration object loaded from YAML file */
-    config: Record<string, unknown>;
+    config: DeepObject;
     /** Check if the locale matches a given filter string */
     matches(filter: string): boolean;
 }
@@ -99,11 +99,11 @@ export class Locale<C extends string> implements LocaleInterface<C> {
         } as LocaleObject<C>;
     }
 
-    get config(): Record<string, unknown> {
+    get config(): DeepObject {
         const configPath = `./configs/${this.code.iso639_1}.yaml`;
         assert(fs.existsSync(configPath));
         const file = fs.readFileSync(configPath, 'utf8');
-        return YAML.parse(file) as Record<string, unknown>;
+        return YAML.parse(file) as DeepObject;
     }
 
     matches(filter: string): boolean {

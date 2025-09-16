@@ -1,0 +1,235 @@
+locale: 'yi'
+
+style:
+    dir: 'rtl'
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun_n'
+        - 'pronoun_d'
+        - 'pronoun_a'
+        - 'pronoun_g'
+        - 'article_n'
+        - 'article_d'
+        - 'article_a'
+    route: 'pronouns'
+    any: 'any'
+    plurals: true
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'ער'
+        slashes: true
+    multiple:
+        name: 'Interchangeable forms'
+        description: 'Many nonbinary people use more than one form interchangeably and are fine with being called either of them.'
+        examples: ['ער&זי', 'זי&זיי', 'ער&זיי']
+    null: false
+    emoji: false
+    others: 'Other pronouns'
+
+pronunciation:
+    enabled: false
+    voices: {}
+
+sources:
+    enabled: true
+    route: 'sources'
+    submit: true
+    mergePronouns:
+        they/them/themself: 'they'
+
+nouns:
+    enabled: true
+    route: 'dictionary'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'orientacja seksualna'
+            text: 'orientacja seksualna'
+        -
+            key: 'orientacja romantyczna'
+            text: 'orientacja romantyczna'
+        -
+            key: 'orientacja tertiarna'
+            text: 'orientacja tertiarna'
+        -
+            key: 'określenie orientacji romantycznej i seksualnej'
+            text: 'określenie orientacji romantycznej i seksualnej'
+        -
+            key: 'płeć'
+            text: 'płeć'
+        -
+            key: 'ekspresja płciowa'
+            text: 'ekspresja płciowa'
+        -
+            key: 'model relacji'
+            text: 'model relacji'
+        -
+            key: 'język'
+            text: 'język'
+        -
+            key: 'pociąg'
+            text: 'pociąg'
+    route: 'terminology'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: false
+    route: 'faq'
+
+links:
+    enabled: false
+    route: 'links'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspiration for this website.'
+        -
+            icon: 'chart-pie'
+            url: 'https://gendercensus.com/'
+            headline: 'Gender Census'
+            extra: '– annual survey about the language used by nonbinary people'
+        -
+            icon: 'comment-alt-edit'
+            url: 'https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio'
+            headline: 'Why EVERYONE should have pronouns in their bio'
+        -
+            icon: 'book-open'
+            url: 'https://www.merriam-webster.com/words-at-play/singular-nonbinary-they'
+            headline: 'Merriam Webster on the singular “they” as a nonbinary pronoun'
+        -
+            icon: 'book-open'
+            url: 'https://apastyle.apa.org/style-grammar-guidelines/grammar/singular-they'
+            headline: 'Style and grammar guidelines regarding singular “they”'
+            extra: '– American Psychological Association'
+        -
+            icon: 'book-open'
+            url: 'https://apastyle.apa.org/blog/singular-they'
+            headline: 'Welcome, singular “they”'
+            extra: '– American Psychological Association'
+        -
+            icon: 'trophy'
+            url: 'https://www.americandialect.org/2015-word-of-the-year-is-singular-they'
+            headline: '2015 Word of the Year is singular “they”'
+            extra: '– American Dialect Society'
+        -
+            icon: 'trophy'
+            url: 'https://www.americandialect.org/2019-word-of-the-year-is-my-pronouns-word-of-the-decade-is-singular-they'
+            headline: '2019 Word of the Year is “(My) Pronouns,” Word of the Decade is Singular “They”'
+            extra: '– American Dialect Society'
+        -
+            icon: 'play-circle'
+            url: 'https://www.youtube.com/watch?v=46ehrFk-gLk'
+            headline: 'Gender Neutral Pronouns: They''re Here, Get Used To Them'
+            extra: '– Tom Scott'
+        -
+            icon: 'book-open'
+            url: 'https://blogs.illinois.edu/view/25/677177'
+            headline: 'A Brief History of Singular “they”'
+            extra: '– Dennis Baron'
+        -
+            icon: 'wikipedia-w'
+            iconSet: 'b'
+            url: 'https://lgbta.wikia.org/wiki/Neopronouns'
+            headline: 'LGBTA Wiki on Neopronouns'
+        -
+            icon: 'book-open'
+            url: 'https://scholar.google.com/scholar?hl=en&q=neopronouns'
+            headline: 'Academic papers on neopronouns'
+        -
+            icon: 'newspaper'
+            url: 'https://www.nytimes.com/2020/01/21/books/review/whats-your-pronoun-dennis-baron.html'
+            headline: 'English’s Pronoun Problem Is Centuries Old'
+            extra: '– The New York Times'
+        -
+            icon: 'user-edit'
+            url: 'http://faculty.las.illinois.edu/debaron/'
+            headline: 'Dennis Baron'
+            extra: '– author of “What''s your pronoun?”, has been researching gender-neutrality for some 40 years now'
+        -
+            icon: 'book-open'
+            url: 'https://ojs.lib.uwo.ca/index.php/wpl_clw/article/download/966/456'
+            headline: 'Bucking the Linguistic Binary: Gender Neutral Language in English, Swedish, French, and German'
+            extra: '– Levi C. R. Hord'
+        -
+            icon: 'twitch'
+            iconSet: 'b'
+            url: 'https://pronouns.alejo.io/'
+            headline: 'Display pronouns in Twitch Chat'
+
+    mediaGuests: []
+    mediaMentions: []
+    # TODO add https://ingeveb.org/blog/be-yourself-with-a-little-help
+    recommended: []
+    blog: false
+
+contact:
+    enabled: true
+    route: 'contact'
+    team:
+        enabled: true
+        route: 'team'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'account'
+    termsRoute: 'terms'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['[no honorific]', 'פֿרוי', 'הער']
+        -
+            header: ~
+            values: ['person', 'מאַן', 'פֿרוי', 'פּאַרשױן', 'מענטש', 'בחור', 'ייִנגל', 'מײדל', 'מױד', 'יונג', 'ברודער', 'שװעסטער', 'מיטקינד']
+        -
+            header: ~
+            values: ['שײן', 'קראַסאַװעץ', 'הדרת־⁠פּנימדיק', 'חנעװדיק', 'רײצנדיק']
+        -
+            header: ~
+            values: ['חבֿר', 'חבֿרטע', 'פֿרײַנד', 'פֿרײַנדינע', 'מײדל', 'געלי֜בטער', 'פּאַרטנער', 'בײַשלעפֿער', 'זיװג', 'מאן', 'װײַב', 'פֿרױ']
+    flags:
+        defaultPronoun: 'ער'
+
+census:
+    enabled: false
+
+redirects:
+    - { from: '^/blog/neutral-language-council$', to: '/team' }

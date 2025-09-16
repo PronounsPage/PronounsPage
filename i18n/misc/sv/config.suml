@@ -1,0 +1,208 @@
+locale: 'sv'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun_nominative'
+        - 'pronoun_object'
+        - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subjekt'
+                -
+                    name: 'Objekt'
+                -
+                    name: 'Possessiv'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_nominative'
+                                - 'pronoun_object'
+                                - 'possessive'
+    route: 'pronomen'
+    any: 'alla'
+    plurals: false
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'han'
+        slashes: true
+    multiple:
+        name: 'Omväxlande former'
+        description: >
+            Många ickebinära personer använder mer än en form omväxlande
+            och är ok med att bli kallad vilken som helst ut av dem.
+            Vissa gillar när andra växlar mellan dessa former när de pratar om dem.
+        examples: ['hon&han', 'han&hen', 'hon&hen']
+    null: false
+    emoji: false
+    others: 'Andra pronomen'
+
+pronunciation:
+    enabled: true
+    voices:
+        SE:
+            language: 'sv-SE'
+            voice: 'Astrid'
+            engine: 'standard'
+
+sources:
+    enabled: true
+    route: 'kallor'
+    submit: true
+    mergePronouns: {}
+    extraTypes: []
+
+nouns:
+    enabled: true
+    route: 'ordbok'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'terminologi'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'sexuella läggningar'
+            text: 'sexuella läggningar'
+        -
+            key: 'romantiska läggningar'
+            text: 'romantiska läggningar'
+        -
+            key: 'tertiära läggningar'
+            text: 'tertiära läggningar'
+        -
+            key: 'kön'
+            text: 'kön'
+        -
+            key: 'könsuttryck'
+            text: 'könsuttryck'
+        -
+            key: 'relationsmodell'
+            text: 'relationsmodell'
+        -
+            key: 'språk'
+            text: 'språk'
+        -
+            key: 'attraktion'
+            text: 'attraktion'
+        -
+            key: 'politik'
+            text: 'politik'
+        -
+            key: 'fördomar'
+            text: 'fördomar'
+
+    route: 'terminologi'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: true
+    route: 'english'
+    pronounGroups:
+        -
+            name: 'Normative forms'
+            description:
+                - >
+                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
+                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
+                    – either the same as their gender assigned at birth or the opposite.
+                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
+            table: { on: 'Masculine', ona: 'Feminine' }
+
+faq:
+    enabled: true
+    route: 'faq'
+
+links:
+    enabled: true
+    split: false
+    route: 'lankar'
+    blogRoute: 'blogg'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspiration for denna webbsida.'
+        -
+            icon: 'users'
+            url: 'https://www.facebook.com/SverigesIckebinara'
+            headline: 'SIB – Sveriges Ickebinära'
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+
+contact:
+    enabled: true
+    route: 'kontakt'
+    team:
+        enabled: true
+        route: 'team'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'konto'
+    termsRoute: 'anvandarvillkor'
+    privacyRoute: 'integritetspolicy'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'Person- och familjebeskrivningar'
+            values: ['person', 'man', 'kvinna', 'dam', 'snubbe', 'kille', 'tjej', 'kompis', 'bror', 'syster', 'syskon']
+        -
+            header: 'Komplimanger'
+            values: ['snygg', 'stilig', 'söt', 'het', 'sexig']
+        -
+            header: 'Förhållandeord'
+            values: ['vän', 'partner', 'pojkvän', 'flickvän', 'make', 'fru', 'pusskamrat', 'käresta', 'älskling']
+        -
+            header: ~
+            values: []
+    flags:
+        defaultPronoun: 'hen'
+
+calendar:
+    enabled: true
+    route: 'kalender'
+
+census:
+    enabled: false
+
+redirects:
+    - { from: '^/ordbok/terminologi', to: '/terminologi' }
