@@ -427,10 +427,10 @@ profile:
             values: ['[Nessun onorifico]', 'Sig.', 'Sig.ra', 'Sig.rə', 'Sig.rx', 'signor', 'signora', 'signorə', 'signorx', 'signorina', 'signorino', 'signorinə', 'signorinx']
         -
             header: 'Descrizioni personali e familiari'
-            values: ['persona', 'uomo', 'donna', 'individuo', 'signore', 'signora', 'signorə', 'ragazzo', 'ragazza', 'ragazzə', 'enby', 'non-binariə', 'maschio', 'femmina', 'fratello', 'sorella', 'germanə', 'fra’', 'sorè', 'germà', 'amo']
+            values: ['persona', 'uomo', 'donna', 'individuo', 'ragazzo', 'ragazza', 'ragazzə', 'enby', 'non-binariə', 'maschio', 'femmina', 'fratello', 'sorella', 'germanə', 'fra’', 'sorè', 'germà', 'amo']
         -
             header: 'Complimenti'
-            values: ['carinə', 'bellə', 'molto mascolinə', 'attraente', 'zucchero', 'figə', 'sexy']
+            values: ['carinə', 'bellə', 'attraente', 'zucchero', 'figə', 'sexy']
         -
             header: 'Descrizioni di relazioni'
             values: ['amicə', 'partner', 'fidanzatə', 'dolce metà', 'compagnə', 'carə', 'miə amatə', 'amore', 'amo', 'marito', 'moglie', 'coniuge']

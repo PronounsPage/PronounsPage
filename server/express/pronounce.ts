@@ -20,6 +20,7 @@ import type {
     NarakeetPronunciationVoiceConfig,
 } from '~~/locale/config.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
+import {localesDict} from "../data";
 
 const router = Router();
 
@@ -57,7 +58,7 @@ const providers: Record<ProviderKey, Provider> = {
             return convertPronunciationStringToNarakeetFormat(text);
         },
         async generate(textTokenised: string, voice: NarakeetPronunciationVoiceConfig): Promise<[Uint8Array, string]> {
-            const url = `https://api.narakeet.com/text-to-speech/m4a?voice=${voice.voice}`;
+            const url = `https://api.narakeet.com/text-to-speech/mp3?voice=${voice.voice}&language=${voice.language}`;
 
             const response = await fetch(url, {
                 method: 'POST',
@@ -111,12 +112,15 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
 
         const [buffer, contentType] = await provider.generate(tokenised, voice);
 
-        await s3.putObject({
-            Key: key,
-            Body: buffer,
-            ContentType: contentType,
-            ...s3BucketParams,
-        });
+        if (localesDict[locale]?.published) {
+            // don't populate the cache for locales still under construction
+            await s3.putObject({
+                Key: key,
+                Body: buffer,
+                ContentType: contentType,
+                ...s3BucketParams,
+            });
+        }
 
         res.set('content-type', contentType);
         res.write(buffer);

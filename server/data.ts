@@ -12,6 +12,8 @@ import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
+import {buildDict} from "#shared/helpers";
+import locales from '~~/locale/locales.ts';
 
 const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<V>): Promise<V> => {
     const value = map.get(key);
@@ -22,6 +24,12 @@ const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<
     map.set(key, computedValue);
     return computedValue;
 };
+
+export const localesDict = buildDict(function* () {
+    for (const locale of locales) {
+        yield [locale.code, locale];
+    }
+});
 
 export const getLocale = (event: H3Event): LocaleCode => {
     const query = getQuery(event);
