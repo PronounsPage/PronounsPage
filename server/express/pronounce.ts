@@ -19,8 +19,7 @@ import type {
     AwsPollyPronunciationVoiceConfig,
     NarakeetPronunciationVoiceConfig,
 } from '~~/locale/config.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import {localesDict} from "../data";
+import { getLocale, loadConfig, localesDict } from '~~/server/data.ts';
 
 const router = Router();
 

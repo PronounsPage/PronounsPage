@@ -38,7 +38,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     to.meta.pronoun = await findPronoun(path, config, translator);
     if (to.meta.pronoun !== undefined) {
         to.meta.headerCategory = 'pronouns';
-        if (!!to.query.pronounceable) {
+        if (to.query.pronounceable) {
             // workaround for localising. later we need a proper pronunciation setup for generator
             to.meta.pronoun.pronounceable = true;
         }
