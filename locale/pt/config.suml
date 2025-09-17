@@ -81,15 +81,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        PT:
-            language: 'pt-PT'
-            voice: 'Cristiano'
-            engine: 'standard'
-        BR:
-            language: 'pt-BR'
-            voice: 'Vitoria'
-            engine: 'standard'
+    voices: ['pt', 'br']
 
 sources:
     enabled: true

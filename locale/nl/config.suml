@@ -71,11 +71,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        GB:
-            language: 'nl-NL'
-            voice: 'Ruben'
-            engine: 'standard'
+    voices: ['nl']
 
 sources:
     enabled: true

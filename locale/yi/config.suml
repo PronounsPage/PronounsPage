@@ -35,7 +35,6 @@ pronouns:
 
 pronunciation:
     enabled: false
-    voices: {}
 
 sources:
     enabled: true

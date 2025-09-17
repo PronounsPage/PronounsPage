@@ -162,11 +162,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        GB:
-            language: 'ru-RU'
-            voice: 'Tatyana'
-            engine: 'standard'
+    voices: ['ru']
 
 sources:
     enabled: true

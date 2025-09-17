@@ -4,7 +4,6 @@ import type { Opinion } from '#shared/opinions.ts';
 
 const props = withDefaults(defineProps<{
     word: string;
-    pronunciation?: string | null;
     opinion: string;
     link?: unknown;
     escape?: boolean;
@@ -42,7 +41,7 @@ const op = computed((): (Opinion & { description: string }) | null => {
         </Tooltip>
         <nuxt-link v-if="link" :to="link" :class="`colour-${op.colour || 'default'}`"><Spelling :escape="escape" :text="word" /></nuxt-link>
         <Spelling v-else :escape="escape" :markdown="markdown" :text="word" class="d-inline-block" />
-        <Pronunciation v-if="pronunciation" :pronunciation="pronunciation" text />
+        <slot></slot>
     </span>
 </template>
 

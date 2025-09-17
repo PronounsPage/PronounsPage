@@ -65,15 +65,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        FR:
-            language: 'fr-FR'
-            voice: 'Lea'
-            engine: 'standard'
-        CA:
-            language: 'fr-CA'
-            voice: 'Gabrielle'
-            engine: 'neural'
+    voices: ['fr', 'ca']
 
 sources:
     enabled: true

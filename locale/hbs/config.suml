@@ -98,19 +98,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        BOS:
-            language: 'bos'
-            voice: 'suada'
-            provider: 'narakeet'
-        HRV:
-            language: 'hrv'
-            voice: 'jasna'
-            provider: 'narakeet'
-        SRP:
-            language: 'srp'
-            voice: 'milica-latin'
-            provider: 'narakeet'
+    voices: ['bos', 'hrv', 'srp']
 
 sources:
     enabled: true

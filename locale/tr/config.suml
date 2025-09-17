@@ -11,11 +11,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        TR:
-            language: 'tr-TR'
-            voice: 'Filiz'
-            engine: 'standard'
+    voices: ['tr']
 
 sources:
     enabled: false

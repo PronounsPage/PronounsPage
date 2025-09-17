@@ -5,12 +5,10 @@ import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
-import { buildDict } from '#shared/helpers';
 import type { NounsData } from '#shared/nouns.ts';
 import { Translator } from '#shared/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
-import locales from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
@@ -24,12 +22,6 @@ const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<
     map.set(key, computedValue);
     return computedValue;
 };
-
-export const localesDict = buildDict(function* () {
-    for (const locale of locales) {
-        yield [locale.code, locale];
-    }
-});
 
 export const getLocale = (event: H3Event): LocaleCode => {
     const query = getQuery(event);

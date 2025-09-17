@@ -2,31 +2,21 @@ import { Polly } from '@aws-sdk/client-polly';
 import { NoSuchKey } from '@aws-sdk/client-s3';
 import type { S3 } from '@aws-sdk/client-s3';
 import type { NodeJsClient } from '@smithy/types';
-import { Router } from 'express';
-import { getH3Event } from 'h3-express';
 import { Base64 } from 'js-base64';
-import sha1 from 'sha1';
-
-import { s3, awsConfig, s3BucketParams } from '../cloudServices.ts';
 
 import {
     convertPronunciationStringToSsml,
     convertPronunciationStringToNarakeetFormat,
-    handleErrorAsync,
+    sha256,
 } from '#shared/helpers.ts';
-import type {
-    PronunciationVoiceConfig,
-    AwsPollyPronunciationVoiceConfig,
-    NarakeetPronunciationVoiceConfig,
-} from '~~/locale/config.ts';
-import { getLocale, loadConfig, localesDict } from '~~/server/data.ts';
-
-const router = Router();
+import { voices } from '#shared/pronunciation/voices.ts';
+import type { VoiceKey, AwsPollyVoice, NarakeetVoice, Voice } from '#shared/pronunciation/voices.ts';
+import { s3, awsConfig, s3BucketParams } from '~~/server/cloudServices.ts';
 
 type ProviderKey = 'aws_polly' | 'narakeet';
 interface Provider {
     tokenised(text: string): string;
-    generate(textTokenised: string, voice: PronunciationVoiceConfig): Promise<[Uint8Array, string]>;
+    generate(textTokenised: string, voice: Voice): Promise<[Uint8Array, string]>;
 }
 
 const providers: Record<ProviderKey, Provider> = {
@@ -34,7 +24,7 @@ const providers: Record<ProviderKey, Provider> = {
         tokenised(text: string): string {
             return convertPronunciationStringToSsml(text);
         },
-        async generate(textTokenised: string, voice: AwsPollyPronunciationVoiceConfig): Promise<[Uint8Array, string]> {
+        async generate(textTokenised: string, voice: AwsPollyVoice): Promise<[Uint8Array, string]> {
             const polly = new Polly(awsConfig) as NodeJsClient<Polly>;
 
             const pollyResponse = await polly.synthesizeSpeech({
@@ -56,7 +46,7 @@ const providers: Record<ProviderKey, Provider> = {
         tokenised(text: string): string {
             return convertPronunciationStringToNarakeetFormat(text);
         },
-        async generate(textTokenised: string, voice: NarakeetPronunciationVoiceConfig): Promise<[Uint8Array, string]> {
+        async generate(textTokenised: string, voice: NarakeetVoice): Promise<[Uint8Array, string]> {
             const url = `https://api.narakeet.com/text-to-speech/mp3?voice=${voice.voice}&language=${voice.language}`;
 
             const response = await fetch(url, {
@@ -81,29 +71,40 @@ const providers: Record<ProviderKey, Provider> = {
     },
 };
 
-router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res) => {
-    const text = Base64.decode(req.params.pronunciation);
+export default defineEventHandler(async (event) => {
+    const text = Base64.decode(getRouterParam(event, 'pronunciation')!);
 
     if (!text || text.length > 256) {
-        return res.status(404).json({ error: 'Not found' });
+        throw createError({
+            status: 404,
+            statusMessage: 'Not Found',
+        });
     }
 
-    const locale = getLocale(getH3Event(req));
-    const config = await loadConfig(locale);
-
-    const voice: PronunciationVoiceConfig | undefined = config.pronunciation?.voices?.[req.params.voice];
-    if (!voice) {
-        return res.status(404).json({ error: 'Not found' });
+    const voiceKey = getRouterParam(event, 'voice');
+    if (voiceKey === undefined || !(voiceKey in voices)) {
+        throw createError({
+            status: 404,
+            statusMessage: 'Not Found',
+        });
     }
 
+    const voice = voices[voiceKey as VoiceKey];
     const provider = providers[(voice.provider || 'aws_polly') as ProviderKey];
     const tokenised = provider.tokenised(text);
-    const key = `pronunciation/${config.locale}-${req.params.voice}/${sha1(tokenised)}.mp3`;
+    const key = `pronunciation/${voiceKey}/${await sha256(tokenised)}.mp3`;
+
+    // bypass cache in development
+    if (import.meta.dev) {
+        const [buffer, contentType] = await provider.generate(tokenised, voice);
+        setResponseHeader(event, 'content-type', contentType);
+        return buffer;
+    }
 
     try {
         const s3Response = await (s3 as NodeJsClient<S3>).getObject({ Key: key, ...s3BucketParams });
-        res.set('content-type', s3Response.ContentType);
-        return s3Response.Body!.pipe(res);
+        setResponseHeader(event, 'content-type', s3Response.ContentType);
+        return s3Response.Body;
     } catch (error) {
         if (!(error instanceof NoSuchKey)) {
             throw error;
@@ -111,20 +112,15 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
 
         const [buffer, contentType] = await provider.generate(tokenised, voice);
 
-        if (localesDict[locale]?.published) {
-            // don't populate the cache for locales still under construction
-            await s3.putObject({
-                Key: key,
-                Body: buffer,
-                ContentType: contentType,
-                ...s3BucketParams,
-            });
-        }
+        // don't populate the cache for locales still under construction
+        await s3.putObject({
+            Key: key,
+            Body: buffer,
+            ContentType: contentType,
+            ...s3BucketParams,
+        });
 
-        res.set('content-type', contentType);
-        res.write(buffer);
-        return res.end();
+        setResponseHeader(event, 'content-type', contentType);
+        return buffer;
     }
-}));
-
-export default router;
+});
