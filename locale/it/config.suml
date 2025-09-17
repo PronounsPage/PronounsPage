@@ -326,12 +326,12 @@ pronouns:
             - 'C usa {/ləi=ləi/lɜ} in modo intercambiabile con {/loi=loi/lu}, quindi quando A parla con ləi, A può usare sia ləi/lɜ che loi/lu per riferirsi a se stessu.'
     others: 'Altri pronomi'
     sentence:
-        subdomains: ['i.miei', 'i.nostri']
+        subdomains: ['i-miei', 'i-nostri']
         prefixes: ['/sono']
         examples:
-            - 'i.miei.pronom.it/sono/ləi/lə/lɜ'
-            - 'i.miei.pronom.it/sono/lui&lei'
-            - 'i.nostri.pronom.it/sono/loro'
+            - 'i-miei.pronom.it/sono/ləi/lə/lɜ'
+            - 'i-miei.pronom.it/sono/lui&lei'
+            - 'i-nostri.pronom.it/sono/loro'
     shortMorphemes: 3
 
 pronunciation:
