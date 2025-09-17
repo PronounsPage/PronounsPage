@@ -29,7 +29,7 @@ pronouns:
 pronunciation:
     enabled: false
     ipa: true
-    voices: ['us']
+    voices: ['es-us']
 
 sources:
     enabled: false
