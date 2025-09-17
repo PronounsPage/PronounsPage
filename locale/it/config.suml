@@ -95,28 +95,28 @@ pronouns:
                             cells:
                                 -
                                     morpheme: 'possessive_m'
-                                    prefix: 'm'
+                                    prefix: 'mi'
                                 -
                                     morpheme: 'plural_possessive_m'
-                                    prefix: 'm'
+                                    prefix: 'mi'
                         -
                             name: '2a persona'
                             cells:
                                 -
                                     morpheme: 'possessive'
-                                    prefix: 't'
+                                    prefix: 'tu'
                                 -
                                     morpheme: 'plural_possessive'
-                                    prefix: 't'
+                                    prefix: 'tu'
                         -
                             name: '3a persona'
                             cells:
                                 -
                                     morpheme: 'possessive'
-                                    prefix: 's'
+                                    prefix: 'su'
                                 -
                                     morpheme: 'plural_possessive'
-                                    prefix: 's'
+                                    prefix: 'su'
                 -
                     header:
                         name: 'Articolo determinativo'
