@@ -108,6 +108,8 @@ pronouns:
     slashes:
         plural: 'plurale'
         description: 'descrizione'
+    sentence: >
+        Puoi modificare i link predefiniti in modo che l’URL si legga come una frase; ad esempio:
 
 sources:
     header: 'Fonti'
@@ -1507,18 +1509,18 @@ calendar:
         11: 'Novembre'
         12: 'Dicembre'
     dates:
-        1: 'Gennaio %day%'
-        2: 'Febbraio %day%'
-        3: 'Marzo %day%'
-        4: 'Aprile %day%'
-        5: 'Maggio %day%'
-        6: 'Giugno %day%'
-        7: 'Luglio %day%'
-        8: 'Agosto %day%'
-        9: 'Settembre %day%'
-        10: 'Ottobre %day%'
-        11: 'Novembre %day%'
-        12: 'Dicembre %day%'
+        1: '%day% gennaio'
+        2: '%day% febbraio'
+        3: '%day% marzo'
+        4: '%day% aprile'
+        5: '%day% maggio'
+        6: '%day% giugno'
+        7: '%day% luglio'
+        8: '%day% agosto'
+        9: '%day% settembre'
+        10: '%day% ottobre'
+        11: '%day% novembre'
+        12: '%day% dicembre'
     events:
         pride_month: 'Mese del {/terminologia#pride=Pride}'
         trans_month: 'Mese internazionale della sensibilizzazione {/terminology#transgender=Transgender}'
