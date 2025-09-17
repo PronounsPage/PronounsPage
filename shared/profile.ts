@@ -2,6 +2,7 @@ import type { CustomEvent } from './calendar/helpers.ts';
 import type { Opinion } from './opinions.ts';
 import type { User } from './user.ts';
 
+import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export interface UserWithProfiles {
@@ -63,6 +64,7 @@ export interface ValueOpinion {
 
 export interface NameOpinion extends ValueOpinion {
     pronunciation: string;
+    voice: VoiceKey | null;
 }
 
 export interface Timezone {

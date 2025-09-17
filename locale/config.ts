@@ -1,7 +1,6 @@
-import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
-
 import type { Category } from '#shared/classes.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
+import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
@@ -404,45 +403,7 @@ interface PronunciationConfig {
      * whether to treat letter graphemes as phonemes. useful when the configured locale has no matching voice
      */
     ipa?: boolean;
-    voices: Record<string, PronunciationVoiceConfig>;
-}
-
-export type PronunciationVoiceConfig = AwsPollyPronunciationVoiceConfig | NarakeetPronunciationVoiceConfig;
-
-/**
- * @see https://docs.aws.amazon.com/polly/latest/dg/voicelist.html
- */
-export interface AwsPollyPronunciationVoiceConfig {
-    /**
-     * text-to-speech provider (aws_polly is the default, if not specified)
-     */
-    provider?: 'aws_polly';
-    /**
-     * language code
-     */
-    language: LanguageCode;
-    /**
-     * voice name
-     */
-    voice: VoiceId;
-    /**
-     * voice engine (default: 'standard')
-     */
-    engine?: Engine;
-}
-export interface NarakeetPronunciationVoiceConfig {
-    /**
-     * text-to-speech provider
-     */
-    provider: 'narakeet';
-    /**
-     * language code
-     */
-    language: string;
-    /**
-     * voice name
-     */
-    voice: string;
+    voices: VoiceKey[];
 }
 
 interface SourcesConfig {

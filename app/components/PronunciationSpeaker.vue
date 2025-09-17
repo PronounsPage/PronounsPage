@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { Base64 } from 'js-base64';
 
+import type { VoiceKey } from '#shared/pronunciation/voices.ts';
+
 const props = withDefaults(defineProps<{
     pronunciation?: string | null;
-    voice: string;
-    button?: boolean;
+    voice: VoiceKey;
+    showVoiceLabel?: boolean;
 }>(), {
     pronunciation: null,
 });
@@ -56,18 +58,21 @@ const icon = computed((): string => {
 });
 
 const config = useConfig();
-const name = computed((): string | null => {
+const voiceLabel = computed((): string | null => {
+    if (!props.showVoiceLabel) {
+        return null;
+    }
     if (!config.pronunciation?.enabled) {
-        return props.voice;
+        return props.voice.toUpperCase();
     }
 
-    const voices = Object.keys(config.pronunciation.voices);
+    const voices = config.pronunciation.voices;
     if (voices.length === 1 && props.voice === voices[0]) {
         // don’t show voice name if it is considered the main voice for this locale
         return null;
     }
 
-    return props.voice;
+    return props.voice.toUpperCase();
 });
 </script>
 
@@ -81,6 +86,6 @@ const name = computed((): string | null => {
         target="_blank"
         @click.prevent="pronounce"
     >
-        <Icon :v="icon" /><sub v-if="name">{{ name }}</sub>
+        <Icon :v="icon" /><sub v-if="voiceLabel">{{ voiceLabel }}</sub>
     </Tooltip>
 </template>

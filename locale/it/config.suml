@@ -329,11 +329,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        IT:
-            language: 'it-IT'
-            voice: 'Bianca'
-            engine: 'neural'
+    voices: ['it']
 
 sources:
     enabled: true
