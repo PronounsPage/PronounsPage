@@ -1038,7 +1038,7 @@ profile:
         atAlternative: 'Utilizza la notazione /u/'
         local: 'Collegamento a questa versione in lingua'
         customise: 'Personalizza il collegamento'
-    example: 'Visualizza una scheda @esempio'
+    example: 'Visualizza una scheda @example'
     backup:
         header: 'Backup delle schede'
         headerShort: 'Backup delle schede'
