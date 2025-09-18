@@ -1645,6 +1645,7 @@ profile:
             bold: 'Pogrubiony'
             italics: 'Kursywa'
             small: 'Mały'
+            spoiler: 'Schowany (spoiler, ostrzeżenie)'
         validation:
             missingIcon: 'Ikona jest wymagana'
             missingDescription: 'Opis jest wymagany'

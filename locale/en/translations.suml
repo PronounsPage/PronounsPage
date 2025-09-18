@@ -1032,6 +1032,7 @@ profile:
             bold: 'Bold'
             italics: 'Italics'
             small: 'Small'
+            spoiler: 'Hidden (spoiler, content warning)'
         validation:
             missingIcon: 'Icon is required'
             missingDescription: 'Description is required'
