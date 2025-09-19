@@ -19,7 +19,7 @@ const darkMode = store.darkMode;
             header: 'links.academic.header',
             name: 'links-academic',
             icon: 'vial',
-            condition: Object.keys(config.links.academic).length > 0,
+            condition: !!config.links.academicRoute && Object.keys(config.links.academic).length > 0,
         }, {
             header: 'links.translinguistics.header',
             name: 'links-translinguistics',
@@ -30,7 +30,7 @@ const darkMode = store.darkMode;
             name: 'links-zine',
             icon: 'zine.svg',
             iconInverse: darkMode,
-            condition: config.links.zine && config.links.zine.enabled,
+            condition: !!config.links.zine?.enabled,
         }, {
             header: 'links.mediaShort',
             name: 'links-media',

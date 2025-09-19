@@ -616,7 +616,7 @@ links:
     recommended: 'Wir empfehlen'
     academic:
         header: 'Fachliteratur'
-
+    links: 'Links'
     blog: 'Blog'
 
     mediaShort: 'Medien'
@@ -628,7 +628,30 @@ links:
 
 people: ~
 
-english: ~
+english:
+    header: 'English'
+    headerLong: 'An overview in English'
+    headerLonger: 'An overview of German genderneutral language'
+    description: >
+        If you don’t speak German,
+        yet still are interested in how this language tries to cope with the omnipresent binaries,
+        we’ve prepared a short overview of those ideas in English.
+    intro:
+        - >
+            German is a complicated and gendered language:
+            when a pronoun, noun or adjective references you, it most of the time requires which gender you are.
+        - >
+            It’s problematic for nonbinary people,
+            because we cannot simply switch one set of pronouns for another to express our identity.
+            We need to come up with a system that also includes
+            neutral forms for adjectives and declined forms of pronouns.
+        - >
+            This website is an effort to put together in a structured and accessible way
+            the existing ideas for less gendered pronouns and other forms.
+            We create it in German (see: [tags] {/pronomen=Pronomen} and [book] {/substantive=Substantive}),
+            but if you don’t speak it, yet still are interested in
+            how this language tries to cope with the omnipresent binaries,
+            we’ve prepared a short overview of those ideas in English.
 
 contact:
     header: 'Kontakt'

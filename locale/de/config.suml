@@ -588,7 +588,106 @@ people:
     enabled: false
 
 english:
-    enabled: false
+    enabled: true
+    route: 'english'
+    pronounGroups:
+        -
+            name: 'Normative forms'
+            description:
+                - >
+                    Because of the limitations of Polish grammar, or simply because they just prefer it that way,
+                    many nonbinary people decide to simply use “he” ({/er=„er”}) or “she” ({/sie=„sie”})
+                    – either the same as their gender assigned at birth or the opposite.
+                    That doesn’t make them any less nonbinary! Pronouns ≠ gender.
+            table: { er: 'Masculine', sie: 'Feminine' }
+        -
+            name: 'Neutrative forms'
+            description:
+                - >
+                    German has three grammatical genders: masculine, feminine and neuter.
+                    Why don’t enbies simply use neuter then?
+                - >
+                    The thing is, historically this grammatical gender has only been applied
+                    to inanimate objects, pets and kids (in a very limited way).
+                    To apply it for adults sounds dehumanizing for most cis listeners.
+                - >
+                    In a way, a parallel could be drawn between the Polish neuter forms and the English “it” pronoun.
+                    To call someone an “it” is offensive
+                    – unless it itself wants us to use “it/its” {https://twitter.com/search?q=it%2Fits&f=user=(and many do)}.
+                    The main difference is that English has singular “they”,
+                    while German doesn’t yet have any normative form that would fit better.
+                - >
+                    There’s one more issue with neuter, though: it is neutral in nominative (the “who?”),
+                    but in other cases (the “whose?”, “whom?”, etc.) if falls back to being identical to masculine forms.
+                    That’s why some enbies mix multiple forms, for instance using feminine or plural forms in other cases.
+            table: { es: 'Neutrative', es/ihr: 'Neutrative with female declension' }
+        -
+            name: 'Plural forms'
+            description:
+                - >
+                    There is technically no genus in the German plural.
+                    Bad news is that there’s two gendered forms in plural when constructing nouns.
+                    By a very patriarchal logic in a binary world, a group which just one man receives the masculine plural,
+                    while a women-only group gets a suffix to make it a feminine plural.
+                    However, this problem does not show when just looking at pronouns.
+                - >
+                    There is still one small problem with using plural pronouns,
+                    as they are quite similar to the feminine ones.
+                    Some enbies avoid this by using the plural article.
+                    While also being the article of the feminine singular,
+                    this has not the heavy connotation of being a feminine pronoun.
+            table: { die: 'Adjusted plural' }
+        -
+            name: 'Neopronouns similar to “they/them”'
+            description:
+                - >
+                    “they/them” is quite popular in English, so a very popular idea is to apply it in German too.
+                    By combining a Germanized version of “they” and “them” for the respective cases
+                    and adding neutral plural forms, a neutral pronoun set can be constructed.
+                - >
+                    However, it has some shortcomings with some lesser used forms which might need to be replaced
+                    with our syntax constructs or resorting to a different pronoun set.
+            table: { they: 'English version', dey: 'Germanized version (A)', dey/denen/demm: 'Germanized version (B)' }
+        -
+            name: 'Neopronouns with new stem'
+            description:
+                - >
+                    There are many ideas with entirely new word stems functioning as neopronouns.
+                - >
+                    They differ in how many forms they cover, but all of them are suitable for basic conversations.
+                    Some of them are even related to neutral noun convention,
+                    covering nearly every aspect of gendering in German.
+            table: { en/em: '', nin: '', mensch: '' }
+        -
+            name: 'Neopronouns by fusion'
+            description:
+                - >
+                    One can also take the two binary forms and fuse them together
+                    to build the different forms.
+                    They are pronounced differently to just chaining both normative forms.
+            table: { sier: '', xier: '' }
+        -
+            name: 'Placeholder forms'
+            description:
+                - >
+                    Another approach is to take the part of the word that differs between the male and female form,
+                    and to either replace it with a placeholder, or use the placeholder to merge those parts together.
+                    For instance “dear reader” can be translated as „liebe:r Leser:in”, „liebe*r Leser*in”,
+                    „lieb* Les*erin”,  etc.
+                - >
+                    The main usage of such forms is to address a group of people or an unspecified person
+                    (“dear reader”), however there are nonbinary people who use it as a specific pronoun.
+                    It's very easy to understand the intent behind using those forms,
+                    even to listeners unfamiliar with the concept of nonbinary.
+                    The main disadvantage is that in most cases they are only usable in writing,
+                    while some forms are hard or impossible to pronounce.
+            table: { er*sie: '', er_sie: '' }
+        -
+            name: 'Interchangeable forms'
+            description:
+                - >
+                    Many nonbinary people use more than one form interchangeably
+                    and are fine with being called either of them.
 
 faq:
     enabled: true
@@ -596,6 +695,7 @@ faq:
 
 links:
     enabled: true
+    split: true
     route: 'links'
     blogRoute: 'blog'
     links:
