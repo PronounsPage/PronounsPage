@@ -318,6 +318,14 @@ new LocaleDescription('xx', 'xx', 'https://xx.pronouns.page', false, 'x', 'xxx')
 new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã', 'romance'),
 ```
 
+### Merging translations
+
+Save approved translations to a local file (e.g. `proposals.suml`). Then run:
+
+```
+pnpm run-file helpers/merge/index.ts merge -l ‹locale› -f ‹filename›
+```
+
 ### Current translations being worked on
 - Catalan - @peiprjs
 - Hebrew - @ThatTransGirl
