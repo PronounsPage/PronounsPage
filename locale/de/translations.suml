@@ -898,6 +898,7 @@ profile:
             bold-italics: 'Fett & kursiv'
             italics: 'Kursiv'
             small: 'Klein'
+            spoiler: 'Versteckt (Spoiler, Content-/Triggerwarnung)'
         validation:
             missingIcon: 'Symbol ist erforderlich'
             missingDescription: 'Beschreibung ist erforderlich'
