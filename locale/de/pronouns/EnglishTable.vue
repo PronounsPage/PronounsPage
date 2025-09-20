@@ -1,13 +1,27 @@
 <script setup lang="ts">
+import { buildPronoun } from '#shared/buildPronoun.ts';
 import { capitalise } from '#shared/helpers.ts';
 import { loadPronouns } from '~/src/data.ts';
 
-defineProps<{
-    table: Record<string, string>;
+interface TableRow {
+    pronoun: string;
+    description?: string;
+}
+
+const props = defineProps<{
+    table: TableRow[];
 }>();
 
+const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const pronouns = await loadPronouns(config);
+
+const rows = computed(() => {
+    return props.table.map((row) => ({
+        ...row,
+        pronoun: buildPronoun(pronouns, row.pronoun, config, translator)!,
+    }));
+});
 </script>
 
 <template>
@@ -23,25 +37,30 @@ const pronouns = await loadPronouns(config);
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(description, pronoun) in table">
+                <tr v-for="{ pronoun, description } of rows" :key="pronoun?.canonicalName">
                     <th>
-                        <nuxt-link :to="`/${pronouns[pronoun].canonicalName}`">
-                            {{ pronouns[pronoun].name() }}
-                            <br v-if="description">
-                            <small>{{ description }}</small>
+                        <nuxt-link :to="`/${pronoun.canonicalName}`">
+                            {{ pronoun.name() }}
+                            <small v-if="description" class="d-block">{{ description }}</small>
                         </nuxt-link>
                     </th>
                     <td>
-                        <strong>{{ capitalise(pronouns[pronoun].morphemes.pronoun_n ?? '') }}</strong> liest
+                        <strong>{{ capitalise(pronoun.morphemes.pronoun_n ?? '') }}</strong>
+                        <template v-if="pronoun.plural[0]">
+                            lesen
+                        </template>
+                        <template v-else>
+                            liest
+                        </template>
                     </td>
                     <td>
-                        Das ist <strong>{{ pronouns[pronoun].morphemes.possessive_determiner_f_n }}</strong> Katze
+                        Das ist <strong>{{ pronoun.morphemes.possessive_determiner_f_n }}</strong> Katze
                     </td>
                     <td>
-                        Ich spreche mit <strong>{{ pronouns[pronoun].morphemes.pronoun_d }}</strong>
+                        Ich spreche mit <strong>{{ pronoun.morphemes.pronoun_d }}</strong>
                     </td>
                     <td>
-                        Ich mag <strong>{{ pronouns[pronoun].morphemes.pronoun_a }}</strong>
+                        Ich mag <strong>{{ pronoun.morphemes.pronoun_a }}</strong>
                     </td>
                 </tr>
             </tbody>
