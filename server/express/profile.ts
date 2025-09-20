@@ -703,8 +703,8 @@ const cleanupOpinions = (opinions: OpinionFormValue[]) => {
     return cleanOpinions;
 };
 
-type SaveProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-    'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate' | 'id' | 'access'>
+type SaveProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials'
+    | 'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate' | 'id' | 'access'>
     & Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
     & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
@@ -1141,8 +1141,8 @@ interface ProfileExportData {
     images: Record<string, { flag: string }>;
 }
 
-type ProfileExportProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-    'card' | 'cardDark' | 'circle' | 'lastUpdate' | 'id' | 'access'>
+type ProfileExportProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials'
+    | 'card' | 'cardDark' | 'circle' | 'lastUpdate' | 'id' | 'access'>
     & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
 router.get('/profile/export', handleErrorAsync(async (req: Request, res: Response) => {

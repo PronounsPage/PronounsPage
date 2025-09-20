@@ -107,8 +107,8 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
     customFlags: Record<string, string>;
 }
 
-export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-    'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'opinions'
+    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
     username: string;
     opinions: OpinionFormValue[];
     propagate: string[];
