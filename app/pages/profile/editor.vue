@@ -22,8 +22,8 @@ import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
 
-interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-    'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions'
+    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
     birthday: Date | null;
     opinions: OpinionFormValue[];
 }

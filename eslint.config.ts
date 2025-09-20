@@ -175,7 +175,9 @@ export default withNuxt(
             '@stylistic/object-curly-newline': 'warn',
             '@stylistic/object-property-newline': ['warn', { allowAllPropertiesOnSameLine: true }],
             '@stylistic/one-var-declaration-per-line': 'warn',
-            '@stylistic/operator-linebreak': 'warn',
+            '@stylistic/operator-linebreak': ['warn', 'after', {
+                overrides: { '?': 'before', ':': 'before', '|': 'before', '&': 'before' },
+            }],
             '@stylistic/switch-colon-spacing': 'warn',
             '@stylistic/generator-star-spacing': ['warn', {
                 before: false,
@@ -208,7 +210,9 @@ export default withNuxt(
             'vue/no-sparse-arrays': 'warn',
             'vue/object-curly-newline': 'warn',
             'vue/object-shorthand': 'warn',
-            'vue/operator-linebreak': 'warn',
+            'vue/operator-linebreak': ['warn', 'after', {
+                overrides: { '?': 'before', ':': 'before', '|': 'before', '&': 'before' },
+            }],
             'vue/prefer-use-template-ref': 'error',
             'vue/prefer-template': 'warn',
             'vue/require-macro-variable-name': 'error',

@@ -12,9 +12,9 @@ import type { AuthenticatorRow, UserRow } from '~~/server/express/user.ts';
 
 const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
     const admins = await db.all<Pick<
-        UserRow, 'username' | 'id' | 'email' | 'avatarSource'> &
-        Pick<ProfileRow, 'teamName' | 'locale' | 'credentials' | 'credentialsLevel' | 'credentialsName'> &
-        Pick<AuthenticatorRow, 'payload'>>(SQL` 
+        UserRow, 'username' | 'id' | 'email' | 'avatarSource'>
+        & Pick<ProfileRow, 'teamName' | 'locale' | 'credentials' | 'credentialsLevel' | 'credentialsName'>
+        & Pick<AuthenticatorRow, 'payload'>>(SQL`
             SELECT u.username, u.id, u.email, u.avatarSource,
                 p.teamName, p.locale, p.credentials, p.credentialsLevel, p.credentialsName,
                 a.payload
