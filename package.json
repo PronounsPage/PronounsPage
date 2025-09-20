@@ -63,7 +63,7 @@
         "zh_cn_zh_tw": "^1.0.7"
     },
     "devDependencies": {
-        "@nuxt/eslint": "^1.4.1",
+        "@nuxt/eslint": "^1.9.0",
         "@nuxt/test-utils": "^3.19.2",
         "@nuxtjs/plausible": "^1.2.0",
         "@pinia/nuxt": "^0.11.2",
@@ -97,9 +97,9 @@
         "avris-vue-share": "^1.0.1",
         "bootstrap": "^5.3.1",
         "chart.js": "4.4.8",
-        "eslint": "^9.28.0",
-        "eslint-formatter-gitlab": "^6.0.0",
-        "eslint-plugin-json-schema-validator": "^5.4.0",
+        "eslint": "^9.36.0",
+        "eslint-formatter-gitlab": "^6.0.1",
+        "eslint-plugin-json-schema-validator": "^5.4.1",
         "eslint-plugin-jsonc": "^2.20.1",
         "eslint-plugin-yml": "^1.18.0",
         "execa": "^9.5.2",
