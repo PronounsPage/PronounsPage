@@ -357,7 +357,7 @@ nouns:
         enabled: false
 
 community:
-    route: 'Terminologia'
+    route: 'terminologia'
 
 inclusive:
     enabled: false
