@@ -3,7 +3,7 @@ import { getSourcesEntries } from '~~/server/sources.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'sources');
+    checkIsConfigEnabled(await loadConfig(locale), 'sources');
 
     const pronounsFilter = getQuery(event).pronoun as string | undefined;
 

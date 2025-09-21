@@ -7,7 +7,7 @@ import type { TermRowWithAuthor } from '~~/server/terms.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'terminology');
+    checkIsConfigEnabled(await loadConfig(locale), 'terminology');
 
     const { isGranted } = await useAuthentication(event);
 

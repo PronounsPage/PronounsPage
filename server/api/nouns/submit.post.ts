@@ -40,7 +40,7 @@ const generateKey = (words: NounWords, classInstance: NounClassInstance | null):
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
+    checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const { user, isGranted } = await useAuthentication(event);
     const db = useDatabase();

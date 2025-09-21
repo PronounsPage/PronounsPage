@@ -23,7 +23,7 @@ const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
+    checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const query = getQuery(event);
 
