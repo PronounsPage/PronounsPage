@@ -3,13 +3,8 @@ import SQL from 'sql-template-strings';
 import { PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
-    const { multiIsGranted } = await useAuthentication(event);
-    if (!multiIsGranted([PermissionAreas.Users, PermissionAreas.Community], null)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    const { isGranted } = await useAuthentication(event);
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const id = getRouterParam(event, 'id');
     const body = await readBody(event);
