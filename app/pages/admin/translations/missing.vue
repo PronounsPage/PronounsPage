@@ -42,10 +42,10 @@ const missingTranslations = translator.listMissingTranslations();
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="mt in missingTranslations">
-                                <td>{{ mt }}</td>
-                                <td>{{ $translator.get(mt, false, true) }}</td>
-                                <td><T>{{ mt }}</T></td>
+                            <tr v-for="key in missingTranslations" :key>
+                                <td>{{ key }}</td>
+                                <td>{{ $translator.get(key, true) }}</td>
+                                <td><T>{{ key }}</T></td>
                             </tr>
                         </tbody>
                     </table>

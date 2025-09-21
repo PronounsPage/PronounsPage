@@ -42,7 +42,7 @@ const clicked = async (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const base = translator.get(key.value, false, true);
+    const base = translator.get(key.value, true);
 
     const newValue = await dialogue.editor(
         modified.value
