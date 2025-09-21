@@ -10,14 +10,14 @@ import baseTranslations from '~~/locale/_base/translations.suml';
 declare module '#app' {
     interface NuxtApp {
         $t<T extends string | string[] = string>
-        (key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
+        (key: string, params?: Record<string, string | number>): NoInfer<T>;
     }
 }
 
 declare module 'vue' {
     interface ComponentCustomProperties {
         $t<T extends string | string[] = string>
-        (key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
+        (key: string, params?: Record<string, string | number>): NoInfer<T>;
     }
 }
 
@@ -27,7 +27,7 @@ export default defineNuxtPlugin({
         const [config, translations] = await Promise.all([loadConfig(), loadTranslations()]);
 
         const translator = new Translator(translations, baseTranslations, config);
-        const t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
+        const t = (key: string): string => translator.translate(key);
         const te = (key: string, fallback = false): boolean => {
             if (translator.has(key)) {
                 return true;
@@ -38,7 +38,7 @@ export default defineNuxtPlugin({
             return false;
         };
         const translateForPronoun = (str: string, pronoun: Pronoun | null): string => {
-            let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
+            let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}) || str;
             if (pronoun) {
                 translation = pronoun.format(translation);
             }

@@ -22,9 +22,9 @@ const glue = ` ${translator.translate('pronouns.or')} `;
 useSimpleHead({
     title: `${translator.translate('pronouns.intro')}: ${props.pronoun.name(glue)}`,
     description: [
-        translator.translate('pronouns.examples.header', {}, false),
-        translator.translate('pronouns.grammarTable', {}, false),
-        translator.translate('sources.headerLong', {}, false),
+        translator.translate('pronouns.examples.header'),
+        translator.translate('pronouns.grammarTable'),
+        translator.translate('sources.headerLong'),
     ].filter((x) => !!x).join(', '),
     banner: `api/banner/${props.pronoun.canonicalName}.png`,
 }, translator);

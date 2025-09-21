@@ -94,7 +94,7 @@ export const useMainStore = defineStore('main', {
             this.translationMode = false;
         },
         translate({ translator, key, newValue }: { translator: Translator; key: string; newValue: string | string[] }) {
-            if (newValue !== translator.get(key, false, false, false)) {
+            if (newValue !== translator.get(key, false, false)) {
                 const translationChanges = { ...this.translationChanges };
                 translationChanges[key] = newValue;
                 this.translationChanges = translationChanges;

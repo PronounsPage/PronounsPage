@@ -19,8 +19,8 @@ if (nounsData === undefined) {
 useSimpleHead({
     title: `${translator.translate('nouns.conventions.intro')}: ${props.nounConvention.name}`,
     description: [
-        translator.translate('pronouns.examples.header', {}, false),
-        translator.translate('pronouns.grammarTable', {}, false),
+        translator.translate('pronouns.examples.header'),
+        translator.translate('pronouns.grammarTable'),
     ].filter((x) => !!x).join(', '),
 }, translator);
 
