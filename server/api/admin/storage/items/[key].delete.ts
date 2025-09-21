@@ -2,12 +2,7 @@ import { PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Code)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Code);
 
     const key = getRouterParam(event, 'key');
     if (key === undefined) {

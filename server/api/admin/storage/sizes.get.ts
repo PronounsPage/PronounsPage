@@ -11,12 +11,7 @@ const byteLength = async (key: string): Promise<number> => {
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Code)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Code);
 
     const keys = (await useStorage().getKeys())
         .filter((key) => !key.startsWith('build') && !key.startsWith('root') && !key.startsWith('src'))
