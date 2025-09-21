@@ -5,7 +5,7 @@ import { approveNameEntry } from '~~/server/names.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'names');
+    checkIsConfigEnabled(await loadConfig(locale), 'names');
 
     const { user, isGranted } = await useAuthentication(event);
     if (!isGranted(PermissionAreas.Names)) {

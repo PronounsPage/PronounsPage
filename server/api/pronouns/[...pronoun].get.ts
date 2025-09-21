@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
         loadTranslator(locale),
         loadPronouns(locale),
     ]);
-    checkIsConfigEnabledOr404(config, 'pronouns');
+    checkIsConfigEnabled(config, 'pronouns');
 
     const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronoun') ?? null, config, translator);
     if (!pronoun) {

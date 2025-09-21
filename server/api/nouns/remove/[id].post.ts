@@ -6,7 +6,7 @@ import { getLocale, loadConfig } from '~~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
+    checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const { user, isGranted } = await useAuthentication(event);
     if (!isGranted(PermissionAreas.Nouns)) {

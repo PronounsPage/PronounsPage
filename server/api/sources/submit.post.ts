@@ -9,7 +9,7 @@ import { isAllowedToPost } from '~~/server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'sources');
+    checkIsConfigEnabled(await loadConfig(locale), 'sources');
 
     const { user, isGranted } = await useAuthentication(event);
     const db = useDatabase();
