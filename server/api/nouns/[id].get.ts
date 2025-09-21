@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [config, translator, nounsData] =
         await Promise.all([loadConfig(locale), loadTranslator(locale), loadNounsData(locale)]);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
+    checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const { isGranted } = await useAuthentication(event);
 
