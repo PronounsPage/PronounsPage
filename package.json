@@ -106,7 +106,7 @@
         "express": "^4.17.1",
         "express-session": "^1.17.1",
         "h3-express": "https://github.com/pixunil/h3-express#built",
-        "html-validate": "^9.2.2",
+        "html-validate": "^10.0.0",
         "ioredis": "^5.6.0",
         "markdown-it": "^14.0.0",
         "markdown-it-mark": "^4.0.0",
