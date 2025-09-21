@@ -109,9 +109,9 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="tp in translationProposals">
+                            <tr v-for="tp in translationProposals" :key="tp.tKey">
                                 <td>{{ tp.tKey }}</td>
-                                <td>{{ $translator.get(tp.tKey, false, true) }}</td>
+                                <td>{{ $translator.get(tp.tKey, true) }}</td>
                                 <td>{{ $te(tp.tKey) ? $t(tp.tKey) : '' }}</td>
                                 <td>{{ tp.tValue }}</td>
                                 <td>
