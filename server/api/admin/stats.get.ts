@@ -4,12 +4,7 @@ import { fetchStats } from '~~/server/admin.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Panel)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Panel);
 
     const db = useDatabase();
     const stats = await fetchStats(db);

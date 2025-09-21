@@ -8,12 +8,7 @@ export default defineEventHandler(async (event) => {
     checkIsConfigEnabled(await loadConfig(locale), 'inclusive');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Inclusive)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Inclusive);
 
     const id = getRouterParam(event, 'id')!;
     const db = useDatabase();
