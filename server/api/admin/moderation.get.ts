@@ -9,12 +9,7 @@ const md = markdownit({ html: true });
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Panel)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Panel);
 
     const dir = `${rootDir}/moderation`;
 
