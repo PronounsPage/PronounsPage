@@ -323,7 +323,7 @@ new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã'
 Save approved translations to a local file (e.g. `proposals.suml`). Then run:
 
 ```
-pnpm run-file helpers/merge/index.ts merge -l ‹locale› -f ‹filename›
+pnpm run-file helpers/translations/index.ts merge --locale ‹locale› --file ‹filename›
 ```
 
 ### Current translations being worked on
