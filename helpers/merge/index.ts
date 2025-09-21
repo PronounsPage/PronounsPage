@@ -1,7 +1,7 @@
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
-import { mergeTranslationProposals, createTranslationFiles } from '~/helpers/merge/translationsHelper.ts';
+import { mergeTranslationProposals, createTranslationFiles } from '~~/helpers/merge/translationsHelper.ts';
 import Locales from '~~/locale/locales.ts';
 
 yargs(hideBin(process.argv))
