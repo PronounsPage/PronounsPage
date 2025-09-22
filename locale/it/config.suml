@@ -46,14 +46,14 @@ pronouns:
                     name: 'Nominativo'
                     short: 'N'
                 -
+                    name: 'Forma tonica'
+                    short: 'T'
+                -
                     name: 'Accusativo'
                     short: 'A'
                 -
                     name: 'Dativo'
                     short: 'D'
-                -
-                    name: 'Forma tonica'
-                    short: 'T'
             sections:
                 -
                     variants:
@@ -263,7 +263,7 @@ pronouns:
                 normative: true
                 examples:
                     - ['È accanita', 'È tenace']
-                    - ['Fa la maestra delle elementari', 'Fa l''insegnante delle elementari']
+                    - ['Fa la maestra delle elementari', 'Fa l’insegnante delle elementari']
                     - ['Siete troppo piccoli', 'Siete troppo giovani']
             -
                 header: 'Omettere il pronome'

@@ -858,10 +858,7 @@ profile:
     pronouns: 'Pronomi'
     pronounsInfo: >
         Puoi inserire dei <strong>pronomi</strong> (es. “ləi” o “lei/le”)
-        oppure un <strong>link</strong> (es. “https://en.pronouns.page/e”)
-        o le cinque forme personalizzate (es. “lxi/sé/suo/suoi/lxi stessx”).
-        Tieni presente che sono richieste <strong>tutte le cinque forme</strong>,
-        altrimenti l'app può solo cercare di indovinare cosa intendi esattamente.
+        oppure un <strong>link</strong> (es. “https://en.pronouns.page/e”).
         Puoi usare anche {/pronomi#generator=<strong>il generatore</strong>} per completare le frasi con moduli personalizzati..
         Se i tuoi pronomi seguono lo {/pronomi#nameself=<strong>schema dei nomi</strong>},
         Puoi utilizzare i due punti per abbreviare (es. “:star”).
@@ -1323,7 +1320,7 @@ privacy:
             di vedere, correggere, aggiornare e rimuovere i dati che memorizziamo su di te.
 
 admin:
-    header: 'Pannello per gli Admin'
+    header: 'Pannello per Admin'
     user:
         user: 'Utente'
         createdAt: 'Data di registrazione'
