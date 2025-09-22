@@ -15,6 +15,7 @@ const props = withDefaults(defineProps<{
 const { $isGranted: isGranted } = useNuxtApp();
 
 const { data: moderation } = await useFetch('/api/admin/moderation', {
+    key: `moderation-${props.type}`,
     immediate: isGranted(PermissionAreas.Panel),
     server: false,
     lazy: true,
