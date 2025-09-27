@@ -7,6 +7,7 @@ import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 
+import { PermissionPolicy } from './helpers/security.ts';
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
@@ -56,6 +57,7 @@ export default defineNuxtConfig({
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
         '@nuxt/eslint',
+        'nuxt-security',
     ],
     devtools: {
         enabled: true,
@@ -314,5 +316,70 @@ export default defineNuxtConfig({
                 },
             ],
         },
+    },
+    security: {
+        corsHandler: {
+            maxAge: String(864e2),
+            credentials: true,
+            methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+            allowHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'User-Agent'],
+        },
+        headers: {
+            contentSecurityPolicy: {}, // ! TODO: setup CSP directives
+            permissionsPolicy: {
+                'hid': new PermissionPolicy({ none: true }).parse(),
+                'usb': new PermissionPolicy({ none: true }).parse(),
+                'midi': new PermissionPolicy({ none: true }).parse(),
+                'camera': new PermissionPolicy({ none: true }).parse(),
+                'serial': new PermissionPolicy({ none: true }).parse(),
+                'battery': new PermissionPolicy({ none: true }).parse(),
+                'gamepad': new PermissionPolicy({ none: true }).parse(),
+                'payment': new PermissionPolicy({ none: true }).parse(),
+                'autoplay': new PermissionPolicy({ none: true }).parse(),
+                'web-share': new PermissionPolicy({ none: true }).parse(),
+                'bluetooth': new PermissionPolicy({ none: true }).parse(),
+                'gyroscope': new PermissionPolicy({ none: true }).parse(),
+                'fullscreen': new PermissionPolicy({ self: true }).parse(),
+                'microphone': new PermissionPolicy({ none: true }).parse(),
+                'geolocation': new PermissionPolicy({ none: true }).parse(),
+                'magnetometer': new PermissionPolicy({ none: true }).parse(),
+                'accelerometer': new PermissionPolicy({ none: true }).parse(),
+                'idle-detection': new PermissionPolicy({ none: true }).parse(),
+                'storage-access': new PermissionPolicy({ none: true }).parse(),
+                'otp-credentials': new PermissionPolicy({ none: true }).parse(),
+                'browsing-topics': new PermissionPolicy({ none: true }).parse(),
+                'local-fonts': new PermissionPolicy({ wildcard: true }).parse(),
+                'screen-wake-lock': new PermissionPolicy({ none: true }).parse(),
+                'display-capture': new PermissionPolicy({ none: true }).parse(),
+                'document-domain': new PermissionPolicy({ none: true }).parse(),
+                'encrypted-media': new PermissionPolicy({ none: true }).parse(),
+                'speaker-selection': new PermissionPolicy({ none: true }).parse(),
+                'window-management': new PermissionPolicy({ none: true }).parse(),
+                'xr-spatial-tracking': new PermissionPolicy({ none: true }).parse(),
+                'ambient-light-sensor': new PermissionPolicy({ none: true }).parse(),
+                'picture-in-picture': new PermissionPolicy({ wildcard: true }).parse(),
+                'identity-credentials-get': new PermissionPolicy({ self: true }).parse(),
+                'publickey-credentials-get': new PermissionPolicy({ self: true }).parse(),
+                'execution-while-not-rendered': new PermissionPolicy({ none: true }).parse(),
+                'publickey-credentials-create': new PermissionPolicy({ self: true }).parse(),
+                'execution-while-out-of-viewport': new PermissionPolicy({ none: true }).parse(),
+            },
+            strictTransportSecurity: {
+                includeSubdomains: true,
+                preload: true,
+                maxAge: 31536e3,
+            },
+            crossOriginEmbedderPolicy: 'credentialless',
+            crossOriginResourcePolicy: 'cross-origin',
+            crossOriginOpenerPolicy: 'same-origin',
+            xContentTypeOptions: 'nosniff',
+            xDNSPrefetchControl: 'off',
+            xDownloadOptions: 'noopen',
+            xFrameOptions: 'DENY',
+            xPermittedCrossDomainPolicies: 'none',
+            xXSSProtection: '1; mode=block',
+            referrerPolicy: 'strict-origin',
+        },
+        hidePoweredBy: true,
     },
 });

@@ -46,6 +46,7 @@
         "minisearch": "^7.1.1",
         "nepali-calendar-js": "https://github.com/pixunil/nepali-calendar-js",
         "nodemailer": "^6.7.8",
+        "nuxt-security": "^2.4.0",
         "pageres": "^8.1.0",
         "papaparse": "^5.4.1",
         "plausible-api": "https://github.com/avo7/plausible-api.git#main",
@@ -126,7 +127,7 @@
         "vue-tsc": "^3.0.7",
         "vuedraggable": "^4.1.0"
     },
-    "packageManager": "pnpm@10.15.0",
+    "packageManager": "pnpm@10.17.1",
     "pnpm": {
         "onlyBuiltDependencies": [
             "@parcel/watcher",
