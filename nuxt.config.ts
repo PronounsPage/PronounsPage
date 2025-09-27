@@ -375,7 +375,6 @@ export default defineNuxtConfig({
             xContentTypeOptions: 'nosniff',
             xDNSPrefetchControl: 'off',
             xDownloadOptions: 'noopen',
-            xFrameOptions: 'DENY',
             xPermittedCrossDomainPolicies: 'none',
             xXSSProtection: '1; mode=block',
             referrerPolicy: 'strict-origin',
