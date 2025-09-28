@@ -38,7 +38,7 @@ async function warnInactive(db: Database) {
             AND events = '[]'
             AND customEvents = '[]'
             AND words like '%[]%[]%[]%[]%'
-            AND lastUpdate < ${ulid(now - week)}
+            AND (lastUpdate is null or lastUpdate < ${ulid(now - week)})
     `);
 
     console.log(emptyProfiles);
