@@ -54,20 +54,20 @@ async function warnInactive(db: Database) {
             >(SQL`
                 SELECT u.id, u.username, u.email, u.bannedReason, u.inactiveWarning
                 FROM users u
-                WHERE u.id = '${user.id}'
+                WHERE u.id = ${user.id}
             `);
             if (userRefreshed!.inactiveWarning !== null) {
                 continue;
             }
 
             if (userRefreshed!.email.endsWith('.oauth')) {
-                await db.get(`
+                await db.get(SQL`
                     UPDATE users SET inactiveWarning = ${now - week - 1000}
-                    WHERE id = '${userRefreshed!.id}'
+                    WHERE id = ${userRefreshed!.id}
                 `);
                 continue;
             }
-            await db.get(`UPDATE users SET inactiveWarning = ${now} WHERE id = '${userRefreshed!.id}'`);
+            await db.get(SQL`UPDATE users SET inactiveWarning = ${now} WHERE id = ${userRefreshed!.id}`);
             if (userRefreshed!.bannedReason !== null) {
                 continue;
             }
