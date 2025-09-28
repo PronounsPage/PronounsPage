@@ -2,6 +2,7 @@ import './setup.ts';
 
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
+import { ulid } from 'ulid';
 
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
@@ -22,6 +23,32 @@ const twoWeeks = 14 * 24 * 60 * 60 * 1000;
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 async function warnInactive(db: Database) {
+    console.log('--- Finding totally empty cards ---');
+
+    const emptyProfiles = await db.all<{id: string}>(SQL`
+        SELECT id
+        FROM profiles
+        WHERE
+            names = '[]'
+            AND pronouns = '[]'
+            AND description = ''
+            AND links = '[]'
+            AND flags = '[]'
+            AND customFlags = '[]'
+            AND events = '[]'
+            AND customEvents = '[]'
+            AND words like '%[]%[]%[]%[]%'
+            AND lastUpdate < ${ulid(now - week)}
+    `);
+
+    console.log(emptyProfiles);
+    console.log(emptyProfiles.length);
+    if (execute) {
+        for (const { id } of emptyProfiles) {
+            await db.get(SQL`DELETE FROM profiles WHERE id = ${id}`);
+        }
+    }
+
     console.log('--- Fetching ids to warn ---');
 
     const users = await db.all<Pick<User, 'id' | 'username' | 'email' | 'bannedReason'>>(`
