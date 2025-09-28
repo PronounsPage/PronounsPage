@@ -25,7 +25,7 @@ const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 async function warnInactive(db: Database) {
     console.log('--- Finding totally empty cards ---');
 
-    const emptyProfiles = await db.all<{id: string}>(SQL`
+    const emptyProfiles = await db.all<{ id: string }>(SQL`
         SELECT id
         FROM profiles
         WHERE
