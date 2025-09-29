@@ -84,11 +84,13 @@ Co ciekawe brak formy grzecznościowej, tj. zwracanie się „na ty”, jest pop
 Skoro jednak traktujemy niebinarność jako coś zupełnie normalneno to muszą istnieć formy pozwalające wyrażać
 stosunek nieznajomości lub grzeczności również wobec os. niebinarnych.
 
-<div class="small"><em>
-Na podstawie:
-
-1. Zenon Klemensiewicz, „Pan i obywatel”, [w:] „Język polski”,1946,
-2. Krystyna Pisarkowa, „Jak się tytułujemy i zwracamy do drugich?”, [w:] „Język polski” 1979
-3. Jacek Wasilewski, Bezecnik gramatyki polskiej”. Tajemnice językowego półświatka, 2021
-4. Rada Języka Neutralnego “Niebinarny Spis Powszechny” 2025
-</em></div>
+<div class="small fst-italic">
+  <p>Na podstawie:</p>
+  
+  <ol>
+  <li>Zenon Klemensiewicz, „Pan i obywatel”, [w:] „Język polski”,1946,</li>
+  <li>Krystyna Pisarkowa, „Jak się tytułujemy i zwracamy do drugich?”, [w:] „Język polski” 1979</li>
+  <li>Jacek Wasilewski, Bezecnik gramatyki polskiej”. Tajemnice językowego półświatka, 2021</li>
+  <li>Rada Języka Neutralnego “Niebinarny Spis Powszechny” 2025</li>
+  </ol>
+</div>
