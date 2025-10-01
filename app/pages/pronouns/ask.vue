@@ -47,9 +47,7 @@ useSimpleHead({
                 <T>pronouns.examples.header</T><T>quotation.colon</T>
             </h2>
             <ul>
-                <li v-for="(example, i) in $t('pronouns.ask.examples')" :key="i">
-                    <LinkedText :text="example" />
-                </li>
+                <T list>pronouns.ask.examples</T>
             </ul>
         </section>
 
