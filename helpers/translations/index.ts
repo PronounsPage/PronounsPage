@@ -2,6 +2,7 @@ import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
 import { mergeTranslationProposals, createTranslationFiles } from '~~/helpers/translations/functions.ts';
+import { migrateTranslationFiles } from '~~/helpers/translations/migrate.ts';
 import locales from '~~/locale/locales.ts';
 
 yargs(hideBin(process.argv))
@@ -57,6 +58,17 @@ yargs(hideBin(process.argv))
         },
         async (args) => {
             await createTranslationFiles(args.locale);
+        },
+    )
+    .command(
+        'migrate',
+        'Migrate translation files with respect to schema changes ' +
+        'like renamed keys, removed keys, added parameters, format changes',
+        async () => {
+            await migrateTranslationFiles('_base');
+            for (const locale of locales) {
+                await migrateTranslationFiles(locale.code);
+            }
         },
     )
     .example([
