@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 
 import { deepListKeys } from '#shared/helpers.ts';
 import { listMissingTranslations } from '#shared/missingTranslations.ts';
-import { DictNode, parse } from '~~/helpers/translations/sumlAst.ts';
+import { DictEntry, DictNode, parse } from '~~/helpers/translations/sumlAst.ts';
 import type { Node } from '~~/helpers/translations/sumlAst.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
@@ -82,6 +82,37 @@ export const createTranslationFiles = async (locale: string) => {
     await fs.mkdir(`${rootDir}/locale/${locale}`, { recursive: true });
     await saveDocument(`locale/${locale}/config.suml`, configDocument);
     await saveDocument(`locale/${locale}/translations.suml`, translationsDocument);
+};
+
+export const traverse = (node: Node, path: string[]): Node | undefined => {
+    if (!(node instanceof DictNode)) {
+        throw new Error('node must be DictNode');
+    }
+
+    const childNode = node.items.find((item) => item.key === path[0])?.value;
+    if (path.length === 1) {
+        return childNode;
+    }
+    if (!childNode) {
+        return undefined;
+    }
+    return traverse(childNode, path.slice(1));
+};
+
+export const traverseOrCreateDict = (node: Node, path: string[]): DictNode => {
+    if (!(node instanceof DictNode)) {
+        throw new Error('node must be DictNode');
+    }
+    if (path.length === 0) {
+        return node;
+    }
+
+    let childNode = node.items.find((item) => item.key === path[0])?.value;
+    if (!childNode) {
+        childNode = new DictNode([], []);
+        node.items.push(new DictEntry(path[0], childNode, []));
+    }
+    return traverseOrCreateDict(childNode, path.slice(1));
 };
 
 export const remove = (node: Node, path: string[]) => {
