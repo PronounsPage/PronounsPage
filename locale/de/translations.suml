@@ -45,7 +45,7 @@ home:
             Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination <kbd>Alt Gr+&lt;</kbd>) hinzufügst.
             Benutze dafür die {https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen=Lautschrift IPA (Internationales Phonetisches Alphabet)}.
             Ein Beispiel wäre: <code>sier|zi:ɐ̯</code> = „sier“, ausgesprochen wie /zi:ɐ̯/.
-        compressedAlternative: 'komprimierte Formattierung verwenden'
+        compressedAlternative: 'komprimierte Formatierung verwenden'
     whatisit: 'Was ist das Problem mit Pronomen?'
     mission:
         header: 'Unsere Mission'
@@ -459,7 +459,6 @@ faq:
                     grammatikalisch eine Lüge über deine eigene Identität eingebaut hat.
                     Dass dich selbst eine einfache Konversation nur wegen
                     der verwendeten Deklinationen dysphorisch macht, unabhängig von dem eigentlichen Inhalt.
-                    The same issue might seem trivial for some while being very important to others.
                 - >
                     Es gibt unterschiedliche Probleme auf dieser Welt,
                     aber sie sollten nicht als Ausrede miteinander verglichen werden,
@@ -483,7 +482,7 @@ faq:
                 - >
                     Es stimmt, dass unter einem Pronomen wie „{/er=er/ihm}“
                     nicht nur Pronomen im grammatikalischen Sinne (ein Wort, das ein Substantiv <em>ersetzt</em>),
-                    sondern auch Artikel (ein Wort, das ein Substantiv <em>begleitet</em>, also vorangesteltt ist),
+                    sondern auch Artikel (ein Wort, das ein Substantiv <em>begleitet</em>, also vorangestellt ist),
                     Adverbien (spezifizieren die Art und Weise des Prädikats)
                     und Adjektive (spezifizieren ein Substantiv)
                     zu finden sind.
@@ -794,7 +793,7 @@ user:
             invalid: 'Der Username muss zwischen 4 und 16 Zeichen lang sein und darf nur Zahlen, Buchstaben, Punkte, Bindestriche und Unterstriche enthalten.'
             taken: 'Dieser Username ist vergeben.'
             nonascii: >
-                Warnung: Wenn du einen Username wählst, der Zeichen außerhalb des ASCII-Zeichensatzes enhält (wie Umlaute oder ß),
+                Warnung: Wenn du einen Username wählst, der Zeichen außerhalb des ASCII-Zeichensatzes enthält (wie Umlaute oder ß),
                 beachte bitte, dass dann in einigen Fällen der Link zu deinem Profil in einem etwas unleserlicheren Format angezeigt wird: „@%encoded%“
         changeEmail:
             header: 'Mailadresse'
@@ -854,7 +853,7 @@ user:
             Du kannst unter dem selben Account eine Visitenkarte pro Sprache haben
             und diese Visitenkarte sind über den gemeinsamen Username @username verknüpft.
             Du kannst auch mehrere voneinander unabhängige Accounts erstellen,
-            zum Beipiel einen für deine Mail-Signatur im Arbeitsumfeld,
+            zum Beispiel einen für deine Mail-Signatur im Arbeitsumfeld,
             und einen weiteren für deine engen Freund*innen.
             Wenn du Accounts hier hinzufügst kannst du zwischen diesen einfach wechseln.
     emailMissing: >
@@ -1068,7 +1067,7 @@ profile:
         error:
             signature: 'Ungültige Signatur, kann die Integrität der Sicherungsdatei nicht verifizieren'
     markdown:
-        enable: 'Verwende Formattierung mit Markdown in deiner Visitenkarte'
+        enable: 'Verwende Formatierung mit Markdown in deiner Visitenkarte'
         features: 'Zeige unterstützte Markdownsyntax'
         examples:
             - 'ein **fettgedruckter** Text'
@@ -1415,7 +1414,7 @@ flags_alt:
     _Butch: >
         Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen,
         die einen Farbverlauf von dunkelblau oben über weiß in der Mitte zu violett unten bilden.
-    _hrc: 'Ein quadratisches Logo mit rotem Hintegrund und einem pinken Gleichheitszeichen „=“'
+    _hrc: 'Ein quadratisches Logo mit rotem Hintergrund und einem pinken Gleichheitszeichen „=“'
     _law: 'Ein Paragrafenzeichen: „§“'
     _mspec_lesbians: >
         Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
@@ -1426,7 +1425,7 @@ flags_alt:
         Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
         Hellgrün, Weiß, Hellblau und Hellorange
     _yellow-ribbon: 'Eine gelbe Schleife'
-    _zaimki: 'Logo von pronouns.page: zwei stilisierte Buchstaben „P“, das erste um 180° gedrecht'
+    _zaimki: 'Logo von pronouns.page: zwei stilisierte Buchstaben „P“, das erste um 180° gedreht'
     Abroromantic: >
         Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
         Grün, Pfefferminzgrün, Weiß, Rosa, Rosarot;
@@ -1647,11 +1646,11 @@ flags_alt:
     Neutrois: 'Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Weiß, Grün und Schwarz.'
     Nonbinary: 'Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen: Gelb, Weiß, Violett und Schwarz.'
     Omniromantic: >
-        Eine rechteckige Flgge mit fünf gleichbreiten, horizontalen Streifen:
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
         Rosa, Pink, Dunkelviolett, Blauviolett und Hellblau;
         innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
     Omnisexual: >
-        Eine rechteckige Flgge mit fünf gleichbreiten, horizontalen Streifen:
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
         Rosa, Pink, Dunkelviolett, Blauviolett und Hellblau.
     Oriented_Aroace: >
         Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
@@ -1715,10 +1714,10 @@ flags_alt:
         Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
         Rot, Orange, Gelb, Grün, Blau und Violett.
     Queer_: >
-        Eine rechteckige Flagge mit elfenbeinweißem Hintegrund und zwei nach unten zeigenden Winkeln:
+        Eine rechteckige Flagge mit elfenbeinweißem Hintergrund und zwei nach unten zeigenden Winkeln:
         Hellviolett und Dunkelviolett.
     Queerian: >
-        Eine rechteckige Flagge mit elfenbeinweißem Hintegrund und vier nach unten zeigenden Winkeln:
+        Eine rechteckige Flagge mit elfenbeinweißem Hintergrund und vier nach unten zeigenden Winkeln:
         Elfenbeinweiß, Pink, Blauviolett und Violett.
     Queerplatonic: >
         Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
@@ -1826,7 +1825,7 @@ calendar:
         trans_remembrance_day: 'Gedenktag für die Opfer von Transphobie'
         trans_visibility_day: 'Internationaler Tag für Trans-Sichtbarkeit'
         zero_discrimination_day: 'Tag ohne Diskriminierung'
-        arospec_week: 'Aromantische Bewustseinswoche'
+        arospec_week: 'Aromantische Bewusstseinswoche'
         asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Woche der Asexualität}'
         bisexual_week: 'Bisexuelle Bewusstseinswoche'
         pronouns_day: 'Tag der Pronomen'
