@@ -549,8 +549,6 @@ links:
     social: 'Rețele de socializare'
     languageVersions: 'Versiuni în alte limbi'
 
-people: ~
-
 english: # TODO
     header: 'English'
     headerLong: 'An overview in English'

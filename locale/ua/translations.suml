@@ -535,8 +535,6 @@ links:
 
     blog: 'Блог'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'
