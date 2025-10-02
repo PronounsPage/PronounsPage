@@ -14,7 +14,7 @@ home:
     about:
         - >
             Pronouns are those words that we use instead of calling someone by their name every time we mention them.
-            Most people use {/he=“he/him”} and {/she=“she/her”}, so we automatically assume which one to call them based on someone's looks.
+            Most people use {#link to=|/he|}“he/him”{/link} and {#link to=|/she|}“she/her”{/link}, so we automatically assume which one to call them based on someone's looks.
             But it's actually not that simple…
         - >
             Gender is complicated. Some people “don't look like” their gender.
@@ -27,7 +27,7 @@ home:
             Why does it matter? Because of simple human decency.
             You wouldn't call Ashley “Samantha” just because you like that name more
             or because “she looks like a Samantha to you”.
-            Or even if she <em>does</em> have the name “Samantha” in her birth certificate
+            Or even if she {#italics}does{/italics} have the name “Samantha” in her birth certificate
             but she absolutely hates it and prefers to use “Ashley”.
             And it's the exact same story with pronouns –
             if you don't want to be rude towards someone, please address them properly.
@@ -42,22 +42,22 @@ home:
         button: 'Show the generator'
         header2: 'Generate a link'
         base: 'Based on'
-        alt: 'You can also enter interchangeable forms in each field separately, eg. <code>him&her</code> = “him” or “her”.'
-        pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. <code>faerself|fɛɹsɛlf</code> = “faerself” pronounced as /fɛɹsɛlf/.'
+        alt: 'You can also enter interchangeable forms in each field separately, eg. {#code}him&her{/code} = “him” or “her”.'
+        pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. {#code}faerself|fɛɹsɛlf{/code} = “faerself” pronounced as /fɛɹsɛlf/.'
         compressedAlternative: 'Use the compressed formatting alternative'
     whatisit: 'What''s the deal with pronouns?'
     mission:
         header: 'Our mission'
         summary: 'We fight for freedom, respect and inclusivity in language.'
         freedom: >
-            <strong>Freedom</strong>
-            – so that everyone can use <em>for themselves</em>
+            {#bold}Freedom{/bold}
+            – so that everyone can use {#italics}for themselves{/italics}
             whatever pronouns they feel describe them best.
         respect: >
-            <strong>Respect</strong>
-            – so that <em>other people's</em> pronouns are respected.
+            {#bold}Respect{/bold}
+            – so that {#italics}other people's{/italics} pronouns are respected.
         inclusivity: >
-            <strong>Inclusivity</strong>
+            {#bold}Inclusivity{/bold}
             – so that when we're referring to a person we don't know or a group of people,
             we don't assume their gender and don't exclude them for any reason.
     million: 'We’re celebrating 1 million registered accounts! Thanks, y’all!'
@@ -74,7 +74,7 @@ pronouns:
     examples:
         header: 'Example usage in sentences'
         shuffle: 'Show different example'
-        shuffleNamed: 'Show different example for %category%'
+        shuffleNamed: 'Show different example for {$category}'
     plural: 'Plural'
     intro: 'My pronouns are'
     normative: 'Normative'
@@ -86,8 +86,8 @@ pronouns:
         description: >
             Some people prefer not using any pronouns, instead being referred by name, initial,
             omitting pronouns with passive voice, or restructuring the sentence.
-            See: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania's guide},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal on LGBTA Wiki}
+            See: {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}lypomania's guide{/link},
+            {#link to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nullpronominal on LGBTA Wiki{/link}
         button: 'Generate a link with a name or initial'
         base: 'Name or initial'
     emoji:
@@ -100,7 +100,7 @@ pronouns:
         description: >
             Even though for many people it's incredibly important that people use specific pronouns to talk about them,
             others don't mind being addressed in any way – as long as the context is clear as to who one talks about.
-        options: 'check out the options [share]{/pronouns=here}.'
+        options: 'check out the options {#icon name=share/}{#link to=|/pronouns|}here{/link}.'
     ask:
         description: >
             Some people prefer to be asked after pronouns regularly,
@@ -112,7 +112,7 @@ pronouns:
                 Person B meets person A.
                 Before using gendered forms for person A, person B asks “What are your pronouns?”
             - >
-                Person A responds “{/they=they/them}, but please ask me again tomorrow.”
+                Person A responds “{#link to=|/they|}they/them{/link}, but please ask me again tomorrow.”
     comprehensive:
         simple: 'simple'
         comprehensive: 'comprehensive'
@@ -155,7 +155,7 @@ sources:
         extra: 'Additional info (translator, name of journal, …)'
         year: 'Release year (of the English version)'
         fragments: 'Fragments'
-        fragmentsInfo: 'You can mark the relevant pronouns using square brackets: “Then \[\[they]] saw how \[\[they]] did all of that to \[\[themselves]].”'
+        fragmentsInfo: 'You can mark the relevant pronouns using square brackets: “Then [[they]] saw how [[they]] did all of that to [[themselves]].”'
         comment: 'Comment'
         link: 'Link to the content'
         thanks: 'Thanks for contributing!'
@@ -189,8 +189,8 @@ nouns:
             Below we present a dictionary of the words to watch out for.
             You can contribute to it and add your suggestions.
         - >
-            Keep in mind that it's a dictionary of <em>ideas, proposals</em>.
-            Not all quoted forms will make sense in every context, not all are <em>fully</em> gender neutral
+            Keep in mind that it's a dictionary of {#italics}ideas, proposals{/italics}.
+            Not all quoted forms will make sense in every context, not all are {#italics}fully{/italics} gender neutral
             (but they're used by some nonbinary people to express themselves outside of the gender binary),
             and not every word here can be used for any given nonbinary person – just ask what they prefer to be called.
 
@@ -233,7 +233,7 @@ nouns:
         header: 'Noun conventions'
         intro: 'Use for me'
         none: '(No convention)'
-        expand: 'show all %count% regular forms'
+        expand: 'show all {$count} regular forms'
     declension:
         edit: 'edit declensions'
         none: '(No declension)'
@@ -290,33 +290,33 @@ faq:
                     Even from a purely biological standpoint we distinguish chromosomal sex,
                     genetic sex, hormonal sex, phenotypic sex…
                     They aren't necessarily congruent with each other, they don't have to be binary.
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(more info here)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(more info here){/link}.
                     And when we get to the cultural aspect, “gender” is a social construct.
                     Depending on time and location being “a woman” or “a man” can mean having radically different
                     rights, duties, norms… In Europe men used to wear high heels and stockings,
                     and native peoples of North America have been recognising a third gender for centuries
-                    {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}, etc. etc.
+                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, etc. etc.
                 - >
                     Nonbinary is an umbrella term describing the identity of people
                     who don't fit the binary man/woman distinction.
                     It includes for instance people who are
-                    {https://gender.wikia.org/wiki/Agender=agender},
-                    {https://gender.wikia.org/wiki/Gender_Fluid=gender fluid},
-                    {https://gender.wikia.org/wiki/Demigirl=demigirls},
-                    {https://gender.wikia.org/wiki/Demiboy=demiboys},
-                    and {https://gender.wikia.org/wiki/Non-binary=many many others}.
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}agender{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}gender fluid{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demigirls{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demiboys{/link},
+                    and {#link to=|https://gender.wikia.org/wiki/Non-binary|}many many others{/link}.
                 - >
                     Nonbinary isn't necessarily something “between” masculinity and femininity. More like “beyond”.
                     Nonbinary people don't have to be androgynous, don't have to use neutral pronouns, etc.
                     It's about being free from gender roles, not about creating new ones.
         why-respect:
-            question: 'Why should I respect some <em>strange</em> pronouns?'
+            question: 'Why should I respect some {#italics}strange{/italics} pronouns?'
             answer:
                 - >
                     Because addressing people in the way they want to be addressed is the basis of social relations.
                     You wouldn't call Ashley “Samantha”, you wouldn't drop “sir”/“madam” when addressing your supervisor, etc.
-                    And there's people who don't want to be called either “{/he=he}” or “{/she=she}”.
-                    If you don't accept that, it only shows <em>you</em> in bad light.
+                    And there's people who don't want to be called either “{#link to=|/he|}he{/link}” or “{#link to=|/she|}she{/link}”.
+                    If you don't accept that, it only shows {#italics}you{/italics} in bad light.
                 - >
                     “Strange pronouns” are just a matter of getting used to.
         made-up:
@@ -338,14 +338,14 @@ faq:
                     Instead, you could just ask “what are your pronouns?” or “how should I refer to you?”)
                 - >
                     It's also important to normalise simply telling people your pronouns when you introduce yourself.
-                    “Hi, I'm Michæl, {/he=he/him}”. It's not hard – but for trans and nonbinary people it means so much!
+                    “Hi, I'm Michæl, {#link to=|/he|}he/him{/link}”. It's not hard – but for trans and nonbinary people it means so much!
                     It's even easier done online: just put your pronouns (or a link to examples from our website) to your bio.
                 - >
                     Remember also that many people might use a different name and a different set of pronouns depending on situation.
                     They might not be out among friends or coworkers yet, but among friends be comfortable living their truth.
                     Be mindful. You might for instance ask them “which pronouns should I use in front of your boss?”, etc.
                 - >
-                    Some people give multiple pronouns, eg. “{/he&she=he/she}” or “{/they&he=they/he}”.
+                    Some people give multiple pronouns, eg. “{#link to=|/he&she|}he/she{/link}” or “{#link to=|/they&he|}they/he{/link}”.
                     That means they like all of those forms. Usually, the first one is the preferred one.
         who-uses-it:
             question: 'Does anyone even use that?'
@@ -361,22 +361,22 @@ faq:
                     It's just a tool that we use to communicate.
                     When we change as a society, and when the world around us changes,
                     we adjust the language we use to be able to better describe it.
-                    We're its users, so <em>we're the authority</em> on how we want to use it.
+                    We're its users, so {#italics}we're the authority{/italics} on how we want to use it.
                 - >
                     Dictionaries take their time to start including those changes,
                     which doesn't make the change illegitimate in any way.
                     But eventually the new forms, if used often enough, get included in dictionaries.
-                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, for example,
-                    accepts the use of {/they=singular “they”} as a nonbinary pronoun.
+                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, for example,
+                    accepts the use of {#link to=|/they|}singular “they”{/link} as a nonbinary pronoun.
                 - >
-                    You can also read some {https://scholar.google.com/scholar?hl=en&q=neopronouns=academic papers}
+                    You can also read some {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}academic papers{/link}
                     on neopronouns.
         bio:
             question: 'Why should I put my pronouns in bio on social media?'
             answer:
                 - >
-                    If you're cis (= not trans) and you use “{/he=he}” or “{/she=she}” matching your gender,
-                    you might think that your pronouns are <em>obvious</em>.
+                    If you're cis (= not trans) and you use “{#link to=|/he|}he{/link}” or “{#link to=|/she|}she{/link}” matching your gender,
+                    you might think that your pronouns are {#italics}obvious{/italics}.
                     And yeah, maybe that's true – as long as your name is mentioned in the profile (and is traditionally male of female)
                     or if you have your picture as avatar.
                     Many people don't – so it's hard to guess how they want to be called.
@@ -391,7 +391,7 @@ faq:
                     Alas, it also exposes and singles us out.
                     But if cis people do the same, it means the world for us.
                     It makes us feel more comfortable, safe and welcome
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(more reasons here).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(more reasons here).{/link}
         change:
             question: 'Can I change my pronouns?'
             answer:
@@ -400,7 +400,7 @@ faq:
                     So why would it be strange that they discovered a part of their identity,
                     stopped liking their name, discovered a label that fits them well, etc.?
         get-used-to:
-            question: 'Is it strange that I can''t get used to <em>my own</em> new pronouns?'
+            question: 'Is it strange that I can''t get used to {#italics}my own{/italics} new pronouns?'
             answer:
                 - >
                     Not at all! After many years of using pronouns congruent with one's gender assigned at birth
@@ -414,7 +414,7 @@ faq:
             answer:
                 - >
                     Because this phrase suggests that someone's pronouns are just a whim.
-                    If someone just “prefers” to be called she, he won't <em>really</em> feel bad, if I call him a “he”, right?
+                    If someone just “prefers” to be called she, he won't {#italics}really{/italics} feel bad, if I call him a “he”, right?
                     They look like a guy, after all, so it's gonna be easier for me!
                 - >
                     No! It's our pronouns. Not our “preferred pronouns”. It's our names, not our “preferred names”.
@@ -424,7 +424,7 @@ faq:
             answer:
                 - >
                     Because gender ≠ pronouns. Pronouns are just grammar.
-                    Nonbinary folks can use binary pronouns, some lesbians use {/he=he/him} for cultural reasons, etc.
+                    Nonbinary folks can use binary pronouns, some lesbians use {#link to=|/he|}he/him{/link} for cultural reasons, etc.
                 - >
                     Simply say “pronouns” or “personal pronouns”.
         bigger-problems:
@@ -436,7 +436,7 @@ faq:
                     That even simple conversations make you dysphoric, no matter what they're about…
                 - >
                     There are different kinds of problems in this world,
-                    but we shouldn't be comparing them as an excuse to dismiss those that we <em>don't really want to</em> solve.
+                    but we shouldn't be comparing them as an excuse to dismiss those that we {#italics}don't really want to{/italics} solve.
                     There's eight billion people on this planet – we can manage to work on multiple issues at once!
                     Every person has different needs and different resources available.
                 - >
@@ -483,8 +483,8 @@ faq:
                 - >
                     There's a generator on the homepage, you can use it to create a link to any pronoun set you like.
                 - >
-                    You can also just list the five forms using slashes, eg. {/ze/zem/zir/zirs/zirself=ze/zem/zir/zirs/zirself}.
-                    Keep in mind that <strong>all five forms</strong> are required in that case, otherwise the app can only guess what exactly you mean.
+                    You can also just list the five forms using slashes, eg. {#link to=|/ze/zem/zir/zirs/zirself|}ze/zem/zir/zirs/zirself{/link}.
+                    Keep in mind that {#bold}all five forms{/bold} are required in that case, otherwise the app can only guess what exactly you mean.
 
 links:
     header: 'Links'
@@ -523,13 +523,13 @@ contact:
         calendar: 'Queer Calendar Bot'
         shop: 'Merch'
     faq: >
-        Before you write, <strong>check out our </strong>{/faq=<strong>FAQ</strong>} – maybe the answer to your question is already there.
+        Before you write, {#bold}check out our {/bold}{#link to=|/faq|}{#bold}FAQ{/bold}{/link} – maybe the answer to your question is already there.
     technical: >
-        Do you see <strong>a bug</strong> or have a technical question?
-        Please include your username and <strong>as many details as possible</strong> in your message
+        Do you see {#bold}a bug{/bold} or have a technical question?
+        Please include your username and {#bold}as many details as possible{/bold} in your message
         (what does the error message say? are you on your phone or a desktop? which browser do you use?
         what steps can we do to reproduce the issue? can you attach a screenshot or a screen recording? etc.)
-        Please also <strong>try disabling extensions</strong> that might be breaking the page
+        Please also {#bold}try disabling extensions{/bold} that might be breaking the page
         (eg. ad blockers mistakenly removing something that isn't an ad) and see if that helps.
     hate: >
         Wanna send us queerphobic hate mail?
@@ -538,7 +538,7 @@ contact:
     language: >
         We're an international team – people who created a specific language version
         might not be the same people who will read your message.
-        So, if possible, we'd appreciate, if you contacted us in <strong>English or Polish</strong>.
+        So, if possible, we'd appreciate, if you contacted us in {#bold}English or Polish{/bold}.
     team:
         name: 'The “Neutral Language Council” collective'
         nameShort: 'Collective'
@@ -573,7 +573,7 @@ contact:
             allies: >
                 Some of those things require a perspective of a nonbinary person, others not necessarily.
                 That's why we also invite binary allies.
-            how: 'How to join? Send us an email to {mailto:contact@pronouns.page=contact@pronouns.page}, in which you:'
+            how: 'How to join? Send us an email to {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, in which you:'
             application:
                 - 'introduce yourself,'
                 - 'link to your pronouns.page profile,'
@@ -599,12 +599,12 @@ contact:
         version:
             header: 'Create a new language version'
             description: >
-                Instructions for {https://en.pronouns.page/new-version=creating a new language version are available here}.
-                Before starting, please {/contact=contact us} to coordinate with others that might be working on it too.
+                Instructions for {#link to=|https://en.pronouns.page/new-version|}creating a new language version are available here{/link}.
+                Before starting, please {#link to=|/contact|}contact us{/link} to coordinate with others that might be working on it too.
         technical:
             header: 'Submit a pull request'
             description: >
-                Technical tasks are managed on {https://gitlab.com/PronounsPage/PronounsPage/-/boards=this kanban board}.
+                Technical tasks are managed on {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}this kanban board{/link}.
                 Just pick an unassigned task from the “To Do” column, assign it to yourself and start working on it.
                 Don't hesitate to ask questions.
             footer: 'Technical tasks'
@@ -628,21 +628,21 @@ user:
         help: 'To log in or create an account you can either use the social media buttons or enter your email in the field below and then confirm the code you will have received in your mailbox.'
         placeholder: 'Email (or username, if you''re already registered)'
         action: 'Log in / register'
-        emailSent: 'We''ve sent you <strong>%email%</strong> an email with a 6-digit code. Enter it here. The code is single-use and stays valid for 15 minutes.'
+        emailSent: 'We''ve sent you {#bold}{$email}{/bold} an email with a 6-digit code. Enter it here. The code is single-use and stays valid for 15 minutes.'
         userNotFound: 'User not found.'
         email:
-            subject: 'Your login code is {{code}}'
+            subject: 'Your login code is {#morpheme name=code/}'
             instruction: 'To confirm your email address, enter the following single-use code on the website:'
             extra: 'If you didn''t order this code, simply ignore this message.'
         why: >
-            Registering lets you manage your cards ({/@example=like this one}).
-        passwordless: 'The website doesn''t store any passwords. {https://avris.it/blog/passwords-are-passé=More info.}'
+            Registering lets you manage your cards ({#link to=|/@example|}like this one{/link}).
+        passwordless: 'The website doesn''t store any passwords. {#link to=|https://avris.it/blog/passwords-are-passé|}More info.{/link}'
         instancePlaceholder: 'Instance'
         domainPlaceholder: 'Domain'
         deprecated: 'Deprecated'
         depreciationNotice: >
             This is not a reliable authentication provider.
-            <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
+            <a href="{$link}" target="_blank" rel="noopener">Check out this link for more details</a>.
             We highly recommend making sure that you have a different login method available.
         broken: 'Broken 😢'
         brokenNotice: >
@@ -661,21 +661,21 @@ user:
             taken: 'This username is taken.'
             nonascii: >
                 Warning: if you decide for a username that contains non-ASCII characters,
-                keep in mind that in some contexts the link to your profile will be encoded as a less friendly string: “@%encoded%”.
+                keep in mind that in some contexts the link to your profile will be encoded as a less friendly string: “@{$encoded}”.
         changeEmail:
             header: 'Email address'
             action: 'Change email'
             invalid: 'Invalid email address.'
             taken: 'This address is taken.'
             confirm: 'Confirm your email'
-    logout: 'Log out @%username%'
+    logout: 'Log out @{$username}'
     logoutAll: 'Log out from all accounts'
     avatar:
         header: 'Avatar'
         change: 'Change your avatar'
         failed: 'Please reconnect your social media to fix the missing avatar.'
         social: 'You can also copy an avatar from your connected social media accounts – just click on it in the list below.'
-    deleteAccount: 'Delete account @%username%'
+    deleteAccount: 'Delete account @{$username}'
     deleteAccountConfirm: 'Are you sure you want to remove your account? This will be irreversible!'
     socialConnection:
         header: 'Login methods'
@@ -683,11 +683,11 @@ user:
         connect: 'Connect'
         refresh: 'Refresh'
         disconnect: 'Disconnect'
-        disconnectConfirm: 'Are you sure you want to remove this connection? (You can always log in using email %email%)'
+        disconnectConfirm: 'Are you sure you want to remove this connection? (You can always log in using email {$email})'
     mfa:
         header: 'Multi-factor authentication'
         init: >
-            Scan this QR code (or enter the text code below) in your TOTP authenticator app (eg. {https://authy.com/=Authy})
+            Scan this QR code (or enter the text code below) in your TOTP authenticator app (eg. {#link to=|https://authy.com/|}Authy{/link})
             and then enter the initial token that gets generated.
         recovery:
             header: 'Recovery code'
@@ -727,7 +727,7 @@ profile:
     description: 'Description'
     names: 'Names'
     namesInfo: >
-        You can enter your <strong>names</strong> or <strong>initials</strong> with the spelling
+        You can enter your {#bold}names{/bold} or {#bold}initials{/bold} with the spelling
         and optionally with their pronunciation.
         Keep in mind that you need to specify pronunciation in IPA (International Phonetic Alphabet)
         so that it is in an universally recognized format.
@@ -739,13 +739,13 @@ profile:
             without: '(without voice)'
     pronouns: 'Pronouns'
     pronounsInfo: >
-        You can enter a <strong>pronoun</strong> (eg. “they” or “she/her”)
-        or a <strong>link</strong> (eg. “https://en.pronouns.page/e”)
+        You can enter a {#bold}pronoun{/bold} (eg. “they” or “she/her”)
+        or a {#bold}link{/bold} (eg. “https://en.pronouns.page/e”)
         or the custom five forms (eg. “ze/zem/zir/zirs/zirself”).
-        Keep in mind that <strong>all five forms</strong> are required in that case,
+        Keep in mind that {#bold}all five forms{/bold} are required in that case,
         otherwise the app can only guess what exactly do you mean.
-        You can also use {/pronouns#generator=<strong>the generator</strong>} to fill out sentences with custom forms.
-        If your pronouns follow the {/pronouns#nameself=<strong>nameself pattern</strong>},
+        You can also use {#link to=|/pronouns#generator|}{#bold}the generator{/bold}{/link} to fill out sentences with custom forms.
+        If your pronouns follow the {#link to=|/pronouns#nameself|}{#bold}nameself pattern{/bold}{/link},
         you can also use a colon shorthand (eg. “:star”).
     pronounsNotFound: 'Unrecognised format. Please check out the instruction above.'
     words: 'Words'
@@ -756,12 +756,12 @@ profile:
         header: 'Timezone'
         placeholder: 'Select your timezone'
         info: >
-            If you fill out this field, your card will tell people <strong>what time it is where you live</strong>.
+            If you fill out this field, your card will tell people {#bold}what time it is where you live{/bold}.
             Optionally, you can also chose to publish your approximate location.
         detect: 'Detect'
         publishArea: 'Publish the continent in your card'
         publishLocation: 'Publish the area in your card'
-        time: 'It''s %time% on a %weekday% in my timezone'
+        time: 'It''s {$time} on a {$weekday} in my timezone'
         approximate: 'Approximate location'
         areas:
             Africa: 'Africa'
@@ -792,8 +792,8 @@ profile:
         info: >
             The links that one puts publicly in one's profile will be marked with the shield icon,
             if they are verified by logging in using the given authentication provider,
-            or by a <code>rel="me"</code> tag pointing back to the card.
-            Our links also include a <code>rel="me"</code> tag, so that external websites can verify your card the other way round too.
+            or by a {#code}rel="me"{/code} tag pointing back to the card.
+            Our links also include a {#code}rel="me"{/code} tag, so that external websites can verify your card the other way round too.
     column: 'Column'
     opinions:
         header: 'Legend/opinions'
@@ -825,7 +825,7 @@ profile:
             invalidOpinion: 'Selected icon was not found in the legend above'
         custom: 'custom, added by the user:'
     expendableList:
-        more: '… and %count% more items'
+        more: '… and {$count} more items'
         show: '(click to show)'
     header: 'Cards'
     list: 'Your cards'
@@ -856,51 +856,51 @@ profile:
         description: 'Only you can see this section'
     language:
         header: 'Language'
-        description: '@%username%''s card is also available in the following languages'
+        description: '@{$username}''s card is also available in the following languages'
         # if your language has declension and it's hard to fit the username in that sentence,
         # just make is 'This card is…'
     circles:
         header: 'My circle'
         info: >
-            In this field you can tag the <strong>people closest to you</strong>, along with information
+            In this field you can tag the {#bold}people closest to you{/bold}, along with information
             which (non-)gendered words you refer to them with (eg. “spouse” vs. “wife” vs. “husband”).
-            We're not a social medium, this is <strong>not a friends/followers list</strong>,
+            We're not a social medium, this is {#bold}not a friends/followers list{/bold},
             that's why the length of this field is pretty limited.
-            Keep in mind that people that you tag here <strong>will be able to see that</strong>
+            Keep in mind that people that you tag here {#bold}will be able to see that{/bold}
             – and might report you for harassment, if you decide to put in negative things about them.
-            If a connection in your circle is mutual, it will be marked with [s:shield-check].
+            If a connection in your circle is mutual, it will be marked with {#icon name=|s:shield-check|/}.
         relationship: 'Relationship (eg. “partner”, “best friend”)'
         mutual: 'This connection goes both ways'
         yourMentions:
             header: 'Your circles mentions'
             description: >
                 Here's the list of people who added you to their circles.
-                If you add them back, a checkmark [s:shield-check] will appear in both your cards.
+                If you add them back, a checkmark {#icon name=|s:shield-check|/} will appear in both your cards.
         validation:
             userNotFound: 'Such user doesn''t exist'
             required: 'Relationship is a required field'
         removeSelf:
             action: 'Remove yourself'
-            confirm: 'Are you sure you want to remove your profile from @%username%''s circle?'
+            confirm: 'Are you sure you want to remove your profile from @{$username}''s circle?'
         add: 'Add people to your circle'
     blocks:
         header: 'Blocked accounts'
         action: 'Block this person'
         confirm: >
-            Are you sure you want to block @%username%?
+            Are you sure you want to block @{$username}?
             You will not be able to see each other's cards or add each other to your circles.
             This can be reversed in your Account page.
         unblock:
             action: 'Unblock this person'
             confirm: >
-                Are you sure you want to unblock @%username%?
+                Are you sure you want to unblock @{$username}?
                 You will be able to see each other's cards or add each other to your circles.
         empty: 'You currently do not have any accounts blocked.'
         instruction: 'You can block a person by visiting their profile.'
     sensitive:
         header: 'Content warning'
         info: >
-            Some content might be allowed by our {/terms=Terms of Service},
+            Some content might be allowed by our {#link to=|/terms|}Terms of Service{/link},
             but still not be appropriate for minors, be potentially triggering for people with traumas, etc.
             Please be respectful to people visiting your card and warn them in advance.
             Examples of CW could be “mention of alcohol”, “sexual innuendos”, “mention of a queerphobic situation”…
@@ -942,7 +942,7 @@ profile:
             - 'some ==highlighted== text'
             - 'some ^superscript^'
             - 'some ~subscript~'
-            - 'use backslash to \_escape\_ this syntax'
+            - 'use backslash to \\_escape\\_ this syntax'
     calendar:
         header: 'Calendar'
         info:
@@ -996,14 +996,14 @@ crud:
     all: 'All'
     author: 'Added by'
     saved: 'Changes saved successfully!'
-    loginRequired: '{/account=Log in} to submit an entry'
+    loginRequired: '{#link to=|/account|}Log in{/link} to submit an entry'
     copyLink: 'Copy link'
     copy: 'Copy'
-    download: 'Download %name%'
+    download: 'Download {$name}'
     loadAll: 'Load all…'
     validation:
         genericForm: 'The submitted form is invalid. Correct the issues and send it again.'
-        listMaxLength: 'The maximum number of elements in this list is %maxlength%.'
+        listMaxLength: 'The maximum number of elements in this list is {$maxlength}.'
         invalidLink: 'Invalid URL format'
     alt: 'Alt text'
 
@@ -1011,13 +1011,13 @@ search:
     header: 'Search'
     tooShort: 'Start searching by entering at least three characters as a search term'
     tooLong: 'Search term cannot be larger than 256 characters'
-    noResults: 'No results for “%query%” found'
+    noResults: 'No results for “{$query}” found'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Source code} and content are licensed under {/license=OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Source code{/link} and content are licensed under {#link to=|/license|}OQL{/link}.
     using: >
-        Using {https://www.gradientmagic.com/=gradientmagic.com} and {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+        Using {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} and {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}
     links: 'Contact, social media'
     legal: 'Legal'
     financial: 'Financial transparency'
@@ -1059,23 +1059,23 @@ confirm:
 terms:
     header: 'Terms of Service'
     lastUpdate: 'Last Updated'
-    consent: 'By registering you''re accepting the {/terms=Terms of Service}.'
+    consent: 'By registering you''re accepting the {#link to=|/terms|}Terms of Service{/link}.'
     # you can leave the terms untranslated, or translate it (copy it from the English version)
     # and include the following disclaimer:
     translationDisclaimer: >
         The following text is just an auxiliary translation.
         The only legally binding version of the Terms of Service is the English one, available
-        {https://en.pronouns.page/terms=here}.
+        {#link to=|https://en.pronouns.page/terms|}here{/link}.
     content:
         intro: >
             These Terms of Service govern your access to and use of the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains,
+            {#bold}pronouns.page{/bold} and related subdomains and domains,
             operated by the “Neutral Language Council” collective
             and Nero Network (NL, KVK 88409120)
             who can be contacted via email:
         consent: >
             By using the Services you agree to be bound by these Terms of Service and you consent
-            to us collecting and processing your data as described in {/privacy=our Privacy Policy}.
+            to us collecting and processing your data as described in {#link to=|/privacy|}our Privacy Policy{/link}.
         accounts:
             header: 'Users and accounts'
             age: >
@@ -1105,7 +1105,7 @@ terms:
                 It is forbidden to post on the Service any Content that might break the law or violate social norms,
                 including but not limited to:
             violationsSeparator: ', '
-            violationsEnd: '. '
+            violationsEnd: '{{. }}'
             violationsExamples:
                 totalitarian: 'propagation of totalitarian regimes'
                 hateSpeech: 'hate speech'
@@ -1150,12 +1150,12 @@ terms:
     update:
         header: 'We''ve updated our Terms of Service.'
         intro: >
-            Hi! The following changes to our {https://en.pronouns.page/terms=Terms of Service} will come into effect on April 4th, 2023:
+            Hi! The following changes to our {#link to=|https://en.pronouns.page/terms|}Terms of Service{/link} will come into effect on April 4th, 2023:
         changes:
             - >
                 On our website we've never been allowing “Content that might break the law or violate social norms”.
                 It's a pretty broad rule, but we also provide a (non-exhaustive) list of examples of content that we consider harmful.
-                <strong>Ableist speech</strong> was missing from that list, but now it will be explicitly enumerated.
+                {#bold}Ableist speech{/bold} was missing from that list, but now it will be explicitly enumerated.
 
 privacy:
     header: 'Privacy Policy'
@@ -1163,7 +1163,7 @@ privacy:
     content:
         intro: >
             This Privacy Policy describes how the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains
+            {#bold}pronouns.page{/bold} and related subdomains and domains
             manages your personal data.
             The Service is operated by the “Neutral Language Council” collective
             and Nero Network (NL, KVK 88409120)
@@ -1182,21 +1182,21 @@ privacy:
         cookies: >
             We only use first-party cookies and local storage to keep you logged in and save your preferences.
         plausible: >
-            We use <strong>Plausible</strong> to analyse traffic on the website. Such data has no relation to your username, and your IP is anonymised.
-            You can read their privacy policy {https://plausible.io/privacy=<strong>here</strong>}.
+            We use {#bold}Plausible{/bold} to analyse traffic on the website. Such data has no relation to your username, and your IP is anonymised.
+            You can read their privacy policy {#link to=|https://plausible.io/privacy|}{#bold}here{/bold}{/link}.
         gtm: >
-            We use <strong>Google Tag Manager</strong> to analyse traffic on the website. Such data has no relation to your username.
-            You can read their privacy policy {https://support.google.com/tagmanager/answer/9323295=<strong>here</strong>}.
+            We use {#bold}Google Tag Manager{/bold} to analyse traffic on the website. Such data has no relation to your username.
+            You can read their privacy policy {#link to=|https://support.google.com/tagmanager/answer/9323295|}{#bold}here{/bold}{/link}.
         arc: >
-            We use <strong>arc.io</strong> to cover the costs of website maintenance without introducing ads.
+            We use {#bold}arc.io{/bold} to cover the costs of website maintenance without introducing ads.
             You can read more about them and their privacy policy
-            {https://arc.io/faq=<strong>here</strong>}.
+            {#link to=|https://arc.io/faq|}{#bold}here{/bold}{/link}.
         turnstile: >
-            We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent attacks.
+            We use {#bold}Cloudflare Turnstile{/bold} to filter out bots and prevent attacks.
             You can read their privacy policy
-            {https://www.cloudflare.com/privacypolicy=<strong>here</strong>}.
+            {#link to=|https://www.cloudflare.com/privacypolicy|}{#bold}here{/bold}{/link}.
         sentry: >
-            We use <strong>Sentry</strong> to monitor for errors and performance issues.
+            We use {#bold}Sentry{/bold} to monitor for errors and performance issues.
             The transmitted data has no relation to your username, unless it is contained inside the visited URL,
             and your IP is not stored.
         logsBackups: >
@@ -1211,14 +1211,14 @@ privacy:
             description: >
                 We use cookies and local storage to save your preferences (eg. dark mode)
                 and we use privacy-friendly third-party tools (Cloudflare Turnstile, Plausible) that might store their own cookies.
-            details: 'You can read more in our {/privacy=Privacy Policy}.'
+            details: 'You can read more in our {#link to=|/privacy|}Privacy Policy{/link}.'
         optional:
             header: 'Optional cookies'
             description: >
                 We show ads to fund the project.
                 You can agree for related third-parties to store information about you
                 for the purposes of gathering statistics and personalising ads.
-            details: 'You can read more in Ezoic''s {https://g.ezoic.net/privacy/pronouns.page=Privacy Policy}.'
+            details: 'You can read more in Ezoic''s {#link to=|https://g.ezoic.net/privacy/pronouns.page|}Privacy Policy{/link}.'
         accept: 'Accept'
         reject: 'Reject'
         revoke: 'Revoke personalised ads consent'
@@ -1231,7 +1231,7 @@ admin:
         email: 'Email'
         roles: 'Permissions'
         profiles: 'Profiles'
-        confirmRole: 'Are you sure you want to switch @%username%''s role to "%role%"?'
+        confirmRole: 'Are you sure you want to switch @{$username}''s role to "{$role}"?'
 
 table:
     empty: 'Empty…'
@@ -1282,15 +1282,15 @@ ban:
     visible: '(this will be visible to the user)'
     terms: 'Terms rules broken (required)'
     action: 'Ban this person'
-    confirm: 'Are you sure you want to ban @%username%?'
-    confirmUnban: 'Are you sure you want to remove ban (proposals) of @%username%? Keep in mind that it''s probably worth discussing such cases on Discord'
+    confirm: 'Are you sure you want to ban @{$username}?'
+    confirmUnban: 'Are you sure you want to remove ban (proposals) of @{$username}? Keep in mind that it''s probably worth discussing such cases on Discord'
     header: 'Your profile is no longer public.'
     banned: 'Profile not published'
-    termsIntro: 'According to our {/terms=Terms of Service}'
+    termsIntro: 'According to our {#link to=|/terms|}Terms of Service{/link}'
     appeal: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:moderation@pronouns.page=moderation@pronouns.page} and we might get another look in a bigger group.
+        or be aware of some issues. If you think your account didn't breach our {#link to=|/terms|}Terms of Service{/link},
+        please contact us at {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link} and we might get another look in a bigger group.
     appealEmail: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
         or be aware of some issues. If you think your account didn't breach our Terms of Service,
@@ -1299,9 +1299,9 @@ ban:
 report:
     action: 'Report abuse'
     comment: 'Please explain briefly what''s wrong with this profile'
-    confirm: 'Are you sure you want to report @%username%?'
+    confirm: 'Are you sure you want to report @{$username}?'
     sent: 'Your report has been sent. Thanks for your help!'
-    terms: 'Keep in mind what''s forbidden according to our {/terms=Terms of Service}'
+    terms: 'Keep in mind what''s forbidden according to our {#link to=|/terms|}Terms of Service{/link}'
     hoarding: 'Please don''t report for “username hoarding”. We automatically remove accounts without cards after a period of inactivity. Your report will not make it faster.'
 
 translationMode:
@@ -1721,7 +1721,7 @@ flags_alt:
 calendar:
     header: 'Calendar'
     headerLong: 'Queer Calendar'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'January'
         2: 'February'
@@ -1736,24 +1736,24 @@ calendar:
         11: 'November'
         12: 'December'
     dates:
-        1: 'January %day%'
-        2: 'February %day%'
-        3: 'March %day%'
-        4: 'April %day%'
-        5: 'May %day%'
-        6: 'June %day%'
-        7: 'July %day%'
-        8: 'August %day%'
-        9: 'September %day%'
-        10: 'October %day%'
-        11: 'November %day%'
-        12: 'December %day%'
+        1: 'January {$day}'
+        2: 'February {$day}'
+        3: 'March {$day}'
+        4: 'April {$day}'
+        5: 'May {$day}'
+        6: 'June {$day}'
+        7: 'July {$day}'
+        8: 'August {$day}'
+        9: 'September {$day}'
+        10: 'October {$day}'
+        11: 'November {$day}'
+        12: 'December {$day}'
     events:
         pride_month: 'Pride Month'
         trans_month: 'International Trans Awareness Month'
         zaimki_birthday: 'Birthday of Pronouns.page'
         agender_day: 'Agender Pride Day'
-        asexuality_day: '{https://internationalasexualityday.org/en/=International Asexuality Day}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/en/|}International Asexuality Day{/link}'
         bisexuality_day: 'Celebrate Bisexuality Day'
         drag_day: 'Drag Day'
         idahobit: 'International Day Against Homophobia, Transphobia and Biphobia'
@@ -1768,7 +1768,7 @@ calendar:
         trans_visibility_day: 'International Trans Day of Visibility'
         zero_discrimination_day: 'Zero Discrimination Day'
         arospec_week: 'Aromantic Spectrum Awareness Week'
-        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Ace Week{/link}'
         bisexual_week: 'Bisexual Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: 'Trans Awareness Week'
@@ -1857,9 +1857,9 @@ calendar:
         wrath_month: 'Queer Wrath Month'
         lesbian_aunts_day: 'Lesbian Aunts Day'
         aplatonic_visibility_day: 'Aplatonic Visibility Day'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Aromantic Visibility Day}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Aromantic Spectrum Visibility Day}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Day of Visibility for Non-monogamy}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Aromantic Visibility Day{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantic Spectrum Visibility Day{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Day of Visibility for Non-monogamy{/link}'
     banner: 'We''re celebrating/commemorating'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'
@@ -1878,17 +1878,17 @@ calendar:
 supportBanner:
     statement: 'We condemn war crimes.'
     links: >
-        Here's how you can help innocent people {https://supportukrainenow.org=in Ukraine},
-        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
-        and {https://donate.unhcr.org/int/en/general=in other areas of military conflict}.
+        Here's how you can help innocent people {#link to=|https://supportukrainenow.org|}in Ukraine{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}in Gaza{/link}
+        and {#link to=|https://donate.unhcr.org/int/en/general|}in other areas of military conflict{/link}.
 
 form:
     persistent:
         present:
             question: >
                 It looks like you have unsaved changes.
-                There’s a draft saved on your device on %time%.
+                There’s a draft saved on your device on {$time}.
                 Would you like to restore it?
             load: 'Restore draft'
             abandon: 'Abandon draft'
-        saved: 'Draft saved in your browser at %time%'
+        saved: 'Draft saved in your browser at {$time}'

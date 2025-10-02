@@ -14,7 +14,7 @@ home:
     about:
         - >
             Wir alle benutzen Pronomen. Wir benutzen sie, wenn wir eine Person erwähnen, ohne den Namen der Person zu verwenden.
-            Die meisten Menschen nutzen entweder {/sie=„sie“} oder {/er=„er“}, und wir schließen aus deren Aussehen und Namen, welches der beiden zu verwenden ist.
+            Die meisten Menschen nutzen entweder {#link to=|/sie|}„sie“{/link} oder {#link to=|/er|}„er“{/link}, und wir schließen aus deren Aussehen und Namen, welches der beiden zu verwenden ist.
             Aber in Wahrheit ist es nicht so einfach…
         - >
             Das Konzept von Geschlecht ist kompliziert. Manche Menschen „sehen nicht aus“ wie ihr Geschlecht.
@@ -26,7 +26,7 @@ home:
             Warum ist das wichtig? Einfach wegen des menschlichen Anstands.
             Du würdest Lea nicht „Marie“ nennen, nur weil dir der Name besser gefällt
             oder weil „sie wie eine Marie für dich aussieht“.
-            Oder auch wenn sie in der Geburtsurkunde „Marie“ stehen <em>hat</em>,
+            Oder auch wenn sie in der Geburtsurkunde „Marie“ stehen {#italics}hat{/italics},
             aber sie diesen Namen absolut hasst und lieber „Lea“ benutzt.
             Es ist dasselbe mit Pronomen –
             wenn du einer anderen Person gegenüber nicht unhöflich oder respektlos sein willst, verwende die richtigen Pronomen.
@@ -40,25 +40,25 @@ home:
         button: 'Zeige den Generator'
         header2: 'Generiere einen Link'
         base: 'Ausgehend von'
-        alt: 'Du kannst auch austauschbare Formen in jedes Feld eintragen, z.B. <code>er&sie</code> = „er“ oder „sie“.'
+        alt: 'Du kannst auch austauschbare Formen in jedes Feld eintragen, z.B. {#code}er&sie{/code} = „er“ oder „sie“.'
         pronunciation: >
-            Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination <kbd>Alt Gr+&lt;</kbd>) hinzufügst.
-            Benutze dafür die {https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen=Lautschrift IPA (Internationales Phonetisches Alphabet)}.
-            Ein Beispiel wäre: <code>sier|zi:ɐ̯</code> = „sier“, ausgesprochen wie /zi:ɐ̯/.
+            Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination {#kbd}Alt Gr+&lt;{/kbd}) hinzufügst.
+            Benutze dafür die {#link to=|https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen|}Lautschrift IPA (Internationales Phonetisches Alphabet){/link}.
+            Ein Beispiel wäre: {#code}sier|zi:ɐ̯{/code} = „sier“, ausgesprochen wie /zi:ɐ̯/.
         compressedAlternative: 'komprimierte Formatierung verwenden'
     whatisit: 'Was ist das Problem mit Pronomen?'
     mission:
         header: 'Unsere Mission'
         summary: 'Wir kämpfen für Freiheit, Respekt und Inklusivität in Sprache.'
         freedom: >
-            <strong>Freiheit</strong>
-            – dass jede Person <em>für sich selbst</em>
+            {#bold}Freiheit{/bold}
+            – dass jede Person {#italics}für sich selbst{/italics}
             bestimmen kann, welche Pronomen am besten zu ihr passen.
         respect: >
-            <strong>Respekt</strong>
-            –  dass <em>anderer Leute</em> Pronomen respektiert werden.
+            {#bold}Respekt{/bold}
+            –  dass {#italics}anderer Leute{/italics} Pronomen respektiert werden.
         inclusivity: >
-            <strong>Inklusivität</strong>
+            {#bold}Inklusivität{/bold}
             – dass wir keine Annahmen treffen über die Geschlechter von Personen,
             die wir nicht kennen, und sie dadurch ausschließen.
     million: 'Wir feiern 1 Million registrierte Konten! Herzlichen Dank euch allen!'
@@ -69,7 +69,7 @@ pronouns:
     examples:
         header: 'Beispielsätze'
         shuffle: 'Anderen Beispielsatz anzeigen'
-        shuffleNamed: 'Anderen Beispielsatz für %category% anzeigen'
+        shuffleNamed: 'Anderen Beispielsatz für {$category} anzeigen'
     plural: 'Plural'
     intro: 'Meine Pronomen sind'
     normative: 'Normativ'
@@ -105,7 +105,7 @@ pronouns:
         short: 'alle'
         description: >
             Auch wenn es für manche Menschen sehr wichtig ist, dass bestimmte Pronomen benutzt werden, wenn über sie geredet wird, ist es anderen egal, welche Pronomen für sie verwendet werden.
-        options: 'Überprüfe die Optionen [share]{/pronomen=hier}.'
+        options: 'Überprüfe die Optionen {#icon name=share/}{#link to=|/pronomen|}hier{/link}.'
         group:
             neutrum:
                 short: 'alle mit Neutrum'
@@ -130,7 +130,7 @@ pronouns:
                 Person B trifft Person A.
                 Bevor geschlechtsspezifische für Person A verwendet werden, fragt Person B „Was sind deine Pronomen?“
             - >
-                Person A antwortet „{/dey=dey/denen}, aber bitte frage mich morgen erneut.“
+                Person A antwortet „{#link to=|/dey|}dey/denen{/link}, aber bitte frage mich morgen erneut.“
     comprehensive:
         simple: 'häufige'
         comprehensive: 'erweitert'
@@ -154,8 +154,8 @@ sources:
     subheader: >
         Textkorpus der geschlechtsneutralen Sprache.
         Einige Beispiele sind mit Genehmigung von Illi Anna Heger
-        ({https://www.annaheger.de/darunterdarueber/=»they« Pronomen in Filmen/Serien übersetzen} und
-        {https://www.annaheger.de/pronomentexte/=Xier Pronomen in Texten, Serien, Filmen und Video Games}) übernommen.
+        ({#link to=|https://www.annaheger.de/darunterdarueber/|}»they« Pronomen in Filmen/Serien übersetzen{/link} und
+        {#link to=|https://www.annaheger.de/pronomentexte/|}Xier Pronomen in Texten, Serien, Filmen und Video Games{/link}) übernommen.
     toc: 'Inhaltsverzeichnis anzeigen'
     type:
         Book: 'Bücher'
@@ -180,7 +180,7 @@ sources:
         fragments: 'Fragmente'
         fragmentsInfo: >
             Du kannst relevante Pronomen durch eckige Klammern markieren:
-            „Kannst du \[\[denen]] bitte Bescheid geben, dass \[\[dey]] heute \[\[deren]] Trinkflasche vergessen hat?“
+            „Kannst du [[denen]] bitte Bescheid geben, dass [[dey]] heute [[deren]] Trinkflasche vergessen hat?“
         comment: 'Kommentar'
         link: 'Link zum Inhalt'
         thanks: 'Danke für deinen Beitrag!'
@@ -255,7 +255,7 @@ nouns:
         header: 'Substantivkonventionen'
         intro: 'Verwende für mich'
         none: '(keine Konvention)'
-        expand: 'zeige alle %count% reguläre Formen'
+        expand: 'zeige alle {$count} reguläre Formen'
     declension:
         edit: 'bearbeite Deklinationen'
         none: '(keine Deklination)'
@@ -305,32 +305,32 @@ faq:
                     Schon rein biologisch gesehen unterscheiden wir zwischen chromosomalem Geschlecht, genetischem Geschlecht,
                     hormonellem Geschlecht, phänotypischem Geschlecht…
                     Sie sind nicht unbedingt kongruent zueinander, sie müssen nicht binär sein.
-                    {https://tech.lgbt/@christin@lsbt.me/114399910987235631=(mehr Infos hier)}.
+                    {#link to=|https://tech.lgbt/@christin@lsbt.me/114399910987235631|}(mehr Infos hier){/link}.
                     Und wenn wir den kulturellen Aspekt betrachten ist „Geschlecht“ nur ein soziales Konstrukt.
                     Je nach Zeit und Ort kann „eine Frau“ oder „ein Mann“ zu sein bedeuten, radikal unterschiedliche Rechte,
                     Pflichten, Normen zu haben... In Europa trugen Männer früher hohe Absätze und Strümpfe,
                     während die Ureinwohner Nordamerikas seit Jahrhunderten ein drittes Geschlecht anerkennen
-                    {https://de.wikipedia.org/wiki/Two-Spirit=(two-spirit)}, etc.
+                    {#link to=|https://de.wikipedia.org/wiki/Two-Spirit|}(two-spirit){/link}, etc.
                 - >
                     Nicht-binär ist ein Oberbegriff, der die Identität von Menschen beschreibt,
                     die nicht in die binäre Unterscheidung Mann/Frau passen.
                     Es inkludiert zum Beispiel Menschen die
-                    {https://nibi.space/agender=agender},
-                    {https://nibi.space/genderfluid=genderfluid},
-                    {https://nibi.space/demigender=demigender},
-                    und {https://nibi.space/nichtbin%C3%A4r_und_genderqueer?redirect=1=viele andere}.
+                    {#link to=|https://nibi.space/agender|}agender{/link},
+                    {#link to=|https://nibi.space/genderfluid|}genderfluid{/link},
+                    {#link to=|https://nibi.space/demigender|}demigender{/link},
+                    und {#link to=|https://nibi.space/nichtbin%C3%A4r_und_genderqueer?redirect=1|}viele andere{/link}.
                 - >
                     Nichtbinär ist nicht unbedingt etwas „zwischen“ Weiblichkeit und Männlichkeit. Eher etwas darüber „hinaus“.
                     Nichtbinäre Menschen müssen nicht androgyn sein, müssen keine neutralen Pronomen verwenden, etc.
                     Es geht darum, frei von Geschlechterrollen zu sein, nicht darum, neue zu schaffen.
         why-respect:
-            question: 'Warum sollte ich manche <em>komischen</em> Pronomen respektieren?'
+            question: 'Warum sollte ich manche {#italics}komischen{/italics} Pronomen respektieren?'
             answer:
                 - >
                     Weil es die Grundlage sozialer Beziehungen ist, Menschen so anzusprechen, wie sie angesprochen werden wollen.
                     Du würdest Lea nicht „Marie“ nennen, du würdest nicht „Herr“/„Frau“ zu deinem Vorgesetzten sagen, etc.
-                    Und es gibt Menschen die weder mit „{/er=er}“ noch „{/sie=sie}“ angesprochen werden wollen.
-                    Wenn du das nicht akzeptieren kannst, dann zeigt <em>dich</em> das in einem schlechten Licht.
+                    Und es gibt Menschen die weder mit „{#link to=|/er|}er{/link}“ noch „{#link to=|/sie|}sie{/link}“ angesprochen werden wollen.
+                    Wenn du das nicht akzeptieren kannst, dann zeigt {#italics}dich{/italics} das in einem schlechten Licht.
                 - >
                     „Komische Pronomen“ sind nur eine Frage der Gewöhnung.
         made-up:
@@ -356,7 +356,7 @@ faq:
                     Stattdessen könntest du einfach fragen: „Was sind deine Pronomen?“ oder „Wie soll ich dich ansprechen?“)
                 - >
                     Es ist auch wichtig, es zu normalisieren, sich einfach mit seinen Pronomen vorzustellen.
-                    „Hi, Ich bin Michael, {/er=er/ihm}“.
+                    „Hi, Ich bin Michael, {#link to=|/er|}er/ihm{/link}“.
                     Es ist nicht schwer – aber für trans* und nicht-binäre Menschen bedeutet es so viel!
                     Online ist es noch einfacher: Füge einfach deine Pronomen (oder einen Link zu Beispielen von unserer Website) zu deiner „Bio“ hinzu.
                 - >
@@ -364,7 +364,7 @@ faq:
                     Sie hatten vielleicht vor manchen Freund*innen oder Arbeitskolleg*innen noch kein Coming-out, aber bei anderen Freund*innen fühlen sie sich wohl und gehen damit offen um.
                     Sei rücksichtsvoll. Du kannst zum Beispiel fragen: „Welche Pronomen soll ich vor deiner*m Chef*in benutzen?“, etc.
                 - >
-                    Manche Menschen geben mehrere Pronomen an, z.B. „{/er&sie=er oder sie}“ oder auch „{/sier&er=sier oder er}“.
+                    Manche Menschen geben mehrere Pronomen an, z.B. „{#link to=|/er&sie|}er oder sie{/link}“ oder auch „{#link to=|/sier&er|}sier oder er{/link}“.
                     Das bedeutet, dass sie alle diese Formen mögen. Normalerweise ist die erste die bevorzugte.
         who-uses-it:
             question: 'Benutzt das überhaupt irgendwer?'
@@ -380,22 +380,22 @@ faq:
                     Es ist nur ein Werkzeug, das wir zur Kommunikation verwenden.
                     Wenn wir uns als Gesellschaft verändern und sich die Welt um uns verändert,
                     passen wir die Sprache an, die wir verwenden, um diese besser beschreiben zu können.
-                    Wir sind die Nutzer*innen, also sind <em>wir die Autorität</em> wie wir es benutzen wollen.
+                    Wir sind die Nutzer*innen, also sind {#italics}wir die Autorität{/italics} wie wir es benutzen wollen.
                 - >
                     Wörterbücher brauchen ihre Zeit, um diese Änderungen zu berücksichtigen,
                     was die Änderung in keiner Weise unrechtmäßig macht.
                     Aber schließlich werden die neuen Formen, wenn sie oft genug verwendet werden, in Wörterbücher aufgenommen.
-                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, zum Beispiel
-                    akzeptiert die Nutzung des {/they=Singular „they“} als nicht-binäres Pronomen im Englischen.
+                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, zum Beispiel
+                    akzeptiert die Nutzung des {#link to=|/they|}Singular „they“{/link} als nicht-binäres Pronomen im Englischen.
                 - >
-                    Du kannst auch {https://scholar.google.de/scholar?hl=de&as_sdt=0%2C5&q=nichtbin%C3%A4re+pronomen&btnG=akademische Arbeiten}
+                    Du kannst auch {#link to=|https://scholar.google.de/scholar?hl=de&as_sdt=0%2C5&q=nichtbin%C3%A4re+pronomen&btnG|}akademische Arbeiten{/link}
                     zum Thema nicht-binäre Pronomen lesen.
         bio:
             question: 'Warum sollte ich meine Pronomen in meine Social-Media-Bio schreiben?'
             answer:
                 - >
-                    Wenn du cis (= nicht trans*) bist und du nutzt „{/sie=sie}“ oder „{/er=er}“ passen zu deinem Geschlecht,
-                    denkst du vielleicht, dass deine Pronomen <em>eindeutig</em> sind.
+                    Wenn du cis (= nicht trans*) bist und du nutzt „{#link to=|/sie|}sie{/link}“ oder „{#link to=|/er|}er{/link}“ passen zu deinem Geschlecht,
+                    denkst du vielleicht, dass deine Pronomen {#italics}eindeutig{/italics} sind.
                     Und ja, vielleicht stimmt das auch - solange dein Name im Profil genannt wird (und traditionell männlich oder weiblich ist)
                     oder wenn du ein Profilbild hast.
                     Viele Leute haben das nicht – also ist es schwierig zu wissen, wie sie genannt werden wollen.
@@ -410,7 +410,7 @@ faq:
                     Leider werden wir dadurch auch bloßgestellt und ausgegrenzt.
                     Aber wenn cis Menschen das Gleiche tun, bedeutet das die Welt für uns.
                     Wir fühlen uns dann wohler, sicherer und willkommen.
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(mehr Gründe hier).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(mehr Gründe hier).{/link}
         change:
             question: 'Kann ich meine Pronomen ändern?'
             answer:
@@ -419,7 +419,7 @@ faq:
                     Warum sollte es also seltsam sein, dass die Person einen Teil ihrer Identität entdeckt hat,
                     aufgehört hat, ihren Namen zu mögen, ein „Label“ entdeckt hat, das gut zu ihr passt, etc.?
         get-used-to:
-            question: 'Ist es komisch, dass ich mich nicht an meine <em>eigenen</em> neuen Pronomen gewöhnen kann?'
+            question: 'Ist es komisch, dass ich mich nicht an meine {#italics}eigenen{/italics} neuen Pronomen gewöhnen kann?'
             answer:
                 - >
                     Überhaupt nicht! Nach vielen Jahren in denen man das zugeordnete Pronomen nutzt,
@@ -433,7 +433,7 @@ faq:
             answer:
                 - >
                     Weil diese Formulierung suggeriert, dass die Pronomen nur eine Laune der Person sind.
-                    Wenn jemand es einfach „vorzieht“, als „sie“ bezeichnet zu werden, wird er sich nicht <em>wirklich</em>
+                    Wenn jemand es einfach „vorzieht“, als „sie“ bezeichnet zu werden, wird er sich nicht {#italics}wirklich{/italics}
                     schlecht fühlen, wenn ich ihn als „er“ bezeichne, richtig?
                     Die Person sieht schließlich aus wie ein Mann, also wird es für mich einfacher sein!
                 - >
@@ -444,7 +444,7 @@ faq:
             answer:
                 - >
                     Pronomen ≠ Geschlecht. Pronomen sind nur Grammatik.
-                    Nicht-binäre Menschen können binäre Pronomen verwenden, einige Lesben verwenden {/er=er/ihm} aus kulturellen Gründen, etc.
+                    Nicht-binäre Menschen können binäre Pronomen verwenden, einige Lesben verwenden {#link to=|/er|}er/ihm{/link} aus kulturellen Gründen, etc.
                 - >
                     Sag einfach „Pronomen“.
         bigger-problems:
@@ -462,7 +462,7 @@ faq:
                 - >
                     Es gibt unterschiedliche Probleme auf dieser Welt,
                     aber sie sollten nicht als Ausrede miteinander verglichen werden,
-                    jene auszublenden, die einige <em>nicht wirklich</em> lösen wollen.
+                    jene auszublenden, die einige {#italics}nicht wirklich{/italics} lösen wollen.
                     Es gibt mehr als acht Milliarden Menschen auf diesem Planeten –
                     wir können an mehreren Problemen gleichzeitig arbeiten!
                     Jede Person hat unterschiedliche Bedürfnisse und verfügbare Ressourcen.
@@ -480,9 +480,9 @@ faq:
             question: 'Warum heißt es „Pronomen“, obwohl auch Artikel und Adjektive aufgelistet werden?'
             answer:
                 - >
-                    Es stimmt, dass unter einem Pronomen wie „{/er=er/ihm}“
-                    nicht nur Pronomen im grammatikalischen Sinne (ein Wort, das ein Substantiv <em>ersetzt</em>),
-                    sondern auch Artikel (ein Wort, das ein Substantiv <em>begleitet</em>, also vorangestellt ist),
+                    Es stimmt, dass unter einem Pronomen wie „{#link to=|/er|}er/ihm{/link}“
+                    nicht nur Pronomen im grammatikalischen Sinne (ein Wort, das ein Substantiv {#italics}ersetzt{/italics}),
+                    sondern auch Artikel (ein Wort, das ein Substantiv {#italics}begleitet{/italics}, also vorangestellt ist),
                     Adverbien (spezifizieren die Art und Weise des Prädikats)
                     und Adjektive (spezifizieren ein Substantiv)
                     zu finden sind.
@@ -506,7 +506,7 @@ faq:
                     Im deutschen gibt es durch die vier Fälle,
                     der doppelten Anpassung der Possessiva
                     und den unterschiedlichen Einzelformen
-                    <em>zu viele</em> Formen, sodass alle aufzulisten wenig zweckdienlich ist.
+                    {#italics}zu viele{/italics} Formen, sodass alle aufzulisten wenig zweckdienlich ist.
                     Selbst das Englische kennt fünf Formen von geschlechtsspezifischen Pronomen,
                     was im Alltag bereits zu viele sind.
                     Daher ist es sinnvoll, nur eine stellvertretende Form zu nennen,
@@ -514,7 +514,7 @@ faq:
                     also nur „sie“, „er“, „die“ oder „dey“.
                 - >
                     Andererseits hätte die Reduktion auf nur eine Form den Nachtteil, dass zusätzlicher Kontext fehlt.
-                    Wenn eine Person nur „en“ sieht, und nicht mit dem Neopronomen „{/en/em=en/em}“ vertraut ist,
+                    Wenn eine Person nur „en“ sieht, und nicht mit dem Neopronomen „{#link to=|/en/em|}en/em{/link}“ vertraut ist,
                     würde sie vermutlich die Bedeutung von „en“ nicht erfassen können,
                     oder es gar für einen Tippfehler halten.
                     Es hat sich als ein Art Standard etabliert,
@@ -523,8 +523,8 @@ faq:
                 - >
                     Eine zweite (oder manchmal auch dritte) Form hinzuzufügen schafft auch Klarheit,
                     wo Verwechslungsgefahr besteht.
-                    Beispielsweise zwischen {/en=en/en} und {/en/em=en/em}
-                    oder {/dey=dey/denen/dey} und {/dey/denen/demm=dey/denen/demm}.
+                    Beispielsweise zwischen {#link to=|/en|}en/en{/link} und {#link to=|/en/em|}en/em{/link}
+                    oder {#link to=|/dey|}dey/denen/dey{/link} und {#link to=|/dey/denen/demm|}dey/denen/demm{/link}.
                     Meistens wird als zweite Form der Dativ des Personalpronomens
                     und bei Mehrdeutigkeiten der Akkusativ des Personalpronomens eingesetzt.
                 - >
@@ -532,28 +532,28 @@ faq:
                     zwischen Kürze, Erkennbarkeit und Eindeutigkeit.
                     Diese Konvention ist auch populär in anderen Sprachen
                     (allerdings nicht zwingend, so werden im Portugiesischen  meisten drei Formen angegeben)
-                    und wir haben das <code>(   /   )</code> auch in {https://en.pronouns.page/logo=unser Logo} eingefügt.
+                    und wir haben das {#code}(   /   ){/code} auch in {#link to=|https://en.pronouns.page/logo|}unser Logo{/link} eingefügt.
         missing-forms:
             question: 'Einigen Pronomen fehlen einige Formen, wie Possessivpronomen oder Demonstrativpronomen'
             answer:
                 - >
-                    Einige Pronomen wie „{/dey=dey/denen}“ haben
+                    Einige Pronomen wie „{#link to=|/dey|}dey/denen{/link}“ haben
                     keine Possessivpronomen, Demonstrativpronomen, spezielle Adverbien, etc.,
                     da für diese entweder noch keine entwickelt oder noch nicht auf dieser Seite eingetragen sind.
                 - >
                     Im Falle von Possessivpronomen kannst du diese
                     durch ein Possessivartikel mit dem wiederholten Substantiv
-                    oder durch das Personalpronomen im Dativ mit einem anderen Verb ersetzen:<br>
-                    „Wir gehen eine Reihe von Häusern lang. Das rote ist (seins / ihrs / ???).“<br>
-                    „Das rote ist deren Haus.“<br>
+                    oder durch das Personalpronomen im Dativ mit einem anderen Verb ersetzen:{#break/}
+                    „Wir gehen eine Reihe von Häusern lang. Das rote ist (seins / ihrs / ???).“{#break/}
+                    „Das rote ist deren Haus.“{#break/}
                     „Das rote gehört denen.“
                 - >
-                    Im Falle von Demonstrativpronomen funktioniert meistens auch das entsprechende Personalpronomen:<br>
-                    „(Den / Die / ???) muss ich noch sprechen.“<br>
+                    Im Falle von Demonstrativpronomen funktioniert meistens auch das entsprechende Personalpronomen:{#break/}
+                    „(Den / Die / ???) muss ich noch sprechen.“{#break/}
                     „Dey muss ich noch sprechen.“
                 - >
-                    Adverbien lassen sich meist leicht umschreiben:<br>
-                    „(Seinetwegen / Ihretwegen / ???) backe ich ohne Eier“<br>
+                    Adverbien lassen sich meist leicht umschreiben:{#break/}
+                    „(Seinetwegen / Ihretwegen / ???) backe ich ohne Eier“{#break/}
                     „Wegen denen backe ich ohne Eier“
                 - >
                     Wenn einzelne Formen fehlen, macht dies ein Pronomen keinesfalls „weniger wert“ als andere.
@@ -598,10 +598,10 @@ faq:
                     Es gibt einen Generator, mit dem du einen Link aus eigenen Formen generieren lassen kannst.
                 - >
                     Du kannst auch vier Formen mit Schrägstrichen auflisten,
-                    beispielsweise {/nin/nims/nim/nin=nin/nims/nim/nin},
+                    beispielsweise {#link to=|/nin/nims/nim/nin|}nin/nims/nim/nin{/link},
                     also Personalpronomen Nominativ, Possessivartikel,
                     Personalpronomen Dativ und Personalpronomen Akkusativ.
-                    Es sind <strong>alle vier</strong> Formen notwendig,
+                    Es sind {#bold}alle vier{/bold} Formen notwendig,
                     da sonst die Seite nur raten könnte, was du genau meinst.
                 - >
                     Derzeit ist es leider noch nicht möglich,
@@ -647,7 +647,7 @@ english:
         - >
             This website is an effort to put together in a structured and accessible way
             the existing ideas for less gendered pronouns and other forms.
-            We create it in German (see: [tags] {/pronomen=Pronomen} and [book] {/substantive=Substantive}),
+            We create it in German (see: {#icon name=tags/} {#link to=|/pronomen|}Pronomen{/link} and {#icon name=book/} {#link to=|/substantive|}Substantive{/link}),
             but if you don’t speak it, yet still are interested in
             how this language tries to cope with the omnipresent binaries,
             we’ve prepared a short overview of those ideas in English.
@@ -661,7 +661,7 @@ contact:
     language: >
         Wir sind ein internationales Team - die Personen, die eine bestimmte Sprachversion erstellt haben, sind
         möglicherweise nicht dieselben, die deine Nachricht lesen werden. Daher würden wir es begrüßen, wenn du uns in
-        <strong>Englisch oder Polnisch</strong> kontaktierst.
+        {#bold}Englisch oder Polnisch{/bold} kontaktierst.
     team:
         name: 'Das „Rat für neutrale Sprache“ Kollektiv'
         nameShort: 'Kollektiv'
@@ -691,11 +691,11 @@ contact:
                 - 'Koordinieren des Prozesses der Hinzufügung von Sprachversionen,'
                 - 'Schreiben von Blog-Beiträgen,'
                 - 'Programmieren,'
-                - '...'
+                - '{{...}}'
             allies: >
                 Einige dieser Dinge erfordern die Perspektive einer nicht-binären Person, andere nicht unbedingt.
                 Deshalb laden wir auch binäre Allies ein.
-            how: 'Wie kann man beitreten? Sende uns eine Mail an {mailto:contact@pronouns.page=contact@pronouns.page}, in der du:'
+            how: 'Wie kann man beitreten? Sende uns eine Mail an {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, in der du:'
             application:
                 - 'dich vorstellst,'
                 - 'Link zu deinem pronouns.page-Profil,'
@@ -723,7 +723,7 @@ contact:
             header: 'Erstelle eine neue Sprachversion'
             description: >
                 Anweisungen zum Erstellen einer neuen Sprachversion findest du
-                {https://en.pronouns.page/new-version=hier}. Bevor du beginnst, {/kontakt=kontaktiere uns} bitte, um sich
+                {#link to=|https://en.pronouns.page/new-version|}hier{/link}. Bevor du beginnst, {#link to=|/kontakt|}kontaktiere uns{/link} bitte, um sich
                 mit anderen abzustimmen, die möglicherweise auch daran arbeiten können.
         translations:
             header: 'Übersetzungen hinzufügen oder korrigieren'
@@ -732,7 +732,7 @@ contact:
                 vorschlagen“ und folge den Anweisungen.
         technical:
             description: >
-                Technische Aufgaben werden auf {https://gitlab.com/PronounsPage/PronounsPage/-/boards=diesem kanban board} verwaltet.
+                Technische Aufgaben werden auf {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}diesem kanban board{/link} verwaltet.
                 Wählen einfach eine nicht zugewiesene Aufgabe aus der Spalte „To Do“ aus, weise sie dir selbst zu und
                 beginne mit der Arbeit daran. Zögere nicht, Fragen zu stellen.
             header: 'Reiche eine Pull-Anfrage ein'
@@ -759,21 +759,21 @@ user:
         help: 'Um sich anzumelden oder ein Konto zu erstellen, kannst du entweder die Schaltflächen in den sozialen Medien verwenden oder deine Mailadresse in das unten stehende Feld eingeben und dann den Code bestätigen, den du in deiner Mailbox erhalten hast.'
         placeholder: 'Mailadresse (oder Username, falls du schon registriert bist)'
         action: 'Anmelden / Registrieren'
-        emailSent: 'Wir haben dir an <strong>%email%</strong> eine Mail mit einem 6-stelligen Code geschickt. Gib ihn hier ein. Der Code ist einmalig verwendbar und bleibt 15 Minuten lang gültig.'
+        emailSent: 'Wir haben dir an {#bold}{$email}{/bold} eine Mail mit einem 6-stelligen Code geschickt. Gib ihn hier ein. Der Code ist einmalig verwendbar und bleibt 15 Minuten lang gültig.'
         userNotFound: 'Nutzer*in nicht gefunden.'
         email:
-            subject: 'Dein Logincode ist {{code}}'
+            subject: 'Dein Logincode ist {#morpheme name=code/}'
             instruction: 'Um deine Mailadresse zu bestätigen, gib den folgenden Code auf der Seite ein:'
             extra: 'Wenn du diesen Code nicht angefordert hast, ignoriere einfach diese Meldung.'
         why: >
-            Mit der Registrierung kannst du deine Visitenkarten verwalten ({/@example=wie diese}).
-        passwordless: 'Die Website speichert keine Passwörter. {https://avris.it/blog/passwords-are-passé=Weitere Infos.}'
+            Mit der Registrierung kannst du deine Visitenkarten verwalten ({#link to=|/@example|}wie diese{/link}).
+        passwordless: 'Die Website speichert keine Passwörter. {#link to=|https://avris.it/blog/passwords-are-passé|}Weitere Infos.{/link}'
         instancePlaceholder: 'Instanz'
         domainPlaceholder: 'Domain'
         deprecated: 'Abgeraten'
         depreciationNotice: >
             Dieser Authentifizierungsanbieter ist nicht zuverlässig.
-            <a href="%link%" target="_blank" rel="noopener">Mehr Infos findest du unter folgendem Link</a>.
+            <a href="{$link}" target="_blank" rel="noopener">Mehr Infos findest du unter folgendem Link</a>.
             Wir empfehlen dringend eine andere Authentifizierungsmethode zu aktivieren.
         broken: 'Defekt 😢'
         brokenNotice: >
@@ -794,14 +794,14 @@ user:
             taken: 'Dieser Username ist vergeben.'
             nonascii: >
                 Warnung: Wenn du einen Username wählst, der Zeichen außerhalb des ASCII-Zeichensatzes enthält (wie Umlaute oder ß),
-                beachte bitte, dass dann in einigen Fällen der Link zu deinem Profil in einem etwas unleserlicheren Format angezeigt wird: „@%encoded%“
+                beachte bitte, dass dann in einigen Fällen der Link zu deinem Profil in einem etwas unleserlicheren Format angezeigt wird: „@{$encoded}“
         changeEmail:
             header: 'Mailadresse'
             action: 'Mailadresse ändern'
             invalid: 'Ungültige Mailadresse.'
             taken: 'Diese Mailadresse ist vergeben.'
             confirm: 'Mailadresse bestätigen'
-    logout: '@%username% ausloggen'
+    logout: '@{$username} ausloggen'
     logoutAll: 'von allen Accounts ausloggen'
     avatar:
         header: 'Avatar'
@@ -810,7 +810,7 @@ user:
         social: >
             Du kannst deinen Avatar auch von einem verbundenen Social Media Account kopieren
             – wähle dazu unter dem Reiter Anmeldemöglichkeiten den gewünschten Avatar aus.
-    deleteAccount: 'Account @%username% löschen'
+    deleteAccount: 'Account @{$username} löschen'
     deleteAccountConfirm: 'Bist sicher, dass du dein Account löschen möchtest? Dies ist nicht rückgängig zu machen!'
     socialConnection:
         header: 'Anmeldemöglichkeiten'
@@ -818,11 +818,11 @@ user:
         connect: 'Verbinden'
         refresh: 'Aktualisieren'
         disconnect: 'Verbindung trennen'
-        disconnectConfirm: 'Bist du sicher, dass du die Verbindung trennen möchtest? (Du kannst dich jederzeit mit der Mailadresse %email% anmelden)'
+        disconnectConfirm: 'Bist du sicher, dass du die Verbindung trennen möchtest? (Du kannst dich jederzeit mit der Mailadresse {$email} anmelden)'
     mfa:
         header: 'Multi-Faktor-Authentisierung (MFA)'
         init: >
-            Scanne diesen QR‐Code (oder kopiere den Text) in deiner TOTP-App (zB. {https://authy.com/=Authy}),
+            Scanne diesen QR‐Code (oder kopiere den Text) in deiner TOTP-App (zB. {#link to=|https://authy.com/|}Authy{/link}),
             dann gib den Token ein, der generiert wird.
         recovery:
             header: 'Wiederherstellungscode'
@@ -865,7 +865,7 @@ profile:
     description: 'Beschreibung'
     names: 'Namen'
     namesInfo: >
-        Du kannst deine <strong>Namen</strong> oder <strong>Initialen</strong> mit ihrer Schreibung
+        Du kannst deine {#bold}Namen{/bold} oder {#bold}Initialen{/bold} mit ihrer Schreibung
         und optional ihrer Aussprache eingeben.
         Beachte bitte, dass die Aussprache in IPA (Internationales Phonetisches Alphabet) eingegeben werden muss,
         damit diese in einem universellen Format vorliegt.
@@ -877,9 +877,9 @@ profile:
             without: '(ohne Sprachausgabe)'
     pronouns: 'Pronomen'
     pronounsInfo: >
-        Du kannst entweder ein <strong>Pronomen</strong> (z.B. „sier“ oder „sie/ihr“) oder einen <strong>Link</strong> (z.B. „https://pronomen.net/dey“)
-        oder <strong>vier benutzerdefinierten Formen</strong> (z.B. „xier/xies/xiem/xien“) eingeben.
-        Du kannst auch den {/pronomen#generator=<strong>Generator</strong>} verwenden, um die Sätze mit benutzerdefinierten Formen auszufüllen.
+        Du kannst entweder ein {#bold}Pronomen{/bold} (z.B. „sier“ oder „sie/ihr“) oder einen {#bold}Link{/bold} (z.B. „https://pronomen.net/dey“)
+        oder {#bold}vier benutzerdefinierten Formen{/bold} (z.B. „xier/xies/xiem/xien“) eingeben.
+        Du kannst auch den {#link to=|/pronomen#generator|}{#bold}Generator{/bold}{/link} verwenden, um die Sätze mit benutzerdefinierten Formen auszufüllen.
     pronounsNotFound: 'Nicht erkennbares Format. Bitte beachte die oben genannte Anweisung.'
     words: 'Wörter'
     birthday: 'Alter'
@@ -896,8 +896,8 @@ profile:
         info: >
             Die Links, die öffentlich in dem Profil gelistet sind, werden mit dem Schildsymbol gekennzeichnet,
             wenn sie durch Anmeldung mit dem angegebenen Authentifizierungsanbieter verifiziert werden,
-            oder durch ein <code>rel="me"</code>-Tag, das zurück auf die Visitenkarte zeigt.
-            Unsere Links enthalten auch ein <code>rel="me"</code>-Tag, damit externe Websites deine Visitenkarte auch umgekehrt verifizieren können.
+            oder durch ein {#code}rel="me"{/code}-Tag, das zurück auf die Visitenkarte zeigt.
+            Unsere Links enthalten auch ein {#code}rel="me"{/code}-Tag, damit externe Websites deine Visitenkarte auch umgekehrt verifizieren können.
     column: 'Spalte'
     opinions:
         header: 'Legende/Optionen'
@@ -929,7 +929,7 @@ profile:
             invalidOpinion: 'Ausgewähltes Symbol wurde ist nicht in der Legende definiert'
         custom: 'benutzerdefiniert:'
     expendableList:
-        more: '… und %count% weitere Einträge'
+        more: '… und {$count} weitere Einträge'
         show: '(klicke hier zum Zeigen)'
     list: 'Deine Visitenkarten'
     init: 'Eine Visitenkarte erstellen'
@@ -950,10 +950,10 @@ profile:
         no: 'Nein'
 
     banner: >
-        Du kannst unsere Webseite auch nutzen, um eine Visitenkarte {/@example=wie diese} zu erstellen,
+        Du kannst unsere Webseite auch nutzen, um eine Visitenkarte {#link to=|/@example|}wie diese{/link} zu erstellen,
         die deinen Namen, Pronomen, Pride Flaggen, verlinkte Wörter uvm. enthält.
         Diese kannst du dann in deiner Biografie oder Mail-Signatur verlinken.
-        Erstelle einfach {/account=hier} einen Account.
+        Erstelle einfach {#link to=|/account|}hier{/link} einen Account.
     bannerButton: 'Erstelle eine Visitenkarte'
     card:
         link: 'Visitenkartenbild'
@@ -966,18 +966,18 @@ profile:
         description: 'Diesen Bereich kannst nur du sehen'
     language:
         header: 'Sprache'
-        description: 'Die Visitenkarte von @%username% ist auch in den folgenden Sprachen verfügbar'
+        description: 'Die Visitenkarte von @{$username} ist auch in den folgenden Sprachen verfügbar'
     wordsColumnHeader: 'Spaltenkopf'
     circles:
         header: 'Mein Umfeld'
         info: >
-            In diesem Feld kannst du die <strong>Personen, die dir am nächsten sind</strong> per Usertag markieren,
+            In diesem Feld kannst du die {#bold}Personen, die dir am nächsten sind{/bold} per Usertag markieren,
             zusammen mit Informationen, mit welchen (nicht-)geschlechtsspezifischen/-neutrale Wörtern du dich auf sie
             beziehst (z. B. „Ehepartner“ vs. „Ehefrau“ vs. „Ehemann“). Wir sind kein soziales Medium, dies ist
-            <strong>keine Freunde/Follower-Liste</strong>, deshalb ist die Länge dieses Felds ziemlich begrenzt. Denke
-            daran, dass Personen, die du hier markierst, <strong>dies sehen können</strong> – und dich möglicherweise
+            {#bold}keine Freunde/Follower-Liste{/bold}, deshalb ist die Länge dieses Felds ziemlich begrenzt. Denke
+            daran, dass Personen, die du hier markierst, {#bold}dies sehen können{/bold} – und dich möglicherweise
             wegen Belästigung melden, wenn du dich entscheidest, negative Dinge über sie zu schreiben. Wenn die
-            Verbindung in eurem Umfeld auf beiden Profilen hinzugefügt wurde, wird sie mit [s:shield-check]
+            Verbindung in eurem Umfeld auf beiden Profilen hinzugefügt wurde, wird sie mit {#icon name=|s:shield-check|/}
             gekennzeichnet.
         relationship: 'Verhältnis (z.B. „Partner*in“, „beste*r Freund*in“)'
         mutual: 'Diese Verbindung besteht in beide Richtungen'
@@ -985,26 +985,26 @@ profile:
             header: 'Erwähnungen aus deinem Umfeld'
             description: >
                 Hier ist die Liste der Personen, die dich zu ihrem Umfeld hinzugefügt haben. Wenn du sie auch zu deinem
-                Umfeld hinzufügst, wird auf beiden Karten ein Häkchen [s:shield-check] angezeigt.
+                Umfeld hinzufügst, wird auf beiden Karten ein Häkchen {#icon name=|s:shield-check|/} angezeigt.
         validation:
             userNotFound: 'Eine solche Person existiert nicht'
             required: 'Beziehung ist ein erforderliches Feld'
         removeSelf:
             action: 'Entferne dich selber'
-            confirm: 'Bist du sicher, dass du dein Profil von dem Umfeld von @%username% entfernen möchtest?'
+            confirm: 'Bist du sicher, dass du dein Profil von dem Umfeld von @{$username} entfernen möchtest?'
         add: 'Personen zu deinem Umfeld hinzufügen'
     blocks:
         header: 'Blockierte Accounts'
         action: 'Blockiere diese Person'
         confirm: >
-            Bist du sicher, dass du @%username% blockieren möchtest?
+            Bist du sicher, dass du @{$username} blockieren möchtest?
             Ihr werdet nicht mehr gegenseitig eure Profile sehen
             oder euch gegenseitig zu eurem Umfeld hinzufügen können.
             Die Blockierung kann später in deiner Accountseite aufgehoben werden.
         unblock:
             action: 'Blockierung aufheben'
             confirm: >
-                Bist du sicher, dass du @%username% nicht mehr blockieren möchtest?
+                Bist du sicher, dass du @{$username} nicht mehr blockieren möchtest?
                 Ihr werdet wieder gegenseitig eure Profile ansehen
                 und euch gegenseitig zu eurem Umfeld hinzufügen können.
         empty: 'Du hast derzeit keine Personen blockiert.'
@@ -1013,9 +1013,9 @@ profile:
         header: 'Zeitzone'
         placeholder: 'Wähle deine Zeitzone'
         info: >
-            Wenn du dieses Feld ausfüllst, wird deine Visitenkarte den Leuten zeigen <strong>wie spät es an deinem
-            Wohnort ist</strong>. Optional kannst du auch deinen ungefähren Standort veröffentlichen.
-        time: 'Es ist %time% an einem %weekday% in meiner Zeitzone.'
+            Wenn du dieses Feld ausfüllst, wird deine Visitenkarte den Leuten zeigen {#bold}wie spät es an deinem
+            Wohnort ist{/bold}. Optional kannst du auch deinen ungefähren Standort veröffentlichen.
+        time: 'Es ist {$time} an einem {$weekday} in meiner Zeitzone.'
         detect: 'Erkennen'
         publishArea: 'Veröffentliche deinen Kontinent in deiner Visitenkarte'
         publishLocation: 'Veröffentliche deine Region in deiner Visitenkarte'
@@ -1040,7 +1040,7 @@ profile:
     sensitive:
         header: 'Content-/Triggerwarnung'
         info: >
-            Möglicherweise sind einige Inhalte von unseren {/bedingungen=Nutzungsbedingungen} erlaubt,
+            Möglicherweise sind einige Inhalte von unseren {#link to=|/bedingungen|}Nutzungsbedingungen{/link} erlaubt,
             sind jedoch trotzdem für Minderjährige ungeeignet, enthalten potenzielle Trigger für Menschen mit Traumata, etc.
             Bitte sei respektvoll gegenüber Personen, die deine Visitenkarte besuchen und warne diese.
             Beispiel für eine CW können sein: „Erwähnung von Alkohol“, „sexuelle Anspielungen“, „Erwähnung einer queerphoben Situation“…
@@ -1078,8 +1078,8 @@ profile:
             - 'ein ^hochgestellter^ Text'
             - 'ein ~tiefgestellter~ Text'
             - >
-                benutze einen umgedrehten Schrägstrich `\`, um \_Formatierungszeichen\_ \*\*abzuschalten\*\*,
-                insbesondere bei Gendersternen (wie Autor\*in)
+                benutze einen umgedrehten Schrägstrich `\\`, um \\_Formatierungszeichen\\_ \\*\\*abzuschalten\\*\\*,
+                insbesondere bei Gendersternen (wie Autor\\*in)
     calendar:
         header: 'Kalender'
         info:
@@ -1138,14 +1138,14 @@ crud:
     all: 'Alle'
     author: 'Hinzugefügt von'
     saved: 'Änderungen erfolgreich gespeichert!'
-    loginRequired: '{/account=Log dich ein} um Eintrag einzureichen'
+    loginRequired: '{#link to=|/account|}Log dich ein{/link} um Eintrag einzureichen'
     copyLink: 'Link kopieren'
     copy: 'Kopieren'
-    download: '%name% herunterladen'
+    download: '{$name} herunterladen'
     loadAll: 'Alle laden...'
     validation:
         genericForm: 'Das gesendete Formular ist fehlerhaft. Behebe die Probleme und sende es erneut.'
-        listMaxLength: 'Die maximale Anzahl von Elementen in dieser Liste ist %maxlength%.'
+        listMaxLength: 'Die maximale Anzahl von Elementen in dieser Liste ist {$maxlength}.'
         invalidLink: 'Fehlerhaftes Format für eine URL'
     alt: 'Beschreibung der Flagge'
 
@@ -1153,14 +1153,14 @@ search:
     header: 'Suche'
     tooShort: 'Starte eine Suche mit mindestens drei Zeichen als Suchbegriff'
     tooLong: 'Suchbegriff darf nicht länger als 256 Zeichen lang sein'
-    noResults: 'Keine Ergebnisse für „%query%“ gefunden'
+    noResults: 'Keine Ergebnisse für „{$query}“ gefunden'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Der Quellcode} und der Inhalt sind unter der {/license=OQL} Lizenz veröffentlicht.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Der Quellcode{/link} und der Inhalt sind unter der {#link to=|/license|}OQL{/link} Lizenz veröffentlicht.
     using: >
-        Wir benutzen {https://www.gradientmagic.com/=gradientmagic.com} und
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+        Wir benutzen {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} und
+        {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}
     links: 'Kontakt & Social Media'
     legal: 'Rechtliches'
     financial: 'Finanzielle Transparenz'
@@ -1202,7 +1202,7 @@ confirm:
 terms:
     header: 'Nutzungsbedingungen'
     lastUpdate: 'Zuletzt aktualisiert'
-    consent: 'Mit der Registrierung akzeptierst du die {/bedingungen=Nutzungsbedingungen}.'
+    consent: 'Mit der Registrierung akzeptierst du die {#link to=|/bedingungen|}Nutzungsbedingungen{/link}.'
 
 privacy:
     header: 'Datenschutzbestimmung'
@@ -1215,7 +1215,7 @@ admin:
         email: 'Mailadresse'
         roles: 'Rolle'
         profiles: 'Profile'
-        confirmRole: 'Bist du sicher, dass du @%username%s Rolle zu „%role%“ ändern willst?'
+        confirmRole: 'Bist du sicher, dass du @{$username}s Rolle zu „{$role}“ ändern willst?'
 
 table:
     empty: 'Leer…'
@@ -1268,28 +1268,28 @@ ban:
     visible: '(dies wird der*m Nutzer*in sichtbar sein)'
     terms: 'Gebrochene Regelpunkte (erforderlich)'
     action: 'Diese Person sperren'
-    confirm: 'Bist du sicher, die Person @%username% zu sperren?'
+    confirm: 'Bist du sicher, die Person @{$username} zu sperren?'
     confirmUnban: >
-        Bist du sicher, die Sperre für die Person @%username% aufzuheben?
+        Bist du sicher, die Sperre für die Person @{$username} aufzuheben?
         Beachte bitte, dass solche Fälle meistens eine Diskussion auf Discord wert sind
     header: 'Du wurdest gesperrt. Dein Profil kann nicht mehr angesehen werden.'
     banned: 'gesperrt'
-    termsIntro: 'Gemäß unserer {/bedingungen=Nutzungsbedingungen}'
+    termsIntro: 'Gemäß unserer {#link to=|/bedingungen|}Nutzungsbedingungen{/link}'
     appeal: >
         Moderation ist ein komplexes und heikles Thema.
         Dieser Prozess wird von Freiwilligen bewerkstelligt, die möglicherweise nicht immer einander zustimmen oder gegenüber bestimmten Themen nicht bewusst sind.
-        Wenn du glaubst, dass dein Profil nicht unsere {/bedingungen=Nutzungsbedingungen} verletzt,
-        kontaktiere uns bitte unter {mailto:moderation@pronouns.page=moderation@pronouns.page} und wir prüfen ggf. diesen Fall erneut.
+        Wenn du glaubst, dass dein Profil nicht unsere {#link to=|/bedingungen|}Nutzungsbedingungen{/link} verletzt,
+        kontaktiere uns bitte unter {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link} und wir prüfen ggf. diesen Fall erneut.
     appealEmail: >
         Moderation ist ein komplexes und heikles Thema.
         Dieser Prozess wird von Freiwilligen bewerkstelligt, die möglicherweise nicht immer einander zustimmen oder gegenüber bestimmten Themen nicht bewusst sind.
-        Wenn du glaubst, dass dein Profil nicht unsere {/bedingungen=Nutzungsbedingungen} verletzt,
+        Wenn du glaubst, dass dein Profil nicht unsere {#link to=|/bedingungen|}Nutzungsbedingungen{/link} verletzt,
         antworte bitte auf diese Mail und wir prüfen ggf. diesen Fall erneut.
 
 report:
     action: 'Missbrauch melden'
     comment: 'Bitte beschreibe kurz, was falsch an diesem Profil ist'
-    confirm: 'Bist du sicher das du @%username% melden möchtest?'
+    confirm: 'Bist du sicher das du @{$username} melden möchtest?'
     sent: 'Deine Meldung wurde gesendet. Danke für deine Hilfe!'
     terms: 'Vergiss nicht, was unsere Nutzungsbedingungen verbieten'
     hoarding: 'Wir bitten dich, Konten aufgrund „Besetzung eines Usernames“ nicht zu melden. Wir löschen Konten ohne Visitenkarten automatisch nach einem Zeitraum der Inaktivität. Deine Meldung wird diesen Prozess nicht beschleunigen.'
@@ -1779,7 +1779,7 @@ flags_alt:
 calendar:
     header: 'Kalender'
     headerLong: 'Queerer Kalender'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Januar'
         2: 'Februar'
@@ -1794,24 +1794,24 @@ calendar:
         11: 'November'
         12: 'Dezember'
     dates:
-        1: '%day%. Januar'
-        2: '%day%. Februar'
-        3: '%day%. März'
-        4: '%day%. April'
-        5: '%day%. Mai'
-        6: '%day%. Juni'
-        7: '%day%. Juli'
-        8: '%day%. August'
-        9: '%day%. September'
-        10: '%day%. Oktober'
-        11: '%day%. November'
-        12: '%day%. Dezember'
+        1: '{$day}. Januar'
+        2: '{$day}. Februar'
+        3: '{$day}. März'
+        4: '{$day}. April'
+        5: '{$day}. Mai'
+        6: '{$day}. Juni'
+        7: '{$day}. Juli'
+        8: '{$day}. August'
+        9: '{$day}. September'
+        10: '{$day}. Oktober'
+        11: '{$day}. November'
+        12: '{$day}. Dezember'
     events:
         pride_month: 'Pride-Monat'
         trans_month: 'Transgeschlechtlicher Bewusstseinsmonat'
         zaimki_birthday: 'Geburtstag von pronouns.page'
         agender_day: 'Ageschlechtlicher Pride Tag'
-        asexuality_day: '{https://internationalasexualityday.org/de/=Internationaler Tag der Asexualität}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/de/|}Internationaler Tag der Asexualität{/link}'
         bisexuality_day: 'Tag der Bisexualität'
         drag_day: 'Internationaler Tag des Drag'
         idahobit: 'Internationaler Tag gegen Homo-, Bi-, Inter- und Transphobie'
@@ -1826,7 +1826,7 @@ calendar:
         trans_visibility_day: 'Internationaler Tag für Trans-Sichtbarkeit'
         zero_discrimination_day: 'Tag ohne Diskriminierung'
         arospec_week: 'Aromantische Bewusstseinswoche'
-        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Woche der Asexualität}'
+        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Woche der Asexualität{/link}'
         bisexual_week: 'Bisexuelle Bewusstseinswoche'
         pronouns_day: 'Tag der Pronomen'
         trans_week: 'Transgeschlechtliche Bewusstseinswoche'
@@ -1852,7 +1852,7 @@ calendar:
         domestic_violence: 'Bewusstseinstag für häusliche Gewalt gegen LGBTQ'
         polysexual_day: 'polysexueller und polyromantischer Bewusstseinstag'
         orlando_day: 'Jahrestag des Massakers im queeren Club „Pulse“'
-        aids_memorial: '{http://candlelightmemorial.de=AIDS Candlelight Memorial}'
+        aids_memorial: '{#link to=|http://candlelightmemorial.de|}AIDS Candlelight Memorial{/link}'
         health_week: 'Woche zur Sichtbarkeit queerer Gesundheit'
         lesbian_visibility_week: 'Woche der lesbischen Sichtbarkeit'
         demigender_day: 'Demigeschlechtlicher Bewusstseinstag'
@@ -1907,17 +1907,17 @@ calendar:
         trans_flag_day: 'Tag der trans* Flaggen'
         alan_turing_day: 'Alan Turing Tag'
         nonbinary_kids_day: 'Tag nicht-binärer Kinder'
-        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Week}'
-        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Day}'
+        masc_lesbian_week: '{#link to=|https://twitter.com/MascLesWeek|}Masculine Lesbian Visibility and Awareness Week{/link}'
+        masc_lesbian_day: '{#link to=|https://twitter.com/MascLesWeek|}Masculine Lesbian Visibility and Awareness Day{/link}'
         trans_history_month: 'Geschichtsmonat von trans* Menschen'
         transition_week: 'Woche der Transition'
         bi_creators_day: 'Tag der bisexuellen Creator*innen'
         wrath_month: 'Monat der queeren Wut'
         lesbian_aunts_day: 'Tag der lesbischen Tante'
         aplatonic_visibility_day: 'Aplatonischer Sichtbarkeitstag'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Aromantischer Sichtbarkeitstag}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/=Tag des aromantischen Spektrums}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Nicht-Monogamer Sichtbarkeitstag}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Aromantischer Sichtbarkeitstag{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/|}Tag des aromantischen Spektrums{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Nicht-Monogamer Sichtbarkeitstag{/link}'
     banner: 'Heute feiern / gedenken wir'
     celebrating_custom: 'wird gefeiert'
     celebrating_day: 'wird gefeiert am'
@@ -1936,17 +1936,17 @@ calendar:
 supportBanner:
     statement: 'Wir verurteilen Kriegsverbrechen auf das Schärfste.'
     links: >
-        Erfahre mehr, wie du unschuldigen Betroffenen {https://supportukrainenow.org/new-de=in der Ukraine},
-        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
-        und {https://www.uno-fluechtlingshilfe.de/spenden-helfen/online-spenden=in anderen militärischen Konfliktregionen} helfen kannst.
+        Erfahre mehr, wie du unschuldigen Betroffenen {#link to=|https://supportukrainenow.org/new-de|}in der Ukraine{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}in Gaza{/link}
+        und {#link to=|https://www.uno-fluechtlingshilfe.de/spenden-helfen/online-spenden|}in anderen militärischen Konfliktregionen{/link} helfen kannst.
 
 form:
     persistent:
         present:
             question: >
                 Du hast ungespeicherte Änderungen.
-                Ein Entwurf wurde um %time% auf deinem Gerät gespeichert.
+                Ein Entwurf wurde um {$time} auf deinem Gerät gespeichert.
                 Möchtest du diesen wiederherstellen?
             load: 'Entwurf wiederherstellen'
             abandon: 'Entwurf verwerfen'
-        saved: 'Entwurf wurde um %time% auf deinem Gerät gespeichert'
+        saved: 'Entwurf wurde um {$time} auf deinem Gerät gespeichert'
