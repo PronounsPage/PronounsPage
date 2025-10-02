@@ -209,7 +209,8 @@ faq:
                 - >
                     Because addressing people in the way they want to be addressed is the basis of social relations.
                     You wouldn't call Ashley “Samantha”, you wouldn't drop “sir”/“madam” when addressing your supervisor, etc.
-                    And there's people who don't want to be called either “{#link to=|/he|}he{/link}” or “{#link to=|/she|}she{/link}”.
+                    And there's people who don't want to be called either “{#link to=|https://en.pronouns.page/he|}he{/link}”
+                    or “{#link to=|https://en.pronouns.page/she|}she{/link}”.
                     If you don't accept that, it only shows {#italics}you{/italics} in bad light.
                 - >
                     “Strange pronouns” are just a matter of getting used to.
@@ -232,14 +233,16 @@ faq:
                     Instead, you could just ask “what are your pronouns?” or “how should I refer to you?”)
                 - >
                     It's also important to normalise simply telling people your pronouns when you introduce yourself.
-                    “Hi, I'm Michæl, {#link to=|/he|}he/him{/link}”. It's not hard – but for trans and nonbinary people it means so much!
+                    “Hi, I'm Michæl, {#link to=|https://en.pronouns.page/he|}he/him{/link}”.
+                    It's not hard – but for trans and nonbinary people it means so much!
                     It's even easier done online: just put your pronouns (or a link to examples from our website) to your bio.
                 - >
                     Remember also that many people might use a different name and a different set of pronouns depending on situation.
                     They might not be out among friends or coworkers yet, but among friends be comfortable living their truth.
                     Be mindful. You might for instance ask them “which pronouns should I use in front of your boss?”, etc.
                 - >
-                    Some people give multiple pronouns, eg. “{#link to=|/he&she|}he/she{/link}” or “{#link to=|/they&he|}they/he{/link}”.
+                    Some people give multiple pronouns, eg. “{#link to=|https://en.pronouns.page/he&she|}he/she{/link}”
+                    or “{#link to=|https://en.pronouns.page/they&he|}they/he{/link}”.
                     That means they like all of those forms. Usually, the first one is the preferred one.
         who-uses-it:
             question: 'Does anyone even use that?'
@@ -261,7 +264,7 @@ faq:
                     which doesn't make the change illegitimate in any way.
                     But eventually the new forms, if used often enough, get included in dictionaries.
                     {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, for example,
-                    accepts the use of {#link to=|/they|}singular “they”{/link} as a nonbinary pronoun.
+                    accepts the use of {#link to=|https://en.pronouns.page/they|}singular “they”{/link} as a nonbinary pronoun.
                 - >
                     You can also read some {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}academic papers{/link}
                     on neopronouns.
@@ -269,7 +272,8 @@ faq:
             question: 'Why should I put my pronouns in bio on social media?'
             answer:
                 - >
-                    If you're cis (= not trans) and you use “{#link to=|/he|}he{/link}” or “{#link to=|/she|}she{/link}” matching your gender,
+                    If you're cis (= not trans) and you use “{#link to=|https://en.pronouns.page/he|}he{/link}”
+                    or “{#link to=|https://en.pronouns.page/she|}she{/link}” matching your gender,
                     you might think that your pronouns are {#italics}obvious{/italics}.
                     And yeah, maybe that's true – as long as your name is mentioned in the profile (and is traditionally male of female)
                     or if you have your picture as avatar.
@@ -318,7 +322,7 @@ faq:
             answer:
                 - >
                     Because gender ≠ pronouns. Pronouns are just grammar.
-                    Nonbinary folks can use binary pronouns, some lesbians use {#link to=|/he|}he/him{/link} for cultural reasons, etc.
+                    Nonbinary folks can use binary pronouns, some lesbians use {#link to=|https://en.pronouns.page/he|}he/him{/link} for cultural reasons, etc.
                 - >
                     Simply say “pronouns”.
         bigger-problems:
@@ -371,7 +375,7 @@ faq:
                 - >
                     There's a generator on the homepage, you can use it to create a link to any pronoun set you like.
                 - >
-                    You can also just list the five forms using slashes, eg. {#link to=|/ze/zem/zir/zirs/zirself|}ze/zem/zir/zirs/zirself{/link}.
+                    You can also just list the five forms using slashes, eg. {#link to=|https://en.pronouns.page/ze/zem/zir/zirs/zirself|}ze/zem/zir/zirs/zirself{/link}.
                     Keep in mind that {#bold}all five forms{/bold} are required in that case, otherwise the app can only guess what exactly you mean.
 
 links:
