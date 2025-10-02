@@ -152,7 +152,7 @@ sources:
         extra: 'Ekstra info (oversetter, navn på journal, …)'
         year: 'Utgitt år (av den Norske versjonen)'
         fragments: 'Fragmenter'
-        fragmentsInfo: 'Du kan markere de relevante pronomenene ved å bruke firkantede parenteser: «Så så \[\[de]] hvordan \[\[de]] gjorde alt det mot \[\ [dem selv]].»'
+        fragmentsInfo: 'Du kan markere de relevante pronomenene ved å bruke firkantede parenteser: «Så så \[\[de]] hvordan \[\[de]] gjorde alt det mot \[\[dem selv]].»'
         comment: 'Kommentar'
         link: 'Lenke til innholdet'
         thanks: 'Takk for at du bidrar!'

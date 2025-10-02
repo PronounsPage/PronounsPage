@@ -152,7 +152,7 @@ sources:
         extra: 'Ekstra info (omsetjingar, namn på journal, …)'
         year: 'Utgjeve år (av den norske versjonen)'
         fragments: 'Fragment'
-        fragmentsInfo: 'Du kan markere dei relevante pronomena ved å bruke firkanta parentesar: «So so \[\[dei]] korleis \[\[dei]] gjorde alt det mot \[\ [dei sjølv]].»'
+        fragmentsInfo: 'Du kan markere dei relevante pronomena ved å bruke firkanta parentesar: «So so \[\[dei]] korleis \[\[dei]] gjorde alt det mot \[\[dei sjølv]].»'
         comment: 'Kommentar'
         link: 'Lenkje til innhaldet'
         thanks: 'Takk for at du bidreg!'
