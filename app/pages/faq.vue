@@ -57,7 +57,7 @@ onMounted(() => {
 
         <section itemscope itemtype="https://schema.org/FAQPage">
             <Answer
-                v-for="question in Object.keys($t('faq.questions'))"
+                v-for="question of translator.keys('faq.questions')"
                 v-show="!filter ||
                     $t(`faq.questions.${question}.question`).toLowerCase().includes(filter.toLowerCase()) ||
                     $t(`faq.questions.${question}.answer`).toLowerCase().includes(filter.toLowerCase())"
