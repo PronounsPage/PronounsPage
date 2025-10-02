@@ -1,19 +1,15 @@
+<script setup lang="ts">
+const { $translator: translator } = useNuxtApp();
+</script>
+
 <template>
     <div>
         <ul class="list-unstyled">
-            <li v-for="{ icon, label, content } in submissionRules" :key="label" class="mb-2">
+            <li v-for="key of translator.keys('links.zine.submissions.rules')" :key class="mb-2">
                 <h4>
-                    <Icon :v="icon" />
-                    <LinkedText :text="label" />:
+                    <T>links.zine.submissions.rules.{{ key }}.header</T>
                 </h4>
-                <ul v-if="Array.isArray(content)">
-                    <li v-for="el in content">
-                        <LinkedText :text="el" />
-                    </li>
-                </ul>
-                <p v-else>
-                    <LinkedText :text="content" />
-                </p>
+                <T list>links.zine.submissions.rules.{{ key }}.content</T>
             </li>
         </ul>
 
@@ -23,20 +19,3 @@
         </p>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-interface SubmissionRule {
-    icon: string; label: string; content: string | string[];
-}
-
-export default defineComponent({
-    computed: {
-        submissionRules(): SubmissionRule[] {
-            // extract translation to computed property as type casts are not allowed in template syntax for Vue 2.7
-            return this.$t('links.zine.submissions.rules') as unknown as SubmissionRule[];
-        },
-    },
-});
-</script>
