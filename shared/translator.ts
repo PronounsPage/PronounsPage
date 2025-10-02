@@ -83,6 +83,10 @@ export class Translator {
         return value as T;
     }
 
+    keys(key: string): string[] {
+        return Object.keys(this.get(key));
+    }
+
     has(key: string): boolean {
         return this.get(key, false, false) !== undefined;
     }
