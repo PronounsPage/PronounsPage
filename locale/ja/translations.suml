@@ -331,8 +331,6 @@ links:
 
     languageVersions: '他の言語版'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'

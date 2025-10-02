@@ -625,8 +625,6 @@ links:
 
     languageVersions: 'Versionen in anderen Sprachen'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'

@@ -530,8 +530,6 @@ links:
 
     languageVersions: 'Versioni in altre lingue'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'
