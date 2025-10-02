@@ -13,7 +13,7 @@ home:
     about:
         - >
             Me har alle pronomen. Eit pronomen er eit ord me brukar i staden for eit namn når me nemner nokon. Dei fleste
-            brukar {#link to=|/han|}«han/ham»{/link} og {#link to=|/hun|}«ho/henne»{/link}, som gjer det vanleg for oss å gjette kva me skal bruke
+            brukar {#link to=|/han|}«han/ham»{/link} og {#link to=|/ho|}«ho/henne»{/link}, som gjer det vanleg for oss å gjette kva me skal bruke
             basert på utsjånaden til nokon. Men det er eigenleg ikkje so enkelt som dette…
         - >
             Kjønn er komplisert. Nokre menneske «ser ikkje ut» som eit viss kjønn. Nokre føretrekkjer å verta kalla noko anna enn det
@@ -388,7 +388,7 @@ faq:
             question: 'Kvifor skal eg putte pronomena mine på sosiale medium?'
             answer:
                 - >
-                    Viss du er cis (= ikkje trans) og brukar «{#link to=|/han|}han{/link}» eller «{#link to=|/hun|}hun{/link}» som samsvarar med kjønnet ditt,
+                    Viss du er cis (= ikkje trans) og brukar «{#link to=|/han|}han{/link}» eller «{#link to=|/ho|}ho{/link}» som samsvarar med kjønnet ditt,
                     so trur du kanskje at pronomena dine er {#italics}openberre{/italics}. Og ja, kanskje det er sant – so lenge
                     namnet ditt er nemnt i profilen din (og er tradisjonelt maskulint eller feminint) eller viss du har
                     eit bilete av deg som profilbiletet ditt. Mange folk har ikkje det – so det er vanskeleg å gjette kva dei
@@ -484,7 +484,7 @@ faq:
                     og samstundes unngå tvitydigheit.
                     Denne konvensjonen vart so populær i engelsk at ho spreidde seg til andre språk
                     (ikkje alltid nøyaktig likt, til dømes oppgjev folk på portugisisk gjerne tre former),
-                    og me har til og med innarbeidd {#code}(   /   ){/code} inn i {#link to=|/logo|}logoen vår{/link}.
+                    og me har til og med innarbeidd {#code}(   /   ){/code} inn i {#link to=|https://en.pronouns.page/logo|}logoen vår{/link}.
         flags:
             question: 'Kan du leggje til dette flagget? Kan du taka bort det flagget?'
             answer:

@@ -10,7 +10,7 @@ export function listMissingTranslations(
     baseTranslations: Translations,
     config: Config,
 ): string[] {
-    const expectedTranslations = [...deepListKeys(baseTranslations)];
+    const expectedTranslations = deepListKeys(baseTranslations);
 
     return expectedTranslations.filter((k) => {
         function keyMatches(...pats: string[]): boolean {

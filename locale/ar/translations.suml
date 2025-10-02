@@ -392,8 +392,8 @@ english:
     intro:
         - >
             Arabic is a language that semi-relies on gender.
-            As one can use the plural pronoun هم/لهم as a neutral pronoun (equivalent to {#link to=|/they|}they/them{/link}),
-            Or the masculine pronoun هو/له which can also be used as a neutral pronoun (equivalent to {#link to=|/he|}he/him{/link}).
+            As one can use the plural pronoun هم/لهم as a neutral pronoun (equivalent to {#link to=|https://en.pronouns.page/they|}they/them{/link}),
+            Or the masculine pronoun هو/له which can also be used as a neutral pronoun (equivalent to {#link to=|https://en.pronouns.page/he|}he/him{/link}).
             However, Arabic does not cope well with neopronouns at all, which makes it hard for some people.
 
 contact:

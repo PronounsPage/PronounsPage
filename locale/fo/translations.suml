@@ -568,7 +568,7 @@ faq:
                     sum tú kanst brúka til at gera eitt leinki til eitthvørt fornavn tú vilt.
                 - >
                     Tú kanst eisini bara skriva allar 4 formarnar við skrástrikur,
-                    t.d. {#link to=|/hon/hennara/hana/henni|}hon/hennara/hana/henni{/link}.
+                    t.d. {#code}hon/hennara/hana/henni{/code}.
                     Minst til at {#bold}allar fýra formarnar{/bold} eru kravdar í tí førinum,
                     annars kann forritið bert gita hvat tú meinar.
         app:

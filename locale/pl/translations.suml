@@ -249,7 +249,7 @@ nouns:
             alt: 'Flaga osób niebinarnych z naniesioną literą „x”.'
         info:
             - >
-                Formy graficzne, takie jak {#link to=|/onx|}onx{/link}, {#link to=|/on*/|}on*{/link} czy {#link to=|/on_|}on_{/link} używają placeholderów / znaków zastępujących
+                Formy graficzne, takie jak {#link to=|/onx|}onx{/link}, {#link to=|/on*|}on*{/link} czy {#link to=|/on_|}on_{/link} używają placeholderów / znaków zastępujących
                 w miejscu różnic między wersją męską a żeńską.
                 Są przydatne w piśmie, ale ciężkie lub niemożliwe do wymówienia (mogą też sprawiać problemy czytnikom ekranowym).
                 Intencja jest łatwa do zrozumienia. Często są też używane w zwrotach do grupy osób lub osoby o nieznanej płci.

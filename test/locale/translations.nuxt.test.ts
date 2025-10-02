@@ -4,13 +4,17 @@ import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
+import { buildPronoun, parsePronouns } from '#shared/buildPronoun.ts';
+import type { Pronoun } from '#shared/classes.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
+import { Translator } from '#shared/translator.ts';
 import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
+import type { PronounData } from '~~/locale/data.ts';
 import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import { loadSuml } from '~~/server/loader.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 const typeFlexibleKeys = new Set(['home.generator.alt']);
@@ -18,7 +22,13 @@ const typeFlexibleKeys = new Set(['home.generator.alt']);
 interface CustomMatchers<R> {
     toMatchBaseTranslationSchema(): R;
     toBeValidMessageFormat2Syntax(key: string): R;
-    toBeValidPath(paths: RegExp[], key: string): R;
+    toBeValidPath(
+        paths: RegExp[],
+        config: Config,
+        translator: Translator,
+        pronouns: Record<string, Pronoun>,
+        key: string
+    ): R;
 }
 
 declare module 'vitest' {
@@ -95,9 +105,18 @@ function toBeValidMessageFormat2Syntax(this: MatcherState, actual: string, key: 
     }
 }
 
-function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key: string): SyncExpectationResult {
+function toBeValidPath(
+    this: MatcherState,
+    actual: string,
+    paths: RegExp[],
+    config: Config,
+    translator: Translator,
+    pronouns: Record<string, Pronoun>,
+    key: string,
+): SyncExpectationResult {
     const encoded = encodeURI(actual);
-    const pass = paths.some((matcher) => encoded.match(matcher));
+    const pass = paths.some((matcher) => encoded.match(matcher)) ||
+        buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
     if (pass) {
         return {
             message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
@@ -113,6 +132,17 @@ function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key:
     }
 }
 
+function listTranslations(translations: Translations): { key: string; value: string }[] {
+    return deepListKeys(translations)
+        .map((key) => {
+            let value = deepGet(translations, key) as string | string[];
+            if (Array.isArray(value)) {
+                value = value.map((item) => `{#item}${item}{/item}`).join('');
+            }
+            return { key, value };
+        });
+}
+
 vi.mock('~/src/data.ts');
 
 const codes = ['_base', ...locales.map((locale) => locale.code)];
@@ -120,6 +150,8 @@ const codes = ['_base', ...locales.map((locale) => locale.code)];
 describe.each(codes)('translations for $0', async (code) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
     const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
+    const translator = new Translator(translations, baseTranslations, config);
+    const pronouns = parsePronouns(config, await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`));
 
     beforeAll(() => {
         // for router.options.ts
@@ -131,12 +163,8 @@ describe.each(codes)('translations for $0', async (code) => {
     });
 
     test('contain valid MessageFormat 2 syntax', () => {
-        for (const key of deepListKeys(translations)) {
-            const translation = deepGet(translations, key);
-            if (typeof translation !== 'string') {
-                continue;
-            }
-            expect(translation).toBeValidMessageFormat2Syntax(key);
+        for (const { key, value } of listTranslations(translations)) {
+            expect(value).toBeValidMessageFormat2Syntax(key);
         }
     });
 
@@ -144,12 +172,8 @@ describe.each(codes)('translations for $0', async (code) => {
         const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const paths = routes.filter((route) => route.name !== 'path').map((route) => pathToRegexp(route.path));
 
-        for (const key of deepListKeys(translations)) {
-            const translation = deepGet(translations, key);
-            if (typeof translation !== 'string') {
-                continue;
-            }
-            const message = parseMessage(translation);
+        for (const { key, value } of listTranslations(translations)) {
+            const message = parseMessage(value);
             visit(message, {
                 markup(markup) {
                     if (markup.kind === 'open' && markup.name === 'link') {
@@ -159,9 +183,9 @@ describe.each(codes)('translations for $0', async (code) => {
                         if (markup.options.to.type === 'variable') {
                             return;
                         }
-                        const match = markup.options.to.value.match(/^(\/.+?)(?:#.+)?$/);
+                        const match = markup.options.to.value.match(/^(\/.+?)(?:\?.+)?(?:#.+)?$/);
                         if (match) {
-                            expect(match[1]).toBeValidPath(paths, key);
+                            expect(match[1]).toBeValidPath(paths, config, translator, pronouns, key);
                         }
                     }
                 },

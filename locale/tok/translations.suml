@@ -70,7 +70,7 @@ english:
     description: 'If you don''t speak Toki Pona, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
     intro:
         - >
-            Toki Pona doesn't have gendered pronouns at all. The pronoun {#link to=|/li/ona|}ona{/link} can refer to anyone and anything. So this version of Pronouns.page makes no mention of pronouns, and is essentially a website for telling people what your name is.
+            Toki Pona doesn't have gendered pronouns at all. The pronoun ona can refer to anyone and anything. So this version of Pronouns.page makes no mention of pronouns, and is essentially a website for telling people what your name is.
         # TODO(tbodt): finish writing this
 
 contact:
