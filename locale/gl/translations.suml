@@ -471,7 +471,7 @@ profile:
         Você pode usar o nosso site para criar cartões, {/@example=como esse},
         que está incluindo seus nomes, prononomes, bandeiras, palavras de que se gosta, etc.
         Depois pode por no seu bio ou rodapé de e-mail.
-        Somente crie a sua conta {/account=aqui}.
+        Somente crie a sua conta {/conta=aqui}.
     bannerButton: 'Crie um cartão'
     card:
         link: 'Imagem do cartão'
@@ -521,7 +521,7 @@ confirm:
 terms:
     header: 'Termos de Serviço'
     lastUpdate: 'Atualizados pela última vez em'
-    consent: 'Ao se registrar, você aceita os {/terinos=Termos de Serviço}.'
+    consent: 'Ao se registrar, você aceita os {/termos=Termos de Serviço}.'
 
 admin:
     header: 'Panel de Admins'

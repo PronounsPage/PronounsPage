@@ -82,7 +82,7 @@ contact:
         calendar: 'ilo pi lipu tenpo kule'
         shop: 'o esun'
     faq: >
-        sina wile e sona la, nanpa wan la o lukin e {/faq=lipu pi sona suli}. sona wile li lon ala la o toki tawa mi.
+        sina wile e sona la, nanpa wan la o lukin e {/sona=lipu pi sona suli}. sona wile li lon ala la o toki tawa mi.
     technical: >
         sina wile ala wile e sona ilo? anu la sina lukin e <strong>pakala</strong>? wile la o toki tawa mi mute. nimi
         sina en ijo mute pi wile sina o lon toki. <strong>o toki mute.<strong> mi wile sona e ni: sitelen pakala li toki
@@ -154,7 +154,7 @@ contact:
             header: 'o pali e lipu sama pi toki sin'
             description: >
                 sina wile pali e lipu ni kepeken toki sina la o tawa {https://en.pronouns.page/new-version=ni}. tenpo
-                open la {/contact=o toki tawa mi}. ken la jan ante li pali sama.
+                open la {/o-toki-tawa-mi=o toki tawa mi}. ken la jan ante li pali sama.
         technical:
             header: 'o pana e toki ilo'
             description: >
@@ -353,7 +353,7 @@ profile:
         header: 'len lipu'
         display: 'o lukin e lipu'
         info: >
-            ijo mute li ike ala tawa lipu {/terms=Terms of Service} li ken ike tawa jan lukin,
+            ijo mute li ike ala tawa lipu {/lawa=Terms of Service} li ken ike tawa jan lukin,
             li ken nasa tawa jan lili.
             ijo sama li lon lipu sina la o pona tawa jan lukin o toki e ken ike pi ijo ni tawa ona.
             toki li ken sama ni: "mi toki lili e telo nasa", "toki pi wile unpa li lon",

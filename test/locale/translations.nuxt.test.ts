@@ -7,7 +7,7 @@ import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
-import allLocales from '~~/locale/locales.ts';
+import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
 
@@ -91,7 +91,9 @@ vi.mock('~/src/data.ts');
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
-describe.each(allLocales)('translations for $code', async ({ code, published }) => {
+const codes = ['_base', ...locales.map((locale) => locale.code)];
+
+describe.each(codes)('translations for $0', async (code) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
     const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
 
@@ -105,11 +107,6 @@ describe.each(allLocales)('translations for $code', async ({ code, published }) 
     });
 
     test('contain valid internal links', async () => {
-        if (!published) {
-            // unpublished versions are ignored for now because they have a lot of errors
-            return;
-        }
-
         const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const paths = routes.filter((route) => route.name !== 'path').map((route) => pathToRegexp(route.path));
 
