@@ -257,7 +257,7 @@ faq:
                     biologia vidpunkto oni distingas kromosoman sekson, genetikan sekson, hormonan sekson, fenotipan
                     sekson… Tiuj ne necese estas kongruaj kun unu la alia; ili ne devas esti duumecaj. Kaj kiam temas pri
                     la kultura flanko, «genro» estas socia konstruaĵo. Depende de tempo kaj loko, esti
-                    «{/terminologio?filter=ulino=ulino}» aŭ «{/terminologio?filter=uli%C4%89o=uliĉo}» eble havas tute
+                    «{/terminologio?filter=ulino=ulino}» aŭ «{/terminologio?filter=uliĉo=uliĉo}» eble havas tute
                     malsamajn rajtojn, devojn, normojn… En Eŭropo, viroj iam portis kalkanumojn kaj ŝtrumpojn; la
                     indiĝenoj de Nordameriko rekonis trian genron dum jarcentoj
                     ({https://eo.wikipedia.org/wiki/Duspiritulo=duspirituloj}), ktp. ktp.
@@ -618,8 +618,14 @@ user:
 profile:
     description: 'Priskribo'
     names: 'Nomoj'
+    namesInfo: >
+        Vi povas enigi viajn <strong>nomojn</strong> aŭ <strong>inicialojn</strong> kaj aldodoni ties elparolojn per la
+        universale uzata IFA (Internacia Fonetika Alfabeto). Se la voĉsintezilo ne taŭgas, elektu alian el la listo aŭ
+        tute malŝaltu ĝin. La listo ne inkluzivas esperantan sintezilon.
     pronunciation:
         ipa: 'Elparolo en IFA'
+        voice:
+            without: '(sen voĉo)'
     pronouns: 'Pronomoj'
     pronounsNotFound: 'Ni ne povas trovi ligilon al la pronomo!'
     words: 'Vortoj'
@@ -691,6 +697,7 @@ profile:
             italics: 'Kursivo'
             bold-italics: 'Grasa ϗ kursiva'
             small: 'Malgranda'
+            spoiler: 'Kaŝita (intrig-malkaŝo, averto pri enhavo)'
         validation:
             missingIcon: 'Piktogramo necesas'
             missingDescription: 'Priskribo necesas'
