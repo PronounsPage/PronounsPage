@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import { MergedPronounGroup, PronounGroup, PronounLibrary } from '#shared/classes.ts';
+import { deepSet } from '#shared/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
 import { Translator } from '#shared/translator.ts';
 import type { Translations } from '~~/locale/translations.ts';
@@ -193,11 +194,7 @@ describe('when displaying merged groups', () => {
     });
 
     test('and a group specific translation is available, the translation is used', () => {
-        translations.pronouns.any.group = {
-            normative: {
-                short: 'both binaries',
-            },
-        };
+        deepSet(translations, 'pronouns.any.group.normative.short', 'both binaries');
 
         const group = new PronounGroup('Binary forms', ['he', 'she'], null, 'normative-ish');
         const merged = new MergedPronounGroup('normative', [

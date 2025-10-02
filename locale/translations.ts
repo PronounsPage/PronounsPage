@@ -1,5 +1,6 @@
-// TODO: replace with concrete type
-export type Translations = any;
+export interface Translations {
+    [key: string]: Translations | string | string[];
+}
 
 export const TRANSLATION_STATUS = {
     REJECTED: -1,
