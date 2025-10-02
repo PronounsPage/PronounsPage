@@ -484,7 +484,7 @@ faq:
                     og samtidig unngå tvitydigheit.
                     Denne konvensjonen ble så populær i engelsk at den spreidde seg til andre språk
                     (ikke alltid nøyaktig likt, for eksempel oppgir folk på portugisisk gjerne tre former),
-                    og vi har til og med innarbeidd {#code}(   /   ){/code} inn i {#link to=|/logo|}logoen vår{/link}.
+                    og vi har til og med innarbeidd {#code}(   /   ){/code} inn i {#link to=|https://en.pronouns.page/logo|}logoen vår{/link}.
         flags:
             question: 'Kan du legge til dette flagget? Kan du ta bort det flagget?'
             answer:

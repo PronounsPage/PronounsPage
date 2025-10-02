@@ -516,7 +516,7 @@ faq:
             question: 'Kartımdaki bağlantıları nasıl doğrulatabilirim?'
             answer:
                 - >
-                    {#link to=|/hesa|}Hesap ayarlarınızda{/link} birden fazla üçüncü taraf hesabını bağlayabilir ve bağlantısını kesebilirsiniz,
+                    {#link to=|/hesap|}Hesap ayarlarınızda{/link} birden fazla üçüncü taraf hesabını bağlayabilir ve bağlantısını kesebilirsiniz,
                     bu da onları bir oturum açma sağlayıcısı olarak kullanmanıza olanak tanır.
                     Buna ek olarak, üçüncü taraf profilinize bağlantıyı kartınızda yayınlamaya karar verirseniz,
                     bu bağlantı bir kalkan simgesiyle ({#icon name=shield-check/}) işaretlenir. Ayrıca bir {#code}rel="me"{/code} etiketi de içerecektir,

@@ -4,6 +4,7 @@ import { Base64 } from 'js-base64';
 import type { User } from './user.ts';
 
 import type { LocaleCode } from '~~/locale/locales.ts';
+import type { Translations } from '~~/locale/translations.ts';
 import type { Database } from '~~/server/db.ts';
 
 const runningSnapshotTests = (() => {
@@ -85,17 +86,15 @@ export const deepGet = (obj: object, path: string): unknown => {
     return value;
 };
 
-export function* deepListKeys(obj: object): Generator<string> {
-    for (const [key, value] of Object.entries(obj)) {
-        if (value instanceof Object && !Array.isArray(value)) {
-            for (const subkey of deepListKeys(value)) {
-                yield `${key}.${subkey}`;
-            }
+export const deepListKeys = (translations: Translations): string[] => {
+    return Object.entries(translations).flatMap(([key, value]) => {
+        if (typeof value === 'object' && !Array.isArray(value)) {
+            return deepListKeys(value).map((subkey) => `${key}.${subkey}`);
         } else {
-            yield key;
+            return [key];
         }
-    }
-}
+    });
+};
 
 export const clearUrl = (url: string): string => decodeURIComponent(
     url
