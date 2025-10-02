@@ -13,7 +13,7 @@ home:
     about:
         - >
             Vi har alla pronomen. Pronomen är de ord som vi använder istället för att säga någons namn.
-            De flesta använder {/han=“han/honom”} eller {/hon=“hon/henne”}, så vi antar ofta automatiskt vad vi ska kalla någon baserat på deras utseende.
+            De flesta använder {#link to=|/han|}“han/honom”{/link} eller {#link to=|/hon|}“hon/henne”{/link}, så vi antar ofta automatiskt vad vi ska kalla någon baserat på deras utseende.
             Men det är faktiskt inte så enkelt…
         - >
             Könsidentiteter är komplicerade. Vissa människor “ser inte ut som” deras könsidentitet.
@@ -26,7 +26,7 @@ home:
             Varför spelar det någon roll? På grund av enkel mänsklig anständighet.
             Du skulle inte kalla Lena för ”Kerstin” bara för att du gillar det namnet mer.
             Eller för att ”hon ser ut som en Kerstin, tycker jag”.
-            Eller inte ens om hon <em>har</em> namnet ”Kerstin” på sitt födelsebevis,
+            Eller inte ens om hon {#italics}har{/italics} namnet ”Kerstin” på sitt födelsebevis,
             men hon verkligen hatar det och föredrar att man kallar henne ”Lena”.
             Och det är samma sak med pronomen –
             om du inte vill vara oartig mot någon, gör du bäst i att benämna dem korrekt.
@@ -41,22 +41,22 @@ home:
         button: 'Visa generatorn'
         header2: 'Generera en länk'
         base: 'Baserat på'
-        alt: 'Du kan också ange utbytbara former i varje fält separat, t.ex. <code>honom&henne</code> = „honom” eller „henne”.'
-        pronunciation: 'Du kan även specificera uttal efter ett lodstreck "|", med IPA, t.ex. <code>faerself|fɛɹsɛlf</code> = „faerself” uttalas som /fɛɹsɛlf/.'
+        alt: 'Du kan också ange utbytbara former i varje fält separat, t.ex. {#code}honom&henne{/code} = „honom” eller „henne”.'
+        pronunciation: 'Du kan även specificera uttal efter ett lodstreck "|", med IPA, t.ex. {#code}faerself|fɛɹsɛlf{/code} = „faerself” uttalas som /fɛɹsɛlf/.'
         compressedAlternative: 'Använd komprimerat formatalternativ'
     whatisit: 'Vad innebär pronomen?'
     mission:
         header: 'Vårt uppdrag'
         summary: 'Vi kämpar för frihet, respekt och inklusivitet i språket.'
         freedom: >
-            <strong>Frihet</strong>
-            – så att alla för <em>sig själva</em> kan använda
+            {#bold}Frihet{/bold}
+            – så att alla för {#italics}sig själva{/italics} kan använda
              de pronomen som de känner beskriver dem bäst.
         respect: >
-            <strong>Respekt</strong>
-            – så att <em>andras</em> pronomen respekteras.
+            {#bold}Respekt{/bold}
+            – så att {#italics}andras{/italics} pronomen respekteras.
         inclusivity: >
-            <strong>Inklusivitet</strong>
+            {#bold}Inklusivitet{/bold}
             – så att när vi hänvisar till en person vi inte känner eller till en grupp personer
              så antar vi inte deras könsidentitet och utesluter dem inte av någon anledning.
 
@@ -79,7 +79,7 @@ pronouns:
         description: >
             Även om det för många är otroligt viktigt att man använder specifika pronomen för att prata om dem
             så har andra inget emot att bli tilltalade på vilket sätt som helst - så länge som det är tydligt vem man pratar om.
-        options: 'visa alternativ [share]{/=här}.'
+        options: 'visa alternativ {#icon name=share/}{#link to=|/|}här{/link}.'
     others: 'Andra former'
     othersRaw: 'andra'
     or: 'eller'
@@ -114,7 +114,7 @@ sources:
         extra: 'Mer information (översättare, namn på tidsskrift, …)'
         year: 'Utgivningsår (av den svenska versionen)'
         fragments: 'fragment'
-        fragmentsInfo: 'Du kan markera de relevanta pronomen genom att använda den kvadratformade kategorin: “Then \[\[they]] saw how \[\[they]] did all of that to \[\[themselves]].”'
+        fragmentsInfo: 'Du kan markera de relevanta pronomen genom att använda den kvadratformade kategorin: “Then [[they]] saw how [[they]] did all of that to [[themselves]].”'
         comment: 'Kommentar'
         link: 'Länken till innehållet'
         thanks: 'Tack för att du bidrar!'
@@ -210,33 +210,33 @@ faq:
                     Även från en rent biologisk synpunkt kan vi urskilja kromosomalt kön,
                      genetiskt kön, hormonellt kön, fenotypiskt kön...
                      De överensstämmer inte nödvändigtvis med varandra, och de måste inte vara binära.
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(mer info här)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(mer info här){/link}.
                      Och när vi kommer till den kulturella aspekten så är "könsidentitet" en social konstruktion.
                      Beroende på tid och plats så kan att vara "en kvinna" eller "en man" ha radikalt olika innebörder
                      för ens rättigheter, skyldigheter, normer… I Europa brukade män ha på sig klackskor och tights,
                      ursprungsfolket i Nordamerika har under århundraden erkänt ett tredje kön,
-                    {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}, detsamma gäller för samer, indier m.fl.
+                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, detsamma gäller för samer, indier m.fl.
                 - >
                     Ickebinär är ett paraplybegrepp som beskriver en identitet hos människor
                     som inte passar in i den binära man- och kvinnosärskiljningen.
                     Det inkluderar till exempel människor som är
-                    {https://gender.wikia.org/wiki/Agender=agender},
-                    {https://gender.wikia.org/wiki/Gender_Fluid=gender fluid},
-                    {https://gender.wikia.org/wiki/Demigirl=demitjejer},
-                    {https://gender.wikia.org/wiki/Demiboy=demikillar},
-                    och {https://gender.wikia.org/wiki/Non-binary=många många fler}.
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}agender{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}gender fluid{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demitjejer{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demikillar{/link},
+                    och {#link to=|https://gender.wikia.org/wiki/Non-binary|}många många fler{/link}.
                 - >
                     Ickebinär behöver inte betyda något som är ”emellan” maskulinitet och femininitet. Det är mer som något ”utanför” det.
                     Ickebinära människor måste inte vara androgyna, måste inte ha könsneutrala pronomen, osv.
                     Det handlar om att vara fri från könsroller, inte att skapa nya.
         why-respect:
-            question: 'Varför borde jag respektera en <em>främlings</em> pronomen?'
+            question: 'Varför borde jag respektera en {#italics}främlings{/italics} pronomen?'
             answer:
                 - >
                     Att tilltala/referera till människor på det sätt som de vill bli tilltalade är grundläggande för sociala relationer.
                     Du skulle inte normalt kalla Lena för "Kerstin", du skulle inte vägra använda "sir"/"madam" när du pratar med din chef, osv.
-                    Och det finns människor som inte vill bli kallade varken “{/han=han}” eller “{/hon=hon}”.
-                    Om du inte accepterar det, så är det <em>du</em> som upplevs som respektlös.
+                    Och det finns människor som inte vill bli kallade varken “{#link to=|/han|}han{/link}” eller “{#link to=|/hon|}hon{/link}”.
+                    Om du inte accepterar det, så är det {#italics}du{/italics} som upplevs som respektlös.
                 - >
                     "Märkliga pronomen" blir helt naturliga när vi väl har vant oss vid dem.
         made-up:
@@ -258,14 +258,14 @@ faq:
                     Istället kan du helt enkelt fråga "vad är dina pronomen?" eller "hur vill du att jag refererar till dig?")
                 - >
                     Det är även viktigt att normalisera att själv berätta för andra om dina pronomen när du presenterar dig.
-                    “Hej, jag heter Mikael, {/han=han}”. Det är inte svårt - men i mötet med transpersoner och ickebinära personer betyder det så mycket!
+                    “Hej, jag heter Mikael, {#link to=|/han|}han{/link}”. Det är inte svårt - men i mötet med transpersoner och ickebinära personer betyder det så mycket!
                     På nätet är det ännu enklare: skriv bara dina pronomen (eller en länk till exempel från vår hemsida) i din profil eller e-postsignatur.
                 - >
                     Kom även ihåg att många människor kanske använder olika namn och olika uppsättningar med pronomen beroende på situation.
                     De kanske inte är ute inför sina kollegor ännu, men inför vissa vänner är de bekväma med att leva som sitt sanna jag.
                     Ha detta i åtanke. Du skulle kunna fråga "vilka pronomen bör jag använda framför din chef/kollega?", osv.
                 - >
-                    Vissa kommer att svara med flera pronomen, t.ex. “{/han&hon=han/hon}” eller “{/hen&han=hen/han}”.
+                    Vissa kommer att svara med flera pronomen, t.ex. “{#link to=|/han&hon|}han/hon{/link}” eller “{#link to=|/hen&han|}hen/han{/link}”.
                     Det innebär att de gillar alla de alternativen. Oftast är den första det pronomen som de föredrar mest.
         who-uses-it:
             question: 'Använder någon verkligen dessa pronomen?'
@@ -281,22 +281,22 @@ faq:
                     Det är bara ett verktyg som vi använder för att kommunicera.
                     När vi förändras som samhälle, och världen omkring oss förändras,
                     så justerar vi språket vi använder för att bättre kunna beskriva nutiden.
-                    Vi är språkets användare. <em>Vi, tillsammans, är auktoriteten</em> på hur vi vill använda språket.
+                    Vi är språkets användare. {#italics}Vi, tillsammans, är auktoriteten{/italics} på hur vi vill använda språket.
                 - >
                     Ordböcker tar lite tid på sig innan de börjar inkludera förändringar,
                     vilket inte gör förändringen illegitim i sig.
                     Så småningom hamnar de nya formerna av språket i ordböckerna, om de används tillräckligt ofta.
-                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, till exempel,
-                    accepterar på engelska användningen av {/they=singular “they”} som ett ickebinärt pronomen.
+                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, till exempel,
+                    accepterar på engelska användningen av {#link to=|/they|}singular “they”{/link} som ett ickebinärt pronomen.
                 - >
-                    Du kan även läsa {https://scholar.google.com/scholar?hl=en&q=neopronouns=akademiska artiklar}
+                    Du kan även läsa {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}akademiska artiklar{/link}
                     om neopronomen.
         bio:
             question: 'Varför ska jag ha mina pronomen i min profil på sociala medier?'
             answer:
                 - >
-                    Om du är cis (= inte trans) och använder „{/han=han}” eller „{/hon=hon}” som matchar din könsidentitet,
-                    Så kanske du tänker att dina pronomen är <em>självklara</em>.
+                    Om du är cis (= inte trans) och använder „{#link to=|/han|}han{/link}” eller „{#link to=|/hon|}hon{/link}” som matchar din könsidentitet,
+                    Så kanske du tänker att dina pronomen är {#italics}självklara{/italics}.
                     Och ja, det kanske är sant – så länge som ditt namn är nämnt i bion (och är traditionellt manligt eller kvinnligt)
                     eller om du har en bild på dig som profilbild.
                     Många människor har inte det – så det är svårt att gissa vad de vill bli kallade.
@@ -311,7 +311,7 @@ faq:
                     Tyvärr gör det även att vi sticker ut.
                     Men om andra som är cis också gör detsamma, är det väldigt uppskattat av oss.
                     Det gör att vi känner oss mer bekväma, trygga och välkomna
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(fler anledningar här).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(fler anledningar här).{/link}
         change:
             question: 'Kan jag ändra mina pronomen?'
             answer:
@@ -320,7 +320,7 @@ faq:
                     Så varför vore det märkligt att någon upptäcker en del av sin identitet,
                     slutar att tycka om sitt namn, upptäcker ett begrepp som passar dem väl, osv?
         get-used-to:
-            question: 'Är det konstigt att jag har svårt att vänja mig vid <em>mina egna</em> nya pronomen?'
+            question: 'Är det konstigt att jag har svårt att vänja mig vid {#italics}mina egna{/italics} nya pronomen?'
             answer:
                 - >
                     Inte alls! Efter många års användning av det pronomen som använts sedan födelsen
@@ -344,7 +344,7 @@ faq:
             answer:
                 - >
                     För att kön ≠ pronomen. Pronomen är bara grammatik.
-                    Ickebinära folk kan använda binära pronomen, vissa lesbianer använder {/han=han/honom} för kulturella anledningar, osv.
+                    Ickebinära folk kan använda binära pronomen, vissa lesbianer använder {#link to=|/han|}han/honom{/link} för kulturella anledningar, osv.
                 - >
                     Säg helt enkelt “pronomen”.
         flags:
@@ -380,7 +380,7 @@ faq:
                 - >
                     Det finns en generator på hemsidan, du kan skapa en länk till vilket set av pronomen som helst.
                 - >
-                    Du kan dessutom skapa en lista av de tre formerna genom att använda snedstreck, ex. {/hen/henom/hens=hen/henom/hens}.
+                    Du kan dessutom skapa en lista av de tre formerna genom att använda snedstreck, ex. {#link to=|/hen/henom/hens|}hen/henom/hens{/link}.
 
 links:
     header: 'Länkar'
@@ -408,7 +408,7 @@ contact:
     language: >
         Vi är ett internationellt team - personerna som översatte en specifik språkversion kommer antagligen
         inte vara de som läser ditt meddelande.
-        Alltså hade vi varit tacksamma om du kontaktade oss på <strong>engelska</strong> eller på <strong>polska</strong>.
+        Alltså hade vi varit tacksamma om du kontaktade oss på {#bold}engelska{/bold} eller på {#bold}polska{/bold}.
     team:
         name: '“Neutrala språkets råd”-kollektivet'
         nameShort: 'Kollektivet'
@@ -443,7 +443,7 @@ contact:
             allies: >
                 Vissa av dessa områden kräver ett perspektiv från en ickebinär person, andra är inte nödvändigt.
                 Det är därför vi även behöver binära allierade.
-            how: 'Hur går jag med? Skicka till oss och maila till {mailto:contact@pronouns.page=contact@pronouns.page}, som du sedan: '
+            how: 'Hur går jag med? Skicka till oss och maila till {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, som du sedan: '
             application:
                 - 'introducera dig själv,'
                 - 'länka ditt pronouns.page-profil,'
@@ -464,8 +464,8 @@ contact:
         version:
             header: 'Skapa nya språkversioner'
             description: >
-                Instruktioner för att skapa nya språkversioner finns {https://en.pronouns.page/new-version=här}.
-                Innan du börjar, {/kontakt=kontakta oss} för att samordna med andra som kanske arbetar med versionen också.
+                Instruktioner för att skapa nya språkversioner finns {#link to=|https://en.pronouns.page/new-version|}här{/link}.
+                Innan du börjar, {#link to=|/kontakt|}kontakta oss{/link} för att samordna med andra som kanske arbetar med versionen också.
         translations:
             header: 'Addera eller korrigera språkversioner'
             description: >
@@ -474,7 +474,7 @@ contact:
         technical:
             header: 'Skicka in pull requests'
             description: >
-                Tekniska sysslor hanteras på {https://gitlab.com/PronounsPage/PronounsPage/-/boards=denna kanbantavla}.
+                Tekniska sysslor hanteras på {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}denna kanbantavla{/link}.
                 Välj bara en otilldelad syssla från “To Do”-kolumnen, tilldela dig själv den och börja arbeta med den.
                 Var inte rädd för att fråga frågor.
             footer: 'Tekniska sysslor'
@@ -496,21 +496,21 @@ user:
         help: 'För att logga in eller skapa ett konto kan du använda dina sociala medier eller skriva in din e-postadress och bekräfta koden du ska ha fått i din e-post inkorg.'
         placeholder: 'E-postadress (eller användarnamn, om du redan är registrerad)'
         action: 'Logga in'
-        emailSent: 'Vi har skickat ett e-postmeddelande <strong>%email%</strong> till dig med en 6-siffrig kod. Ange den här. Koden kan endast användas en gång och är giltig i 15 minuter.'
+        emailSent: 'Vi har skickat ett e-postmeddelande {#bold}{$email}{/bold} till dig med en 6-siffrig kod. Ange den här. Koden kan endast användas en gång och är giltig i 15 minuter.'
         userNotFound: 'Användaren hittades inte.'
         email:
-            subject: 'Din inloggningskod är {{code}}'
+            subject: 'Din inloggningskod är {#morpheme name=code/}'
             instruction: 'För att bekräfta din e-postadress, använd följande kod:'
             extra: 'Om du inte frågat efter den här koden, ignorera helt enkelt det här meddelandet.'
         why: >
-            Registering låter dig hantera dina kort ({/@andrea=som det här}).
-        passwordless: 'Webbplatsen lagrar inga lösenord. {https://avris.it/blog/passwords-are-passé=Mer information.}'
+            Registering låter dig hantera dina kort ({#link to=|/@andrea|}som det här{/link}).
+        passwordless: 'Webbplatsen lagrar inga lösenord. {#link to=|https://avris.it/blog/passwords-are-passé|}Mer information.{/link}'
         instancePlaceholder: 'Instans'
         domainPlaceholder: 'Domän'
         deprecated: 'Ur bruk'
         depreciationNotice: >
             Detta är inte en pålitlig autentiseringsleverantör.
-            <a href="%link%" target="_blank" rel="noopener">Klicka på denna länk för fler detaljer</a>.
+            <a href="{$link}" target="_blank" rel="noopener">Klicka på denna länk för fler detaljer</a>.
             Vi rekommenderar starkt att du har en annan inloggningsmetod tillgänglig.
     code:
         action: 'Bekräfta'
@@ -523,13 +523,13 @@ user:
             taken: 'Det här användarnamnet är redan taget.'
             nonascii: >
                 Varning: om du väljer ett användarnamn som innehåller icke-ASCII-karaktärer måste du komma ihåg att
-                länken till din profil kommer bli skriven på ett ovänligt sätt: "@%encoded%".
+                länken till din profil kommer bli skriven på ett ovänligt sätt: "@{$encoded}".
         changeEmail:
             header: 'E-postadress'
             action: 'Ändra e-postadress'
             invalid: 'Ogiltig e-postadress.'
             taken: 'Den här e-postadressen är tagen.'
-    logout: 'Logga ut @%username%'
+    logout: 'Logga ut @{$username}'
     avatar:
         header: 'Avatar'
         change: 'Ändra'
@@ -537,7 +537,7 @@ user:
         social: >
             Du kan också kopiera en avatar från dina anslutna sociala medier – det gäller bara att klicka på den i den
             följande listan.
-    deleteAccount: 'Radera konto @%username%'
+    deleteAccount: 'Radera konto @{$username}'
     deleteAccountConfirm: 'Är du säker på att du vill ta bort ditt konto? Detta kommer att vara permanent!'
     socialConnection:
         header: 'Inloggningsmetoder'
@@ -545,14 +545,14 @@ user:
         connect: 'Anslut'
         refresh: 'Uppdatera'
         disconnect: 'Koppla från'
-        disconnectConfirm: 'Är du säker på att du vill ta bort den här anslutning? (Du kan alltid logga in med e-postadress %email%)'
+        disconnectConfirm: 'Är du säker på att du vill ta bort den här anslutning? (Du kan alltid logga in med e-postadress {$email})'
     qr:
         header: 'QR-kog'
         download: 'Ladda ned QR-koden'
     mfa:
         header: 'Flerfaktorsautentisering (MFA)'
         init: >
-            Skanna denna QR-kod (eller skriv in den textkod ner) i din TOTP-autentiseringsapp (eg. {https://authy.com/=Authy})
+            Skanna denna QR-kod (eller skriv in den textkod ner) i din TOTP-autentiseringsapp (eg. {#link to=|https://authy.com/|}Authy{/link})
             och då använda den första token det genererats.
         recovery:
             header: 'Återställningskoder'
@@ -580,12 +580,12 @@ profile:
     names: 'Namn'
     pronouns: 'Pronomen'
     pronounsInfo: >
-        Du kan skriva ett <strong>pronomen</strong> (ex. “de” eller “hon/henne”)
-        eller <strong>länken</strong> (t.ex. “http://en.pronouns.page/e”)
+        Du kan skriva ett {#bold}pronomen{/bold} (ex. “de” eller “hon/henne”)
+        eller {#bold}länken{/bold} (t.ex. “http://en.pronouns.page/e”)
         eller alla formerna (t.ex. “hen/henom/hens”).
-        Kom ihåg att <strong>alla tre formerna</strong> är nödvändiga i sådana fall,
+        Kom ihåg att {#bold}alla tre formerna{/bold} är nödvändiga i sådana fall,
         annars kommer appen gissa vilka pronomen det är du menar.
-        Du kan även använda {/pronomen#generator=<strong>generatorn</strong>} för att fylla ut meningar med anpassade former.
+        Du kan även använda {#link to=|/pronomen#generator|}{#bold}generatorn{/bold}{/link} för att fylla ut meningar med anpassade former.
     pronounsNotFound: 'Vi kan inte hitta någonting om dessa pronomen!'
     words: 'Ord'
     wordsColumnHeader: 'Kolumnrubrik'
@@ -663,49 +663,49 @@ profile:
         description: 'Bara du ser det här'
     language:
         header: 'Språk'
-        description: '@%username%s kort är också tillgänglig på dessa språk'
+        description: '@{$username}s kort är också tillgänglig på dessa språk'
     verifiedLinks:
         header: 'Verifierade länkar'
         info: >
             De länkar som man publicerar i sin profil kommer bli markerade med sköldsikonen om de verifieras genom
-            att logga in med den respektiva auteniseringsleverantören, eller genom en <code>rel="me"</code>-tagg
-            som hänvisar tillbaka till kortet. Våra länkar inkluderar också en <code>rel="me"</code>-tagg, så att externa
+            att logga in med den respektiva auteniseringsleverantören, eller genom en {#code}rel="me"{/code}-tagg
+            som hänvisar tillbaka till kortet. Våra länkar inkluderar också en {#code}rel="me"{/code}-tagg, så att externa
             webbsidor kan verifiera ditt kort andra vägen runt också.
     circles:
         header: 'Min cirkel'
         info: >
-            I detta fält kan du tagga <strong>de som står dig nära</strong>, samt som information som vilka ord du
+            I detta fält kan du tagga {#bold}de som står dig nära{/bold}, samt som information som vilka ord du
             använder för att hänvisa till dem (t.ex. "partner" mot "make" mot "maka").
-            Vi är inte en social media, och detta är <strong>inte en lista över dina vänner/följare</strong> - vilket
+            Vi är inte en social media, och detta är {#bold}inte en lista över dina vänner/följare{/bold} - vilket
             är varför längden på detta fält är begränsad.
-            Kom ihåg att folk som du taggar här <strong>kommer att kunna se det</strong> – och kanske kommer att
+            Kom ihåg att folk som du taggar här {#bold}kommer att kunna se det{/bold} – och kanske kommer att
             rapportera dig för trakasseri om du väljer att skriva negativa saker om dem.
-            Ifall en länk i din cirkel är ömsesidig kommer den markeras med [s:shild-check].
+            Ifall en länk i din cirkel är ömsesidig kommer den markeras med {#icon name=|s:shild-check|/}.
         relationship: 'Relation (t.ex. "partner", "bästa vän")'
         mutual: 'Denna relation är ömsesidig'
         yourMentions:
             header: 'Dina cirklar nämner'
             description: >
                 Detta är listan av folk som har lagt till dig till deras cirklar.
-                Ifall du också lägger till dem, kommer en bock [s:shild-check] visas på båda era kort.
+                Ifall du också lägger till dem, kommer en bock {#icon name=|s:shild-check|/} visas på båda era kort.
         validation:
             userNotFound: 'Användaren existerar inte'
             required: 'Relation krävs'
         removeSelf:
             action: 'Ta bort dig själv'
-            confirm: 'Är du säker på att du vill ta bort din profil ifrån @%username%s cirkel?'
+            confirm: 'Är du säker på att du vill ta bort din profil ifrån @{$username}s cirkel?'
 
     timezone:
         header: 'Tidszon'
         placeholder: 'Välj din tidszon'
         info: >
             Ifall du väljer att fylla i detta fält kommer ditt kort berätta för folk
-            <strong>vilken tid det är där du bor</strong>.
+            {#bold}vilken tid det är där du bor{/bold}.
             Du kan också välja att publicera ungefär vart du bor.
         detect: 'Upptäck automatiskt'
         publishArea: 'Publicera kontinenten på ditt kort'
         publishLocation: 'Publicera området på ditt kort.'
-        time: 'Det är en %weekday% klockan %time% i min tidszon'
+        time: 'Det är en {$weekday} klockan {$time} i min tidszon'
         approximate: 'Detta är endast en ungefärlig plats'
         areas:
             Africa: 'Afrika'
@@ -732,7 +732,7 @@ profile:
             subject: 'Innehållsvarningar tilllämpade på din profil'
             content: 'En moderator har tillämpat dessa innehållsvarningarna på ditt kort:'
     expendableList:
-        more: '… och %count% fler artiklar'
+        more: '… och {$count} fler artiklar'
         show: '(klicka för att visa)'
     share:
         pronouns: 'Inkludera pronomen'
@@ -768,22 +768,22 @@ crud:
     all: 'Allt'
     author: 'Tillagd av'
     saved: 'Ändringarna har sparats!'
-    loginRequired: '{/konto=Logga in} För att skicka in ett nytt inlägg'
+    loginRequired: '{#link to=|/konto|}Logga in{/link} För att skicka in ett nytt inlägg'
     copyLink: 'Kopiera länk'
     copy: 'Kopiera'
-    download: 'Ladda ner %name%'
+    download: 'Ladda ner {$name}'
     loadAll: 'Ladda alla...'
     validation:
         genericForm: 'Det inskickade formuläret är ogiltigt. Korrigera felen och skicka in den igen.'
-        listMaxLength: 'Det maximala antalet element i denna lista är %maxlength%.'
+        listMaxLength: 'Det maximala antalet element i denna lista är {$maxlength}.'
         invalidLink: 'Ogiltigt URL-format'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Källkod} och innehåll är licensierad under {/license=OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Källkod{/link} och innehåll är licensierad under {#link to=|/license|}OQL{/link}.
     using: >
-        Använder {https://www.gradientmagic.com/=gradientmagic.com} och
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+        Använder {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} och
+        {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}
     links: 'Kontakt och sociala medier'
     legal: 'Rättsligt'
     financial: 'Finansiell insyn'
@@ -824,20 +824,20 @@ confirm:
 terms:
     header: 'Användarvillkor'
     lastUpdate: 'Senast uppdaterad'
-    consent: 'Genom att registrera dig accepterar du {/anvandarvillkor=Användarvillkoren}.'
+    consent: 'Genom att registrera dig accepterar du {#link to=|/anvandarvillkor|}Användarvillkoren{/link}.'
     translationDisclaimer: >
         Den följande text är en hjälpöversättning.
         Den enda juridiskt bindande versionen av användarvillkoren är den engelska versionen, som är tillgänglig
-        {https://en.pronouns.page/terms=här}.
+        {#link to=|https://en.pronouns.page/terms|}här{/link}.
     content:
         intro: >
             Dessa användarvillkor ger dig tillgång till och användningen till tjänsten på webbsidan.
-            <strong>pronouns.page</strong> sköts av det “Neutrala språkets råd”-kollektivet
+            {#bold}pronouns.page{/bold} sköts av det “Neutrala språkets råd”-kollektivet
             & Nero Network (NL, KVK 88409120)
             som kan kontaktas via e-post:
         consent: >
             När du använder våra tjänster så godkänner du att du ska följa dessa användarvillkor och att du tillåter
-            oss att samla och bearbeta din data som beskriven i vår {/integritetspolicy=Integritetspolicy}.
+            oss att samla och bearbeta din data som beskriven i vår {#link to=|/integritetspolicy|}Integritetspolicy{/link}.
         accounts:
             header: 'Användare och konton'
             age: >
@@ -910,7 +910,7 @@ privacy:
     header: 'Integritetspolicy'
     content:
         intro: >
-            Denna integritetspolicy beskriver hur tjänsten som tillhandahålls på webbsidan <strong>pronouns.page</strong> och relaterade webbplatser hanterar din personliga data.
+            Denna integritetspolicy beskriver hur tjänsten som tillhandahålls på webbsidan {#bold}pronouns.page{/bold} och relaterade webbplatser hanterar din personliga data.
             Tjänsten tillhandahålls av "Neutrala språkets råd"-kollektivet
             & Nero Network (NL, KVK 88409120)
             som kan kontaktas via e-post genom:
@@ -929,15 +929,15 @@ privacy:
             Vi använder bara första-parti cookies och lokalt utrymme för att hålla dig inloggad och spara dina preferenser.
         plausible: >
             Vi använder Plausible för att spåra trafik på webbsidan. Sådan data har ingen koppling till ditt användarnamn och din IP är anonym.
-            Du kan läsa mer om datan den sparar {https://plausible.io/privacy=här}.
+            Du kan läsa mer om datan den sparar {#link to=|https://plausible.io/privacy|}här{/link}.
         arc: >
             Vi använder arc.io för att täcka kostnaderna för att underhålla webbplatsen utan reklam.
             Du kan läsa mer om det och dess integritetspolicy
-            {https://arc.io/faq=här}.
+            {#link to=|https://arc.io/faq|}här{/link}.
         turnstile: >
-            Vi använder <strong>Cloudflare Turnstile</strong> för att filtrera ut bots och för att hindra DDoS attacker.
+            Vi använder {#bold}Cloudflare Turnstile{/bold} för att filtrera ut bots och för att hindra DDoS attacker.
             Du kan läsa om deras integritetspolicy
-            {https://www.cloudflare.com/privacypolicy=här}.
+            {#link to=|https://www.cloudflare.com/privacypolicy|}här{/link}.
         logsBackups: >
             Loggar och säkerhetskopior sparas inte längre än 18 månader.
         gdpr: >
@@ -952,7 +952,7 @@ admin:
         email: 'E-post'
         roles: 'Behörigheter'
         profiles: 'Profiler'
-        confirmRole: 'Är du säker på att du vill byta @%username%s roll till "%role%"?'
+        confirmRole: 'Är du säker på att du vill byta @{$username}s roll till "{$role}"?'
 
 table:
     empty: 'Tom…'
@@ -1002,14 +1002,14 @@ ban:
     visible: '(detta kommer att synas för användaren)'
     terms: 'Termer av regler brutna (obligatorisk)'
     action: 'Bannlys denna person'
-    confirm: 'Är du säker på att du vill bannlysa @%username%?'
+    confirm: 'Är du säker på att du vill bannlysa @{$username}?'
     header: 'Din profil kommer inte att visas för någon.'
     banned: 'Din profil kommer inte att visas för någon.'
-    termsIntro: 'Enligt vår {/anvandarvillkor=Användarvillkor}:'
+    termsIntro: 'Enligt vår {#link to=|/anvandarvillkor|}Användarvillkor{/link}:'
     appeal: >
         Modererering är ett invecklat och ömtåligt ämne. Hos oss utförs det av volontärer som kanske inte alltid håller
-        med varandra eller är medvetna om vissa problem. Ifall du tycker att ditt konto inte bröt mot våra {/anvandarvillkor=användarvillkor},
-        kontakta oss via e-post ({mailto:moderation@pronouns.page=moderation@pronouns.page}) så kanske vi tar en titt på det som en större grupp.
+        med varandra eller är medvetna om vissa problem. Ifall du tycker att ditt konto inte bröt mot våra {#link to=|/anvandarvillkor|}användarvillkor{/link},
+        kontakta oss via e-post ({#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link}) så kanske vi tar en titt på det som en större grupp.
     appealEmail: >
         Modererering är ett invecklat och ömtåligt ämne. Hos oss utförs det av volontärer som kanske inte alltid håller
         med varandra eller är medvetna om vissa problem. Ifall du tycker att ditt konto inte bröt mot våra användarvillkor,
@@ -1018,9 +1018,9 @@ ban:
 report:
     action: 'Rapportera ovett'
     comment: 'Vad är felet med profilen?'
-    confirm: 'Är du säker på att du vill rapportera @%username%?'
+    confirm: 'Är du säker på att du vill rapportera @{$username}?'
     sent: 'Din rapport har skickats till oss. Tack för hjälpen!'
-    terms: 'Var snäll och håll reda på vad som är förbjudet enligt våra {/anvandarvillkor=Användarvillkor}'
+    terms: 'Var snäll och håll reda på vad som är förbjudet enligt våra {#link to=|/anvandarvillkor|}Användarvillkor{/link}'
     hoarding: 'Var snäll och anmäl ej användare för användarnamnssamlande. Vi tar bort konton utan kort efter en tid av inaktivitet automatiskt. Din anmälan kommer inte att göra det snabbare.'
 
 flags:
@@ -1119,7 +1119,7 @@ flags:
 calendar: # TODO
     header: 'Kalender'
     headerLong: 'Queerkalender'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Januari'
         2: 'Februari'
@@ -1134,67 +1134,67 @@ calendar: # TODO
         11: 'November'
         12: 'December'
     dates:
-        1: 'Januari %day%'
-        2: 'Februari %day%'
-        3: 'Mars %day%'
-        4: 'April %day%'
-        5: 'Maj %day%'
-        6: 'Juni %day%'
-        7: 'Juli %day%'
-        8: 'Augusti %day%'
-        9: 'September %day%'
-        10: 'Oktober %day%'
-        11: 'November %day%'
-        12: 'December %day%'
+        1: 'Januari {$day}'
+        2: 'Februari {$day}'
+        3: 'Mars {$day}'
+        4: 'April {$day}'
+        5: 'Maj {$day}'
+        6: 'Juni {$day}'
+        7: 'Juli {$day}'
+        8: 'Augusti {$day}'
+        9: 'September {$day}'
+        10: 'Oktober {$day}'
+        11: 'November {$day}'
+        12: 'December {$day}'
     events:
-        pride_month: '{/terminologi#pride=Pride} Month'
-        trans_month: 'International {/terminologi#transgender=Trans Awareness} Month'
+        pride_month: '{#link to=|/terminologi#pride|}Pride{/link} Month'
+        trans_month: 'International {#link to=|/terminologi#transgender|}Trans Awareness{/link} Month'
         zaimki_birthday: 'Pronouns.page födelsedag'
-        agender_day: '{/terminologi#agender=Agender} Pride Day '
-        asexuality_day: 'International {/terminologi#asexual=Asexuality} Day'
-        bisexuality_day: 'Celebrate {/terminologi#bisexual=Bisexuality} Day'
-        drag_day: '{/terminologi#drag=Drag} Day'
+        agender_day: '{#link to=|/terminologi#agender|}Agender{/link} Pride Day '
+        asexuality_day: 'International {#link to=|/terminologi#asexual|}Asexuality{/link} Day'
+        bisexuality_day: 'Celebrate {#link to=|/terminologi#bisexual|}Bisexuality{/link} Day'
+        drag_day: '{#link to=|/terminologi#drag|}Drag{/link} Day'
         idahobit: 'Internationella dagen emot homofobi, transfobin och bifobi'
-        intersex_day: '{/terminologi#intersex=Intersex} Awareness Day'
-        intersex_remembrance_day: '{/terminologi#intersex=Intersex} Day of Remembrance'
-        lesbian_day: 'International {/terminologi#lesbian=Lesbian} Day'
-        lesbian_visibility_day: 'International {/terminologi#lesbian=Lesbian} Visibility Day'
-        coming_out_day: '{/terminologi#coming%20out=Coming Out} Day'
-        nonbinary_day: 'International {/terminologi#nonbinary=Nonbinary People''s} Day'
-        pan_day: '{/terminologi#pansexual=Pansexual} & {/terminologi#panromantic=Panromantic} Awareness Day'
-        trans_remembrance_day: '{/terminologi#transgender=Transgender} Day of Remembrance'
-        trans_visibility_day: 'International {/terminologi#transgender=Trans} Day of Visibility'
-        arospec_week: '{/terminologi#aromantic%20spectrum=Aromantic Spectrum} Awareness Week'
-        asexual_week: '{/terminologi#asexual=Asexual} Awareness Week' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
-        bisexual_week: '{/terminologi#bisexual=Bisexual} Awareness Week'
-        trans_week: '{/terminologi#transgender=Trans} Awareness Week'
+        intersex_day: '{#link to=|/terminologi#intersex|}Intersex{/link} Awareness Day'
+        intersex_remembrance_day: '{#link to=|/terminologi#intersex|}Intersex{/link} Day of Remembrance'
+        lesbian_day: 'International {#link to=|/terminologi#lesbian|}Lesbian{/link} Day'
+        lesbian_visibility_day: 'International {#link to=|/terminologi#lesbian|}Lesbian{/link} Visibility Day'
+        coming_out_day: '{#link to=|/terminologi#coming%20out|}Coming Out{/link} Day'
+        nonbinary_day: 'International {#link to=|/terminologi#nonbinary|}Nonbinary People''s{/link} Day'
+        pan_day: '{#link to=|/terminologi#pansexual|}Pansexual{/link} & {#link to=|/terminologi#panromantic|}Panromantic{/link} Awareness Day'
+        trans_remembrance_day: '{#link to=|/terminologi#transgender|}Transgender{/link} Day of Remembrance'
+        trans_visibility_day: 'International {#link to=|/terminologi#transgender|}Trans{/link} Day of Visibility'
+        arospec_week: '{#link to=|/terminologi#aromantic%20spectrum|}Aromantic Spectrum{/link} Awareness Week'
+        asexual_week: '{#link to=|/terminologi#asexual|}Asexual{/link} Awareness Week' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        bisexual_week: '{#link to=|/terminologi#bisexual|}Bisexual{/link} Awareness Week'
+        trans_week: '{#link to=|/terminologi#transgender|}Trans{/link} Awareness Week'
         trans_parent_day: 'Transföräldrars dag'
-        nonbinary_week: '{/terminologi#nonbinary=Nonbinary} Awareness Week'
-        polyamory_day: '{/terminologi#polyamory=Polyamory} Day'
-        homophobia_sport: 'International Day Against {/terminologi#homophobia=Homophobia} in Sports'
-        gay_uncles_day: '{/terminologi#gay=Gay} Uncles Day'
+        nonbinary_week: '{#link to=|/terminologi#nonbinary|}Nonbinary{/link} Awareness Week'
+        polyamory_day: '{#link to=|/terminologi#polyamory|}Polyamory{/link} Day'
+        homophobia_sport: 'International Day Against {#link to=|/terminologi#homophobia|}Homophobia{/link} in Sports'
+        gay_uncles_day: '{#link to=|/terminologi#gay|}Gay{/link} Uncles Day'
         human_rights_day: 'Internationella dagen för mänskliga rättigheter'
-        nonbinary_parents_day: '{/terminologi#nonbinary=Nonbinary} Parents Day'
-        trans_prisoner: '{/terminologi#transgender=Transgender} Prisoner Day of Action and Solidarity'
-        genderqueer_day: '{/terminologi#genderqueer=Genderqueer} Visibility Day'
-        genderfluid_day: '{/terminologi#genderfluid=Genderfluid} Visibility Day'
+        nonbinary_parents_day: '{#link to=|/terminologi#nonbinary|}Nonbinary{/link} Parents Day'
+        trans_prisoner: '{#link to=|/terminologi#transgender|}Transgender{/link} Prisoner Day of Action and Solidarity'
+        genderqueer_day: '{#link to=|/terminologi#genderqueer|}Genderqueer{/link} Visibility Day'
+        genderfluid_day: '{#link to=|/terminologi#genderfluid|}Genderfluid{/link} Visibility Day'
         aids_day: 'Världsaidsdagen'
         social_justice_day: 'Världsdagen för social rättvisa'
-        polysexual_day: '{/terminologi#polysexual=Polysexual} & {/terminologi#polyromantic=Polyromantic} Visibility Day'
-        lesbian_visibility_week: '{/terminologi#lesbian=Lesbian} Visibility Week'
-        demigender_day: '{/terminologi#demigender=Demigender} Awareness Day'
-        pan_pride_day: '{/terminologi#pansexual=Pansexual} Pride Day'
-        transmasculine_day: '{/terminologi#transmasculine=Transmasculine} People''s Day'
-        asexual_visibility_day: '{/terminologi#asexual=Asexual} Visibility Day'
-        bi_health_month: '{/terminologi#bisexual=Bisexual} Health Awareness Month'
+        polysexual_day: '{#link to=|/terminologi#polysexual|}Polysexual{/link} & {#link to=|/terminologi#polyromantic|}Polyromantic{/link} Visibility Day'
+        lesbian_visibility_week: '{#link to=|/terminologi#lesbian|}Lesbian{/link} Visibility Week'
+        demigender_day: '{#link to=|/terminologi#demigender|}Demigender{/link} Awareness Day'
+        pan_pride_day: '{#link to=|/terminologi#pansexual|}Pansexual{/link} Pride Day'
+        transmasculine_day: '{#link to=|/terminologi#transmasculine|}Transmasculine{/link} People''s Day'
+        asexual_visibility_day: '{#link to=|/terminologi#asexual|}Asexual{/link} Visibility Day'
+        bi_health_month: '{#link to=|/terminologi#bisexual|}Bisexual{/link} Health Awareness Month'
         holocaust_remembrance_day: 'Förintelsens minnesdag'
-        aro_month: '{/terminologi#aromantic=Aromantic} Awareness Month'
+        aro_month: '{#link to=|/terminologi#aromantic|}Aromantic{/link} Awareness Month'
         black_ribbon_day: 'Europeisk minnesdag för stalinismens och nazismens offer'
-        black_queer_week: 'Black {/terminologi#queer=Queer} History Week'
-        mena_lesbian_day: 'Middle Eastern and North African {/terminologi#lesbian=Lesbian} and {/terminologi#queer=Queer} Women''s Pride Day'
+        black_queer_week: 'Black {#link to=|/terminologi#queer|}Queer{/link} History Week'
+        mena_lesbian_day: 'Middle Eastern and North African {#link to=|/terminologi#lesbian|}Lesbian{/link} and {#link to=|/terminologi#queer|}Queer{/link} Women''s Pride Day'
         suicide_prevention_day: 'Internationella dagen för självmordsförebyggande'
         suicide_prevention_month: 'Månad för självmordsförebyggande'
-        genderfluid_week: '{/terminologi#genderfluid=Genderfluid} Awareness Week'
+        genderfluid_week: '{#link to=|/terminologi#genderfluid|}Genderfluid{/link} Awareness Week'
     banner: 'Vi firar'
     celebrating_custom: 'firas'
     celebrating_day: 'firas på'

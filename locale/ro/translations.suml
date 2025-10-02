@@ -13,7 +13,7 @@ home:
     about:
         - >
             Cu toții avem pronume. Sunt acele cuvinte pe care le folosim atunci când ne referim la cineva, fără a-i
-            menționa numele de fiecare dată. Cei mai mulți oameni folosesc {/el=„el/lui”} și {/ea=„ea/ei”}, așadar
+            menționa numele de fiecare dată. Cei mai mulți oameni folosesc {#link to=|/el|}„el/lui”{/link} și {#link to=|/ea|}„ea/ei”{/link}, așadar
             deseori presupunem pe care dintre acestea să le folosim, bazându-ne pe înfățișarea persoanei respective.
             Însă, nu este întocmai așa de simplu…
         - >
@@ -25,7 +25,7 @@ home:
             contextuale, pentru a le putea prezenta oamenilor cum dorești să ți se adreseze.
         - >
             „De ce contează?” Din simplă decență umană. Nu i-ai zice Anei „Ștefania” doar pentru că ție îți place mai
-            mult acel nume sau pentru că „are față de Ștefania”. Sau chiar dacă <em>ar avea</em> „Ștefania” pe
+            mult acel nume sau pentru că „are față de Ștefania”. Sau chiar dacă {#italics}ar avea{/italics} „Ștefania” pe
             certificatul său de naștere, dar îl urăște nespus de mult și îi place mai degrabă numele de „Ana”. Este
             aceeași poveste și cu pronumele – dacă dorești să fii politicos, adresează-te cum se cuvine. Singura
             diferență este că, de obicei, le cunoaștem numele, dar nu și pronumele. Ne introducem altora folosindu-ne
@@ -39,22 +39,22 @@ home:
         button: 'Arată'
         header2: 'Generează un link'
         base: 'Bazat pe'
-        alt: 'De asemenea poți introduce formele substituibile în câmpuri diferite, de ex.: <code>el&ea</code> = „el” sau „ea”.'
-        pronunciation: 'Poți specifica și pronunția dupa un caracter-conductor, folosind IPA, ex.: <code>faer|fɛɹ</code> = „faer” pronunțat ca /fɛɹ/.'
+        alt: 'De asemenea poți introduce formele substituibile în câmpuri diferite, de ex.: {#code}el&ea{/code} = „el” sau „ea”.'
+        pronunciation: 'Poți specifica și pronunția dupa un caracter-conductor, folosind IPA, ex.: {#code}faer|fɛɹ{/code} = „faer” pronunțat ca /fɛɹ/.'
         compressedAlternative: 'Folosește formatul mai scurt'
     whatisit: 'Care-i treaba cu pronumele?'
     mission:
         header: 'Misiunea noastră'
         summary: 'Noi luptăm pentru libertate, respect și incluziune în limbaj.'
         freedom: >
-            <strong>Libertate</strong>
-            – pentru ca oricine să-și poată folosi <em>pentru ei înșiși</em>
+            {#bold}Libertate{/bold}
+            – pentru ca oricine să-și poată folosi {#italics}pentru ei înșiși{/italics}
             orice pronume simt ei că îi descriu cel mai bine.
         respect: >
-            <strong>Respect</strong>
-            – pentru ca pronumele <em>altora</em> să fie respectate.
+            {#bold}Respect{/bold}
+            – pentru ca pronumele {#italics}altora{/italics} să fie respectate.
         inclusivity: >
-            <strong>Incluziune</strong>
+            {#bold}Incluziune{/bold}
             – pentru ca atunci când ne referim la o persoană pe care nu o cunoaștem sau la un grup de oameni,
             să nu le asumăm genul și să nu-i excludem sub absolut niciun motiv.
 
@@ -78,7 +78,7 @@ pronouns:
             Chiar dacă pentru majoritatea persoanelor este foarte important ca oamenii să folosească pronumele potrivite
             pentru ei, pe alții nu îi deranjează să le fie adresați în orice fel – atâta timp cât îți poți da seama din
             context despre cine se vorbește.
-        options: 'vezi pronumele [share]{/pronume=aici}.'
+        options: 'vezi pronumele {#icon name=share/}{#link to=|/pronume|}aici{/link}.'
     null:
         header:
             evitare: 'Evitarea pronumelor cu gen'
@@ -89,8 +89,8 @@ pronouns:
         description: >
             Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, după inițială sau
             evitând pronumele folosind voce pasivă sau restructurând propozițiile.
-            Vezi: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=ghidul lui lypomania (în lb. engleză)},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nul-pronominal pe LGBTA Wiki (în lb. engleză)}
+            Vezi: {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}ghidul lui lypomania (în lb. engleză){/link},
+            {#link to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nul-pronominal pe LGBTA Wiki (în lb. engleză){/link}
     others: 'Alte forme'
     othersRaw: 'altele'
     or: 'sau'
@@ -122,7 +122,7 @@ sources:
         extra: 'Mai multe informații (traducător, numele ziarului, …)'
         year: 'Data publicației (versiunea în limba română)'
         fragments: 'Fragmente'
-        fragmentsInfo: 'Poți marca pronumele relevante folosind paranteze pătrate: „Apoi \[\[ei]] au văzut cum \[\[ele]] \[\[i-]]au făcut totul \[\[lui]]”'
+        fragmentsInfo: 'Poți marca pronumele relevante folosind paranteze pătrate: „Apoi [[ei]] au văzut cum [[ele]] [[i-]]au făcut totul [[lui]]”'
         spoiler: 'Marchează ca spoiler'
         pronouns: 'Ce pronume au fost folosite?'
         pronounsInfo: 'Scrie cea mai simplă formă a pronumelui, la fel cum este scrisă și în sursă, de ex: „ei”, „elx/lux”, „el&ea”'
@@ -249,31 +249,31 @@ faq:
                     Genul este mult mai complicat decât o simplă diferență dintre bărbat și femeie. Chiar și dintr-un
                     punct de vedere biologic, putem diferenția sexul cromozomial, sexul genetic, sexul hormonal, sexul
                     fenotipic… Ele nu sunt necesar egale între ele și nu trebuie să fie binare.
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(mai multe informații (în lb. Engleză)
-                    aici)}. Și când ajungem la aspectul cultural, „genul” este o construcție socială. În funcție de timp
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(mai multe informații (în lb. Engleză)
+                    aici){/link}. Și când ajungem la aspectul cultural, „genul” este o construcție socială. În funcție de timp
                     și locație, a fi „o femeie” sau „un bărbat” poate însemna a avea diferite drepturi, sarcini, norme….
                     În Europa, bărbații purtau tocuri și ștrampi/dres, iar persoanele native din America de Nord au
-                    recunoscut al treilea gen de secole {https://gender.wikia.org/wiki/Two-Spirit=(două-spirite)} etc.,
+                    recunoscut al treilea gen de secole {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(două-spirite){/link} etc.,
                     etc.
                 - >
                     Termenul de „non-binar” este un termen-umbrelă ce cuprinde identitățile oamenilor ce nu cuprind
                     diferențierii binare bărbat/femeie. El include persoanele care sunt
-                    {https://gender.wikia.org/wiki/Agender=agen}, {https://gender.wikia.org/wiki/Gender_Fluid=gen fluid},
-                    {https://gender.wikia.org/wiki/Demigirl=demi-fete},
-                    {https://gender.wikia.org/wiki/Demiboy=demi-băieți}, și
-                    {https://gender.wikia.org/wiki/Non-binary=multe, multe altele}.
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}agen{/link}, {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}gen fluid{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demi-fete{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demi-băieți{/link}, și
+                    {#link to=|https://gender.wikia.org/wiki/Non-binary|}multe, multe altele{/link}.
                 - >
                     Termenul non-binar nu este chiar ceva „între” masculinitate și feminitate. Mai de grabă „după”.
                     Persoanele non-binare nu trebuie să fie androgine, nu trebuie să folosească pronume neutre etc.. Este
                     vorba de a fi liber de genuri, nu de a crea altele.
         why-respect:
-            question: 'De ce ar trebui să respect unele pronume <em>ciudate</em>?'
+            question: 'De ce ar trebui să respect unele pronume {#italics}ciudate{/italics}?'
             answer:
                 - >
                     Pentru că adresarea persoanelor în felul în care vor să fie adresate este baza relațiilor sociale.
                     Nu ai striga-o pe Ana „Ștefania”, nu ai lăsa „domnule”/„doamnă” când te-ai adresa șefului tău etc.
-                    Și sunt anumite persoane ce nu vor să fie adresate nici ca „{/el=el}” și nici ca „{/ea=ea}”.
-                    Dacă nu accepți asta, te pune pe <em>tine</em> într-un statut rău.
+                    Și sunt anumite persoane ce nu vor să fie adresate nici ca „{#link to=|/el|}el{/link}” și nici ca „{#link to=|/ea|}ea{/link}”.
+                    Dacă nu accepți asta, te pune pe {#italics}tine{/italics} într-un statut rău.
                 - >
                     „Pronumele ciudate” sunt doar o chestiune cu care trebuie să te obișnuiești.
         made-up:
@@ -294,16 +294,16 @@ faq:
                     putea întreba „care sunt pronumele tale?” sau „cum ar trebui să mă refer la tine?”)
                 - >
                     Este important să normalizăm și spunerea pronumelor când ne introducem cuiva. „Bună, sunt Mihai,
-                    {/el=el/lui}”. Nu-i așa de greu - dar pentru persoanele trans și non-binare înseamnă foarte mult!
+                    {#link to=|/el|}el/lui{/link}”. Nu-i așa de greu - dar pentru persoanele trans și non-binare înseamnă foarte mult!
                     Este și mai ușor online: doar pune-ți pronumele tale (sau un link către exemplele de pe website-ul
                     nostru) în biografie.
                 - >
                     Ține minte că multe persoane pot folosi un nume diferit și un set de pronume diferite în funcție de
-                    situație. Poate nu sunt încă {/terminologie#coming out=„ieșiți”} la prieteni sau la colegii de muncă,
+                    situație. Poate nu sunt încă {#link to=|/terminologie#coming out|}„ieșiți”{/link} la prieteni sau la colegii de muncă,
                     dar poate sunt mai confortabili în jurul prietenilor, trăind adevărul lor. Gândește-te bine, poate ar
                     trebui să îi întrebi „ce pronume ar trebui să folosesc în fața șefului tău?” etc.
                 - >
-                    Unele persoane dau mai multe pronume, de ex: „{/el&ea=el/ea}” sau „{/ei&el=ei/el}”. Asta înseamnă că
+                    Unele persoane dau mai multe pronume, de ex: „{#link to=|/el&ea|}el/ea{/link}” sau „{#link to=|/ei&el|}ei/el{/link}”. Asta înseamnă că
                     le plac toate formele acestea. De obicei, primul este cel preferat.
         who-uses-it:
             question: 'Măcar folosește cineva astea?'
@@ -318,23 +318,23 @@ faq:
                     Limbajul nu este vreo magie antică, dată de Dumnezeu, pusă în piatră. E doar un lucru pe care îl
                     folosim pentru a comunica. Când îl schimbăm ca o societate, și când lumea din jurul nostru se
                     schimbă, ajustăm limba pe care o folosim pentru a putea descrie mai bine. Noi suntem utilizatorii ei,
-                    deci <em>noi suntem autoritatea</em>
+                    deci {#italics}noi suntem autoritatea{/italics}
                 - >
                     Dicționarele nu se grăbesc să adauge aceste schimbări, dar asta nu înseamnă că schimbările respective
                     sunt false în vreun fel. Dar eventual formele noi, dacă folosite destul de des, vor fi incluse în
                     dicționare. De exemplu,
-                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, acceptă
-                    folosința lui {https://en.pronouns.page/they=„they” la singular} ca un pronume non-binar în limba
+                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, acceptă
+                    folosința lui {#link to=|https://en.pronouns.page/they|}„they” la singular{/link} ca un pronume non-binar în limba
                     Engleză
                 - >
-                    Poți citi câteva {https://scholar.google.com/scholar?hl=en&q=neopronouns=lucrări academice} despre
+                    Poți citi câteva {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}lucrări academice{/link} despre
                     neo-pronume în lb. Engleză.
         bio:
             question: 'De ce mi-aș pune pronumele în biografie pe rețelele de socializare?'
             answer:
                 - >
-                    Dacă ești cis (= nu trans) și folosești „{/el=el}” sau „{/ea=ea}” potrivit genului tău, ai crede că
-                    pronumele tale sunt <em>evidente</em>. Și da, poate e adevărat - cât timp numele tău este menționat
+                    Dacă ești cis (= nu trans) și folosești „{#link to=|/el|}el{/link}” sau „{#link to=|/ea|}ea{/link}” potrivit genului tău, ai crede că
+                    pronumele tale sunt {#italics}evidente{/italics}. Și da, poate e adevărat - cât timp numele tău este menționat
                     în profil (și e tradițional masculin sau feminin) sau dacă ai o poză cu tine ca avatar. Majoritatea
                     oamenilor nu au - deci e greu să ghicești cum doresc să fie adresați.
                 - >
@@ -346,8 +346,8 @@ faq:
                     Distribuirea pronumelor noastre e foarte importantă pentru persoanele trans, non-binare sau
                     non-conformate de gen. Din păcate, asta ne evidențiază, dar dacă și persoanele cis fac la fel,
                     înseamnă foarte mult pentru noi. Ne face să ne simțim mai confortabili, siguri și bine veniți
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(mai multe motive (în lb.
-                    Engleză) aici).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(mai multe motive (în lb.
+                    Engleză) aici).{/link}
         change:
             question: 'Îmi pot schimba pronumele?'
             answer:
@@ -356,7 +356,7 @@ faq:
                     Deci, de ce ar fi ciudat că cineva și-a descoperit o parte a identității sale, a început să nu-i mai
                     placă numele său, și-a descoperit o etichetă care i se potrivește mai bine etc.?
         get-used-to:
-            question: 'E ciudat că nu mă pot obișnui cu <em>noile mele</em> pronume?'
+            question: 'E ciudat că nu mă pot obișnui cu {#italics}noile mele{/italics} pronume?'
             answer:
                 - >
                     Chiar deloc! După atâția ani în care ai folosit pronumele genului atribuit la naștere, este greu să
@@ -379,7 +379,7 @@ faq:
             answer:
                 - >
                     Pentru că genul ≠ pronumele. Pronumele sunt doar gramatică. Persoanele non-binare pot folosi pronume
-                    binare. Unele lesbiene folosesc {/el=el/lui} din motive culturale etc.
+                    binare. Unele lesbiene folosesc {#link to=|/el|}el/lui{/link} din motive culturale etc.
                 - 'Doar spune „pronume”.'
         bigger-problems:
             question: 'Nu există probleme mai importante de rezolvat? Nu ar trebui să ne concentrăm pe foametea globală în loc de niște pronume?'
@@ -390,7 +390,7 @@ faq:
                     încât până și conversațiile simple te fac să te simți disforic, indiferent despre ce este vorba…
                 - >
                     Există tot felul de probleme în lumea aceasta, dar nu ar trebui să le comparăm între ele
-                    pentru a le elimina pe cele pe care <em>nu prea vrem</em> să le rezolvăm.
+                    pentru a le elimina pe cele pe care {#italics}nu prea vrem{/italics} să le rezolvăm.
                     Suntem opt miliarde de oameni pe această planetă – putem reuși să reparăm mai multe probleme simultan!
                     Fiecare persoană are nevoi și resurse diferite.
                 - >
@@ -408,19 +408,19 @@ faq:
                     În română sunt trei forme ale pronumelor personale ce au gen (+ articolele lor), așadar dacă dorim să fim preciși,
                     ar trebui să le listăm pe toate, de ex: „el/lui/însuși/l-” sau „ea/ei/însăși/-o”.
                     Deja complicăm lucrurile, iar alte limbi străine necesită chiar și mai multe informații decât atât
-                    (de ex: în poloneză {https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki=sunt până la 12 forme ale pronumelor personale legate de gen},
+                    (de ex: în poloneză {#link to=|https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki|}sunt până la 12 forme ale pronumelor personale legate de gen{/link},
                     plus sufixele diferite pentru substantive, adjective și verbe).
                     Dar, de obicei, nu sunt necesare toate informațiile acestea pentru o simplă introducere,
                     așadar tot setul de pronume poate fi „compresat” în doar „el”, „ea”, „ei” etc.
                 - >
                     Pe de-o altă parte, reducând la doar o singură formă nu va avea avantajul de a adăuga context în plus.
-                    Dacă o persoană vede doar „xe” în biografia cuiva și nu sunt întocmai familiarizați cu neo-pronumele „{/xe=xe/său}”,
+                    Dacă o persoană vede doar „xe” în biografia cuiva și nu sunt întocmai familiarizați cu neo-pronumele „{#link to=|/xe|}xe/său{/link}”,
                     le va fi greu să înțeleagă acel „xe” pus la întâmplare.
                     Dar a devenit o convenție standard ca „xxx/yyy” să fie un „set de pronume” –
                     deci există o șansă mai mare ca, văzând „xe/său”, să se înțeleagă imediat că acestea sunt pronume.
                 - >
                     Adăugarea unei a doua (sau, uneori, a treia) formă, poate, de asemenea, să scape de anumite ambiguități,
-                    de ex: între {/ze/hir/însuși=ze/hir} și {/ze/zir/însuși=ze/zir}.
+                    de ex: între {#link to=|/ze/hir/însuși|}ze/hir{/link} și {#link to=|/ze/zir/însuși|}ze/zir{/link}.
                 - >
                     Pe scurt, convenția de două forme a fost un compromis pentru a face pronumele
                     mai scurte și pentru a le face mai evidente că un șir de litere la întâmplare este un
@@ -458,8 +458,8 @@ faq:
                     Avem un generator pe pagina de pornire, îl poți folosi pentru a crea un link către orice pronume care
                     îți place.
                 - >
-                    Poți să listezi cele trei forme folosind slash-uri, de ex: {/el/lui/însuși=el/lui/însuși}. Ține minte
-                    că <strong>toate cele trei forme</strong> trebuie să se afle în acest caz, altfel aplicația poate
+                    Poți să listezi cele trei forme folosind slash-uri, de ex: {#link to=|/el/lui/însuși|}el/lui/însuși{/link}. Ține minte
+                    că {#bold}toate cele trei forme{/bold} trebuie să se afle în acest caz, altfel aplicația poate
                     doar să ghicească ce vrei să spui.
         app:
             question: 'Există vreo aplicație de mobil pentru pronouns.page?'
@@ -468,8 +468,8 @@ faq:
                     Crearea aplicațiilor de mobil pentru mai multe platforme necesită efort în plus,
                     iar, în momentul de față, ne-am decis să ne concentrăm pe alte obiective.
                 - >
-                    Dar acest website este o {https://web.dev/learn/pwa/progressive-web-apps/=aplicație web progresivă},
-                    ceea ce înseamnă că îl poți {https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#add_to_home_screen=adăuga pe ecranul de pornire}
+                    Dar acest website este o {#link to=|https://web.dev/learn/pwa/progressive-web-apps/|}aplicație web progresivă{/link},
+                    ceea ce înseamnă că îl poți {#link to=|https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#add_to_home_screen|}adăuga pe ecranul de pornire{/link}
                     în browserul tău și va apărea ca orice altă aplicație 😉
         unlisted-cards:
             question: 'E posibil ca cineva să-mi caute cardul?'
@@ -479,8 +479,8 @@ faq:
                     câte unul. Oamenii ar trebui să-ți știe numele de utilizator doar dacă le dai un link către cardul
                     tău (sau dacă l-au ghicit).
                 - >
-                    Prin {https://developers.google.com/search/docs/advanced/crawling/block-indexing=noindex} și
-                    {https://developers.google.com/search/docs/advanced/robots/intro=robots.txt} cerem motoarelor de
+                    Prin {#link to=|https://developers.google.com/search/docs/advanced/crawling/block-indexing|}noindex{/link} și
+                    {#link to=|https://developers.google.com/search/docs/advanced/robots/intro|}robots.txt{/link} cerem motoarelor de
                     căutare să ignore cardurile. Ține minte că nu toate respectă aceste directive și că le-am adăugat
                     abia recent, deci paginile care au găsit deja carduri (ex: când căutătoarele lor dau de un link către
                     cardul tău Pronouns.Page postat de către tine public) s-ar putea să le mai țină în cache pentru un
@@ -492,10 +492,10 @@ faq:
             question: 'Cum verific linkurile din cardul meu?'
             answer:
                 - >
-                    În {/cont=setările contului tău} poți conecta și deconecta mai multe conturi third-party, ceea ce te
+                    În {#link to=|/cont|}setările contului tău{/link} poți conecta și deconecta mai multe conturi third-party, ceea ce te
                     lasă să le folosești pentru a te loga. Dacă decizi să publici și un link către profilul tău
-                    third-party în cardul tău, atunci linkul va fi marcat cu un scut ([shield-check]). El va include și
-                    un tag <code>rel="me"</code> pentru ca serviciile precum Mastodon să poată verifica autenticitatea și
+                    third-party în cardul tău, atunci linkul va fi marcat cu un scut ({#icon name=shield-check/}). El va include și
+                    un tag {#code}rel="me"{/code} pentru ca serviciile precum Mastodon să poată verifica autenticitatea și
                     invers. Funcția asta merge doar cu Mastodon și Twitter până acum.
         mutiple-cards:
             question: 'Pot avea mai multe carduri sub un singur cont?'
@@ -504,7 +504,7 @@ faq:
                     Asta trebuie să fie cea mai cerută funcție de până acuma! 😅
                     Suntem de acord cu ideea asta, ar ajuta persoanele ce doresc să aiba carduri separate pentru
                     uz public și pentru prieteni apropiați.
-                    Din păcate, funcția aceasta necesită <em>o groază</em> de schimbări în cod, la fel și testare.
+                    Din păcate, funcția aceasta necesită {#italics}o groază{/italics} de schimbări în cod, la fel și testare.
                     Vom încerca s-o prioritizăm, dar neavând timp destul, nu putem promite nicio dată specifică.
                     Până atunci, poți crea încă un cont separat pentru cazuri de genul și vei putea
                     comuta între acesta și contul tău principal ușor. Ține minte că acest lucru necesită
@@ -520,7 +520,7 @@ faq:
                     va realiza, fără sa verifice legenda, că acea opțiune este adorată de persoana respectivă.
                     Opiniile adăugate pot fi personalizate, totuși.
                 - >
-                    Nu plănuim să adăugăm suport pentru culori complet personalizate (adică să alegi <em>absolut orice</em> hex code),
+                    Nu plănuim să adăugăm suport pentru culori complet personalizate (adică să alegi {#italics}absolut orice{/italics} hex code),
                     deoarece am dori să le alegem noi pentru a fi siguri că au destul contrast, pot fi distinse
                     și au o versiune întunecată – pentru ca și cardurile să fie mai lizibile și accesibile
         deletion-bug:
@@ -573,7 +573,7 @@ contact:
     header: 'Contact'
     authors: 'Autorii site-ului'
     faq: >
-        Înainte de a ne scrie, citește {/intrebari=întrebările adresate frecvent} - răspunsul întrebării tale se poate afla
+        Înainte de a ne scrie, citește {#link to=|/intrebari|}întrebările adresate frecvent{/link} - răspunsul întrebării tale se poate afla
         deja acolo.
     technical: >
         Ai vreo problemă tehnică sau vreo întrebare? Te rog include-ți numele tău de utilizator și cât mai multe detalii posibile
@@ -586,7 +586,7 @@ contact:
     language: >
         Suntem o echipă internațională – persoanele ce au creat o versiune lingvistică specifică
         pot să nu fie aceleași persoane care îți vor citi mesajul.
-        Deci, dacă e posibil, apreciem dacă ne-ai contacta <strong>în engleză sau în poloneză</strong>.
+        Deci, dacă e posibil, apreciem dacă ne-ai contacta {#bold}în engleză sau în poloneză{/bold}.
     team:
         name: 'Colectivul „Consiliul Limbajului Neutru”'
         nameShort: 'Colectiv'
@@ -621,7 +621,7 @@ contact:
             allies: >
                 Unele chestii necesită perspectiva unei persoane non-binare, altele nu chiar.
                 De aceea invităm și aliații binari.
-            how: 'Cum ni te alături? Trimite-ne un email la {mailto:contact@pronouns.page=contact@pronouns.page}, în care să:'
+            how: 'Cum ni te alături? Trimite-ne un email la {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, în care să:'
             application:
                 - 'te prezinți,'
                 - 'dai un link către profilul tău de pronouns.page,'
@@ -653,12 +653,12 @@ contact:
             header: 'Creează o nouă versiune lingvistică'
             description: >
                 Instrucțiunile pentru crearea unei noi versiuni lingvistice se află
-                {https://en.pronouns.page/new-version=aici} (în lb. Engleză). Înainte de a te apuca, te rog
-                {/contact=contactează-ne} pentru a te coordona cu alte persoane ce lucrează la aceeași traducere.
+                {#link to=|https://en.pronouns.page/new-version|}aici{/link} (în lb. Engleză). Înainte de a te apuca, te rog
+                {#link to=|/contact|}contactează-ne{/link} pentru a te coordona cu alte persoane ce lucrează la aceeași traducere.
         technical:
             header: 'Trimite un pull request'
             description: >
-                Sarcinile tehnice sunt gestionate pe {https://gitlab.com/PronounsPage/PronounsPage/-/boards=această tablă kanban}.
+                Sarcinile tehnice sunt gestionate pe {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}această tablă kanban{/link}.
                 Doar alege o sarcină neasociată din coloana “To Do”, asociază-ți-o și apucă-te să lucrezi la ea.
                 Să nu-ți fie frică să pui întrebări!
             footer: 'Sarcini tehnice'
@@ -692,18 +692,18 @@ user:
         emailSent: 'Ți-am trimis un email cu un cod format din 6 cifre. Introdu-l aici. Codul poate fi folosit o singură dată și rămâne valid timp de 15 minute de la trimiterea email-ului.'
         userNotFound: 'Utilizatorul nu a fost găsit.'
         email:
-            subject: 'Codul tău de logare este {{code}}'
+            subject: 'Codul tău de logare este {#morpheme name=code/}'
             instruction: 'Pentru a-ți confirma adresa de e-mail, folosește acest cod:'
             extra: 'Dacă nu ai aprobat trimiterea acestui cod, pur și simplu ignoră acest mail.'
         why: >
-            Crearea unui cont te ajută să-ți administrezi cardurile ({/@example=ca acesta}).
-        passwordless: 'Acest website nu stochează parole. Mai multe informații {https://avris.it/blog/passwords-are-passé=aici}.'
+            Crearea unui cont te ajută să-ți administrezi cardurile ({#link to=|/@example|}ca acesta{/link}).
+        passwordless: 'Acest website nu stochează parole. Mai multe informații {#link to=|https://avris.it/blog/passwords-are-passé|}aici{/link}.'
         instancePlaceholder: 'Instanță'
         domainPlaceholder: 'Domeniu'
         deprecated: 'Nesigur'
         depreciationNotice: >
             Acesta nu-i un furnizor de autentificare sigur.
-            <a href="%link%" target="_blank" rel="noopener">Verifică acest link pentru mai multe detalii</a>.
+            <a href="{$link}" target="_blank" rel="noopener">Verifică acest link pentru mai multe detalii</a>.
             Îți recomandăm să fii sigurix că ai și o altă metodă de logare.
     code:
         action: 'Validează'
@@ -717,29 +717,29 @@ user:
             nonascii: >
                 Atenție: dacă decizi să folosești un nume de utilizator ce conține caractere
                 non-ASCII, ține minte că, în anumite contexte, linkul către profilul tău va fi
-                codificat ca un text mai puțin frumos „@%encoded%”
+                codificat ca un text mai puțin frumos „@{$encoded}”
         changeEmail:
             header: 'Adresă de email'
             action: 'Schimbă emailul'
             invalid: 'Adresa de email nu este validă.'
             taken: 'Această adresă de email este deja folosită.'
-    logout: 'Deconectează-te @%username%'
+    logout: 'Deconectează-te @{$username}'
     avatar:
         header: 'Avatar'
         change: 'Schimbă'
         failed: 'Te rog reconectează-ți contul de social media pentru a-ți repara avatarul.'
-    deleteAccount: 'Șterge-ți contul @%username%'
+    deleteAccount: 'Șterge-ți contul @{$username}'
     deleteAccountConfirm: 'Ești sigurix că dorești să îți ștergi contul definitiv? Această acțiune este ireversibilă!'
     socialConnection:
         list: 'Conexiuni cu rețele de socializare'
         connect: 'Conectează-te'
         refresh: 'Reîmprospătează'
         disconnect: 'Deconectează-te'
-        disconnectConfirm: 'Ești sigurix că dorești să ștergi această conexiune? (Poți intra în cont cu ajutorul adresei tale de email %email%)'
+        disconnectConfirm: 'Ești sigurix că dorești să ștergi această conexiune? (Poți intra în cont cu ajutorul adresei tale de email {$email})'
     mfa:
         header: 'Autentificare în mai mulți factori'
         init: >
-            Scanează codul acesta QR (sau introdu codul de mai jos) în aplicatia ta TOTP de autentificare (de ex: {https://authy.com/=Authy})
+            Scanează codul acesta QR (sau introdu codul de mai jos) în aplicatia ta TOTP de autentificare (de ex: {#link to=|https://authy.com/|}Authy{/link})
             și apoi introdu tokenul care este generat.
         recovery:
             header: 'Cod de recuperare'
@@ -789,11 +789,11 @@ profile:
     names: 'Nume'
     pronouns: 'Pronume'
     pronounsInfo: >
-        Poți introduce un <strong>pronume</strong> (de ex: „ei” sau „ea”), un <strong>link</strong> (ex:
-        „https://ro.pronouns.page/ne”) sau cele trei forme (ex: „el/lui/însuși”). Ține minte că <strong>toate cele
-        trei forme</strong> sunt necesare în cazul acesta, altfel, aplicația poate doar să ghicească ce vrei să spui.
-        Poți folosi {/pronume#generator=<strong>generatorul</strong>} pentru a completa câteva exemple contextuale
-        cu pronumele tale. Dacă pronumele tale urmăresc {/pronume#nameself=<strong>modelul nameself</strong>}, poți să
+        Poți introduce un {#bold}pronume{/bold} (de ex: „ei” sau „ea”), un {#bold}link{/bold} (ex:
+        „https://ro.pronouns.page/ne”) sau cele trei forme (ex: „el/lui/însuși”). Ține minte că {#bold}toate cele
+        trei forme{/bold} sunt necesare în cazul acesta, altfel, aplicația poate doar să ghicească ce vrei să spui.
+        Poți folosi {#link to=|/pronume#generator|}{#bold}generatorul{/bold}{/link} pentru a completa câteva exemple contextuale
+        cu pronumele tale. Dacă pronumele tale urmăresc {#link to=|/pronume#nameself|}{#bold}modelul nameself{/bold}{/link}, poți să
         folosești două puncte (de ex: „:stea”).
     pronounsNotFound: 'Format necunoscut. Te rog verifică instrucțiunile de mai sus!'
     words: 'Cuvinte'
@@ -812,18 +812,18 @@ profile:
         info: >
             Linkurile pe care le pune cineva public în profilul său vor fi marcate cu un scut
             dacă sunt verificate prin logarea în furnizorul de autentificare dat,
-            sau de un tag <code>rel="me"</code> ducând înapoi la card.
-            Linkurile noastre includ și un tag <code>rel="me"</code> pentru ca site-urile externe să-ți poată verifica și cardul tău.
+            sau de un tag {#code}rel="me"{/code} ducând înapoi la card.
+            Linkurile noastre includ și un tag {#code}rel="me"{/code} pentru ca site-urile externe să-ți poată verifica și cardul tău.
     timezone:
         header: 'Fus orar'
         placeholder: 'Selectează-ți fusul orar'
         info: >
-            Dacă completezi acest câmp, cardul tău le va spune oamenilor <strong>cât este ceasul acolo unde
-            locuiești</strong>. Dacă dorești, îți poți publica și locația ta aproximativă.
+            Dacă completezi acest câmp, cardul tău le va spune oamenilor {#bold}cât este ceasul acolo unde
+            locuiești{/bold}. Dacă dorești, îți poți publica și locația ta aproximativă.
         detect: 'Detectează'
         publishArea: 'Publică-ți continentul pe card'
         publishLocation: 'Publică-ți zona pe card'
-        time: 'Este ora %time% într-o zi de %weekday% în fusul meu orar'
+        time: 'Este ora {$time} într-o zi de {$weekday} în fusul meu orar'
         approximate: 'Este doar o locație aproximativă'
         areas:
             Africa: 'Africa'
@@ -867,7 +867,7 @@ profile:
             kys: 'Termenii și Condițiile noastre nu permit încurajarea rănitului și/sau suicidului.'
         custom: 'personalizat, adăugat de către utilizator:'
     expendableList:
-        more: '… și alți %count% itemi'
+        more: '… și alți {$count} itemi'
         show: '(apasă pentru a vizualiza)'
     header: 'Carduri'
     list: 'Cardurile tale'
@@ -888,10 +888,10 @@ profile:
         meh: 'Ok'
         no: 'Nu'
     banner: >
-        Poți folosi site-ul nostru și pentru a crea un card {/@example=ca acesta},
+        Poți folosi site-ul nostru și pentru a crea un card {#link to=|/@example|}ca acesta{/link},
         conținând numele tale, pronumele tale, steagurile tale, cuvintele tale preferate etc.
         Apoi poți pune un link către el în biografie sau în footer-ul emailului.
-        Doar creează un cont {/cont=aici}.
+        Doar creează un cont {#link to=|/cont|}aici{/link}.
     bannerButton: 'Creează un card'
     card:
         link: 'Poză cu cardul'
@@ -903,35 +903,35 @@ profile:
         description: 'Doar tu poți vedea această secțiune'
     language:
         header: 'Limbă'
-        description: 'Cardul lui @%username% este valabil și în următoarele limbi'
+        description: 'Cardul lui @{$username} este valabil și în următoarele limbi'
     circles:
         header: 'Cercul meu'
         info: >
-            În acest câmp îți poți menționa <strong>persoanele cele mai apropiate</strong>
+            În acest câmp îți poți menționa {#bold}persoanele cele mai apropiate{/bold}
             cu tot cu informații despre ce cuvinte folosești pentru a-i descrie
             (de ex: „iubit” / „iubită” / „partenerix”). Nu suntem o platformă socială,
-            aceasta <strong>nu este o listă de urmăritori/prieteni</strong>,
+            aceasta {#bold}nu este o listă de urmăritori/prieteni{/bold},
             de aceea lungimea listei acesteia este destul de limitată.
-            Ține minte că persoanele pe care le menționezi <strong>vor putea vedea acest lucru</strong> –
+            Ține minte că persoanele pe care le menționezi {#bold}vor putea vedea acest lucru{/bold} –
             și te-ar putea raporta pentru hărțuire, dacă decizi să spui lucruri negative despre dânșii.
-            Dacă o conexiune în cercul tău este reciprocă, va fi marcată cu [s:shield-check].
+            Dacă o conexiune în cercul tău este reciprocă, va fi marcată cu {#icon name=|s:shield-check|/}.
         relationship: 'Relație (ex: „partener”, „cea mai bună prietenă”)'
         mutual: 'Conexiunea aceasta este reciprocă'
         yourMentions:
             header: 'Mențiunile cercului tău'
             description: >
                 Aceasta-i o listă cu persoanele ce te-au adăugat în cercul lor. Dacă le adaugi înapoi, o bifă
-                [s:shield-check] va apărea pe cardurile voastre.
+                {#icon name=|s:shield-check|/} va apărea pe cardurile voastre.
         validation:
             userNotFound: 'Acest utilizator nu există'
             required: 'Câmpul pentru relație este obligatoriu'
         removeSelf:
             action: 'Scoate-te'
-            confirm: 'Ești sigurix că dorești să-ți scoți profilul din cercul lui @%username%?'
+            confirm: 'Ești sigurix că dorești să-ți scoți profilul din cercul lui @{$username}?'
     sensitive:
         header: 'Avertizare despre conținut'
         info: >
-            Unele conținuturi pot fi permise de către {/termeni=Termeni și Condiții}, dar pot să nu fie adecvate pentru
+            Unele conținuturi pot fi permise de către {#link to=|/termeni|}Termeni și Condiții{/link}, dar pot să nu fie adecvate pentru
             minori, pot să declanșeze atacuri traumatice unor oameni etc.. Te rog fii respectuosix cu persoanele care îți vor
             vizita cardul și avertizează-le dinainte. Câteva exemple de avertizări de genul pot fi „mențiuni despre
             alcool”, „insinuări sexuale”, „mențiuni despre o situație queerfobică”…
@@ -976,7 +976,7 @@ profile:
             - 'text ==evidențiat=='
             - 'text sub formă de ^superscript^'
             - 'text sub formă de ~subscript~'
-            - 'folosește bara inversă (backslash) pentru a \_scăpa\_ de această sintaxă'
+            - 'folosește bara inversă (backslash) pentru a \\_scăpa\\_ de această sintaxă'
     calendar:
         info:
             - 'În secțiunea aceasta îți poți crea propriul tău calendar ce va apărea pe cardul tău.'
@@ -1010,20 +1010,20 @@ crud:
     all: 'Toate'
     author: 'Adăugat de'
     saved: 'Schimbările s-au salvat cu succes!'
-    loginRequired: '{/cont=Loghează-te} pentru a trimite o intrare'
+    loginRequired: '{#link to=|/cont|}Loghează-te{/link} pentru a trimite o intrare'
     copyLink: 'Copiază linkul'
     copy: 'Copiază'
-    download: 'Descarcă %name%'
+    download: 'Descarcă {$name}'
     loadAll: 'Încarcă tot…'
     validation:
         genericForm: 'Formularul trimis este invalid. Repară greșelile și trimite-l din nou.'
-        listMaxLength: 'Numărul maxim de elemente din lista aceasta este de: %maxlength%.'
+        listMaxLength: 'Numărul maxim de elemente din lista aceasta este de: {$maxlength}.'
         invalidLink: 'Format URL invalid'
     alt: 'Text alternativ'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Codul sursă} și conținutul sunt sub licența {/license=OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Codul sursă{/link} și conținutul sunt sub licența {#link to=|/license|}OQL{/link}.
     links: 'Date de contact, rețele de socializare'
     legal: 'Legal'
     financial: 'Transparență financiară'
@@ -1044,8 +1044,8 @@ footer:
             responseTime: 'Media timpului de răsp.'
         month: 'lună'
     using: >
-        Folosim {https://www.gradientmagic.com/=gradientmagic.com} și
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Emojiuri Noto Color}
+        Folosim {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} și
+        {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Emojiuri Noto Color{/link}
     version: 'Versiunea:'
     source: 'Codul sursă'
 
@@ -1068,23 +1068,23 @@ confirm:
 terms:
     header: 'Termeni și Condiții'
     lastUpdate: 'Actualizat ultima oară la data de'
-    consent: 'Creându-ți un cont, accepți {/termeni=Termenii și Condițiile}.'
+    consent: 'Creându-ți un cont, accepți {#link to=|/termeni|}Termenii și Condițiile{/link}.'
     # you can either leave the terms untranslated, or translate it and include the following disclaimer:
     translationDisclaimer: >
         Această pagină este o traducere auxiliară.
         Singura versiune legală a Termenilor este cea în limba engleză, aflată
-        {https://en.pronouns.page/terms=aici}.
+        {#link to=|https://en.pronouns.page/terms|}aici{/link}.
     content:
         intro: >
             Acești termeni conduc accesul și utilizarea ta al acestui serviciu furnizat de către
-            <strong>Pronouns.page</strong> și alte domenii și subdomenii înrudite,
+            {#bold}Pronouns.page{/bold} și alte domenii și subdomenii înrudite,
             operate de colectivul „Consiliul Limbajului Neutru”
             și de Nero Network (NL, KVK 88409120)
             care poate fi contactat prin email:
         consent: >
             Prin folosirea serviciilor, ești de acord cu acești termeni și accepți
             colectarea și procesarea datelor așa cum este descris în
-            {/confidentialitate=Politica de Confidențialitate}.
+            {#link to=|/confidentialitate|}Politica de Confidențialitate{/link}.
         accounts:
             header: 'Utilizatorii și conturile'
             age: >
@@ -1164,7 +1164,7 @@ privacy:
     content:
         intro: >
             Această politică de confidențialitate conduce accesul și utilizarea ta al acestui serviciu furnizat
-            de către <strong>Pronouns.page</strong> și alte domenii și subdomenii înrudite,
+            de către {#bold}Pronouns.page{/bold} și alte domenii și subdomenii înrudite,
             operate de colectivul „Consiliul Limbajului Neutru”
             și de Nero Network (NL, KVK 88409120)
             care poate fi contactat prin email:
@@ -1184,40 +1184,40 @@ privacy:
         cookies: >
             Folosim doar first-party cookies și stocarea locală pentru a te ține logat și pentru a-ți salva setările.
         plausible: >
-            Folosim <strong>Plausible</strong> pentru a analiza traficul de pe site.
+            Folosim {#bold}Plausible{/bold} pentru a analiza traficul de pe site.
             Datele acestea nu au nicio legătură cu numele tău de utilizator, iar IP-ul tău este anonimizat.
-            Le poți citi politica de confidențialitate {https://plausible.io/privacy=<strong>aici</strong>}.
+            Le poți citi politica de confidențialitate {#link to=|https://plausible.io/privacy|}{#bold}aici{/bold}{/link}.
         gtm: >
-            Folosim <strong>Google Tag Manager</strong> pentru a analiza traficul de pe website.
+            Folosim {#bold}Google Tag Manager{/bold} pentru a analiza traficul de pe website.
             Datele acestea nu au nicio legătură cu numele tău de utilizator.
-            Le poți citi politica de confidențialitate {https://support.google.com/tagmanager/answer/9323295=<strong>aici</strong>}.
+            Le poți citi politica de confidențialitate {#link to=|https://support.google.com/tagmanager/answer/9323295|}{#bold}aici{/bold}{/link}.
         arc: >
-            Folosim <strong>arc.io</strong> pentru a acoperi costurile menținerii site-ului fără a introduce reclame.
+            Folosim {#bold}arc.io{/bold} pentru a acoperi costurile menținerii site-ului fără a introduce reclame.
             Le poți citi mai multe despre acest lucru și politica lor de confidențialitate
-            {https://arc.io/faq=<strong>aici</strong>}.
+            {#link to=|https://arc.io/faq|}{#bold}aici{/bold}{/link}.
         hCaptcha: >
-            Folosim <strong>hCaptcha</strong> pentru a filtra roboții și pentru a preveni atacurile DDoS.
+            Folosim {#bold}hCaptcha{/bold} pentru a filtra roboții și pentru a preveni atacurile DDoS.
             Le poți citi politica lor de confidențialitate
-            {https://www.hcaptcha.com/privacy=<strong>aici</strong>}.
+            {#link to=|https://www.hcaptcha.com/privacy|}{#bold}aici{/bold}{/link}.
         ezoic: >
-            Pentru a putea fonda acest proiect, arătăm reclame folosind o tehnologie third-party numită <strong>Ezoic</strong>.
+            Pentru a putea fonda acest proiect, arătăm reclame folosind o tehnologie third-party numită {#bold}Ezoic{/bold}.
             Poți opta să le permiți să îți personalizeze experiența.
-            Politica lor de confidențialitate se află {https://g.ezoic.net/privacy/pronouns.page=<strong>aici</strong>}.
+            Politica lor de confidențialitate se află {#link to=|https://g.ezoic.net/privacy/pronouns.page|}{#bold}aici{/bold}{/link}.
         adsense: >
-            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv <strong>Google</strong>,
-            a cărui politică pentru reclame se află {https://support.google.com/adwordspolicy/answer/1316548=aici}.
+            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv {#bold}Google{/bold},
+            a cărui politică pentru reclame se află {#link to=|https://support.google.com/adwordspolicy/answer/1316548|}aici{/link}.
             Google folosește cookies pentru a-și permite să afișeze reclame bazate pe vizitele de pe alte site-uri.
             Poți să optezi să nu îți personalizeze reclamele, dezaprobând atunci când ești întrebat,
-            dezaprobând apăsând butonul de mai jos sau vizitând {https://adssettings.google.com/=setările pentru reclame}.
+            dezaprobând apăsând butonul de mai jos sau vizitând {#link to=|https://adssettings.google.com/|}setările pentru reclame{/link}.
         newor: >
-            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv <strong>Newor Media</strong>,
-            a cărui politică de confidențialitate este aflată {https://newormedia.com/privacy-policy=aici}.
+            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv {#bold}Newor Media{/bold},
+            a cărui politică de confidențialitate este aflată {#link to=|https://newormedia.com/privacy-policy|}aici{/link}.
             Ei folosesc cookies pentru a-ți arăta reclame bazate pe vizitele tale de pe alte site-uri.
             Poți să optezi să nu îți personalizeze reclamele, dezaprobând atunci când ești întrebat,
             sau apăsând pe butonul “Privacy” din colțul de stânga-jos al paginii.
         publift: >
-            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv <strong>Publift</strong>,
-            a cărui politică de confidențialitate este aflată {https://www.publift.com/privacy-policy=aici}.
+            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv {#bold}Publift{/bold},
+            a cărui politică de confidențialitate este aflată {#link to=|https://www.publift.com/privacy-policy|}aici{/link}.
             Ei folosesc cookies pentru a-ți arăta reclame bazate pe vizitele tale de pe alte site-uri.
             Poți să optezi să nu îți personalizeze reclamele, dezaprobând atunci când ești întrebat
             sau apăsând pe acest link:
@@ -1233,14 +1233,14 @@ privacy:
             description: >
                 Folosim cookies și stocarea locală pentru a-ți salva preferințele (precum modul întunecat)
                 și folosim unelte third-party (Plausible, ...) care își pot stoca propriile cookies.
-            details: 'Poți citi mai multe în {/confidentialitate=Politica noastră de Confidențialitate}.'
+            details: 'Poți citi mai multe în {#link to=|/confidentialitate|}Politica noastră de Confidențialitate{/link}.'
         optional:
             header: 'Cookies opționali'
             description: >
                 Afișăm reclame pentru a fonda proiectul.
                 Poți accepta ca third-party-urile să-și stocheze informații despre tine
                 cu scopul de a crea statistici și de a-ți personaliza reclamele.
-            details: 'Poți citi mai multe în {https://g.ezoic.net/privacy/pronouns.page=Politica de Confidențialitate} a lui Ezoic.'
+            details: 'Poți citi mai multe în {#link to=|https://g.ezoic.net/privacy/pronouns.page|}Politica de Confidențialitate{/link} a lui Ezoic.'
         accept: 'Acceptă'
         reject: 'Respinge'
         revoke: 'Revochează consimțîmântul pentru reclame personalizate'
@@ -1252,7 +1252,7 @@ admin:
         email: 'E-mail'
         roles: 'Permisiuni'
         profiles: 'Profiluri'
-        confirmRole: 'Ești sigurix că dorești să schimbi rolul lui @%username% în "%role%"?'
+        confirmRole: 'Ești sigurix că dorești să schimbi rolul lui @{$username} în "{$role}"?'
 
 table:
     empty: 'Gol…'
@@ -1303,16 +1303,16 @@ ban:
     visible: '(acesta va fi vizibil utilizatorului)'
     terms: 'Regulile încălcate (necesar)'
     action: 'Suspendă această persoană'
-    confirm: 'Ești sigurix că dorești să suspendezi @%username%?'
+    confirm: 'Ești sigurix că dorești să suspendezi @{$username}?'
     header: 'Profilul tău nu va fi arătat nimănui.'
     banned: 'Profilul tău nu va fi arătat nimănui.'
-    termsIntro: 'Conform {/termeni=Termenilor} noștri'
+    termsIntro: 'Conform {#link to=|/termeni|}Termenilor{/link} noștri'
     appeal: >
         Moderarea conținuturilor este un subiect complex și delicat.
         Aceasta este făcută de către voluntari care nu sunt întotdeauna de acord între ei
         sau care nu sunt informați de anumite probleme.
-        Dacă ai impresia că ai fost suspendat fără să fi încălcat {/termeni=Termenii și Condițiile} noastre,
-        te rog contactează-ne la adresa de email {mailto:moderation@pronouns.page=moderation@pronouns.page}
+        Dacă ai impresia că ai fost suspendat fără să fi încălcat {#link to=|/termeni|}Termenii și Condițiile{/link} noastre,
+        te rog contactează-ne la adresa de email {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link}
         (în lb. engleză sau în poloneză) și am putea să mai verificăm odata cu toții.
     appealEmail: >
         Moderarea conținuturilor este un subiect complex și delicat.
@@ -1321,15 +1321,15 @@ ban:
         Dacă ai impresia că ai fost suspendat fără să fi încălcat Termenii și Condițiile noastre,
         te rog răspunde acestui email (în lb. engleză sau în poloneză) și am putea să mai verificăm odata cu toții.
     confirmUnban: >
-        Ești sigur că dorești să elimini suspendarea (propunerile de suspendare) ale lui @%username%? Ar fi o idee bună
+        Ești sigur că dorești să elimini suspendarea (propunerile de suspendare) ale lui @{$username}? Ar fi o idee bună
         să discuți înainte pe Discord
 
 report:
     action: 'Raportează abuz'
     comment: 'Te rog explică puțin ce ți se pare greșit cu acest profil'
-    confirm: 'Ești sigurix că vrei să raportezi pe @%username%?'
+    confirm: 'Ești sigurix că vrei să raportezi pe @{$username}?'
     sent: 'Raportul tău a fost trimis. Mulțumim pentru ajutorul tău!'
-    terms: 'Ține minte ce este interzis conform {/termeni=Termenilor} noștri'
+    terms: 'Ține minte ce este interzis conform {#link to=|/termeni|}Termenilor{/link} noștri'
     hoarding: 'Te rugăm, nu raporta pentru „furarea numelui de utilizator”. Ștergem automat conturile fără carduri după o perioadă de inactivitate. Raportul tău nu o va face mai rapid.'
 
 translationMode:
@@ -1571,7 +1571,7 @@ flags_alt:
 calendar:
     header: 'Calendar'
     headerLong: 'Calendarul queer'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Ianuarie'
         2: 'Februarie'
@@ -1586,94 +1586,94 @@ calendar:
         11: 'Noiembrie'
         12: 'Decembrie'
     dates:
-        1: '%day% Ianuarie'
-        2: '%day% Februarie'
-        3: '%day% Martie'
-        4: '%day% Aprilie'
-        5: '%day% Mai'
-        6: '%day% Iunie'
-        7: '%day% Iulie'
-        8: '%day% August'
-        9: '%day% Septembrie'
-        10: '%day% Octombrie'
-        11: '%day% Noiembrie'
-        12: '%day% Decembrie'
+        1: '{$day} Ianuarie'
+        2: '{$day} Februarie'
+        3: '{$day} Martie'
+        4: '{$day} Aprilie'
+        5: '{$day} Mai'
+        6: '{$day} Iunie'
+        7: '{$day} Iulie'
+        8: '{$day} August'
+        9: '{$day} Septembrie'
+        10: '{$day} Octombrie'
+        11: '{$day} Noiembrie'
+        12: '{$day} Decembrie'
     events:
-        pride_month: 'Luna {/terminologie#pride=Pride-ului}'
-        trans_month: 'Luna Internațională a {/terminologie#transgender=Conștientizării persoanelor Transgender}'
+        pride_month: 'Luna {#link to=|/terminologie#pride|}Pride-ului{/link}'
+        trans_month: 'Luna Internațională a {#link to=|/terminologie#transgender|}Conștientizării persoanelor Transgender{/link}'
         zaimki_birthday: 'Ziua Înființării Pronouns.page'
-        agender_day: 'Ziua Pride-ului {/terminologie#agen=Agen}'
-        asexuality_day: 'Ziua Internațională a {/terminologie#asexual=Asexualității}'
-        bisexuality_day: 'Celebrează ziua {/terminologie#bisexual=Bisexualității}'
-        drag_day: 'Ziua {/terminologie#drag=Drag}'
-        idahobit: 'Ziua Internațională Contra {/terminologie#homofobie=Homofobiei}, {/terminologie#transfobie=Transfobiei} și {/terminologie#bifobie=Bifobiei}'
-        intersex_day: 'Ziua Conștientizării persoanelor {/terminologie#intersex=Intersex}'
-        intersex_remembrance_day: 'Ziua de Reamintire a persoanelor {/terminologie#intersex=Intersex}'
-        lesbian_day: 'Ziua Internațională a {/terminologie#lesbiană=Lesbianelor}'
-        lesbian_visibility_day: 'Ziua Internațională a Vizibilității {/terminologie#lesbiană=Lesbiene}'
-        coming_out_day: 'Ziua {/terminologie#coming%20out=Coming Out-ului}'
-        nonbinary_day: 'Ziua Internațională a  {/terminologie#non-binar=Persoanelor Non-binare}'
-        pan_day: 'Ziua Conștientizării {/terminologie#pansexual=Pansexualității} & {/terminologie#panromantic=Panromantismului}'
-        trans_remembrance_day: 'Ziua de Reamintire a persoanelor {/terminologie#transgen=Transgen}'
-        trans_visibility_day: 'Ziua Internațională a Vizibilității persoanelor {/terminologie#transgen=Trans}'
+        agender_day: 'Ziua Pride-ului {#link to=|/terminologie#agen|}Agen{/link}'
+        asexuality_day: 'Ziua Internațională a {#link to=|/terminologie#asexual|}Asexualității{/link}'
+        bisexuality_day: 'Celebrează ziua {#link to=|/terminologie#bisexual|}Bisexualității{/link}'
+        drag_day: 'Ziua {#link to=|/terminologie#drag|}Drag{/link}'
+        idahobit: 'Ziua Internațională Contra {#link to=|/terminologie#homofobie|}Homofobiei{/link}, {#link to=|/terminologie#transfobie|}Transfobiei{/link} și {#link to=|/terminologie#bifobie|}Bifobiei{/link}'
+        intersex_day: 'Ziua Conștientizării persoanelor {#link to=|/terminologie#intersex|}Intersex{/link}'
+        intersex_remembrance_day: 'Ziua de Reamintire a persoanelor {#link to=|/terminologie#intersex|}Intersex{/link}'
+        lesbian_day: 'Ziua Internațională a {#link to=|/terminologie#lesbiană|}Lesbianelor{/link}'
+        lesbian_visibility_day: 'Ziua Internațională a Vizibilității {#link to=|/terminologie#lesbiană|}Lesbiene{/link}'
+        coming_out_day: 'Ziua {#link to=|/terminologie#coming%20out|}Coming Out-ului{/link}'
+        nonbinary_day: 'Ziua Internațională a  {#link to=|/terminologie#non-binar|}Persoanelor Non-binare{/link}'
+        pan_day: 'Ziua Conștientizării {#link to=|/terminologie#pansexual|}Pansexualității{/link} & {#link to=|/terminologie#panromantic|}Panromantismului{/link}'
+        trans_remembrance_day: 'Ziua de Reamintire a persoanelor {#link to=|/terminologie#transgen|}Transgen{/link}'
+        trans_visibility_day: 'Ziua Internațională a Vizibilității persoanelor {#link to=|/terminologie#transgen|}Trans{/link}'
         zero_discrimination_day: 'Ziua Zero Discriminări'
-        arospec_week: 'Săptămâna Conștientizării {/terminologie#spectrul%20aromantic=Spectrului Aromantic}'
+        arospec_week: 'Săptămâna Conștientizării {#link to=|/terminologie#spectrul%20aromantic|}Spectrului Aromantic{/link}'
         arospec_week___timeDescription: 'în toată săptămâna începând Duminica după Valentine''s Day'
-        asexual_week: 'Săptămâna Conștientizării {/terminologie#asexual=Asexualității}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Săptămâna Conștientizării {#link to=|/terminologie#asexual|}Asexualității{/link}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         asexual_week___timeDescription: 'în ultima săptămână completă din Octombrie (începând Duminica)'
-        bisexual_week: 'Săptămâna Conștientizării {/terminologie#bisexual=Bisexualității}'
+        bisexual_week: 'Săptămâna Conștientizării {#link to=|/terminologie#bisexual|}Bisexualității{/link}'
         pronouns_day: 'Ziua Pronumelor'
         pronouns_day___timeDescription: 'în a treia Miercuri din Octombrie'
-        trans_week: 'Săptămâna Conștientizării persoanelor {/terminologie#transgen=Trans}'
-        trans_parent_day: 'Ziua Părinților {/terminologie#transgen=Trans}'
+        trans_week: 'Săptămâna Conștientizării persoanelor {#link to=|/terminologie#transgen|}Trans{/link}'
+        trans_parent_day: 'Ziua Părinților {#link to=|/terminologie#transgen|}Trans{/link}'
         trans_parent_day___timeDescription: 'în prima Duminică din Noiembrie'
-        nonbinary_week: 'Săptămâna Conștientizării {/terminologie#non-binar=Non-binarilor}'
+        nonbinary_week: 'Săptămâna Conștientizării {#link to=|/terminologie#non-binar|}Non-binarilor{/link}'
         nonbinary_week___timeDescription: 'în săptămâna (Luni-Duminică) din jurul lui 14 Iulie'
-        polyamory_day: 'Ziua {/terminologie#polyamoros=Polyamoriei}'
-        homophobia_sport: 'Ziua Internațională contra {/terminologie#homofobie=Homofobiei} în Sporturi'
-        gay_uncles_day: 'Ziua Unchiului {/terminologie#gay=Gay}'
+        polyamory_day: 'Ziua {#link to=|/terminologie#polyamoros|}Polyamoriei{/link}'
+        homophobia_sport: 'Ziua Internațională contra {#link to=|/terminologie#homofobie|}Homofobiei{/link} în Sporturi'
+        gay_uncles_day: 'Ziua Unchiului {#link to=|/terminologie#gay|}Gay{/link}'
         gay_uncles_day___timeDescription: 'în a doua Duminică din August'
-        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=Ziua LGBTQ+ STEM}'
-        trans_depathologization: '{https://tgeu.org/stop-trans-pathologisation/=Ziua Internațională a Acțiunii pentru Depatologizarea persoanelor Trans}'
-        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=Ziua Internatională a Cărților LGBTI}'
-        human_rights_day: '{https://ro.wikipedia.org/wiki/Ziua_Drepturilor_Omului=Ziua drepturilor omului}'
-        nonbinary_parents_day: 'Ziua Părinților {/terminologie#non-binar=Non-binari}'
-        trans_prisoner: 'Ziua Prizonierilor {/terminologie#transgen=Transgender} pentru Acțiune și Solidaritate'
-        xenogender_day: 'Ziua Vizibilității persoanelor {https://nonbinary.wiki/wiki/Xenogender=Xenogender}'
-        genderqueer_day: 'Ziua vizibilității persoanelor {/terminologie#gen queer=Gen queer}'
-        genderfluid_day: 'Ziua vizibilității persoanelor {/terminologie#gen fluid=Gen fluid}'
+        lgbtq_stem: '{#link to=|https://prideinstem.org/lgbtstemday/|}Ziua LGBTQ+ STEM{/link}'
+        trans_depathologization: '{#link to=|https://tgeu.org/stop-trans-pathologisation/|}Ziua Internațională a Acțiunii pentru Depatologizarea persoanelor Trans{/link}'
+        lgbti_book_day: '{#link to=|https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/|}Ziua Internatională a Cărților LGBTI{/link}'
+        human_rights_day: '{#link to=|https://ro.wikipedia.org/wiki/Ziua_Drepturilor_Omului|}Ziua drepturilor omului{/link}'
+        nonbinary_parents_day: 'Ziua Părinților {#link to=|/terminologie#non-binar|}Non-binari{/link}'
+        trans_prisoner: 'Ziua Prizonierilor {#link to=|/terminologie#transgen|}Transgender{/link} pentru Acțiune și Solidaritate'
+        xenogender_day: 'Ziua Vizibilității persoanelor {#link to=|https://nonbinary.wiki/wiki/Xenogender|}Xenogender{/link}'
+        genderqueer_day: 'Ziua vizibilității persoanelor {#link to=|/terminologie#gen queer|}Gen queer{/link}'
+        genderfluid_day: 'Ziua vizibilității persoanelor {#link to=|/terminologie#gen fluid|}Gen fluid{/link}'
         aids_day: 'Ziua Lumii a lui SIDA'
         tolerance_day: 'Ziua Internațională a Toleranței'
         social_justice_day: 'Ziua Lumii pentru Justiție Socială'
         stonewall_day: 'Aniversarea Revoltelor Stonwall'
         domestic_violence: 'Ziua Conștientizării Violenței Domestice LGBTQ'
-        polysexual_day: 'Ziua Vizibilității a {/terminologie#polysexual=Polysexualității} & a {/terminologie#polyromantic=Polyromantismului}'
+        polysexual_day: 'Ziua Vizibilității a {#link to=|/terminologie#polysexual|}Polysexualității{/link} & a {#link to=|/terminologie#polyromantic|}Polyromantismului{/link}'
         aids_memorial: 'Ziua Internațională Memorială a Luminii Lumânorilor SIDA'
         aids_memorial___timeDescription: 'în a treia Duminică din Mai'
         health_week: 'Săptămâna Conștientizării Sănătății LGBT'
         health_week___timeDescription: 'de Luni până Vineri în ultima săptămână din Martie'
-        lesbian_visibility_week: 'Ziua Vizibilității {/terminologie#lesbiană=Lesbienelor}'
-        demigender_day: 'Ziua Conștientizării persoanelor {/terminologie#demi-gen=Demi-gen}'
-        pan_pride_day: 'Ziua {/terminologie#pansexual=Pansexual} Pride'
-        transmasculine_day: 'Ziua Persoanelor {/terminologie#transmasculin=Transmasculine}'
-        asexual_visibility_day: 'Ziua Vizibilității persoanelor {/terminologie#asexual=Asexuale}'
-        bi_health_month: 'Luna Conștientizării Sănătății persoanelor {/terminologie#bisexual=Bisexuale}'
+        lesbian_visibility_week: 'Ziua Vizibilității {#link to=|/terminologie#lesbiană|}Lesbienelor{/link}'
+        demigender_day: 'Ziua Conștientizării persoanelor {#link to=|/terminologie#demi-gen|}Demi-gen{/link}'
+        pan_pride_day: 'Ziua {#link to=|/terminologie#pansexual|}Pansexual{/link} Pride'
+        transmasculine_day: 'Ziua Persoanelor {#link to=|/terminologie#transmasculin|}Transmasculine{/link}'
+        asexual_visibility_day: 'Ziua Vizibilității persoanelor {#link to=|/terminologie#asexual|}Asexuale{/link}'
+        bi_health_month: 'Luna Conștientizării Sănătății persoanelor {#link to=|/terminologie#bisexual|}Bisexuale{/link}'
         holocaust_remembrance_day: 'Ziua Internațională a Reamintirii Holocaustului'
         family_equality_day: 'Ziua Internațională a Egalității în Familie'
         family_equality_day___timeDescription: 'în prima Duminică din Mai'
-        aro_month: 'Luna Conștientizării {/terminologie#aromantic=Aromantismului}'
+        aro_month: 'Luna Conștientizării {#link to=|/terminologie#aromantic|}Aromantismului{/link}'
         black_ribbon_day: 'Ziua Panglicii Negre'
-        black_queer_week: 'Săptămâna Istoriei {/terminologie#queer=Queer} Negre'
+        black_queer_week: 'Săptămâna Istoriei {#link to=|/terminologie#queer|}Queer{/link} Negre'
         black_queer_week___timeDescription: 'în a treia săptămână din Februarie'
-        mena_lesbian_day: 'Ziua Pride a {/terminologie#lesbiană=Lesbianelor} {https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en=Nord și Est Africane} și Femeilor {/terminologie#queer=Queer}'
+        mena_lesbian_day: 'Ziua Pride a {#link to=|/terminologie#lesbiană|}Lesbianelor{/link} {#link to=|https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en|}Nord și Est Africane{/link} și Femeilor {#link to=|/terminologie#queer|}Queer{/link}'
         hate_crime_awareness_week: 'Săptămâna Conștientizării Crimei de Ură'
         hate_crime_awareness_week___timeDescription: 'de la a doua Sâmbătă până la a treia din Octombrie (inclusiv amândouă Sâmbete)'
         deaf_awareness_week: 'Săptămâna Conștientizării Surzilor LGBTQ'
         suicide_prevention_day: 'Ziua Lumii a Prevenirii Sinuciderii'
         suicide_prevention_month: 'Luna Prevenirii Sinuciderii'
         aids_awareness_month: 'Luna Conștientizării SIDA'
-        genderfluid_week: 'Săptămâna Conștientizării persoanelor {/terminologie#gen fluid=Gen fluid}'
-        pan_week: '{https://posi-pan.tumblr.com/panweek=Săptămâna Pan}'
+        genderfluid_week: 'Săptămâna Conștientizării persoanelor {#link to=|/terminologie#gen fluid|}Gen fluid{/link}'
+        pan_week: '{#link to=|https://posi-pan.tumblr.com/panweek|}Săptămâna Pan{/link}'
         parents_day: 'Ziua Părinților cu Expansivă de Gen'
         parents_day___timeDescription: 'în prima Duminică din Decembrie'
         hiv_testing_day: 'Ziua Internațională a Testării HIV'
@@ -1692,35 +1692,35 @@ calendar:
         black_hiv_awareness_day: 'Ziua Conștientizării Persoanelor de Culoare cu HIV/SIDA'
         hiv_aging_awareness_day: 'Ziua Conștientizării HIV/SIDA și a Îmbătrinirii'
         trans_hiv_testing_day: 'Ziua Testărilor HIV pentru Transgenderi'
-        mspec_lesbian_day: '{https://twitter.com/MspecLesbianss=Ziua Vizibilității și Conștientizării Lesbianelor Mspec}'
-        mspec_lesbian_week: '{https://twitter.com/MspecLesbianss=Săptămâna Vizibilității și Conștientizării Lesbianelor Mspec}'
+        mspec_lesbian_day: '{#link to=|https://twitter.com/MspecLesbianss|}Ziua Vizibilității și Conștientizării Lesbianelor Mspec{/link}'
+        mspec_lesbian_week: '{#link to=|https://twitter.com/MspecLesbianss|}Săptămâna Vizibilității și Conștientizării Lesbianelor Mspec{/link}'
         mspec_gay_day: 'Ziua Vizibilității și Conștientizării Gayilor Mspec'
         mspec_gay_week: 'Săptămâna Vizibilității și Conștientizării Gayilor Mspec'
         spring_testing_week: 'Săptămâna Europeană de Testare HIV de Primăvară'
         autumn_testing_week: 'Săptămâna Europeană de Testare HIV de Toamnă'
-        sex_worker_day: '{https://www.nswp.org/event/international-sex-workers-day-0=Ziua Internațională a Lucrătorilor Sexuali}'
+        sex_worker_day: '{#link to=|https://www.nswp.org/event/international-sex-workers-day-0|}Ziua Internațională a Lucrătorilor Sexuali{/link}'
         equal_pay_day: 'Ziua Conștientizării Plăților Egale LGBTQIA+'
-        sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Pride-ul Lucrătorilor Sexuali}'
-        sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=Ziua Drepturilor Lucrătorilor Sexuali}'
+        sex_worker_pride: '{#link to=|https://www.nswp.org/event/sex-worker-pride|}Pride-ul Lucrătorilor Sexuali{/link}'
+        sex_worker_rights_day: '{#link to=|https://www.nswp.org/event/international-sex-workers-rights-day|}Ziua Drepturilor Lucrătorilor Sexuali{/link}'
         sex_worker_violence_day: >
-            {https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=Ziua Internațională pentru
-            Oprirea Violenței față de Lucrătorii Sexuali}
-        omnisexual_omniromantic_day: 'Ziua Pride și a Vizibilității {/terminologie#omnisexual=Omnisexualilor} și a {/terminologie#omniromantic=Omniromanticilor}'
-        omnisexual_awareness_day: 'Ziua Conștientizării {/terminologie#omnisexual=Omnisexualilor}'
-        hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=Ziua Conștientizării că HIV-ul nu este o Crimă}'
-        trans_flag_day: '{https://twitter.com/hrc/status/1296122309036650497=Ziua Steagului Trans}'
+            {#link to=|https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6|}Ziua Internațională pentru
+            Oprirea Violenței față de Lucrătorii Sexuali{/link}
+        omnisexual_omniromantic_day: 'Ziua Pride și a Vizibilității {#link to=|/terminologie#omnisexual|}Omnisexualilor{/link} și a {#link to=|/terminologie#omniromantic|}Omniromanticilor{/link}'
+        omnisexual_awareness_day: 'Ziua Conștientizării {#link to=|/terminologie#omnisexual|}Omnisexualilor{/link}'
+        hiv_is_not_a_crime: '{#link to=|https://www.hivisnotacrime-etaf.org/|}Ziua Conștientizării că HIV-ul nu este o Crimă{/link}'
+        trans_flag_day: '{#link to=|https://twitter.com/hrc/status/1296122309036650497|}Ziua Steagului Trans{/link}'
         alan_turing_day: 'Ziua Alan Turing' # ???
-        nonbinary_kids_day: 'Ziua Copiilor {/terminologie#non-binar=Non-binari}'
-        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Săptămâna Vizibilității și a Conștientizării Lesbianelor Masculine}'
-        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Ziua Vizibilității și a Conștientizării Lesbianelor Masculine}'
-        trans_history_month: 'Luna Istoriei persoanelor {/terminologie#Transgen=Trans}'
-        transition_week: 'Săptămâna {/terminologie#tranziționare=Tranziționării}'
-        bi_creators_day: 'Ziua Creatorilor {/terminologie#bisexual=Bisexuali}'
+        nonbinary_kids_day: 'Ziua Copiilor {#link to=|/terminologie#non-binar|}Non-binari{/link}'
+        masc_lesbian_week: '{#link to=|https://twitter.com/MascLesWeek|}Săptămâna Vizibilității și a Conștientizării Lesbianelor Masculine{/link}'
+        masc_lesbian_day: '{#link to=|https://twitter.com/MascLesWeek|}Ziua Vizibilității și a Conștientizării Lesbianelor Masculine{/link}'
+        trans_history_month: 'Luna Istoriei persoanelor {#link to=|/terminologie#Transgen|}Trans{/link}'
+        transition_week: 'Săptămâna {#link to=|/terminologie#tranziționare|}Tranziționării{/link}'
+        bi_creators_day: 'Ziua Creatorilor {#link to=|/terminologie#bisexual|}Bisexuali{/link}'
         wrath_month: 'Luna Mâniei Queer'
-        lesbian_aunts_day: 'Ziua Mătușei {/terminologie#lesbiană=Lesbiene}'
+        lesbian_aunts_day: 'Ziua Mătușei {#link to=|/terminologie#lesbiană|}Lesbiene{/link}'
         aplatonic_visibility_day: 'Ziua Vizibilității persoanelor Aplatonice'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Ziua Vizibilității} persoanelor {/terminologie#aromantic=Aromantice}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ziua Vizibilității Non-monogamiei}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Ziua Vizibilității{/link} persoanelor {#link to=|/terminologie#aromantic|}Aromantice{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Ziua Vizibilității Non-monogamiei{/link}'
         omnisexual_day: 'Ziua Vizibilității Omnisexualității'
     banner: 'Celebrăm/Comemorăm'
     celebrating_custom: 'e celebrat'

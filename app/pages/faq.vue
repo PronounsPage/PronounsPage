@@ -60,7 +60,7 @@ onMounted(() => {
                 v-for="question in Object.keys($t('faq.questions'))"
                 v-show="!filter ||
                     $t(`faq.questions.${question}.question`).toLowerCase().includes(filter.toLowerCase()) ||
-                    $t<string[]>(`faq.questions.${question}.answer`).join('|').toLowerCase().includes(filter.toLowerCase())"
+                    $t(`faq.questions.${question}.answer`).toLowerCase().includes(filter.toLowerCase())"
                 :id="question"
                 :key="question"
                 :ref="(el) => el
