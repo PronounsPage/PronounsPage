@@ -5,7 +5,6 @@ import { useMainStore } from '~/store/index.ts';
 
 const props = defineProps<{
     params?: Record<string, string | number>;
-    icon?: string;
 }>();
 
 const { $translator: translator } = useNuxtApp();
@@ -74,12 +73,12 @@ const clicked = async (e: MouseEvent) => {
     <template v-if="Array.isArray(txt)">
         <div :class="classes" v-bind="$attrs" @click="clicked">
             <p v-for="(paragraph, i) in txt" :key="i">
-                <Icon v-if="icon" :v="icon" /><LinkedText :text="paragraph" />
+                <LinkedText :text="paragraph" />
             </p>
         </div>
     </template>
     <template v-else>
-        <Icon v-if="icon" :v="icon" /><LinkedText v-bind="$attrs" :text="txt" :class="classes" @click="clicked" />
+        <LinkedText v-bind="$attrs" :text="txt" :class="classes" @click="clicked" />
     </template>
 </template>
 
