@@ -9,15 +9,13 @@ import baseTranslations from '~~/locale/_base/translations.suml';
 
 declare module '#app' {
     interface NuxtApp {
-        $t<T extends string | string[] = string>
-        (key: string, params?: Record<string, string | number>): NoInfer<T>;
+        $t(key: string, params?: Record<string, string | number>): string;
     }
 }
 
 declare module 'vue' {
     interface ComponentCustomProperties {
-        $t<T extends string | string[] = string>
-        (key: string, params?: Record<string, string | number>): NoInfer<T>;
+        $t(key: string, params?: Record<string, string | number>): string;
     }
 }
 

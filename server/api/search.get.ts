@@ -198,7 +198,7 @@ const kinds: SearchKind[] = [
                 content: [
                     translator.translate('home.intro'),
                     translator.translate('home.why'),
-                    ...translator.get<string[]>('home.about').map((text) => clearLinkedText(text, false)),
+                    ...translator.translateList('home.about'),
                 ].join(' '),
             });
 
@@ -216,7 +216,7 @@ const kinds: SearchKind[] = [
                     title: translator.translate('nouns.headerLonger'),
                     content: [
                         translator.translate('nouns.description'),
-                        ...translator.get<string[]>('nouns.intro').map((text) => clearLinkedText(text, false)),
+                        ...translator.translateList('nouns.intro'),
                     ].join(' '),
                 });
             }
@@ -248,18 +248,14 @@ const kinds: SearchKind[] = [
                     addDocument({
                         url: `/${encodeURIComponent(config.links.academicRoute)}`,
                         title: translator.translate('links.academic.header'),
-                        content: translator.get<string[]>('links.academic.intro')
-                            .map((text) => clearLinkedText(text, false))
-                            .join(' '),
+                        content: translator.translateList('links.academic.intro').join(' '),
                     });
                 }
                 if (config.links.translinguisticsRoute) {
                     addDocument({
                         url: `/${encodeURIComponent(config.links.translinguisticsRoute)}`,
                         title: translator.translate('links.translinguistics.headerLong'),
-                        content: translator.get<string[]>('links.translinguistics.intro')
-                            .map((text) => clearLinkedText(text, false))
-                            .join(' '),
+                        content: translator.translateList('links.translinguistics.intro').join(' '),
                     });
                 }
                 if (config.links.mediaRoute) {
@@ -274,9 +270,7 @@ const kinds: SearchKind[] = [
                     addDocument({
                         url: `/${encodeURIComponent(config.links.zine.route)}`,
                         title: translator.translate('links.zine.headerLong'),
-                        content: translator.get<string[]>('links.zine.info')
-                            .map((text) => clearLinkedText(text, false))
-                            .join(' '),
+                        content: translator.translateList('links.zine.info').join(' '),
                     });
                 }
 
@@ -296,8 +290,7 @@ const kinds: SearchKind[] = [
                     content: [
                         translator.translate('english.headerLonger'),
                         translator.translate('english.description'),
-                        ...translator.get<string[]>('english.intro')
-                            .map((text) => clearLinkedText(text, false)),
+                        ...translator.translateList('english.intro'),
                     ].join(' '),
                 });
             }
@@ -306,9 +299,7 @@ const kinds: SearchKind[] = [
                 addDocument({
                     url: `/${encodeURIComponent(config.terminology.route)}`,
                     title: translator.translate('terminology.headerLong'),
-                    content: translator.get<string[]>('terminology.info')
-                        .map((text) => clearLinkedText(text, false))
-                        .join(' '),
+                    content: translator.translateList('terminology.info').join(' '),
                 });
             }
 
@@ -332,9 +323,7 @@ const kinds: SearchKind[] = [
                 addDocument({
                     url: `/${encodeURIComponent(config.inclusive.route)}`,
                     title: translator.translate('inclusive.headerLong'),
-                    content: translator.get<string[]>('inclusive.info')
-                        .map((text) => clearLinkedText(text, false))
-                        .join(' '),
+                    content: translator.translateList('inclusive.info').join(' '),
                 });
             }
 
@@ -344,8 +333,7 @@ const kinds: SearchKind[] = [
                     title: translator.translate('names.headerLong'),
                     content: [
                         translator.translate('inclusive.description'),
-                        ...translator.get<string[]>('inclusive.info')
-                            .map((text) => clearLinkedText(text, false)),
+                        ...translator.translateList('inclusive.info'),
                     ].join(' '),
                 });
             }
@@ -356,8 +344,7 @@ const kinds: SearchKind[] = [
                     title: translator.translate('people.headerLonger'),
                     content: [
                         translator.translate('people.description'),
-                        ...translator.get<string[]>('people.info')
-                            .map((text) => clearLinkedText(text, false)),
+                        ...translator.translateList('people.info'),
                     ].join(' '),
                 });
             }
@@ -388,9 +375,7 @@ const kinds: SearchKind[] = [
                 addDocument({
                     url: `/${encodeURIComponent(config.workshops.route)}`,
                     title: translator.translate('workshops.headerLong'),
-                    content: translator.get<string[]>('workshops.content')
-                        .map((text) => clearLinkedText(text, false))
-                        .join(' '),
+                    content: translator.translateList('workshops.content').join(' '),
                 });
             }
 

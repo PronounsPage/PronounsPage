@@ -29,7 +29,7 @@ home:
             Bu neden önemli? Cevap ortada: basit insan ahlakı.
             Sırf “Yaren” ismini daha çok sevdiğin için Zeynep'e “Yaren” demezsin. Kimse öyle bir şey yapmaz.
             Veya, Zeynep sana “bir Yaren gibi” gözüktüğünden ona Zeynep demeyi reddedemezsin.
-            Belki doğum sertifikasında "Yaren" ismi <em>olabilir</em>
+            Belki doğum sertifikasında "Yaren" ismi {#italics}olabilir{/italics}
             Ama o, bu isimden nefret edip “Zeynep” ismini tercih edebilir. Çok acayip bir durum değil.
             Tabii ki bu olay cinsiyet bazlı dillerde daha komplike bir sorun. Ve dilimizde bu sorunu aşmaya çalışmak oldukça önemli. Bir insanın isim, zamir, cinsiyet ve cinsiyet belirten sıfatlardaki tercihlerini önemsemek ve bunlara saygı duymak, ahlak seviyemizi gösterir ve dilimiz de diğer diller kadar önemlidir.
     pronouns: 'Popüler zamirlerin listesi'
@@ -41,21 +41,21 @@ home:
         button: 'Jeneratörü göster'
         header2: 'Link oluştur'
         base: 'Temel alınarak'
-        alt: 'Ayrıca her alana ayrı ayrı değiştirilebilir formlar da girebilirsiniz, ör. <code>him&her</code> = "him" ya da "her".'
-        pronounciation: 'Ayrıca, IPA kullanarak bir karakterden sonra telaffuzu da belirtebilirsiniz, ör. <code>faerself|fɛɹsɛlf</code> = “faerself” telaffuzu /fɛɹsɛlf/'
+        alt: 'Ayrıca her alana ayrı ayrı değiştirilebilir formlar da girebilirsiniz, ör. {#code}him&her{/code} = "him" ya da "her".'
+        pronounciation: 'Ayrıca, IPA kullanarak bir karakterden sonra telaffuzu da belirtebilirsiniz, ör. {#code}faerself|fɛɹsɛlf{/code} = “faerself” telaffuzu /fɛɹsɛlf/'
         compressedAlternative: 'Sıkıştırılmış biçimlendirme alternatifini kullanın'
     mission:
         header: 'Bizim Vazifemiz'
         summary: 'Her dilde herkes için saygı, özgürlük ve kapsayıcılık için savaşıyoruz.'
         freedom: >
-            <strong>Özgürlük</strong>
-            – çünkü <em>herkesin kendisine</em>
+            {#bold}Özgürlük{/bold}
+            – çünkü {#italics}herkesin kendisine{/italics}
             en uygun olan zamiri kullanmaya hakki vardir.
         respect: >
-            <strong>Saygı</strong>
-            – çünkü <em>diğer kişilerin zamirine</em> saygıyla bakılmalıdır.
+            {#bold}Saygı{/bold}
+            – çünkü {#italics}diğer kişilerin zamirine{/italics} saygıyla bakılmalıdır.
         inclusivity: >
-            <strong>Dahil Olmak, ve Dahil Etmek</strong>
+            {#bold}Dahil Olmak, ve Dahil Etmek{/bold}
             – çünkü bilmediğimiz insanlarin zamirleri tahmin edilemez ve tahmin edilmemelidir.
     whatisit: 'Zamirlerin Olayı Ne?'
     million: 'Kayıtlı 1 milyon hesabı kutluyoruz! Hepinize teşekkürler!'
@@ -67,7 +67,7 @@ pronouns:
     examples:
         header: 'Cümlede nasil gözükeceğini anlamak icin örnek kullanım'
         shuffle: 'Farklı örnek göster'
-        shuffleNamed: '%category% için farklı örnek göster'
+        shuffleNamed: '{$category} için farklı örnek göster'
     plural: 'Birden Çok'
     intro: 'Benim zamirlerim'
     normative: 'Genel Zamirler'
@@ -129,7 +129,7 @@ sources:
         extra: 'Ek Bilgi (tercüman, bültenin yazari …)'
         year: 'Yayınlama Yılı (Türkçe Versiyon İçin)'
         fragments: 'Fragmanlar'
-        fragmentsInfo: 'Köşeli parantez kullanarak alâkalı zamirleri işaretleyebilirsin: “Sonra \[\[o]], \[\[onların]] kendilerine yaptığı her şeyi gördü.”'
+        fragmentsInfo: 'Köşeli parantez kullanarak alâkalı zamirleri işaretleyebilirsin: “Sonra [[o]], [[onların]] kendilerine yaptığı her şeyi gördü.”'
         comment: 'Yorum Yap'
         link: 'İçeriğe Link'
         thanks: 'Katkınız için teşekkürler!'
@@ -289,33 +289,33 @@ faq:
                     Tamamen biyolojik bir bakış açısından bile kromozomal cinsiyeti ayırt ederiz,
                     genetik cinsiyet, hormonal cinsiyet, fenotipik cinsiyet…
                     Birbirleriyle uyumlu olmaları gerekmez, bu yüzden ikili olmaları gerekmez.
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(daha fazla bilgi)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(daha fazla bilgi){/link}.
                     Ve kültürel yönüne geldiğimizde, "toplumsal cinsiyet" sosyal bir yapıdır.
                     Zaman ve mekana bağlı olarak "kadın" veya "erkek" olmak farklı haklara, normlara ve ve görevlere sahip olabilir.
                     Avrupa'da erkekler külotlu çorap ve topuklu ayakkabı giyerlerdi,
                     ve Kuzey Amerika'nın yerli halkları, yüzyıllardır üçüncü bir cinsiyeti tanıyorlar.
-                    {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}, vs. vs.
+                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, vs. vs.
                 - >
                     Nonbinary, kadın/erkek taraflarına uymayan insanların
                     kimliğini tanımlayan şemsiye bir terimdir.
                     Örneğin, şu kişileri içerir:
-                    {https://gender.wikia.org/wiki/Agender=cinsiyetsiz},
-                    {https://gender.wikia.org/wiki/Gender_Fluid=akışkan cinsiyet},
-                    {https://gender.wikia.org/wiki/Demigirl=demikız},
-                    {https://gender.wikia.org/wiki/Demiboy=demierkek},
-                    ve {https://gender.wikia.org/wiki/Non-binary=birçok diğerleri}.
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}cinsiyetsiz{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}akışkan cinsiyet{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demikız{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demierkek{/link},
+                    ve {#link to=|https://gender.wikia.org/wiki/Non-binary|}birçok diğerleri{/link}.
                 - >
                     Nonbinary feminenlik ve maskülenlik "arasında" bir şey değildir. Daha çok "ilerisinde" gibidir.
                     Nonbinary insanlar androjen olmak zorunda değildirler, nötr zamirler kullanmak zorunda değildirler, vb.
                     Olayı cinsiyet rollerinden ayrı kalmaktır, yenilerini üretmek değil.
         neden-saygı:
-            question: 'Bazı <em>tuhaf</em> zamirlere neden saygı duymalıyım?'
+            question: 'Bazı {#italics}tuhaf{/italics} zamirlere neden saygı duymalıyım?'
             answer:
                 - >
                     Çünkü insanlara hitap edilmek istedikleri şekilde hitap etmek sosyal ilişkilerin temelidir.
                     Ashley'e "Samantha" diye hitap etmezsiniz, amirinize hitap ederken "efendim"/"hanımefendi" kelimelerini düşürmezsiniz, vs.
                     Ve kendilerine "he" veya "she" (Türkçe için geçerli olmasada yabancılarla konuşurken kullanmanız muhtemel) denmesini istemeyen insanlar var.
-                    Eğer bunu kabul etmezseniz, bu <em>sizi</em> kötü gösterir.
+                    Eğer bunu kabul etmezseniz, bu {#italics}sizi{/italics} kötü gösterir.
                 - >
                     "Tuhaf zamirler" sadece alışma meselesidir.
         uydurma:
@@ -357,20 +357,20 @@ faq:
                 - >
                     Dil, tanrı vergisi, taşa işlenmiş bir tür kadim sihir değildir. Sadece iletişim kurmak için kullandığımız bir araçtır.
                     Bir toplum olarak değiştiğimizde ve etrafımızdaki dünya değiştiğinde, onu daha iyi tanımlayabilmek için kullandığımız dili ayarlarız.
-                    Biz onun kullanıcılarıyız, bu yüzden onu nasıl kullanmak istediğimiz konusunda <em>otoriteyiz</em>.
+                    Biz onun kullanıcılarıyız, bu yüzden onu nasıl kullanmak istediğimiz konusunda {#italics}otoriteyiz{/italics}.
                 - >
                     Sözlükler bu değişiklikleri dahil etmeye başlamak için zaman harcarlar, bu da değişikliği hiçbir şekilde gayri meşru kılmaz.
                     Ancak sonunda yeni biçimler, yeterince sık kullanılırsa, sözlüklere dahil edilir.
-                    Örneğin {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster},
+                    Örneğin {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link},
                     ikili olmayan bir zamir olarak tekil “they” kullanımını kabul eder.
                 - >
-                    Neopronounlar hakkında bazı {https://scholar.google.com/scholar?hl=en&q=neopronouns=akademik makaleler} de okuyabilirsiniz.
+                    Neopronounlar hakkında bazı {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}akademik makaleler{/link} de okuyabilirsiniz.
         bio:
             question: 'Sosyal medyada biyografime neden zamirlerimi koymalıyım?'
             answer:
                 - >
                     Eğer cis iseniz (= trans değil) ve cinsiyetinize uyan "he" veya "she" kullanıyorsanız,
-                    zamirlerinizin <em>bariz</em> olduğunu düşünebilirsiniz. Ve evet, belki de bu doğrudur -
+                    zamirlerinizin {#italics}bariz{/italics} olduğunu düşünebilirsiniz. Ve evet, belki de bu doğrudur -
                     profilinizde adınız geçiyorsa (ve geleneksel olarak erkek veya kadınsa) veya avatarınızda resminiz varsa.
                     Birçok kişide yok - bu yüzden nasıl çağrılmak istediklerini tahmin etmek zor.
                 - >
@@ -382,7 +382,7 @@ faq:
                     Zamirlerimizi paylaşmak trans, ikili olmayan ve cinsiyet uyumsuz insanlar için çok önemlidir. Ne yazık ki, bizi ifşa eder ve tek tek ayırır.
                     Ancak cis insanlar da aynısını yaparsa, bu bizim için dünyalar anlamına gelir.
                     Kendimizi daha rahat, güvende ve hoş karşılanmış hissetmemizi sağlar
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(daha fazla neden burada)}.
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(daha fazla neden burada){/link}.
         değişim:
             question: 'Zamirlerimi değiştirebilir miyim?'
             answer:
@@ -391,7 +391,7 @@ faq:
                     Öyleyse kimliğinin bir parçasını keşfetmesi, ismini beğenmeyi bırakması,
                     kendisine çok yakışan bir etiket keşfetmesi vs. neden garip olsun ki?
         alışmak:
-            question: '<em>Kendi</em> yeni zamirlerime alışamıyor olmam garip mi?'
+            question: '{#italics}Kendi{/italics} yeni zamirlerime alışamıyor olmam garip mi?'
             answer:
                 - >
                     Hayır, hiç de değil! Doğumda atanan cinsiyete uygun zamirler kullanmaktan yıllar sonra,
@@ -404,7 +404,7 @@ faq:
             answer:
                 - >
                     Çünkü bu ifade birinin zamirlerinin sadece bir heves olduğunu ima ediyor.
-                    Eğer biri sadece o olarak çağrılmayı "tercih ediyorsa", ona "o" dersem <em>gerçekten</em>
+                    Eğer biri sadece o olarak çağrılmayı "tercih ediyorsa", ona "o" dersem {#italics}gerçekten{/italics}
                     kötü hissetmez, değil mi? Sonuçta bir erkeğe benziyorlar, bu yüzden benim için daha kolay olacak!
                 - >
                     Hayır! Zamirlerimiz. "Tercih edilen zamirler" değil. İsimlerimiz, "tercih edilen isimler" değil.
@@ -425,7 +425,7 @@ faq:
                     Kendiniz hakkında duyduğunuz neredeyse her cümlenin dilbilgisi açısından kimliğinizle ilgili bir yalan üzerine kurulu olduğunu hayal edin.
                     Basit konuşmaların bile, ne hakkında olursa olsun, sizi disforik hale getirdiğini...
                 - >
-                    Bu dünyada farklı türden sorunlar var, ancak bunları <em>gerçekten</em> çözmek istemediğimiz sorunları
+                    Bu dünyada farklı türden sorunlar var, ancak bunları {#italics}gerçekten{/italics} çözmek istemediğimiz sorunları
                     göz ardı etmek için bir bahane olarak karşılaştırmamalıyız.
                     Bu gezegende sekiz milyar insan var - aynı anda birden fazla sorun üzerinde çalışmayı başarabiliriz!
                     Her insanın farklı ihtiyaçları ve farklı kaynakları vardır.
@@ -443,7 +443,7 @@ faq:
                     İngilizcede cinsiyete göre ayrılmış beş kişisel zamir biçimi vardır, bu yüzden kesin olmak istiyorsak hepsini listelememiz gerekir,
                     örneğin: "they/them/their/theirs/themselves" veya "he/him/his/his/himself". Bu, biyografinize koymak veya kendinizi tanıtmak
                     için zaten çok fazla ve bazı diller bundan çok daha fazla bilgi gerektirir
-                    (örneğin, Lehçede {https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki=yalnızca cinsiyete göre ayrılmış 12 kişisel zamir biçimi vardır},
+                    (örneğin, Lehçede {#link to=|https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki|}yalnızca cinsiyete göre ayrılmış 12 kişisel zamir biçimi vardır{/link},
                     ayrıca isimlerin, sıfatların ve fiillerin farklı son ekleri vardır).
                     Ancak genellikle bu bilgilerin hepsi bu durumlarda gerekli değildir,
                     tüm zamir seti kolayca sadece bir "o" veya "o" veya "xe" vb. olarak "sıkıştırılabilir".
@@ -494,8 +494,8 @@ faq:
                 - >
                     Çok platformlu mobil uygulamalar geliştirmek çok fazla ekstra çaba gerektiriyor ve şu anda başka hedeflere odaklanmaya karar verdik.
                 - >
-                    Ancak bu web sitesi bir https://web.dev/learn/pwa/progressive-web-apps/=Progressive Web Uygulamasıdır},
-                    yani onu mobil tarayıcınızın {https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Add_to_home_screen=ana ekranına} ekleyebilirsiniz
+                    Ancak bu web sitesi bir https://web.dev/learn/pwa/progressive-web-apps/=Progressive Web Uygulamasıdır,
+                    yani onu mobil tarayıcınızın {#link to=|https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Add_to_home_screen|}ana ekranına{/link} ekleyebilirsiniz
                     ve temelde bir uygulama gibi davranacaktır 😉
         listelenmemiş-kartlar:
             question: 'Birisi kartımı arayabilir mi?'
@@ -504,8 +504,8 @@ faq:
                     Aktif kullanıcı adlarının tek tek aranıp açılabileceği bir listesini yayınlamıyoruz.
                     İnsanlar yalnızca siz onlarla bir bağlantı paylaşırsanız (veya rastgele tahmin ederlerse) kullanıcı adınızı bilmelidir.
                 - >
-                    {https://developers.google.com/search/docs/advanced/crawling/block-indexing=noindex} ve
-                    {https://developers.google.com/search/docs/advanced/robots/intro=robots.txt} aracılığıyla arama motorlarından kartlardan uzak durmalarını istiyoruz.
+                    {#link to=|https://developers.google.com/search/docs/advanced/crawling/block-indexing|}noindex{/link} ve
+                    {#link to=|https://developers.google.com/search/docs/advanced/robots/intro|}robots.txt{/link} aracılığıyla arama motorlarından kartlardan uzak durmalarını istiyoruz.
                     Ancak unutmayın ki hepsi bu yönergelere uymuyor ve biz de bunları yakın zamanda ekledik,
                     bu nedenle daha önce taranan web sayfaları (örneğin tarayıcıları sizin pronouns.page
                     kartınıza herkese açık bir bağlantıyla karşılaştığında) bir süre önbelleklerinde kalabilir.
@@ -516,10 +516,10 @@ faq:
             question: 'Kartımdaki bağlantıları nasıl doğrulatabilirim?'
             answer:
                 - >
-                    {/hesa=Hesap ayarlarınızda} birden fazla üçüncü taraf hesabını bağlayabilir ve bağlantısını kesebilirsiniz,
+                    {#link to=|/hesa|}Hesap ayarlarınızda{/link} birden fazla üçüncü taraf hesabını bağlayabilir ve bağlantısını kesebilirsiniz,
                     bu da onları bir oturum açma sağlayıcısı olarak kullanmanıza olanak tanır.
                     Buna ek olarak, üçüncü taraf profilinize bağlantıyı kartınızda yayınlamaya karar verirseniz,
-                    bu bağlantı bir kalkan simgesiyle ([shield-check]) işaretlenir. Ayrıca bir <code>rel="me"</code> etiketi de içerecektir,
+                    bu bağlantı bir kalkan simgesiyle ({#icon name=shield-check/}) işaretlenir. Ayrıca bir {#code}rel="me"{/code} etiketi de içerecektir,
                     böylece Mastodon gibi hizmetler bunu diğer şekilde de doğrulayabilir. Bu özellik şu ana kadar yalnızca Mastodon ve Twitter ile çalışır.
         birden-fazla-kart:
             question: 'Bir hesap altında birden fazla kart bulundurabilir miyim?'
@@ -538,7 +538,7 @@ faq:
                     Bir karta rastlayan ve diyelim ki kalpli kalın pembe bir giriş gören herkes, efsaneyi kontrol etmeden bunun çok beğenilen bir
                     seçenek anlamına geldiğini bilecektir. Ancak yeni görüşler eklemek özelleştirilebilir.
                 - >
-                    Tamamen özelleştirilebilir renkleri (örneğin <em>herhangi bir<\em> onaltılık kodu seçmek gibi)
+                    Tamamen özelleştirilebilir renkleri (örneğin {#italics}herhangi bir<\\em> onaltılık kodu seçmek gibi)
                     desteklemeyi planlamıyoruz çünkü kartların okunabilir ve erişilebilir olması için yeterli kontrast,
                     ayırt edilebilirlik ve koyu mod sürümüne sahip olduklarından emin olmak için bunları elle seçmeyi tercih ediyoruz.
         silme-hatası:
@@ -582,7 +582,7 @@ contact:
         calendar: 'Queer Takvim Botu'
         shop: 'Mağaza'
     faq: >
-        Yazmadan önce, {/sss=Sık sorulan sorular}’ı kontrol etmeyi unutma – belki de sorunun cevabı orada mevcuttur.
+        Yazmadan önce, {#link to=|/sss|}Sık sorulan sorular{/link}’ı kontrol etmeyi unutma – belki de sorunun cevabı orada mevcuttur.
     technical: >
         Teknik bir problemin veya sorun mu var? Lütfen kullanıcı adını ve mümkün olduğu kadar ayrıntı belirt.
         (hata mesajı ne diyordu? mobilde misin yoksa bilgisayarda mısın? hangi internet tarayıcısını kullanıyorsun?
@@ -626,7 +626,7 @@ contact:
             allies: >
                 Bunlardan bazıları nonbinary bir kişinin perspektifini gerektirir, diğerleri fazla değil.
                   Bu yüzden nonbinary olmayan destekçileri de davet ediyoruz.
-            how: 'Nasıl katılabilirim? Bu adresten bize bir mail yolla. {mailto:contact@pronouns.page=contact@pronouns.page}, içinde de:'
+            how: 'Nasıl katılabilirim? Bu adresten bize bir mail yolla. {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, içinde de:'
             application:
                 - 'Kendini tanıt,'
                 - 'Pronouns.page profilini bırak,'
@@ -635,7 +635,7 @@ contact:
                 - 'Neye yardım etmek istediğini söyle.'
     language: >
         Biz uluslararası bir birliğiz– Belirli bir dil sürümünü oluşturan kişiler, mesajınızı okuyacak olan kişilerle
-        aynı olmayabilir. Yani eğer mümkünse, bizimle <strong>İngilizce ya da Lehçe</strong> olarak iletişim kurmanızı tercih ederiz.
+        aynı olmayabilir. Yani eğer mümkünse, bizimle {#bold}İngilizce ya da Lehçe{/bold} olarak iletişim kurmanızı tercih ederiz.
     contribute:
         header: 'Katkı yap'
         intro: >
@@ -651,13 +651,13 @@ contact:
         version:
             header: 'Yeni bir dil versiyonu oluşturun'
             description: >
-                Yeni bir dil versiyonu oluşturma talimatları {https://en.pronouns.page/new-version=burada}. Başlamadan
-                önce, lütfen {/iletişim=bizimle iletişime geçin} çünkü başkaları da yeni dil versiyonuna başlamış
+                Yeni bir dil versiyonu oluşturma talimatları {#link to=|https://en.pronouns.page/new-version|}burada{/link}. Başlamadan
+                önce, lütfen {#link to=|/iletişim|}bizimle iletişime geçin{/link} çünkü başkaları da yeni dil versiyonuna başlamış
                 olabilir.
         technical:
             header: 'Bir pull request gönder'
             description: >
-                Teknik görevler {https://gitlab.com/PronounsPage/PronounsPage/-/boards=bu kanban tablosunda} yönetilmektedir.
+                Teknik görevler {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}bu kanban tablosunda{/link} yönetilmektedir.
                 "To Do" sütunundan görevlendirilmemiş bir görev seç ve kendini görevlendirip çalışmaya başla.
                 Soru sormaktan çekinme.
             footer: 'Teknik görevler'
@@ -680,22 +680,22 @@ user:
         help: 'Giriş yapmak veya hesap oluşturmak için sosyal medya butonlarını kullanabilir veya aşağıdaki alana e-postanızı girip gelen kutunuzda gelen kodu onaylayabilirsiniz.'
         placeholder: 'E-posta (ya da kullanıcı adı, zaten kayıt olduysan)'
         action: 'Giriş yap'
-        emailSent: 'Sana <strong>%email%</strong> 6 haneli bir e-posta gönderdik. Buraya gir. Kod sadece tek kullanımlık ve 15 dakikalık süre zarfında geçerlidir.'
+        emailSent: 'Sana {#bold}{$email}{/bold} 6 haneli bir e-posta gönderdik. Buraya gir. Kod sadece tek kullanımlık ve 15 dakikalık süre zarfında geçerlidir.'
         userNotFound: 'Kullanıcı bulunamadı.'
         email:
-            subject: 'Giriş kodun {{code}}'
+            subject: 'Giriş kodun {#morpheme name=code/}'
             instruction: 'E-mailini doğrulamak için, bu tek kullanımlık kodu siteye gir:'
             extra: 'Eğer bu kodu sen istemediysen, görmezden gelebilirsin'
 
         why: >
-            Hesabına giriş yapman kartlarını yönetebilmene/onları düzenleyebilmene olanak sağlar ({/@example=tıpkı bunun gibi}).
-        passwordless: 'Bu website hiçbir şifreyi kaydetmez. {https://avris.it/blog/passwords-are-passé=Daha fazla bilgi.}'
+            Hesabına giriş yapman kartlarını yönetebilmene/onları düzenleyebilmene olanak sağlar ({#link to=|/@example|}tıpkı bunun gibi{/link}).
+        passwordless: 'Bu website hiçbir şifreyi kaydetmez. {#link to=|https://avris.it/blog/passwords-are-passé|}Daha fazla bilgi.{/link}'
         instancePlaceholder: 'Örnek'
         domainPlaceholder: 'Alan adı'
         deprecated: 'Kullanımdan kaldırıldı'
         depreciationNotice: >
             Bu, güvenli bir kimlik doğrulama sağlayıcısı değil.
-            <a href="%link%" target="_blank" rel="noopener">Daha fazla ayrıntı için bu bağlantıya göz atın</a>.
+            {#link to=$link}Daha fazla ayrıntı için bu bağlantıya göz atın{/link}.
             Farklı bir oturum açma yöntemi kullanmanızı önemle tavsiye ederiz.
         broken: 'Arızalı 😢'
         brokenNotice: >
@@ -714,7 +714,7 @@ user:
             taken: 'Bu kullanıcı adı alınmış.'
             nonascii: >
                 Uyarı: Kullanıcı adını değiştirirken ascii olmayan karakterler kullanırsan,
-                profil linkindeki bazı karakterlerin dostça olmayan bir şekilde kodlanacağını unutma: “@%encoded%”
+                profil linkindeki bazı karakterlerin dostça olmayan bir şekilde kodlanacağını unutma: “@{$encoded}”
         changeEmail:
             header: 'E-posta Adresi'
             action: 'Değiştirme'
@@ -725,14 +725,14 @@ user:
         Hesabın bizimle doğrulanmış email adresi olmayan bir yol ile oluşturuldu. Lütfen yer tutucunun yerine kendi
         emailinizi yazıp kod ile doğrulayın, bu sayede kullandığınız giriş yolunu kaybederseniz bir alternatifiniz
         olucak.
-    logout: 'Çıkış yap @%username%'
+    logout: 'Çıkış yap @{$username}'
     logoutAll: 'Bütün hesaplardan çıkış yap'
     avatar:
         header: 'Avatar'
         change: 'Değiştir'
         failed: 'Eksik avatarı düzeltmek için lütfen sosyal medyanızı yeniden bağlayın.'
         social: 'Profil resmini bağlı olan sosyal medya hesaplarını kullanarakta değiştirebilirsin - sadece aşağıdaki listeden tıkla'
-    deleteAccount: 'Hesabı sil @%username%'
+    deleteAccount: 'Hesabı sil @{$username}'
     deleteAccountConfirm: 'Hesabını kaldırmak istediğinden emin misin? Bunun geri dönüşü olmayacak!'
     socialConnection:
         header: 'Giriş seçenekleri'
@@ -740,11 +740,11 @@ user:
         connect: 'Bağlan'
         refresh: 'Yenile'
         disconnect: 'Bağlantıyı kes'
-        disconnectConfirm: 'Bu bağlantıyı kaldırmak istediğine emin misin? (Her zaman e-posta hesabını kullanarak giriş yapabilirsin %email%)'
+        disconnectConfirm: 'Bu bağlantıyı kaldırmak istediğine emin misin? (Her zaman e-posta hesabını kullanarak giriş yapabilirsin {$email})'
     mfa:
         header: 'Çok faktörlü kimlik doğrulma (MFA)'
         init: >
-            TOTP kimlik doğrulayıcı uygulamanızda (ör. {https://authy.com/=Authy}) bu QR kodunu tarayın (veya aşağıdaki metin kodunu girin)
+            TOTP kimlik doğrulayıcı uygulamanızda (ör. {#link to=|https://authy.com/|}Authy{/link}) bu QR kodunu tarayın (veya aşağıdaki metin kodunu girin)
             ve ardından oluşturulan ilk belirteci girin.
         recovery:
             header: 'Kurtarma kodu'
@@ -815,12 +815,12 @@ profile:
         header: 'Saat dilimi'
         placeholder: 'Saat diliminizi seçin'
         info: >
-            Eğer bu kısmı doldurursan kartın insanlara <strong>yaşadığın yerdeki zamanı</strong> söyleyecektir.
+            Eğer bu kısmı doldurursan kartın insanlara {#bold}yaşadığın yerdeki zamanı{/bold} söyleyecektir.
             İsteğe bağlı olarak, yaşadığın yerin yaklaşık konumunu paylaşabilirsin
         detect: 'Tespit etmek'
         publishArea: 'Kıtayı kartınızda yayınlayın'
         publishLocation: 'Alanı kartınızda yayınlayın'
-        time: 'Benim saat dilimimde %weekday% günü saat %time%'
+        time: 'Benim saat dilimimde {$weekday} günü saat {$time}'
         approximate: 'Bu sadece yaklaşık bir konumdur'
         areas:
             Africa: 'Afrika'
@@ -850,8 +850,8 @@ profile:
         header: 'Doğrulanmış bağlantılar'
         info: >
             Profilinize herkese açık olarak koyduğunuz bağlantılar, verilen kimlik doğrulama sağlayıcısını kullanarak oturum
-            açarak veya karta geri işaret eden bir <code>rel="me"</code> etiketiyle doğrulanırsa kalkan simgesiyle işaretlenir.
-            Bağlantılarımız ayrıca bir <code>rel="me"</code> etiketi içerir, böylece harici web siteleri de kartınızı tam tersi şekilde doğrulayabilir.
+            açarak veya karta geri işaret eden bir {#code}rel="me"{/code} etiketiyle doğrulanırsa kalkan simgesiyle işaretlenir.
+            Bağlantılarımız ayrıca bir {#code}rel="me"{/code} etiketi içerir, böylece harici web siteleri de kartınızı tam tersi şekilde doğrulayabilir.
     column: 'Kolon'
     opinions:
         header: 'Kitabe/görüşler'
@@ -883,7 +883,7 @@ profile:
             kys: 'Hizmet Şartlarımız, kendine zarar vermeyi ve/veya intiharı teşvik etmeyi yasaklamaktadır.'
         custom: 'Özel:'
     expendableList:
-        more: '… ve %count% ürün daha'
+        more: '… ve {$count} ürün daha'
         show: '(göstermek için tıklayın)'
     header: 'Kartlar'
     list: 'Kartların'
@@ -904,10 +904,10 @@ profile:
         meh: 'Ehh'
         no: 'Hayır'
     banner: >
-        Bir kart oluşturmak için bizim websitemizi kullanabilirsin.   {/@example=bunun gibi},
+        Bir kart oluşturmak için bizim websitemizi kullanabilirsin.   {#link to=|/@example|}bunun gibi{/link},
          İçinde sana seslenilmesinden hoşlandığın isimlerin, zamirlerin, kelimelerin/takma adların; lgbt bayraklarının vb. olduğu.
           Sonra da bu kartın linkini biyografine, sosyal medya hesaplarına veya e-postana bağlayabilirsin.
-          Sadece {/hesap=buradan} bir hesap oluşturun.
+          Sadece {#link to=|/hesap|}buradan{/link} bir hesap oluşturun.
     bannerButton: 'Kart oluştur'
     card:
         link: 'Kart Resmi'
@@ -919,11 +919,11 @@ profile:
         description: 'Bu bölümü sadece siz görebilirsiniz'
     language:
         header: 'Dil'
-        description: '@%username%''in kartı aşağıdaki dillerde de mevcuttur'
+        description: '@{$username}''in kartı aşağıdaki dillerde de mevcuttur'
     sensitive:
         header: 'İçerik Uyarısı'
         info: >
-            Bazı içerikler {/koşullar=Hizmet Şartlarımıza} uygun olabilir ama küçükler için uygun olmayabilir, bazı travmaları olan insanlar için tetikleyici olabilir, vb.
+            Bazı içerikler {#link to=|/koşullar|}Hizmet Şartlarımıza{/link} uygun olabilir ama küçükler için uygun olmayabilir, bazı travmaları olan insanlar için tetikleyici olabilir, vb.
             Kartını ziyaret eden insanlara saygı duy ve onları önceden uyar.
             Bazı İçreik Uyarıları; alkolden bahsetmek, cinsel imalar, queerfobik içeriklerin paylaşılması
         display: 'Karta devam et'
@@ -934,23 +934,23 @@ profile:
     circles:
         header: 'Benim çevrem'
         info: >
-            Bu bölümde <strong>sana yakın olan insanları</strong> onlara seslenmeyi tercih ettiğin kelimelerle (ör. "eş", "karı" ve "koca") etiketleyebilirsin.
-            Biz bir sosyal ortam değiliz, bu bir <strong>arkadaş/takipçi listesi değil</strong>. Bu yüzden bu bölümün uzunluğu baya kısıtlı.
-            Bu kısımda etiketlediğin kişilerin <strong>etiketlendiklerini görebileceğini</strong> ve seni onlar hakkında yazdığın negatif kelimelerin verdiği rahatsızlıktan dolayı şikayet edebileceklerini unutma.
-            Eğer çevrendeki bir bağlantı karşılıklıysa [s:shield-check] ile işaretlenecektir
+            Bu bölümde {#bold}sana yakın olan insanları{/bold} onlara seslenmeyi tercih ettiğin kelimelerle (ör. "eş", "karı" ve "koca") etiketleyebilirsin.
+            Biz bir sosyal ortam değiliz, bu bir {#bold}arkadaş/takipçi listesi değil{/bold}. Bu yüzden bu bölümün uzunluğu baya kısıtlı.
+            Bu kısımda etiketlediğin kişilerin {#bold}etiketlendiklerini görebileceğini{/bold} ve seni onlar hakkında yazdığın negatif kelimelerin verdiği rahatsızlıktan dolayı şikayet edebileceklerini unutma.
+            Eğer çevrendeki bir bağlantı karşılıklıysa {#icon name=|s:shield-check|/} ile işaretlenecektir
         relationship: 'İlişkiler (ör. "eş", "en iyi arkadaş")'
         mutual: 'Bu bağlantı karşılıklı'
         yourMentions:
             header: 'Çevrende etiketlediklerin'
             description: >
                 Seni çevresine eklemiş insanların listesi.
-                Eğer onları geri eklersen, bir onay işareti [s:shield-check] ikinizinde kartında belirecek
+                Eğer onları geri eklersen, bir onay işareti {#icon name=|s:shield-check|/} ikinizinde kartında belirecek
         validation:
             userNotFound: 'Bu kullanıcı bulunamadı'
             required: 'İlişkiler kısmı zorunludur'
         removeSelf:
             action: 'Kendini kaldır'
-            confirm: 'Kendi profilini @%username% kullanıcısının çevresinden kaldırmak istediğine emin misin?'
+            confirm: 'Kendi profilini @{$username} kullanıcısının çevresinden kaldırmak istediğine emin misin?'
         add: 'Çevrene kişiler ekle'
     example: '@örnek kart gör'
     share:
@@ -980,7 +980,7 @@ profile:
             - '==vurgulanmış== yazı'
             - '^üst simge^'
             - '~alt simge~'
-            - 'ters eğik çizgi kullanarak sözdiziminden \_kaç\_'
+            - 'ters eğik çizgi kullanarak sözdiziminden \\_kaç\\_'
     calendar:
         header: 'Takvim'
         info:
@@ -1022,13 +1022,13 @@ profile:
         header: 'Engellenen kullanıcılar'
         action: 'Bu kullanıcıyı engelle'
         confirm: >
-            @%username% kullanıcısını engellemek istediğine emin misin?
+            @{$username} kullanıcısını engellemek istediğine emin misin?
             Bu kulllanıcıyı engellemek birbirinizin kartlarını görmenizi veya çevrenize eklemenizi engelleyecek.
             Hesap sekmesinden engeli kaldırabilirsin.
         unblock:
             action: 'Engeli kaldır'
             confirm: >
-                @%username% kullanıcısının engel listesinden kaldırmak istediğine emin misin?
+                @{$username} kullanıcısının engel listesinden kaldırmak istediğine emin misin?
                 Birbirinizin kartlarını görmeye devam veya çevrenize eklemeye devam edeceksiniz.
         empty: 'Henüz hiç kimseyi engellemedin.'
         instructtion: 'Bir kullanıcının profilini ziyaret ederek onu engelleyebilirsin.'
@@ -1048,23 +1048,23 @@ crud:
     all: 'Bütün Seçenekler'
     author: 'Tarafından eklendi'
     saved: 'Değişiklikler başarıyla kaydedildi!'
-    loginRequired: 'Bir girdi açmak için {/hesap=Kayıt ol}'
+    loginRequired: 'Bir girdi açmak için {#link to=|/hesap|}Kayıt ol{/link}'
     copyLink: 'Bağlantı kopyala'
     copy: 'Kopyala'
-    download: 'İndir %name%'
+    download: 'İndir {$name}'
     loadAll: 'Hepsini yükle…'
     validation:
         genericForm: 'Gönderilen form geçersiz. Sorunları düzeltin ve tekrar gönderin.'
-        listMaxLength: 'Bu listedeki maksimum öğe sayısı %maxlength%''dur.'
+        listMaxLength: 'Bu listedeki maksimum öğe sayısı {$maxlength}''dur.'
         invalidLink: 'Geçersiz URL biçimi'
     alt: 'Alternatif metin'
     resetFilter: 'Filtreyi sıfırla'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Kaynak kodu} ve içerik {/license=OQL} kapsamında lisanslanmıştır.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Kaynak kodu{/link} ve içerik {#link to=|/license|}OQL{/link} kapsamında lisanslanmıştır.
     using: >
-        {https://www.gradientmagic.com/=gradientmagic.com} ve {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji} kullanıyoruz.
+        {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} ve {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link} kullanıyoruz.
     links: 'İletişim, sosyal medya, destek'
     legal: 'Yasal'
     financial: 'Mali şeffaflık'
@@ -1106,17 +1106,17 @@ confirm:
 terms:
     header: 'Kullanım Şartları'
     lastUpdate: 'Son güncelleme'
-    consent: 'Kayıt olarak {/koşullar=Kullanım Şartları}’mızı kabul ediyorsun.'
+    consent: 'Kayıt olarak {#link to=|/koşullar|}Kullanım Şartları{/link}’mızı kabul ediyorsun.'
     translationDisclaimer: >
         Buradaki yazı sadece yardımcı olacak bir çeviri.
-        Hizmet Şartlarının yasal olarak bağlayıcı tek versiyonu İngilizce olanıdır, o da {https://en.pronouns.page/terms=burada} bulunabilir
+        Hizmet Şartlarının yasal olarak bağlayıcı tek versiyonu İngilizce olanıdır, o da {#link to=|https://en.pronouns.page/terms|}burada{/link} bulunabilir
     content:
         intro: >
-            Bu Kullanım Şartları <strong>pronouns.page</strong> sitesinin ve ilgili alanlarla alt alanlarına dair Hizmete erişiminizi ve kullanımınızı yönetir.
+            Bu Kullanım Şartları {#bold}pronouns.page{/bold} sitesinin ve ilgili alanlarla alt alanlarına dair Hizmete erişiminizi ve kullanımınızı yönetir.
             Hizmet, "Cinsiyetsiz Dil Konseyi" kolektifi ve e-posta yoluyla iletişime geçilebilen Nero Network (NL, KVK 88409120) tarafından işletilmektedir:
         consent: >
             Hizmetleri kullanarak bu Hizmet Koşullarına bağlı kalmayı kabul edersiniz ve verilerinizi
-            {/gizlilik=Gizlilik Politikamızda} açıklandığı şekilde toplamamıza ve işlememize izin verirsiniz.
+            {#link to=|/gizlilik|}Gizlilik Politikamızda{/link} açıklandığı şekilde toplamamıza ve işlememize izin verirsiniz.
         accounts:
             header: 'Kullanıcılar ve hesaplar'
             age: >
@@ -1146,7 +1146,7 @@ terms:
                 Aşağıdakiler dahil ancak bunlarla sınırlı olmamak üzere,
                 yasayı çiğneyebilecek veya sosyal normları ihlal edebilecek herhangi bir İçeriğin Hizmette yayınlanması yasaktır:
             violationsSeparator: ', '
-            violationsEnd: '. '
+            violationsEnd: '{{. }}'
             violationsExamples:
                 totalitarian: 'totaliter rejimlerin yayılması'
                 hateSpeech: 'nefret söylemi'
@@ -1191,7 +1191,7 @@ privacy:
     header: 'Gizlilik Politikası'
     content:
         intro: >
-            Bu Gizlilik Politikası, web sitesi <strong>pronouns.page</strong> ve ilgili alt alan adlarında ve
+            Bu Gizlilik Politikası, web sitesi {#bold}pronouns.page{/bold} ve ilgili alt alan adlarında ve
             alanlarda sağlanan Hizmetin kişisel verilerinizi nasıl yönettiğini açıklamaktadır.
             Hizmet, "Cinsiyetsiz Dil Konseyi" kolektifi ve e-posta yoluyla iletişime geçilebilen Nero Network (NL, KVK 88409120) tarafından işletilmektedir:
         effort: >
@@ -1208,21 +1208,21 @@ privacy:
         cookies: >
             Oturumunuzu açık tutmak ve tercihlerinizi kaydetmek için yalnızca birinci taraf çerezleri ve yerel depolamayı kullanırız.
         plausible: >
-            Web site trafiğini analiz etmek için <strong>Plausible</strong> kullanıyoruz.
+            Web site trafiğini analiz etmek için {#bold}Plausible{/bold} kullanıyoruz.
             Bu tür verilerin kullanıcı adınızla hiçbir ilgisi yoktur ve IP'niz anonimleştirilmiştir.
-            {https://plausible.io/privacy=<strong>Buradan</strong>} onların gizlilik politikasını okuyabilirsiniz
+            {#link to=|https://plausible.io/privacy|}{#bold}Buradan{/bold}{/link} onların gizlilik politikasını okuyabilirsiniz
         gtm: >
-            Web site trafiğini analiz etmek için <strong>Google Tag Manager</strong> kullanıyoruz.
+            Web site trafiğini analiz etmek için {#bold}Google Tag Manager{/bold} kullanıyoruz.
             Bu tür verilerin kullanıcı adınızla hiçbir ilgisi yoktur.
-            {https://support.google.com/tagmanager/answer/9323295=<strong>Buradan</strong>} onların gizlilik politikasını okuyabilirsiniz
+            {#link to=|https://support.google.com/tagmanager/answer/9323295|}{#bold}Buradan{/bold}{/link} onların gizlilik politikasını okuyabilirsiniz
         arc: >
-            Siteye reklam getirmeden sitenin giderlerini karşılamak için <strong>arc.io</strong> kullanıyoruz.
-            {https://arc.io/faq=<strong>Buradan</strong>} onların gizlilik politikasını okuyabilirsiniz
+            Siteye reklam getirmeden sitenin giderlerini karşılamak için {#bold}arc.io{/bold} kullanıyoruz.
+            {#link to=|https://arc.io/faq|}{#bold}Buradan{/bold}{/link} onların gizlilik politikasını okuyabilirsiniz
         turnstile: >
-            Botları filtrelemek ve atakları savuşturmak için <strong>Cloudflare Turnstile</strong> kullanıyoruz.
-            {https://www.cloudflare.com/privacypolicy=<strong>Buradan</strong>} onların gizlilik politikasını okuyabilirsiniz
+            Botları filtrelemek ve atakları savuşturmak için {#bold}Cloudflare Turnstile{/bold} kullanıyoruz.
+            {#link to=|https://www.cloudflare.com/privacypolicy|}{#bold}Buradan{/bold}{/link} onların gizlilik politikasını okuyabilirsiniz
         sentry: >
-            Hataları ve performans sıkıntılarını gözlemlemek için <strong>Sentry</strong> kullanıyoruz.
+            Hataları ve performans sıkıntılarını gözlemlemek için {#bold}Sentry{/bold} kullanıyoruz.
             İletilen verilerin, ziyaret edilen URL'nin içinde yer almadığı sürece kullanıcı adınızla hiçbir ilişkisi yoktur
             ve IP'niz saklanmaz.
         logsBackups: >
@@ -1237,13 +1237,13 @@ privacy:
             description: >
                 Tercihlerinizi kaydetmek için çerezler ve yerel depolama kullanıyoruz (örn. karanlık mod) ve
                 kendi çerezlerini saklayabilen gizlilik dostu üçüncü taraf araçları (Cloudflare Turnstile, Plausible) kullanıyoruz.
-            details: 'Daha fazlasını {/gizlilik=Gizlilik Politikasında} okuyabilirsin.'
+            details: 'Daha fazlasını {#link to=|/gizlilik|}Gizlilik Politikasında{/link} okuyabilirsin.'
         optional:
             header: 'İsteğe bağlı çerezler'
             description: >
                 Projeyi finanse etmek için reklamlar gösteriyoruz.
                 İstatistik toplamak ve reklamları kişiselleştirmek amacıyla ilgili üçüncü tarafların hakkınızda bilgi saklamasını kabul edebilirsiniz.
-            details: 'Ezoic''in {https://g.ezoic.net/privacy/pronouns.page=Gizlilik Politikasında} daha fazlasını okuyabilirsin.'
+            details: 'Ezoic''in {#link to=|https://g.ezoic.net/privacy/pronouns.page|}Gizlilik Politikasında{/link} daha fazlasını okuyabilirsin.'
         accept: 'Kabul et'
         reject: 'Reddet'
         revoke: 'Kişiselleştirilmiş reklam iznini iptal edin'
@@ -1255,7 +1255,7 @@ admin:
         roles: 'Yetkiler'
         email: 'E-posta'
         profiles: 'Profiller'
-        confirmRole: ' @%username%''nın rolünü "%role%" olarak değiştirmek istediğine emin misin?'
+        confirmRole: ' @{$username}''nın rolünü "{$role}" olarak değiştirmek istediğine emin misin?'
         createdAt: 'Kayıt tarihi'
 
 table:
@@ -1307,15 +1307,15 @@ ban:
     visible: '(Bu kullanıcıya açık olacaktır.)'
     terms: 'Çiğnenen kurallar (gerekli)'
     action: 'Bu kişiyi Banla'
-    confirm: '@%username%?''i Banlamak istediğinden emin misin?'
-    confirmUnban: '@%username% kullanıcısının banını (ban tekliflerini) kaldırmak istediğinden emin misin? Unutmaki tür durumların Discord''da tartışılması önemlidir.'
+    confirm: '@{$username}?''i Banlamak istediğinden emin misin?'
+    confirmUnban: '@{$username} kullanıcısının banını (ban tekliflerini) kaldırmak istediğinden emin misin? Unutmaki tür durumların Discord''da tartışılması önemlidir.'
     header: 'Banlandın. Profilin kimseye gözükmeyecek.'
     banned: 'Banlandı.'
-    termsIntro: ' {/koşullar=Kullanım Şartlarımıza} göre'
+    termsIntro: ' {#link to=|/koşullar|}Kullanım Şartlarımıza{/link} göre'
     appeal: >
         Moderasyon karmaşık ve hassas bir konudur. Her zaman birbirleriyle aynı fikirde olmayabilecek veya
-        bazı sorunların farkında olmayabilecek gönüllüler tarafından yapılmaktadır. Hesabınızın {/koşullar=Hizmet Şartlarımızı} ihlal etmediğini düşünüyorsanız
-        lütfen {mailto:moderation@pronouns.page=moderation@pronouns.page} adresinden bizimle iletişime geçin ve daha büyük bir grupla tekrar gözden geçirebiliriz.
+        bazı sorunların farkında olmayabilecek gönüllüler tarafından yapılmaktadır. Hesabınızın {#link to=|/koşullar|}Hizmet Şartlarımızı{/link} ihlal etmediğini düşünüyorsanız
+        lütfen {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link} adresinden bizimle iletişime geçin ve daha büyük bir grupla tekrar gözden geçirebiliriz.
     appealEmail: >
         Moderasyon karmaşık ve hassas bir konudur. Her zaman birbirleriyle aynı fikirde olmayabilecek veya bazı sorunların farkında olmayabilecek
         gönüllüler tarafından yapılmaktadır. Hesabınızın Hizmet Şartlarımızı ihlal etmediğini düşünüyorsanız lütfen bu e-postaya yanıt verin ve
@@ -1324,9 +1324,9 @@ ban:
 report:
     action: 'suistimal raporla'
     comment: 'Lütfen açık bir şekilde bu profilde yaşadığınız problemi anlatın.'
-    confirm: '@%username%?''i Şikayet etmek istediğinden emin misin?'
+    confirm: '@{$username}?''i Şikayet etmek istediğinden emin misin?'
     sent: 'Raporun gönderildi, yardımın için teşekkürler!'
-    terms: '{/koşullar=Kullanım Şartları}''na göre neyin yasak olduğunu aklına tut.'
+    terms: '{#link to=|/koşullar|}Kullanım Şartları{/link}''na göre neyin yasak olduğunu aklına tut.'
     hoarding: 'Lütfen “kullanıcı adı istifleme” için rapor gönderme. Biz zaten otomatik olarak kartı olmayan profilleri belli bir zaman geçtikten sonra aktif olmadıklarından kaldırıyoruz. Gönderdiğin rapor bu işi daha hızlı hale getirmeyecek.'
 
 translationMode:
@@ -1347,17 +1347,17 @@ search:
     header: 'Ara'
     tooShort: 'En az üç karakter girerek aramaya başla'
     tooLong: 'Arama terimi 256 karakterden uzun olamaz'
-    noResults: '"%query%" için bir sonuç bulunamadı'
+    noResults: '"{$query}" için bir sonuç bulunamadı'
 
 form:
     persistent:
         present:
             question: >
-                Görünüşe göre kaydedilmemiş değişikliklerin var. Cihazında %time% vaktinde kaydedilmiş bir taslak var.
+                Görünüşe göre kaydedilmemiş değişikliklerin var. Cihazında {$time} vaktinde kaydedilmiş bir taslak var.
                 Kaydetmek ister misin?
             load: 'Taslağı Kaydet'
             abandon: 'Taslağı Bırak'
-        saved: 'Tarayıcında %time% zamanında kaydedilmiş taslak'
+        saved: 'Tarayıcında {$time} zamanında kaydedilmiş taslak'
 
 flags:
     Abroromantic: 'Abroromantik'
@@ -1694,7 +1694,7 @@ flags_alt:
 calendar:
     header: 'Takvim'
     headerLong: 'Queer Takvimi'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Ocak'
         2: 'Şubat'
@@ -1709,95 +1709,95 @@ calendar:
         11: 'Kasım'
         12: 'Aralık'
     dates:
-        1: 'Ocak %day%'
-        2: 'Şubat %day%'
-        3: 'Mart %day%'
-        4: 'Nisan %day%'
-        5: 'Mayıs %day%'
-        6: 'Haziran %dy%'
-        7: 'Temmuz %day%'
-        8: 'Ağustos %day%'
-        9: 'Eylül %day%'
-        10: 'Ekim %day%'
-        11: 'Kasım %day%'
-        12: 'Aralık %day%'
+        1: 'Ocak {$day}'
+        2: 'Şubat {$day}'
+        3: 'Mart {$day}'
+        4: 'Nisan {$day}'
+        5: 'Mayıs {$day}'
+        6: 'Haziran {$dy}'
+        7: 'Temmuz {$day}'
+        8: 'Ağustos {$day}'
+        9: 'Eylül {$day}'
+        10: 'Ekim {$day}'
+        11: 'Kasım {$day}'
+        12: 'Aralık {$day}'
     events:
-        pride_month: '{/terminoloji#pride=Onur} Ayı'
-        trans_month: 'Uluslararası {/terminoloji#transgender=Trans Farkındalık} Ayı'
+        pride_month: '{#link to=|/terminoloji#pride|}Onur{/link} Ayı'
+        trans_month: 'Uluslararası {#link to=|/terminoloji#transgender|}Trans Farkındalık{/link} Ayı'
         zaimki_birthday: 'Pronouns.page’in Doğum Günü'
-        agender_day: '{/terminoloji#agender=Agender} Pride Day '
-        asexuality_day: '{https://internationalasexualityday.org/tr/=Uluslararası Aseksüel Günü}'
-        bisexuality_day: 'Uluslararası {/terminoloji#bisexual=Biseksüel} Günü'
-        drag_day: '{/terminoloji#drag=Drag} Day'
-        idahobit: 'Uluslararası {/terminoloji#homophobia=Homofobi}, {/terminoloji#transphobia=Transfobi} and {/terminoloji#biphobia=Bifobi} Karşıtlık Günü'
-        intersex_day: '{/terminoloji#intersex=Intersex} Farkındalık Günü'
-        intersex_remembrance_day: '{/terminoloji#intersex=Interseks} Anma Günü'
-        lesbian_day: 'Uluslararası {/terminoloji#lesbian=Lezbiyen} Günü'
-        lesbian_visibility_day: 'Uluslararası {/terminoloji#lesbian=Lezbiyen} Görünürlük Günü'
-        coming_out_day: '{/terminoloji#coming%20out=Açılma} Günü'
-        nonbinary_day: 'Uluslararası {/terminoloji#nonbinary=Nonbinary İnsanlar}ın Günü'
-        pan_day: '{/terminoloji#pansexual=Panseksüell} & {/terminoloji#panromantic=Panromantik} Farkındalık Günü'
-        trans_remembrance_day: '{/terminoloji#transgender=Trans} Anma Günü'
-        trans_visibility_day: 'International {/terminoloji#transgender=Trans} Görünürlük Günü'
+        agender_day: '{#link to=|/terminoloji#agender|}Agender{/link} Pride Day '
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/tr/|}Uluslararası Aseksüel Günü{/link}'
+        bisexuality_day: 'Uluslararası {#link to=|/terminoloji#bisexual|}Biseksüel{/link} Günü'
+        drag_day: '{#link to=|/terminoloji#drag|}Drag{/link} Day'
+        idahobit: 'Uluslararası {#link to=|/terminoloji#homophobia|}Homofobi{/link}, {#link to=|/terminoloji#transphobia|}Transfobi{/link} and {#link to=|/terminoloji#biphobia|}Bifobi{/link} Karşıtlık Günü'
+        intersex_day: '{#link to=|/terminoloji#intersex|}Intersex{/link} Farkındalık Günü'
+        intersex_remembrance_day: '{#link to=|/terminoloji#intersex|}Interseks{/link} Anma Günü'
+        lesbian_day: 'Uluslararası {#link to=|/terminoloji#lesbian|}Lezbiyen{/link} Günü'
+        lesbian_visibility_day: 'Uluslararası {#link to=|/terminoloji#lesbian|}Lezbiyen{/link} Görünürlük Günü'
+        coming_out_day: '{#link to=|/terminoloji#coming%20out|}Açılma{/link} Günü'
+        nonbinary_day: 'Uluslararası {#link to=|/terminoloji#nonbinary|}Nonbinary İnsanlar{/link}ın Günü'
+        pan_day: '{#link to=|/terminoloji#pansexual|}Panseksüell{/link} & {#link to=|/terminoloji#panromantic|}Panromantik{/link} Farkındalık Günü'
+        trans_remembrance_day: '{#link to=|/terminoloji#transgender|}Trans{/link} Anma Günü'
+        trans_visibility_day: 'International {#link to=|/terminoloji#transgender|}Trans{/link} Görünürlük Günü'
         zero_discrimination_day: 'Sıfır Ayrımcılık Günü'
-        arospec_week: '{/terminoloji#aromantic%20spectrum=Aromantik Spektrum} Farkındalık Haftası'
+        arospec_week: '{#link to=|/terminoloji#aromantic%20spectrum|}Aromantik Spektrum{/link} Farkındalık Haftası'
         arospec_week___timeDescription: 'Sevgililer Günü''nü takip eden Pazar gününden itibaren tam hafta'
-        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Aseksüel Haftası}'
+        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Aseksüel Haftası{/link}'
         asexual_week___timeDescription: 'Ekim ayının son tam haftasında (Pazar gününden itibaren)'
-        bisexual_week: '{/terminoloji#bisexual=Biseksüel} Farkındalık Haftası'
+        bisexual_week: '{#link to=|/terminoloji#bisexual|}Biseksüel{/link} Farkındalık Haftası'
         pronouns_day: 'Zamir Günü'
         pronouns_day___timeDescription: 'Ekim ayının 3. Çarşamba günü'
-        trans_week: '{/terminoloji#transgender=Trans} Farkındalık Haftası'
-        trans_parent_day: '{/terminoloji#transgender=Trans} Ebeveyn Günü'
+        trans_week: '{#link to=|/terminoloji#transgender|}Trans{/link} Farkındalık Haftası'
+        trans_parent_day: '{#link to=|/terminoloji#transgender|}Trans{/link} Ebeveyn Günü'
         trans_parent_day___timeDescription: 'Kasım ayının ilk pazar günü'
-        nonbinary_week: '{/terminoloji#nonbinary=Nonbinary} Farkındalık Haftası'
+        nonbinary_week: '{#link to=|/terminoloji#nonbinary|}Nonbinary{/link} Farkındalık Haftası'
         nonbinary_week___timeDescription: '14 Temmuz’a Karşılık Gelen Hafta (Pazar-Pazartesi)'
-        polyamory_day: '{/terminoloji#polyamory=Polyamory} Günü'
-        homophobia_sport: 'Uluslararası Sporda {/terminoloji#homophobia=Homofobi} Karşıtlık Günü'
-        gay_uncles_day: '{/terminoloji#gay=Gay} Amcalar Günü'
+        polyamory_day: '{#link to=|/terminoloji#polyamory|}Polyamory{/link} Günü'
+        homophobia_sport: 'Uluslararası Sporda {#link to=|/terminoloji#homophobia|}Homofobi{/link} Karşıtlık Günü'
+        gay_uncles_day: '{#link to=|/terminoloji#gay|}Gay{/link} Amcalar Günü'
         gay_uncles_day___timeDescription: 'Ağustos ayının ikinci pazar günü'
-        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=LGBTQ+ STEM Günü}'
-        trans_depathologization: '{https://tgeu.org/stop-trans-pathologisation/=Trans Depatologizasyon için Uluslararası Eylem Günü}'
-        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=Uluslararası LGBTI Kitap Günü}'
-        human_rights_day: '{https://en.wikipedia.org/wiki/Human_Rights_Day=İnsan Hakları Günü}'
-        nonbinary_parents_day: '{/terminoloji#nonbinary=Nonbinary} Ebeveynler Günü'
-        trans_prisoner: '{/terminoloji#transgender=Transgender} Tutuklular Eylem ve Dayanışma Günü'
-        xenogender_day: '{https://nonbinary.wiki/wiki/Xenogender=Xenogender} Görünürlük Günü'
-        genderqueer_day: '{/terminoloji#genderqueer=Genderqueer} Görünürlük Günü'
-        genderfluid_day: '{/terminoloji#genderfluid=Genderfluid} Görünürlük Günü'
+        lgbtq_stem: '{#link to=|https://prideinstem.org/lgbtstemday/|}LGBTQ+ STEM Günü{/link}'
+        trans_depathologization: '{#link to=|https://tgeu.org/stop-trans-pathologisation/|}Trans Depatologizasyon için Uluslararası Eylem Günü{/link}'
+        lgbti_book_day: '{#link to=|https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/|}Uluslararası LGBTI Kitap Günü{/link}'
+        human_rights_day: '{#link to=|https://en.wikipedia.org/wiki/Human_Rights_Day|}İnsan Hakları Günü{/link}'
+        nonbinary_parents_day: '{#link to=|/terminoloji#nonbinary|}Nonbinary{/link} Ebeveynler Günü'
+        trans_prisoner: '{#link to=|/terminoloji#transgender|}Transgender{/link} Tutuklular Eylem ve Dayanışma Günü'
+        xenogender_day: '{#link to=|https://nonbinary.wiki/wiki/Xenogender|}Xenogender{/link} Görünürlük Günü'
+        genderqueer_day: '{#link to=|/terminoloji#genderqueer|}Genderqueer{/link} Görünürlük Günü'
+        genderfluid_day: '{#link to=|/terminoloji#genderfluid|}Genderfluid{/link} Görünürlük Günü'
         aids_day: 'Dünya AIDS Günü'
         tolerance_day: 'Uluslararası Hoşgörü Günü'
         social_justice_day: 'Dünya Sosyal Adalet Günü'
         stonewall_day: 'Stonewall İsyanlarının Yıldönümü'
         domestic_violence: 'LGBTQ Ailevi Şiddet Farkındalık Günü'
-        polysexual_day: '{/terminoloji#polysexual=Polyseksüel} & {/terminoloji#polyromantic=Polyromantik} Görünürlük Günü'
+        polysexual_day: '{#link to=|/terminoloji#polysexual|}Polyseksüel{/link} & {#link to=|/terminoloji#polyromantic|}Polyromantik{/link} Görünürlük Günü'
         orlando_day: 'Pulse Anma Haftası'
         aids_memorial: 'Uluslararası AIDS Mum Işığı Anıtı'
         aids_memorial___timeDescription: 'Mayıs ayının üçüncü pazar günü'
         health_week: 'LGBT Sağlık Farkındalığı Haftası'
         health_week___timeDescription: 'Mart ayının son haftasında Pazartesi''den Cuma''ya'
-        lesbian_visibility_week: '{/terminoloji#lesbian=Lezbiyen} Görünürlük Haftası'
-        demigender_day: '{/terminoloji#demigender=Demicinsiyet} Farkındalık Günü'
-        pan_pride_day: '{/terminoloji#pansexual=Panseksüel} Onur günü'
-        transmasculine_day: '{/terminoloji#transmasculine=Transmaskülen} Kişiler Günü'
-        asexual_visibility_day: '{/terminoloji#asexual=Aseksüel} Görünürlük Günü'
-        bi_health_month: '{/terminoloji#bisexual=Biseksüel} Sağlığı Farkındalık Ayı'
+        lesbian_visibility_week: '{#link to=|/terminoloji#lesbian|}Lezbiyen{/link} Görünürlük Haftası'
+        demigender_day: '{#link to=|/terminoloji#demigender|}Demicinsiyet{/link} Farkındalık Günü'
+        pan_pride_day: '{#link to=|/terminoloji#pansexual|}Panseksüel{/link} Onur günü'
+        transmasculine_day: '{#link to=|/terminoloji#transmasculine|}Transmaskülen{/link} Kişiler Günü'
+        asexual_visibility_day: '{#link to=|/terminoloji#asexual|}Aseksüel{/link} Görünürlük Günü'
+        bi_health_month: '{#link to=|/terminoloji#bisexual|}Biseksüel{/link} Sağlığı Farkındalık Ayı'
         holocaust_remembrance_day: 'Uluslararası Holokost Anma Günü'
         family_equality_day: 'Uluslararası Aile Eşitliği Günü'
         family_equality_day___timeDescription: 'Mayıs ayının ilk pazar günü'
-        aro_month: '{/terminoloji#aromantic=Aromantik} Farkındalık Haftası'
+        aro_month: '{#link to=|/terminoloji#aromantic|}Aromantik{/link} Farkındalık Haftası'
         black_ribbon_day: 'Siyah kurdele günü'
-        black_queer_week: 'Siyahi {/terminoloji#queer=Queer} Tarihi Haftası'
+        black_queer_week: 'Siyahi {#link to=|/terminoloji#queer|}Queer{/link} Tarihi Haftası'
         black_queer_week___timeDescription: 'Şubat ayının 3. haftası'
-        mena_lesbian_day: '{https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en=Middle Eastern and North African} {/terminoloji#lesbian=Lezbiyen} ve {/terminoloji#queer=Queer} Kadınlarının Onur Günü'
+        mena_lesbian_day: '{#link to=|https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en|}Middle Eastern and North African{/link} {#link to=|/terminoloji#lesbian|}Lezbiyen{/link} ve {#link to=|/terminoloji#queer|}Queer{/link} Kadınlarının Onur Günü'
         hate_crime_awareness_week: 'Nefret Suçu Farkındalık Haftası'
         hate_crime_awareness_week___timeDescription: 'Ekim ayının ikinci ile üçüncü cumartesi günleri (her iki cumartesi dahil)'
         deaf_awareness_week: 'Sağır LGBTQ Farkındalık Haftası'
         suicide_prevention_day: 'Dünya İntihar Önleme Günü'
         suicide_prevention_month: 'İntihar Önleme Ayı'
         aids_awareness_month: 'AIDS Farkındalık Ayı'
-        genderfluid_week: '{/terminoloji#genderfluid=Genderfluid} Farkındalık Haftası'
-        pan_week: '{https://posi-pan.tumblr.com/panweek=Panseksüel Haftası}'
+        genderfluid_week: '{#link to=|/terminoloji#genderfluid|}Genderfluid{/link} Farkındalık Haftası'
+        pan_week: '{#link to=|https://posi-pan.tumblr.com/panweek|}Panseksüel Haftası{/link}'
         parents_day: 'Cinsiyet Genişletici Ebeveynler Günü'
         parents_day___timeDescription: 'Aralık ayının ilk pazar günü'
         hiv_testing_day: 'Uluslararası HIV Testi Günü'
@@ -1816,34 +1816,34 @@ calendar:
         black_hiv_awareness_day: 'Siyah HIV/AIDS Farkındalık Günü'
         hiv_aging_awareness_day: 'HIV/AIDS'
         trans_hiv_testing_day: 'Trans HIV/AIDS Test Yaptırma Günü'
-        mspec_lesbian_day: '{https://twitter.com/MspecLesbianss=Mspec Lezbiyen Görünürlük ve Farkındalık Günü}'
-        mspec_lesbian_week: '{https://twitter.com/MspecLesbianss=Mspec Lezbiyen Görünürlük ve Farkındalık Haftası}'
+        mspec_lesbian_day: '{#link to=|https://twitter.com/MspecLesbianss|}Mspec Lezbiyen Görünürlük ve Farkındalık Günü{/link}'
+        mspec_lesbian_week: '{#link to=|https://twitter.com/MspecLesbianss|}Mspec Lezbiyen Görünürlük ve Farkındalık Haftası{/link}'
         mspec_gay_day: 'Mspec Eşcinsel Görünürlük ve Farkındalık Günü'
         mspec_gay_week: 'Mspec Eşcinsel Görünürlük ve Farkındalık Haftası'
         spring_testing_week: 'İlkbahar Avrupa HIV Testi Haftası'
         autumn_testing_week: 'Sonbahar Avrupa HIV Testi Haftası'
-        sex_worker_day: '{https://www.nswp.org/event/international-sex-workers-day-0=Uluslararası Seks İşçileri Günü}'
+        sex_worker_day: '{#link to=|https://www.nswp.org/event/international-sex-workers-day-0|}Uluslararası Seks İşçileri Günü{/link}'
         equal_pay_day: 'LGBTQIA+ Eşit Ücret Farkındalık Günü'
-        sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Seks İşçisi Gururu}'
-        sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=Uluslararası Seks İşçileri Hakları Günü}'
-        sex_worker_violence_day: '{https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=Seks İşçilerine Yönelik Şiddete Son Verme Uluslararası Günü}'
-        omnisexual_omniromantic_day: '{/terminoloji#omnisexual=Omniseksüel} ve {/terminoloji#omniromantic=Omniromantik} Gurur ve Görünürlük Günü'
-        omnisexual_awareness_day: '{/terminoloji#omnisexual=Omniseksüel} Farkındalık Günü'
-        hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=HIV Suç Değildir Farkındalık Günü}'
-        trans_flag_day: '{https://twitter.com/hrc/status/1296122309036650497=Trans Bayrak Günü}'
+        sex_worker_pride: '{#link to=|https://www.nswp.org/event/sex-worker-pride|}Seks İşçisi Gururu{/link}'
+        sex_worker_rights_day: '{#link to=|https://www.nswp.org/event/international-sex-workers-rights-day|}Uluslararası Seks İşçileri Hakları Günü{/link}'
+        sex_worker_violence_day: '{#link to=|https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6|}Seks İşçilerine Yönelik Şiddete Son Verme Uluslararası Günü{/link}'
+        omnisexual_omniromantic_day: '{#link to=|/terminoloji#omnisexual|}Omniseksüel{/link} ve {#link to=|/terminoloji#omniromantic|}Omniromantik{/link} Gurur ve Görünürlük Günü'
+        omnisexual_awareness_day: '{#link to=|/terminoloji#omnisexual|}Omniseksüel{/link} Farkındalık Günü'
+        hiv_is_not_a_crime: '{#link to=|https://www.hivisnotacrime-etaf.org/|}HIV Suç Değildir Farkındalık Günü{/link}'
+        trans_flag_day: '{#link to=|https://twitter.com/hrc/status/1296122309036650497|}Trans Bayrak Günü{/link}'
         alan_turing_day: 'Alan Turing Günü'
-        nonbinary_kids_day: '{/terminoloji#nonbinary=İkili Olmayan} Çocuklar Günü'
-        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Eril Lezbiyen Görünürlük ve Farkındalık Haftası}'
-        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Eril Lezbiyen Görünürlük ve Farkındalık Günü}'
-        trans_history_month: '{/terminoloji#transgender=Transgender} Tarih Ayı'
-        transition_week: '{/terminoloji#transition=Geçiş} Haftası'
-        bi_creators_day: '{/terminoloji#bisexual=Biseksüel} Yaratıcılar Günü'
+        nonbinary_kids_day: '{#link to=|/terminoloji#nonbinary|}İkili Olmayan{/link} Çocuklar Günü'
+        masc_lesbian_week: '{#link to=|https://twitter.com/MascLesWeek|}Eril Lezbiyen Görünürlük ve Farkındalık Haftası{/link}'
+        masc_lesbian_day: '{#link to=|https://twitter.com/MascLesWeek|}Eril Lezbiyen Görünürlük ve Farkındalık Günü{/link}'
+        trans_history_month: '{#link to=|/terminoloji#transgender|}Transgender{/link} Tarih Ayı'
+        transition_week: '{#link to=|/terminoloji#transition|}Geçiş{/link} Haftası'
+        bi_creators_day: '{#link to=|/terminoloji#bisexual|}Biseksüel{/link} Yaratıcılar Günü'
         wrath_month: 'Queer Öfke Ayı'
-        lesbian_aunts_day: '{/terminoloji#lesbian=Lezbiyen} Teyzeler Günü'
-        aplatonic_visibility_day: '{/terminoloji#aplatonic=Aplatonik} Görünürlük Günü'
-        aromantic_visibility_day: '{/terminoloji#aromantic=Aromantik} {https://aromanticvisibilityday.org/=Görünürlük Günü}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Aromantik Spektrum Görünürlük Günü}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Çok eşliliğin görünürlüğünün sağlandığı gün}'
+        lesbian_aunts_day: '{#link to=|/terminoloji#lesbian|}Lezbiyen{/link} Teyzeler Günü'
+        aplatonic_visibility_day: '{#link to=|/terminoloji#aplatonic|}Aplatonik{/link} Görünürlük Günü'
+        aromantic_visibility_day: '{#link to=|/terminoloji#aromantic|}Aromantik{/link} {#link to=|https://aromanticvisibilityday.org/|}Görünürlük Günü{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantik Spektrum Görünürlük Günü{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Çok eşliliğin görünürlüğünün sağlandığı gün{/link}'
     banner: 'Kutluyoruz'
     celebrating_custom: 'Şu XZ kutlanır'
     celebrating_day: 'Bu gün kutlanır'
@@ -1864,9 +1864,9 @@ calendar:
 supportBanner:
     statement: 'Savaş suçlarını kınıyoruz'
     links: >
-        İşte {{https://supportukrainenow.org/new-tu=Ukrayna'daki} masum insanlara nasıl yardım edebileceğiniz,
-        {https://ihh.org.tr/filistin-gazze=Gazze}
-        ve {https://www.unhcr.org/tr/=diğer askeri çatışma alanlarında}.
+        İşte {#link to=|https://supportukrainenow.org/new-tu|}Ukrayna'daki{/link} masum insanlara nasıl yardım edebileceğiniz,
+        {#link to=|https://ihh.org.tr/filistin-gazze|}Gazze{/link}
+        ve {#link to=|https://www.unhcr.org/tr/|}diğer askeri çatışma alanlarında{/link}.
 
 seo:
     keywords:

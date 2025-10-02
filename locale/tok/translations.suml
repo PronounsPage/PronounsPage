@@ -19,13 +19,13 @@ home:
         header: 'wile mi'
         summary: 'nasin toki o pona tawa jan ale.'
         freedom: >
-            <strong>nimi pona o ken.</strong><br>
-            jan ale li ante. <em>ona taso</em> li sona pona e ni: nimi seme li pona tawa ona.
+            {#bold}nimi pona o ken.{/bold}{#break/}
+            jan ale li ante. {#italics}ona taso{/italics} li sona pona e ni: nimi seme li pona tawa ona.
         respect: >
-            <strong>ale o nimi pona e jan ante.</strong><br>
+            {#bold}ale o nimi pona e jan ante.{/bold}{#break/}
             jan li sona e nimi pona ona la ale o pona o kepeken nimi wile ona.
         inclusivity: >
-            <strong>sona ala la nimi o awen pona.</strong><br>
+            {#bold}sona ala la nimi o awen pona.{/bold}{#break/}
             ken la mi sona ala e jan e nimi wile ona.
             ken la mi toki e nasin jan e jan wan ala.
             nimi o pona lon ni kin.
@@ -72,7 +72,7 @@ english:
     description: 'If you don''t speak Toki Pona, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
     intro:
         - >
-            Toki Pona doesn't have gendered pronouns at all. The pronoun {/li/ona=ona} can refer to anyone and anything. So this version of Pronouns.page makes no mention of pronouns, and is essentially a website for telling people what your name is.
+            Toki Pona doesn't have gendered pronouns at all. The pronoun {#link to=|/li/ona|}ona{/link} can refer to anyone and anything. So this version of Pronouns.page makes no mention of pronouns, and is essentially a website for telling people what your name is.
         # TODO(tbodt): finish writing this
 
 contact:
@@ -82,20 +82,20 @@ contact:
         calendar: 'ilo pi lipu tenpo kule'
         shop: 'o esun'
     faq: >
-        sina wile e sona la, nanpa wan la o lukin e {/sona=lipu pi sona suli}. sona wile li lon ala la o toki tawa mi.
+        sina wile e sona la, nanpa wan la o lukin e {#link to=|/sona|}lipu pi sona suli{/link}. sona wile li lon ala la o toki tawa mi.
     technical: >
-        sina wile ala wile e sona ilo? anu la sina lukin e <strong>pakala</strong>? wile la o toki tawa mi mute. nimi
-        sina en ijo mute pi wile sina o lon toki. <strong>o toki mute.<strong> mi wile sona e ni: sitelen pakala li toki
+        sina wile ala wile e sona ilo? anu la sina lukin e {#bold}pakala{/bold}? wile la o toki tawa mi mute. nimi
+        sina en ijo mute pi wile sina o lon toki. {#bold}o toki mute.{#bold} mi wile sona e ni: sitelen pakala li toki
         e seme? sina lon ilo lili anu ilo suli anu seme? sina lukin e ilo ni kepeken nasin seme? mi wile e pakala sama la
-        mi o seme? sina ken ala ken pana e sitelen? ken la, namako ilo li pakala e lipu ni. wile la <strong>sina ken
-        weka</strong> e namako ilo. ken la, ni li pona e pakala.
+        mi o seme? sina ken ala ken pana e sitelen? ken la, namako ilo li pakala e lipu ni. wile la {#bold}sina ken
+        weka{/bold} e namako ilo. ken la, ni li pona e pakala.
     hate: >
         sina wile toki jaki utala e ike tonsi tawa mi la, o ala.
         mi toki ala tawa jan ike.
         sina pali e toki ike sina kepeken tenpo lili, taso mi weka e toki sina e sina kepeken tenpo lili lili.
     language: >
         mi mute li tan ma mute li toki e toki mute. sina toki tawa mi mute la ken la toki sina li kama tawa jan pi toki
-        pona ala. ni la, mi wile e ni: o toki tawa mi mute kepeken <strong>toki Inli anu toki Posuka.</strong>
+        pona ala. ni la, mi wile e ni: o toki tawa mi mute kepeken {#bold}toki Inli anu toki Posuka.{/bold}
     team:
         name: 'kulupu pi nasin toki pi kule jan ale'
         nameShort: 'kulupu pi nasin toki'
@@ -126,7 +126,7 @@ contact:
                 - 'pali ante mute'
             allies: >
                 pali mute li wile e sona tonsi la jan tonsi o pali ni. pali ante mute li wile ala e ni la mi ken wile e jan pi tonsi ala.
-            how: 'sina wile kama lon kulupu la, o toki tawa mi kepeken nimi {mailto:contact@pronouns.page=contact@pronouns.page} o toki e ni:'
+            how: 'sina wile kama lon kulupu la, o toki tawa mi kepeken nimi {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link} o toki e ni:'
             application:
                 - 'sina seme?'
                 - 'lipu pronouns.page la lipu sina li lon seme?'
@@ -153,12 +153,12 @@ contact:
         version:
             header: 'o pali e lipu sama pi toki sin'
             description: >
-                sina wile pali e lipu ni kepeken toki sina la o tawa {https://en.pronouns.page/new-version=ni}. tenpo
-                open la {/o-toki-tawa-mi=o toki tawa mi}. ken la jan ante li pali sama.
+                sina wile pali e lipu ni kepeken toki sina la o tawa {#link to=|https://en.pronouns.page/new-version|}ni{/link}. tenpo
+                open la {#link to=|/o-toki-tawa-mi|}o toki tawa mi{/link}. ken la jan ante li pali sama.
         technical:
             header: 'o pana e toki ilo'
             description: >
-                pali ilo la pali wile li lon {https://gitlab.com/PronounsPage/PronounsPage/-/boards=lipu ni}. pali li lon
+                pali ilo la pali wile li lon {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}lipu ni{/link}. pali li lon
                 lipu "To Do" la jan ala li pali e ona la sina wile pali la o toki e wile o pali a! sina wile sona e ijo
                 la o toki.
             footer: 'o pali tawa ilo lipu'
@@ -180,15 +180,15 @@ user:
         help: 'sina ken pana e lon sina tawa ilo kepeken nasin tu. ken la o luka e nena pi ilo ante lon poka. ken la o pana e nimi sina pi ilo Email la ilo li pana e nanpa nasa tawa ni la o pana e nanpa sama tawa ilo.'
         placeholder: 'ilo Email la nimi sina (ilo ni la sina jo e nimi la ni kin li ken)'
         action: 'o lon'
-        emailSent: 'mi pana e nanpa nasa luka wan tawa sina <strong>%email%</strong>. o pana e nanpa lon ni. nanpa ni li ken e sina lon tenpo wan taso lon tenpo poka taso.'
+        emailSent: 'mi pana e nanpa nasa luka wan tawa sina {#bold}{$email}{/bold}. o pana e nanpa lon ni. nanpa ni li ken e sina lon tenpo wan taso lon tenpo poka taso.'
         userNotFound: 'sijelo ni li lon ala.'
         email:
-            subject: 'nanpa nasa sina li {{code}}'
+            subject: 'nanpa nasa sina li {#morpheme name=code/}'
             instruction: 'o pana e nanpa ni lon ilo la mi kama sona e sina:'
             extra: 'sina wile ala e nanpa ni la o weka e lipu ni. ale li pona.'
         why: >
-            sina kama lon ilo la sina ken pali e lipu sina ({/@example=sama lipu ni}).
-        passwordless: 'ilo li wile ala e ni: sina pali e nimi len open. {https://avris.it/blog/passwords-are-passé=o kama sona e nasin ante mi.}'
+            sina kama lon ilo la sina ken pali e lipu sina ({#link to=|/@example|}sama lipu ni{/link}).
+        passwordless: 'ilo li wile ala e ni: sina pali e nimi len open. {#link to=|https://avris.it/blog/passwords-are-passé|}o kama sona e nasin ante mi.{/link}'
         instancePlaceholder: 'nimi ilo ma'
         domainPlaceholder: 'nimi ilo'
         deprecated: 'ken pakala'
@@ -204,12 +204,12 @@ user:
         changeEmail:
             header: 'ilo Email la nimi sina'
             action: 'o ante e nimi pi ilo Email'
-    logout: 'o weka tan sijelo @%username%'
+    logout: 'o weka tan sijelo @{$username}'
     avatar:
         header: 'sitelen'
         change: 'o ante e sitelen'
         social: 'wile la sina ken pana e sitelen tan sijelo sina pi ma ante. o luka e ma wile lon anpa.'
-    deleteAccount: 'o moli e sijelo mi @%username%'
+    deleteAccount: 'o moli e sijelo mi @{$username}'
     socialConnection:
         header: 'nasin kama'
         list: 'sijelo sina pi ilo ante'
@@ -220,7 +220,7 @@ user:
         header: 'ilo ante sina (la mi ken sona e ni: sina sina a)'
         enable: 'o pana e ilo ante sina'
         disable: 'o pini e nasin awen'
-        disableConfirm: 'sina <strong>wile ala wile</strong> pini e nasin awen?'
+        disableConfirm: 'sina {#bold}wile ala wile{/bold} pini e nasin awen?'
         recovery:
             header: 'nanpa awen'
             save: >
@@ -258,12 +258,12 @@ profile:
         header: 'tenpo sina'
         placeholder: 'o pana e ma tenpo sina'
         info: >
-            sina pana tawa ni la lipu sina li toki e ni: <strong>ma sina la tenpo seme li lon</strong>.
+            sina pana tawa ni la lipu sina li toki e ni: {#bold}ma sina la tenpo seme li lon{/bold}.
             sina wile la lipu li toki e poka ma sina kin.
         detect: 'o sona tan ilo sina'
         publishArea: 'lipu la ma suli sina o lon sama ni:'
         publishLocation: 'lipu la poka sina o lon sama ni:'
-        time: 'mi la tenpo ni li %time% lon tenpo %weekday%'
+        time: 'mi la tenpo ni li {$time} lon tenpo {$weekday}'
         approximate: 'ni li ma poka suli taso'
         areas:
             Africa: 'ma Apika'
@@ -312,7 +312,7 @@ profile:
         custom: 'ni li pilin sin tan jan ni:'
     expendableList:
         show: '(o lukin)'
-        more: '… ijo ante %count% kin'
+        more: '… ijo ante {$count} kin'
     list: 'lipu nimi sina'
     init: 'o pali e lipu'
     show: 'o lukin'
@@ -344,16 +344,16 @@ profile:
             description: >
                 jan ni li pana e sina tawa kulupu ona.
                 sina pana e ona tawa kulupu sina la
-                sitelen pona [s:shield-check] li kama lon sina tu lon lipu kulupu pi sina tu.
+                sitelen pona {#icon name=|s:shield-check|/} li kama lon sina tu lon lipu kulupu pi sina tu.
         removeSelf:
             action: 'o weka e mi'
-            confirm: 'sina wile ala wile weka a e sina tan kulupu pi jan @%username%?'
+            confirm: 'sina wile ala wile weka a e sina tan kulupu pi jan @{$username}?'
         add: 'o pana e jan tawa kulupu sina'
     sensitive:
         header: 'len lipu'
         display: 'o lukin e lipu'
         info: >
-            ijo mute li ike ala tawa lipu {/lawa=Terms of Service} li ken ike tawa jan lukin,
+            ijo mute li ike ala tawa lipu {#link to=|/lawa|}Terms of Service{/link} li ken ike tawa jan lukin,
             li ken nasa tawa jan lili.
             ijo sama li lon lipu sina la o pona tawa jan lukin o toki e ken ike pi ijo ni tawa ona.
             toki li ken sama ni: "mi toki lili e telo nasa", "toki pi wile unpa li lon",
@@ -383,7 +383,7 @@ profile:
             - 'sitelen ==kule=='
             - 'sitelen ^sewi^'
             - 'sitelen ~anpa~'
-            - 'sitelen lili nasa o \_kule ala\_ la o kepeken palisa `\` pi tawa pini'
+            - 'sitelen lili nasa o \\_kule ala\\_ la o kepeken palisa `\\` pi tawa pini'
     calendar:
         header: 'lipu tenpo'
         info:
@@ -417,15 +417,15 @@ crud:
     filterLong: 'o alasa…'
     search: 'o alasa…'
     copyLink: 'o jo e nasin pi lipu ni'
-    download: 'o kama jo %name%'
+    download: 'o kama jo {$name}'
     alt: 'toki sitelen:'
 
 footer:
     license: >
-         lawa {/license=OQL} li lawa e {https://gitlab.com/PronounsPage/PronounsPage=mama ilo lipu} e toki lipu.
+         lawa {#link to=|/license|}OQL{/link} li lawa e {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}mama ilo lipu{/link} e toki lipu.
     using: >
-        lipu ni li kepeken sitelen kule {https://www.gradientmagic.com/=gradientmagic.com} li kepeken sitelen pilin
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}.
+        lipu ni li kepeken sitelen kule {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} li kepeken sitelen pilin
+        {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}.
     source: 'toki ilo'
     links: 'o toki tawa mi'
     legal: 'toki pi nasin lawa'
@@ -451,10 +451,10 @@ notFound:
 terms:
     header: 'lipu lawa'
     lastUpdate: 'lipu ni li kama ante lon tenpo'
-    consent: 'sina kama lon ilo la {/lawa=nasin lawa mi} li pona tawa sina.'
+    consent: 'sina kama lon ilo la {#link to=|/lawa|}nasin lawa mi{/link} li pona tawa sina.'
     # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
     translationDisclaimer: >
-        {https://en.pronouns.page/terms=lipu lawa lon} li toki Inli.
+        {#link to=|https://en.pronouns.page/terms|}lipu lawa lon{/link} li toki Inli.
         ona taso li lawa.
         lipu ni li lawa ala li pana e sona taso tan toki Inli.
     content:
@@ -466,7 +466,7 @@ terms:
         consent: >
             sina kepeken mi la sina kute e lawa ni li ken e ni:
             mi awen e toki sina e sona sina li kepeken ona.
-            mi ni la mi kute e {/privacy=lipu lawa pi jo sona}.
+            mi ni la mi kute e {#link to=|/privacy|}lipu lawa pi jo sona{/link}.
         accounts:
             header: 'sijelo ilo sina'
             age: >
@@ -505,7 +505,7 @@ terms:
             violations: >
                 toki sina li kute ala e lawa ma li ike tawa nasin kulupu jan la sina o toki ala e ni lon mi.
                 ike li ken sama ni:
-            violationsSeparator: '. '
+            violationsSeparator: '{{. }}'
             violationsEnd: ''
             violationsExamples:
                 totalitarian: 'o pona ala e lawa ma ni: lawa li anpa ale e jan li kute ala e ona'
@@ -590,15 +590,15 @@ privacy:
             tenpo kama li seme?
             mute jan li seme?
             mi wile sona e ni.
-            mi kepeken ilo <strong>Plausible</strong> tawa ni.
+            mi kepeken ilo {#bold}Plausible{/bold} tawa ni.
             ilo li kama jo e sona ni.
             sona ni li jo ala e nimi sina e nimi IP pi ilo sina.
-            {https://plausible.io/privacy=lipu lawa jo ona ni} li lawa e ilo ni.
+            {#link to=|https://plausible.io/privacy|}lipu lawa jo ona ni{/link} li lawa e ilo ni.
         turnstile: >
             mi wile ala e ni: ilo ike li utala e mi.
             mi wile weka e ilo ni.
-            mi kepeken ilo <strong>Cloudflare Turnstile</strong> tawa ni.
-            {https://www.cloudflare.com/privacypolicy=lipu lawa jo ona ni} li lawa e ilo ni.
+            mi kepeken ilo {#bold}Cloudflare Turnstile{/bold} tawa ni.
+            {#link to=|https://www.cloudflare.com/privacypolicy|}lipu lawa jo ona ni{/link} li lawa e ilo ni.
         gdpr: >
             ma Elopa la lawa jo GDPR li len pona.
             lawa ni li lawa e sona sina lon mi.
@@ -665,6 +665,6 @@ flags_alt:
 
 calendar:
     events:
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=tenpo pi olin pi jan mute}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}tenpo pi olin pi jan mute{/link}'
         aromantic_visibility_day: 'tenpo suno pi jan pi olin ala'
     start: 'open'

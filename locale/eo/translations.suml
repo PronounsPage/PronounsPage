@@ -11,19 +11,19 @@ home:
     about:
         - >
             Ni ĉiuj havas pronomojn. Ili estas tiuj vortoj, kiujn ni uzas anstataŭ uzi ies nomon ĉiufoje, kiam ni mencias
-            rin. Plej multaj homoj uzas la pronomojn «{/li=li}» kaj «{/ŝi=ŝi}», do oni ofte tuj konjektas ies genron laŭ
+            rin. Plej multaj homoj uzas la pronomojn «{#link to=|/li|}li{/link}» kaj «{#link to=|/ŝi|}ŝi{/link}», do oni ofte tuj konjektas ies genron laŭ
             ties aspekto. Sed fakte ne estas tiel simple…
         - >
-            Genro estas malsimpla. Iuj homoj <em>ne aspektas</em> kiel sia genro. Iuj preferas esti priparolataj
+            Genro estas malsimpla. Iuj homoj {#italics}ne aspektas{/italics} kiel sia genro. Iuj preferas esti priparolataj
             alimaniere ol tiel, kiel aliaj povus supozi. Por iuj homoj taŭgas nek la kategorio
-            {/terminologio?filter=uli%C4%89o=«uliĉo» (viro)} nek {/terminologio?filter=ulino=«ulino» (virino)}. Ili
+            {#link to=|/terminologio?filter=uli%C4%89o|}«uliĉo» (viro){/link} nek {#link to=|/terminologio?filter=ulino|}«ulino» (virino){/link}. Ili
             preferas aliajn formojn aŭ pli neŭtralan lingvon.
         - >
             Ĉi tiu ilo ebligas disvastigi ligilon al viaj pronomoj, kun ekzemplaj frazoj, por ke vi montru al homoj, kiel
             vi volas esti priparolata.
         - >
             Kial tio gravas? Pro simpla homa deco. Vi ne nomus Karolinon «Viktorino», nur ĉar vi pli ŝatas tiun nomon, aŭ
-            ĉar al vi ŝi <em>aspektas kiel Viktorino</em>, aŭ eĉ ŝi estus nomita Viktorino de ŝiaj gepatroj, tamen ŝi
+            ĉar al vi ŝi {#italics}aspektas kiel Viktorino{/italics}, aŭ eĉ ŝi estus nomita Viktorino de ŝiaj gepatroj, tamen ŝi
             tutege malamas la nomon kaj pli ŝatas esti Katrino. Kaj same estas pri pronomoj – se vi ne volas esti
             malĝentila al iu, bonvolu alparoli rin ĝuste. La sola malsamo estas, ke ni kutime scias oniajn nomojn, sed ne
             oniajn pronomojn. Ni prezentas nin per nomo, sed ne per pronomo. Ni ŝanĝu tion!
@@ -35,7 +35,7 @@ home:
         button: 'Montri la generilon'
         header2: 'Generi ligilon'
         base: 'Surbaze de'
-        alt: 'Vi povas ankaŭ enigi interŝanĝeblajn formojn en ĉiun kampo aparte, ekz. <code>li&ŝi</code> = «li» aŭ «ŝi».'
+        alt: 'Vi povas ankaŭ enigi interŝanĝeblajn formojn en ĉiun kampo aparte, ekz. {#code}li&ŝi{/code} = «li» aŭ «ŝi».'
         pronunciation: ~
         compressedAlternative: 'Uzi kompaktigitan format-alternativon'
     whatisit: 'Pri kio temas ĉiuj ĉi pronomoj?'
@@ -43,11 +43,11 @@ home:
         header: 'Niaj celoj'
         summary: 'Ni luktas por libereco, respekto kaj lingva inkluziveco.'
         freedom: >
-            <strong>Libereco</strong> – por ke oni povu uzi <u>por si</u> iujn ajn pronomojn, kiujn oni sentas plej bonaj
+            {#bold}Libereco{/bold} – por ke oni povu uzi {#underline}por si{/underline} iujn ajn pronomojn, kiujn oni sentas plej bonaj
             por si.
-        respect: '<strong>Respekto</strong> – por ke pronomoj de <u>aliaj personoj</u> estu respektataj.'
+        respect: '{#bold}Respekto{/bold} – por ke pronomoj de {#underline}aliaj personoj{/underline} estu respektataj.'
         inclusivity: >
-            <strong>Inkluziveco</strong> – por ke parolante pri nekonata persono aŭ grupo ni ne supozu onian genron kaj
+            {#bold}Inkluziveco{/bold} – por ke parolante pri nekonata persono aŭ grupo ni ne supozu onian genron kaj
             nenial ekskludu iun ajn.
     million: 'Ni festas atingon de 1 miliono de registritaj kontoj! Dankon al ĉiuj!'
 
@@ -71,7 +71,7 @@ pronouns:
         description: >
             Kvankam por multaj homoj estas tre grave, ke oni uzu specifajn pronomojn priparolante ilin, por aliaj homoj
             tute bonas ajnaj pronomoj – se estas klare, pri kiu oni parolas.
-        options: 'check out the options [share]{/=here}.'
+        options: 'check out the options {#icon name=share/}{#link to=|/|}here{/link}.'
     slashes:
         description: 'priskribo'
     others: 'Aliaj formoj'
@@ -84,10 +84,10 @@ pronouns:
         description: >
             Iuj homoj preferas uzi neniujn ajn pronomojn, sed anstataŭe esti priparolataj per nomo, inicialoj,
             pronom-evitado, pasivaj formoj kaj restrukturigitaj frazoj. Vidu (angle):
-            {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=Gvidilo
-            de lypomania},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nulpronomaj ĉe LGBTA
-            Wiki}
+            {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}Gvidilo
+            de lypomania{/link},
+            {#link to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nulpronomaj ĉe LGBTA
+            Wiki{/link}
     emoji:
         button: 'Generi ligilon kun emoĝio'
         base: 'Entajpi emoĝiojn (memoru elekti emoĝi-klavaron ĉe via aparato)'
@@ -123,8 +123,8 @@ sources:
         year: 'Eldonjaro (de la Esperanta versio)'
         fragments: 'Fragmentoj'
         fragmentsInfo: >
-            Vi povas marki rilatajn pronomojn kaj vorterojn per rektaj krampoj; ekz. «\[\[Ri]] estas mia frat\[\[ip]]o
-            kaj \[\[ria]] Esperanto estas tre bona!»
+            Vi povas marki rilatajn pronomojn kaj vorterojn per rektaj krampoj; ekz. «[[Ri]] estas mia frat[[ip]]o
+            kaj [[ria]] Esperanto estas tre bona!»
         comment: 'Komento'
         link: 'Ligilo al la enhavo'
         thanks: 'Dankon pro kontribui!'
@@ -160,7 +160,7 @@ nouns:
             -iĉ- kaj -ip-, kiujn nun uzas percipe parto de junuloj en la interreto, 3) vortojn kun la prefikso ge- (ekz.
             «gepatro»), kiu en tradicia Esperanto aplikeblas nur al multnombro kaj signifas «de ambaŭ genroj», tamen ĉi
             tie signifas «de iu ajn genro», kaj laste 4) alternativajn proponojn, kiel vortojn el la
-            {https://eo.wikipedia.org/wiki/J-sistemo=j-sistemo} (ekz. «pajtro»), kiu ne gajnis tiom da populareco kiel la
+            {#link to=|https://eo.wikipedia.org/wiki/J-sistemo|}j-sistemo{/link} (ekz. «pajtro»), kiu ne gajnis tiom da populareco kiel la
             supraj proponoj, tamen daŭre menciindas.
         - >
             En pasinteco vortoj priskribantaj homojn, kiel «aŭtoro» aŭ eĉ «esperantisto», estis defaŭlte iĉ-genraj
@@ -171,11 +171,11 @@ nouns:
             estu metitaj en la kolumno «iĉ-genra»). Stranga kazo estas la vorto «koramiko». Malgraŭ, ke nun oni uzas la
             vorton «amiko» kiel genre neŭtralan, «koramiko» ŝajnas daŭre funkcii kvazaŭ ĝi estus nomo de familiano, tial
             por nun «(?)» estas metita apud ties baza formo en la kolumno «neŭtrala». Laŭ PIV eĉ «amiko» en sia ĉefa
-            senso estas iĉ-genra ({https://vortaro.net/#amiko_kd=fonto}), sed tio ŝajnas esti nur ne-ĝisdatigita informo,
+            senso estas iĉ-genra ({#link to=|https://vortaro.net/#amiko_kd|}fonto{/link}), sed tio ŝajnas esti nur ne-ĝisdatigita informo,
             PMEG listigas la vorton inter genre (tie: sekse) neŭtralaj
-            ({https://bertilow.com/pmeg/gramatiko/o-vortoj/seksa_signifo.html=fonto}). Nek PIV nek PMEG pritraktas la
+            ({#link to=|https://bertilow.com/pmeg/gramatiko/o-vortoj/seksa_signifo.html|}fonto{/link}). Nek PIV nek PMEG pritraktas la
             vorton «koramiko». Laŭ la anglalingva Vikivortaro (Wiktionary) ĝi estas iĉ-genra
-            ({https://en.wiktionary.org/wiki/koramiko=fonto}).
+            ({#link to=|https://en.wiktionary.org/wiki/koramiko|}fonto{/link}).
 
     template:
         header: 'Uzi ŝablonon'
@@ -224,27 +224,27 @@ terminology:
     definition: 'Signifo'
     info:
         - >
-            En multaj lingvoj terminoj rilataj al {/terminologio?filter=glat=GLATIK+} ofte venas el la angla. En
-            Esperanto krom vortoj kiel {/terminologio?filter=gejo=gejo}, kiuj enkondukas novajn radikojn, estas ankaŭ
-            tiaj kiel {/terminologio?filter=samseksemo=samseksemo}, kiuj uzas ekzistantajn radikojn. Ĉi tiu glosaro
+            En multaj lingvoj terminoj rilataj al {#link to=|/terminologio?filter=glat|}GLATIK+{/link} ofte venas el la angla. En
+            Esperanto krom vortoj kiel {#link to=|/terminologio?filter=gejo|}gejo{/link}, kiuj enkondukas novajn radikojn, estas ankaŭ
+            tiaj kiel {#link to=|/terminologio?filter=samseksemo|}samseksemo{/link}, kiuj uzas ekzistantajn radikojn. Ĉi tiu glosaro
             prezentas terminojn, ties difinojn kaj ekvivalentojn en aliaj lingvoj.
         - >
             Memoru, ke pro sia naturo identecoj estas subjektivaj kaj flekseblaj. La komunumo kolektis ĉi tie la plej
             vaste akceptitajn difinojn de kviraj terminoj, sed la terminaro ne estu traktata kiel aŭtoritato pri la temo.
             La sola aŭtoritato pri onia identeco kaj vortoj plej taŭge ĝin eksplikantaj estas… oni mem.
         - >
-            Prezentataj ĉi tie esperantaj <strong>nomoj de orientiĝoj</strong>, kaj {/terminologio?filter=seksa
-            orientiĝo=seksaj} kaj {/terminologio?filter=romantika orientiĝo=romantikaj}, finiĝas per «-emo» (ekz.
-            {/terminologio?filter=neromantikemo=neromantikemo}). Ĉiam eblas el ili fari adjektivan formon («-ema», ekz.
+            Prezentataj ĉi tie esperantaj {#bold}nomoj de orientiĝoj{/bold}, kaj {#link to=|/terminologio?filter=seksa
+            orientiĝo|}seksaj{/link} kaj {#link to=|/terminologio?filter=romantika orientiĝo|}romantikaj{/link}, finiĝas per «-emo» (ekz.
+            {#link to=|/terminologio?filter=neromantikemo|}neromantikemo{/link}). Ĉiam eblas el ili fari adjektivan formon («-ema», ekz.
             neromantikema) aŭ uzi la finaĵon «-ulo» por nomi homon apartenantan al iu orientiĝo (ekz. neromantikemulo =
             neromantikema persono).
         - >
             Norma Esperanto ne distingas inter sekso kaj genro, ĝi uzas la vorton «sekso» por ambaŭ, eventuale klarigante
             la duan kiel «socia sekso» aŭ simile, dum «genro» signifas ne homan sed gramatikan genron (kaj alian
-            nerilatan biologian kategorion, vidu en {https://vortaro.net/#genro_kd=PIV}). Pro tio multe da homoj anstataŭ
-            «{/terminologio?filter=transgenreco=transgenrulo}» diras «transseksulo», kies angla ekvivalento havas
-            {/terminologio?filter=transgenreco=alian, polemikan signifon}. <strong>Tamen lastatempe ekuziĝis la nova
-            signifo de «genro»</strong> funkcianta same kiel la angla «gender» kaj ĝi estas uzata en ĉi tiu terminaro.
+            nerilatan biologian kategorion, vidu en {#link to=|https://vortaro.net/#genro_kd|}PIV{/link}). Pro tio multe da homoj anstataŭ
+            «{#link to=|/terminologio?filter=transgenreco|}transgenrulo{/link}» diras «transseksulo», kies angla ekvivalento havas
+            {#link to=|/terminologio?filter=transgenreco|}alian, polemikan signifon{/link}. {#bold}Tamen lastatempe ekuziĝis la nova
+            signifo de «genro»{/bold} funkcianta same kiel la angla «gender» kaj ĝi estas uzata en ĉi tiu terminaro.
 faq:
     header: 'Oftaj demandoj'
     headerLong: 'Oftaj demandoj'
@@ -257,10 +257,10 @@ faq:
                     biologia vidpunkto oni distingas kromosoman sekson, genetikan sekson, hormonan sekson, fenotipan
                     sekson… Tiuj ne necese estas kongruaj kun unu la alia; ili ne devas esti duumecaj. Kaj kiam temas pri
                     la kultura flanko, «genro» estas socia konstruaĵo. Depende de tempo kaj loko, esti
-                    «{/terminologio?filter=ulino=ulino}» aŭ «{/terminologio?filter=uliĉo=uliĉo}» eble havas tute
+                    «{#link to=|/terminologio?filter=ulino|}ulino{/link}» aŭ «{#link to=|/terminologio?filter=uliĉo|}uliĉo{/link}» eble havas tute
                     malsamajn rajtojn, devojn, normojn… En Eŭropo, viroj iam portis kalkanumojn kaj ŝtrumpojn; la
                     indiĝenoj de Nordameriko rekonis trian genron dum jarcentoj
-                    ({https://eo.wikipedia.org/wiki/Duspiritulo=duspirituloj}), ktp. ktp.
+                    ({#link to=|https://eo.wikipedia.org/wiki/Duspiritulo|}duspirituloj{/link}), ktp. ktp.
                 - >
                     Neduumeco estas vasta termino, kiu priskribas la identecojn de homoj, kiuj ne konformas al la
                     distingo inter ulino kaj uliĉo. Tio ekzemple inkluzivas homojn, kiuj estas sengenraj, genrofluaj,
@@ -275,8 +275,8 @@ faq:
                 - >
                     Ĉar adresi homojn laŭ ties preferoj estas la bazo de sociaj rilatoj. Oni ne nomas Karolinon «Lidja»
                     kaj oni adresas gravulon aŭ sian superulon «sinjor(iĉ)o» aŭ «sinjorino», se tiu tiel volas, ktp. Kaj
-                    estas homoj, kiuj ne volas esti nomataj nek «{/li=li}» nek «{/ŝi=ŝi}». Se vi ne akceptas tion, tio
-                    igas <em>vin</em> malĝentila.
+                    estas homoj, kiuj ne volas esti nomataj nek «{#link to=|/li|}li{/link}» nek «{#link to=|/ŝi|}ŝi{/link}». Se vi ne akceptas tion, tio
+                    igas {#italics}vin{/italics} malĝentila.
                 - 'Oni simple devas alkutimiĝi al la «strangaj pronomoj».'
         how-to-know:
             question: 'Kiel mi eksciu, kiel paroli pri iu?'
@@ -290,10 +290,10 @@ faq:
                     Anstataŭe vi povas simple demandi: «kiuj estas viaj pronomoj?»)
                 - >
                     Gravas ankaŭ normaligi simple tion, ke oni diru siajn pronomojn dum sinprezentoado. «Saluton, mi
-                    nomiĝas Miĉjo, mia pronomo estas «{li}». Tio ne estas malfacila – tamen tre grava al transgenruloj
+                    nomiĝas Miĉjo, mia pronomo estas «{#morpheme name=li/}». Tio ne estas malfacila – tamen tre grava al transgenruloj
                     kaj neduumuloj! Kaj tio eĉ pli facilas interrete: simple metu viaj(n) pronomo(j)n (aŭ ligilon al
                     ekzemploj ĉe nia retejo) en priskribon de via socireteja konto. En Esperanto sufiĉas nur la
-                    nominativa formo, ekzemple «{ri}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin,
+                    nominativa formo, ekzemple «{#morpheme name=ri/}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin,
                     ria, rian, riaj, riajn).
                 - >
                     Memoru ke iuj homoj povas uzi malsamajn nomon kaj pronomojn depende de situacio. Zorgu pri tio, ke ne
@@ -301,7 +301,7 @@ faq:
                     vivi laŭ ĝi en sia amika rondo. Eblas demandi ekzemple «kiel mi priparolu vin antaŭ via ĉefo?» por
                     eviti malagrablan situacion.
                 - >
-                    Iuj homoj havas unu pronomon kaj aliaj havas pli, ekzemple «{li&ŝi=li/ŝi}» aŭ {ri&li&ĝi=ri/li/ĝi}.
+                    Iuj homoj havas unu pronomon kaj aliaj havas pli, ekzemple «{#link to=|li&ŝi|}li/ŝi{/link}» aŭ {#link to=|ri&li&ĝi|}ri/li/ĝi{/link}.
                     Tio signifas, ke ili ŝatas ĉiujn el tiuj pronomoj. Kutime la unua estas la plej preferata.
         who-uses-it:
             question: 'Ĉu iu ajn uzas tion?'
@@ -314,54 +314,54 @@ faq:
             answer:
                 - >
                     Lingvoj estas iloj uzataj de homoj por komuniki. Kiam la homa socio kaj la mondo ŝanĝiĝas, oni
-                    alĝustigas la lingvon al novaj bezonoj. <strong>Parolantoj estas la vera aŭtoritato</strong> pri
+                    alĝustigas la lingvon al novaj bezonoj. {#bold}Parolantoj estas la vera aŭtoritato{/bold} pri
                     lingvouzo.
                 - >
                     Esperanto tamen estas en unika situacio, ĉar ĝi estas planlingvo, kiu iĝis vivanta lingvo. Tradicie
                     en la esperanta movado kiel norma estas konsiderata la lingvo priskribita en la
-                    {https://eo.wikipedia.org/wiki/Fundamento_de_Esperanto=Fundamento de Esperanto} kaj la lingvo uzata
-                    de aŭtoroj kaj tradukistoj, kiun oni nun povas kontroli per la {https://tekstaro.com/=Tkestaro de
-                    Esperanto}. Aŭtoritataj aŭ almenaŭ atentindaj laŭ multaj estas rezolucioj de la
-                    {https://www.akademio-de-esperanto.org/=Akademio de Esperanto} (AdE, aŭ simple «la Akademio») kaj
-                    enhavoj de la {https://bertilow.com/pmeg/=Plena Manlibro de Esperanta Gramatiko} (PMEG, ofte nomata
-                    «Pomego») kaj de la {https://vortaro.net/=Plena Ilustrita Vortaro} (PIV). Tiuj tri devas tamen
+                    {#link to=|https://eo.wikipedia.org/wiki/Fundamento_de_Esperanto|}Fundamento de Esperanto{/link} kaj la lingvo uzata
+                    de aŭtoroj kaj tradukistoj, kiun oni nun povas kontroli per la {#link to=|https://tekstaro.com/|}Tkestaro de
+                    Esperanto{/link}. Aŭtoritataj aŭ almenaŭ atentindaj laŭ multaj estas rezolucioj de la
+                    {#link to=|https://www.akademio-de-esperanto.org/|}Akademio de Esperanto{/link} (AdE, aŭ simple «la Akademio») kaj
+                    enhavoj de la {#link to=|https://bertilow.com/pmeg/|}Plena Manlibro de Esperanta Gramatiko{/link} (PMEG, ofte nomata
+                    «Pomego») kaj de la {#link to=|https://vortaro.net/|}Plena Ilustrita Vortaro{/link} (PIV). Tiuj tri devas tamen
                     balanci inter prezervo de la lingvo kaj priskribo de la fakta uzo, kiu ŝanĝiĝas dum tempo. Ĉu iuj el
                     tiuj aŭtoritatoj diras ion pri la neoficialaj pronomoj kaj formoj prezentataj en ĉi tiu retejo?
                 - >
                     La 15-an de Marto 2021 AdE publikigis la jenan oficialan informon: «La Akademio de Esperanto
                     deklaras, ke ĝi nun ne alprenas starpunkton pri la uzindeco de ne-oficialaj seks-neŭtralaj pronomoj
                     (kiel ekzemple ri aŭ ŝli), kaj decidis ne okupiĝi pri tiu temo dum almenaŭ dek jaroj».
-                    {https://www.akademio-de-esperanto.org/oficialaj_informoj/oficialaj_informoj_34_2021.html?&dosiero=oficialaj_informoj/oficialaj_informoj_33_2021.html=Fonto}.
+                    {#link to=|https://www.akademio-de-esperanto.org/oficialaj_informoj/oficialaj_informoj_34_2021.html?&dosiero=oficialaj_informoj/oficialaj_informoj_33_2021.html|}Fonto{/link}.
                 - >
                     Unue, PMEG malrekomendis uzadon de «ri», sed post Aprilo 2019 ĝi simple objektive prezentas ĝin en la
-                    {https://bertilow.com/pmeg/gramatiko/pronomoj/tria.html=sekcio pri triapersonaj pronomoj}. Simile,
+                    {#link to=|https://bertilow.com/pmeg/gramatiko/pronomoj/tria.html|}sekcio pri triapersonaj pronomoj{/link}. Simile,
                     PMEG prezentas la neoficialajn afiksojn -iĉ-
-                    ({https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/ich.html=IĈ°}), -ip-
-                    ({https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/ip.html=IP°}), ~pjo kaj ~jo
-                    ({https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/j.htm=J° kaj PJ°}) en la sekcio
-                    «{https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/index.html=Neoficialaj
-                    sufiksoj}», kaj priparolas la modernan ekuzon de la prefikso ge- por ununombro celante «de iu ajn
+                    ({#link to=|https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/ich.html|}IĈ°{/link}), -ip-
+                    ({#link to=|https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/ip.html|}IP°{/link}), ~pjo kaj ~jo
+                    ({#link to=|https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/j.htm|}J° kaj PJ°{/link}) en la sekcio
+                    «{#link to=|https://bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/index.html|}Neoficialaj
+                    sufiksoj{/link}», kaj priparolas la modernan ekuzon de la prefikso ge- por ununombro celante «de iu ajn
                     genro» antstataŭ «de ambaŭ genroj»
-                    ({https://bertilow.com/pmeg/vortfarado/afiksoj/prefiksoj/ge.html=GE}).
+                    ({#link to=|https://bertilow.com/pmeg/vortfarado/afiksoj/prefiksoj/ge.html|}GE{/link}).
                 - 'En estonteco ĉi tie espereble troviĝos pli da informoj, percipe pri PIV, aperos ties nova eldono.'
         bio:
             question: 'Kial mi metu miajn pronomojn en priskribojn de miaj sociretejaj profiloj?'
             answer:
                 - >
-                    Se vi estas cisgenra (= ne transgenra) kaj uzas “{/li=li}” aŭ “{/ŝi=ŝi}”, vi eble pensas, ke via
-                    genro estas <em>evindenta</em>. Kaj tio ja povas esti vero, se via tradicie por-ina aŭ por-iĉa nomo
+                    Se vi estas cisgenra (= ne transgenra) kaj uzas “{#link to=|/li|}li{/link}” aŭ “{#link to=|/ŝi|}ŝi{/link}”, vi eble pensas, ke via
+                    genro estas {#italics}evindenta{/italics}. Kaj tio ja povas esti vero, se via tradicie por-ina aŭ por-iĉa nomo
                     estas menciita en la profilo aŭ se via vizaĝo estas en la profilbildo. Tamen ofte ne estas tiel kaj
                     estas malfacile diveni, kiel oni volas esti nomata.
                 - >
-                    Tamen temas pri io pli: via genro povas ŝajni <em>evindenta</em>, sed estas homoj kies genroj ne
+                    Tamen temas pri io pli: via genro povas ŝajni {#italics}evindenta{/italics}, sed estas homoj kies genroj ne
                     estas evidentaj. Ili volas esti ĝuste priparolataj malgraŭ tio, ĉu laŭ aliuloj ili aspektas kiel sia
                     genro aŭ ne kaj malgraŭ tio, ĉu ili havis (aŭ eĉ volas havi) genran transiron. Plej multaj neduumuloj
-                    ne <em>daspektas neduumece</em>”, ni ne devigu iun ajn esti androgina.
+                    ne {#italics}daspektas neduumece{/italics}”, ni ne devigu iun ajn esti androgina.
                 - >
                     Kunhavigado de pronomoj estas tre grava al transuloj. Bedaŭrinde, tio tre distingas nin de aliaj
                     uzantoj. Tial ni treege aprezus, se cisuloj komencus fari la samon. Tiel ni sentus pli sekuraj kaj
-                    bonvenaj. {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=Legu pri pli da
-                    kialoj (angle kaj pole).}
+                    bonvenaj. {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}Legu pri pli da
+                    kialoj (angle kaj pole).{/link}
         change:
             question: 'Ĉu mi povas ŝanĝi miajn pronomojn?'
             answer:
@@ -370,11 +370,11 @@ faq:
                     se iu malkovras parton de sia identeco, komencas malŝati sian nomon, trovas etikedon, kiu bone
                     priskribas rin ktp.?
         get-used-to:
-            question: 'Ĉu estas strange, ke mi ne povas alkutimiĝi al <u>miaj propraj</u> novaj pronomoj?'
+            question: 'Ĉu estas strange, ke mi ne povas alkutimiĝi al {#underline}miaj propraj{/underline} novaj pronomoj?'
             answer:
                 - >
                     Tute ne! Post multaj jaroj de uzado de pronomoj kongruantaj kun onia
-                    {https://pronomejo.net/terminologio?filter=agab=ĉe-naske atribuita genro} oni povas mem forgesi dum
+                    {#link to=|https://pronomejo.net/terminologio?filter=agab|}ĉe-naske atribuita genro{/link} oni povas mem forgesi dum
                     la ŝanĝo.
                 - >
                     Pronomoj ≠ genro. Via genro ne ŝanĝiĝos draste nur ĉar iu nomis vin «ri». Ne zorgu. Eksperimentu.
@@ -383,7 +383,7 @@ faq:
             question: 'Kial mi ne diru «preferataj pronomoj»?'
             answer:
                 - >
-                    Ĉar tio sugestas, ke ies pronomoj estas nur ties kaprico. Se iu nur <em>preferas</em> esti nomata
+                    Ĉar tio sugestas, ke ies pronomoj estas nur ties kaprico. Se iu nur {#italics}preferas{/italics} esti nomata
                     «ŝi», tiu ne vere malbonsentus, se mi nomus lin «li», ĉu ne?
                 - >
                     Ne! Ili estas niaj pronomoj kaj ne «perefataj pronomoj» same kiel niaj nomoj ne estas nur «preferataj
@@ -393,7 +393,7 @@ faq:
             answer:
                 - >
                     Ĉar genro ≠ pronomoj. Pronomoj estas nur gramatika afero. Neduumuloj povas uzi duumajn pronomojn, iuj
-                    lesboj uzas {/li=«li»} pro kulturaj kialoj ktp.
+                    lesboj uzas {#link to=|/li|}«li»{/link} pro kulturaj kialoj ktp.
                 - 'Diru simple «pronomoj» aŭ «personaj pronomoj»'
         flags:
             question: 'Ĉu vi povus aldoni ĉi tiun flagon? Ĉu vi povus forigi tiun flagon?'
@@ -423,12 +423,12 @@ faq:
             question: 'Miaj pronomoj ne estas enlistigitaj / profila redaktilo ne akceptas miajn pronomojn'
             answer:
                 - >
-                    En la sekcio {https://pronomejo.net/pronomoj=Pronomoj} kaj en la redaktilo de karto troviĝas
+                    En la sekcio {#link to=|https://pronomejo.net/pronomoj|}Pronomoj{/link} kaj en la redaktilo de karto troviĝas
                     generilo, kiun vi povas uzi por krei ligilon al ajna aro de pronomoj.
                 - >
                     Vi povas ankaŭ simple listigi ĉiujn ses formojn uzante oblikvajn strekojn, ekz.
-                    {/hi/hin/hia/hian/hiaj/hiajn=hi/hin/hia/hian/hiaj/hiajn}. Memoru, ke necesas por tio <strong>ĉiuj ses
-                    formoj</strong>. Sen ili la retejo tute ne komprenos, kion vi celas.
+                    {#link to=|/hi/hin/hia/hian/hiaj/hiajn|}hi/hin/hia/hian/hiaj/hiajn{/link}. Memoru, ke necesas por tio {#bold}ĉiuj ses
+                    formoj{/bold}. Sen ili la retejo tute ne komprenos, kion vi celas.
 links:
     header: 'Ligiloj'
     headerLong: 'Pliaj ligiloj'
@@ -470,7 +470,7 @@ contact:
         blog: 'Blogo'
     language: >
         Ni estas internacia teamo – tiuj, kiuj legos vian mesaĝon, ne nepre estas tiuj, kiuj kreis ĉi tiun lingvoversion.
-        Do, se eblas, ni estus dankemaj, se vi kontaktus nin en <strong>la angla aŭ la pola</strong>.
+        Do, se eblas, ni estus dankemaj, se vi kontaktus nin en {#bold}la angla aŭ la pola{/bold}.
     contribute:
         header: 'Kontribuu'
         intro: >
@@ -489,12 +489,12 @@ contact:
         version:
             header: 'Kreu novan lingvan version'
             description: >
-                Jen {https://en.pronouns.page/new-version=gvidilo por krei novan lingvoversion}. Antaŭ ol vi komencos,
-                {/kontakto=kontaktu nin} por kontroli, ĉu iu jam laboras pri ĝi.
+                Jen {#link to=|https://en.pronouns.page/new-version|}gvidilo por krei novan lingvoversion{/link}. Antaŭ ol vi komencos,
+                {#link to=|/kontakto|}kontaktu nin{/link} por kontroli, ĉu iu jam laboras pri ĝi.
         technical:
             header: 'Sendu tirpeton'
             description: >
-                Ni mastrumas teknikajn taskojn per {https://gitlab.com/PronounsPage/PronounsPage/-/boards=ĉi tiu tabulo}.
+                Ni mastrumas teknikajn taskojn per {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ĉi tiu tabulo{/link}.
                 Simple elektu farendan taskon el la kolumno «To Do» kaj komencu prilabori ĝin. Se vi havas dubojn,
                 demandu.
             footer: 'Teknikaj taskoj'
@@ -519,23 +519,23 @@ user:
         domainPlaceholder: 'Domajno'
         action: 'Ensaluti'
         emailSent: >
-            Ni sendis al vi <strong>%email%</strong> retpoŝtmesaĝon kun 6-cifera kodo. Enigu ĝin ĉi tien. La kodo estas
+            Ni sendis al vi {#bold}{$email}{/bold} retpoŝtmesaĝon kun 6-cifera kodo. Enigu ĝin ĉi tien. La kodo estas
             uzebla nur unu fojon kaj validas dum 15 minutoj.
         userNotFound: 'Konto ne trovita.'
         email:
-            subject: 'Via kodo por ensaluti estas {{code}}'
+            subject: 'Via kodo por ensaluti estas {#morpheme name=code/}'
             instruction: 'Por konfirmi vian retpoŝtadreson, enigu jenan unufojan kodon ĉe la retejo:'
             extra: 'Se vi ne petis ĉi tiun kodon, simple ignoru ĉi tiun mesaĝon.'
-        why: 'Registriĝinte vi povos prizorgi viajn kartojn ({/@example=similajn al ĉi tiu}).'
+        why: 'Registriĝinte vi povos prizorgi viajn kartojn ({#link to=|/@example|}similajn al ĉi tiu{/link}).'
         passwordless: >
-            La retejo konservas neniujn pasvortojn. {https://avris.it/blog/passwords-are-passé=Pli da informoj.}
+            La retejo konservas neniujn pasvortojn. {#link to=|https://avris.it/blog/passwords-are-passé|}Pli da informoj.{/link}
         deprecated: 'Evitinda'
         broken: 'Aj ve, kara! Rompite 😢'
         instancePlaceholder: 'Apero'
         oauthError: 'Dum aŭtentigado okazis eraro… Bonvolu reprovi aŭ uzi alian metodon de aŭtentigo.'
         depreciationNotice: >
-            Ĉi tio ne estas fidinda provizanto de aŭtentigo. <a href="%link%" target="_blank" rel="noopener">Alklaku ĉi
-            tien por legi pli</a>. Ni tre rekomendas certigi, ke vi povas uzi alian metodon de aŭtentigo.
+            Ĉi tio ne estas fidinda provizanto de aŭtentigo. {#link to=$link}Alklaku ĉi
+            tien por legi pli{/link}. Ni tre rekomendas certigi, ke vi povas uzi alian metodon de aŭtentigo.
         brokenNotice: >
             Ni havas teknikajn problemojn pri la metodo de aŭtentigo… Se ĝi ne funkcias por vi, bonvolu ensaluti per via
             retpoŝtadreso (aŭ alia metodo).
@@ -550,14 +550,14 @@ user:
             taken: 'La uzantnomo jam estas uzata.'
             nonascii: >
                 Averto: se vi elektos uzantonomon enhavantan ne-askiajn signojn, memoru, ke en kelkaj kuntekstoj la
-                ligilo al via profilo estos kodita per malpli agrabla signoĉeno: «@%encoded%».
+                ligilo al via profilo estos kodita per malpli agrabla signoĉeno: «@{$encoded}».
         changeEmail:
             header: 'Retpoŝtadreso'
             action: 'Ŝanĝi' # TODO more explicitly "Change email"
             invalid: 'Nevalida retpoŝtadreso.'
             taken: 'La retpoŝtadreso jam estas uzata.'
             confirm: 'Konfirmu vian retpoŝtadreson'
-    logout: 'Elsaluti @%username%'
+    logout: 'Elsaluti @{$username}'
     logoutAll: 'Elsaluti el ĉiuj kontoj.'
     avatar:
         header: 'Profilbildo'
@@ -565,7 +565,7 @@ user:
         failed: 'Por ripari la mankon de profilbildo, bonvolu rekonekti al viaj sociaj retejoj.'
         social: >
             Vi povas ankaŭ kopii profilbildon el via konektita socireteja konto – simple alklaku ĝin en la listo sube.
-    deleteAccount: 'Forigi la konton @%username%'
+    deleteAccount: 'Forigi la konton @{$username}'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
     socialConnection:
         header: 'Ensalutmetodoj'
@@ -574,12 +574,12 @@ user:
         refresh: 'Aktualigi'
         disconnect: 'Malkonekti'
         disconnectConfirm: >
-            Ĉu vi certas, ke vi volas forigi ĉi tiun konekton? (Vi ĉiam povos ensaluti per retpoŝtadreso %email%)
+            Ĉu vi certas, ke vi volas forigi ĉi tiun konekton? (Vi ĉiam povos ensaluti per retpoŝtadreso {$email})
     mfa:
         header: 'Plurpaŝa aŭtentigo'
         init: >
             Skanu ĉi tiun rapidrespondan kodon (aŭ enigu la suban tekstan kodon) en via aplikaĵo por aŭtentigo per
-            unufojaj tempo-bazitaj pasvortoj (TOTP-apliakaĵo, ekz. {https://authy.com/=Authy}) kaj poste enigu ĉi tien la
+            unufojaj tempo-bazitaj pasvortoj (TOTP-apliakaĵo, ekz. {#link to=|https://authy.com/|}Authy{/link}) kaj poste enigu ĉi tien la
             unuan generotan ĵetonon.
 
         enable: 'Ebligi PlAŭ-on'
@@ -619,7 +619,7 @@ profile:
     description: 'Priskribo'
     names: 'Nomoj'
     namesInfo: >
-        Vi povas enigi viajn <strong>nomojn</strong> aŭ <strong>inicialojn</strong> kaj aldodoni ties elparolojn per la
+        Vi povas enigi viajn {#bold}nomojn{/bold} aŭ {#bold}inicialojn{/bold} kaj aldodoni ties elparolojn per la
         universale uzata IFA (Internacia Fonetika Alfabeto). Se la voĉsintezilo ne taŭgas, elektu alian el la listo aŭ
         tute malŝaltu ĝin. La listo ne inkluzivas esperantan sintezilon.
     pronunciation:
@@ -638,7 +638,7 @@ profile:
         detect: 'Detekti'
         publishArea: 'Publikigi la kontinenton en via karto'
         publishLocation: 'Publikigi la areon en via karto'
-        time: 'En mia horzono estas %time%, %weekday%'
+        time: 'En mia horzono estas {$time}, {$weekday}'
         approximate: 'Proksimuma loko'
         areas:
             Africa: 'Afriko'
@@ -652,7 +652,7 @@ profile:
             Indian: 'Hindoceano'
             Pacific: 'Pacifiko'
         info: >
-            Se vi plenigos ĉi tiun kampon, via karto montros <strong>la tempon en via loĝloko</strong>. Vi povas, sed ne
+            Se vi plenigos ĉi tiun kampon, via karto montros {#bold}la tempon en via loĝloko{/bold}. Vi povas, sed ne
             devas, decidi montri ankaŭ vian proksimuman lokon.
     flags: 'Flagoj'
     flagsInfo: 'Ŝovu kaj demetu viajn fierflagojn en ĉi tiun kadron.'
@@ -673,8 +673,8 @@ profile:
         header: 'Aprobitaj ligiloj'
         info: >
             Ligiloj metitaj ĉe profiloj estos markitaj per ŝildeto, se ili estas konfirmitaj per ensalutado per taŭga
-            aŭtentiga metodo, aŭ per la etikego <code>rel="me"</code> direktiganta al la karto. Ankaŭ niaj ligiloj
-            inkluzivas la tagon <code>rel="me"</code>, do ankaŭ aliaj retejoj povas konfirmi vian karton ĉe sia flanko.
+            aŭtentiga metodo, aŭ per la etikego {#code}rel="me"{/code} direktiganta al la karto. Ankaŭ niaj ligiloj
+            inkluzivas la tagon {#code}rel="me"{/code}, do ankaŭ aliaj retejoj povas konfirmi vian karton ĉe sia flanko.
     column: 'Kolumno'
     opinions:
         header: 'Klarigo/opinisignoj'
@@ -707,7 +707,7 @@ profile:
         custom: 'propra, kreita de la uzanto:'
     expendableList:
         show: '(montri pli)'
-        more: '… kaj %count% pliaj elementoj'
+        more: '… kaj {$count} pliaj elementoj'
     header: 'Kartoj'
     list: 'Viaj kartoj'
     init: 'Krei karton'
@@ -732,7 +732,7 @@ profile:
         description: 'Nur vi povas vidi ĉi tiun sekcion'
     language:
         header: 'Lingvo'
-        description: '@%username% havas kartojn ankaŭ en jenaj lingvoj'
+        description: '@{$username} havas kartojn ankaŭ en jenaj lingvoj'
     circles:
         header: 'Mia ĉirkaŭularo'
         relationship: 'Rilato (ekz. «amato», «plej bona amiko»)'
@@ -741,30 +741,30 @@ profile:
             header: 'Via ĉirkaŭularo mencias je'
             description: >
                 Jen la listo de uzantoj aldonintaj vin al sia ĉirkaŭularo. Se vi aldonos ilin reciproke, aprobsigneto
-                [s:shield-check] aperos en ambaŭ viaj kartoj.
+                {#icon name=|s:shield-check|/} aperos en ambaŭ viaj kartoj.
         validation:
             userNotFound: 'Ne ekzistas tia uzanto'
             required: 'La kampo «Rilato» estas deviga'
         removeSelf:
             action: 'Forigi vin'
-            confirm: 'Ĉu vi certas, ke vi volas forigi vin el la rondo de @%username%?'
+            confirm: 'Ĉu vi certas, ke vi volas forigi vin el la rondo de @{$username}?'
         add: 'Aldoni uzantojn al via ĉirkaŭularo'
         info: >
-            En la ĉi-suba tabulo vi povas listigi <strong>homojn plej proksimajn al vi</strong> kaj informo, kiel vi
-            nomas ilin (ekz. geedzo, edzino, edziĉo). Pronomejo ne estas sociretejo, do <strong>tio ne estas listo de
-            amikoj/sekvantoj</strong>, tial kvanto de kampoj estas limigita. Memoru, ke <strong>oni povas vidi</strong>,
+            En la ĉi-suba tabulo vi povas listigi {#bold}homojn plej proksimajn al vi{/bold} kaj informo, kiel vi
+            nomas ilin (ekz. geedzo, edzino, edziĉo). Pronomejo ne estas sociretejo, do {#bold}tio ne estas listo de
+            amikoj/sekvantoj{/bold}, tial kvanto de kampoj estas limigita. Memoru, ke {#bold}oni povas vidi{/bold},
             ke vi enlistigis onin. Se vi enskribos ion negativan pri iu, ri povos raporti vin pro ĉikanado. Se konekto en
-            via ĉirkaŭularo estas reciproka, ĝi estos markita per la signo [s:shield-check].
+            via ĉirkaŭularo estas reciproka, ĝi estos markita per la signo {#icon name=|s:shield-check|/}.
     blocks:
         header: 'Baritaj uzantoj'
         action: 'Bari ĉi tiun uzanton'
         unblock:
             action: 'Malbloki ĉi tiun personon'
             confirm: >
-                Ĉu vi certas, ke vi volas malbloki la uzanton @%username%? Vi povos vidi viajn kartojn kaj aldoni unu la
+                Ĉu vi certas, ke vi volas malbloki la uzanton @{$username}? Vi povos vidi viajn kartojn kaj aldoni unu la
                 alian al viaj ĉirkaŭularoj.
         confirm: >
-            Ĉu vi certas, ke vi volas bloki la uzanton @%username%? Vi ne povos vidi viajn kartojn nek aldoni unu la
+            Ĉu vi certas, ke vi volas bloki la uzanton @{$username}? Vi ne povos vidi viajn kartojn nek aldoni unu la
             alian al viaj ĉirkaŭularoj. Vi povos malbari rin ĉe via konto-paĝo.
         empty: 'Vi havas neniujn blokitajn kontojn.'
         instruction: 'Vi povas bloki onin vizitante ties profilon.'
@@ -776,7 +776,7 @@ profile:
             subject: 'Averto pri enhavo estas metita sur vian profilon'
         display: 'Antaŭeniri al la karto'
         info: >
-            Iuj enhavoj povas esti permesataj laŭ niaj {/uzkondiĉoj=Uzkondiĉoj}, tamen ne estas taŭgaj por
+            Iuj enhavoj povas esti permesataj laŭ niaj {#link to=|/uzkondiĉoj|}Uzkondiĉoj{/link}, tamen ne estas taŭgaj por
             neplenkreskuloj, povas kaŭzi fortajn emociojn inter homoj kun traŭmoj ktp. Bonvolu respekti homojn
             vizitantajn vian karton kaj antaŭaverti ilin. Averto povas esti ekzemple «mencio de alkoholo», «aludoj al
             seksumo», «mencio de kvirfobia situacio»…
@@ -809,7 +809,7 @@ profile:
             - 'jen ==markita== teksto'
             - 'jen ^supra indico^'
             - 'jen ~suba indico~'
-            - 'uzu malsuprenstrekojn por \_nuligi\_ ĉi tiun marklingvon'
+            - 'uzu malsuprenstrekojn por \\_nuligi\\_ ĉi tiun marklingvon'
     calendar:
         header: 'Kalendaro'
         info:
@@ -854,11 +854,11 @@ profile:
         generating: 'Generado progresas… tio povas daŭri kelkajn minutojn.'
     empty: 'Ĉi tiu persono ankoraŭ ne kreis ajnan karton.'
     pronounsInfo: >
-        Vi povas enigi <strong>pronomon</strong> (ekz. «ri» aŭ «ŝi») aŭ <strong>ligilon</strong> (ekz.
+        Vi povas enigi {#bold}pronomon{/bold} (ekz. «ri» aŭ «ŝi») aŭ {#bold}ligilon{/bold} (ekz.
         https://pronomejo.net/li). Se vi volas aldoni vian propran pronomon, kiu ne troviĝas ĉe la retejo, vi devas enigi
-        <strong>ĉiujn 6</strong> ties formojn dividitajn per oblikvaj strekoj (ekz. «hi/hin/hia/hian/hiaj/hiajn» aŭ
+        {#bold}ĉiujn 6{/bold} ties formojn dividitajn per oblikvaj strekoj (ekz. «hi/hin/hia/hian/hiaj/hiajn» aŭ
         «tiu/tiun/ties/ties/ties/ties»). Danke al tio via pronomo ĝuste montriĝos en ekzemplaj frazoj kreitaj per
-        {/pronomoj#generator=la generilo}.
+        {#link to=|/pronomoj#generator|}la generilo{/link}.
     banner: >
         Vi povas uzi ĉi tiun retejon por krei personan multlingvan karton kun viaj nomoj, pronomoj, identeco, fierflagoj
         ktp. Vi povos ligi al la karto en viaj sociretejaj priskriboj aŭ en piedlionioj de viaj retpoŝtmesaĝoj. Jen
@@ -880,11 +880,11 @@ crud:
     all: 'Ĉio'
     author: 'Aldonita de'
     saved: 'Ŝanĝoj sukcese konserviĝis!'
-    loginRequired: '{/konto=Ensalutu} por sendi enigaĵon'
-    download: 'Elŝuti %name%'
+    loginRequired: '{#link to=|/konto|}Ensalutu{/link} por sendi enigaĵon'
+    download: 'Elŝuti {$name}'
     loadAll: 'Ŝargi ĉion…'
     validation:
-        listMaxLength: 'La maksimuma kvanto de elementoj en ĉi tiu listo estas %maxlength%.'
+        listMaxLength: 'La maksimuma kvanto de elementoj en ĉi tiu listo estas {$maxlength}.'
         invalidLink: 'Nevalida URL-aranĝo'
         genericForm: 'La alsendita folmuralo estas nevalida. Bonvolu korekti la erarojn kaj realsendi ĝin.'
     copyLink: 'Kopii ligilon'
@@ -895,7 +895,7 @@ search:
     header: 'Serĉilo'
     tooShort: 'Ekserĉu tajpante almenaŭ tri signojn de la serĉata termino'
     tooLong: 'Serĉata termino ne povas esti pli longa ol 256 signoj.'
-    noResults: 'Mankas rezultoj por «%query%»'
+    noResults: 'Mankas rezultoj por «{$query}»'
 
 english:
     header: 'English'
@@ -907,35 +907,35 @@ english:
     intro:
         - >
             Standard Esperanto features three third-person singular pronouns:
-            “<strong>{/li=li}</strong>”, corresponding to English “he”,
-            “<strong>{/ŝi=ŝi}</strong>” corresponding to “she”,
-            and “<strong>{/ĝi=ĝi}</strong>” corresponding to the English “it”.
+            “{#bold}{#link to=|/li|}li{/link}{/bold}”, corresponding to English “he”,
+            “{#bold}{#link to=|/ŝi|}ŝi{/link}{/bold}” corresponding to “she”,
+            and “{#bold}{#link to=|/ĝi|}ĝi{/link}{/bold}” corresponding to the English “it”.
             Some nonbinary Esperanto speakers may decide to simply use binary forms
             – either the same as their gender assigned at birth or the opposite.
             That doesn't make them any less nonbinary! Pronouns ≠ gender.
             The latter pronoun, similarly to its English equivalent, is considered by many not to be fit for referring
             to people, although some nonbinary people do use it anyway.
         - >
-            The standard pronoun <strong>“{/tiu=tiu}”</strong> is proposed as a possible alternative to the binary “li” and “ŝi”
+            The standard pronoun {#bold}“{#link to=|/tiu|}tiu{/link}”{/bold} is proposed as a possible alternative to the binary “li” and “ŝi”
             and the not-personal “ĝi”, as it can simply mean “this person”. However, it is a
-            {https://en.wiktionary.org/wiki/Category:Esperanto_correlatives=correlative} and not actually a personal
+            {#link to=|https://en.wiktionary.org/wiki/Category:Esperanto_correlatives|}correlative{/link} and not actually a personal
             pronoun.
         - >
-            The leading nonstandard pronoun is the neutral <strong>“{/ri=ri}”</strong>, which gained a lot of attention, especially among young
+            The leading nonstandard pronoun is the neutral {#bold}“{#link to=|/ri|}ri{/link}”{/bold}, which gained a lot of attention, especially among young
             speakers online. It is used as the default non-binary pronoun as well as simply the default pronoun by some,
             a role that was previously held by “li”. “Ri” is used as the default pronoun also on this very website.
         - >
-            Other nonstandard pronouns are: <strong>“{/ŝli=ŝli}”</strong> (created to be neutral, although rather in a binary way
-            – as it is a short way of writing “he or she”), <strong>“{/gi=gi}”</strong> (a neutral pronoun being the personal version of “ĝi”),
-            and <strong>“{/hi=hi}”</strong> (intended to be the masculine pronoun so “li” can become the neutral one).
+            Other nonstandard pronouns are: {#bold}“{#link to=|/ŝli|}ŝli{/link}”{/bold} (created to be neutral, although rather in a binary way
+            – as it is a short way of writing “he or she”), {#bold}“{#link to=|/gi|}gi{/link}”{/bold} (a neutral pronoun being the personal version of “ĝi”),
+            and {#bold}“{#link to=|/hi|}hi{/link}”{/bold} (intended to be the masculine pronoun so “li” can become the neutral one).
             Unlike “ri”, these pronouns did not really come into frequent use.
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=La fontkodo} kaj la enhavoj estas licenitaj per {/license=la
-        licenco OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}La fontkodo{/link} kaj la enhavoj estas licenitaj per {#link to=|/license|}la
+        licenco OQL{/link}.
     using: >
-        La retejo uzas {https://www.gradientmagic.com/=gradientmagic.com} kaj
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+        La retejo uzas {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} kaj
+        {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}
     links: 'Kontakto, sociretejoj'
     legal: 'Leĝaĵoj'
     financial: 'Financa travidebleco'
@@ -961,9 +961,9 @@ footer:
 report:
     action: 'Raporti misuzon'
     comment: 'Bonvolu ekspliki, kio estas maltaŭga en ĉi tiu profilo'
-    confirm: 'Ĉu vi certas, ke vi volas raporti la uzanton @%username%?'
+    confirm: 'Ĉu vi certas, ke vi volas raporti la uzanton @{$username}?'
     sent: 'Via raporto sendiĝis. Dankon por via helpo!'
-    terms: 'Memoru pri tio, kio estas malpermesata laŭ niaj {/uzkondiĉoj=Uzkondiĉoj}'
+    terms: 'Memoru pri tio, kio estas malpermesata laŭ niaj {#link to=|/uzkondiĉoj|}Uzkondiĉoj{/link}'
     hoarding: >
         Bonvolu ne raparti pro «forprenado de nomo» (username hoarding). Ni aŭtomate forigas kontojn sen kartoj post
         periodo de neaktiveco. Via reporto ne plirapidigos tion.
@@ -986,12 +986,12 @@ confirm:
 
 terms:
     header: 'Uzkondiĉoj'
-    consent: 'Registrante vi akceptas la {/uzkondiĉoj=Uzkondiĉojn}.'
+    consent: 'Registrante vi akceptas la {#link to=|/uzkondiĉoj|}Uzkondiĉojn{/link}.'
     lastUpdate: 'Lasta ĝisdatigo'
     translationDisclaimer: >
         La ĉi-suba teksto estas nur helpa traduko.
         La ununura leĝe deviga versio de la uzkondiĉoj estas la anglalingva versio alirebla
-        {https://en.pronouns.page/terms=ĉi tie}.
+        {#link to=|https://en.pronouns.page/terms|}ĉi tie{/link}.
     content:
         accounts:
             header: 'Uzantoj kaj kontoj'
@@ -1063,10 +1063,10 @@ terms:
                 tagojn antaŭ la nova versio de la uzkondiĝoj ekvalidos.
         consent: >
             Uzante la servojn oni konsentas al niaj uzkondiĉoj kaj al tio, ke ni kolektas kaj pritraktas oniajn datumojn
-            kongrue kun la {/privateco=politiko pri privateco}.
+            kongrue kun la {#link to=|/privateco|}politiko pri privateco{/link}.
         intro: >
             Ĉi tiuj uzkondiĉoj reguligas onian aliron kaj uzadon de la servoj provizitaj de la retejoj
-            <strong>pronouns.page</strong>, <strong>pronomejo.net</strong> kaj aliaj subdomajnoj kaj domajnoj
+            {#bold}pronouns.page{/bold}, {#bold}pronomejo.net{/bold} kaj aliaj subdomajnoj kaj domajnoj
             funkciigitaj de la kolektivo «Konsilio pri Neŭtrala Lingvo» kaj de Nero Network (NL, KVK 88409120), kiuj
             kontakteblas per la retpoŝtadreso:
 
@@ -1075,11 +1075,11 @@ privacy:
     translationDisclaimer: >
         La ĉi-suba teksto estas nur helpa traduko.
         La ununura leĝe deviga versio de la uzkondiĉoj estas la anglalingva versio alirebla
-        {https://en.pronouns.page/privacy=ĉi tie}.
+        {#link to=|https://en.pronouns.page/privacy|}ĉi tie{/link}.
     content:
         intro: >
-            Ĉi tiu politiko de privateco priskribas tion, kiel la servoj ĉe la retejoj <strong>pronouns.page</strong>,
-            <strong>pronomejo.net</strong> kaj aliaj subdomajnoj kaj domajnoj administras oniajn personajn datumojn. La
+            Ĉi tiu politiko de privateco priskribas tion, kiel la servoj ĉe la retejoj {#bold}pronouns.page{/bold},
+            {#bold}pronomejo.net{/bold} kaj aliaj subdomajnoj kaj domajnoj administras oniajn personajn datumojn. La
             servoj estas funkciigataj de la kolektivo «Konsilio pri Neŭtrala Lingvo» kaj de Nero Network (NL, KVK
             88409120), kiuj kontakteblas per la retpoŝtadreso:
         effort: >
@@ -1092,15 +1092,15 @@ privacy:
         contact: 'Ni konservas retpoŝtadreson de uzantoj, kiuj retmesaĝis nin, por sendi aldonajn demandojn.'
         cookies: 'Ni uzas nur niajn kuketojn kaj lokan memoron por ne elsalutigi uzantojn kaj por konservi ties preferojn.'
         plausible: >
-            Ni uzas <strong>Plausible</strong> por analizi trafikon ĉe la retejo. Tiaj datumoj ne enhavas uzantonomojnkaj
+            Ni uzas {#bold}Plausible{/bold} por analizi trafikon ĉe la retejo. Tiaj datumoj ne enhavas uzantonomojnkaj
             IP-adresoj estas anonimigitaj. La politiko pri privateco de Plausible legeblas
-            {https://plausible.io/privacy=<strong>ĉi tie</strong>} (en la angla).
+            {#link to=|https://plausible.io/privacy|}{#bold}ĉi tie{/bold}{/link} (en la angla).
         turnstile: >
-            Ni uzas <strong>Cloudflare Turnstile</strong> por elfiltri robotojn kaj preventi atakojn. La politiko de
-            privateco de Cloudflare Turnstile legeblas {https://www.cloudflare.com/privacypolicy=<strong>ĉi tie</strong>}
+            Ni uzas {#bold}Cloudflare Turnstile{/bold} por elfiltri robotojn kaj preventi atakojn. La politiko de
+            privateco de Cloudflare Turnstile legeblas {#link to=|https://www.cloudflare.com/privacypolicy|}{#bold}ĉi tie{/bold}{/link}
             (en la angla).
         sentry: >
-            Ni uzas <strong>Sentry</strong> por monitori erarojn kaj problemojn pri rendimento. La transigitaj datumoj ne
+            Ni uzas {#bold}Sentry{/bold} por monitori erarojn kaj problemojn pri rendimento. La transigitaj datumoj ne
             rilatas al onia uzantonomo (krom se la vizitita retadreso enhavas ĝin) kaj onia IP-adreso ne estas
             konservata.
         logsBackups: 'Protokoloj kaj savkopioj restas konservataj por maksimume 18 monatojn.'
@@ -1117,7 +1117,7 @@ admin:
         email: 'Retpoŝto'
         roles: 'Permesoj'
         profiles: 'Profiloj'
-        confirmRole: 'Ĉu vi certas, ke vi volas ŝanĝi la rolon de @%username% al «%role%»?'
+        confirmRole: 'Ĉu vi certas, ke vi volas ŝanĝi la rolon de @{$username} al «{$role}»?'
 
 table:
     empty: 'Neniu…'
@@ -1167,17 +1167,17 @@ ban:
     visible: '(ĝi estos videbla al la uzanto)'
     terms: 'Malobeitaj uzkondiĉaj reguloj (elektendaj)'
     action: 'Forbari ĉi tiun personon'
-    confirm: 'Ĉu vi certas, ke vi volas forbari la uzanton @%username%?'
+    confirm: 'Ĉu vi certas, ke vi volas forbari la uzanton @{$username}?'
     confirmUnban: >
-        Ĉu vi certas, ke vi volas forigi forbaron aŭ proponojn de forbaro de la uzanto @%username%? Memoru, ke probable
+        Ĉu vi certas, ke vi volas forigi forbaron aŭ proponojn de forbaro de la uzanto @{$username}? Memoru, ke probable
         indas priaroli tiajn aferojn ĉe Discord
     header: 'Via profilo ne plu estas publika.'
     banned: 'Profilo ne publikigita'
-    termsIntro: 'Laŭ niaj {/uzkondiĉoj=Uzkondiĉoj}'
+    termsIntro: 'Laŭ niaj {#link to=|/uzkondiĉoj|}Uzkondiĉoj{/link}'
     appeal: >
         Moderigo estas kompleksa kaj delikata afero. Plenumas ĝin volontuloj, kiuj ne ĉiam interkonsentas aŭ ne ĉiam
-        scias pri ĉiuj problemoj. Se vi opinias, ke vi ne malobeis niajn {/uzkondiĉoj=Uzkondiĉojn}, bonvolu kontakti nin ĉe
-        {mailto:moderation@pronouns.page=moderation@pronouns.page}, por ke ni juĝu denove en pli granda grupo.
+        scias pri ĉiuj problemoj. Se vi opinias, ke vi ne malobeis niajn {#link to=|/uzkondiĉoj|}Uzkondiĉojn{/link}, bonvolu kontakti nin ĉe
+        {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link}, por ke ni juĝu denove en pli granda grupo.
     appealEmail: >
         Moderigo estas kompleksa kaj delikata afero. Plenumas ĝin volontuloj, kiuj ne ĉiam interkonsentas aŭ ne ĉiam
         scias pri ĉiuj problemoj. Se vi opinias, ke vi ne malobeis niajn Uzkondiĉojn, bonvolu respondi al ĉi tiu mesaĝo,
@@ -1322,19 +1322,19 @@ calendar:
         11: 'Novembro'
         12: 'Decembro'
     dates:
-        1: '%day%-a de Januaro'
-        2: '%day%-a de Februaro'
-        3: '%day%-a de Marto'
-        4: '%day%-a de Aprilo'
-        5: '%day%-a de Majo'
-        6: '%day%-a de Junio'
-        7: '%day%-a de Julio'
-        8: '%day%-a de Aŭgusto'
-        9: '%day%-a de Septembro'
-        10: '%day%-a de Oktobro'
-        11: '%day%-a de Novembro'
-        12: '%day%-a de Decembro'
-    date: '%date%, %year%'
+        1: '{$day}-a de Januaro'
+        2: '{$day}-a de Februaro'
+        3: '{$day}-a de Marto'
+        4: '{$day}-a de Aprilo'
+        5: '{$day}-a de Majo'
+        6: '{$day}-a de Junio'
+        7: '{$day}-a de Julio'
+        8: '{$day}-a de Aŭgusto'
+        9: '{$day}-a de Septembro'
+        10: '{$day}-a de Oktobro'
+        11: '{$day}-a de Novembro'
+        12: '{$day}-a de Decembro'
+    date: '{$date}, {$year}'
     events:
         pride_month: 'Fiermonato'
         zaimki_birthday: 'Naskiĝtago de Pronomejo (Pronouns.page)'
@@ -1348,7 +1348,7 @@ calendar:
         trans_visibility_day: 'Internacia Tago de Videbleco de Transgenruloj'
         zero_discrimination_day: '«Neniu Diskriminacio» Tago'
         arospec_week: 'Semajno de Scio pri la Neromantikema Spektro'
-        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Semajno de Neseksemuloj}'
+        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Semajno de Neseksemuloj{/link}'
         pronouns_day: 'Pronom-Tago'
         trans_week: 'Semajno de Scio pri Transgenreco'
         trans_parent_day: 'Tago de Transaj Gepatroj'
@@ -1398,15 +1398,15 @@ calendar:
         transition_week: 'Semajno de Transgenra Transiro'
         wrath_month: 'Kolermonato'
         lesbian_aunts_day: 'Tago de Lesbaj Onklinoj'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Tago de Videbleco de Neromantikemuloj}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Tago de Videbleco de la Neromantikema Spektro}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Tago de Videbleco de Ne-monogamio}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Tago de Videbleco de Neromantikemuloj{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Tago de Videbleco de la Neromantikema Spektro{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Tago de Videbleco de Ne-monogamio{/link}'
         black_ribbon_day: 'Tago de Nigra Rubando'
         sex_worker_pride: 'Fiertago de Sekslaboristoj'
         aids_day: 'Monda Tago de Aidoso'
         gay_hiv_awareness_day: 'Gejiĉa Tago de Scio pri Aidoso/HIV'
         lgbti_book_day: 'Internacia Tago de GLAT-a Libro'
-        asexuality_day: '{https://internationalasexualityday.org/en/=Internacia Tago de Neseksemuloj}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/en/|}Internacia Tago de Neseksemuloj{/link}'
         parents_day: 'Genre Ekspansia Tago de Gepatro'
         freedressing_day: 'Tago de Scio pri Vestad-Libereco'
         sexual_health_day: 'Tago de Scio pri Seksa kaj Reprodukta Sano'
@@ -1434,7 +1434,7 @@ calendar:
         xenogender_day: 'Tago de Videbleco de Fremdgenruloj'
         hate_crime_awareness_week: 'Semajno de Scio pri Malam-Krimo'
         deaf_awareness_week: 'Semajno de Scio pri Surdaj GLAT-uloj'
-        stonewall_day: 'Datreveno de la {https://eo.wikipedia.org/wiki/Ribelo_de_Stonewall=Ribelo de Stonewall}'
+        stonewall_day: 'Datreveno de la {#link to=|https://eo.wikipedia.org/wiki/Ribelo_de_Stonewall|}Ribelo de Stonewall{/link}'
         bi_creators_day: 'Tago de Ambaŭseksemaj Aŭtoroj'
         genderfluid_day: 'Tago de Videbleco de Genrofluuloj'
         mena_lesbian_day: 'Fiertago de Okcident-Aziaj kaj Nord-Afrikaj Lesboj kaj Kvirulinoj'
@@ -1442,8 +1442,8 @@ calendar:
         hiv_long_term_survivors_day: 'Tago de Scio pri Longtempe Pluvivantaj Viktomoj de HIV'
         women_hiv_awareness_day: 'Tago de Scio pri Ulinoj kun HIV/Aidoso'
         orlando_day: >
-            Nokto de Memoro pri la {https://eo.wikipedia.org/wiki/Pafmasakro_en_la_noktoklubo_Pulse_(2016)=Masakro en la
-            Noktoklubo Pulse}
+            Nokto de Memoro pri la {#link to=|https://eo.wikipedia.org/wiki/Pafmasakro_en_la_noktoklubo_Pulse_(2016)|}Masakro en la
+            Noktoklubo Pulse{/link}
         omnisexual_day: 'Tago de Videbleco de Omniseksemuloj'
         omnisexual_omniromantic_day: 'Fiertago de Omniseksemuloj kaj Omniromantikemuloj kaj Tago de Scio pri Ili'
         agender_day: 'Fiertago de Sengenruloj'
@@ -1468,16 +1468,16 @@ calendar:
 supportBanner:
     statement: 'Ni kondamnas militkrimojn.'
     links: >
-        Jen kiel vi povas helpi senkulpulojn {https://supportukrainenow.org=en Ukrainio},
-        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=en Gazao} kaj
-        {https://donate.unhcr.org/int/en/general=en aliaj areoj kun militaj konfliktoj}.
+        Jen kiel vi povas helpi senkulpulojn {#link to=|https://supportukrainenow.org|}en Ukrainio{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}en Gazao{/link} kaj
+        {#link to=|https://donate.unhcr.org/int/en/general|}en aliaj areoj kun militaj konfliktoj{/link}.
 
 form:
     persistent:
         present:
             question: >
-                Ŝajnas. ke vi havas nekonservitajn ŝanĝojn. Estas malneto konservita ĉe via aparato je %time%. Ĉu vi
+                Ŝajnas. ke vi havas nekonservitajn ŝanĝojn. Estas malneto konservita ĉe via aparato je {$time}. Ĉu vi
                 ŝatus restarigi ĝin?
             load: 'Restaŭri malneton'
             abandon: 'Forlasi malneton'
-        saved: 'Malneto konserviĝis en via retumilo ĉe %time%'
+        saved: 'Malneto konserviĝis en via retumilo ĉe {$time}'

@@ -1,5 +1,11 @@
 <script setup lang="ts">
+import type { MessagePart } from 'messageformat';
+import { mergeProps, h } from 'vue';
+import type { VNode } from 'vue';
+
+import { NuxtLink } from '#components';
 import { sessionCookieSetting } from '#shared/cookieSettings.ts';
+import Icon from '~/components/Icon.vue';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
 
@@ -23,17 +29,17 @@ const key = computed(() => {
 const modified = computed(() => {
     return store.translationMode && Object.hasOwn(store.translationChanges, key.value);
 });
-const txt = computed(() => {
+const parts = computed(() => {
     return modified.value
-        ? translator.applyParams(store.translationChanges[key.value], props.params || {})
-        : translator.translate(key.value, props.params || {});
+        ? translator.buildMessageFormat(store.translationChanges[key.value]).formatToParts(props.params ?? {})
+        : translator.translateToParts(key.value, props.params ?? {});
 });
 const classes = computed(() => {
     return [store.translationMode ? 't-translation-mode' : '', modified.value ? 't-modified' : ''];
 });
 
 const dialogue = useDialogue();
-const clicked = async (e: MouseEvent) => {
+const onClick = async (e: MouseEvent) => {
     if (!store.translationMode) {
         return;
     }
@@ -67,19 +73,75 @@ const clicked = async (e: MouseEvent) => {
         translationsCookie.value = store.translationChanges;
     }
 };
+
+const attrs = useAttrs();
+
+const requiresWrapper = computed(() => {
+    return Object.keys(attrs).length > 0 || store.translationMode;
+});
+
+const renderMessageParts = (parts: MessagePart<never>[]) => {
+    const stack: { name: string; options?: Record<string, unknown>; children: (VNode | string)[] }[] = [
+        { name: 'root', children: [] },
+    ];
+
+    for (const part of parts) {
+        if (part.type === 'text' || part.type === 'string') {
+            stack[stack.length - 1].children.push(part.value);
+        } else if (part.type === 'markup') {
+            if (part.kind === 'standalone') {
+                const vnode = standaloneMarkups[part.name]?.(part.options ?? {});
+                if (vnode) {
+                    stack[stack.length - 1].children.push(vnode);
+                }
+            } else if (part.kind === 'open') {
+                stack.push({ name: part.name, children: [], options: part.options });
+            } else if (part.kind === 'close') {
+                const last = stack.pop();
+                if (last) {
+                    const vnode = nestingMarkups[last.name]?.(last.children, last.options ?? {});
+                    if (vnode) {
+                        stack[stack.length - 1].children.push(vnode);
+                    } else {
+                        stack[stack.length - 1].children.push(...last.children);
+                    }
+                }
+            }
+        }
+    }
+
+    if (requiresWrapper.value) {
+        const hasBlockElement = stack[0].children.some((child) => typeof child === 'object' && child.type === 'p');
+        return h(
+            hasBlockElement ? 'div' : 'span',
+            mergeProps(attrs, { class: classes.value, onClick }),
+            stack[0].children,
+        );
+    } else {
+        return stack[0].children;
+    }
+};
+
+const standaloneMarkups: Record<string, (options: Record<string, unknown>) => VNode> = {
+    icon: (options) => h(Icon, { v: options.name as string }),
+    break: () => h('br'),
+};
+
+const nestingMarkups: Record<string, (children: (VNode | string)[], options: Record<string, unknown>) => VNode> = {
+    link: (children, options) => h(NuxtLink, { to: options.to as string }, () => children),
+    item: (children) => h('p', children),
+    italics: (children) => h('em', children),
+    bold: (children) => h('strong', children),
+    underline: (children) => h('u', children),
+    code: (children) => h('code', children),
+    kbd: (children) => h('kbd', children),
+};
+
+const render = () => renderMessageParts(parts.value);
 </script>
 
 <template>
-    <template v-if="Array.isArray(txt)">
-        <div :class="classes" v-bind="$attrs" @click="clicked">
-            <p v-for="(paragraph, i) in txt" :key="i">
-                <LinkedText :text="paragraph" />
-            </p>
-        </div>
-    </template>
-    <template v-else>
-        <LinkedText v-bind="$attrs" :text="txt" :class="classes" @click="clicked" />
-    </template>
+    <render />
 </template>
 
 <style lang="scss">

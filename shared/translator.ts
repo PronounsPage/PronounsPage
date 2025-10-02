@@ -1,3 +1,5 @@
+import { MessageFormat } from 'messageformat';
+
 import type { Config } from '../locale/config.ts';
 import type { Translations } from '../locale/translations.ts';
 
@@ -8,21 +10,62 @@ export class Translator {
     translations: Translations;
     baseTranslations: Translations;
     config: Config;
+    messageFormats: Map<string, MessageFormat>;
 
     constructor(translations: Translations, baseTranslations: Translations, config: Config) {
         this.translations = translations;
         this.baseTranslations = baseTranslations;
         this.config = config;
+        this.messageFormats = new Map();
     }
 
-    translate<T extends string | string[] = string>(
+    translate(
         key: string,
         params: Record<string, string | number> = {},
-    ): NoInfer<T> {
-        return this.applyParams(
-            this.get<T>(key),
-            params,
-        );
+    ): string {
+        return this.getMessageFormat(key).format(params);
+    }
+
+    translateList(key: string, params: Record<string, string | number> = {}): string[] {
+        const parts = this.getMessageFormat(key).formatToParts(params);
+        const list = [];
+        for (const part of parts) {
+            if (part.type === 'text' || part.type === 'string') {
+                if (list.length === 0) {
+                    list.push('');
+                }
+                list[list.length - 1] += part.value;
+            } else if (part.type === 'markup' && part.kind === 'open' && part.name === 'paragraph') {
+                list.push('');
+            }
+        }
+        return list;
+    }
+
+    translateToParts(key: string, params: Record<string, string | number> = {}) {
+        return this.getMessageFormat(key).formatToParts(params);
+    }
+
+    getMessageFormat(key: string): MessageFormat {
+        if (this.messageFormats.has(key)) {
+            return this.messageFormats.get(key)!;
+        }
+        let messageFormat;
+        try {
+            messageFormat = this.buildMessageFormat(this.get(key));
+        } catch (error) {
+            console.error(key, error);
+            messageFormat = new MessageFormat(undefined, '');
+        }
+        this.messageFormats.set(key, messageFormat);
+        return messageFormat;
+    }
+
+    buildMessageFormat(value: string | string[] | undefined): MessageFormat {
+        if (Array.isArray(value)) {
+            value = value.map((item) => `{#item}${item}{/item}`).join('');
+        }
+        return new MessageFormat(undefined, value ?? '');
     }
 
     get<T = string>(
@@ -46,18 +89,6 @@ export class Translator {
 
     hasFallback(key: string): boolean {
         return this.get(key, true, false) !== undefined;
-    }
-
-    applyParams<T extends string | string[] = string>(value: T, params: Record<string, string | number> = {}): T {
-        if (!value) {
-            return value;
-        }
-        for (const [placeholder, placeholderValue] of Object.entries(params)) {
-            value = (Array.isArray(value)
-                ? value.map((v) => v.replaceAll(`%${placeholder}%`, placeholderValue?.toString()))
-                : value.replaceAll(`%${placeholder}%`, placeholderValue?.toString())) as T;
-        }
-        return value;
     }
 
     listMissingTranslations(): string[] {

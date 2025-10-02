@@ -13,7 +13,7 @@ home:
     about:
         - >
             自分たちは皆、三人称の代名詞を使っていますね。誰かについて語るときに、名前の代わりに使うことが多い言葉です。
-            たいていの人が「{/彼=彼}」か「{/彼女=彼女}」かを使うので、外見で判断するのは当たり前のことだと思われるかもしれません。 でもね、見かけほど簡単ではありません...
+            たいていの人が「{#link to=|/彼|}彼{/link}」か「{#link to=|/彼女|}彼女{/link}」かを使うので、外見で判断するのは当たり前のことだと思われるかもしれません。 でもね、見かけほど簡単ではありません...
         - >
             ジェンダーは複雑なんです。人は必ずしも自分のジェンダーに「似ている」とは限りません。 人が想定するものとは異なる呼び方を好む人もいますね。
             人によっては、「男性」や「女性」というラベルが似合わず、ジェンダーニュートラルな表現を好む人もいます。
@@ -31,15 +31,15 @@ home:
         button: 'ジェネレータを見る'
         header2: 'リンクを生成する'
         base: '基づく'
-        alt: '加えて交換用の別バージョンを書くこともできます。例えば、<code>彼&彼女</code> は「彼」か「彼女」です。'
+        alt: '加えて交換用の別バージョンを書くこともできます。例えば、{#code}彼&彼女{/code} は「彼」か「彼女」です。'
     whatisit: '三人称代名詞とはなんですか？'
 
     mission:
         header: 'わたしたちの目標'
         summary: 'ことばにおける自由、尊重、そしてインクルーシブさのために尽力する。'
-        freedom: '<strong>自由</strong> – 誰もが自分に合った代名詞を使うことができるようにします。'
-        respect: '<strong>尊敬</strong> – 他者の代名詞が尊重されるようにします。'
-        inclusivity: '<strong>包含性</strong> – 知らない人やグループに言及するとき、わたしたちはジェンダーを決めつけたり、どんな理由があっても排除したりしません。'
+        freedom: '{#bold}自由{/bold} – 誰もが自分に合った代名詞を使うことができるようにします。'
+        respect: '{#bold}尊敬{/bold} – 他者の代名詞が尊重されるようにします。'
+        inclusivity: '{#bold}包含性{/bold} – 知らない人やグループに言及するとき、わたしたちはジェンダーを決めつけたり、どんな理由があっても排除したりしません。'
 
 pronouns:
     header: '三人称代名詞'
@@ -60,7 +60,7 @@ pronouns:
         description: >
             多くの人にとって、特定の三人称代名詞を使うことはとても重要です。
             ある人にとっては、文脈が明確であれば、三人称代名詞の好みはありません。
-        options: '[share]{/=こちら}で選択肢を見ます。'
+        options: '{#icon name=share/}{#link to=|/|}こちら{/link}で選択肢を見ます。'
     others: '他の形'
     othersRaw: '他'
     or: 'か'
@@ -93,7 +93,7 @@ sources:
         extra: '追加的な情報（翻訳者、雑誌の名前など）'
         year: '（英語版の）発売年'
         fragments: '断片'
-        fragmentsInfo: '大括弧を使って大事な代名詞を強調する：「見て！\[\[あの人]]の猫はかわいいよね？」'
+        fragmentsInfo: '大括弧を使って大事な代名詞を強調する：「見て！[[あの人]]の猫はかわいいよね？」'
         comment: 'コメント'
         link: '内容へのリンク'
         thanks: '手伝っていただきありがとうございます！'
@@ -182,26 +182,26 @@ faq:
                     生物学的観点から、性染色体、
                     性ホルモン、表現型性を区別します。
                     また、別にバイナリーでなくても構いません。
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(詳しくは)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(詳しくは){/link}.
                     文化的な側面から見た場合、ジェンダーは社会が生み出したものです。
                     時代や場所によって、女性であることや男性であることには、異なる権利や責任、規範が存在します。
                     例えば、昔、ヨーロッパでは、男性はハイヒールを履き、ストッキングをはいていました。
                     昔から、ネイティブアメリカンは第三の性を認めていました。
-                    {https://www.seeking.com/ja/glossary/gender-identity/two-spirit=(トゥー・スピリット)} など
+                    {#link to=|https://www.seeking.com/ja/glossary/gender-identity/two-spirit|}(トゥー・スピリット){/link} など
                 - >
                     Xジェンダーは、性別二元制に従わない人のアイデンティティを表しています。いろいろな意味がありますよね。
                     言葉にはいろいろな人が含まれています、例えば：
-                    {https://www.seeking.com/ja/glossary/gender-identity/agender=アジェンダー}、
-                    {https://ideasforgood.jp/glossary/gender-fluid/=ジェンダーフルイッド}、
-                    {https://ameblo.jp/happysmile202/entry-12515483795.html=デミガール}、
-                    {https://ameblo.jp/happysmile202/entry-12515483795.html=デミボイ}、
-                    {https://ja.wikipedia.org/wiki/Xジェンダー=その他もろもろ}。
+                    {#link to=|https://www.seeking.com/ja/glossary/gender-identity/agender|}アジェンダー{/link}、
+                    {#link to=|https://ideasforgood.jp/glossary/gender-fluid/|}ジェンダーフルイッド{/link}、
+                    {#link to=|https://ameblo.jp/happysmile202/entry-12515483795.html|}デミガール{/link}、
+                    {#link to=|https://ameblo.jp/happysmile202/entry-12515483795.html|}デミボイ{/link}、
+                    {#link to=|https://ja.wikipedia.org/wiki/Xジェンダー|}その他もろもろ{/link}。
                 - >
                     Xジェンダーという言葉の意味は、男らしさと女らしさの間ではなく、むしろその先にあるものだと思います。
                     Xジェンダーの人はアンドロジナスである必要はなく、中性の三人称代名詞を使う必要もありません。
                     Xジェンダーであることは、性役割から解放されることです。新しい性役割を作ることではありません。
         why-respect:
-            question: 'なぜ<em>変な</em>三人称代名詞を使う必要があるのか？'
+            question: 'なぜ{#italics}変な{/italics}三人称代名詞を使う必要があるのか？'
             answer:
                 - >
                     相手に対する話し方は、基本的な敬意の一部です。
@@ -223,14 +223,14 @@ faq:
                     また、「どの三人称代名詞を使いますか？」「なんと呼べばいいんですか？」と聞いてみるのもいいでしょう。）
                 - >
                     自己紹介では、三人称代名詞を述べることを常態化する必要があります。
-                    「はじめまして。佐藤です。私の代名詞は{/彼=彼}です。」と言うと、難しくないけど、トランスジェンダーの人やXジェンダーの人にとっては大切なものですね。
+                    「はじめまして。佐藤です。私の代名詞は{#link to=|/彼|}彼{/link}です。」と言うと、難しくないけど、トランスジェンダーの人やXジェンダーの人にとっては大切なものですね。
                     オンラインでは、さらに簡単にできます。自己紹介文に三人称代名詞を入力するだけです。（または、このサイトのサンプルリンクをコピーしてどうぞ。）
                 - >
                     加えて状況に応じて、異なる名前や異なる三人称代名詞などを使う人もいます。
                     同僚にはカミングアウトしていませんが、友だちにはカミングアウトしたいと思っています。
                     こような状況に注意してくださいね。一例を挙げると、「上司の前ではどの三人称代名詞を使えばいいんですか？」という質問があります。
                 - >
-                    人によっては複数の三人称代名詞で対応することもあるでしょう。例えば、「{/彼&彼女=彼と彼女}」か「{/あの人&彼=あの人と彼}」を使います。
+                    人によっては複数の三人称代名詞で対応することもあるでしょう。例えば、「{#link to=|/彼&彼女|}彼と彼女{/link}」か「{#link to=|/あの人&彼|}あの人と彼{/link}」を使います。
                     三人称代名詞がそれぞれ好きだ、ということです。普通、相手が最初に述べた三人称代名詞が好ましいものとなります。
         who-uses-it:
             question: 'その三人称代名詞を使う人がいるのですか？'
@@ -251,16 +251,16 @@ faq:
                     辞書がこの変化を取り入れるには時間がかかりますが、
                     それは変化が不正であるということではありません。
                     十分に使用されるようになれば、新しい用法はやがて辞書に追加されます。
-                    例えば、{https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=メリアム＝ウェブスター社}は
-                    Xジェンダー三人称代名詞として英語で{en.pronouns.page/they=「singular “they”」}（日本語では{/あの人=あの人}）の使用を受け入れています。
+                    例えば、{#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}メリアム＝ウェブスター社{/link}は
+                    Xジェンダー三人称代名詞として英語で{#link to=|en.pronouns.page/they|}「singular “they”」{/link}（日本語では{#link to=|/あの人|}あの人{/link}）の使用を受け入れています。
                 - >
-                    ネオ三人称代名詞についての{https://scholar.google.jp/scholar?hl=en&q=neopronouns=論文}を読む。
+                    ネオ三人称代名詞についての{#link to=|https://scholar.google.jp/scholar?hl=en&q=neopronouns|}論文{/link}を読む。
         bio:
             question: 'なぜ、ソーシャルメディアの自己紹介に自分の代名詞を入れるべきなのか？'
             answer:
                 - >
                     もしシスジェンダー（トランスじゃないという意味）で、自分のジェンダーに合わせて「彼」や「彼女」を使っているのなら、自分の代名詞は当たり前だと思うかもしれないですね。
-                    自分は三人称代名詞は<em>明らか</em>であると思うかもしれません。 プロフィールに名前が記載されていたり（伝統的な男性名か女性名）、写真がアバターになっているならそうなのかもしれません。
+                    自分は三人称代名詞は{#italics}明らか{/italics}であると思うかもしれません。 プロフィールに名前が記載されていたり（伝統的な男性名か女性名）、写真がアバターになっているならそうなのかもしれません。
                     多くの人はそうじゃないので、なんと呼ばれたいかを推測するのは大変ですね。
                 - >
                     とはいえ、それはだけではありません。 自分の代名詞は明らかに感じられるもしれませんが、 代名詞が当たり前でない人もいますね。
@@ -269,7 +269,7 @@ faq:
                 - >
                     代名詞を共有するのは、トランス、ノンバイナリー、ジェンダー・ノンコンフォーミングの人にとっても大切なことです。 反面、それは私たちをさらけ出し、孤立させるものでもあります。
                     それでも、シスジェンダーの人が同じようにしてもらうのは、私たちにとってとても大切なことです。 そのおかげで、自分たちはさらに心地良く、安全に、そして歓迎されていると感じるでしょう。
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=（もっと理由）}左のリンクは英語版とポーランド語版のみです。
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}（もっと理由）{/link}左のリンクは英語版とポーランド語版のみです。
         change:
             question: '代名詞を変えても大丈夫なのですか？'
             answer:
@@ -343,7 +343,7 @@ english:
     intro:
         - >
             Japanese is not written using a Latin script, but instead by sets of
-            かな \[kana] and  漢字 \[kanʑi/kanji] (Chinese characters)
+            かな [kana] and  漢字 [kanʑi/kanji] (Chinese characters)
             and their pronoun system is very different to that in English.
         - >
             Japanese pronouns are rarely used within natural speech, for the sole reason that
@@ -352,7 +352,7 @@ english:
             can sound very direct as subjects in Japanese are often implied by context,
             and for that reason they aren't often utilised when using the language;
             it would be like if you were to constantly say
-            “<strong>They</strong> are my friend, <strong>they</strong> live close to me, <strong>their</strong> name is...”,
+            “{#bold}They{/bold} are my friend, {#bold}they{/bold} live close to me, {#bold}their{/bold} name is...”,
             it sounds unnatural.
             However, there are some cases in which third-person pronouns are used, such as referring
             to a person or thing that is absent from the situation, or for changing the subject of the conversation.
@@ -362,7 +362,7 @@ contact:
     authors: 'ウェブサイトの作者'
     groups:
         shop: 'グッズ'
-    language: '国際的なチームですから、各言語版の作者とあなたのメッセージを読む人とは、同じではないかもしれません。可能な限り、<strong>英語またはポーランド語</strong>でご連絡ください。'
+    language: '国際的なチームですから、各言語版の作者とあなたのメッセージを読む人とは、同じではないかもしれません。可能な限り、{#bold}英語またはポーランド語{/bold}でご連絡ください。'
     team:
         name: '中立言語委員会グループ'
         nameShort: 'グループ'
@@ -396,7 +396,7 @@ contact:
             allies: >
                 その中には、ノンバイナリーの視点が必要なものもあれば、そうではないものもあります。
                 だからこそ、バイナリー・アライにも協力してもらいます。
-            how: '参加するには、{mailto:contact@pronouns.page=contact@pronouns.page} にメールを送ってください。'
+            how: '参加するには、{#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link} にメールを送ってください。'
             application:
                 - '自己紹介をして、'
                 - 'あなたのPronouns.Pageのプロフィールへのリンク、'
@@ -412,8 +412,8 @@ contact:
         version:
             header: '新しい言語版を追加'
             description: >
-                Instructions for {https://en.pronouns.page/new-version=creating a new language version are available
-                here}. Before starting, please {https://ja.pronouns.page/%E9%80%A3%E7%B5%A1%E5%85%88=contact us} to
+                Instructions for {#link to=|https://en.pronouns.page/new-version|}creating a new language version are available
+                here{/link}. Before starting, please {#link to=|https://ja.pronouns.page/%E9%80%A3%E7%B5%A1%E5%85%88|}contact us{/link} to
                 coordinate with others that might be working on it too.
         entries:
             header: '項目を追加'
@@ -423,7 +423,7 @@ contact:
         technical:
             header: 'プルリクエストを提出'
             description: >
-                テクニカルなタスクは{https://gitlab.com/PronounsPage/PronounsPage/-/boards=この「看板」}で管理します。「To
+                テクニカルなタスクは{#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}この「看板」{/link}で管理します。「To
                 Do」の欄から割り当てられていないタスクを選んでください。質問がある場合はお気軽に！
             footer: 'テクニカルなタスク'
 
@@ -453,18 +453,18 @@ user:
         emailSent: 'メールアドレスに6桁のコードが送信されたら、ここに入力してください。コードは一度しか使用できません。有効期限は今から15分です。'
         userNotFound: '無効なユーザー名'
         email:
-            subject: 'ログインコードは{{code}}です。'
+            subject: 'ログインコードは{#morpheme name=code/}です。'
             instruction: 'ウェブサイトでこのコードを入力して、あなたのメールアドレスを確認します。'
             extra: 'このコードを求めなかった場合は、このメッセージを無視してください。'
         why: >
-            ご登録いただいた方は、カードの設定を行うことができます。({/@example=カードの例}).
-        passwordless: 'このウェブサイトはパスワードを保存しません。 {https://avris.it/blog/passwords-are-passé=詳細はこちら。}'
+            ご登録いただいた方は、カードの設定を行うことができます。({#link to=|/@example|}カードの例{/link}).
+        passwordless: 'このウェブサイトはパスワードを保存しません。 {#link to=|https://avris.it/blog/passwords-are-passé|}詳細はこちら。{/link}'
         instancePlaceholder: 'サーバー'
         domainPlaceholder: 'ドメイン'
         deprecated: '非推奨'
         depreciationNotice: >
             この認証の方法は頼もしくないです。
-            <a href="%link%" target="_blank" rel="noopener">クリクして情報を表示します</a>.
+            {#link to=$link}クリクして情報を表示します{/link}.
             他の方法でログインすることをおすすめします。
     code:
         action: '確認'
@@ -480,23 +480,23 @@ user:
             action: 'メールアドレスを変更'
             invalid: '無効なメールアドレス'
             taken: 'このメールアドレスは利用できません。'
-    logout: 'ログアウト @%username%'
+    logout: 'ログアウト @{$username}'
     avatar:
         header: 'プロフィール写真'
         change: '変更'
         failed: 'プロフィール画像のエラーを修正するにはソーシャルメディアを再接続してください。'
-    deleteAccount: 'アカウントを削除 @%username%'
+    deleteAccount: 'アカウントを削除 @{$username}'
     deleteAccountConfirm: 'アカウトを削除してもよろしいですか？これは元に戻すことができません！'
     socialConnection:
         list: 'ソーシャルメディアの接続'
         connect: '接続'
         refresh: '更新'
         disconnect: '切断'
-        disconnectConfirm: 'この接続を削除してもよろしいですか？まだメールアドレスでログインできます。（%email%）'
+        disconnectConfirm: 'この接続を削除してもよろしいですか？まだメールアドレスでログインできます。（{$email}）'
     mfa:
         header: '多要素認証'
         init: >
-            このQRコードをワンタイムパスワード認証アプリ（例：{https://authy.com/=Authy}）でスキャン
+            このQRコードをワンタイムパスワード認証アプリ（例：{#link to=|https://authy.com/|}Authy{/link}）でスキャン
             （または下記のテキストコードを入力）してください。生成された初回トークンを入力します。
         recovery:
             header: 'リカバリーコード'
@@ -541,9 +541,9 @@ profile:
     verifiedLinks:
         header: '認証をされたリンク'
         info: >
-            認証の方法のプロバイダーでログインをするのまたはあなたのカードに指す<code>rel="me"</code>のタッグから、
+            認証の方法のプロバイダーでログインをするのまたはあなたのカードに指す{#code}rel="me"{/code}のタッグから、
             シールドアイコンは認証をしたリンクがを表します。
-            うちのリンクも<code>rel="me"</code>のタッグがあるので、
+            うちのリンクも{#code}rel="me"{/code}のタッグがあるので、
             他のサイトは認証するのに使える。
     column: '欄'
     opinions:
@@ -575,7 +575,7 @@ profile:
         hide: 'カードをぼかす'
         display: 'カードを続ける'
         info: >
-            一部のコンテンツは{/利用規約=Terms of Service}で許可されていることがありますが、未成年やPTSDを抱えている人にとって不適切で刺激的になる可能性があります。
+            一部のコンテンツは{#link to=|/利用規約|}Terms of Service{/link}で許可されていることがありますが、未成年やPTSDを抱えている人にとって不適切で刺激的になる可能性があります。
             あなたのカードを訪問する人に敬意を払い、事前に警告してください。コンテンツの警告の例としては「アルコールの言及」、「性的ほのめかし」、「同性愛嫌悪の状況についての言及」などが挙げられます。
     flagsCustomForm:
         label: 'ラベル名'
@@ -601,10 +601,10 @@ profile:
         meh: '良い'
         no: '嫌い'
     banner: >
-        しかも、このサイトを使ってカードを作ることができます。({/@example=カードの例})
+        しかも、このサイトを使ってカードを作ることができます。({#link to=|/@example|}カードの例{/link})
         カードには、名前、三人称代名詞、プライドフラッグ、好きな言葉などが書かれています。
         紹介文やメールのフッターにリンクすることができます。
-        {/アカウント=ここ}でアカウントを作るだけです。
+        {#link to=|/アカウント|}ここ{/link}でアカウントを作るだけです。
     bannerButton: 'カードの作成'
     card:
         link: 'カードの映像'
@@ -617,11 +617,11 @@ profile:
         description: 'あなただけがこの部分を見ることができます'
     language:
         header: '言語'
-        description: '@%username%のカードはこれらの言語もあります'
+        description: '@{$username}のカードはこれらの言語もあります'
     timezone:
         detect: '検知'
-        info: 'このフィールドに記入すると、 あなたのカードで<strong>あなたが住んでいる場所の時刻</strong>を他人に知らせることができます。 オプションでおおよその位置情報を公開することも選択できます。'
-        time: '私のタイムゾーンでは%weekday%の%time%です'
+        info: 'このフィールドに記入すると、 あなたのカードで{#bold}あなたが住んでいる場所の時刻{/bold}を他人に知らせることができます。 オプションでおおよその位置情報を公開することも選択できます。'
+        time: '私のタイムゾーンでは{$weekday}の{$time}です'
         approximate: '場所は精密ではありません'
         header: 'タイムゾーン'
         areas:
@@ -645,12 +645,12 @@ profile:
         relationship: '関係（例えば、「パートナー」、「友達」）'
         header: 'サークル'
         info: >
-            このフィールドでは、<strong>あなたに最も関係のある人々</strong>と、その人々をどのような（非）性別の単語で参照するかという情報とともにタグ付けできます（例:「配偶者」vs「妻」vs「夫」）。
-            これはソーシャル メディアの <strong>友達やフォロワーのリストではありません</strong>。そのため、このフィールドの長さはかなり制限されています。
-            ここでタグ付けした人は<strong>訪問者もそれを見ることができる</strong>ことに注意してください。その人について否定的な内容をアップロードすると、嫌がらせとして通報される可能性があります。
-            サークル内の接続が相互接続である場合は[s:shield-check] のマークが付けられます。
+            このフィールドでは、{#bold}あなたに最も関係のある人々{/bold}と、その人々をどのような（非）性別の単語で参照するかという情報とともにタグ付けできます（例:「配偶者」vs「妻」vs「夫」）。
+            これはソーシャル メディアの {#bold}友達やフォロワーのリストではありません{/bold}。そのため、このフィールドの長さはかなり制限されています。
+            ここでタグ付けした人は{#bold}訪問者もそれを見ることができる{/bold}ことに注意してください。その人について否定的な内容をアップロードすると、嫌がらせとして通報される可能性があります。
+            サークル内の接続が相互接続である場合は{#icon name=|s:shield-check|/} のマークが付けられます。
         yourMentions:
-            description: 'あなたが追加されているサークルのユーザーリストです。もし相互に追加している場合は、両方のカードにチェックマーク[s:shield-check]が追加されます。'
+            description: 'あなたが追加されているサークルのユーザーリストです。もし相互に追加している場合は、両方のカードにチェックマーク{#icon name=|s:shield-check|/}が追加されます。'
             header: 'あなたが追加されたサークル'
     share:
         customise: 'リンクのカスタマイズ'
@@ -677,18 +677,18 @@ crud:
     all: 'すべて'
     author: 'によって追加'
     saved: '変更の保存に成功しました！'
-    loginRequired: '記入を送信するには、{/アカウント=ログイン}する必要があります。'
+    loginRequired: '記入を送信するには、{#link to=|/アカウント|}ログイン{/link}する必要があります。'
     copyLink: 'リンクをコピー'
-    download: 'ダウンロード %name%'
+    download: 'ダウンロード {$name}'
     alt: '代替テキスト'
 
 footer:
     using: >
-        {https://www.gradientmagic.com/=gradientmagic.com}と{https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto
-        Color Emoji}が使われています。
+        {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link}と{#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto
+        Color Emoji{/link}が使われています。
     source: 'ソースコード'
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=ソースコード}と内容は{/license=「定見的クィアライセンス」}の下でライセンスされています。
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}ソースコード{/link}と内容は{#link to=|/license|}「定見的クィアライセンス」{/link}の下でライセンスされています。
     links: '連絡先、ソーシャルメディア'
     legal: '法的情報'
     financial: '財務報告'
@@ -728,7 +728,7 @@ confirm:
 terms:
     header: '利用規約'
     lastUpdate: '最終更新'
-    consent: '登録すると、{/利用規約=利用規約}に同意したことになります。'
+    consent: '登録すると、{#link to=|/利用規約|}利用規約{/link}に同意したことになります。'
 
 privacy:
     header: 'プライバシーポリシー'
@@ -741,7 +741,7 @@ admin:
         email: 'メールアドレス'
         roles: '権限'
         profiles: 'プロフィール'
-        confirmRole: '@%username%の役割を「%role%」に切り替えてもよろしいですか？'
+        confirmRole: '@{$username}の役割を「{$role}」に切り替えてもよろしいですか？'
 
 table:
     empty: '空所...'
@@ -789,17 +789,17 @@ ban:
     terms: '違反した規約（必須）'
     visible: '（そのユーザーはこれを閲覧可能）'
     action: 'この人をアカウント停止'
-    confirm: '@%username%をアカウント停止してもよろしいですか？'
+    confirm: '@{$username}をアカウント停止してもよろしいですか？'
     header: '誰もあなたのプロフィールを見ることはできません。'
     banned: '誰もあなたのプロフィールを見ることはできません。'
-    termsIntro: '私たちの{/利用規約=利用規約}によって'
+    termsIntro: '私たちの{#link to=|/利用規約|}利用規約{/link}によって'
 
 report:
     action: '不正使用の報告'
     comment: 'このプロフィールのどこが問題かを簡潔に書いてください。'
-    confirm: '@%username%のプロフィールを報告してもよろしいですか？'
+    confirm: '@{$username}のプロフィールを報告してもよろしいですか？'
     sent: '報告が送信されました。ご協力ありがとうございました！'
-    terms: '{/利用規約=利用規約}で何が禁止されているかを確認してください：'
+    terms: '{#link to=|/利用規約|}利用規約{/link}で何が禁止されているかを確認してください：'
     hoarding: 'ユーザー名が他の人に予約されているという報告はしないでください。一定期間利用がないカードなしのアカウントは自動的に削除されます。報告しても削除が早くなることはありません。'
 
 flags:
@@ -901,7 +901,7 @@ flags_alt:
 calendar:
     header: 'カレンダー'
     headerLong: 'クィアカレンダー'
-    date: '%year%年%date%'
+    date: '{$year}年{$date}'
     months:
         1: '1月'
         2: '2月'
@@ -916,84 +916,84 @@ calendar:
         11: '11月'
         12: '12月'
     dates:
-        1: '1月%day%日'
-        2: '2月%day%日'
-        3: '3月%day%日'
-        4: '4月%day%日'
-        5: '5月%day%日'
-        6: '6月%day%日'
-        7: '7月%day%日'
-        8: '8月%day%日'
-        9: '9月%day%日'
-        10: '10月%day%日'
-        11: '11月%day%日'
-        12: '12月%day%日'
+        1: '1月{$day}日'
+        2: '2月{$day}日'
+        3: '3月{$day}日'
+        4: '4月{$day}日'
+        5: '5月{$day}日'
+        6: '6月{$day}日'
+        7: '7月{$day}日'
+        8: '8月{$day}日'
+        9: '9月{$day}日'
+        10: '10月{$day}日'
+        11: '11月{$day}日'
+        12: '12月{$day}日'
     events:
-        pride_month: '{/用語#プライド=プライド} 月間'
-        trans_month: '国際{/用語#トランスジェンダー=トランスジェンダー啓発} 月間'
+        pride_month: '{#link to=|/用語#プライド|}プライド{/link} 月間'
+        trans_month: '国際{#link to=|/用語#トランスジェンダー|}トランスジェンダー啓発{/link} 月間'
         zaimki_birthday: 'Pronouns.pageの誕生日'
-        agender_day: '{/用語#アイジェンダー=アイジェンダー}プライドデー'
-        asexuality_day: '{https://internationalasexualityday.org/ja/=国際アセクシュアリティデー}'
-        bisexuality_day: '{/用語#バイセクシュアル=バイセクシュアルリティー}デーを祝います'
-        drag_day: '{/用語#ドラァグ=ドラァグ}デー'
-        idahobit: '国際反 {/用語#ホモフォビア=ホモフォビア}, {/用語#トランスフォビア=トランスフォビア} と {/用語#バイフォビア=バイフォビア}デー'
-        intersex_day: '{/用語#インターセックス=インターセックス} 啓発デー'
-        intersex_remembrance_day: '{/用語#インターセックス=インターセックス}リメンブランスデー'
-        lesbian_day: '国際{/用語#レズビアン=レズビアン}デー'
-        lesbian_visibility_day: '国際{/用語#レズビアン=レズビアン} 啓発デー'
-        coming_out_day: '{/用語#カミングアウト=カミングアウト}デー'
-        nonbinary_day: '国際{/用語#Xジェンダー=Xジェンダー}デー'
-        pan_day: '{/用語#パンセクシャル=パンセクシャル}と{/用語#パンロマンティック=パンロマンティック} 認知デー'
-        trans_remembrance_day: '{/用語#トランスジェンダー=トランスジェンダー} 追悼の日'
-        trans_visibility_day: '国際{/用語#トランスジェンダー=トランス} 啓発デー'
+        agender_day: '{#link to=|/用語#アイジェンダー|}アイジェンダー{/link}プライドデー'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/ja/|}国際アセクシュアリティデー{/link}'
+        bisexuality_day: '{#link to=|/用語#バイセクシュアル|}バイセクシュアルリティー{/link}デーを祝います'
+        drag_day: '{#link to=|/用語#ドラァグ|}ドラァグ{/link}デー'
+        idahobit: '国際反 {#link to=|/用語#ホモフォビア|}ホモフォビア{/link}, {#link to=|/用語#トランスフォビア|}トランスフォビア{/link} と {#link to=|/用語#バイフォビア|}バイフォビア{/link}デー'
+        intersex_day: '{#link to=|/用語#インターセックス|}インターセックス{/link} 啓発デー'
+        intersex_remembrance_day: '{#link to=|/用語#インターセックス|}インターセックス{/link}リメンブランスデー'
+        lesbian_day: '国際{#link to=|/用語#レズビアン|}レズビアン{/link}デー'
+        lesbian_visibility_day: '国際{#link to=|/用語#レズビアン|}レズビアン{/link} 啓発デー'
+        coming_out_day: '{#link to=|/用語#カミングアウト|}カミングアウト{/link}デー'
+        nonbinary_day: '国際{#link to=|/用語#Xジェンダー|}Xジェンダー{/link}デー'
+        pan_day: '{#link to=|/用語#パンセクシャル|}パンセクシャル{/link}と{#link to=|/用語#パンロマンティック|}パンロマンティック{/link} 認知デー'
+        trans_remembrance_day: '{#link to=|/用語#トランスジェンダー|}トランスジェンダー{/link} 追悼の日'
+        trans_visibility_day: '国際{#link to=|/用語#トランスジェンダー|}トランス{/link} 啓発デー'
         zero_discrimination_day: '差別ゼロの日'
-        arospec_week: '{/用語#アロマンティックスペクトル=アロマンティックスペクトル} 啓発週間'
-        asexual_week: '{/用語#アセクシャル=アセクシャル} 啓発週間' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
-        bisexual_week: '{/用語#バイセクシャル=バイセクシャル} 啓発週間'
+        arospec_week: '{#link to=|/用語#アロマンティックスペクトル|}アロマンティックスペクトル{/link} 啓発週間'
+        asexual_week: '{#link to=|/用語#アセクシャル|}アセクシャル{/link} 啓発週間' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        bisexual_week: '{#link to=|/用語#バイセクシャル|}バイセクシャル{/link} 啓発週間'
         pronouns_day: '代名詞の日'
-        trans_week: '{/用語#トランスジェンダー=トランスジェンダー} 啓発週間'
-        trans_parent_day: '{/用語#トランスジェンダー=トランス}ペアレントの日'
-        nonbinary_week: '{/用語#Xジェンダー=Xジェンダー} 啓発週間'
+        trans_week: '{#link to=|/用語#トランスジェンダー|}トランスジェンダー{/link} 啓発週間'
+        trans_parent_day: '{#link to=|/用語#トランスジェンダー|}トランス{/link}ペアレントの日'
+        nonbinary_week: '{#link to=|/用語#Xジェンダー|}Xジェンダー{/link} 啓発週間'
         nonbinary_week___timeDescription: '7月14日からの1週間（月～日）に'
-        polyamory_day: '{/用語#ポリアモリー=ポリアモリー}デー'
-        homophobia_sport: 'スポーツにおける国際反{/用語#ホモフォビア=ホモフォビア}デー'
-        gay_uncles_day: '{/用語#ゲイ=ゲイ}叔父デー'
+        polyamory_day: '{#link to=|/用語#ポリアモリー|}ポリアモリー{/link}デー'
+        homophobia_sport: 'スポーツにおける国際反{#link to=|/用語#ホモフォビア|}ホモフォビア{/link}デー'
+        gay_uncles_day: '{#link to=|/用語#ゲイ|}ゲイ{/link}叔父デー'
         lgbtq_stem: 'LGBTQ+STEM教育デー'
         trans_depathologization: 'トランスの脱病理化のための国際アクションデー'
         lgbti_book_day: '国際LGBTIブックデー'
         human_rights_day: '世界人権デー'
-        nonbinary_parents_day: '{/用語#ノンバイナリー=ノンバイナリー} ペアレンツデー'
-        trans_prisoner: '{/用語#トランスジェンダー=トランスジェンダー} 囚人行動・結束の日'
+        nonbinary_parents_day: '{#link to=|/用語#ノンバイナリー|}ノンバイナリー{/link} ペアレンツデー'
+        trans_prisoner: '{#link to=|/用語#トランスジェンダー|}トランスジェンダー{/link} 囚人行動・結束の日'
         xenogender_day: 'ゼノジェンダー啓発デー'
-        genderqueer_day: '{/用語#ジェンダークィア=ジェンダークィア} 啓発デー'
-        genderfluid_day: '{/用語#ジェンダーフルイド=ジェンダーフルイド} 啓発デー'
+        genderqueer_day: '{#link to=|/用語#ジェンダークィア|}ジェンダークィア{/link} 啓発デー'
+        genderfluid_day: '{#link to=|/用語#ジェンダーフルイド|}ジェンダーフルイド{/link} 啓発デー'
         aids_day: '世界エイズデー'
         tolerance_day: '国際寛容デー'
         social_justice_day: '世界社会正義の日'
         stonewall_day: 'ストーンウォールの反乱記念日'
         domestic_violence: 'LGBTQ家庭内暴力啓発デー'
-        polysexual_day: '{/用語#ポリセクシュアル=ポリセクシュアル} と {/用語#ポリロマンティック=ポリロマンティック} 啓発デー'
+        polysexual_day: '{#link to=|/用語#ポリセクシュアル|}ポリセクシュアル{/link} と {#link to=|/用語#ポリロマンティック|}ポリロマンティック{/link} 啓発デー'
         orlando_day: 'パルス・ナイト・オブ・リメンブランス'
         aids_memorial: '国際エイズ・キャンドルライト・メモリアル'
         health_week: 'LGBT健康啓発週間'
-        lesbian_visibility_week: '{/用語#レスビアン=レスビアン} 啓発週間'
-        demigender_day: '{/用語#デミジェンダー=デミジェンダー} 啓発週間'
-        pan_pride_day: '{/用語#パンセクシュアル=パンセクシュアル} プライドデー'
-        transmasculine_day: '{/用語#トランスマスキュリン=トランスマスキュリン} デー'
-        asexual_visibility_day: '{/用語#アセクシュアル=アセクシュアル} 啓発デー'
-        bi_health_month: '{/用語#バイセクシュアル=バイセクシュアル} 健康啓発月間'
+        lesbian_visibility_week: '{#link to=|/用語#レスビアン|}レスビアン{/link} 啓発週間'
+        demigender_day: '{#link to=|/用語#デミジェンダー|}デミジェンダー{/link} 啓発週間'
+        pan_pride_day: '{#link to=|/用語#パンセクシュアル|}パンセクシュアル{/link} プライドデー'
+        transmasculine_day: '{#link to=|/用語#トランスマスキュリン|}トランスマスキュリン{/link} デー'
+        asexual_visibility_day: '{#link to=|/用語#アセクシュアル|}アセクシュアル{/link} 啓発デー'
+        bi_health_month: '{#link to=|/用語#バイセクシュアル|}バイセクシュアル{/link} 健康啓発月間'
         holocaust_remembrance_day: '国際ホロコースト追悼の日'
         family_equality_day: '国際ファミリー・エクアリティー・デー'
-        aro_month: '{/用語#アロマンティック=アロマンティック} 啓発月間'
+        aro_month: '{#link to=|/用語#アロマンティック|}アロマンティック{/link} 啓発月間'
         black_ribbon_day: 'ブラックリボン・デー'
-        black_queer_week: '黒人 {/用語#クィア=クィア} 歴史週間'
-        mena_lesbian_day: '中東・北アフリカ {/用語#レスビアン=レスビアン} と {/用語#クィア=クィア} ウーマンズ・プライド・デー'
+        black_queer_week: '黒人 {#link to=|/用語#クィア|}クィア{/link} 歴史週間'
+        mena_lesbian_day: '中東・北アフリカ {#link to=|/用語#レスビアン|}レスビアン{/link} と {#link to=|/用語#クィア|}クィア{/link} ウーマンズ・プライド・デー'
         hate_crime_awareness_week: '憎悪犯罪啓発週間'
         deaf_awareness_week: '聴覚障害者啓発週間'
         suicide_prevention_day: '世界自殺予防デー'
         suicide_prevention_month: '世界自殺予防月間'
         aids_awareness_month: 'AIDS啓発月間'
-        genderfluid_week: '{/用語#ジェンダーフルイッド=ジェンダーフルイッド} 啓発週間'
+        genderfluid_week: '{#link to=|/用語#ジェンダーフルイッド|}ジェンダーフルイッド{/link} 啓発週間'
         pan_week: 'パンセクシャル週間'
         parents_day: 'ジェンダー•エクスパンシヴ•パレンツ•デー'
         hiv_testing_day: '国際HIV検査デー'
@@ -1002,16 +1002,16 @@ calendar:
         world_sexual_health_day: '世界セクシュアルヘルスデー'
         aids_vaccine_day: '世界エイズワクチンデー'
         queer_youth_day: 'クィア若者の日'
-        omnisexual_day: '{/用語#オムニセクシャル=オムニセクシャル} デー'
-        unlabeled_day: '{/用語#ラベルなし=ラベルなし} 啓発デー'
-        trans_youth_day: '{/用語#トランスジェンダー=トランスジェンダー}の子供と若者デー'
-        mspec_lesbian_day: 'MSPEC{/用語#レズビアン=レズビアン} 啓発デー'
-        mspec_lesbian_week: 'MSPEC{/用語#レズビアン=レズビアン} 啓発週間'
-        mspec_gay_day: 'MSPEC{/用語#ゲイ=ゲイ} 啓発デー'
-        mspec_gay_week: 'MSPEC{/用語#ゲイ=ゲイ} 啓発週間'
+        omnisexual_day: '{#link to=|/用語#オムニセクシャル|}オムニセクシャル{/link} デー'
+        unlabeled_day: '{#link to=|/用語#ラベルなし|}ラベルなし{/link} 啓発デー'
+        trans_youth_day: '{#link to=|/用語#トランスジェンダー|}トランスジェンダー{/link}の子供と若者デー'
+        mspec_lesbian_day: 'MSPEC{#link to=|/用語#レズビアン|}レズビアン{/link} 啓発デー'
+        mspec_lesbian_week: 'MSPEC{#link to=|/用語#レズビアン|}レズビアン{/link} 啓発週間'
+        mspec_gay_day: 'MSPEC{#link to=|/用語#ゲイ|}ゲイ{/link} 啓発デー'
+        mspec_gay_week: 'MSPEC{#link to=|/用語#ゲイ|}ゲイ{/link} 啓発週間'
         sex_worker_day: '世界性労働者デー'
         sex_worker_pride: '性労働者プライド'
-        omnisexual_awareness_day: '{/用語#オムニセクシャル=オムニセクシャル 啓発デー'
+        omnisexual_awareness_day: '{#link to=|/用語#オムニセクシャル|}オムニセクシャル 啓発デー{/link}'
         trans_flag_day: 'トランス・フラグ・デー'
         alan_turing_day: 'アラン・チューリングの日'
         nonbinary_kids_day: 'ノンバイナリー子供の日'

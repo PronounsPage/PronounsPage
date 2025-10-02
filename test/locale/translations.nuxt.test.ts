@@ -1,4 +1,5 @@
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
+import { parseMessage, validate, visit } from 'messageformat';
 import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
@@ -16,6 +17,7 @@ const typeFlexibleKeys = new Set(['home.generator.alt']);
 
 interface CustomMatchers<R> {
     toMatchBaseTranslationSchema(): R;
+    toBeValidMessageFormat2Syntax(key: string): R;
     toBeValidPath(paths: RegExp[], key: string): R;
 }
 
@@ -69,6 +71,29 @@ function recursivelyValidateSchema(actual: Translations, base: Translations, par
     return messages;
 }
 
+function toBeValidMessageFormat2Syntax(this: MatcherState, actual: string, key: string): SyncExpectationResult {
+    let error = undefined;
+    try {
+        const message = parseMessage(actual);
+        validate(message);
+    } catch (caughtError) {
+        error = caughtError;
+    }
+    if (error === undefined) {
+        return {
+            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                'to be invalid MessageFormat 2 syntax',
+            pass: true,
+        };
+    } else {
+        return {
+            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                `to be valid MessageFormat 2 syntax: ${error}`,
+            pass: false,
+        };
+    }
+}
+
 function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key: string): SyncExpectationResult {
     const encoded = encodeURI(actual);
     const pass = paths.some((matcher) => encoded.match(matcher));
@@ -89,8 +114,6 @@ function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key:
 
 vi.mock('~/src/data.ts');
 
-const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
-
 const codes = ['_base', ...locales.map((locale) => locale.code)];
 
 describe.each(codes)('translations for $0', async (code) => {
@@ -106,6 +129,16 @@ describe.each(codes)('translations for $0', async (code) => {
         expect(translations).toMatchBaseTranslationSchema();
     });
 
+    test('contain valid MessageFormat 2 syntax', () => {
+        for (const key of deepListKeys(translations)) {
+            const translation = deepGet(translations, key);
+            if (typeof translation !== 'string') {
+                continue;
+            }
+            expect(translation).toBeValidMessageFormat2Syntax(key);
+        }
+    });
+
     test('contain valid internal links', async () => {
         const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const paths = routes.filter((route) => route.name !== 'path').map((route) => pathToRegexp(route.path));
@@ -115,9 +148,23 @@ describe.each(codes)('translations for $0', async (code) => {
             if (typeof translation !== 'string') {
                 continue;
             }
-            for (const match of translation.matchAll(pathRegex)) {
-                expect(match[1]).toBeValidPath(paths, key);
-            }
+            const message = parseMessage(translation);
+            visit(message, {
+                markup(markup) {
+                    if (markup.kind === 'open' && markup.name === 'link') {
+                        if (markup.options?.to === undefined) {
+                            throw new Error(`${key}: to option of ${JSON.stringify(markup)} must be defined`);
+                        }
+                        if (markup.options.to.type === 'variable') {
+                            return;
+                        }
+                        const match = markup.options.to.value.match(/^(\/.+?)(?:#.+)?$/);
+                        if (match) {
+                            expect(match[1]).toBeValidPath(paths, key);
+                        }
+                    }
+                },
+            });
         }
     });
 
@@ -133,4 +180,4 @@ describe.each(codes)('translations for $0', async (code) => {
     });
 });
 
-expect.extend({ toMatchBaseTranslationSchema, toBeValidPath });
+expect.extend({ toMatchBaseTranslationSchema, toBeValidPath, toBeValidMessageFormat2Syntax });
