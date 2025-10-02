@@ -36,7 +36,6 @@ home:
         header2: 'Generi ligilon'
         base: 'Surbaze de'
         alt: 'Vi povas ankaŭ enigi interŝanĝeblajn formojn en ĉiun kampo aparte, ekz. {#code}li&ŝi{/code} = «li» aŭ «ŝi».'
-        pronunciation: ~
         compressedAlternative: 'Uzi kompaktigitan format-alternativon'
     whatisit: 'Pri kio temas ĉiuj ĉi pronomoj?'
     mission:
@@ -441,8 +440,6 @@ links:
     blog: 'Blogo'
     mediaShort: 'Sociaj retejoj'
     media: 'Pronomejo.net (Pronouns.page) ĉe sociaj retejoj'
-
-people: ~
 
 community:
     header: 'Komunumo'

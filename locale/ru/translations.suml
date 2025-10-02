@@ -441,8 +441,6 @@ links:
     blogReact: 'Оставить реакции'
     blogReactAuthRequired: 'Войдите, чтобы оставлять реакции'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'

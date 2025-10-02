@@ -398,8 +398,6 @@ links:
     social: '소셜 미디어'
     languageVersions: '다른 언어 버전'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'
