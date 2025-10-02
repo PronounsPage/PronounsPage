@@ -235,7 +235,7 @@ faq:
                     A szótárak lassan kezdik el beépíteni ezeket a változtatásokat,
                     ami semmilyen módon nem teszi a változtatást jogtalanná.
                     De végül az új alakok, ha elég gyakran használják őket, bekerülnek a szótárakba.
-                    Például a {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link} elfogadja az {#link to=|/they|}egyes számú „ők”{/link} használatát nem bináris névmásként.
+                    Például a {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link} elfogadja az {#link to=|https://en.pronouns.page/they|}egyes számú „ők”{/link} használatát nem bináris névmásként.
                 - >
                     Elolvashatsz néhány {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}academic cikket{/link}
                     is a neonévmások témájában.
@@ -243,7 +243,8 @@ faq:
             question: 'Miért kellene feltüntetnem a névmásaimat a közösségi médiában lévő életrajzomban?'
             answer:
                 - >
-                    Ha cisz vagy (= nem transznemű), és a nemednek megfelelően használod a „{#link to=|/he|}he{/link}” vagy a „{#link to=|/she|}she{/link}” névmásokat,
+                    Ha cisz vagy (= nem transznemű), és a nemednek megfelelően használod a „{#link to=|https://en.pronouns.page/he|}he{/link}”
+                    vagy a „{#link to=|https://en.pronouns.page/she|}she{/link}” névmásokat,
                     akkor azt gondolhatod, hogy a névmásaid {#italics}egyértelműek{/italics}.
                     És igen, talán ez igaz is – feltéve, hogy a neved szerepel a profilban (és hagyományosan férfi vagy nő),
                     vagy ha a képed szerepel avatárként.
@@ -291,7 +292,7 @@ faq:
             answer:
                 - >
                     Mert a nem ≠ névmások. A névmások csak nyelvtani kérdések.
-                    A nem bináris emberek használhatnak bináris névmásokat, egyes leszbikusok kulturális okokból a {#link to=|/ő|}ő/őt{/link} alakot használják stb.
+                    A nem bináris emberek használhatnak bináris névmásokat, egyes leszbikusok kulturális okokból a ő/őt alakot használják stb.
                 - >
                     Egyszerűen mond ki hogy "Névmások"
         bigger-problems:
