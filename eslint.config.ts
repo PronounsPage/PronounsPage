@@ -94,6 +94,10 @@ export default withNuxt(
                         schema: 'locale/config.schema.json',
                     },
                     {
+                        fileMatch: ['locale/*/translations.suml'],
+                        schema: 'locale/translations.schema.json',
+                    },
+                    {
                         fileMatch: ['locale/*/nouns/nounsData.suml'],
                         schema: 'locale/nounsData.schema.json',
                     },

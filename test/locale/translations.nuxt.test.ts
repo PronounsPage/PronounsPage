@@ -58,14 +58,15 @@ function recursivelyValidateSchema(actual: Translations, base: Translations, par
     const messages = [];
     for (const [property, value] of Object.entries(actual)) {
         const key = parentKey ? `${parentKey}.${property}` : property;
-        if (base[property] === undefined || base[property] === null) {
+        const baseValue = base[property];
+        if (baseValue === undefined || baseValue === null || value === null) {
             continue;
         }
-        if (value !== null && !typeFlexibleKeys.has(key) && specificTypeOf(value) !== specificTypeOf(base[property])) {
-            messages.push(`${key} has type ${specificTypeOf(value)}, expected ${specificTypeOf(base[property])}`);
+        if (!typeFlexibleKeys.has(key) && specificTypeOf(value) !== specificTypeOf(baseValue)) {
+            messages.push(`${key} has type ${specificTypeOf(value)}, expected ${specificTypeOf(baseValue)}`);
         }
-        if (specificTypeOf(value) === 'object') {
-            messages.push(...recursivelyValidateSchema(value, base[property], key));
+        if (typeof value === 'object' && !Array.isArray(value) && typeof baseValue === 'object' && !Array.isArray(baseValue)) {
+            messages.push(...recursivelyValidateSchema(value, baseValue, key));
         }
     }
     return messages;

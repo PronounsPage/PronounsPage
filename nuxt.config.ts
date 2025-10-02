@@ -22,8 +22,8 @@ const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
 
 const locale = config.locale;
-const title = translations.title;
-const description = translations.description;
+const title = translations.title as string;
+const description = translations.description as string;
 const colour = '#C71585';
 
 const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
