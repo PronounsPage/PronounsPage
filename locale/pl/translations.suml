@@ -1080,25 +1080,20 @@ links:
             header: 'Nabór zgłoszeń'
             closed: 'Obecnie nabór zgłoszeń jest {#bold}zamknięty{/bold}.'
             rules:
-                -
-                    icon: 'map-marker-question'
-                    label: 'Tematyka'
+                tematyka:
+                    header: '{#icon name=map-marker-question/} Tematyka'
                     content: 'odkrywanie tożsamości płciowej, życie jako osoba niebinarna'
-                -
-                    icon: 'language'
-                    label: 'Język'
+                język:
+                    header: '{#icon name=language/} Język'
                     content: 'polski'
-                -
-                    icon: 'pencil-paintbrush'
-                    label: 'Forma'
+                forma:
+                    header: '{#icon name=pencil-paintbrush/} Forma'
                     content: 'dowolna (felieton, opowiadanie, wiersz, rysunek, komiks, …)'
-                -
-                    icon: 'ruler-triangle'
-                    label: 'Długość'
+                długość:
+                    header: '{#icon name=ruler-triangle/} Długość'
                     content: 'tekst max. ok. 5000 znaków bez spacji (ok. 1000 słów) / rysunek na max. dwie strony'
-                -
-                    icon: 'file-check'
-                    label: 'Format'
+                format:
+                    header: '{#icon name=file-check/} Format'
                     content: >
                         Dowolny popularny format tekstu,
                         grafiki wektorowej lub
@@ -1106,21 +1101,18 @@ links:
                         Pion (jeśli na pełną stronę) lub poziom (na pół).
                         Format strony: najprawdopodobniej A4.
                         Plik max. 10 MB.
-                -
-                    icon: 'info-square'
-                    label: 'Załącz info'
+                załącz:
+                    header: '{#icon name=info-square/} Załącz info'
                     content:
                         - 'imię i nazwisko lub pseudonim – jakkolwiek chcesz być podpisanx; nie potrzebujemy znać {#link to=|/terminologia#nekronim|}nekronimu{/link}'
                         - 'zaimki (plus opcjonalnie: link do wizytówki na zaimki.pl)'
                         - 'krótką notkę autorską w trzeciej osobie (max. 50 słów)'
                         - 'ostrzeżenia o zawartości („content warning” / „trigger warning”), np. o opisach przemocy, transfobii, zażywaniu alkoholu, etc.'
-                -
-                    icon: 'calendar'
-                    label: 'Termin'
+                termin:
+                    header: '{#icon name=calendar/} Termin'
                     content: 'Zgłoszenia otwarte bezterminowo. Jeśli/gdy prac zbierze się wystarczająco na kolejny numer, wtedy zdecydujemy o jego wydaniu.'
-                -
-                    icon: 'mailbox'
-                    label: 'Adres'
+                adres:
+                    header: '{#icon name=mailbox/} Adres'
                     content: '{#link to=|mailto:zin@zaimki.pl|}zin@zaimki.pl{/link}'
             disclaimer: >
                 Zgłaszając swoją pracę, udzielasz nam bezpłatnej licencji do opublikowania jej

@@ -11,6 +11,7 @@ import { useMainStore } from '~/store/index.ts';
 
 const props = defineProps<{
     params?: Record<string, string | number>;
+    list?: boolean;
 }>();
 
 const { $translator: translator } = useNuxtApp();
@@ -77,8 +78,19 @@ const onClick = async (e: MouseEvent) => {
 const attrs = useAttrs();
 
 const requiresWrapper = computed(() => {
-    return Object.keys(attrs).length > 0 || store.translationMode;
+    return props.list || Object.keys(attrs).length > 0 || store.translationMode;
 });
+
+const getWrapperType = (children: (VNode | string)[]): string => {
+    if (props.list) {
+        return 'ul';
+    }
+    const hasBlockElement = children.some((child) => typeof child === 'object' && child.type === 'p');
+    if (hasBlockElement) {
+        return 'div';
+    }
+    return 'span';
+};
 
 const renderMessageParts = (parts: MessagePart<never>[]) => {
     const stack: { name: string; options?: Record<string, unknown>; children: (VNode | string)[] }[] = [
@@ -111,9 +123,8 @@ const renderMessageParts = (parts: MessagePart<never>[]) => {
     }
 
     if (requiresWrapper.value) {
-        const hasBlockElement = stack[0].children.some((child) => typeof child === 'object' && child.type === 'p');
         return h(
-            hasBlockElement ? 'div' : 'span',
+            getWrapperType(stack[0].children),
             mergeProps(attrs, { class: classes.value, onClick }),
             stack[0].children,
         );
@@ -129,7 +140,7 @@ const standaloneMarkups: Record<string, (options: Record<string, unknown>) => VN
 
 const nestingMarkups: Record<string, (children: (VNode | string)[], options: Record<string, unknown>) => VNode> = {
     link: (children, options) => h(NuxtLink, { to: options.to as string }, () => children),
-    item: (children) => h('p', children),
+    item: (children) => h(props.list ? 'li' : 'p', children),
     italics: (children) => h('em', children),
     bold: (children) => h('strong', children),
     underline: (children) => h('u', children),
