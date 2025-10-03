@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
+import { computed } from 'vue';
 
 import type { TermsEntryRaw } from '#shared/classes.ts';
-import { buildFlags } from '#shared/flags.ts';
+import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { buildImageUrl } from '#shared/helpers.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
@@ -29,6 +30,7 @@ const dialogue = useDialogue();
 const pronounLibrary = await loadPronounLibrary(config);
 
 const { mainPronoun, pronounOpinions } = useMainPronoun(pronounLibrary, toRef(props, 'profile'), translator);
+const morphemeValues = computed(() => mainPronoun.value?.toMorphemeValues());
 
 const normaliseUrl = (url: string): string | null => {
     try {
@@ -149,7 +151,7 @@ const usedOpinions = computed(() => {
                                 <Flag
                                     v-if="typeof s.el === 'string'"
                                     :termkey="allFlags[s.el].display"
-                                    :name="$translateForPronoun(allFlags[s.el].display, mainPronoun)"
+                                    :name="translateFlag(translator, allFlags[s.el], morphemeValues)"
                                     :alt="$t(`flags_alt.${s.el.replace(/'/g, '*').replace(/ /g, '_')}`)"
                                     :img="`/flags/${s.el}.png`"
                                     :terms="terms || []"
