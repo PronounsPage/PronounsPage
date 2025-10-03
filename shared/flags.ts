@@ -1,3 +1,6 @@
+import type { MorphemeValues } from '#shared/language/morphemes.ts';
+import type { Translator } from '#shared/translator.ts';
+
 export interface Flag {
     display: string;
     asterisk?: boolean;
@@ -126,4 +129,22 @@ export const buildFlags = (locale: string): Record<string, Flag> => {
     });
     entries.sort((a, b) => a[1].display.localeCompare(b[1].display));
     return Object.fromEntries(entries);
+};
+
+export const translateFlag = (
+    translator: Translator,
+    flag: Flag,
+    morphemeValues: MorphemeValues | undefined,
+): string => {
+    const key = `flags.${flag.display.replace(/ /g, '_').replace(/'/g, '*')}`;
+    const parts = translator.getMessageFormat(key).formatToParts({});
+    let result = '';
+    for (const part of parts) {
+        if (part.type === 'text' || part.type === 'string') {
+            result += part.value;
+        } else if (part.type === 'markup' && part.kind === 'standalone' && part.name === 'morpheme') {
+            result += morphemeValues?.getSpelling(part.options!.name as string) ?? '';
+        }
+    }
+    return result;
 };

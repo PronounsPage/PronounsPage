@@ -1,7 +1,6 @@
 import { DateTime, Settings } from 'luxon';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import type { Pronoun } from '#shared/classes.ts';
 import { buildDict } from '#shared/helpers.ts';
 import { Translator } from '#shared/translator.ts';
 import { loadConfig, loadTranslations } from '~/src/data.ts';
@@ -35,13 +34,6 @@ export default defineNuxtPlugin({
             }
             return false;
         };
-        const translateForPronoun = (str: string, pronoun: Pronoun | null): string => {
-            let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}) || str;
-            if (pronoun) {
-                translation = pronoun.format(translation);
-            }
-            return translation;
-        };
 
         const locales = buildDict(function* () {
             const locales = buildLocaleList(config.locale);
@@ -66,7 +58,6 @@ export default defineNuxtPlugin({
                 translator,
                 t,
                 te,
-                translateForPronoun,
                 locales,
             },
         };
