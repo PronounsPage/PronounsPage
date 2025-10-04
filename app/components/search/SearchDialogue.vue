@@ -25,7 +25,7 @@ defineExpose({ open, close });
 </script>
 
 <template>
-    <dialog ref="dialogue" class="container m-auto h-100 rounded border" @mousedown="onMousedown">
+    <dialog ref="dialogue" class="container m-auto h-100 rounded border bg-light" @mousedown="onMousedown">
         <SearchForm ref="searchForm" @selected="close()" />
     </dialog>
 </template>
