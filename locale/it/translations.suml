@@ -1155,7 +1155,7 @@ footer:
     sibling: 'Progetti correlati'
     stats:
         header: 'Statistiche'
-        overall: 'tutte le versioni linguistiche'
+        overall: 'tutte le localizzazioni'
         current: 'solo questa versione'
         keys:
             users: 'Utenti registrati'
@@ -1667,7 +1667,7 @@ calendar:
         mspec_lesbian_day: 'Giornata della visibilità e sensibilizzazione sulle lesbiche nello spettro multiplo'
         mspec_lesbian_week: 'Settimana della visibilità e sensibilizzazione sulle lesbiche nello spettro multiplo'
         mspec_gay_day: 'Giornata della visibilità e sensibilizzazione sui gay nello spettro multiplo'
-        mspec_gay_week: 'Settimana della visibilità e sensibilizzazione sui gay nello spettro multiplo'
+        mspec_gay_week: 'Settimana della visibilità e sensibilizzazione sui gay multispec'
         spring_testing_week: 'Settimana primaverile Europea dei test HIV'
         autumn_testing_week: 'Settimana autunnale Europea dei test HIV'
         sex_worker_day: 'Giornata internazionale del lavoro sessuale' # italians don’t use “sex work” a lot, we just say prostitution but thats derogatory and a strictly female-related word. I still translated it as best as I could but it sounds a little awkward, I apologise
