@@ -103,7 +103,7 @@ onKeyStroke('Enter', (event) => {
                 <Icon v="eye" />
                 {{ $t('translationMode.preview') }}
             </p>
-            <TranslationsRenderPreview :value="editedValue" />
+            <TranslationsRenderPreview :translation-key :value="editedValue" />
         </div>
         <div class="d-flex gap-1 justify-content-end border-top p-3">
             <button type="button" class="btn btn-outline-dark" @click="close()">
