@@ -1,15 +1,13 @@
 <script setup lang="ts">
 import { parseMessage, visit } from 'messageformat';
-import type { MessagePart } from 'messageformat';
-import { useNuxtApp } from 'nuxt/app';
 
 import renderMessageParts from '~/utils/renderMessageParts.ts';
 
 const props = defineProps<{
+    translationKey: string;
     value: string | string[] | undefined;
+    translatable?: boolean;
 }>();
-
-const { $translator: translator } = useNuxtApp();
 
 const message = computed(() => {
     if (props.value === undefined) {
@@ -36,22 +34,16 @@ const params = computed(() => {
     return params;
 });
 
-const parts = ref<MessagePart<never>[]>([]);
-const error = ref<unknown | undefined>();
-
-watchEffect(() => {
-    try {
-        parts.value = translator.buildMessageFormat(props.value).formatToParts(params.value);
-        error.value = undefined;
-    } catch (caughtError) {
-        parts.value = [];
-        error.value = caughtError;
-    }
-});
+const { attrs, parts, error } = useTranslatable(
+    () => props.translationKey,
+    params,
+    props.translatable,
+    () => props.value,
+);
 
 const render = () => renderMessageParts(
     parts.value,
-    {},
+    attrs.value,
     { preview: true },
 );
 </script>
