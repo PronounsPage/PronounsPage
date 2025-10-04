@@ -10,7 +10,6 @@ const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'Ar
 interface Egg {
     spelling: string;
     message: string;
-    init?: () => Promise<void>;
 }
 
 const EGGS_BY_LOCALE: Partial<Record<LocaleCode, Egg>> = {
@@ -21,20 +20,6 @@ const EGGS_BY_LOCALE: Partial<Record<LocaleCode, Egg>> = {
     en: {
         spelling: 'shavian',
         message: 'Congrats! You\'ve discovered an easter egg!<br/>Check out details in the footer, all the way down!',
-        init(): Promise<void> {
-            return new Promise((resolve, reject) => {
-                const font = document.createElement('link');
-                font.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap';
-                font.rel = 'stylesheet';
-                document.head.appendChild(font);
-
-                const script = document.createElement('script');
-                script.src = 'https://unpkg.com/to-shavian@0.3.1/dist/index.js';
-                script.onload = () => resolve();
-                script.onerror = () => reject(new Error(`Script load error for ${script.src}`));
-                document.head.appendChild(script);
-            });
-        },
     },
 };
 
@@ -48,9 +33,6 @@ const egg = EGGS_BY_LOCALE[config.locale];
 const keypressed = async (event: KeyboardEvent) => {
     lastCharacters.value = [...lastCharacters.value.slice(-9), event.key];
     if (lastCharacters.value.join(',') === konami.join(',') && egg) {
-        if (egg.init) {
-            await egg.init();
-        }
         await dialogue.alert(egg.message);
         store.setSpelling(egg.spelling);
     }
