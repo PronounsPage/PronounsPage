@@ -2,11 +2,11 @@ import { useNuxtApp } from 'nuxt/app';
 import type { FetchOptions } from 'ofetch';
 import { getCurrentInstance, h, render } from 'vue';
 
-import DialogueBox from '../components/DialogueBox.vue';
-import type { DialogueMessage } from '../components/DialogueBox.vue';
-
 import type { Color, ModalSize } from '#shared/bootstrap.ts';
 import { random } from '#shared/helpers.ts';
+import DialogueBox from '~/components/DialogueBox.vue';
+import type { DialogueMessage } from '~/components/DialogueBox.vue';
+import TranslationsDialogue from '~/components/translations/TranslationsDialogue.vue';
 
 export default (to: string = 'body') => {
     const { $translator: translator } = useNuxtApp();
@@ -17,9 +17,8 @@ export default (to: string = 'body') => {
         choice: boolean,
         message: string | DialogueMessage,
         colour: Color,
-        value: string | string[] | undefined,
         size: ModalSize,
-    ): Promise<string | string[] | undefined> => {
+    ): Promise<void> => {
         return new Promise((resolve, reject) => {
             if (typeof message === 'string') {
                 message = { message };
@@ -32,11 +31,10 @@ export default (to: string = 'body') => {
                 message: message.message || (choice ? translator.translate('confirm.header') : undefined),
                 margin: message.margin ?? true,
                 colour,
-                value,
                 size: message.size ?? size,
-                onConfirm: (value) => {
+                onConfirm: () => {
                     hide();
-                    resolve(value);
+                    resolve();
                 },
                 onCancel: () => {
                     hide();
@@ -57,29 +55,35 @@ export default (to: string = 'body') => {
         message: string | DialogueMessage,
         color: Color = 'primary',
     ): Promise<void> => {
-        return show(false, message, color, undefined, undefined).then(() => undefined);
+        return show(false, message, color, undefined);
     };
 
     const confirm = (
         message: string | DialogueMessage = '',
         colour: Color = 'primary',
     ): Promise<void> => {
-        return show(true, message, colour, undefined, undefined).then(() => undefined);
+        return show(true, message, colour, undefined);
     };
 
     const editor = (
+        translationKey: string,
         value: string | string[],
-        message: string | DialogueMessage = '',
-        color: Color = 'primary',
-    ): Promise<string | string[] | undefined> => {
-        return show(false, message, color, value, 'lg');
+    ) => {
+        const vnode = h(TranslationsDialogue, {
+            translationKey,
+            value,
+            onClose: () => hide(),
+        });
+        vnode.key = random();
+        vnode.appContext = self.appContext;
+        render(vnode, document.querySelector(to)!);
     };
 
     const alertRaw = (
         message: string | DialogueMessage,
         color: Color = 'primary',
     ): Promise<void> => {
-        return show(false, `<pre class="text-start"><code>${message}</code></pre>`, color, undefined, 'lg').then(() => undefined);
+        return show(false, `<pre class="text-start"><code>${message}</code></pre>`, color, 'lg');
     };
 
     const postWithAlertOnError = async <T = unknown>(

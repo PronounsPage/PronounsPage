@@ -1312,6 +1312,10 @@ translationMode:
         in which you can modify the translation and compare it to the English text.
         Remember to click on the button “Commit changes” once you're done.
     logIn: 'You need to be logged in to propose translations'
+    translate: 'Translate {$key}'
+    base: 'Base'
+    translation: 'Translation'
+    preview: 'Preview'
     changes: 'Changes'
     commit: 'Commit changes'
     revert: 'Revert changes'
