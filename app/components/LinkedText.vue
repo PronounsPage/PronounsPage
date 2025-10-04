@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { h } from 'vue';
+import { h, mergeProps } from 'vue';
 import type { VNode } from 'vue';
 
 import useConfig from '../composables/useConfig.ts';
@@ -17,7 +17,7 @@ const props = defineProps<{
 }>();
 
 const config = useConfig();
-const { handleSpelling } = useSpelling();
+const { handleSpelling, wrapperClass } = useSpelling();
 
 const attrs = useAttrs();
 
@@ -41,7 +41,7 @@ const render = () => {
             return h(Icon, { v: buffer });
         }
 
-        const attrsWithContent = { ...attrs, innerHTML: handleSpelling(buffer) };
+        const attrsWithContent = mergeProps(attrs, { innerHTML: handleSpelling(buffer), class: wrapperClass.value });
 
         if (!isLink) {
             return h('span', attrsWithContent);

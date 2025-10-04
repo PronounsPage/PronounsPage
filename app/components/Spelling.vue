@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { h } from 'vue';
+import { h, mergeProps } from 'vue';
 
 import useSpelling from '../composables/useSpelling.ts';
 
@@ -12,7 +12,7 @@ const props = defineProps<{
     markdown?: boolean;
 }>();
 
-const { handleSpelling } = useSpelling();
+const { handleSpelling, wrapperClass } = useSpelling();
 
 const attrs = useAttrs();
 
@@ -26,7 +26,7 @@ const render = () => {
         text = safeInlineMarkdown(text);
     }
 
-    return h('span', { ...attrs, innerHTML: handleSpelling(text) });
+    return h('span', mergeProps(attrs, { innerHTML: handleSpelling(text), class: wrapperClass.value }));
 };
 </script>
 

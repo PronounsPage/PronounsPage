@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { parseMessage, visit } from 'messageformat';
 
-import renderMessageParts from '~/utils/renderMessageParts.ts';
-
 const props = defineProps<{
     translationKey: string;
     value: string | string[] | undefined;
@@ -37,6 +35,7 @@ const { attrs, parts, error } = useTranslatable(
     props.translatable,
     () => props.value,
 );
+const renderMessageParts = useMessagePartsRenderer();
 
 const render = () => renderMessageParts(
     parts.value,

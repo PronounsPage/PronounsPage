@@ -16,6 +16,7 @@ const key = computed(() => {
 });
 
 const { attrs: attrsForTranslatable, parts } = useTranslatable(key, () => props.params ?? {}, true);
+const renderMessageParts = useMessagePartsRenderer();
 
 const attrs = useAttrs();
 const render = () => renderMessageParts(
