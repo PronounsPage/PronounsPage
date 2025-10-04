@@ -1,20 +1,76 @@
-import futurus from 'avris-futurus';
 import { useCookie } from 'nuxt/app';
-import zhConverter from 'zh_cn_zh_tw';
-
-import { hbsLatinToCyrillic } from '../../locale/hbs/script.ts';
 
 import useConfig from './useConfig.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { escapeHtml } from '#shared/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
-declare global {
-    interface Window {
-        toShavian?(text: string): string;
-    }
+interface Spelling {
+    apply: (text: string) => string;
+    wrapperClass?: string;
 }
+
+const spellings: Partial<Record<LocaleCode, Record<string, () => Promise<Spelling>>>> = {
+    zh: {
+        simplified: async () => {
+            const { convertToSimplifiedChinese } = await import('zh_cn_zh_tw');
+            return {
+                apply: (text) => {
+                    return convertToSimplifiedChinese(text);
+                },
+            };
+        },
+    },
+    pl: {
+        futurysci: async () => {
+            const { futuriseText } = (await import('avris-futurus')).default;
+            return {
+                apply: (text) => {
+                    return futuriseText(text);
+                },
+            };
+        },
+        caron: async () => {
+            return {
+                apply: (text) => {
+                    // https://www.reddit.com/r/linguisticshumor/comments/1lqrhro/seriously_why_dont_we_have_%C4%8D_%C5%99_%C5%A1_and_%C5%BE_instead_of/
+                    return text
+                        .replaceAll('cz', 'č').replaceAll('rz', 'ř').replaceAll('sz', 'š').replaceAll('ż', 'ž')
+                        .replaceAll('Cz', 'Č').replaceAll('Rz', 'Ř').replaceAll('sz', 'Š').replaceAll('ż', 'Ž');
+                },
+            };
+        },
+    },
+    en: {
+        shavian: async () => {
+            const toShavian = (await import('to-shavian')).default;
+            return {
+                apply: (text) => {
+                    return text.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
+                        if (htmlTag) {
+                            return htmlTag;
+                        }
+
+                        return toShavian(text);
+                    });
+                },
+                wrapperClass: 'shavian',
+            };
+        },
+    },
+    hbs: {
+        cyrillic: async () => {
+            const { hbsLatinToCyrillic } = await import('~~/locale/hbs/script.ts');
+            return {
+                apply: (text) => {
+                    return hbsLatinToCyrillic(text);
+                },
+            };
+        },
+    },
+};
 
 export default () => {
     const config = useConfig();
@@ -26,51 +82,25 @@ export default () => {
         spellingCookie.value = store.spelling;
     };
 
+    const spelling = ref<Spelling | undefined>();
+
+    watchEffect(async () => {
+        if (!store.spelling || !spellings[config.locale]?.[store.spelling]) {
+            spelling.value = undefined;
+            return;
+        }
+        spelling.value = await spellings[config.locale]![store.spelling]();
+    });
+
     return {
-        handleSpelling(text: string): string {
-            if (config.locale === 'zh' && store.spelling === 'simplified') {
-                return zhConverter.convertToSimplifiedChinese(text);
+        handleSpelling: (text: string): string => {
+            if (!spelling.value) {
+                return text;
             }
-
-            if (config.locale === 'pl' && store.spelling === 'futurysci') {
-                return futurus.futuriseText(text);
-            }
-
-            if (config.locale === 'pl' && store.spelling === 'caron') {
-                // https://www.reddit.com/r/linguisticshumor/comments/1lqrhro/seriously_why_dont_we_have_%C4%8D_%C5%99_%C5%A1_and_%C5%BE_instead_of/
-                return text
-                    .replaceAll('cz', 'č').replaceAll('rz', 'ř').replaceAll('sz', 'š').replaceAll('ż', 'ž')
-                    .replaceAll('Cz', 'Č').replaceAll('Rz', 'Ř').replaceAll('sz', 'Š').replaceAll('ż', 'Ž');
-            }
-
-            if (config.locale === 'en' && store.spelling === 'shavian') {
-                if (typeof window === 'undefined' || !window.toShavian) {
-                    setSpelling(''); // dependencies not loaded, disable
-                    return text;
-                }
-
-                return text.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
-                    if (htmlTag) {
-                        return htmlTag;
-                    }
-
-                    return window.toShavian!(text);
-                });
-            }
-
-            if (config.locale === 'hbs' && store.spelling === 'cyrillic') {
-                return hbsLatinToCyrillic(text);
-            }
-
-            return text;
+            return spelling.value.apply(text);
         },
         wrapperClass: computed((): string | undefined => {
-            if (config.locale === 'en' && store.spelling === 'shavian') {
-                return 'shavian';
-            }
-            if (config.locale === 'tok' && store.spelling === 'sitelen') {
-                return 'sitelen';
-            }
+            return spelling.value?.wrapperClass;
         }),
         convertName(name: string): string {
             if (config.locale === 'tok') {
