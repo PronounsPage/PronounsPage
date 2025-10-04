@@ -320,11 +320,7 @@ const impersonate = async (email: string) => {
                     </AdminDashboardCard>
                     <AdminDashboardCard
                         v-if="stats &&
-                            $isGranted(PermissionAreas.Translations, locale) &&
-                            (
-                                stats.locales[locale].translations.missing > 0 ||
-                                stats.locales[locale].translations.awaitingApproval > 0
-                            ) ||
+                            $isGranted(PermissionAreas.Translations, locale) ||
                             stats &&
                             $isGranted(PermissionAreas.Code, locale) &&
                             stats.locales[locale].translations.awaitingMerge > 0"
@@ -335,6 +331,7 @@ const impersonate = async (email: string) => {
                         :locale
                         icon="language"
                         header="Translations"
+                        link="/admin/translations"
                         :counts="[
                             {
                                 name: 'missing',

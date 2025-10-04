@@ -16,11 +16,21 @@ const missingTranslations = translator.listMissingTranslations();
     <Page wide>
         <NotFound v-if="!$isGranted(PermissionAreas.Translations)" />
         <div v-else>
-            <p>
+            <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">
                     <Icon v="user-cog" />
                     <T>admin.header</T>
                 </nuxt-link>
+                <span>
+                    <nuxt-link to="/admin/translations">
+                        <Icon v="language" />
+                        Current translations
+                    </nuxt-link>
+                    <nuxt-link to="/admin/translations/awaiting">
+                        <Icon v="language" />
+                        Awaiting translations
+                    </nuxt-link>
+                </span>
             </p>
             <h2>
                 <Icon v="language" />
@@ -44,8 +54,19 @@ const missingTranslations = translator.listMissingTranslations();
                         <tbody>
                             <tr v-for="key in missingTranslations" :key>
                                 <td>{{ key }}</td>
-                                <td>{{ $translator.get(key, true) }}</td>
-                                <td><T>{{ key }}</T></td>
+                                <td>
+                                    <TranslationsRenderPreview
+                                        :translation-key="key"
+                                        :value="translator.get(key, true)"
+                                    />
+                                </td>
+                                <td>
+                                    <TranslationsRenderPreview
+                                        :translation-key="key"
+                                        :value="translator.get(key)"
+                                        translatable
+                                    />
+                                </td>
                             </tr>
                         </tbody>
                     </table>
