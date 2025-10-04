@@ -21,6 +21,11 @@ export default () => {
     const store = useMainStore();
     const spellingCookie = useCookie('spelling', longtimeCookieSetting);
 
+    const setSpelling = (spelling: string): void => {
+        store.setSpelling(spelling);
+        spellingCookie.value = store.spelling;
+    };
+
     return {
         handleSpelling(str: string): string {
             if (config.locale === 'zh' && store.spelling === 'simplified') {
@@ -41,7 +46,7 @@ export default () => {
 
             if (config.locale === 'en' && store.spelling === 'shavian') {
                 if (typeof window === 'undefined' || !window.toShavian) {
-                    this.setSpelling(''); // dependencies not loaded, disable
+                    setSpelling(''); // dependencies not loaded, disable
                     return str;
                 }
 
@@ -82,9 +87,6 @@ export default () => {
 
             return escapeHtml(name);
         },
-        setSpelling(spelling: string): void {
-            store.setSpelling(spelling);
-            spellingCookie.value = store.spelling;
-        },
+        setSpelling,
     };
 };
