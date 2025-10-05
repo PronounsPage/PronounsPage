@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 import { buildPronoun, buildPronounUsage } from '#shared/buildPronoun.ts';
 import { PronounGroup, Pronoun, PronounLibrary } from '#shared/classes.ts';
 import { deepSet } from '#shared/helpers.ts';
-import { Translator } from '#shared/translator.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import type { NullPronounsConfig } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { configWithPronouns } from '~~/test/fixtures/config.ts';

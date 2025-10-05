@@ -6,7 +6,8 @@ import { Pronoun, PronounGroup } from './classes.ts';
 import type { PronounLibrary, PronounUsage } from './classes.ts';
 import Compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
-import type { Translator } from './translator.ts';
+
+import type { Translator } from '#shared/translations/translator.ts';
 
 export const normaliseKey = (key: string): string => {
     return key.toLowerCase();

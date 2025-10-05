@@ -1,10 +1,9 @@
 import { MessageFormat } from 'messageformat';
 
-import type { Config } from '../locale/config.ts';
-import type { Translations } from '../locale/translations.ts';
-
-import { deepGet } from './helpers.ts';
-import { listMissingTranslations } from './missingTranslations.ts';
+import { deepGet } from '#shared/helpers.ts';
+import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { Translations } from '~~/locale/translations.ts';
 
 export class Translator {
     translations: Translations;

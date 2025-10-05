@@ -8,7 +8,7 @@ import { describe, expect, test } from 'vitest';
 
 import { extractMetadata } from '#shared/blog/metadata.ts';
 import parseMarkdown from '#shared/parseMarkdown.ts';
-import { Translator } from '#shared/translator.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';

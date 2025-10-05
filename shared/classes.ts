@@ -1,7 +1,6 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
 import { buildDict, buildList, escapeControlSymbols, removeSuffix } from './helpers.ts';
-import type { Translator } from './translator.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '#shared/language/morphemes.ts';
@@ -15,6 +14,7 @@ import type {
     Gender,
     Numerus,
 } from '#shared/nouns.ts';
+import type { Translator } from '#shared/translations/translator.ts';
 import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';

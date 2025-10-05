@@ -6,7 +6,7 @@ import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
 import type { NounsData } from '#shared/nouns.ts';
-import { Translator } from '#shared/translator.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';

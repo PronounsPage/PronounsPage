@@ -7,7 +7,7 @@ import type { RouteRecordRaw } from 'vue-router';
 import { buildPronoun, parsePronouns } from '#shared/buildPronoun.ts';
 import type { Pronoun } from '#shared/classes.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
-import { Translator } from '#shared/translator.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';

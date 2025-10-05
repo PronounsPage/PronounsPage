@@ -1,5 +1,5 @@
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
-import type { Translator } from '#shared/translator.ts';
+import type { Translator } from '#shared/translations/translator.ts';
 
 export interface Flag {
     display: string;

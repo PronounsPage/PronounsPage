@@ -9,7 +9,7 @@ import type { LocaleDescription } from '../locale/locales.ts';
 import type { Translations } from '../locale/translations.ts';
 
 import { newDate } from '#shared/helpers.ts';
-import { listMissingTranslations } from '#shared/missingTranslations.ts';
+import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
 import { loadTranslator } from '~~/server/data.ts';
 import type { Database } from '~~/server/db.ts';
 import { loadSuml } from '~~/server/loader.ts';

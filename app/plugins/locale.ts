@@ -2,7 +2,7 @@ import { DateTime, Settings } from 'luxon';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { buildDict } from '#shared/helpers.ts';
-import { Translator } from '#shared/translator.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import { loadConfig, loadTranslations } from '~/src/data.ts';
 import baseTranslations from '~~/locale/_base/translations.suml';
 

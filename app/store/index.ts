@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 
 import type { Day } from '#shared/calendar/helpers.ts';
 import { buildDict } from '#shared/helpers.ts';
-import type { Translator } from '#shared/translator';
+import type { Translator } from '#shared/translations/translator.ts';
 import type { Account, User } from '#shared/user.ts';
 import { parseUserJwt } from '~/src/auth.ts';
 

@@ -35,7 +35,7 @@ import {
     newDate,
     PermissionAreas,
 } from '#shared/helpers.ts';
-import type { Translator } from '#shared/translator.ts';
+import type { Translator } from '#shared/translations/translator.ts';
 import type { Authenticator, User } from '#shared/user.ts';
 import { usernameRegex, usernameUnsafeRegex } from '#shared/username.ts';
 import locales from '~~/locale/locales.ts';

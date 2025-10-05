@@ -1,5 +1,6 @@
 import { fetchJson } from './fetchJson.ts';
-import type { Translator } from './translator.ts';
+
+import type { Translator } from '#shared/translations/translator.ts';
 
 let census_groups: Record<string, string> = {};
 let census_comparisons: Record<string, string> = {};
