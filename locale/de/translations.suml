@@ -309,7 +309,7 @@ faq:
                     Und wenn wir den kulturellen Aspekt betrachten ist „Geschlecht“ nur ein soziales Konstrukt.
                     Je nach Zeit und Ort kann „eine Frau“ oder „ein Mann“ zu sein bedeuten, radikal unterschiedliche Rechte,
                     Pflichten, Normen zu haben... In Europa trugen Männer früher hohe Absätze und Strümpfe,
-                    während die Ureinwohner Nordamerikas seit Jahrhunderten ein drittes Geschlecht anerkennen
+                    während die Ureinwohner*innen Nordamerikas seit Jahrhunderten ein drittes Geschlecht anerkennen
                     {#link to=|https://de.wikipedia.org/wiki/Two-Spirit|}(two-spirit){/link}, etc.
                 - >
                     Nicht-binär ist ein Oberbegriff, der die Identität von Menschen beschreibt,
@@ -1132,17 +1132,17 @@ crud:
     edit: 'Bearbeiten'
     add: 'Hinzufügen'
     filter: 'Filter'
-    filterLong: 'Liste filtern...'
+    filterLong: 'Liste filtern…'
     resetFilter: 'Filter zurücksetzen'
     search: 'Suchen…'
     all: 'Alle'
     author: 'Hinzugefügt von'
     saved: 'Änderungen erfolgreich gespeichert!'
-    loginRequired: '{#link to=|/account|}Log dich ein{/link} um Eintrag einzureichen'
+    loginRequired: '{#link to=|/account|}Log dich ein{/link} um einen Eintrag einzureichen'
     copyLink: 'Link kopieren'
     copy: 'Kopieren'
     download: '{$name} herunterladen'
-    loadAll: 'Alle laden...'
+    loadAll: 'Alle laden…'
     validation:
         genericForm: 'Das gesendete Formular ist fehlerhaft. Behebe die Probleme und sende es erneut.'
         listMaxLength: 'Die maximale Anzahl von Elementen in dieser Liste ist {$maxlength}.'
@@ -1173,7 +1173,7 @@ footer:
             pageviews: 'Seitenaufrufe'
             cards: 'Karten'
             visitDuration: 'Durchschnittliche Besuchsdauer'
-            responseTime: 'Durchschnittliche Antwortszeit'
+            responseTime: 'Durchschnittliche Reaktionszeit'
             uptime: 'Betriebszeit'
             visitors: 'Einmalige Besucher*inner'
         month: 'Monat'
