@@ -132,14 +132,11 @@ function toBeValidPath(
     }
 }
 
-function listTranslations(translations: Translations): { key: string; value: string }[] {
-    return deepListKeys(translations)
+function listTranslations(translator: Translator): { key: string; value: string }[] {
+    return deepListKeys(translator.translations)
         .map((key) => {
-            let value = deepGet(translations, key) as string | string[];
-            if (Array.isArray(value)) {
-                value = value.map((item) => `{#item}${item}{/item}`).join('');
-            }
-            return { key, value };
+            const value = deepGet(translator.translations, key) as string | string[];
+            return { key, value: translator.buildMessageFormatSource(value) };
         });
 }
 
@@ -163,7 +160,7 @@ describe.each(codes)('translations for $0', async (code) => {
     });
 
     test('contain valid MessageFormat 2 syntax', () => {
-        for (const { key, value } of listTranslations(translations)) {
+        for (const { key, value } of listTranslations(translator)) {
             expect(value).toBeValidMessageFormat2Syntax(key);
         }
     });
@@ -172,7 +169,7 @@ describe.each(codes)('translations for $0', async (code) => {
         const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const paths = routes.filter((route) => route.name !== 'path').map((route) => pathToRegexp(route.path));
 
-        for (const { key, value } of listTranslations(translations)) {
+        for (const { key, value } of listTranslations(translator)) {
             const message = parseMessage(value);
             visit(message, {
                 markup(markup) {

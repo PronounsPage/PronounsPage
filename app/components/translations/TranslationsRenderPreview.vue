@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { parseMessage, visit } from 'messageformat';
+import { useNuxtApp } from 'nuxt/app';
 
 const props = defineProps<{
     translationKey: string;
@@ -7,15 +8,9 @@ const props = defineProps<{
     translatable?: boolean;
 }>();
 
-const message = computed(() => {
-    if (props.value === undefined) {
-        return;
-    }
-    if (Array.isArray(props.value)) {
-        return parseMessage(props.value.map((item) => `{#item}${item}{/item}`).join(''));
-    }
-    return parseMessage(props.value);
-});
+const { $translator: translator } = useNuxtApp();
+
+const message = computed(() => parseMessage(translator.buildMessageFormatSource(props.value)));
 
 const params = computed(() => {
     if (message.value === undefined) {

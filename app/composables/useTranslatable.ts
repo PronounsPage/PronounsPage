@@ -1,4 +1,5 @@
 import type { MaybeRefOrGetter } from '@vueuse/core';
+import { MessageFormat } from 'messageformat';
 import type { MessagePart } from 'messageformat';
 
 import useDialogue from '~/composables/useDialogue.ts';
@@ -37,7 +38,8 @@ export default (
             error.value = undefined;
         } else {
             try {
-                parts.value = translator.buildMessageFormat(value.value).formatToParts(toValue(params));
+                const messageFormat = new MessageFormat(undefined, translator.buildMessageFormatSource(value.value));
+                parts.value = messageFormat.formatToParts(toValue(params));
                 error.value = undefined;
             } catch (caughtError) {
                 parts.value = [];
