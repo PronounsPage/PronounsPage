@@ -20,8 +20,7 @@ const emit = defineEmits<{
 const { $t, $te } = useNuxtApp();
 
 const translateName = (event: Event): string => {
-    const [name, param] = event.name.split('$');
-    return $te(`calendar.events.${name}`, true) ? $t(`calendar.events.${name}`, { param }) : name;
+    return $te(`calendar.events.${event.name}`, true) ? $t(`calendar.events.${event.name}`) : event.name;
 };
 
 const events = computed((): TranslatedEvent[] => {

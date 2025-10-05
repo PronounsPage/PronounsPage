@@ -2332,7 +2332,6 @@ calendar:
         11: 'w listopadzie'
         12: 'w grudniu'
     events:
-        nameday: 'Imieniny: {#link to=|/imiona#{$param}|}{$param}{/link}'
         pride_month: 'Miesiąc {#link to=|/terminologia#pride|}Dumy{/link}'
         trans_month: 'Miesiąc Świadomości nt. {#link to=|/terminologia#transpłciowość|}Transpłciowości{/link}'
         zaimki_birthday: 'Urodziny zaimki.pl'
