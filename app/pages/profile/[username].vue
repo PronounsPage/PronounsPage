@@ -4,7 +4,7 @@ import { useNuxtApp, useFetch } from 'nuxt/app';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import type { TermsEntryRaw } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
-import { buildFlags } from '#shared/flags.ts';
+import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { sleep, PermissionAreas } from '#shared/helpers.ts';
 import opinions from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
@@ -25,13 +25,7 @@ definePageMeta({
     },
 });
 
-const {
-    $translator: translator,
-    $translateForPronoun: translateForPronoun,
-    $user: visitor,
-    $multiIsGranted: multiIsGranted,
-    $isSafari: isSafari,
-} = useNuxtApp();
+const { $translator: translator, $user: visitor, $multiIsGranted: multiIsGranted, $isSafari: isSafari } = useNuxtApp();
 const route = useRoute();
 const router = useRouter();
 const config = useConfig();
@@ -81,7 +75,7 @@ useSimpleHead({
     noindex: true,
     keywords: computed(() => profile.value?.flags?.map((flagName) => flags[flagName])
         .filter((flag) => flag !== undefined)
-        .map((flag) => translateForPronoun(flag.display, mainPronoun.value))),
+        .map((flag) => translateFlag(translator, flag, mainPronoun.value?.toMorphemeValues()))),
 }, translator);
 
 await userAsyncData;

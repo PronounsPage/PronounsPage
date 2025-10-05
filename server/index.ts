@@ -21,7 +21,6 @@ import mfaRoute from './express/mfa.ts';
 import profileRoute from './express/profile.ts';
 import sentryRoute from './express/sentry.ts';
 import subscriptionRoute from './express/subscription.ts';
-import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
@@ -150,7 +149,6 @@ router.use(mfaRoute);
 router.use(censusRoute);
 router.use(imagesRoute);
 router.use(calendarRoute);
-router.use(translationsRoute);
 router.use(subscriptionRoute);
 router.use(discord);
 

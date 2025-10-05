@@ -5,15 +5,10 @@ import { approveNounEntry } from '~~/server/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
+    checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Nouns)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Nouns);
 
     const id = getRouterParam(event, 'id')!;
     const db = useDatabase();

@@ -10,7 +10,7 @@ home:
     about:
         - >
             Todes temos pronomes. São as palavras que usamos no lugar do nome para referir-nos a alguém já mencionado.
-            A maioria das pessoas usa {/ele=«ele»} e {/ela=«ela»}. Assumimos automaticamente qual usar com base na aparência.
+            A maioria das pessoas usa {#link to=|/ele|}«ele»{/link} e {#link to=|/ela|}«ela»{/link}. Assumimos automaticamente qual usar com base na aparência.
             Mas a realidade não é tão simples…
         - >
             O gênero é complexo. Algumas pessoas não «aparentam» o seu gênero.
@@ -23,7 +23,7 @@ home:
             Por que é importante? Por uma simples questão de decência humana.
             Você não chamaria «Lúcia» de «Alícia» só porque gosta mais desse nome
             ou porque «fulana tem mais cara de Lúcia para você».
-            Ou, inclusive, se ela <em>sim</em> se chama «Lúcia» na sua certidão de nascimento,
+            Ou, inclusive, se ela {#italics}sim{/italics} se chama «Lúcia» na sua certidão de nascimento,
             mas odeia esse nome e prefere usar «Alícia».
             É exatamente o mesmo com os pronomes –
             se não quer ser grosseiro com alguém, você se refere a el corretamente.
@@ -38,22 +38,22 @@ home:
         button: 'Mostrar o gerador'
         header2: 'Gerar uma ligação'
         base: 'Baseado em'
-        alt: 'Também é possível introduzir formas intercambiáveis separadas em cada campo, p. ex. <code> ele & ela</code> = “ele” ou "ela”.'
-        pronunciation: 'Também é possível especificar a pronúncia usando o AFI, p. ex. <code>elx|ˈe.l</code> = “elx”, se pronuncia /ˈe.l/.'
+        alt: 'Também é possível introduzir formas intercambiáveis separadas em cada campo, p. ex. {#code} ele & ela{/code} = “ele” ou "ela”.'
+        pronunciation: 'Também é possível especificar a pronúncia usando o AFI, p. ex. {#code}elx|ˈe.l{/code} = “elx”, se pronuncia /ˈe.l/.'
     whatisit: 'Por que importam os pronomes?'
 
     mission:
         header: 'Nossa missão'
         summary: 'Estamos lutando pela liberdade, respeito e inclusão no idioma.'
         freedom: >
-            <strong>Liberdade</strong>
-            – para que cada pessoa possa usar <em>para si mesme</em>
+            {#bold}Liberdade{/bold}
+            – para que cada pessoa possa usar {#italics}para si mesme{/italics}
             qualquer pronome que elu acha que descreve elu o melhor.
         respect: >
-            <strong>Respeito</strong>
-            – que pronomes de <em>outras pessoas</em> são respeitados.
+            {#bold}Respeito{/bold}
+            – que pronomes de {#italics}outras pessoas{/italics} são respeitados.
         inclusivity: >
-            <strong>Inclusão</strong>
+            {#bold}Inclusão{/bold}
             – que quando estamos nos referindo para a pessoa que não conhecemos ou para grupo de pessoas,
             não estamos assumindo gênero delus e não estamos excluindo elus por qualquer razão.
 
@@ -76,7 +76,7 @@ pronouns:
         description: >
             Enquanto para muita gente é importante que se utilize pronomes específicos para falar dels,
             a outres não ês incomoda que sejam chamades de qualquer maneira - conquanto que no contexto esteja claro com quem se está falando.
-        options: 'Verifique as opções [share] {/pronomes= aqui}.'
+        options: 'Verifique as opções {#icon name=share/} {#link to=|/pronomes|} aqui{/link}.'
     others: 'Outras formas'
     othersRaw: 'Outras'
     or: 'ou'
@@ -198,7 +198,7 @@ faq:
     headerLong: 'Perguntas frequentes'
     questions:
         nonbinary:
-            question: 'O que é <em>não binarie</em>?'
+            question: 'O que é {#italics}não binarie{/italics}?'
             answer:
                 - >
                     O gênero é muito mais complicado do que uma simples distinção entre masculino e feminino.
@@ -210,28 +210,28 @@ faq:
                     Dependendo do lugar e do momento, ser “uma mulher” ou ser “um homem” pode significar ter
                     direitos, obrigações e regras a seguir radicalmente diferentes. Na Europa, não é comum que os homens a usem saltos altos e saias,
                     muitos povos originários da América da Norte reconhecem um terceiro gênero
-                    {https://pt.wikipedia.org/wiki/Dois-esp%C3%ADritos=dois espíritos}, travesti, etc. etc.
+                    {#link to=|https://pt.wikipedia.org/wiki/Dois-esp%C3%ADritos|}dois espíritos{/link}, travesti, etc. etc.
                 - >
                     “Não binárie” é um termo que descreve a identidade de pessoas que
                     não se encaixam na distinção binária de homem/mulher.
                     Inclui pessoas
-                    {https://pt.wikipedia.org/wiki/Agênero=agênero},
-                    {https://pt.wikipedia.org/wiki/G%C3%AAnero-fluido=gênero-fluido},
-                    {https://pt.wikipedia.org/wiki/Demigênero=demigênero},
-                    {https://pt.wikipedia.org/wiki/Bigênero=bigênero},
-                    e {https://pt.wikipedia.org/wiki/G%C3%AAnero_n%C3%A3o-bin%C3%A1rio=muito, muito mais}.
+                    {#link to=|https://pt.wikipedia.org/wiki/Agênero|}agênero{/link},
+                    {#link to=|https://pt.wikipedia.org/wiki/G%C3%AAnero-fluido|}gênero-fluido{/link},
+                    {#link to=|https://pt.wikipedia.org/wiki/Demigênero|}demigênero{/link},
+                    {#link to=|https://pt.wikipedia.org/wiki/Bigênero|}bigênero{/link},
+                    e {#link to=|https://pt.wikipedia.org/wiki/G%C3%AAnero_n%C3%A3o-bin%C3%A1rio|}muito, muito mais{/link}.
                 - >
                     Não binário não é necessariamente algo "intermédio" entre masculino e feminino. Vai além.
                     As pessoas não binárias não têm que ser andróginas, usar linguagem neutra etc.
                     Se trata de liberdade gênero, não de criar novos.
         why-respect:
-            question: 'Por que devo respeitar os pronomes <em>raros</em> de outra pessoa?'
+            question: 'Por que devo respeitar os pronomes {#italics}raros{/italics} de outra pessoa?'
             answer:
                 - >
                     Porque dirigir-se às pessoas da maneira que elas preferem é a base das relações sociais.
                     Você não chamaria “Lúcia” de “Alicia”.
-                    Há pessoas que não querem ser tratadas por “{/ele=ele}” ou “{/ela=ela}”.
-                    Se não pode aceitar isso, só fale <em>de você mesmo</em>.
+                    Há pessoas que não querem ser tratadas por “{#link to=|/ele|}ele{/link}” ou “{#link to=|/ela|}ela{/link}”.
+                    Se não pode aceitar isso, só fale {#italics}de você mesmo{/italics}.
         solo-pronombres:
             question: 'Então, é suficiente dizer adequar o gênero dos pronomes?'
             answer:
@@ -241,7 +241,7 @@ faq:
                     Respeitar a identidade de gênero de uma pessoa implica a respeita não só nos pronomes, senão
                     em toda a referência linguística a ela.
                 - >
-                    Assim, dizemos que <em>el</em> é nossê amigue, que pode ser profesore, estudante, etc., e gostamos muito del.
+                    Assim, dizemos que {#italics}el{/italics} é nossê amigue, que pode ser profesore, estudante, etc., e gostamos muito del.
         how-to-know:
             question: 'Como saber como eu devo me referir a alguém?'
             answer:
@@ -255,14 +255,14 @@ faq:
                     Invés disso, pode perguntar “quais são os seus pronomes?” ou “como eu deveria me referir a você?”)
                 - >
                     Também é importante normalizar contar seus pronomes quando se apresenta a alguém.
-                    “Olá, sou Miguel, {/el=el/del}”. Não é difícil – mas significa muito para as pessoas trans e não binárias!
-                    A inclusão mais fácil da linha: Só coloque os seus pronomes (o uma ligação aos exemplos do nosso site) em sua <em>bio</em>.
+                    “Olá, sou Miguel, {#link to=|/el|}el/del{/link}”. Não é difícil – mas significa muito para as pessoas trans e não binárias!
+                    A inclusão mais fácil da linha: Só coloque os seus pronomes (o uma ligação aos exemplos do nosso site) em sua {#italics}bio{/italics}.
                 - >
                     Também tenha na mente que muitas pessoas usam um nome e pronomes distintos em diferentes contextos.
                     Pode ser que alguém no dia a dia se “esconda” no ambiente de trabalho, mas se sinta confortável vivendo sua verdade com amigues.
                     Seja consciente. Você pode, por exemplo, perguntar “que pronomes eu deveria usar em frente de seu chefe?” etc.
                 - >
-                    Algumas pessoas oferecem vários pronomes, p. ex. “{/ele&ela=ele ou ela}” ou “{/ele&el=ele ou el}”.
+                    Algumas pessoas oferecem vários pronomes, p. ex. “{#link to=|/ele&ela|}ele ou ela{/link}” ou “{#link to=|/ele&el|}ele ou el{/link}”.
                     Isso significa que eles gostam de todas essas formas. Normalmente, a primeira opção é a que preferem.
         who-uses-it:
             question: 'E isso se usa mesmo?'
@@ -276,22 +276,22 @@ faq:
                 - >
                     A língua não é um tipo de magia gravada em pedra e outorgada pelos deuses deusa.
                     A língua é uma atividade essencialmente social, que evolui através do tempo, tal qual à sociedade.
-                    Nós, usuáries, que <em> somos a autoridade</em> que dita como se usa.
+                    Nós, usuáries, que {#italics} somos a autoridade{/italics} que dita como se usa.
                 - >
                     Os dicionários podem levar um tempo para registrar essas formas,
                     mas isso não significa que o uso delas seja ilegal.
                     Eventualmente essas formas, se usadas com muita frequência, poderão ser incluídas em dicionários..
-                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, por exemplo,
-                    aceita o uso de {/they=“they” singular} como um pronome não binário em inglês.
+                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, por exemplo,
+                    aceita o uso de {#link to=|https://en.pronouns.page/they|}“they” singular{/link} como um pronome não binário em inglês.
                 - >
-                    Também é possível consultar {https://scholar.google.com/scholar?hl=en&q=pronomes+não+binários=trabalhos académicos}
+                    Também é possível consultar {#link to=|https://scholar.google.com/scholar?hl=en&q=pronomes+não+binários|}trabalhos académicos{/link}
                     sobre os pronomes não binários.
         bio:
             question: 'Por que eu deveria colocar meus pronomes nas minhas redes sociais?'
             answer:
                 - >
-                    Se você é cis (= não é trans) e usa„{/ele=ele}” ou „{/ela=ela}” de acordo com o seu gênero,
-                    pode pensar que seus pronomes são <em>óbvios</em>.
+                    Se você é cis (= não é trans) e usa„{#link to=|/ele|}ele{/link}” ou „{#link to=|/ela|}ela{/link}” de acordo com o seu gênero,
+                    pode pensar que seus pronomes são {#italics}óbvios{/italics}.
                     E sim, talvez eles sejam – sempre e quando menciona seu nome em um perfil (e este seja tradicionalmente masculino ou feminino)
                     ou se sua foto de perfil é uma foto sua.
                     Muitas pessoas não cumprem com essas características – assim, nem sempre é fácil adivinhar com que pronome preferem ser chamades.
@@ -306,7 +306,7 @@ faq:
                     Contudo, nos expõe.
                     Entretanto, se as pessoas cis fizessem o mesmo, facilitaria o mundo para nós.
                     Essa simples atitude faria poderia fazer com que nos sentíssemos mais cômodes, segures, e bem-vindes
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(mais razões (em inglês) aqui).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(mais razões (em inglês) aqui).{/link}
         change:
             question: 'Posso trocar os meus pronomes?'
             answer:
@@ -315,7 +315,7 @@ faq:
                     Assim, por que seria estranho que esse alguém descobrisse uma parte de sua identidade,
                     que deixou de gostar do seu nome, que descobriu uma etiqueta que encaixa bem com elu etc?
         get-used-to:
-            question: 'É possível que eu não me acostume com <em>meus próprios</em> novos pronomes?'
+            question: 'É possível que eu não me acostume com {#italics}meus próprios{/italics} novos pronomes?'
             answer:
                 - >
                     Sim! Depois de muitos anos usando os pronomes que melhor se adaptam ao gênero assinado ao nascer,
@@ -339,7 +339,7 @@ faq:
             answer:
                 - >
                     Porque gênero é diferente de pronomes. Os pronomes são só gramática.
-                    As pessoas não binárias podem usar pronomes binários, algumas mulheres lésbicas usam {/ele=ele} por razões culturais etc.
+                    As pessoas não binárias podem usar pronomes binários, algumas mulheres lésbicas usam {#link to=|/ele|}ele{/link} por razões culturais etc.
                 - >
                     Diga simplemente “pronomes”.
 
@@ -356,10 +356,6 @@ links:
 
     languageVersions: 'Versões em outros idiomas'
 
-people: ~
-
-english: ~
-
 contact:
     header: 'Contato'
     authors: 'Autores do site'
@@ -371,7 +367,7 @@ contact:
         # gender neutral and nonbinary language.
         # We also support actions towards equality and social justice.
         description: >
-            {https://pronouns.page=Pronouns.page} e iniciativas relacionadas
+            {#link to=|https://pronouns.page|}Pronouns.page{/link} e iniciativas relacionadas
             são criadas pelo o coletivo “Conselho da Língua Neutra”.
         logo: 'A logo do coletivo é uma combinação do símbolo transgênero e um balão de fala que simboliza a língua.'
         members: 'Membres atuais'
@@ -395,15 +391,15 @@ user:
         # help: 'To log in or create an account you can either use the social media buttons or enter your email in the field below and then confirm the code you will have received in your mailbox.'
         placeholder: 'E-mail (ou nome de usuarie, se já está registrade)'
         action: 'Iniciar sessão' # TODO 'Log in / register'
-        emailSent: 'Te enviamos um email <strong>%email%</strong> com um código de 6 dígitos. Digite aqui. O código é pode ser usado apenas uma vez e é válido por 15 minutos.'
+        emailSent: 'Te enviamos um email {#bold}{$email}{/bold} com um código de 6 dígitos. Digite aqui. O código é pode ser usado apenas uma vez e é válido por 15 minutos.'
         userNotFound: 'Usuarie não encontrade.'
         email:
-            subject: 'O código de início da sessão é {{code}}'
+            subject: 'O código de início da sessão é {#morpheme name=code/}'
             instruction: 'Para confirmar seu endereço de email, entre com o seguinte código no site:'
             extra: 'Se não solicitou este código, simplesmente ignore esta mensagem.'
         why: >
-            Registrar-se te permite dirigir os cartões ({/@example=como esta}).
-        passwordless: 'O site não grava qualquer senha. {https://avris.it/blog/passwords-are-passé=More info.}'
+            Registrar-se te permite dirigir os cartões ({#link to=|/@example|}como esta{/link}).
+        passwordless: 'O site não grava qualquer senha. {#link to=|https://avris.it/blog/passwords-are-passé|}More info.{/link}'
     code:
         action: 'Validar'
         invalid: 'Código inválido.'
@@ -418,27 +414,27 @@ user:
             action: 'Mude' # TODO more explicitly "Change email"
             invalid: 'Endereço de e-mail inválido.'
             taken: 'Este endereço já está em uso.'
-    logout: 'Fechar sessão @%username%'
+    logout: 'Fechar sessão @{$username}'
     avatar:
         header: 'Avatar'
         change: 'Mude'
-    deleteAccount: 'Eliminar conta @%username%'
+    deleteAccount: 'Eliminar conta @{$username}'
     deleteAccountConfirm: 'Confirma que quer eliminar a conta? Isso será irreversível!'
     socialConnection:
         list: 'Conexões de redes sociais'
         connect: 'Conectar'
         refresh: 'Atualizar'
         disconnect: 'Desconectar'
-        disconnectConfirm: 'Confirma que quer excluir esta conexão? (Sempre pode iniciar sessão usando seu endereço %email%)'
+        disconnectConfirm: 'Confirma que quer excluir esta conexão? (Sempre pode iniciar sessão usando seu endereço {$email})'
 
 profile:
     description: 'Descrição'
     names: 'Nomes'
     pronouns: 'Pronomes'
     pronounsInfo: >
-        Pode introduzir um <strong>pronome</strong> (p. ex. “ele” ou “ela”)
-        ou um <strong>link</strong> (“http://pt.pronouns.page/elx”).
-        Também pode ser utilizado {/pronomes#generator=<strong>o gerador</strong>} para preencher as frases com formatos personalizados.
+        Pode introduzir um {#bold}pronome{/bold} (p. ex. “ele” ou “ela”)
+        ou um {#bold}link{/bold} (“http://pt.pronouns.page/elx”).
+        Também pode ser utilizado {#link to=|/pronomes#generator|}{#bold}o gerador{/bold}{/link} para preencher as frases com formatos personalizados.
     pronounsNotFound: 'Formato não reconhecido. Por favor verifique as instruções acima.'
     words: 'Palavras'
     birthday: 'Idade'
@@ -468,10 +464,10 @@ profile:
         no: 'Não'
 
     banner: >
-        Você pode usar o nosso site para criar cartões, {/@example=como esse},
+        Você pode usar o nosso site para criar cartões, {#link to=|/@example|}como esse{/link},
         que está incluindo seus nomes, prononomes, bandeiras, palavras de que se gosta, etc.
         Depois pode por no seu bio ou rodapé de e-mail.
-        Somente crie a sua conta {/conta=aqui}.
+        Somente crie a sua conta {#link to=|/conta|}aqui{/link}.
     bannerButton: 'Crie um cartão'
     card:
         link: 'Imagem do cartão'
@@ -494,14 +490,14 @@ crud:
     all: 'Tudo'
     author: 'Adicionado por'
     saved: 'Alterações salvas com sucesso!'
-    loginRequired: 'Faça {/conta=login} para participar do nosso banco de dados'
+    loginRequired: 'Faça {#link to=|/conta|}login{/link} para participar do nosso banco de dados'
     copyLink: 'Copiar link'
     copy: 'Copiar'
-    download: 'Baixar %name%'
+    download: 'Baixar {$name}'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=O código-fonte} e o conteúdo são licenciados sob a licença {/license=OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}O código-fonte{/link} e o conteúdo são licenciados sob a licença {#link to=|/license|}OQL{/link}.
     links: 'Contato, redes sociais'
 
 notFound:
@@ -521,7 +517,7 @@ confirm:
 terms:
     header: 'Termos de Serviço'
     lastUpdate: 'Atualizados pela última vez em'
-    consent: 'Ao se registrar, você aceita os {/termos=Termos de Serviço}.'
+    consent: 'Ao se registrar, você aceita os {#link to=|/termos|}Termos de Serviço{/link}.'
 
 admin:
     header: 'Panel de Admins'
@@ -530,7 +526,7 @@ admin:
         email: 'E-mail'
         roles: 'Rol'
         profiles: 'Perfis'
-        confirmRole: 'Você quer mesmo mudar o nome de usuárie de @%username% para "%role%"?'
+        confirmRole: 'Você quer mesmo mudar o nome de usuárie de @{$username} para "{$role}"?'
 
 table:
     empty: 'Vazio…'
@@ -574,52 +570,52 @@ ban:
     visible: '(isso vai ser visto para usuárie)'
     terms: 'Regras quebradas (obrigatório)'
     action: 'Ban essa pessoa'
-    confirm: 'Você está certe que quer banir @%username%?'
+    confirm: 'Você está certe que quer banir @{$username}?'
     header: 'Seu perfil não mais aparecerá em nosso site.'
     banned: 'Seu perfil não mais aparecerá em nosso site.'
-    termsIntro: 'De acordo com nossos {/termos=termos de uso}'
+    termsIntro: 'De acordo com nossos {#link to=|/termos|}termos de uso{/link}'
 
 report:
     action: 'Reportar abuso'
     comment: 'por favor, explique brevemente o que há de errado com esse perfil'
-    confirm: 'Você tem certeza de que deseja reportar @%username%?'
+    confirm: 'Você tem certeza de que deseja reportar @{$username}?'
     sent: 'Sua reportação foi enviada. Agradecemos pela colaboração!'
 
 flags:
-    Abroromantic: 'Abrorromânti{inflection_c}'
+    Abroromantic: 'Abrorromânti{#morpheme name=inflection_c/}'
     Abrosexual: 'Abrossexual'
-    Achillean: 'Aquilean{inflection}'
+    Achillean: 'Aquilean{#morpheme name=inflection/}'
     Agender: 'Agênero'
-    Alloromantic_Asexual: 'Alorromânti{inflection_c} assexual'
-    Ambiamorous: 'Ambiamoros{inflection}'
+    Alloromantic_Asexual: 'Alorromânti{#morpheme name=inflection_c/} assexual'
+    Ambiamorous: 'Ambiamoros{#morpheme name=inflection/}'
     Anarcha-Queer: 'Anarcaqueer'
-    Androgyne: 'Andrógin{inflection}'
+    Androgyne: 'Andrógin{#morpheme name=inflection/}'
     Androsexual: 'Androssexual'
     Aporagender: 'Aporagênero'
     Archaeopronouns: 'Arqueopronomes'
     Aroace: 'Aroace'
-    Aromantic: 'Arromânti{inflection_c}'
-    Aromantic_Allosexual: 'Arromânti{inflection_c} alossexual'
+    Aromantic: 'Arromânti{#morpheme name=inflection_c/}'
+    Aromantic_Allosexual: 'Arromânti{#morpheme name=inflection_c/} alossexual'
     Asexual: 'Assexual'
     Autigender: 'Autigênero'
     Bear: 'Urso'
-    Bicurious: 'Bi-curios{inflection}'
+    Bicurious: 'Bi-curios{#morpheme name=inflection/}'
     Bigender: 'Bigênero'
-    Biromantic: 'Birromânti{inflection_c}'
+    Biromantic: 'Birromânti{#morpheme name=inflection_c/}'
     Bisexual: 'Bissexual'
     Butch: 'Butch'
-    Ceteroromantic: 'Ceterorromânti{inflection_c}'
+    Ceteroromantic: 'Ceterorromânti{#morpheme name=inflection_c/}'
     Ceterosexual: 'Ceterossexual'
-    Cis_Ally: 'Aliad{inflection} cis'
+    Cis_Ally: 'Aliad{#morpheme name=inflection/} cis'
     Demiboy: 'Demi-garoto'
     Demigender: 'Demigênero'
     Demigirl: 'Demi-garota'
-    Demiromantic: 'Demirromânti{inflection_c}'
+    Demiromantic: 'Demirromânti{#morpheme name=inflection_c/}'
     Demisexual: 'Demissexual'
-    Diamoric: 'Diamóri{inflection_c}'
-    Enbian: 'Nãobian{inflection}'
+    Diamoric: 'Diamóri{#morpheme name=inflection_c/}'
+    Enbian: 'Nãobian{#morpheme name=inflection/}'
     Fa*afafine: 'Fa''afafine'
-    Femme: 'Afeminad{inflection}'
+    Femme: 'Afeminad{#morpheme name=inflection/}'
     Gay: 'Gay'
     Gender_Questioning: 'Questionando o gênero'
     Genderfae: 'Fadagênero'
@@ -628,60 +624,60 @@ flags:
     Genderflux: 'Fluxo-gênero'
     Genderqueer: 'Gênero queer'
     Greyasexual: 'Assexual cinza'
-    Greyaromantic: 'Arromânti{inflection_c} cinza'
+    Greyaromantic: 'Arromânti{#morpheme name=inflection_c/} cinza'
     Gynesexual: 'Ginossexual'
     Heteroflexible: 'Heteroflexível'
-    Heteroromantic: 'Heterorromânti{inflection_c}'
+    Heteroromantic: 'Heterorromânti{#morpheme name=inflection_c/}'
     Heterosexual: 'Heterossexual'
     Hijra: 'Hijra'
     Homoflexible: 'Homoflexível'
-    Homoromantic: 'Homorromânti{inflection_c}'
+    Homoromantic: 'Homorromânti{#morpheme name=inflection_c/}'
     Intersex: 'Intersexo'
     LGBTQ: 'LGBTQ'
     Leather_Pride: 'Orgulho couro'
     Lesbian: 'Lésbica'
-    Lesbiromantic: 'Lesbirromânti{inflection_c}'
+    Lesbiromantic: 'Lesbirromânti{#morpheme name=inflection_c/}'
     Maverique: 'Maverique'
-    Monoamorous: 'Monoamoros{inflection}'
-    Monogamous: 'Monogâmic{inflection_c}'
+    Monoamorous: 'Monoamoros{#morpheme name=inflection/}'
+    Monogamous: 'Monogâmic{#morpheme name=inflection_c/}'
     Muxe: 'Muxe'
-    Nebularomantic: 'Nebulosarromânti{inflection_c}'
+    Nebularomantic: 'Nebulosarromânti{#morpheme name=inflection_c/}'
     Neopronouns: 'Neopronomes'
     Neutrois: 'Neutrês'
-    Nonbinary: 'Não-binári{inflection}'
-    Omniromantic: 'Omnirromânti{inflection_c}'
+    Nonbinary: 'Não-binári{#morpheme name=inflection/}'
+    Omniromantic: 'Omnirromânti{#morpheme name=inflection_c/}'
     Omnisexual: 'Omnissexual'
-    Oriented_Aroace: 'Aroace orientad{inflection}'
+    Oriented_Aroace: 'Aroace orientad{#morpheme name=inflection/}'
     Pangender: 'Pangênero'
-    Panromantic: 'Panrromânti{inflection_c}'
+    Panromantic: 'Panrromânti{#morpheme name=inflection_c/}'
     Pansexual: 'Pansexual'
-    Polyamorous: 'Poliamoros{inflection}'
-    Polyromantic: 'Polirromânti{inflection_c}'
+    Polyamorous: 'Poliamoros{#morpheme name=inflection/}'
+    Polyromantic: 'Polirromânti{#morpheme name=inflection_c/}'
     Polysexual: 'Polissexual'
-    Pomoromantic: 'Pomorromânti{inflection_c}'
+    Pomoromantic: 'Pomorromânti{#morpheme name=inflection_c/}'
     Pomosexual: 'Pomossexual'
     Progress_Pride: 'Orgulho progresivo'
     Queer: 'Queer'
-    Queerian: 'Queerian{inflection}'
-    Queerplatonic: 'Queerplatôni{inflection_c}'
-    Quoiromantic: 'Quoiromânti{inflection_c}'
-    Sapphic: 'Sáfi{inflection_c}'
+    Queerian: 'Queerian{#morpheme name=inflection/}'
+    Queerplatonic: 'Queerplatôni{#morpheme name=inflection_c/}'
+    Quoiromantic: 'Quoiromânti{#morpheme name=inflection_c/}'
+    Sapphic: 'Sáfi{#morpheme name=inflection_c/}'
     Sexuality_Questioning: 'Questionando a sexualidade'
-    Straight_Ally: 'Aliad{inflection} hetero'
-    Toric: 'Tóri{inflection_c}'
-    Transfeminine: 'Transfemenin{inflection}'
+    Straight_Ally: 'Aliad{#morpheme name=inflection/} hetero'
+    Toric: 'Tóri{#morpheme name=inflection_c/}'
+    Transfeminine: 'Transfemenin{#morpheme name=inflection/}'
     Transgender: 'Transgênero'
-    Transmasculine: 'Transmasculin{inflection}'
-    Transneutral: 'Transneutr{inflection}'
+    Transmasculine: 'Transmasculin{#morpheme name=inflection/}'
+    Transneutral: 'Transneutr{#morpheme name=inflection/}'
     Trigender: 'Trigênero'
-    Trixic: 'Tríxi{inflection_c}'
+    Trixic: 'Tríxi{#morpheme name=inflection_c/}'
     Two_Spirit: 'Dois-espíritos'
     Xenogender: 'Xenogênero'
 
 calendar:
     header: 'Calendário'
     headerLong: 'Calendário queer'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Janeiro'
         2: 'Fevereiro'
@@ -696,18 +692,18 @@ calendar:
         11: 'Novembro'
         12: 'Dezembro'
     dates:
-        1: '%day% de janeiro'
-        2: '%day% de fevereiro'
-        3: '%day% de março'
-        4: '%day% de abril'
-        5: '%day% de maio'
-        6: '%day% de junho'
-        7: '%day% de julho'
-        8: '%day% de agosto'
-        9: '%day% de setembro'
-        10: '%day% de outubro'
-        11: '%day% de novembro'
-        12: '%day% de dezembro'
+        1: '{$day} de janeiro'
+        2: '{$day} de fevereiro'
+        3: '{$day} de março'
+        4: '{$day} de abril'
+        5: '{$day} de maio'
+        6: '{$day} de junho'
+        7: '{$day} de julho'
+        8: '{$day} de agosto'
+        9: '{$day} de setembro'
+        10: '{$day} de outubro'
+        11: '{$day} de novembro'
+        12: '{$day} de dezembro'
     months_abl:
         1: 'janeiro'
         2: 'fevereiro'
@@ -783,8 +779,8 @@ calendar:
         hate_crime_awareness_week: 'Semana da Conscientização sobre Crimes de Ódio'
         deaf_awareness_week: 'Semana da consciência dos surdes LGBTQ+'
         suicide_prevention_day: 'Dia Mundial de Prevenção do Suicídio'
-        suicide_prevention_month: '{https://pt.wikipedia.org/wiki/Setembro_Amarelo=Setembro Amarelo}'
-        aids_awareness_month: '{https://pt.wikipedia.org/wiki/Dezembro_Vermelho=Dezembro Vermelho}'
+        suicide_prevention_month: '{#link to=|https://pt.wikipedia.org/wiki/Setembro_Amarelo|}Setembro Amarelo{/link}'
+        aids_awareness_month: '{#link to=|https://pt.wikipedia.org/wiki/Dezembro_Vermelho|}Dezembro Vermelho{/link}'
         genderfluid_week: 'Semana da Consciência de Gênero-fluído'
 
     banner: 'Hoje celebramos'

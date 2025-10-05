@@ -1,4 +1,4 @@
-import type { Translator } from '#shared/translator.ts';
+import type { Translator } from '#shared/translations/translator.ts';
 import type { Config, Link } from '~~/locale/config.ts';
 
 interface ContactLink extends Link {

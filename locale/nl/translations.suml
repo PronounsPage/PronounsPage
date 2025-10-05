@@ -10,7 +10,7 @@ home:
     about:
         - >
             We gebruiken allemaal persoonlijke voornaamwoorden. Met deze woorden verwijzen we naar iemand zonder hun naam te noemen.
-            Meestal nemen we onbewust aan of we naar iemand als {/hij=“hij/hem”} of {/zij=“zij/haar”} moeten verwijzen, op basis van het uiterlijk van die persoon
+            Meestal nemen we onbewust aan of we naar iemand als {#link to=|/hij|}“hij/hem”{/link} of {#link to=|/zij|}“zij/haar”{/link} moeten verwijzen, op basis van het uiterlijk van die persoon
             Maar eigenlijk is het niet zo eenvoudig…
         - >
             Gender is iets complex. Sommige mensen zien er niet uit zoals andere personen met hetzelfde gender.
@@ -38,21 +38,21 @@ home:
         button: 'Laat de generator zien'
         header2: 'Genereer een link'
         base: 'Gebaseerd op'
-        alt: 'Je kan ook uitwisselbare vormen in elk veld invoeren, bijv. <code>zij&hij</code> = „zij” of „hij”.'
-        pronunciation: ' You can also specify the pronunciation after a pipe character, using IPA, eg. <code>faerself|fɛɹsɛlf</code> = „faerself” pronounced as /fɛɹsɛlf/.'
+        alt: 'Je kan ook uitwisselbare vormen in elk veld invoeren, bijv. {#code}zij&hij{/code} = „zij” of „hij”.'
+        pronunciation: ' You can also specify the pronunciation after a pipe character, using IPA, eg. {#code}faerself|fɛɹsɛlf{/code} = „faerself” pronounced as /fɛɹsɛlf/.'
     whatisit: 'Hoe zit dat nu met die voornaamwoorden?'
     mission:
         header: 'Onze missie'
         summary: 'We strijden voor vrijheid, respect en inclusiviteit in taal.'
         freedom: >
-            <strong>Vrijheid</strong>
-            – Zodat dat iedereen <em>zelf</em> kan beslissen welke voornaamwoorden het beste bij diegene passen.
+            {#bold}Vrijheid{/bold}
+            – Zodat dat iedereen {#italics}zelf{/italics} kan beslissen welke voornaamwoorden het beste bij diegene passen.
 
         respect: >
-            <strong>Respect</strong>
-            – Zodat de voornaamwoorden van <em>anderen</em> worden gerespecteerd.
+            {#bold}Respect{/bold}
+            – Zodat de voornaamwoorden van {#italics}anderen{/italics} worden gerespecteerd.
         inclusivity: >
-            <strong>Inclusiviteit</strong>
+            {#bold}Inclusiviteit{/bold}
             – Zodat we geen aannames maken over de gender van iemand wanneer we refereren naar een of meerdere
             personen die we niet kennen, en zodat we hun niet uitsluiten voor wat voor reden dan ook.
 
@@ -76,7 +76,7 @@ pronouns:
             Ook al is het voor veel mensen erg belangrijk dat men specifieke voornaamwoorden gebruikt om over hun te praten,
             vinden anderen het geen probleem om op wat voor manier dan ook aangesproken te worden
             - zolang de context duidelijk maakt wie hiermee wordt gerefereerd.
-        options: 'bekijk de mogelijkheden [share]{/voornaamwoorden=hier}.'
+        options: 'bekijk de mogelijkheden {#icon name=share/}{#link to=|/voornaamwoorden|}hier{/link}.'
     null:
         header:
             geen-voornaamwoorden: 'Geen voornaamwoorden'
@@ -211,32 +211,32 @@ faq:
                     Zelfs vanuit een puur biologisch standpunt is er een verschil tussen chromosomale sekse,
                     genetische sekse, hormonale sekse, fenotypische sekse...
                     deze zijn niet perse allemaal congruent, ze hoeven dus niet perse binair te zijn
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(meer info hier)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(meer info hier){/link}.
                     Es als we dan naar het culturele aspect kijken, is gender een sociaal construct.
                     De begrippen vrouw en man kunnen compleet verschillende rechten, plichten en normen omvatten,
                     afhankelijk van het tijdperk en de geografische locatie. Het was ooit gebruikelijk in Europa dat mannen hoge hakken en kousen droegen.
                     De oorspronkelijke bewoners van Noord-Amerika erkennen daarnaast al eeuwen een derde gender
-                    {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}.
+                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}.
                 - >
                     Non-binair is een overkoepelende term die de identiteit
                     omschrijft van mensen die geen binaire man of vrouw zijn.
                     Het omvat bijvoorbeeld mensen die
-                    {https://gender.wikia.org/wiki/Agender=agender},
-                    {https://gender.wikia.org/wiki/Gender_Fluid=genderfluide},
-                    {https://gender.wikia.org/wiki/Demigirl=demivrouw},
-                    {https://gender.wikia.org/wiki/Demiboy=demiman},
-                    en {https://gender.wikia.org/wiki/Non-binary=en nog veel meer} zijn.
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}agender{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}genderfluide{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demivrouw{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demiman{/link},
+                    en {#link to=|https://gender.wikia.org/wiki/Non-binary|}en nog veel meer{/link} zijn.
                 - >
                     Non-binair is niet perse iets tussen mannelijkheid en vrouwelijkheid. Het gaat er meer aan voorbij.
                     Non-binaire personen hoeven niet androgyn te zijn, neutrale voornaamwoorden te gebruiken, enz.
                     Het gaat om het vrij zijn van genderrollen, niet het creëren van nieuwe.
         why-respect:
-            question: 'Waarom zou ik zulke <em>rare</em> voornaamwoorden moeten respecteren?'
+            question: 'Waarom zou ik zulke {#italics}rare{/italics} voornaamwoorden moeten respecteren?'
             answer:
                 - >
                     Omdat mensen aanspreken in de manier waarop ze aangesproken willen worden de basis van sociale relaties is.
                     Je zou nooit Marie aanspreken als Lien, je zou nooit meneer/mevrouw weglaten wanneer je jouw docent aanspreekt enz.
-                    En zo zijn er ook mensen die niet “{/zij=zij}” of “{/hij=hij}” willen worden genoemd.
+                    En zo zijn er ook mensen die niet “{#link to=|/zij|}zij{/link}” of “{#link to=|/hij|}hij{/link}” willen worden genoemd.
                     Als je dit niet accepteert dan ben jij alleen degene die in een kwaad daglicht wordt gesteld.
                 - >
                     "Rare voornaamwoorden" zijn niet raar, maar gewoon een kwestie van wennen.
@@ -253,14 +253,14 @@ faq:
                     In plaats daarvan zou je gewoon kunnen vragen: "Wat zijn je voornaamwoorden?" of "hoe wil je aangesproken worden?")
                 - >
                     Het is ook belangrijk om situaties waarin je jezelf voorstelt met jouw voornaamwoorden te normaliseren.
-                    “Hoi, ik ben Michiel,{/he=he/him}”. Het is niet moeilijk – maar voor transgender en non-binaire personen is het heel belangrijk!
+                    “Hoi, ik ben Michiel, {#link to=|/hij|}hij/hem{/link}”. Het is niet moeilijk – maar voor transgender en non-binaire personen is het heel belangrijk!
                     Het is zelfs nog makkelijker om dit online te doen: plaats simpelweg jouw voornaamwoorden (of een link naar voorbeelden op onze website) in jouw bio op social media.
                 - >
                     Onthoud dat veel mensen, afhankelijk van de specifieke situatie, soms een andere naam en voornaamwoorden gebruiken.
                     Misschien zijn ze niet uit de kast tegenover familieleden of collega's, maar kunnen ze wel open zijn over hun identiteit rondom vrienden.
                     Wees je hiervan bewust. Je kunt bijvoorbeeld het volgende vragen: ''welke voornaamwoorden moet ik in het bijzijn van jouw baas gebruiken?'' enz.
                 - >
-                    Sommige mensen gebruiken meerdere voornaamwoorden bijv. “{/zij&hij=zij/hij}” of “{/hen&hij=hen/hij}”.
+                    Sommige mensen gebruiken meerdere voornaamwoorden bijv. “{#link to=|/zij&hij|}zij/hij{/link}” of “{#link to=|/hen&hij|}hen/hij{/link}”.
                     Dat betekent dat ze al deze vormen prettig vinden. Meestal is de eerste gegeven vorm de voorkeursvorm.
         who-uses-it:
             question: 'Worden deze voornaamwoorden überhaupt door iemand gebruikt?'
@@ -276,22 +276,22 @@ faq:
                     Het is een hulpmiddel dat we gebruiken om te communiceren.
                     Wanneer de samenleving en de wereld veranderen,
                     kunnen we de taal ook veranderen om onze nieuwe situatie beter te beschrijven.
-                    We zijn de gebruikers van taal, dus <em>zijn wij de autoriteit</em> omtrent het gebruik van taal.
+                    We zijn de gebruikers van taal, dus {#italics}zijn wij de autoriteit{/italics} omtrent het gebruik van taal.
                 - >
                     Het duurt vaak even voordat woordenboeken  veranderingen in taal doorvoeren,
                     wat in de tussentijd natuurlijk niet betekent dat die veranderingen verkeerd zijn.
                     Op een gegeven moment, als bepaalde vormen vaak genoeg gebruikt worden, komen ze in woordenboeken terecht.
-                    De {https://www.vandale.nl/genderneutraal-persoonlijk-voornaamwoord=Van Dale} bijvoorbeeld,
+                    De {#link to=|https://www.vandale.nl/genderneutraal-persoonlijk-voornaamwoord|}Van Dale{/link} bijvoorbeeld,
                     accepteert het gebruik van non-binaire voornaamwoorden.
                 - >
-                    Je kunt ook {https://scholar.google.com/scholar?hl=en&q=neopronouns=academische papers}
+                    Je kunt ook {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}academische papers{/link}
                     lezen over neo-voornaamwoorden.
         bio:
             question: 'Waarom zou ik mijn voornaamwoorden in mijn bio op social media zetten?'
             answer:
                 - >
-                    Als je cis bent (=niet trans) en je gebruikt „{/he=he}” or „{/she=she}”, dan zou je kunnen
-                    denken dat jouw voornaamwoorden <em>vanzelfsprekend</em>. zijn.
+                    Als je cis bent (=niet trans) en je gebruikt „{#link to=|/hij|}hij{/link}” or „{#link to=|/zij|}zij{/link}”, dan zou je kunnen
+                    denken dat jouw voornaamwoorden {#italics}vanzelfsprekend{/italics}. zijn.
                     And misschien is dat wel zo - zolang als jouw naam op jouw profiel staat (en traditioneel als mannelijk of vrouwelijk wordt gezien)
                     en jouw avatar is ingesteld op jouw foto.
                     Voor velen is dat niet zo en is het daarom moeilijk om te raden hoe ze willen worden aangesproken.
@@ -306,7 +306,7 @@ faq:
                     Tegelijkertijd maakt het ons ook kwetsbaar.
                     Maar als cis personen dit ook doen, dan kan dat een wereld van verschil betekenen.
                     Het maakt ons comfortabeler, veilig en maakt dat we ons welkom voelen.
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(Meer redenen hier).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(Meer redenen hier).{/link}
         change:
             question: 'Kan ik mijn voornaamwoorden veranderen?'
             answer:
@@ -358,10 +358,6 @@ links:
 
     languageVersions: 'Versies in andere talen'
 
-people: ~
-
-english: ~
-
 contact:
     header: 'Contact'
     authors: 'De auteurs van de website'
@@ -399,7 +395,7 @@ contact:
             allies: >
                 Sommige van deze taken hebben het perspectief van een non-binair persoon nodig, andere taken niet perse.
                 Dat is waarom we ook binaire bondgenoten uitnodigen om mee te doen.
-            how: 'Hoe kun je meedoen? Stuur een mailtje naar {mailto:contact@pronouns.page=contact@pronouns.page} waarin je:'
+            how: 'Hoe kun je meedoen? Stuur een mailtje naar {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link} waarin je:'
             application:
                 - 'jezelf voorstelt,'
                 - 'naar je pronouns.page profiel linkt,'
@@ -431,21 +427,21 @@ user:
         help: 'Om in te loggen of te registreren kun je de social media buttons gebruiken, of jouw e-mailadres in het onderstaande veld invoeren, en vervolgens de code bevestigen die naar jouw mailbox wordt verstuurd.'
         placeholder: 'E-mail (of gebruikersnaam, als je al bent geregistreerd)'
         action: 'Inloggen / registreren'
-        emailSent: 'We hebben een <strong>e-mail</strong> verstuurd met een code bestaande uit 6 getallen. Voer deze code hier in. De code is voor eenmalig gebruik en vervalt na 15 minuten.'
+        emailSent: 'We hebben een {#bold}e-mail{/bold} verstuurd met een code bestaande uit 6 getallen. Voer deze code hier in. De code is voor eenmalig gebruik en vervalt na 15 minuten.'
         userNotFound: 'Gebruiker niet gevonden.'
         email:
-            subject: 'Jouw logincode is {{code}}'
+            subject: 'Jouw logincode is {#morpheme name=code/}'
             instruction: 'Voer de volgende code in om jouw e-mailadres te bevestigen:'
             extra: 'Als je deze code niet hebt aangevraagd, kun je dit bericht gewoon negeren.'
         why: >
-            Door te registreren kun je een kaart ({/@example=zoals deze}) maken.
-        passwordless: 'De website slaat geen wachtwoorden op. {https://avris.it/blog/passwords-are-passé=Meer info.}'
+            Door te registreren kun je een kaart ({#link to=|/@example|}zoals deze{/link}) maken.
+        passwordless: 'De website slaat geen wachtwoorden op. {#link to=|https://avris.it/blog/passwords-are-passé|}Meer info.{/link}'
         instancePlaceholder: 'Instantie'
         domainPlaceholder: 'Domein'
         deprecated: 'Verouderd'
         depreciationNotice: >
             Dit is een onbetrouwbaar authenticatiesysteem.
-            <a href="%link%" target="_blank" rel="noopener">Klik op deze link voor meer informatie.</a>.
+            {#link to=$link}Klik op deze link voor meer informatie.{/link}.
             We raden je sterk aan om een andere login methode te kiezen.
     code:
         action: 'Valideer'
@@ -461,22 +457,22 @@ user:
             action: 'E-mail wijzigen'
             invalid: 'Ongeldig e-mailadres.'
             taken: 'Dit adres is al in gebruik.'
-    logout: 'Uitloggen @%username%'
+    logout: 'Uitloggen @{$username}'
     avatar:
         header: 'Avatar'
         change: 'Verander'
-    deleteAccount: 'Verwijder je account @%username%'
+    deleteAccount: 'Verwijder je account @{$username}'
     deleteAccountConfirm: 'Weet je zeker dat je jouw account wil verwijderen? Dit is onomkeerbaar!'
     socialConnection:
         list: 'Sociale media-verbindingen'
         connect: 'Koppel'
         refresh: 'Vernieuw'
         disconnect: 'Ontkoppel'
-        disconnectConfirm: 'Weet je zeker dat je deze koppeling wil verwijderen? (Je kunt altijd inloggen met e-mail %email%)'
+        disconnectConfirm: 'Weet je zeker dat je deze koppeling wil verwijderen? (Je kunt altijd inloggen met e-mail {$email})'
     mfa:
         header: 'Multifactorauthenticatie'
         init: >
-            Scan de QR code (of voer de code hieronder in) met een app die een tijdelijke eenmalige wachtwoord kan genereren (bijv. {https://authy.com/=Authy})
+            Scan de QR code (of voer de code hieronder in) met een app die een tijdelijke eenmalige wachtwoord kan genereren (bijv. {#link to=|https://authy.com/|}Authy{/link})
             en voer de eerste gegenereerde token in op de website.
         recovery:
             header: 'Herstelcode'
@@ -499,10 +495,10 @@ profile:
     names: 'Namen'
     pronouns: 'Voornaamwoorden'
     pronounsInfo: >
-        Je kunt een <strong>voornaamwoord</strong> (bijv. “die” of “zij/haar”)
-        of een <strong>link</strong> (bijv. “http://nl.pronouns.page/zem”)
-        of <strong>vijf eigen vormen</strong> (bijv. “hen/hen/hun/hunne/hunzelf”) invoeren.
-        Je kunt ook de {/voornaamwoorden#generator=<strong>generator</strong>} gebruiken om jouw eigen aangepaste voornaamwoorden in een zin te gebruiken.
+        Je kunt een {#bold}voornaamwoord{/bold} (bijv. “die” of “zij/haar”)
+        of een {#bold}link{/bold} (bijv. “http://nl.pronouns.page/zem”)
+        of {#bold}vijf eigen vormen{/bold} (bijv. “hen/hen/hun/hunne/hunzelf”) invoeren.
+        Je kunt ook de {#link to=|/voornaamwoorden#generator|}{#bold}generator{/bold}{/link} gebruiken om jouw eigen aangepaste voornaamwoorden in een zin te gebruiken.
     pronounsNotFound: 'Onherkende indeling. Check alsjeblieft de instructies hierboven.'
     words: 'Woorden'
     birthday: 'Leeftijd'
@@ -518,8 +514,8 @@ profile:
         header: 'geverifieerde social media links'
         info: >
             De social media links zullen worden gemarkeerd door een schild icoon mits ze geverifieerd zijn door
-            in te loggen met de desbetreffende social media, of door een <code>rel="me"</code>
-            tag die terugverwijst naar de kaart. Onze links bevatten ook een <code>rel="me"</code> tag,
+            in te loggen met de desbetreffende social media, of door een {#code}rel="me"{/code}
+            tag die terugverwijst naar de kaart. Onze links bevatten ook een {#code}rel="me"{/code} tag,
             zodat externe websites omgekeerd jouw kaart ook kunnen verifieren.
     column: 'Kolom'
 
@@ -541,10 +537,10 @@ profile:
         no: 'Nee'
 
     banner: >
-        Je kan ook onze website gebruiken om een kaart te genereren, {/@example=zoals deze},
+        Je kan ook onze website gebruiken om een kaart te genereren, {#link to=|/@example|}zoals deze{/link},
         Die je namen, voornaamwoorden etc. bevat.
         Je kan hier naar verwijzen in jouw social media bio of in jouw e-mail handtekening.
-        Maak simpelweg {/account=hier} een account aan.
+        Maak simpelweg {#link to=|/account|}hier{/link} een account aan.
     bannerButton: 'Maak een kaart'
 
     card:
@@ -558,7 +554,7 @@ profile:
         description: 'Deze sectie is slechts voor jou zichtbaar'
     language:
         header: 'Taal'
-        description: 'De kaart van @%username% is ook in de volgende talen beschikbaar:'
+        description: 'De kaart van @{$username} is ook in de volgende talen beschikbaar:'
 
     wordsColumnHeader: 'kolomkop'
     opinions:
@@ -597,7 +593,7 @@ profile:
             Indian: 'Indische Oceaan'
             Pacific: 'Stille Oceaan'
         approximate: '’t Is maar een benadering'
-        time: 'Het is nu %weekday% %time% in mijn tijdzone.'
+        time: 'Het is nu {$weekday} {$time} in mijn tijdzone.'
 
 share: 'Deel'
 
@@ -613,14 +609,14 @@ crud:
     all: 'Alle'
     author: 'Toegevoegd door'
     saved: 'Veranderingen succesvol opgeslagen!'
-    loginRequired: '{/account=Login} om een toevoeging in te dienen'
+    loginRequired: '{#link to=|/account|}Login{/link} om een toevoeging in te dienen'
     copyLink: 'Kopieer link'
     copy: 'Kopieer'
-    download: 'Download %name%'
+    download: 'Download {$name}'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=De broncode} en inhoud vallen onder de {/license=OQL} licentie.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}De broncode{/link} en inhoud vallen onder de {#link to=|/license|}OQL{/link} licentie.
     links: 'Contact, sociale media'
     legal: 'Juridisch'
     financial: 'Financiële transparantie'
@@ -646,7 +642,7 @@ confirm:
 terms:
     header: 'Gebruiksvoorwaarden'
     lastUpdate: 'Laatst bijgewerkt'
-    consent: 'Door te registreren accepteer je de {/voorwaarden=gebruiksvoorwaarden}.'
+    consent: 'Door te registreren accepteer je de {#link to=|/voorwaarden|}gebruiksvoorwaarden{/link}.'
 
 admin:
     header: 'Administratie paneel'
@@ -656,7 +652,7 @@ admin:
         email: 'E-mail'
         roles: 'Rol'
         profiles: 'Gebruikersprofielen'
-        confirmRole: 'Weet je zeker dat je @%username%''s rol wilt veranderen naar "%role%"?'
+        confirmRole: 'Weet je zeker dat je @{$username}''s rol wilt veranderen naar "{$role}"?'
 
 table:
     empty: 'Leeg…'
@@ -703,17 +699,17 @@ ban:
     visible: '(Dit zal zichtbaar zijn voor de gebruiker)'
     terms: 'Voorwaarden die zijn geschonden (verplicht)'
     action: 'Verban deze persoon.'
-    confirm: 'Weet je zeker dat je @%username%? wilt verbannnen?'
+    confirm: 'Weet je zeker dat je @{$username}? wilt verbannnen?'
     header: 'Jouw profiel zal onzichtbaar zijn.'
     banned: 'Jouw profiel zal onzichtbaar zijn.'
-    termsIntro: 'Volgens onze {/voorwaarden=gebruiksvoorwaarden}'
+    termsIntro: 'Volgens onze {#link to=|/voorwaarden|}gebruiksvoorwaarden{/link}'
 
 report:
     action: 'Rapporteer misbruik'
     comment: 'Leg kort uit wat ongepast is aan dit profiel'
-    confirm: 'Weet je zeker dat je @%username% wilt rapporteren?'
+    confirm: 'Weet je zeker dat je @{$username} wilt rapporteren?'
     sent: 'Jouw rapportering was verzonden. Bedankt voor je hulp!'
-    terms: 'Houd datgene wat verboden is volgens onze {/voorwaarden=Gebruiksvoorwaarden} in jouw achterhoofd.'
+    terms: 'Houd datgene wat verboden is volgens onze {#link to=|/voorwaarden|}Gebruiksvoorwaarden{/link} in jouw achterhoofd.'
     hoarding: ' Rapporteer alsjeblieft geen gebruikers die gebruikersnamen hamsteren. We verwijderen automatisch accounts zonder kaarten na een periode van inactiviteit. Jouw melding zal dit proces niet verspoedigen.'
 
 translationMode:
@@ -825,7 +821,7 @@ flags:
 calendar:
     header: 'Kalender'
     headerLong: 'Queer kalender'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Januari'
         2: 'Februari'
@@ -840,18 +836,18 @@ calendar:
         11: 'November'
         12: 'December'
     dates:
-        1: '%day% januari'
-        2: '%day% februari'
-        3: '%day% maart'
-        4: '%day% april'
-        5: '%day% mei'
-        6: '%day% juni'
-        7: '%day% juli'
-        8: '%day% augustus'
-        9: '%day% september'
-        10: '%day% oktober'
-        11: '%day% november'
-        12: '%day% december'
+        1: '{$day} januari'
+        2: '{$day} februari'
+        3: '{$day} maart'
+        4: '{$day} april'
+        5: '{$day} mei'
+        6: '{$day} juni'
+        7: '{$day} juli'
+        8: '{$day} augustus'
+        9: '{$day} september'
+        10: '{$day} oktober'
+        11: '{$day} november'
+        12: '{$day} december'
     months_abl:
         1: 'januari'
         2: 'februari'
@@ -870,7 +866,7 @@ calendar:
         trans_month: 'Internationale transgender maand'
         zaimki_birthday: 'Verjaardag van pronouns.page'
         agender_day: 'Agender pride dag'
-        asexuality_day: '{https://internationalasexualityday.org/nl/=Internationale Dag van Aseksualiteit}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/nl/|}Internationale Dag van Aseksualiteit{/link}'
         bisexuality_day: 'Dag van de biseksualiteit'
         drag_day: 'Dag van de drag'
         idahobit: 'Internationale dag tegen homofobie, bifobie en transfobie'

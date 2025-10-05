@@ -4,14 +4,14 @@ import type { MaybeRef } from 'vue';
 
 import { useSeoMeta } from '#imports';
 import { clearLinkedText } from '#shared/helpers.ts';
-import type { Translator } from '#shared/translator';
+import type { Translator } from '#shared/translations/translator.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export const getDefaultSeo = (config: Config, translator: Translator) => ({
     title: translator.translate('title'),
     description: translator.translate('description'),
-    keywords: (translator.translate<string[]>('seo.keywords') || []).join(', '),
+    keywords: translator.translateList('seo.keywords').join(', '),
     banner: `${getUrlForLocale(config.locale)}/api/banner/zaimki.png`,
 });
 

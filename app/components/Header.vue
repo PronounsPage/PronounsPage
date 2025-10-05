@@ -214,8 +214,7 @@ const links = computed((): HeaderLink[] => {
                     '/admin/moderation',
                     '/admin/abuse-reports',
                     '/admin/pending-bans',
-                    '/admin/translations/missing',
-                    '/admin/translations/awaiting',
+                    '/admin/translations',
                 ],
             });
         }

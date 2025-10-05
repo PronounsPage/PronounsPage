@@ -26,12 +26,6 @@ const config = useConfig();
 const eventDays = computed((): Day[] => {
     return props.event.getDays(props.year);
 });
-const eventName = computed((): string => {
-    return props.event.name.split('$')[0];
-});
-const eventParam = computed((): string | null => {
-    return props.event.name.split('$')[1] || null;
-});
 </script>
 
 <template>
@@ -58,8 +52,8 @@ const eventParam = computed((): string | null => {
         />
         <Icon v-else :v="event.display.name" />
     </template>
-    <T v-if="$te(`calendar.events.${eventName}`, true)" :params="{ param: eventParam! }">calendar.events.{{ eventName }}</T>
-    <LinkedText v-else :text="eventName" />
+    <T v-if="$te(`calendar.events.${event.name}`, true)">calendar.events.{{ event.name }}</T>
+    <LinkedText v-else :text="event.name" />
     <a
         v-if="ics && event.level !== EventLevel.CustomDay"
         :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid(getUrlForLocale(config.locale))}.ics`"
@@ -71,10 +65,10 @@ const eventParam = computed((): string | null => {
     </a>
     <small v-if="event.localCalendar">({{ event.localCalendar }})</small>
     <small v-if="event.comment" class="text-muted">{{ event.comment }}</small>
-    <a v-if="addButton" href="#" class="text-success" @click.prevent="emit('add', eventName)">
+    <a v-if="addButton" href="#" class="text-success" @click.prevent="emit('add', event.name)">
         <Icon v="plus-circle" hover />
     </a>
-    <a v-if="removeButton" href="#" class="text-danger" @click.prevent="emit('delete', eventName)">
+    <a v-if="removeButton" href="#" class="text-danger" @click.prevent="emit('delete', event.name)">
         <Icon v="minus-circle" hover />
     </a>
 </template>

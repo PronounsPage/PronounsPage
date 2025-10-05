@@ -85,11 +85,21 @@ const markTranslationProposalsDone = async (): Promise<void> => {
     <Page wide>
         <NotFound v-if="!$multiIsGranted([PermissionAreas.Translations, PermissionAreas.Code])" />
         <div v-else>
-            <p>
+            <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">
                     <Icon v="user-cog" />
                     <T>admin.header</T>
                 </nuxt-link>
+                <span>
+                    <nuxt-link to="/admin/translations">
+                        <Icon v="language" />
+                        Current translations
+                    </nuxt-link>
+                    <nuxt-link to="/admin/translations/missing">
+                        <Icon v="language" />
+                        Missing translations
+                    </nuxt-link>
+                </span>
             </p>
             <h2>
                 <Icon v="language" />
@@ -109,11 +119,28 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="tp in translationProposals">
+                            <tr v-for="tp in translationProposals" :key="tp.tKey">
                                 <td>{{ tp.tKey }}</td>
-                                <td>{{ $translator.get(tp.tKey, false, true) }}</td>
-                                <td>{{ $te(tp.tKey) ? $t(tp.tKey) : '' }}</td>
-                                <td>{{ tp.tValue }}</td>
+                                <td>
+                                    <TranslationsRenderPreview
+                                        :translation-key="tp.tKey"
+                                        :value="translator.get(tp.tKey, true)"
+                                    />
+                                </td>
+                                <td>
+                                    <TranslationsRenderPreview
+                                        :translation-key="tp.tKey"
+                                        :value="translator.get(tp.tKey)"
+                                        translatable
+                                    />
+                                </td>
+                                <td>
+                                    <TranslationsRenderPreview
+                                        :translation-key="tp.tKey"
+                                        :value="tp.tValue"
+                                        translatable
+                                    />
+                                </td>
                                 <td>
                                     <nuxt-link :to="`/@${tp.author}`">@{{ tp.author }}</nuxt-link>
                                     <br>

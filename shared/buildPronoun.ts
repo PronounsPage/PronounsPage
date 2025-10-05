@@ -6,7 +6,8 @@ import { Pronoun, PronounGroup } from './classes.ts';
 import type { PronounLibrary, PronounUsage } from './classes.ts';
 import Compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
-import type { Translator } from './translator.ts';
+
+import type { Translator } from '#shared/translations/translator.ts';
 
 export const normaliseKey = (key: string): string => {
     return key.toLowerCase();
@@ -88,12 +89,12 @@ export const NULL_PRONOUNS_MAXLENGTH = 32;
 
 const isModifier = (chunk: string, key: string, translator: Translator): boolean => {
     // use both locale and base translations to ensure backwards compatibility if key gets translated
-    return chunk === `:${translator.translate(key)}` || chunk === `:${translator.get(key, false, true)}`;
+    return chunk === `:${translator.translate(key)}` || chunk === `:${translator.get(key, true)}`;
 };
 
 const extractModifierValue = (chunk: string, key: string, translator: Translator): string | null => {
     // use both locale and base translations to ensure backwards compatibility if key gets translated
-    const prefixes = [`:${translator.translate(key)}=`, `:${translator.get(key, false, true)}=`];
+    const prefixes = [`:${translator.translate(key)}=`, `:${translator.get(key, true)}=`];
     for (const prefix of prefixes) {
         if (chunk.startsWith(prefix)) {
             return chunk.substring(prefix.length);

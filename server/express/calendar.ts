@@ -10,7 +10,7 @@ import { normalise } from './user.ts';
 import { Calendar, Day } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 import { handleErrorAsync, clearLinkedText } from '#shared/helpers.ts';
-import type { Translator } from '#shared/translator.ts';
+import type { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import { findLocaleDescription } from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';

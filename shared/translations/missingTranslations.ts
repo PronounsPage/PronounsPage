@@ -1,7 +1,6 @@
-import type { Config } from '../locale/config.ts';
-import type { Translations } from '../locale/translations.ts';
-
-import { deepGet, deepListKeys } from './helpers.ts';
+import { deepGet, deepListKeys } from '#shared/helpers.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { Translations } from '~~/locale/translations.ts';
 
 const localeSpecificFlagAlt = /flags_alt\.-(.+)-/;
 
@@ -10,7 +9,7 @@ export function listMissingTranslations(
     baseTranslations: Translations,
     config: Config,
 ): string[] {
-    const expectedTranslations = [...deepListKeys(baseTranslations)];
+    const expectedTranslations = deepListKeys(baseTranslations);
 
     return expectedTranslations.filter((k) => {
         function keyMatches(...pats: string[]): boolean {

@@ -10,7 +10,7 @@ import opinions from '#shared/opinions.ts';
 import type { Opinion } from '#shared/opinions.ts';
 import { ProfileVisibility } from '#shared/profile.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '#shared/profile.ts';
-import type { Translator } from '#shared/translator.ts';
+import type { Translator } from '#shared/translations/translator.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';

@@ -53,15 +53,19 @@ or `calendar.date` and `calendar.dates` which together describe the date format.
 Because we are a site about gender-neutral language, please try to use it whenever possible
 – even when they are not normative forms.
 
-Some translations have special placeholders:
-- Words delimited by `%` like `%day%` describe a placeholder where the value is dynamically inserted,
-  use these to define the position where the inserted value should go
-- Links are defined via `{target=display text}`
+Translations use MessageFormat 2 format.
+This means that some translations have special placeholders which are separated with `{` and `}`
+that generally should be kept intact:
+- `{$variable}` describe a placeholder where the value is dynamically inserted.
+  You can move it to the position where it is needed as a different grammar might need it someplace else
+- `{#link to=|…|}` and `{/link}` encloses text which should link to another page or site.
   Obviously you should translate the display text like normal, but in the case of internal links
   (which don’t leave the current side) you should use the same route name like in `config.suml`
-- Icons are rendered with `[name]`. There is no translation needed here
-- In flag names you can add morphemes, e.g. when a flag stands for an adjective
-  and it needs to be gendered in your language: `'Arrománti{inflection_c}'` (more on that below)
+- `{#italics}`, `{#bold}`, `{#underscore}` (with their closing counterparts `{/…}`) describe formatting markup.
+  Most of the time you can keep the emphasis like in the base version.
+- `{#icon name=…/}` describes an icon. Most of the time it can keep its position.
+- `{#morpheme name=…/}` in flag names describe a placeholder for a morpheme, e.g. when a flag stands for an adjective,
+  and it needs to be gendered in your language: `'Arrománti{#morpheme name=inflection_c/}'` (more on that below)
 
 Also, remember that not everything in this file will necessarily require a translation from you.
 For instance, the Polish locale contains translations for the “names” module,

@@ -31,7 +31,8 @@ const { data: posts } = useFetch('/api/blog', { lazy: true });
                 <T>links.blog</T>
             </span>
             <a href="/blog.atom" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
-                <T icon="rss">links.blogFeed</T>
+                <Icon v="rss" />
+                <T>links.blogFeed</T>
             </a>
         </h2>
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />

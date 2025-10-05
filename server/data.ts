@@ -6,10 +6,11 @@ import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
 import type { NounsData } from '#shared/nouns.ts';
-import { Translator } from '#shared/translator.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
+import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
 
@@ -38,12 +39,12 @@ export const loadConfig = async (locale: LocaleCode): Promise<Config> => {
     });
 };
 
-const baseTranslations = await loadSuml('locale/_base/translations.suml');
+const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 const translatorByLocale: Map<LocaleCode, Translator> = new Map();
 export const loadTranslator = async (locale: LocaleCode): Promise<Translator> => {
     return setDefault(translatorByLocale, locale, async () => {
         const [config, translations] =
-            await Promise.all([loadConfig(locale), loadSuml(`locale/${locale}/translations.suml`)]);
+            await Promise.all([loadConfig(locale), loadSuml<Translations>(`locale/${locale}/translations.suml`)]);
         return new Translator(translations, baseTranslations, config);
     });
 };

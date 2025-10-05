@@ -39,6 +39,7 @@ const generateFontsModule = async () => {
 
 await Promise.all([
     generateJsonSchema(`${__dirname}/config.ts`, 'Config'),
+    generateJsonSchema(`${__dirname}/translations.ts`, 'Translations'),
     generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounsData'),
     generateFontsModule(),
 ]);

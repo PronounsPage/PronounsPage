@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 
 import type { Day } from '#shared/calendar/helpers.ts';
 import { buildDict } from '#shared/helpers.ts';
-import type { Translator } from '#shared/translator';
+import type { Translator } from '#shared/translations/translator.ts';
 import type { Account, User } from '#shared/user.ts';
 import { parseUserJwt } from '~/src/auth.ts';
 
@@ -94,7 +94,7 @@ export const useMainStore = defineStore('main', {
             this.translationMode = false;
         },
         translate({ translator, key, newValue }: { translator: Translator; key: string; newValue: string | string[] }) {
-            if (newValue !== translator.get(key, false, false, false)) {
+            if (newValue !== translator.get(key, false, false)) {
                 const translationChanges = { ...this.translationChanges };
                 translationChanges[key] = newValue;
                 this.translationChanges = translationChanges;

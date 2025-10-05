@@ -28,24 +28,24 @@ home:
         button: 'Mutasd a generátort'
         header2: 'Generate a link'
         base: 'Based on'
-        alt: 'You can also enter interchangeable forms in each field separately, eg. <code>him&her</code> = “him” or “her”.'
-        pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. <code>faerself|fɛɹsɛlf</code> = “faerself” pronounced as /fɛɹsɛlf/.'
+        alt: 'You can also enter interchangeable forms in each field separately, eg. {#code}him&her{/code} = “him” or “her”.'
+        pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. {#code}faerself|fɛɹsɛlf{/code} = “faerself” pronounced as /fɛɹsɛlf/.'
     whatisit: 'Mi ez az egész a nemi preferenciákkal?'
     mission:
         header: 'Küldetésünk'
         summary: 'Harcolunk a szabadságért, a tiszteletért és a befogadásért a nyelvben.'
         freedom: >
-            <strong>Szabadság</strong>
-            – Hogy mindenki kifejezéseket használja amelyekkel a legjobban érzi <em>magát</em>.
+            {#bold}Szabadság{/bold}
+            – Hogy mindenki kifejezéseket használja amelyekkel a legjobban érzi {#italics}magát{/italics}.
         respect: >
-            <strong>Tisztelet</strong>
-            – Hogy <em>mások</em> is megbecsülve érezhessék magukat.
+            {#bold}Tisztelet{/bold}
+            – Hogy {#italics}mások{/italics} is megbecsülve érezhessék magukat.
         inclusivity: >
-            <strong>Inkluzivitás</strong>
+            {#bold}Inkluzivitás{/bold}
             – annak érdekében, hogy amikor egy ismeretlen személyről vagy egy csoportról
             beszélünk, ne feltételezzük a nemüket, és semmilyen okból ne zárjuk ki őket.
         inclusiveness: >
-            <strong>Inkluzivitás</strong>
+            {#bold}Inkluzivitás{/bold}
             – Így amikor először általunk nem ismert személyre vagy egy csoportra utalunk, nem feltételezzük a nemüket, és semmilyen okból nem zárjuk ki őket.
 
     million: 'Ünnepeljük az 1 millió regisztrált fiókot! Köszönjük, mindenkinek! 🎉'
@@ -105,7 +105,7 @@ sources:
         extra: 'További információ (tolmács, folyóirat neve…)'
         year: 'Kiadás dátuma'
         fragments: 'Töredék'
-        fragmentsInfo: 'A vonatkozó kifejezés szögletes zárójelekkel jelölheti meg: „Akkor \[\[ők]] látta, hogyan csinálták \[\[ők]] mindezt \[\[magukkal]].”'
+        fragmentsInfo: 'A vonatkozó kifejezés szögletes zárójelekkel jelölheti meg: „Akkor [[ők]] látta, hogyan csinálták [[ők]] mindezt [[magukkal]].”'
         comment: 'Megjegyzés'
         link: 'Link a tartalomhoz'
         thanks: 'Köszönjük a beküldést!'
@@ -132,7 +132,7 @@ nouns:
         - >
             Alább egy szótárat találsz, tele olyan szavakkal amikre figyelni kell. Ehhez te is hozzájárulhatsz a saját javaslataiddal.
         - >
-            Ne feledd, ez a szótár <em>ötletek és javaslatok</em> gyűjteménye. Nem mindegyik kifejezés lesz értelmes vagy hasznos minden helyzetben, és nem mind <em>teljesen</em> gendersemleges (bár van, amit egyes nem bináris emberek használnak, hogy a hagyományos nemi bináris kereteken kívül fejezhessék ki magukat). Az itt szereplő szavak közül sem mind alkalmazható bármely nem bináris személyre – ha bizonytalan vagy, inkább kérdezd meg, hogyan szeretnék, hogy szólítsd őket.
+            Ne feledd, ez a szótár {#italics}ötletek és javaslatok{/italics} gyűjteménye. Nem mindegyik kifejezés lesz értelmes vagy hasznos minden helyzetben, és nem mind {#italics}teljesen{/italics} gendersemleges (bár van, amit egyes nem bináris emberek használnak, hogy a hagyományos nemi bináris kereteken kívül fejezhessék ki magukat). Az itt szereplő szavak közül sem mind alkalmazható bármely nem bináris személyre – ha bizonytalan vagy, inkább kérdezd meg, hogyan szeretnék, hogy szólítsd őket.
 
     approved: 'jóváhagyott bejegyzések'
     pending: 'moderálásra vár'
@@ -192,16 +192,16 @@ faq:
             answer:
                 - >
                     A nem sokkal bonyolultabb, mint a férfi/nő. Még tisztán biológiai szempontból is megkülönböztetünk kromoszómális nemet, genetikai szex, hormonális szex, fenotípusos szex… Nem feltétlenül kongruensek egymással, nem kell binárisnak lenniük.
-                                       És ha a kulturális aspektushoz érkezünk, a „gender” társadalmi konstrukció. Időtől és helytől függően az, hogy valaki „nő” vagy „férfi”, gyökeresen mást jelenthet jogok, kötelességek, normák… Európában a férfiak magassarkút és harisnyát viseltek, és Észak-Amerika bennszülött népei évszázadok óta felismerik a harmadik nemet {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)} stb. stb. -> A nem bináris egy gyűjtőfogalom, amely az emberek identitását írja le akik nem felelnek meg a bináris férfi/nő megkülönböztetésnek. Ide tartoznak például azok az emberek, akik,
-                    {https://gender.wikia.org/wiki/Agender=agender},(Nincs nemek)
-                    {https://gender.wikia.org/wiki/Gender_Fluid=gender fluid},(Nem mindig egy nemek)
-                    {https://gender.wikia.org/wiki/Demigirl=demigirls},(nem bináris és egy nő)
-                    {https://gender.wikia.org/wiki/Demiboy=demiboys},(Nem bináris és egy férfi)
-                    És {https://gender.wikia.org/wiki/Non-binary=many many others}. Sok más . . .
+                                       És ha a kulturális aspektushoz érkezünk, a „gender” társadalmi konstrukció. Időtől és helytől függően az, hogy valaki „nő” vagy „férfi”, gyökeresen mást jelenthet jogok, kötelességek, normák… Európában a férfiak magassarkút és harisnyát viseltek, és Észak-Amerika bennszülött népei évszázadok óta felismerik a harmadik nemet {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link} stb. stb. -> A nem bináris egy gyűjtőfogalom, amely az emberek identitását írja le akik nem felelnek meg a bináris férfi/nő megkülönböztetésnek. Ide tartoznak például azok az emberek, akik,
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}agender{/link},(Nincs nemek)
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}gender fluid{/link},(Nem mindig egy nemek)
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demigirls{/link},(nem bináris és egy nő)
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demiboys{/link},(Nem bináris és egy férfi)
+                    És {#link to=|https://gender.wikia.org/wiki/Non-binary|}many many others{/link}. Sok más . . .
                 - >
                     A nem bináris nem feltétlenül valami „a férfiasság és a nőiesség között”. A nem bináris embereknek nem kell androgünnek lenniük, nem kell semleges kifejezéseket használni. Arról van szó, hogy megszabaduljunk a nemi szerepektől, nem pedig arról hogy újakat hozzunk létre.
         why-respect:
-            question: 'Miért kell tiszteletben tartani néhány <em>furcsa</em> kifejezést? Hülyének és furcsának!'
+            question: 'Miért kell tiszteletben tartani néhány {#italics}furcsa{/italics} kifejezést? Hülyének és furcsának!'
             answer:
                 - >
                     Mert megszólítani az embereket úgy, ahogyan szeretnének, tisztelet. Nem hívnád Ashleyt „Samantha”-nak, nem mondanád „uram”/„hölgyem”, amikor megszólítod a felettesedet. És vannak emberek akik nem akarják hogy nőnek vagy férfinak hívják őket. Ha ezt nem fogadod el, az csak azt mutatja mennyire rossz vagy.
@@ -230,21 +230,22 @@ faq:
                     Csak egy eszköz, amit a kommunikációra használunk.
                     Amikor társadalomként változunk, és amikor a körülöttünk lévő világ változik,
                     akkor a használt nyelvet úgy módosítjuk, hogy jobban le tudjuk írni.
-                    Mi vagyunk a felhasználói, tehát <em>mi vagyunk a tekintély</em> abban, hogyan akarjuk
+                    Mi vagyunk a felhasználói, tehát {#italics}mi vagyunk a tekintély{/italics} abban, hogyan akarjuk
                 - >
                     A szótárak lassan kezdik el beépíteni ezeket a változtatásokat,
                     ami semmilyen módon nem teszi a változtatást jogtalanná.
                     De végül az új alakok, ha elég gyakran használják őket, bekerülnek a szótárakba.
-                    Például a {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster} elfogadja az {/they=egyes számú „ők”} használatát nem bináris névmásként.
+                    Például a {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link} elfogadja az {#link to=|https://en.pronouns.page/they|}egyes számú „ők”{/link} használatát nem bináris névmásként.
                 - >
-                    Elolvashatsz néhány {https://scholar.google.com/scholar?hl=en&q=neopronouns=academic cikket}
+                    Elolvashatsz néhány {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}academic cikket{/link}
                     is a neonévmások témájában.
         bio:
             question: 'Miért kellene feltüntetnem a névmásaimat a közösségi médiában lévő életrajzomban?'
             answer:
                 - >
-                    Ha cisz vagy (= nem transznemű), és a nemednek megfelelően használod a „{/he=he}” vagy a „{/she=she}” névmásokat,
-                    akkor azt gondolhatod, hogy a névmásaid <em>egyértelműek</em>.
+                    Ha cisz vagy (= nem transznemű), és a nemednek megfelelően használod a „{#link to=|https://en.pronouns.page/he|}he{/link}”
+                    vagy a „{#link to=|https://en.pronouns.page/she|}she{/link}” névmásokat,
+                    akkor azt gondolhatod, hogy a névmásaid {#italics}egyértelműek{/italics}.
                     És igen, talán ez igaz is – feltéve, hogy a neved szerepel a profilban (és hagyományosan férfi vagy nő),
                     vagy ha a képed szerepel avatárként.
                     Sokan nem így tesznek – így nehéz kitalálni, hogyan szeretnék, hogy szólítsák őket.
@@ -259,7 +260,7 @@ faq:
                     Sajnos, ez leleplez és kiemel minket.
                     De ha a cisznemű emberek ugyanezt teszik, az mindent jelent számunkra.
                     Kényelmesebben, biztonságosabban és szívesen látottabban érezzük magunkat általa.
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(további okok itt).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(további okok itt).{/link}
         change:
             question: 'Megváltoztathatom a névmásaimat?'
             answer:
@@ -268,7 +269,7 @@ faq:
                     Akkor miért lenne furcsa, ha felfedezte identitásának egy részét,
                     vagy már nem szereti a nevét, vagy felfedezett egy olyan címkét, ami illik rá, stb.?
         get-used-to:
-            question: 'Furcsa, hogy nem tudom megszokni a <em>saját</em> új névmásaimat?'
+            question: 'Furcsa, hogy nem tudom megszokni a {#italics}saját{/italics} új névmásaimat?'
             answer:
                 - >
                     Egyáltalán nem! Miután évekig a születéskor meghatározott nemmel egyező névmásokat használtunk, könnyű megfeledkezni magunkról, amikor más névmást használunk.
@@ -291,7 +292,7 @@ faq:
             answer:
                 - >
                     Mert a nem ≠ névmások. A névmások csak nyelvtani kérdések.
-                    A nem bináris emberek használhatnak bináris névmásokat, egyes leszbikusok kulturális okokból a {/ő=ő/őt} alakot használják stb.
+                    A nem bináris emberek használhatnak bináris névmásokat, egyes leszbikusok kulturális okokból a ő/őt alakot használják stb.
                 - >
                     Egyszerűen mond ki hogy "Névmások"
         bigger-problems:
@@ -303,7 +304,7 @@ faq:
                     Hogy még az egyszerű beszélgetések is diszforikussá tesznek, bármiről is szóljanak…
                 - >
                     Különböző problémák léteznek ezen a világon,
-                    de nem szabad őket kifogásként összehasonlítanunk, hogy elutasítsuk azokat, amelyeket <em>nem igazán akarunk</em> megoldani.
+                    de nem szabad őket kifogásként összehasonlítanunk, hogy elutasítsuk azokat, amelyeket {#italics}nem igazán akarunk{/italics} megoldani.
                     Nyolcmilliárd ember él ezen a bolygón – képesek lennénk egyszerre több problémán is dolgozni!
                     Mindenkinek más igényei és más erőforrásai vannak.
                 - >
@@ -364,8 +365,6 @@ links:
 
     languageVersions: 'Más nyelvi változatok'
 
-people: ~
-
 contact:
     header: 'Érintkezés'
     authors: 'A weboldal szerzői'
@@ -373,20 +372,20 @@ contact:
         calendar: 'Queer Naptár Bot'
         shop: 'Termékek'
     faq: >
-        Mielőtt írnál, <strong>nézd meg a </strong>{/gyik=<strong>GYIK-et</strong>} – talán a kérdésedre már ott van a válasz.
+        Mielőtt írnál, {#bold}nézd meg a {/bold}{#link to=|/gyik|}{#bold}GYIK-et{/bold}{/link} – talán a kérdésedre már ott van a válasz.
     technical: >
-        <strong>Hiba</strong>-t észlel, vagy technikai kérdése van?
-        Kérjük, üzenetében adja meg felhasználónevét és <strong>a lehető legtöbb részletet</strong>
+        {#bold}Hiba{/bold}-t észlel, vagy technikai kérdése van?
+        Kérjük, üzenetében adja meg felhasználónevét és {#bold}a lehető legtöbb részletet{/bold}
         (mit ír a hibaüzenet? Telefonon vagy asztali gépen dolgozik? Melyik böngészőt használja?
         Milyen lépéseket tehetünk a probléma reprodukálása érdekében? Tudna csatolni egy képernyőképet vagy képernyőfelvételt? stb.)
-        Kérjük, próbálja meg letiltani azokat a bővítményeket</strong> is, amelyek esetleg hibásan működnek (pl. a hirdetésblokkolók tévesen eltávolítanak valamit, ami nem hirdetés), és nézze meg, hogy ez segít-e.
+        Kérjük, próbálja meg letiltani azokat a bővítményeket{/bold} is, amelyek esetleg hibásan működnek (pl. a hirdetésblokkolók tévesen eltávolítanak valamit, ami nem hirdetés), és nézze meg, hogy ez segít-e.
     hate: >
         Queerfób gyűlöletleveleket akarsz küldeni nekünk?
         Csak hagyd abba, nem trollokkal vitatkozunk.
         Kevesebb időbe telik, mire elnémítunk és a spam mappába teszünk az üzeneted, mint amennyi idődbe neked tartott megírni.
     language: >
         Nemzetközi csapat vagyunk – előfordulhat, hogy azok az emberek, akik egy adott nyelvi verziót készítettek, nem ugyanazok, akik elolvassák az üzenetedet.
-        Tehát, ha lehetséges, nagyra értékelnénk, ha <strong>angolul vagy lengyelül</strong> vennél fel velünk a kapcsolatot.
+        Tehát, ha lehetséges, nagyra értékelnénk, ha {#bold}angolul vagy lengyelül{/bold} vennél fel velünk a kapcsolatot.
     team:
         name: 'A „Semleges Nyelvi Tanács” kollektíva'
         nameShort: 'Kollektív'
@@ -421,7 +420,7 @@ contact:
             allies: >
                 Ezen dolgok némelyike nem bináris személy nézőpontját igényli, mások nem feltétlenül.
                 Ezért hívunk bináris szövetségeseket is.
-            how: 'Hogyan csatlakozhatsz? Küldj nekünk egy e-mailt a {mailto:contact@pronouns.page=contact@pronouns.page} címre, amelyben a következőket írod:'
+            how: 'Hogyan csatlakozhatsz? Küldj nekünk egy e-mailt a {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link} címre, amelyben a következőket írod:'
             application:
                 - 'mutatkozz be'
                 - 'link a pronouns.page profilodhoz,'
@@ -447,12 +446,12 @@ contact:
             version:
                 header: 'Új nyelvi verzió készítése'
                 description: >
-                    Az utasítások egy új nyelvi verzió elkészítésére {https://en.pronouns.page/new-version=itt} találhatod.
-                    Mielőtt a munkát elkezded, kérjük {/érintkezés=írj nekünk}, hogy a többi fordítóval együtt működhess.
+                    Az utasítások egy új nyelvi verzió elkészítésére {#link to=|https://en.pronouns.page/new-version|}itt{/link} találhatod.
+                    Mielőtt a munkát elkezded, kérjük {#link to=|/érintkezés|}írj nekünk{/link}, hogy a többi fordítóval együtt működhess.
             technical:
                 header: 'Küldjön be egy pull requestet'
                 description: >
-                    A technikai feladatokat a {https://gitlab.com/Avris/Zaimki/-/boards=this kanban táblán kezeljük}
+                    A technikai feladatokat a {#link to=|https://gitlab.com/Avris/Zaimki/-/boards|}this kanban táblán kezeljük{/link}
                     Csak válassz ki egy hozzá nem rendelt feladatot a „Teendők” oszlopból, rendeld hozzá magadhoz, és kezdj el dolgozni rajta.
                     Ne habozz kérdéseket feltenni.
                 footer: 'Technikai feladatok'
@@ -476,13 +475,13 @@ contact:
         version:
             header: 'Új nyelvi verzió létrehozása'
             description: >
-                Az {https://en.pronouns.page/new-version=új nyelvi verzió létrehozásának útmutatója itt érhető el}.
-                Mielőtt elkezdené, kérjük, {/érintkezés=kapcsolatfelvétel} vegye fel velünk a kapcsolatot, hogy egyeztessen
+                Az {#link to=|https://en.pronouns.page/new-version|}új nyelvi verzió létrehozásának útmutatója itt érhető el{/link}.
+                Mielőtt elkezdené, kérjük, {#link to=|/érintkezés|}kapcsolatfelvétel{/link} vegye fel velünk a kapcsolatot, hogy egyeztessen
                 másokkal, akik esetleg szintén dolgoznak rajta.
         technical:
             header: 'Pull request beküldése'
             description: >
-                A technikai feladatokat {https://gitlab.com/PronounsPage/PronounsPage/-/boards=ezen a kanban táblán kezelheted}. Csak válassz ki egy hozzá nem rendelt feladatot a
+                A technikai feladatokat {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ezen a kanban táblán kezelheted{/link}. Csak válassz ki egy hozzá nem rendelt feladatot a
                 „Teendők” oszlopból, rendeld hozzá magadhoz, és kezdj el dolgozni rajta. Ne habozz kérdéseket feltenni.
             footer: 'Technikai feladatok'
         design:
@@ -505,21 +504,21 @@ user:
             Bejelentkezéshez vagy fiók létrehozásához használhatja a közösségi média gombokat, vagy megadhatja e-mail címét az alábbi mezőben, majd megerősítheti a postaládájába kapott kódot.
         placeholder: 'E-mail cím (vagy felhasználónév, ha már regisztrált)'
         action: 'Bejelentkezés / Regisztrálás'
-        emailSent: 'Elküldtünk Önnek egy 6 jegyű kódot a <strong>%email%</strong> címre. Írja be ide. A kód egyszer használatos és 15 percig érvényes.'
+        emailSent: 'Elküldtünk Önnek egy 6 jegyű kódot a {#bold}{$email}{/bold} címre. Írja be ide. A kód egyszer használatos és 15 percig érvényes.'
         userNotFound: 'A felhasználó nem található.'
         email:
-            subject: 'A bejelentkezési kódod: {{code}}'
+            subject: 'A bejelentkezési kódod: {#morpheme name=code/}'
             instruction: 'Az e-mail címed megerősítéséhez írd be a weboldalon a következő egyszer használatos kódot:'
             extra: 'Ha nem Ön rendelte ezt a kódot, egyszerűen hagyja figyelmen kívül ezt az üzenetet.'
         why: >
-            A regisztrációval kezelheted a kártyáidat ({/@example=például ez}).
-        passwordless: 'A weboldal nem tárol jelszavakat. {https://avris.it/blog/passwords-are-passé=További információ.}'
+            A regisztrációval kezelheted a kártyáidat ({#link to=|/@example|}például ez{/link}).
+        passwordless: 'A weboldal nem tárol jelszavakat. {#link to=|https://avris.it/blog/passwords-are-passé|}További információ.{/link}'
         instancePlaceholder: 'Példa'
         domainPlaceholder: 'Domain'
         deprecated: 'Elavult'
         depreciationNotice: >
             Ez nem egy megbízható hitelesítési szolgáltató.
-            <a href="%link%" target="_blank" rel="noopener">További részletekért tekintse meg ezt a linket</a>.
+            {#link to=$link}További részletekért tekintse meg ezt a linket{/link}.
             Javasoljuk, hogy győződjön meg arról, hogy van-e elérhető másik bejelentkezési mód.
         broken: 'Elromlott 😢'
         brokenNotice: >
@@ -537,7 +536,7 @@ user:
             taken: 'Ez a felhasználónév már foglalt.'
             nonascii: >
                 Figyelem: ha olyan felhasználónevet választasz, amely nem ASCII karaktereket tartalmaz,
-                ne feledd, hogy bizonyos esetekben a profilodra mutató link kevésbé felhasználóbarát karakterláncként lesz kódolva: „@%encoded%”.
+                ne feledd, hogy bizonyos esetekben a profilodra mutató link kevésbé felhasználóbarát karakterláncként lesz kódolva: „@{$encoded}”.
         changeEmail:
             header: 'Email cím'
             action: 'Email módosítás'
@@ -545,8 +544,8 @@ user:
             taken: 'Ez a cím foglalt.'
             confirm: 'Erősítse meg e-mail címét'
         admin: 'Admin'
-        logout: 'Kijelentkezés %username%'
-    logout: 'Kijelentkezés @%username%'
+        logout: 'Kijelentkezés {$username}'
+    logout: 'Kijelentkezés @{$username}'
     logoutAll: 'Kijelentkezés az összes fiókból'
     avatar:
         header: 'Avatár'
@@ -554,7 +553,7 @@ user:
         failed: 'Kérlek, csatlakozz újra a közösségi oldalaidhoz, hogy kijavíthasd a hiányzó avatárt.'
         social: >
             Az összekapcsolt közösségi média fiókjaidból is másolhatsz egy avatárt – csak kattints rá az alábbi listában.
-    deleteAccount: 'Fiók törlése %username%'
+    deleteAccount: 'Fiók törlése {$username}'
     deleteAccountConfirm: 'Biztosan eltávolítja a fiókját? Ez visszafordíthatatlan!'
     socialConnection:
         header: 'Bejelentkezési módszerek'
@@ -562,11 +561,11 @@ user:
         connect: 'Csatlakozz'
         refresh: 'Frissít'
         disconnect: 'Lekapcsol'
-        disconnectConfirm: 'Biztosan eltávolítja ezt a kapcsolatot? (Bármikor bejelentkezhet e-mail címével: %email%)'
+        disconnectConfirm: 'Biztosan eltávolítja ezt a kapcsolatot? (Bármikor bejelentkezhet e-mail címével: {$email})'
     mfa:
         header: 'Többtényezős hitelesítés'
         init: >
-            Olvasd be ezt a QR-kódot (vagy írd be az alábbi szöveges kódot) a TOTP hitelesítő alkalmazásodba (pl. {https://authy.com/=Authy}), majd írd be a generált kezdeti tokent.
+            Olvasd be ezt a QR-kódot (vagy írd be az alábbi szöveges kódot) a TOTP hitelesítő alkalmazásodba (pl. {#link to=|https://authy.com/|}Authy{/link}), majd írd be a generált kezdeti tokent.
         recovery:
             header: 'Biztonsági kód'
             save: >
@@ -617,7 +616,7 @@ profile:
         detect: 'Észlelés'
         publishArea: 'A kontinens publikálása a kártyán'
         publishLocation: 'A terület publikálása a kártyán'
-        time: 'Jelenleg %time% óra van %weekday% az időzónámban'
+        time: 'Jelenleg {$time} óra van {$weekday} az időzónámban'
         approximate: 'Ez csak egy hozzávetőleges hely'
         areas:
             Africa: 'Afrika'
@@ -648,8 +647,8 @@ profile:
         info: > # I’m not sure how it’s the best to translate it yet so leaving it in the meantime -tcf
             A profilodban nyilvánosan közzétett linkeket pajzs ikon jelöli,
             ha a megadott hitelesítési szolgáltatóval történő bejelentkezéssel ellenőrizted őket,
-            vagy ha a kártyára mutató <code>rel="me"</code> taggel.
-            A linkjeink tartalmaznak egy <code>rel="me"</code> taget is, így külső webhelyek is ellenőrizhetik a kártyádat fordítva.
+            vagy ha a kártyára mutató {#code}rel="me"{/code} taggel.
+            A linkjeink tartalmaznak egy {#code}rel="me"{/code} taget is, így külső webhelyek is ellenőrizhetik a kártyádat fordítva.
     column: 'Oszlop'
     opinions:
         header: 'Legend/opinions'
@@ -680,7 +679,7 @@ profile:
             invalidOpinion: 'A kiválasztott ikon nem található a fenti jelmagyarázatban.'
         custom: 'Egyedi, a felhasználó által hozzáadott:'
     expendableList:
-        more: '… és még %count% tárgy'
+        more: '… és még {$count} tárgy'
         show: '(kattintson a megtekintéshez)'
     header: 'Kártyák'
     list: 'Az ön kártyái'
@@ -715,44 +714,44 @@ profile:
     circles:
         header: 'A köreim'
         info: >
-            Ebben a mezőben megemlíthet <strong>embereket akik közel állnak önhöz</strong> információval együtt
+            Ebben a mezőben megemlíthet {#bold}embereket akik közel állnak önhöz{/bold} információval együtt
             milyen (nem) nemi hovatartozású szavakkal utalsz rájuk (pl. „házastárs” vs. „feleség” vs. „férj”).
-            Nem egy közösségi platform vagyunk, ez nem egy <strong>barát/követő lista</strong>,
+            Nem egy közösségi platform vagyunk, ez nem egy {#bold}barát/követő lista{/bold},
             ezért ilyen limitált a listának a hossza.
-            Tartsa észben hogy akiket megemlít itt azok <strong>láthatják azt</strong>
+            Tartsa észben hogy akiket megemlít itt azok {#bold}láthatják azt{/bold}
             – és jelenthet zaklatásért, ha negatív dolgokat mond róluk.
-            Ha egy kapcsolat a körében kétirányú akkor egy [s:shield-check] fog megjeleni.
+            Ha egy kapcsolat a körében kétirányú akkor egy {#icon name=|s:shield-check|/} fog megjeleni.
         relationship: 'Kapcsolat (pl. “partner”, “legjobb barát”)'
         mutual: 'Ez a kapcsolat kétirányú'
         yourMentions:
             header: 'A körei megemlítése'
             description: >
                 Itt van egy lista arról hogy ki adta hozzá magát a köréhez.
-                Ha maga is hozzáadja őket akkor egy pipa [s:shield-check] fog megjeleni mindkettőjük kártyáján.
+                Ha maga is hozzáadja őket akkor egy pipa {#icon name=|s:shield-check|/} fog megjeleni mindkettőjük kártyáján.
         validation:
             userNotFound: 'Ez a felhasználó nem létezik'
             required: 'A kapcsolat mező kötelező'
         removeSelf:
             action: 'Távolítsa el magát'
-            confirm: 'Biztosan eltávolítod a profilodat @%username% köréből?'
+            confirm: 'Biztosan eltávolítod a profilodat @{$username} köréből?'
         add: 'Személyek hozzáadása a körödhöz'
     blocks:
         header: 'Leblokkolt fiókok'
         action: 'Személy blokkolása'
         confirm: >
-            Biztosan blokkolni szeretnéd @%username% felhasználót? Nem fogjátok tudni látni egymás névjegykártyáit, és
+            Biztosan blokkolni szeretnéd @{$username} felhasználót? Nem fogjátok tudni látni egymás névjegykártyáit, és
             nem is vehetitek fel egymást a köreitekbe. Ez visszavonható a Fiók oldalon.
         unblock:
             action: 'Feloldja a személy blokkolását'
             confirm: >
-                Biztosan feloldod @%username% felhasználó blokkolását? Láthatod majd egymás kártyáit, és felveheted
+                Biztosan feloldod @{$username} felhasználó blokkolását? Láthatod majd egymás kártyáit, és felveheted
                 egymást a köreidbe.
         empty: 'Jelenleg nincsenek leblokkolt fiókjaid.'
         instruction: 'Letilthatsz egy személyt a profiljának felkeresésével.'
     sensitive:
         header: 'Tartalmi figyelmeztetések'
         info: >
-            Néhány tartalmi rész lehet hogy engedélyezett a {/feltételek=Felhasználói feltételektől},
+            Néhány tartalmi rész lehet hogy engedélyezett a {#link to=|/feltételek|}Felhasználói feltételektől{/link},
             de nem megfelelő kiskorúak számára, potenciálisan irritálható lehet traumákkal küzdő emberek számára, stb.
             Kérjük legyen megértő a megtekintő emberekel szemben és figyelmeztesd őket.
             A tartalmi figyelmeztetések például “alkohol megemlítése”, “szexuális célzások” vagy “queerfób helyzet megemlítések” lehetnek…
@@ -790,7 +789,7 @@ profile:
             - 'néhány ==kiemelt== szöveg'
             - 'valamilyen ^felső index^'
             - 'valamilyen ~alsó index~'
-            - 'Használjon fordított perjelet a szintaxis \_kihagyásához\_'
+            - 'Használjon fordított perjelet a szintaxis \\_kihagyásához\\_'
         features: 'Kattintson a támogatott Markdown-funkciók megjelenítéséhez'
         enable: 'Engedélyezze a Markdown szintaxist a kártyáján.'
     calendar:
@@ -849,28 +848,28 @@ crud:
     all: 'Minden'
     author: 'által hozzáadott'
     saved: 'A változtatások sikeresen el lettek mentve!'
-    loginRequired: '{/fiók=Jelentkezzen be} ahoz hogy egy elemet küldhessen'
+    loginRequired: '{#link to=|/fiók|}Jelentkezzen be{/link} ahoz hogy egy elemet küldhessen'
     copyLink: 'Link másolása'
     copy: 'Másolása'
-    download: 'Letöltés %name%'
+    download: 'Letöltés {$name}'
     loadAll: 'Minden betöltése…'
     validation:
         genericForm: 'A beküldött formátum nem megfelelő. Javítsa a hibákat és küldje be újra.'
-        listMaxLength: 'Az elemek maximális száma %maxlength% ebben a listában.'
+        listMaxLength: 'Az elemek maximális száma {$maxlength} ebben a listában.'
         invalidLink: 'Érvénytelen URL- formátum'
     alt: 'Alt szöveg'
 search:
     header: 'Keresés'
     tooShort: 'Kezdje a keresést legalább három karakternyi keresőszó megadásával'
     tooLong: 'A keresési kifejezés nem lehet hosszabb 256 karakternél'
-    noResults: 'Nincs találat a(z) „%query%” kifejezésre'
+    noResults: 'Nincs találat a(z) „{$query}” kifejezésre'
 
 footer:
     license: >
-        {https://gitlab.com/Avris/Zaimki=Source code} and content are licensed under {/license=OQL}.
+        {#link to=|https://gitlab.com/Avris/Zaimki|}Source code{/link} and content are licensed under {#link to=|/license|}OQL{/link}.
     using: >
-        A {https://www.gradientmagic.com/=gradientmagic.com} és a
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji} használatával
+        A {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} és a
+        {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link} használatával
     links: 'Kapcsolatfelvétel, közösségi média'
     legal: 'Legális'
     financial: 'Pénzügyi átláthatóság'
@@ -912,17 +911,17 @@ confirm:
 terms:
     header: 'Szolgáltatási feltételek'
     lastUpdate: 'Utoljára Frissitve'
-    consent: 'A regisztrációval elfogadod a {/feltételek=Szolgáltatási Feltételeket}.'
+    consent: 'A regisztrációval elfogadod a {#link to=|/feltételek|}Szolgáltatási Feltételeket{/link}.'
     translationDisclaimer: >
         A következő szöveg csupán egy kiegészítő fordítás. A Szolgáltatási Feltételek egyetlen jogilag kötelező érvényű
-        változata az angol nyelvű változat, amely {https://en.pronouns.page/terms=ezen} a címen érhető el.
+        változata az angol nyelvű változat, amely {#link to=|https://en.pronouns.page/terms|}ezen{/link} a címen érhető el.
     content:
         intro: >
-            Jelen Szolgáltatási Feltételek szabályozzák a weboldalon, a <strong>pronouns.page</strong> és a kapcsolódó aldoméneken és domaineken,
+            Jelen Szolgáltatási Feltételek szabályozzák a weboldalon, a {#bold}pronouns.page{/bold} és a kapcsolódó aldoméneken és domaineken,
             melyeket a „Neutral Language Council” kollektíva üzemeltet, és a Nero Network (NL, KVK 88409120) akikkel e-mailben lehet kapcsolatba lépni:
         consent: >
             A Szolgáltatások használatával Ön elfogadja a jelen Szolgáltatási Feltételeket, és hozzájárul ahhoz,
-            hogy adatait a {/adatvédelem=Adatvédelmi irányelveinkben} leírtak szerint gyűjtsük és feldolgozzuk.
+            hogy adatait a {#link to=|/adatvédelem|}Adatvédelmi irányelveinkben{/link} leírtak szerint gyűjtsük és feldolgozzuk.
         accounts:
             header: 'Felhasználók és fiókok'
             age: >
@@ -990,19 +989,19 @@ terms:
     update:
         header: 'Frissítettük a Szolgáltatási Feltételeinket.'
         intro: >
-            Üdvözlöm! A {https://en.pronouns.page/terms=Terms of Service} következő módosításai 2023. január 1-jén lépnek hatályba:
+            Üdvözlöm! A {#link to=|https://en.pronouns.page/terms|}Terms of Service{/link} következő módosításai 2023. január 1-jén lépnek hatályba:
     changes:
         - >
             A pedofíliát hirdető profilok tiltásának jelenlegi szabálya
-            (például az úgynevezett „{https://www.adamhorowitzlaw.com/blog/2022/05/minor-attracted-persons-a-troubling-phrase/=MAP}” jelzőkkel ellátott profilok),
+            (például az úgynevezett „{#link to=|https://www.adamhorowitzlaw.com/blog/2022/05/minor-attracted-persons-a-troubling-phrase/|}MAP{/link}” jelzőkkel ellátott profilok),
             amelyeket a „Törvényt sértő vagy társadalmi normákat sértő tartalomnak” tekintettek,
-            most kifejezetten felsorolásra kerül. Lásd: {https://en.pronouns.page/blog/terms-pedophilia=this blogbejegyzés}.
+            most kifejezetten felsorolásra kerül. Lásd: {#link to=|https://en.pronouns.page/blog/terms-pedophilia|}this blogbejegyzés{/link}.
 
 privacy:
     header: 'Adavédelmi Szabályzat'
     content:
         intro: >
-            Ez az Adatvédelmi Szabályzat leírja, hogyan kezeli a személyes adatait a weboldalon <strong>pronouns.page</strong> és a kapcsolódó aldoméneken és domaineken nyújtott Szolgáltatás. A Szolgáltatást a „Neutral Language Council” kollektíva és a Nero Network (NL, KVK 88409120) üzemelteti, akikkel e-mailben lehet kapcsolatba lépni:
+            Ez az Adatvédelmi Szabályzat leírja, hogyan kezeli a személyes adatait a weboldalon {#bold}pronouns.page{/bold} és a kapcsolódó aldoméneken és domaineken nyújtott Szolgáltatás. A Szolgáltatást a „Neutral Language Council” kollektíva és a Nero Network (NL, KVK 88409120) üzemelteti, akikkel e-mailben lehet kapcsolatba lépni:
         effort: >
             Mindent megteszünk annak érdekében, hogy adatait biztonságosan tároljuk, és biztosítsuk, hogy az általunk tárolt nem nyilvános adatokat ne foglalják le vagy adják át harmadik félnek, kivéve az alább leírt megbízható feleket.
         data: >
@@ -1016,16 +1015,16 @@ privacy:
         cookies: >
             Kizárólag saját sütiket és helyi tárhelyet használunk, hogy bejelentkezve maradhass és elmenthessük a beállításaidat.
         plausible: >
-            A weboldalunk forgalmának elemzéséhez a <strong>Plausible</strong> szolgáltatást használjuk. Az ilyen adatoknak nincs kapcsolatuk a felhasználónevével, és az IP-címe anonimizált.
-            Az adatvédelmi szabályzatukat {https://plausible.io/privacy=<strong>itt</strong>} olvashatja.
+            A weboldalunk forgalmának elemzéséhez a {#bold}Plausible{/bold} szolgáltatást használjuk. Az ilyen adatoknak nincs kapcsolatuk a felhasználónevével, és az IP-címe anonimizált.
+            Az adatvédelmi szabályzatukat {#link to=|https://plausible.io/privacy|}{#bold}itt{/bold}{/link} olvashatja.
         arc: >
-            Az <strong>arc.io</strong> szolgáltatást használjuk a weboldal karbantartási költségeinek fedezésére hirdetések nélkül. További információkat róluk és adatvédelmi irányelveikről itt olvashat: {https://arc.io/faq=<strong>itt</strong>}.
+            Az {#bold}arc.io{/bold} szolgáltatást használjuk a weboldal karbantartási költségeinek fedezésére hirdetések nélkül. További információkat róluk és adatvédelmi irányelveikről itt olvashat: {#link to=|https://arc.io/faq|}{#bold}itt{/bold}{/link}.
         hCaptcha: >
-            A <strong>hCaptcha</strong>-t használjuk a botok kiszűrésére és a támadások megelőzésére. Az adatvédelmi irányelveiket elolvashatja {https://www.hcaptcha.com/privacy=<strong>itt</strong>}.
+            A {#bold}hCaptcha{/bold}-t használjuk a botok kiszűrésére és a támadások megelőzésére. Az adatvédelmi irányelveiket elolvashatja {#link to=|https://www.hcaptcha.com/privacy|}{#bold}itt{/bold}{/link}.
         ezoic: >
-            A projekt finanszírozása érdekében egy harmadik féltől származó, <strong>Ezoic</strong> nevű technológiát használó hirdetéseket jelenítünk meg.
+            A projekt finanszírozása érdekében egy harmadik féltől származó, {#bold}Ezoic{/bold} nevű technológiát használó hirdetéseket jelenítünk meg.
             Engedélyezheti számukra a felhasználói élmény személyre szabását.
-            Adatvédelmi irányelveik {https://g.ezoic.net/privacy/pronouns.page=<strong>itt</strong>} érhetők el.
+            Adatvédelmi irányelveik {#link to=|https://g.ezoic.net/privacy/pronouns.page|}{#bold}itt{/bold}{/link} érhetők el.
         logsBackups: >
             A naplókat és a biztonsági mentéseket legfeljebb 18 hónapig tároljuk.
         gdpr: >
@@ -1036,14 +1035,14 @@ privacy:
             header: 'Kötelező sütik'
             description: >
                 Sütiket és helyi tárhelyet használunk a beállításaid mentéséhez (pl. sötét mód), és adatvédelmet biztosító harmadik féltől származó eszközöket (hCaptcha, Plausible) is használunk, amelyek saját sütiket tárolhatnak.
-            details: 'További információért látogasson el az {/adatvédelem=Adatvédelmi irányelveink} oldalra.'
+            details: 'További információért látogasson el az {#link to=|/adatvédelem|}Adatvédelmi irányelveink{/link} oldalra.'
         optional:
             header: 'Válaszható sütik'
             description: >
                 A projekt finanszírozása érdekében hirdetéseket jelenítünk meg.
                 Elfogadhatja, hogy a kapcsolódó harmadik felek információkat tároljanak Önről
                 statisztikák gyűjtése és a hirdetések személyre szabása céljából.
-            details: 'További információkat az Ezoic {https://g.ezoic.net/privacy/pronouns.page=Privacy Policy} szabályzatában talál.'
+            details: 'További információkat az Ezoic {#link to=|https://g.ezoic.net/privacy/pronouns.page|}Privacy Policy{/link} szabályzatában talál.'
         accept: 'Elfogadás'
         reject: 'Elutasít'
         revoke: 'Személyre szabott hirdetésekhez való hozzájárulás visszavonása'
@@ -1056,7 +1055,7 @@ admin:
         email: 'Email'
         roles: 'Engedélyek'
         profiles: 'Profilok'
-        confirmRole: 'Biztosan át szeretnéd állítani @%username% szerepkörét a következőre:"%role%"?'
+        confirmRole: 'Biztosan át szeretnéd állítani @{$username} szerepkörét a következőre:"{$role}"?'
 
 table:
     empty: 'Üres…'
@@ -1108,15 +1107,15 @@ ban:
     visible: '(ez látható lesz a felhasználó számára)'
     terms: 'Felhasználási feltételek megsértve (kötelező)'
     action: 'Ennek a személynek kitiltása'
-    confirm: 'Biztosan tiltani akarod @%username%-t?'
-    confirmUnban: 'Biztosan eltávolítod @%username% kitiltását (javaslatait)?'
+    confirm: 'Biztosan tiltani akarod @{$username}-t?'
+    confirmUnban: 'Biztosan eltávolítod @{$username} kitiltását (javaslatait)?'
     header: 'A profilod már nem nyilvános.'
     banned: 'Profil nincs közzétéve'
-    termsIntro: 'A {/feltételek=Szolgáltatási Feltételeink} szerint'
+    termsIntro: 'A {#link to=|/feltételek|}Szolgáltatási Feltételeink{/link} szerint'
     appeal: >
         A moderálás összetett és kényes téma. Önkéntesek végzik, akik nem mindig értenek egyet egymással,
-        vagy nem mindig tudnak bizonyos problémákról. Ha úgy gondolod, hogy a fiókod nem sértette meg a {/feltételek=Szolgáltatási Feltételeinket},
-        kérjük, vedd fel velünk a kapcsolatot a {mailto:contact@pronouns.page=contact@pronouns.page} címen, és esetleg egy nagyobb csoportban is megvizsgáljuk az ügyet.
+        vagy nem mindig tudnak bizonyos problémákról. Ha úgy gondolod, hogy a fiókod nem sértette meg a {#link to=|/feltételek|}Szolgáltatási Feltételeinket{/link},
+        kérjük, vedd fel velünk a kapcsolatot a {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link} címen, és esetleg egy nagyobb csoportban is megvizsgáljuk az ügyet.
     appealEmail: >
         A moderálás összetett és kényes téma. Önkéntesek végzik, akik nem mindig értenek egyet egymással,
         vagy nem mindig tudnak bizonyos problémákról. Ha úgy gondolod, hogy a fiókod nem sértette meg a Szolgáltatási Feltételeinket,
@@ -1125,9 +1124,9 @@ ban:
 report:
     action: 'Visszaélés bejelentése'
     comment: 'Kérlek, röviden magyarázd el, mi a baj ezzel a profillal.'
-    confirm: 'Biztosan jelenteni szeretnéd @%username% felhasználót?'
+    confirm: 'Biztosan jelenteni szeretnéd @{$username} felhasználót?'
     sent: 'A jelentését elküldtük. Köszönjük a segítségét!'
-    terms: 'Ne feledd, mi tilos a {/feltételek=Szolgáltatási Feltételeink szerint}'
+    terms: 'Ne feledd, mi tilos a {#link to=|/feltételek|}Szolgáltatási Feltételeink szerint{/link}'
     hoarding: 'Kérjük, ne jelentsen "felhasználónév-felhalmozás"”. A kártya nélküli fiókokat egy bizonyos inaktivitási időszak után automatikusan eltávolítjuk. A jelentése nem fogja felgyorsítani a folyamatot.'
 
 translationMode:
@@ -1536,7 +1535,7 @@ flags_alt:
 calendar:
     header: 'Naptár'
     headerLong: 'Queer Naptár'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Január'
         2: 'Február'
@@ -1551,18 +1550,18 @@ calendar:
         11: 'November'
         12: 'December'
     dates:
-        1: 'Január %day%'
-        2: 'Február %day%'
-        3: 'Március %day%'
-        4: 'Április %day%'
-        5: 'Május %day%'
-        6: 'Június %day%'
-        7: 'Július %day%'
-        8: 'Augusztus %day%'
-        9: 'Szeptember %day%'
-        10: 'Október %day%'
-        11: 'November %day%'
-        12: 'December %day%'
+        1: 'Január {$day}'
+        2: 'Február {$day}'
+        3: 'Március {$day}'
+        4: 'Április {$day}'
+        5: 'Május {$day}'
+        6: 'Június {$day}'
+        7: 'Július {$day}'
+        8: 'Augusztus {$day}'
+        9: 'Szeptember {$day}'
+        10: 'Október {$day}'
+        11: 'November {$day}'
+        12: 'December {$day}'
     events:
         pride_month: 'Pride Hónap'
         trans_month: 'Nemzetközi Transz Tudatosság Hónapja'
@@ -1672,9 +1671,9 @@ calendar:
         wrath_month: 'Queer harag hónap'
         lesbian_aunts_day: 'Leszbikus Nénik Napja'
         aplatonic_visibility_day: 'Aplatonikus Láthatóság Nap'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Aromantikus Láthatóság Nap}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Aromantikus Spectrum Láthatoság Napja}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Nap a Nem-monogámia számára}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Aromantikus Láthatóság Nap{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantikus Spectrum Láthatoság Napja{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Nap a Nem-monogámia számára{/link}'
     banner: 'Megemlékezünk/ünnepelünk'
     celebrating_custom: 'ünneplik'
     celebrating_day: ' ünneplik'
@@ -1692,17 +1691,17 @@ calendar:
 
 supportBanner:
     links: >
-        Így segíthetsz az ártatlan embereknek {https://supportukrainenow.org=Ukrajnában},
-        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Gázában} és
-        {https://donate.unhcr.org/int/en/general=a katonai konfliktusok egyéb területein}.
+        Így segíthetsz az ártatlan embereknek {#link to=|https://supportukrainenow.org|}Ukrajnában{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}Gázában{/link} és
+        {#link to=|https://donate.unhcr.org/int/en/general|}a katonai konfliktusok egyéb területein{/link}.
     statement: 'Elítéljük a háborús bűncselekményeket.'
 
 form:
     persistent:
-        saved: 'Piszkozat mentve a böngésződben ekkor %time%'
+        saved: 'Piszkozat mentve a böngésződben ekkor {$time}'
         present:
             abandon: 'Piszkozat elvetése'
             load: 'Piszkozat visszaállítása'
             question: >
-                Úgy tűnik, vannak mentetlen módosításai. Van egy mentett piszkozat az eszközén ekkor: %time%. Szeretné
+                Úgy tűnik, vannak mentetlen módosításai. Van egy mentett piszkozat az eszközén ekkor: {$time}. Szeretné
                 visszaállítani?

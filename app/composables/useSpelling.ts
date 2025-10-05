@@ -21,51 +21,57 @@ export default () => {
     const store = useMainStore();
     const spellingCookie = useCookie('spelling', longtimeCookieSetting);
 
+    const setSpelling = (spelling: string): void => {
+        store.setSpelling(spelling);
+        spellingCookie.value = store.spelling;
+    };
+
     return {
-        handleSpelling(str: string): string {
+        handleSpelling(text: string): string {
             if (config.locale === 'zh' && store.spelling === 'simplified') {
-                return zhConverter.convertToSimplifiedChinese(str);
+                return zhConverter.convertToSimplifiedChinese(text);
             }
 
             if (config.locale === 'pl' && store.spelling === 'futurysci') {
-                return futurus.futuriseText(str);
+                return futurus.futuriseText(text);
             }
 
             if (config.locale === 'pl' && store.spelling === 'caron') {
                 // https://www.reddit.com/r/linguisticshumor/comments/1lqrhro/seriously_why_dont_we_have_%C4%8D_%C5%99_%C5%A1_and_%C5%BE_instead_of/
-                return str
+                return text
                     .replaceAll('cz', 'č').replaceAll('rz', 'ř').replaceAll('sz', 'š').replaceAll('ż', 'ž')
-                    .replaceAll('Cz', 'Č').replaceAll('Rz', 'Ř').replaceAll('sz', 'Š').replaceAll('ż', 'Ž')
-                ;
+                    .replaceAll('Cz', 'Č').replaceAll('Rz', 'Ř').replaceAll('sz', 'Š').replaceAll('ż', 'Ž');
             }
 
             if (config.locale === 'en' && store.spelling === 'shavian') {
                 if (typeof window === 'undefined' || !window.toShavian) {
-                    this.setSpelling(''); // dependencies not loaded, disable
-                    return str;
+                    setSpelling(''); // dependencies not loaded, disable
+                    return text;
                 }
 
-                const shavian = str.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
+                return text.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
                     if (htmlTag) {
                         return htmlTag;
                     }
 
                     return window.toShavian!(text);
                 });
-
-                return `<span class="shavian">${shavian}</span>`;
-            }
-
-            if (config.locale === 'tok' && store.spelling === 'sitelen') {
-                return `<span class="sitelen">${str}</span>`;
             }
 
             if (config.locale === 'hbs' && store.spelling === 'cyrillic') {
-                return hbsLatinToCyrillic(str);
+                return hbsLatinToCyrillic(text);
             }
 
-            return str;
+            return text;
         },
+        wrapperClass: computed((): string | undefined => {
+            if (config.locale === 'en' && store.spelling === 'shavian') {
+                return 'shavian';
+            }
+            if (config.locale === 'tok' && store.spelling === 'sitelen') {
+                return 'sitelen';
+            }
+        }),
         convertName(name: string): string {
             if (config.locale === 'tok') {
                 const m = name.match(/^jan (.+?) \(((?:[mnptkswlj]?[iueoa][mn]? ?)+)\)$/i);
@@ -82,9 +88,6 @@ export default () => {
 
             return escapeHtml(name);
         },
-        setSpelling(spelling: string): void {
-            store.setSpelling(spelling);
-            spellingCookie.value = store.spelling;
-        },
+        setSpelling,
     };
 };

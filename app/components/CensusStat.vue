@@ -39,6 +39,6 @@ const { data: percentage } = useAsyncData(async () => {
         <Icon v="user-chart" />
         <T :params="{ item, percentage: `${percentage}%` }">census.stats.{{ type }}</T>
         <br>
-        <small><T :params="{ edition, year: edition!.slice(-4) }">census.stats.source</T></small>
+        <small><T :params="{ link: `/blog/${edition}`, year: edition!.slice(-4) }">census.stats.source</T></small>
     </div>
 </template>

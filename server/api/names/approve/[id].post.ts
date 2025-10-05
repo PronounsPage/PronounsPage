@@ -5,15 +5,10 @@ import { approveNameEntry } from '~~/server/names.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'names');
+    checkIsConfigEnabled(await loadConfig(locale), 'names');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Names)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Names);
 
     const id = getRouterParam(event, 'id')!;
     const db = useDatabase();

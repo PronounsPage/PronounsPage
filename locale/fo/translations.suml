@@ -14,7 +14,7 @@ home:
     about:
         - >
             Fornøvn eru orðini vit brúka ístaðin fyri at brúka navnið hjá onkrum, hvørja ferð vit tosa við tey. Flest
-            fólk brúka {/hann=“hann/hansara”} ella {/hon=”hon/hennara”}, tí gita vit automatiskt hvat fornavn onkur
+            fólk brúka {#link to=|/hann|}“hann/hansara”{/link} ella {#link to=|/hon|}”hon/hennara”{/link}, tí gita vit automatiskt hvat fornavn onkur
             brúkar útfrá teirra útsjónd. Men tað er faktiskt ikki so einfalt…
         - >
             Kyn er nokkso fløkt. Onkur fólk “síggja ikki út sum” teirra kyn. Summi ynskja at vera kallað okkurt annað
@@ -26,7 +26,7 @@ home:
         - >
             Hví er tað týdningarmikið? Tí tað er einfald menniskjalig virðing. Tú hevði ikki kallað Mariu fyri “Rebekka”
             bara tí tú dámar tað navnið betri. Ella tí at “hon sær út sum ein Rebekka”.
-            Eisini sjálvt um hon <em>hevur</em> navnið “Rebekka” á hennara dópsváttan,
+            Eisini sjálvt um hon {#italics}hevur{/italics} navnið “Rebekka” á hennara dópsváttan,
             men hon absolutt hatar tað og vil heldur brúka “Maria”.
             Tað er akkurát tað sama við fornøvnum - um tú ikki vilt verða ófólkaligur ímóti onkrum,
             so kallar tú tey fyri tað tey ynskja.
@@ -44,19 +44,19 @@ home:
         base: 'Grundað á'
         alt: >
             Tú kanst eisini skriva formar við fleiri orð sum kunnu skiftast um í feltini hvørt fyri seg,
-            t.d. <code>hann&hon</code> = “hann” ella “hon”.
+            t.d. {#code}hann&hon{/code} = “hann” ella “hon”.
         pronunciation: >
             Tú kanst eisini skriva framburðin aftaná eitt rør-tekn, við brúk av IPA,
-            t.d. <code>faerself|fɛɹsɛlf</code> = “faerself” úttalt sum /fɛɹsɛlf/.
+            t.d. {#code}faerself|fɛɹsɛlf{/code} = “faerself” úttalt sum /fɛɹsɛlf/.
         compressedAlternative: 'Brúk alternativa kroyst formattering'
     whatisit: 'Hvat er alt hettar við fornøvnum?'
     mission:
         header: 'Okkara endamál'
         summary: 'Vit stríða fyri frælsi, virðing og inklusjón í máli.'
-        freedom: '<strong>Frælsi</strong> – so at øll <em>sjálv kunnu gera av</em> hvørji fornøvn tey føla lýsir teimum best.'
-        respect: '<strong>Virðing</strong> – so at fornøvnini hjá <em>øðrum</em> eru vird.'
+        freedom: '{#bold}Frælsi{/bold} – so at øll {#italics}sjálv kunnu gera av{/italics} hvørji fornøvn tey føla lýsir teimum best.'
+        respect: '{#bold}Virðing{/bold} – so at fornøvnini hjá {#italics}øðrum{/italics} eru vird.'
         inclusivity: >
-            <strong>Inklusjón</strong> – so at tá vit tosa um ein annan persón vit ikki kenna, gita vit ikki hvat teirra
+            {#bold}Inklusjón{/bold} – so at tá vit tosa um ein annan persón vit ikki kenna, gita vit ikki hvat teirra
             kyn er og at vit ei heldur útiloka tey av nakrari orsøk.
     million: 'Vit hátíðarhalda 1 millión skrásettar brúkarar! Túsund takk øll somul!'
 
@@ -66,7 +66,7 @@ pronouns:
     examples:
         header: 'Setningar við dømir'
         shuffle: 'Vís eitt annað dømi'
-        shuffleNamed: 'Vís eitt annað dømi fyri %category%'
+        shuffleNamed: 'Vís eitt annað dømi fyri {$category}'
     plural: 'Fleirtal'
     intro: 'Míni fornøvn eru'
     normative: 'Normativ'
@@ -85,8 +85,8 @@ pronouns:
         description: >
             Summi fólk vilja heldur ikki brúka nøkur fornøvn, ístaðin at fólk tosa við og um tey við navn, forbókstavir,
             sleppa undan fornøvn við passivari rødd, ella við at umorða setningin.
-            Sí: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania's guide},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal á LGBTA Wiki}
+            Sí: {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}lypomania's guide{/link},
+            {#link to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nullpronominal á LGBTA Wiki{/link}
         button: 'Ger eitt leinki við einum navni ella byrjanarstavi'
         base: 'Navn ella byrjanarstav'
     emoji:
@@ -100,7 +100,7 @@ pronouns:
             Sjálvt um fyri nógvum er tað sera týdningarmikið at fólk brúka bestemt fornøvn at tosa um tey,
             so eru tað eisini onnur sum ikki leggja í hvørji fornøvn man brúkar fyri tey
             - so leingi sum tað er greitt í kontekstinum hvønn man tosar um.
-        options: 'Sí møguleikarnar [share]{/fornøvn=her}.'
+        options: 'Sí møguleikarnar {#icon name=share/}{#link to=|/fornøvn|}her{/link}.'
     ask:
         header:
             ask: 'Spyr um fornøvn'
@@ -118,7 +118,7 @@ pronouns:
                 Persónur B møtir persón A.
                 Áðrenn persónur B brúkar kynsbundnir formar fyri persón A, spyr persón B “Hvat eru tíni fornøvn?”
             - >
-                Persónur A svarar “{/tey=tey/teirra}, men vinarliga spyr meg umaftur í morgin.”
+                Persónur A svarar “{#link to=|/tey|}tey/teirra{/link}, men vinarliga spyr meg umaftur í morgin.”
     comprehensive:
         simple: 'einfalt'
         comprehensive: 'víðfevnd'
@@ -167,7 +167,7 @@ sources:
         fragments: 'Brot'
         fragmentsInfo: >
             Tú kanst markera tey tilhoyrandi fornøvnini við hornklombur:
-            “So sóu \[\[tey]] hvussu \[\[tey]] gjørdu alt hattar ímóti sær sjálvum”'
+            “So sóu [[tey]] hvussu [[tey]] gjørdu alt hattar ímóti sær sjálvum”'
         comment: 'Viðmerking'
         link: 'Leinkið til innihaldið'
         thanks: 'Takk fyri at tú hjálpir til!'
@@ -198,8 +198,8 @@ nouns:
             Omanfyri bera vit fram eina orðabók yvir orðum at halda eyga við.
             Tú kanst geva títt íkast og koma við tínum uppskotum.
         - >
-            Minst til at tað er ein orðabók við <em>hugskotum, uppskotum</em>.
-            Ikki øll siterað formarnar geva meining í øllum kontekstum, ikki øll eru <em>heilt</em> kynsnevtral
+            Minst til at tað er ein orðabók við {#italics}hugskotum, uppskotum{/italics}.
+            Ikki øll siterað formarnar geva meining í øllum kontekstum, ikki øll eru {#italics}heilt{/italics} kynsnevtral
             (men tey eru brúkt av onkrum ikki-binerum fólki sum málbera seg uttan fyri kyns-tvískipanina),
             og ikki øll orð her kunnu brúkast fyri øll ikki-biner fólk - spyr tey hvat tey vilja brúka.
 
@@ -331,21 +331,21 @@ faq:
                     Sjálvt frá einum púra lívfrøðiligum sjónarmiðið skila vit ímillum
                     kromosomkyn, ílegukyn, hormonkyn, framkomuskapskyn…
                     Tey eru ikki neyðturviliga samsvarandi við hvørt annað, tey noyðast ikki at vera tvískipa.
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(nærri frágreiðing her)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(nærri frágreiðing her){/link}.
                     Tá vit koma til mentanarliga aspektið er “kyn” eitt sosialt hugtak.
                     Alt eftir tíð og stað kann tað at vera “ein kvinna” ella “ein maður”
                     merkja at tú hevur heilt grundleggjandi ymiskt rættindi, ábyrgd, normar…
                     Í Evropa brúktu menn høghælaðarskógvar og høgar sokkar, og upprunafólk
                     frá Norðuramerika hava viðurkent eitt triðja kyn í fleiri øldir
-                    {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}, o.s.v. o.s.v..
+                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, o.s.v. o.s.v..
                 - >
                     Ikki-biner er eitt felagsheiti ið lýsir samleikan hjá fólkum ið ikki passa inn í kallkyn/kvennkyn tvískipanina.
                     Tað fevnir til dømis um fólk sum eru
-                    {https://gender.wikia.org/wiki/Agender=ókynjða},
-                    {https://gender.wikia.org/wiki/Gender_Fluid=kynsflótandi},
-                    {https://gender.wikia.org/wiki/Demigirl=demigenta},
-                    {https://gender.wikia.org/wiki/Demiboy=demidrongur},
-                    og {https://gender.wikia.org/wiki/Non-binary=fleiri, fleiri onnur}.
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}ókynjða{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}kynsflótandi{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demigenta{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demidrongur{/link},
+                    og {#link to=|https://gender.wikia.org/wiki/Non-binary|}fleiri, fleiri onnur{/link}.
                 - >
                     Ikki-biner er ikki neyðturviliga okkurt “ímillum” maskulin og feminin.
                     Tað er heldur okkurt “uttan fyri”.
@@ -353,13 +353,13 @@ faq:
                     og noyðast heldur ikki at brúka nevtral fornøvn, o.s.v..
                     Tað handlar um at vera leys frá kynsrollur, ikki um at skapað nýggjar.
         why-respect:
-            question: 'Hví skal eg hava virðing fyri nøkur <em>løgin</em> fornøvn?'
+            question: 'Hví skal eg hava virðing fyri nøkur {#italics}løgin{/italics} fornøvn?'
             answer:
                 - >
                     Tí at umrøða fólk, soleiðis tey vilja verða umrødd er grundarlagið
                     undir okkara sosialu viðurskiftum. Tú hevði jú ikki kallað Mariu “Rebekka”.
-                    Har eru eisini fólk sum hvørki vilja vera kallað “{/hann=hann}” ella “{/hon=hon}”.
-                    Um tú ikki góðtekur tað, setur tað bara <em>teg</em> í ringt ljós.
+                    Har eru eisini fólk sum hvørki vilja vera kallað “{#link to=|/hann|}hann{/link}” ella “{#link to=|/hon|}hon{/link}”.
+                    Um tú ikki góðtekur tað, setur tað bara {#italics}teg{/italics} í ringt ljós.
                 - >
                     Tað er bara at venja seg við “løgin fornøvn”.
         made-up:
@@ -382,7 +382,7 @@ faq:
                     Ístaðin kundi tú spurt “hvat eru tíni fornøvn?” ella “hvussu vilt tú at eg umrøði teg?”)
                 - >
                     Tað er eisini týdningarmikið at gera tað normalt at fortelja fólk tíni fornøvn tá tú fortelur teimum
-                    títt navn. “Hey, eg eiti Jákup, {/hann=hann/hansara}”. Tað er ikki torført - men fyri tvørkynd og
+                    títt navn. “Hey, eg eiti Jákup, {#link to=|/hann|}hann/hansara{/link}”. Tað er ikki torført - men fyri tvørkynd og
                     ikki-biner fólk betýðir tað so nógv! Tað er enn nemmari á netinum: bara koyr tíni fornøvn (ella eitt
                     leinki til dømir frá okkara heimasíðu) á tín vanga.
                 - >
@@ -392,7 +392,7 @@ faq:
                     Tú kundi til dømis spurt tey “hvørji fornøvn skal eg
                     brúka frammanfyri stjóranum hjá tær”, o.s.fv..
                 - >
-                    Summi fólk geva fleiri fornøvn, t.d. “{/hann&hon=hann/hon}” ella “{/tey&hann=tey/hann}”. Tað merkir
+                    Summi fólk geva fleiri fornøvn, t.d. “{#link to=|/hann&hon|}hann/hon{/link}” ella “{#link to=|/tey&hann|}tey/hann{/link}”. Tað merkir
                     at tey dáma øll tey fornøvnini sum tey nevna. Vanliga er tað fyrsta tað tey dáma best.
         who-uses-it:
             question: 'Brúkar nakar yvirhøvur tað?'
@@ -408,21 +408,21 @@ faq:
                     Tað er bara eitt tól vit brúka til at samskifta við.
                     Tá vit broytast sum eitt samfelag, og tá verðin rundan um okkum broytist,
                     laga vit málið vit brúka so vit betur kunnu lýsa okkara nýggja støðu.
-                    Vit eru brúkarnar av málinum, so <em>vit eru myndugleikin</em> yvir hvussu vit brúka tað.
+                    Vit eru brúkarnar av málinum, so {#italics}vit eru myndugleikin{/italics} yvir hvussu vit brúka tað.
                 - >
                     Orðabøkur taka sína tíð at koyra broytingar í,
                     men tað gerð ikki uppá nakran hátt broytingina skeiva.
                     Men við tíð, um vit brúka tey oftani, blíva hesar broytingarnar koyrdar í orðabøkurnar.
                 - >
                     Tú kanst eisini lesa
-                    {https://scholar.google.com/scholar?hl=en&q=neopronouns=akademiskar frágreiðingar}
+                    {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}akademiskar frágreiðingar{/link}
                     um nýfornøvn á enskum.
         bio:
             question: 'Hví skal eg hava míni fornøvn á mínum vanga á sosialu miðlunum?'
             answer:
                 - >
-                    Um tú ert viðkynd (= ikki tvørkynd) og tú brúkar “{/hann=hann}” ella “{/hon=hon}" sum samsvara við
-                    títt kyn, so heldur tú kanska at tað er <em>sjálvsagd</em> hvat tíni fornøvn eru. Og ja, tað passar
+                    Um tú ert viðkynd (= ikki tvørkynd) og tú brúkar “{#link to=|/hann|}hann{/link}” ella “{#link to=|/hon|}hon{/link}" sum samsvara við
+                    títt kyn, so heldur tú kanska at tað er {#italics}sjálvsagd{/italics} hvat tíni fornøvn eru. Og ja, tað passar
                     kanska - so leingi sum títt navn er á tínum vanga (og er, eftir siðvenju,
                     kallkyn ella kvennkyn) ella um tú hevur eina mynd av tær sum tín vangamynd.
                     Fleiri fólk hava ikki tað - so tað er torført at gita hvussu tey vilja vera umrødd.
@@ -436,8 +436,8 @@ faq:
                     At deila okkara fornøvn hevur stóra týdning fyri tvørkynd, ikki-biner og fólk ið víkja frá kyn.
                     Tíanverri so avdúkar tað okkum. Men um viðkynd fólk gera tað sama, hevði tað merkt so nógv fyri
                     okkum. Tað gerð okkum meira til pass, trygg, og vælkomin.
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(fleiri grundgevingar her, á
-                    enskum).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(fleiri grundgevingar her, á
+                    enskum).{/link}
         change:
             question: 'Kann eg broyta míni fornøvn?'
             answer:
@@ -446,7 +446,7 @@ faq:
                     So hví er tað løgi at tey varnaðust ein part av teirra samleika,
                     steðgaði at dáma teirra navn, varnaðust eitt heiti sum passar teimum væl, o.s.fv.?
         get-used-to:
-            question: 'Er tað løgi at eg ikki kann venja meg við <em>míni</em> nýggju fornøvn?'
+            question: 'Er tað løgi at eg ikki kann venja meg við {#italics}míni{/italics} nýggju fornøvn?'
             answer:
                 - >
                     Yvurhøvur ikki! Aftaná fleiri ár hvar tú hevur brúkt fornøvn samsvarandi við kyni áset tær tá tú
@@ -460,7 +460,7 @@ faq:
             answer:
                 - >
                     Tí hetta orðatakið bendir á, at fornøvn hjá onkrum bara eru eitt lyndi.
-                    Um onkur bara “helst” vil verða kallaður hon, so fer hann ikki <em>ordiliga</em> at hava tað illa,
+                    Um onkur bara “helst” vil verða kallaður hon, so fer hann ikki {#italics}ordiliga{/italics} at hava tað illa,
                     um eg kalli hann fyri “hann”, ikki so? Tey síggja jú út sum ein maður, so tað er nemmari fyri meg!
                 - >
                     Nei! Tað eru okkara fornøvn. Ikki okkara “ynskt fornøvn”.
@@ -473,7 +473,7 @@ faq:
                 - >
                     Tí kyn ≠ fornøvn. Fornøvn er málfrøði.
                     Ikki-biner fólk kunnu brúka biner fornøvn,
-                    nøkur lesbisk konufólk brúka {/hann=hann/hansara} fyri mentanarligar orsøkir, o.s.fv..
+                    nøkur lesbisk konufólk brúka {#link to=|/hann|}hann/hansara{/link} fyri mentanarligar orsøkir, o.s.fv..
                 - >
                     Sig bara “fornøvn” ella “persónlig fornøvn”.
         bigger-problems:
@@ -488,7 +488,7 @@ faq:
                 - >
                     Tað eru fleiri ymisk sløg av trupulleikum í hesum heimi,
                     men vit mugu ikki brúka samanberingina millum tær sum eina umbering fyri at ikki loysa tær
-                    trupulleikarnar <em>ið vit ikki ordiliga vilja</em> loysa.
+                    trupulleikarnar {#italics}ið vit ikki ordiliga vilja{/italics} loysa.
                     Tað eru átta milliardir fólk á jørðini - vit klára at arbeiða við fleiri trupulleikum í senn!
                     Hvør einstaki persónur hevur ymisk tørv og ymiskt tilfeingi.
                 - >
@@ -508,14 +508,14 @@ faq:
                 - >
                     Á føroyskum eru har 4 formar av persónlig fornøvn, so um vit vilja verða presis mugu vit siga allar
                     formarnar, til dømis: "tey/tey/teimum/teirra" ella "hon/hana/henni/hennara". Tað er longu
-                    <em>nógv</em> at koyra í tín vanga ella at siga tá tú navnkennir teg, og summi mál hava nógv meira
-                    enn tað. (td. á pólskum {https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki=eru tað upp til 12 formar av
-                    persónlig fornøvn}, og eisini fleiri ymiskar endingar). Men oftast er alt tað ikki neyðugt at
+                    {#italics}nógv{/italics} at koyra í tín vanga ella at siga tá tú navnkennir teg, og summi mál hava nógv meira
+                    enn tað. (td. á pólskum {#link to=|https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki|}eru tað upp til 12 formar av
+                    persónlig fornøvn{/link}, og eisini fleiri ymiskar endingar). Men oftast er alt tað ikki neyðugt at
                     forklára hvørjaferð, tí alt kann nemt verða "kroyst" til bara "hon" ella "hann" ella "tað" o.s.v..
                 - >
                     Tó, á hinari hondini, at minka tað til bert ein form kann gera at tað manglar kontekst. Um ein
                     persónur bara sær "hinn" á vanganum hjá onkrum, og tey kenna ikki til nýfornavnið
-                    “{/hinn=hinn/hinnara}”, so kann tað verða torført at skilja hvat "hinn" skal merkja. Tað er blivi
+                    “{#link to=|/hinn|}hinn/hinnara{/link}”, so kann tað verða torført at skilja hvat "hinn" skal merkja. Tað er blivi
                     heilt vanligt at "xxx/yyy" merkir fornøvn - so har er ein góður kjansur at tá onkur sær
                     "hinn/hinnara" so skilja tey beinavegin at tað eru fornøvnini hjá persóninum.
                 - >
@@ -525,8 +525,8 @@ faq:
                     Í stuttum, so er standardin at hava tveir formar ein kompromis millum at hava tað stutt og samstundis
                     at tá er klárt at talan er um fornøvn. Siðvenjan hevur uppruna í enskum, men er blivin so væl umtókt
                     at hon er endað í fleiri onnur mál, til dømis føroyskum (tó á portugisiskum siga fólk vanligvís
-                    tríggjar formar). Vit brúka enntá skrástrikuna (<code>( / )</code>) í
-                    {https://en.pronouns.page/logo=okkara búmerkið}.
+                    tríggjar formar). Vit brúka enntá skrástrikuna ({#code}( / ){/code}) í
+                    {#link to=|https://en.pronouns.page/logo|}okkara búmerkið{/link}.
         flags:
             question: 'Kunnu tit leggja hetta flaggið afturat? Kunnu tit taka hata flaggið av?'
             answer:
@@ -568,8 +568,8 @@ faq:
                     sum tú kanst brúka til at gera eitt leinki til eitthvørt fornavn tú vilt.
                 - >
                     Tú kanst eisini bara skriva allar 4 formarnar við skrástrikur,
-                    t.d. {/hon/hennara/hana/henni=hon/hennara/hana/henni}.
-                    Minst til at <strong>allar fýra formarnar</strong> eru kravdar í tí førinum,
+                    t.d. {#code}hon/hennara/hana/henni{/code}.
+                    Minst til at {#bold}allar fýra formarnar{/bold} eru kravdar í tí førinum,
                     annars kann forritið bert gita hvat tú meinar.
         app:
             question: 'Er har ein fornøvn.fo app til telefonina?'
@@ -579,8 +579,8 @@ faq:
                     fokusera uppá onnur ting.
                 - >
                     Men hendan heimasíðan er ein
-                    {https://web.dev/learn/pwa/progressive-web-apps/="Progressive Web App"}, sum vil siga at tú kanst
-                    taka heimasíðuna niður á tína telefon sum eina app og tað kemur til at rigga <em>næstan</em> akkurát
+                    {#link to=|https://web.dev/learn/pwa/progressive-web-apps/|}"Progressive Web App"{/link}, sum vil siga at tú kanst
+                    taka heimasíðuna niður á tína telefon sum eina app og tað kemur til at rigga {#italics}næstan{/italics} akkurát
                     líka sum ein vanlig app. 😉
         unlisted-cards:
             question: 'Kann okkurt leita eftir mínum kortum?'
@@ -590,8 +590,8 @@ faq:
                     eftir ein. Fólk burdu bara vita títt brúkaranavn um tú deilir eitt leinki við tey (ella um tey
                     tilvildarliga gita tað).
                 - >
-                    Við {https://developers.google.com/search/docs/advanced/crawling/block-indexing=noindex}
-                    og {https://developers.google.com/search/docs/advanced/robots/intro=robots.txt}
+                    Við {#link to=|https://developers.google.com/search/docs/advanced/crawling/block-indexing|}noindex{/link}
+                    og {#link to=|https://developers.google.com/search/docs/advanced/robots/intro|}robots.txt{/link}
                     biða vit leitarar at halda seg vekk frá kortunum.
                     Tó eru tað ikki allir leitarar sum virða boðini.
                 - >
@@ -602,11 +602,11 @@ faq:
             question: 'Hvussu kann eg fáa leinkurnar á mínum korti váttaðar?'
             answer:
                 - >
-                    Í tínum {/brúkari=brúkara stillingar} kanst tú sambinda og ósambinda fleiri triða-part brúkarar,
+                    Í tínum {#link to=|/brúkari|}brúkara stillingar{/link} kanst tú sambinda og ósambinda fleiri triða-part brúkarar,
                     sum loyvir tær at brúka teir til innriting.
                     Um tú so eisini vilt útgeva leinkið til tín triða-part vanga á tínum korti,
-                    so verður tað leinki markera við eitt íkon av einum skjøldri ([shield-check]).
-                    Tað fer eisini at hava eitt <code>rel="me"</code> merki,
+                    so verður tað leinki markera við eitt íkon av einum skjøldri ({#icon name=shield-check/}).
+                    Tað fer eisini at hava eitt {#code}rel="me"{/code} merki,
                     so at tænastur so sum Mastodon kunnu vátta tað hinvegin runt eisini.
         mutiple-cards:
             question: 'Kann eg havi fleiri kort undir einum brúkara?'
@@ -614,7 +614,7 @@ faq:
                 - >
                     Tað er nokk tann mest eftirspurda møguleikan vit hava fingið! 😅 Vit eru heilt sikkurt opin til
                     hugskoti, tað hevði hjálp systemir ella fólk sum vilja hava ymiskt kort fyri teirra almenna nýstlu
-                    ella fyri tætt vinfólk. Tíanverri krevur hendan møguleikan <em>nógvar</em> broytingar í kotuna og
+                    ella fyri tætt vinfólk. Tíanverri krevur hendan møguleikan {#italics}nógvar{/italics} broytingar í kotuna og
                     eisini testing. Vit fara at prøva at ráðfesta tað høgt, men vit hava eina rúgvu av annað arbeiði, so
                     vit kunnu ikki siga nakað spesifikt dato.
         # customise-opinions:
@@ -681,8 +681,6 @@ links:
     social: 'Sosialir miðlar'
     languageVersions: 'Aðrar málútgávur'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'
@@ -700,7 +698,7 @@ english:
 
         - >
             This website is an effort to put together, in a structured and accessible way, the existing ideas for less gendered pronouns
-            and other forms. This version is in Faroese (see: [tags] {/fornøvn=Fornøvn}), but if you don't speak it, yet are still interested in how this language
+            and other forms. This version is in Faroese (see: {#icon name=tags/} {#link to=|/fornøvn|}Fornøvn{/link}), but if you don't speak it, yet are still interested in how this language
             tries to cope with the omnipresent binaries, we've prepared a short overview of those ideas in English.
 
 contact:
@@ -710,13 +708,13 @@ contact:
         calendar: 'Kvir Kalendara Bottur'
         shop: 'Fylgivøra'
     faq: >
-        Áðrenn tú skrivar til okkum, <strong>hygg eftir okkara</strong> {/oss=<strong>O.S.S.</strong>}
+        Áðrenn tú skrivar til okkum, {#bold}hygg eftir okkara{/bold} {#link to=|/oss|}{#bold}O.S.S.{/bold}{/link}
         - møguliga er svarið til tín spurning longu har.
     technical: >
-        Sært tú <strong>ein feil</strong> ella hevur tú ein tekniskan spurning? Vinarliga skriva títt brúkaranavn og
-        <strong>so nógvar upplýsingar sum møguligt</strong> í tíni boð (hvat sigur feilboðið? Ert tú á tínari telefon
+        Sært tú {#bold}ein feil{/bold} ella hevur tú ein tekniskan spurning? Vinarliga skriva títt brúkaranavn og
+        {#bold}so nógvar upplýsingar sum møguligt{/bold} í tíni boð (hvat sigur feilboðið? Ert tú á tínari telefon
         ella teldu? Hvønn kaga brúkar tú? Hvat skulu vit gera fyri at fáa sama feilin? Kanst tú viðfesta eina skíggjamynd
-        ella skíggjaupptøku? o.s.fv.) Prøva eisini at <strong>sløkkja fyri kagavíðkanir</strong> sum møguliga bróta
+        ella skíggjaupptøku? o.s.fv.) Prøva eisini at {#bold}sløkkja fyri kagavíðkanir{/bold} sum møguliga bróta
         síðuna (t.d. lýsingaforðarar kunnu koma til at fjerna okkurt sum ikki er ein lýsing) og hygg um tað hjálpir.
     hate: >
         Vilt tú senda okkum kvirfobiskan hatursmail?
@@ -725,7 +723,7 @@ contact:
     language: >
         Vit eru eitt altjóða toymi - fólk ið hava gjørt eina ávísa málútgávu
         eru møguliga ikki tey somu sum fara at lesa tíni boð.
-        So um møguligt, vilja vit fegin hava at tú setur teg í samband við okkum á <strong>enskum ella pólskum</strong>.
+        So um møguligt, vilja vit fegin hava at tú setur teg í samband við okkum á {#bold}enskum ella pólskum{/bold}.
     team:
         name: '"Ráðið fyri nevtralt mál" kollektivið'
         nameShort: 'Kollektivið'
@@ -762,7 +760,7 @@ contact:
                 onnur ikki neyðturviliga. Tí bjóða vit eisini binerar stuðlar.
             how: >
                 Hvussu meldar tú teg til? Send okkum ein teldupost á
-                {mailto:contact@pronouns.page=contact@pronouns.page}, har tú:
+                {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, har tú:
             application:
                 - 'forklárar hvør tú ert,'
                 - 'leinkjar til tína fornøvn.fo vanga,'
@@ -790,14 +788,14 @@ contact:
             header: 'Stovnað eina nýggja málútgávu'
             description: >
                 Vegleiðingar til at
-                {https://en.pronouns.page/new-version=stovnað eina nýggja málútgávu kunnu finnast her}.
-                Áðrenn tú byrjar, vinarliga {/samband=set teg í samband við okkum}
+                {#link to=|https://en.pronouns.page/new-version|}stovnað eina nýggja málútgávu kunnu finnast her{/link}.
+                Áðrenn tú byrjar, vinarliga {#link to=|/samband|}set teg í samband við okkum{/link}
                 fyri at samskipa við onnur ið kanska eisini arbeiða uppá somu málútgávu.
         technical:
             header: 'Send ein “pull request”'
             description: >
                 Tekniskar uppgávur eru samskipaðar á
-                {https://gitlab.com/PronounsPage/PronounsPage/-/boards=hesari kanban talvuni}.
+                {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}hesari kanban talvuni{/link}.
                 Vel bara eina ótillutað uppgávu frá “To Do” súluni,
                 tillutað tað til tínsjálvs og byrja at arbeiða uppá uppgávuna. Ikki ver bangin fyri at spyrja spurningar.
             footer: 'Tekniskar uppgávur'
@@ -825,24 +823,24 @@ user:
         placeholder: 'Teldupost (ella brúkaranavn um tú longu hevur ein brúkara)'
         action: 'Rita in / melda til'
         emailSent: >
-            Vit hava sent ein teldupost til <strong>%email%</strong> við einari 6-sifrað kotu. Skriva hana her.
+            Vit hava sent ein teldupost til {#bold}{$email}{/bold} við einari 6-sifrað kotu. Skriva hana her.
             Kotan kann bert brúkast einaferð, og er bara galdandi í 15 minuttir.
         userNotFound: 'Brúkarin var ikki funnin.'
         email:
-            subject: 'Tín innritingar kota er {{code}}'
+            subject: 'Tín innritingar kota er {#morpheme name=code/}'
             instruction: 'Skriva inn fylgjandi einnýtis kotuna á heimasíðuna fyri at vátta tína teldupostadressu:'
             extra: 'Um tú ikki hevur umbiði hesa kotuna, skúgva so hesi boðini til viks.'
         why: >
-            Við at melda teg til kanst tú umsita tíni kort ({/@example=líka sum hettar kortið}).
+            Við at melda teg til kanst tú umsita tíni kort ({#link to=|/@example|}líka sum hettar kortið{/link}).
         passwordless: >
             Heimasíðan goymir ikki nøkur loyniorð.
-            {https://avris.it/blog/passwords-are-passé=Nærri grundgeving á enskum.}
+            {#link to=|https://avris.it/blog/passwords-are-passé|}Nærri grundgeving á enskum.{/link}
         instancePlaceholder: 'Instansa'
         domainPlaceholder: 'Økisnavn'
         deprecated: 'Avtikið'
         depreciationNotice: >
             Hettar er ikki ein álítandi samgildistænastuveitara.
-            <a href="%link%" target="_blank" rel="noopener">Hygg her fyri meira upplýsing</a>.
+            {#link to=$link}Hygg her fyri meira upplýsing{/link}.
             Vit viðmæla staðiliga til at syrgja fyri, at tú hevur ein annan samgildistænastuveitara.
         broken: 'Brotið 😢'
         brokenNotice: >
@@ -864,14 +862,14 @@ user:
             nonascii: >
                 Gev gætur: um tú velur eitt brúkaranavn við bókstavum ið ikki eru ASCII
                 (til dømis við serføroyskar stavum), so hav í huga at í summum førum kemur leinkan til tín vanga at
-                umskrivast til kotumál ið er ein minni vinarligur strengur: “@%encoded%”.
+                umskrivast til kotumál ið er ein minni vinarligur strengur: “@{$encoded}”.
         changeEmail:
             header: 'Teldupostadressu'
             action: 'Broyt teldupost'
             invalid: 'Ógildig teldupostadressa.'
             taken: 'Hendan adressan er longu í brúk.'
             confirm: 'Vátta tin teldupost'
-    logout: 'Rita út sum @%username%'
+    logout: 'Rita út sum @{$username}'
     logoutAll: 'Rita út frá øllum brúkarum'
     avatar:
         header: 'Vangamynd'
@@ -880,7 +878,7 @@ user:
         social: >
             Tú kanst eisini kopiera eina vangamynd frá tínum tilknýttu sosialu miðlakontum
             - trýst bara á vangamyndina í listanum niðanfyri.'
-    deleteAccount: 'Sletta @%username% brúkaran'
+    deleteAccount: 'Sletta @{$username} brúkaran'
     deleteAccountConfirm: 'Ert tú sikkur í at tú vilt sletta tín brúkara? Hettar kann ikki takast aftur!'
     socialConnection:
         header: 'Innritingarháttir'
@@ -889,12 +887,12 @@ user:
         refresh: 'Endurskap'
         disconnect: 'Slít samband'
         disconnectConfirm: >
-            Ert tú sikkur í at tú vilt slíta hettar sambandið? (Tú kanst altíð rita inn við teldupostaddressuna %email%)
+            Ert tú sikkur í at tú vilt slíta hettar sambandið? (Tú kanst altíð rita inn við teldupostaddressuna {$email})
     mfa:
         header: 'Fleirstigað-góðkenning'
         init: >
             Skannað hesa QR kotu (ella skriva tekst kotuna omanfyri)
-            inn í tín TOTP samgildis-app (t.d. {https://authy.com/=Authy}) og skriva so kotuna sum verður gjørd.
+            inn í tín TOTP samgildis-app (t.d. {#link to=|https://authy.com/|}Authy{/link}) og skriva so kotuna sum verður gjørd.
         recovery:
             header: 'Bjargingarkotur'
             save: >
@@ -951,9 +949,9 @@ profile:
         ipa: 'Framburður við IPA (altjóða ljóðstavraðið)'
     pronouns: 'Fornøvn'
     pronounsInfo: >
-        Tú kanst skriva eitt <strong>fornavn</strong> (t.d. “tey” ella “hon/hennara”) ella eina <strong>leinku</strong>
+        Tú kanst skriva eitt {#bold}fornavn{/bold} (t.d. “tey” ella “hon/hennara”) ella eina {#bold}leinku{/bold}
         (t.d. “https://fornøvn.fo/hann”). Tú kanst eisini brúka
-        {/fornøvn#generator=<strong>generator’in</strong>} og skriva setningar við formunum.
+        {#link to=|/fornøvn#generator|}{#bold}generator’in{/bold}{/link} og skriva setningar við formunum.
     pronounsNotFound: 'Ókent format. Vinarliga les vegleiðingarnar omanfyri.'
     words: 'Orð'
     wordsColumnHeader: 'Teigshøvd'
@@ -963,12 +961,12 @@ profile:
         header: 'Tíðarsona'
         placeholder: 'Vel tína tíðarsonu'
         info: >
-            Um tú fyllir hendan teigin út, sigur kortið <strong>hvat klokkan er, har tú byrt</strong>.
+            Um tú fyllir hendan teigin út, sigur kortið {#bold}hvat klokkan er, har tú byrt{/bold}.
             Valfrítt kanst tú eisini velja at útgeva hvar á leið tú ert.
         detect: 'Uppdaga'
         publishArea: 'Útgev heimspartin á títt kort'
         publishLocation: 'Útgev økið á títt kort'
-        time: 'Klokkan er %time% á einum %weekday% í mínari tíðarsonu'
+        time: 'Klokkan er {$time} á einum {$weekday} í mínari tíðarsonu'
         approximate: 'Leysliga mett staðseting'
         areas:
             Africa: 'Afrika'
@@ -1002,8 +1000,8 @@ profile:
         info: >
             Leinkini ið onkur koyrir alment á sín vanga verða merktar við eina ímynd av einum skjøldri,
             um tey eru váttaðar við at innrita við tilsvarandi innritingarveitara,
-            ella við eitt <code>rel=”me”</code> merkið sum vísir aftur til kortið.
-            Okkara leinkjur hava eisini eitt <code>rel=”me”</code> merkið,
+            ella við eitt {#code}rel=”me”{/code} merkið sum vísir aftur til kortið.
+            Okkara leinkjur hava eisini eitt {#code}rel=”me”{/code} merkið,
             so at aðrar heimasíður kunnu vátta títt kort eisini.
     column: 'Súla'
     opinions:
@@ -1036,7 +1034,7 @@ profile:
             kys: 'Okkara tænastutreytir banna at eggja til sjálvskaða og/ella sjálvmorð. '
         custom: 'Sergjørd, lagt afturat av brúkarinum:'
     expendableList:
-        more: '… og %count% fleiri lutir'
+        more: '… og {$count} fleiri lutir'
         show: '(trýst fyri at vísa)'
     header: 'Kort'
     list: 'Tíni kort'
@@ -1067,42 +1065,42 @@ profile:
         description: 'Bert tú kanst síggja hendan partin'
     language:
         header: 'Mál'
-        description: 'Kortið hja @%username% er eisini á fylgjandi málunum'
+        description: 'Kortið hja @{$username} er eisini á fylgjandi málunum'
     circles:
         header: 'Mín skari'
         info: >
-            Í hesum feltinum kanst tú nevna <strong>tíni nærmastu</strong>, saman við upplýsing um hvørji (ikki-)kynja
+            Í hesum feltinum kanst tú nevna {#bold}tíni nærmastu{/bold}, saman við upplýsing um hvørji (ikki-)kynja
             orð tú brúkar at umtalað tey (td. “Hjúnafelagi”, “kona”, “maður”). Vit eru ikki ein sosialur miðil, hettar er
-            <strong>ikki ein vinir/fylgjarar listi</strong>, tí er longdin á hesum feltinum rættiliga avmarkað. Hav í
-            huga at fólkini sum tú nevnir her <strong>kunnu síggja tað</strong> - og kunnu meldað teg til okkum fyri
+            {#bold}ikki ein vinir/fylgjarar listi{/bold}, tí er longdin á hesum feltinum rættiliga avmarkað. Hav í
+            huga at fólkini sum tú nevnir her {#bold}kunnu síggja tað{/bold} - og kunnu meldað teg til okkum fyri
             plágan, um tú velur at skriva neilig ting um tey. Felagssambond í tínum skarað verða merkt við
-            [s:shield-check].
+            {#icon name=|s:shield-check|/}.
         relationship: 'Samband (t.d. “maki”, “besti vinur”)'
         mutual: 'Hettar er eitt felagssamband'
         yourMentions:
             header: 'Skarðar sum nevna teg'
             description: >
                 Her er listin av fólk, ið hava lagt teg í teirra skarða.
-                Um tú eisini leggur tey í tín skarað kemur eitt flugubein [s:shield-check] á bæði tykkara kortum.
+                Um tú eisini leggur tey í tín skarað kemur eitt flugubein {#icon name=|s:shield-check|/} á bæði tykkara kortum.
         validation:
             userNotFound: 'Brúkarin er ikki til'
             required: 'Samband er eitt kravt felti'
         removeSelf:
             action: 'Strika teg'
-            confirm: 'Ert tú sikkur í at tú vilt strika tín vanga frá skaranum hjá @%username%?'
+            confirm: 'Ert tú sikkur í at tú vilt strika tín vanga frá skaranum hjá @{$username}?'
         add: 'Legg fólk í tín skarað'
     blocks:
         header: 'Blokeraðar brúkarar'
         action: 'Blokera hendan persónin'
         confirm: >
-            Ert tú sikkur í at tú vilt blokkera @%username%?
+            Ert tú sikkur í at tú vilt blokkera @{$username}?
             Tú fert ikki at kunna síggja kortini hjá hvørjum øðrum,
             og ei heldur koyra hvønn annan í sín skarað.
             Tú kanst bakka hesa broytingina aftur á Brúkara síðuni.
         unblock:
             action: 'Óblokkera hendan persónin'
             confirm: >
-                Ert tú sikkur í at tú vilt óblokkera @%username%?
+                Ert tú sikkur í at tú vilt óblokkera @{$username}?
                 Tú fert at kunna síggja kortini hjá hvørjum øðrum,
                 og koyra hvønn annan í sín skarað.'
         empty: 'Í løtuni hevur tú ikki blokkerað nakrar brúkarar.'
@@ -1110,7 +1108,7 @@ profile:
     sensitive:
         header: 'Innihaldsávaring'
         info: >
-            Okkurt innihald er loyvt av okkara {/terms=Tænastutreytum},
+            Okkurt innihald er loyvt av okkara {#link to=|/terms|}Tænastutreytum{/link},
             men er kanska ikki hóskandi fyri ung fólk og børn, møguliga útloysandi fyri fólk við travma, o.s.fv..
             Vinarliga ver virðiligur mótvegis fólki, sum vitja títt kort, og ávara tey frammanundan.
             Dømi um Innihaldsávaring kunnu vera “rúsdrekka”, “kynsligar ábendingar”, “tos um eina qveerfobiska uppliving”…
@@ -1152,7 +1150,7 @@ profile:
             - 'tekstur ið er ==hálýstur=='
             - 'tekstur við ^háskrift^'
             - 'tekstur við ~lágskrift~'
-            - 'brúk bakskák fyri at \_óvirkað\_ hendan setningsbygnað'
+            - 'brúk bakskák fyri at \\_óvirkað\\_ hendan setningsbygnað'
     calendar:
         header: 'Kalendari'
         info:
@@ -1208,14 +1206,14 @@ crud:
     all: 'Øll'
     author: 'Lagt aftrat av'
     saved: 'Broytingar vóru goymdar!'
-    loginRequired: '{/brúkari=Rita in} fyri at senda uppskot inn'
+    loginRequired: '{#link to=|/brúkari|}Rita in{/link} fyri at senda uppskot inn'
     copyLink: 'Avrita leinkið'
     copy: 'Avrita'
-    download: 'Tak niður %name%'
+    download: 'Tak niður {$name}'
     loadAll: 'Heinta alt…'
     validation:
         genericForm: 'Innsenda oyðublaðið er ógildigt. Rætta villurnar og send aftur.'
-        listMaxLength: 'Hægst loyvda talið av lutum í hesum listanum er %maxlength%.'
+        listMaxLength: 'Hægst loyvda talið av lutum í hesum listanum er {$maxlength}.'
         invalidLink: 'Ógildigt URL-format'
     alt: 'Alternativ tekstur'
 
@@ -1223,13 +1221,13 @@ search:
     header: 'Leita'
     tooShort: 'Byrja at leita við at skriva í minsta lagi tríggjar stavir'
     tooLong: 'Teksturin tú leitar við kann ikki verða longri enn 256 stavir'
-    noResults: 'Eingin úrslit vóru funnin fyri: “%query%”'
+    noResults: 'Eingin úrslit vóru funnin fyri: “{$query}”'
 
 footer:
-    license: '{https://gitlab.com/PronounsPage/PronounsPage=Keldu kota} og innihald eru undir {/license=OQL} loyvinum.'
+    license: '{#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Keldu kota{/link} og innihald eru undir {#link to=|/license|}OQL{/link} loyvinum.'
     using: >
-        Brúkar {https://www.gradientmagic.com/=gradientmagic.com}
-        og {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+        Brúkar {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link}
+        og {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}
     links: 'Samband, sosialir miðlar'
     legal: 'Lógliga'
     financial: 'Fíggjarligt gjøgnumskygni'
@@ -1271,23 +1269,23 @@ confirm:
 terms:
     header: 'Tænastutreytir'
     lastUpdate: 'Seinast dagført'
-    consent: 'Við at skrásetta teg, góðtekur tú {/terms=Tænasturtreytirnar}.'
+    consent: 'Við at skrásetta teg, góðtekur tú {#link to=|/terms|}Tænasturtreytirnar{/link}.'
     # you can leave the terms untranslated, or translate it (copy it from the English version)
     # and include the following disclaimer:
     translationDisclaimer: >
         The following text is just an auxiliary translation.
         The only legally binding version of the Terms of Service is the English one, available
-        {https://en.pronouns.page/terms=here}.
+        {#link to=|https://en.pronouns.page/terms|}here{/link}.
     content:
         intro: >
             These Terms of Service govern your access to and use of the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains,
+            {#bold}pronouns.page{/bold} and related subdomains and domains,
             operated by the “Neutral Language Council” collective
             and Nero Network (NL, KVK 88409120)
             who can be contacted via email:
         consent: >
             By using the Services you agree to be bound by these Terms of Service and you consent
-            to us collecting and processing your data as described in {/privacy=our Privacy Policy}.
+            to us collecting and processing your data as described in {#link to=|/privacy|}our Privacy Policy{/link}.
         accounts:
             header: 'Users and accounts'
             age: >
@@ -1317,7 +1315,7 @@ terms:
                 It is forbidden to post on the Service any Content that might break the law or violate social norms,
                 including but not limited to:
             violationsSeparator: ', '
-            violationsEnd: '. '
+            violationsEnd: '{{. }}'
             violationsExamples:
                 totalitarian: 'propagation of totalitarian regimes'
                 hateSpeech: 'hate speech'
@@ -1362,12 +1360,12 @@ terms:
     update:
         header: 'We''ve updated our Terms of Service.'
         intro: >
-            Hi! The following changes to our {https://en.pronouns.page/terms=Terms of Service} will come into effect on April 4th, 2023:
+            Hi! The following changes to our {#link to=|https://en.pronouns.page/terms|}Terms of Service{/link} will come into effect on April 4th, 2023:
         changes:
             - >
                 On our website we've never been allowing “Content that might break the law or violate social norms”.
                 It's a pretty broad rule, but we also provide a (non-exhaustive) list of examples of content that we consider harmful.
-                <strong>Ableist speech</strong> was missing from that list, but now it will be explicitly enumerated.
+                {#bold}Ableist speech{/bold} was missing from that list, but now it will be explicitly enumerated.
 
 privacy:
     header: 'Persónsverndarpolitikkur'
@@ -1375,7 +1373,7 @@ privacy:
     content:
         intro: >
             This Privacy Policy describes how the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains
+            {#bold}pronouns.page{/bold} and related subdomains and domains
             manages your personal data.
             The Service is operated by the “Neutral Language Council” collective
             and Nero Network (NL, KVK 88409120)
@@ -1395,23 +1393,23 @@ privacy:
         cookies: >
             We only use first-party cookies and local storage to keep you logged in and save your preferences.
         plausible: >
-            We use <strong>Plausible</strong> to analyse traffic on the website. Such data has no relation to your
+            We use {#bold}Plausible{/bold} to analyse traffic on the website. Such data has no relation to your
             username, and your IP is anonymised.
-            You can read their privacy policy {https://plausible.io/privacy=<strong>here</strong>}.
+            You can read their privacy policy {#link to=|https://plausible.io/privacy|}{#bold}here{/bold}{/link}.
         gtm: >
-            We use <strong>Google Tag Manager</strong> to analyse traffic on the website.
+            We use {#bold}Google Tag Manager{/bold} to analyse traffic on the website.
             Such data has no relation to your username. You can read their privacy policy
-            {https://support.google.com/tagmanager/answer/9323295=<strong>here</strong>}.
+            {#link to=|https://support.google.com/tagmanager/answer/9323295|}{#bold}here{/bold}{/link}.
         arc: >
-            We use <strong>arc.io</strong> to cover the costs of website maintenance without introducing ads.
+            We use {#bold}arc.io{/bold} to cover the costs of website maintenance without introducing ads.
             You can read more about them and their privacy policy
-            {https://arc.io/faq=<strong>here</strong>}.
+            {#link to=|https://arc.io/faq|}{#bold}here{/bold}{/link}.
         turnstile: >
-            We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent attacks.
+            We use {#bold}Cloudflare Turnstile{/bold} to filter out bots and prevent attacks.
             You can read their privacy policy
-            {https://www.cloudflare.com/privacypolicy=<strong>here</strong>}.
+            {#link to=|https://www.cloudflare.com/privacypolicy|}{#bold}here{/bold}{/link}.
         sentry: >
-            We use <strong>Sentry</strong> to monitor for errors and performance issues.
+            We use {#bold}Sentry{/bold} to monitor for errors and performance issues.
             The transmitted data has no relation to your username, unless it is contained inside the visited URL,
             and your IP is not stored.
         logsBackups: >
@@ -1427,14 +1425,14 @@ privacy:
                 We use cookies and local storage to save your preferences (eg. dark mode)
                 and we use privacy-friendly third-party tools (Cloudflare Turnstile, Plausible)
                 that might store their own cookies.
-            details: 'You can read more in our {/privacy=Privacy Policy}.'
+            details: 'You can read more in our {#link to=|/privacy|}Privacy Policy{/link}.'
         optional:
             header: 'Optional cookies'
             description: >
                 We show ads to fund the project.
                 You can agree for related third-parties to store information about you
                 for the purposes of gathering statistics and personalising ads.
-            details: 'You can read more in Ezoic''s {https://g.ezoic.net/privacy/pronouns.page=Privacy Policy}.'
+            details: 'You can read more in Ezoic''s {#link to=|https://g.ezoic.net/privacy/pronouns.page|}Privacy Policy{/link}.'
         accept: 'Accept'
         reject: 'Reject'
         revoke: 'Revoke personalised ads consent'
@@ -1447,7 +1445,7 @@ admin:
         email: 'Teldupostur'
         roles: 'Loyvir'
         profiles: 'Vangar'
-        confirmRole: 'Ert tú sikkur í at tú vilt broyta rolluna hjá @%username% til "%role%"?'
+        confirmRole: 'Ert tú sikkur í at tú vilt broyta rolluna hjá @{$username} til "{$role}"?'
 
 table:
     empty: 'Tómt…'
@@ -1499,18 +1497,18 @@ ban:
     visible: '(hettar verður sjónligt fyri brúkaran)'
     terms: 'Treytir úr reglunum ið vóru brotnar (kravt)'
     action: 'Bann hendan persónin'
-    confirm: 'Ert tú sikkur í at tú vilt banna @%username%?'
+    confirm: 'Ert tú sikkur í at tú vilt banna @{$username}?'
     confirmUnban: >
-        Ert tú sikkur í, at tú vilt strika bann (uppskot) av @%username%? Hav í huga,
+        Ert tú sikkur í, at tú vilt strika bann (uppskot) av @{$username}? Hav í huga,
         at tað er nokk vert at umrøða slík mál á Discord'
     header: 'Tín vangi er ikki almennur longur.'
     banned: 'Vangin er ikki útgivin'
-    termsIntro: 'Ífylgji okkara {/terms=Tænastutreytir}'
+    termsIntro: 'Ífylgji okkara {#link to=|/terms|}Tænastutreytir{/link}'
     appeal: >
         Tænastufyriskipan er eitt fløkt og viðkvæmt evni. Tað er gjørt av sjálvboðin fólki,
         sum kanska ikki altíð eru samd við hvønn annan. Ella eru tilvitað um nøkur viðurskifti.
-        Um tú heldur, at tín brúkari ikki brýtur okkara {/terms=Tænastutreytir},
-        Vinarliga set teg í samband við okkum á {mailto:contact@pronouns.page=contact@pronouns.page}
+        Um tú heldur, at tín brúkari ikki brýtur okkara {#link to=|/terms|}Tænastutreytir{/link},
+        Vinarliga set teg í samband við okkum á {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}
         og vit fara møguliga at hyggja nærri eftir hesum í einum størri bólki.
     appealEmail: >
         Tænastufyriskipan er eitt fløkt og viðkvæmt evni. Tað er gjørt av sjálvboðin fólki,
@@ -1521,9 +1519,9 @@ ban:
 report:
     action: 'Melda misnýtslu'
     comment: 'Vinarliga forklára, í stuttum, hvat er galið við hendan vangan'
-    confirm: 'Ert tú sikkur í at tú volt melda @%username%?'
+    confirm: 'Ert tú sikkur í at tú volt melda @{$username}?'
     sent: 'Tín frágreiðing er send. Takk fyri hjálpina!'
-    terms: 'Hav í huga hvat ikki er loyvt ífylgji okkara {/terms=Tænastutreytir}'
+    terms: 'Hav í huga hvat ikki er loyvt ífylgji okkara {#link to=|/terms|}Tænastutreytir{/link}'
     hoarding: >
         Vinarliga ikki melda hamstring av brúkaranøvnum.
         Vit strika sjálvvirkandi brúkarar uttan kort eftir eitt ávíst tíðarskeið við óvirkni.
@@ -1973,7 +1971,7 @@ flags_alt:
 calendar:
     header: 'Kalendari'
     headerLong: 'Kvir Kalendarin'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Januar'
         2: 'Februar'
@@ -1988,24 +1986,24 @@ calendar:
         11: 'Novembur'
         12: 'Desembur'
     dates:
-        1: '%day%. januar'
-        2: '%day%. februar'
-        3: '%day%. mars'
-        4: '%day%. apríl'
-        5: '%day%. mai'
-        6: '%day%. juni'
-        7: '%day%. juli'
-        8: '%day%. august'
-        9: '%day%. septembur'
-        10: '%day%. oktobur'
-        11: '%day%. novembur'
-        12: '%day%. desembur'
+        1: '{$day}. januar'
+        2: '{$day}. februar'
+        3: '{$day}. mars'
+        4: '{$day}. apríl'
+        5: '{$day}. mai'
+        6: '{$day}. juni'
+        7: '{$day}. juli'
+        8: '{$day}. august'
+        9: '{$day}. septembur'
+        10: '{$day}. oktobur'
+        11: '{$day}. novembur'
+        12: '{$day}. desembur'
     events:
         pride_month: 'Heimspride-mánaður'
         trans_month: 'Altjóða mánað fyri tvørkynd tilvitan'
         zaimki_birthday: 'Føðingardagurin hjá Pronouns.page'
         agender_day: 'Kynssamleikaleys pride-dagur'
-        asexuality_day: '{https://internationalasexualityday.org/en/=Altjóðadagur fyri aseksualitet}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/en/|}Altjóðadagur fyri aseksualitet{/link}'
         bisexuality_day: 'Hátíðarhald av biseksualitet dagin'
         drag_day: 'Drag-dagur'
         idahobit: 'Altjóða dagur ímóti homofobi, transfobi og bifobi'
@@ -2021,7 +2019,7 @@ calendar:
         zero_discrimination_day: 'Eingin mismunur dagur'
         arospec_week: 'Tilvitingarvikan um aromantiska spektrumi'
         arospec_week___timeDescription: 'í allari vikuni sum byrjar sunnudagin aftaná Valetine dagin'
-        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Ace-vikan}'
+        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Ace-vikan{/link}'
         asexual_week___timeDescription: 'í seinasta fulla viku av oktobur (byrjar á ein sunnudag)'
         bisexual_week: 'Tilvitingarvika um biseksualitet'
         pronouns_day: 'Fornøvn-dagur'
@@ -2120,9 +2118,9 @@ calendar:
         wrath_month: 'Kvir vreiði-mánað'
         lesbian_aunts_day: 'Lesbiskar ommur-dagur'
         aplatonic_visibility_day: 'Sjónligheitsdagur fyri aplatonisk'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Sjónligheitsdagur fyri aromantisk}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Sjónligheitsdagur fyri aromantiska spektrum}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Sjónligheitsdagur fyri non-monogami}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Sjónligheitsdagur fyri aromantisk{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Sjónligheitsdagur fyri aromantiska spektrum{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Sjónligheitsdagur fyri non-monogami{/link}'
     banner: 'Vit hátíðarhalda/minnast'
     celebrating_custom: 'er hátíðarhildið'
     celebrating_day: 'er hátíðarhildið tann'
@@ -2141,17 +2139,17 @@ calendar:
 supportBanner:
     statement: 'Vit fordøma krígsbrotsverk.'
     links: >
-        Her er hvussu tú kanst hjálpa óskyldig fólk {https://supportukrainenow.org=í Ukraina},
-        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=í Gasa}
-        og {https://donate.unhcr.org/int/en/general=í øðrum økjum við hernaðarligum stríðum}.
+        Her er hvussu tú kanst hjálpa óskyldig fólk {#link to=|https://supportukrainenow.org|}í Ukraina{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}í Gasa{/link}
+        og {#link to=|https://donate.unhcr.org/int/en/general|}í øðrum økjum við hernaðarligum stríðum{/link}.
 
 form:
     persistent:
         present:
             question: >
                 Tað sær út til at tú hevur ógoymdar broytingar.
-                Har er ein kladda goymd á tínari eind á %time%.
+                Har er ein kladda goymd á tínari eind á {$time}.
                 Vilt tú endurnýggja hana?
             load: 'Endurnýggja kladduna'
             abandon: 'Sletta kladduna'
-        saved: 'Kladdan er goymd í tínum kaga tann %time%'
+        saved: 'Kladdan er goymd í tínum kaga tann {$time}'

@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, test } from 'vitest';
 
 import { buildPronoun, buildPronounUsage } from '#shared/buildPronoun.ts';
 import { PronounGroup, Pronoun, PronounLibrary } from '#shared/classes.ts';
-import { Translator } from '#shared/translator.ts';
+import { deepSet } from '#shared/helpers.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import type { NullPronounsConfig } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { configWithPronouns } from '~~/test/fixtures/config.ts';
@@ -113,9 +114,7 @@ const nullPronounsConfig: NullPronounsConfig = {
 describe('when configured that null pronouns are available', () => {
     beforeEach(() => {
         config.pronouns.null = nullPronounsConfig;
-        translations.pronouns.null = {
-            description: 'Some people prefer not using any pronouns',
-        };
+        deepSet(translations, 'pronouns.null.description', 'Some people prefer not using any pronouns');
     });
 
     const expectedDescription = '{/avoiding=avoiding} / {/no-pronouns=no-pronouns} / {/null=null} / ' +
@@ -436,11 +435,7 @@ describe('building the short of a pronoun usage', () => {
             expect(actual).toEqual({ short: { options: ['avoiding'] } });
         });
         test('with specific translation', () => {
-            translations.pronouns.null = {
-                short: {
-                    'no-pronouns': 'no pronouns',
-                },
-            };
+            deepSet(translations, 'pronouns.null.short.no-pronouns', 'no pronouns');
 
             const actual = buildPronounUsage(pronounLibrary, 'no-pronouns', config, translator);
             expect(actual).toEqual({ short: { options: ['no pronouns'] } });
@@ -475,9 +470,7 @@ describe('building the short of a pronoun usage', () => {
             expect(actual).toEqual({ short: { options: ['mirror'] } });
         });
         test('with specific translation', () => {
-            translations.pronouns.mirror = {
-                short: 'mirror pronouns',
-            };
+            deepSet(translations, 'pronouns.mirror.short', 'mirror pronouns');
             const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
             expect(actual).toEqual({ short: { options: ['mirror pronouns'] } });
         });
@@ -502,11 +495,7 @@ describe('building the short of a pronoun usage', () => {
             expect(actual).toEqual({ short: { options: ['any normative'] } });
         });
         test('with specific translation', () => {
-            translations.pronouns.any.group = {
-                normative: {
-                    short: 'both binaries',
-                },
-            };
+            deepSet(translations, 'pronouns.any.group.normative.short', 'both binaries');
 
             const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
             expect(actual).toEqual({ short: { options: ['both binaries'] } });

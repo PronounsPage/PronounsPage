@@ -8,15 +8,8 @@ import type { UserRow } from '~~/server/express/user.ts';
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const query = getQuery(event);
-    const checkLocale = query.localeFilter ? locale : '*';
-
-    const { multiIsGranted } = await useAuthentication(event);
-    if (!multiIsGranted([PermissionAreas.Users, PermissionAreas.Community], checkLocale as LocaleCode)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    const { isGranted } = await useAuthentication(event);
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community], query.localeFilter ? locale : '*');
 
     const conditions = [];
 

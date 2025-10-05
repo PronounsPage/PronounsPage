@@ -1,5 +1,5 @@
-<script lang="ts">
-import { defineComponent, h } from 'vue';
+<script setup lang="ts">
+import { h, mergeProps } from 'vue';
 import type { VNode } from 'vue';
 
 import useConfig from '../composables/useConfig.ts';
@@ -10,119 +10,120 @@ import Icon from './Icon.vue';
 import { NuxtLink } from '#components';
 import { escapeHtml } from '#shared/helpers.ts';
 
-export default defineComponent({
-    props: {
-        text: { default: '', type: String },
-        noicons: { type: Boolean },
-        escape: { type: Boolean },
-    },
-    setup() {
-        const { handleSpelling } = useSpelling();
-        return {
-            config: useConfig(),
-            handleSpelling,
-        };
-    },
-    render() {
-        let text = this.text;
-        if (this.escape) {
-            text = escapeHtml(text);
+const props = defineProps<{
+    text: string | undefined;
+    noicons?: boolean;
+    escape?: boolean;
+}>();
+
+const config = useConfig();
+const { handleSpelling, wrapperClass } = useSpelling();
+
+const attrs = useAttrs();
+
+const render = () => {
+    let text = props.text ?? '';
+    if (props.escape) {
+        text = escapeHtml(text);
+    }
+    if (!text) {
+        return h('span', attrs);
+    }
+
+    let isLink = false;
+    let isIcon = false;
+    let isEscape = false;
+    let buffer = '';
+    let linkBuffer = '';
+    const children: VNode[] = [];
+    const buildLink = (): VNode => {
+        if (isIcon) {
+            return h(Icon, { v: buffer });
         }
-        if (!text) {
-            return h('span', this.$attrs);
+
+        const attrsWithContent = mergeProps(attrs, { innerHTML: handleSpelling(buffer), class: wrapperClass.value });
+
+        if (!isLink) {
+            return h('span', attrsWithContent);
         }
 
-        let isLink = false;
-        let isIcon = false;
-        let isEscape = false;
-        let buffer = '';
-        let linkBuffer = '';
-        const children: VNode[] = [];
-        const buildLink = (): VNode => {
-            if (isIcon) {
-                return h(Icon, { v: buffer });
+        linkBuffer = linkBuffer.replace(/≡/g, '='); // meh workaround, i know…
+
+        if (linkBuffer === '') {
+            linkBuffer = `#${buffer}`;
+        }
+
+        if (linkBuffer.startsWith('https://') ||
+            linkBuffer.startsWith('http://') ||
+            linkBuffer.startsWith('mailto:') ||
+            linkBuffer.endsWith('.pdf')
+        ) {
+            return h(
+                'a',
+                { ...attrsWithContent, href: linkBuffer, target: '_blank', rel: 'noopener' },
+            );
+        }
+
+        if (linkBuffer.indexOf('#') === 0) {
+            return h('a', { ...attrsWithContent, href: linkBuffer });
+        }
+
+        const to = encodeURI(linkBuffer) || `/${config.nouns.route}#${handleSpelling(buffer)}`;
+        return h(NuxtLink, { ...attrsWithContent, to });
+    };
+    const addChild = (): void => {
+        if (!buffer) {
+            return;
+        }
+        children.push(buildLink());
+        buffer = '';
+        linkBuffer = '';
+    };
+    for (const c of text) {
+        if (c === '{') {
+            addChild();
+            isLink = true;
+            continue;
+        } else if (c === '}') {
+            addChild();
+            isLink = false;
+            continue;
+        } else if (isLink && c === '=') {
+            if (linkBuffer) {
+                linkBuffer += '=';
             }
-
-            const attrs = { ...this.$attrs, innerHTML: this.handleSpelling(buffer) };
-
-            if (!isLink) {
-                return h('span', attrs);
-            }
-
-            linkBuffer = linkBuffer.replace(/≡/g, '='); // meh workaround, i know…
-
-            if (linkBuffer === '') {
-                linkBuffer = `#${buffer}`;
-            }
-
-            if (linkBuffer.startsWith('https://') ||
-                linkBuffer.startsWith('http://') ||
-                linkBuffer.startsWith('mailto:') ||
-                linkBuffer.endsWith('.pdf')
-            ) {
-                return h(
-                    'a',
-                    { ...attrs, href: linkBuffer, target: '_blank', rel: 'noopener' },
-                );
-            }
-
-            if (linkBuffer.indexOf('#') === 0) {
-                return h('a', { ...attrs, href: linkBuffer });
-            }
-
-            const to = encodeURI(linkBuffer) || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}`;
-            return h(NuxtLink, { ...attrs, to });
-        };
-        const addChild = (): void => {
-            if (!buffer) {
-                return;
-            }
-            children.push(buildLink());
+            linkBuffer += buffer;
             buffer = '';
-            linkBuffer = '';
-        };
-        for (const c of text) {
-            if (c === '{') {
-                addChild();
-                isLink = true;
-                continue;
-            } else if (c === '}') {
-                addChild();
-                isLink = false;
-                continue;
-            } else if (isLink && c === '=') {
-                if (linkBuffer) {
-                    linkBuffer += '=';
-                }
-                linkBuffer += buffer;
-                buffer = '';
-                continue;
-            } else if (c === '[' && !this.noicons) {
-                addChild();
-                if (isEscape) {
-                    isEscape = false;
-                } else {
-                    isIcon = true;
-                    continue;
-                }
-            } else if (c === ']' && !this.noicons) {
-                addChild();
-                if (isIcon) {
-                    isIcon = false;
-                    continue;
-                }
-            } else if (c === '\\') {
-                isEscape = true;
-                continue;
-            } else if (isEscape) {
-                buffer += '\\';
+            continue;
+        } else if (c === '[' && !props.noicons) {
+            addChild();
+            if (isEscape) {
                 isEscape = false;
+            } else {
+                isIcon = true;
+                continue;
             }
-            buffer += c;
+        } else if (c === ']' && !props.noicons) {
+            addChild();
+            if (isIcon) {
+                isIcon = false;
+                continue;
+            }
+        } else if (c === '\\') {
+            isEscape = true;
+            continue;
+        } else if (isEscape) {
+            buffer += '\\';
+            isEscape = false;
         }
-        addChild();
+        buffer += c;
+    }
+    addChild();
 
-        return children;
-    },
-});
+    return children;
+};
 </script>
+
+<template>
+    <render />
+</template>

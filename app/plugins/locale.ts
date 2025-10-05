@@ -1,23 +1,20 @@
 import { DateTime, Settings } from 'luxon';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import type { Pronoun } from '#shared/classes.ts';
 import { buildDict } from '#shared/helpers.ts';
-import { Translator } from '#shared/translator.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import { loadConfig, loadTranslations } from '~/src/data.ts';
 import baseTranslations from '~~/locale/_base/translations.suml';
 
 declare module '#app' {
     interface NuxtApp {
-        $t<T extends string | string[] = string>
-        (key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
+        $t(key: string, params?: Record<string, string | number>): string;
     }
 }
 
 declare module 'vue' {
     interface ComponentCustomProperties {
-        $t<T extends string | string[] = string>
-        (key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
+        $t(key: string, params?: Record<string, string | number>): string;
     }
 }
 
@@ -27,7 +24,7 @@ export default defineNuxtPlugin({
         const [config, translations] = await Promise.all([loadConfig(), loadTranslations()]);
 
         const translator = new Translator(translations, baseTranslations, config);
-        const t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
+        const t = (key: string, params?: Record<string, string | number>): string => translator.translate(key, params);
         const te = (key: string, fallback = false): boolean => {
             if (translator.has(key)) {
                 return true;
@@ -36,13 +33,6 @@ export default defineNuxtPlugin({
                 return true;
             }
             return false;
-        };
-        const translateForPronoun = (str: string, pronoun: Pronoun | null): string => {
-            let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
-            if (pronoun) {
-                translation = pronoun.format(translation);
-            }
-            return translation;
         };
 
         const locales = buildDict(function* () {
@@ -68,7 +58,6 @@ export default defineNuxtPlugin({
                 translator,
                 t,
                 te,
-                translateForPronoun,
                 locales,
             },
         };

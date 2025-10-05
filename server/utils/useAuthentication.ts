@@ -6,7 +6,7 @@ import type { LocaleCode } from '~~/locale/locales.ts';
 import { getLocale } from '~~/server/data.ts';
 import jwt from '~~/server/jwt.ts';
 
-export type IsGrantedFn = (area?: PermissionAreas, locale?: LocaleCode) => boolean;
+export type IsGrantedFn = (area?: PermissionAreas | PermissionAreas[], locale?: LocaleCode | '*') => boolean;
 
 export default async (event: H3Event) => {
     let rawUser = undefined;
@@ -23,11 +23,13 @@ export default async (event: H3Event) => {
 
     const user = rawUser?.authenticated ? rawUser : null;
     const requestedLocale = getLocale(event);
-    const isGranted = (area: PermissionAreas = PermissionAreas.Null, locale = requestedLocale): boolean => {
-        return !!user && isGrantedForUser(user, locale, area);
+    const isGranted: IsGrantedFn = (area = PermissionAreas.Null, locale = requestedLocale) => {
+        if (!user) {
+            return false;
+        }
+        return Array.isArray(area)
+            ? area.some((area) => isGrantedForUser(user, locale, area))
+            : isGrantedForUser(user, locale, area);
     };
-    const multiIsGranted = (areas: PermissionAreas[] = [], locales: LocaleCode | null): boolean => {
-        return !!user && areas.some((area) => isGrantedForUser(user, locales, area));
-    };
-    return { rawUser, user, isGranted, multiIsGranted };
+    return { rawUser, user, isGranted };
 };

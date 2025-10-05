@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
         loadPronouns(locale),
         getPronounExamples(event),
     ]);
-    checkIsConfigEnabledOr404(config, 'pronouns');
+    checkIsConfigEnabled(config, 'pronouns');
 
     const publicPronouns: Record<string, PublicPronoun> = {};
     for (const [name, pronoun] of Object.entries(pronouns)) {

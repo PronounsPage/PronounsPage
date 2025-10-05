@@ -5,15 +5,10 @@ import { approveSourceEntry } from '~~/server/sources.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'sources');
+    checkIsConfigEnabled(await loadConfig(locale), 'sources');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Sources)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Sources);
 
     const id = getRouterParam(event, 'id')!;
     const db = useDatabase();
