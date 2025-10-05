@@ -51,7 +51,7 @@ export class Translator {
         }
         let messageFormat;
         try {
-            messageFormat = this.buildMessageFormat(this.get(key));
+            messageFormat = new MessageFormat(undefined, this.buildMessageFormatSource(this.get(key)));
         } catch (error) {
             console.error(key, error);
             messageFormat = new MessageFormat(undefined, '');
@@ -60,11 +60,11 @@ export class Translator {
         return messageFormat;
     }
 
-    buildMessageFormat(value: string | string[] | undefined): MessageFormat {
+    buildMessageFormatSource(value: string | string[] | undefined): string {
         if (Array.isArray(value)) {
-            value = value.map((item) => `{#item}${item}{/item}`).join('');
+            return value.map((item) => `{#item}${item}{/item}`).join('');
         }
-        return new MessageFormat(undefined, value ?? '');
+        return value ?? '';
     }
 
     get<T = string>(
