@@ -23,6 +23,9 @@ export default () => {
                 stack[stack.length - 1].children.push(vnode);
             } else if (part.type === 'text' || part.type === 'string') {
                 stack[stack.length - 1].children.push(handleSpelling(part.value));
+            } else if (part.type === 'number') {
+                const content = part.parts.map((formatPart) => formatPart.value).join('');
+                stack[stack.length - 1].children.push(content);
             } else if (part.type === 'markup') {
                 if (part.kind === 'standalone') {
                     const vnode = standaloneMarkups[part.name]?.(part.options ?? {});
