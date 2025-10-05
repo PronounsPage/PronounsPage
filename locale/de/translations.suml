@@ -1121,6 +1121,8 @@ profile:
             Dein Username, Avatar und Pronomen sind stets öffentlich einsehbar,
             unabhängig von den Sichtbarkeitseinstellungen.
         accessDenied: 'Diese Visitenkarte ist nur für eingeloggte Benutzer*innen sichtbar.'
+    embed:
+        header: 'Einbettungscode'
 
 share: 'Teilen'
 
