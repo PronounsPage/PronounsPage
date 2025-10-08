@@ -46,7 +46,7 @@
         "messageformat": "4.0.0-13",
         "minisearch": "^7.1.1",
         "nepali-calendar-js": "https://github.com/pixunil/nepali-calendar-js",
-        "nodemailer": "^6.7.8",
+        "nodemailer": "^7.0.0",
         "pageres": "^8.1.0",
         "papaparse": "^5.4.1",
         "plausible-api": "https://github.com/avo7/plausible-api.git#main",

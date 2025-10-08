@@ -87,8 +87,8 @@ importers:
         specifier: https://github.com/pixunil/nepali-calendar-js
         version: https://codeload.github.com/pixunil/nepali-calendar-js/tar.gz/a6e12cb1db54c508c49dc0c619cef0674e7c1cde
       nodemailer:
-        specifier: ^6.7.8
-        version: 6.9.15
+        specifier: ^7.0.0
+        version: 7.0.9
       pageres:
         specifier: ^8.1.0
         version: 8.1.0(encoding@0.1.13)(typescript@5.9.2)
@@ -6117,8 +6117,8 @@ packages:
   node-releases@2.0.21:
     resolution: {integrity: sha512-5b0pgg78U3hwXkCM8Z9b2FJdPZlr9Psr9V2gQPESdGHqbntyFJKFW4r5TeWGFzafGY3hzs1JC62VEQMbl1JFkw==}
 
-  nodemailer@6.9.15:
-    resolution: {integrity: sha512-AHf04ySLC6CIfuRtRiEYtGEXgRfa6INgWGluDhnxTZhHSKvrBu7lc1VVchQ0d8nPc4cFaZoPq8vkyNoZr0TpGQ==}
+  nodemailer@7.0.9:
+    resolution: {integrity: sha512-9/Qm0qXIByEP8lEV2qOqcAW7bRpL8CR9jcTwk3NBnHJNmP9fIJ86g2fgmIXqHY+nj55ZEMwWqYAT2QTDpRUYiQ==}
     engines: {node: '>=6.0.0'}
 
   nopt@5.0.0:
@@ -6787,7 +6787,7 @@ packages:
   puppeteer@21.11.0:
     resolution: {integrity: sha512-9jTHuYe22TD3sNxy0nEIzC7ZrlRnDgeX3xPkbS7PnbdwYjl2o/z/YuCrRBwezdKpbTDTJ4VqIggzNyeRcKq3cg==}
     engines: {node: '>=16.13.2'}
-    deprecated: < 24.10.2 is no longer supported
+    deprecated: < 24.15.0 is no longer supported
     hasBin: true
 
   qr-code-styling@1.6.0-rc.1:
@@ -15589,7 +15589,7 @@ snapshots:
 
   node-releases@2.0.21: {}
 
-  nodemailer@6.9.15: {}
+  nodemailer@7.0.9: {}
 
   nopt@5.0.0:
     dependencies:
