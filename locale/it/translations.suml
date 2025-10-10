@@ -822,7 +822,7 @@ user:
         disable: 'Disabilita MFA'
         disableConfirm: 'Sicurə di voler disabilitare la MFA?'
     qr:
-        header: 'e QR Code'
+        header: 'QR Code'
         download: 'Scarica il QR code'
     socialLookup: 'Permetti che il mio profilo sia ricercabile tramite il nome dei profili social media'
     socialLookupWhy: '(è utile per integrazioni, bot di Discord, estensioni del browser...)'
@@ -868,7 +868,7 @@ profile:
     flags: 'Bandiere'
     flagsInfo: 'Trascina le tue bandiere in questo riquadro.'
     flagsCustom: 'Carica una bandiera personalizzata'
-    flagsCustomWarning: 'Questa bandiera è stata pubblicata da un utente. Il team di pronouns.page non ne è responsabile.'
+    flagsCustomWarning: 'Questa bandiera è stata pubblicata dall’utente. Il team di pronouns.page non ne è responsabile.'
     flagsAsterisk: 'Questa non è un identità queer, ma la includiamo per le persone che sono queer in altri modi (es. persone etero transgender).'
     links: 'Link'
     linksRecommended: 'Ti consigliamo di collegare'
@@ -911,7 +911,7 @@ profile:
         description: 'Solo tu puoi vedere questa sezione'
     language:
         header: 'Lingua'
-        description: 'La card di @{$username} è disponibile anche in altre lingue'
+        description: 'La scheda di @{$username} è disponibile anche in altre lingue'
     timezone:
         areas:
             Antarctica: 'Antartide'
@@ -1032,7 +1032,7 @@ profile:
     share:
         pronouns: 'Includi pronomi'
         atAlternative: 'Utilizza la notazione /u/'
-        local: 'Collegamento a questa versione in lingua'
+        local: 'Collegamento a questa lingua'
         customise: 'Personalizza il collegamento'
     example: 'Visualizza una scheda @example'
     backup:
@@ -1063,9 +1063,9 @@ profile:
         voice:
             without: '(senza voce)'
     expendableList:
-        more: '… e {$count} di articoli in più'
+        more: '… e {$count} in più'
         show: '(clicca per mostrare)'
-    lastUpdate: 'Ultimo aggiornamento della carta'
+    lastUpdate: 'Ultimo aggiornamento della scheda'
     blocks:
         header: 'Account bloccati'
         unblock:
@@ -1583,7 +1583,7 @@ calendar:
         trans_month: 'Mese internazionale della sensibilizzazione {#link to=|/terminologia#transgender|}Transgenere{/link}'
         zaimki_birthday: 'Compleanno di Pronouns.page'
         agender_day: 'Giorno dell’orgoglio {#link to=|/terminologia#agender|}Agenere{/link}'
-        asexuality_day: 'La Giornata internazionale dell’{#link to=|/terminologia#asexual|}Asessualità{/link}'
+        asexuality_day: 'Giornata internazionale dell’{#link to=|/terminologia#asexual|}Asessualità{/link}'
         bisexuality_day: 'Celebrazione della giornata {#link to=|/terminologia#bisexual|}Bisessuale{/link}'
         drag_day: 'Giorno {#link to=|/terminologia#drag|}Drag{/link}'
         idahobit: 'Giornata internazionale contro l’{#link to=|/terminologia#homophobia|}Omofobia{/link}, la {#link to=|/terminologia#transphobia|}Transfobia{/link} e la {#link to=|/terminologia#biphobia|}Bifobia{/link}'
