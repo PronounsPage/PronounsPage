@@ -320,6 +320,10 @@ export const handleErrorAsync = (func: ErrorAsyncFunction) => {
 };
 
 export const clearLinkedText = (text: string, quotes: boolean = true): string => {
+    // MessageFormat2
+    text = text.replace(/{#.*?}|{\/.*?}/g, '');
+
+    // legacy translation formatting
     text = text
         .replace(/{[^}]+=([^}=]+)}/g, '$1')
         .replace(/{([^}]+)}/g, '$1');

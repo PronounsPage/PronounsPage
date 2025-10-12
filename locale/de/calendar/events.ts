@@ -2,7 +2,7 @@ import { Event, day, month, dayYear, EventLevel } from '#shared/calendar/helpers
 
 export default [
     // --- months ---
-    new Event('{https://queerhistory.de=Queer History Month} (Monat der queeren Geschichte) in Deutschland und Kuba', 'Progress Pride', 5, month, EventLevel.Month),
+    new Event('{#link to=|https://queerhistory.de|}Queer History Month{/link} (Monat der queeren Geschichte) in Deutschland und Kuba', 'Progress Pride', 5, month, EventLevel.Month),
 
     // --- static date ---
     new Event(
@@ -95,19 +95,19 @@ export default [
     ),
 
     // --- one-off events ---
-    new Event('{https://www.csd-d.de/de/=CSD Düsseldorf}', 'LGBTQ', 10, dayYear(16, 2021), EventLevel.Day),
-    new Event('{https://csd-bielefeld.de/=CSD Bielefeld}', 'LGBTQ', 10, dayYear(2, 2021), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/133873485389727=CSD Erfurt}', 'LGBTQ', 10, dayYear(9, 2021), EventLevel.Day),
-    new Event('{https://queereprovinz.de/home/=Queeres Leben statt nationalem Einheitsbrei}, Salzwedel', 'Progress Pride', 10, dayYear(3, 2021), EventLevel.Day),
+    new Event('{#link to=|https://www.csd-d.de/de|}CSD Düsseldorf{/link}', 'LGBTQ', 10, dayYear(16, 2021), EventLevel.Day),
+    new Event('{#link to=|https://csd-bielefeld.de/|}CSD Bielefeld{/link}', 'LGBTQ', 10, dayYear(2, 2021), EventLevel.Day),
+    new Event('{#link to=|https://www.facebook.com/events/133873485389727|}CSD Erfurt{/link}', 'LGBTQ', 10, dayYear(9, 2021), EventLevel.Day),
+    new Event('{#link to=|https://queereprovinz.de/home/|}Queeres Leben statt nationalem Einheitsbrei{/link}, Salzwedel', 'Progress Pride', 10, dayYear(3, 2021), EventLevel.Day),
     new Event(
-        '{http://csd-potsdam.de/index.php/home=CSD Potsdam}',
+        '{#link to=|http://csd-potsdam.de/index.php/home|}CSD Potsdam{/link}',
         'Progress Pride_',
         5,
         dayYear(11, 2024),
         EventLevel.Day,
     ),
     new Event(
-        '{https://csd-berlin.de/=CSD Berlin}',
+        '{#link to=|https://csd-berlin.de/|}CSD Berlin{/link}',
         'Progress Pride_',
         7,
         dayYear(27, 2024),

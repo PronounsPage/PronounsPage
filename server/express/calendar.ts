@@ -9,7 +9,7 @@ import { normalise } from './user.ts';
 
 import { Calendar, Day } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
-import { handleErrorAsync, clearLinkedText } from '#shared/helpers.ts';
+import { handleErrorAsync } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import { findLocaleDescription } from '~~/locale/locales.ts';
@@ -35,7 +35,7 @@ const renderEvents = (
             if (!event) {
                 continue;
             }
-            const ics = event.toIcs(parseInt(year), translator, clearLinkedText, i, onlyFirstDays, calNameExtra);
+            const ics = event.toIcs(parseInt(year), translator, i, onlyFirstDays, calNameExtra);
             if (ics !== null) {
                 events.push(ics);
             }

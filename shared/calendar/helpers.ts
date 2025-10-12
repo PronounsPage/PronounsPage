@@ -2,7 +2,7 @@ import type { EventAttributes } from 'ics';
 import nepali from 'nepali-calendar-js';
 import { v5 as uuid5 } from 'uuid';
 
-import { newDate, sha256 } from '#shared/helpers.ts';
+import { newDate, sha256, clearLinkedText } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 
 export class Day {
@@ -173,7 +173,6 @@ export class Event {
     toIcs(
         year: number,
         translator: Translator,
-        clearLinkedText: (text: string, quotes?: boolean) => string,
         sequence: number = 1,
         onlyFirstDays: boolean = false,
         calNameExtra: string = '',
@@ -183,11 +182,7 @@ export class Event {
             return null;
         }
 
-        let [name, param] = this.name.split('$');
-        name = translator.get<string | undefined>(`calendar.events.${name}`) ?? name;
-        if (param) {
-            name = name.replace(/%param%/g, param);
-        }
+        let name = translator.get<string | undefined>(`calendar.events.${this.name}`) ?? this.name;
         name = clearLinkedText(name);
 
         const first = days[0];
