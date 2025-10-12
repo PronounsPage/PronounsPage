@@ -452,7 +452,7 @@ faq:
                 - >
                     Se non ti piace una bandiera, non usarla.
                     Se manca la tua bandiera, aggiungila
-                    (verrà segnata come generata da un utente per mitigare gli atti vandalici).
+                    (verrà segnata come generata dall'utente per mitigare gli atti vandalici).
         custom-pronouns:
             question: 'I miei pronomi non sono nella lista'
             answer:
