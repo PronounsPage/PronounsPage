@@ -760,7 +760,7 @@ user:
         emailSent: 'Wir haben dir an {#bold}{$email}{/bold} eine Mail mit einem 6-stelligen Code geschickt. Gib ihn hier ein. Der Code ist einmalig verwendbar und bleibt 15 Minuten lang gültig.'
         userNotFound: 'Nutzer*in nicht gefunden.'
         email:
-            subject: 'Dein Logincode ist {#morpheme name=code/}'
+            subject: 'Dein Logincode ist \{\{code\}\}'
             instruction: 'Um deine Mailadresse zu bestätigen, gib den folgenden Code auf der Seite ein:'
             extra: 'Wenn du diesen Code nicht angefordert hast, ignoriere einfach diese Meldung.'
         why: >

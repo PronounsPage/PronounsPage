@@ -452,7 +452,7 @@ user:
         emailSent: 'Nous vous {#bold}{$email}{/bold} avons envoyé un mail avec un code à 6 chiffres. Entrez-le ici. Ce code est à usage unique et reste utilisable pendant 15 minutes.'
         userNotFound: 'Cet utilisateur n’existe pas.'
         email:
-            subject: 'Votre code de connexion est {#morpheme name=code/}'
+            subject: 'Votre code de connexion est \{\{code\}\}'
             instruction: 'Pour confirmer votre adresse mail, saisissez ce code sur le site :'
             extra: 'Si vous n’avez pas demandé ce code, ignorez simplement ce message.'
         why: >

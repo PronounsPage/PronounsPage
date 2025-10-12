@@ -497,7 +497,7 @@ user:
         emailSent: 'Vi har skickat ett e-postmeddelande {#bold}{$email}{/bold} till dig med en 6-siffrig kod. Ange den här. Koden kan endast användas en gång och är giltig i 15 minuter.'
         userNotFound: 'Användaren hittades inte.'
         email:
-            subject: 'Din inloggningskod är {#morpheme name=code/}'
+            subject: 'Din inloggningskod är \{\{code\}\}'
             instruction: 'För att bekräfta din e-postadress, använd följande kod:'
             extra: 'Om du inte frågat efter den här koden, ignorera helt enkelt det här meddelandet.'
         why: >

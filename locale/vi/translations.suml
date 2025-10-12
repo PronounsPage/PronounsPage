@@ -557,7 +557,7 @@ user:
         emailSent: 'Chúng tôi đã gửi cho bạn một email {#bold}{$email}{/bold} có mã OTP gồm 6 chữ số. Hãy nhập mã vào đây. Mã này chỉ sử dụng một lần và có hiệu lực trong 15 phút.'
         userNotFound: 'Không tìm thấy tài khoản.'
         email:
-            subject: 'Mã đăng nhập của bạn là {#morpheme name=code/}'
+            subject: 'Mã đăng nhập của bạn là \{\{code\}\}'
             instruction: 'Để xác nhận địa chỉ email của bạn, hãy nhập mã OTP sau trên trang web:'
             extra: 'Nếu bạn không đăng nhập vào trang web này, bạn có thể bỏ qua thông báo.'
         why: >

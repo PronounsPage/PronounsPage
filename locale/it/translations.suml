@@ -746,7 +746,7 @@ user:
         emailSent: 'Ti abbiamo mandato una e-mail con un codice a 6 cifre. Inseriscilo qui. Il codice è monouso e sarà valido per 15 minuti.'
         userNotFound: 'Utente non trovato.'
         email:
-            subject: 'Il tuo codice d’accesso è {#morpheme name=code/}'
+            subject: 'Il tuo codice d’accesso è \{\{code\}\}'
             instruction: 'Per confermare l’indirizzo e-mail, inserisci il seguente codice monouso sul sito:'
             extra: 'Se non hai richiesto questo codice, ignora questo messaggio.'
         why: >

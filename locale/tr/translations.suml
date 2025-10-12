@@ -679,7 +679,7 @@ user:
         emailSent: 'Sana {#bold}{$email}{/bold} 6 haneli bir e-posta gönderdik. Buraya gir. Kod sadece tek kullanımlık ve 15 dakikalık süre zarfında geçerlidir.'
         userNotFound: 'Kullanıcı bulunamadı.'
         email:
-            subject: 'Giriş kodun {#morpheme name=code/}'
+            subject: 'Giriş kodun \{\{code\}\}'
             instruction: 'E-mailini doğrulamak için, bu tek kullanımlık kodu siteye gir:'
             extra: 'Eğer bu kodu sen istemediysen, görmezden gelebilirsin'
 

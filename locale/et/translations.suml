@@ -477,7 +477,7 @@ user:
         emailSent: 'Saatsime su meilile {#bold}{$email}{/bold} 6-kohalise koodi. Sisesta see siia. Kood kehtib vaid ühe korra ning tuleb sisestada 15 minuti jooksul.'
         userNotFound: 'Kasutajat ei leitud.'
         email:
-            subject: 'Sinu sisselogimiskood on {#morpheme name=code/}'
+            subject: 'Sinu sisselogimiskood on \{\{code\}\}'
             instruction: 'E-posti aadressi kinnitamiseks sisesta see ühekordselt kasutatav kood veebilehele:'
             extra: 'Kui sa koodi ei soovinud, lihtsalt ignoreeri seda sõnumit.'
         why: >

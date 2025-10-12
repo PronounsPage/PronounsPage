@@ -629,7 +629,7 @@ user:
         emailSent: 'We''ve sent you {#bold}{$email}{/bold} an email with a 6-digit code. Enter it here. The code is single-use and stays valid for 15 minutes.'
         userNotFound: 'User not found.'
         email:
-            subject: 'Your login code is {#morpheme name=code/}'
+            subject: 'Your login code is \{\{code\}\}'
             instruction: 'To confirm your email address, enter the following single-use code on the website:'
             extra: 'If you didn''t order this code, simply ignore this message.'
         why: >

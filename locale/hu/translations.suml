@@ -507,7 +507,7 @@ user:
         emailSent: 'Elküldtünk Önnek egy 6 jegyű kódot a {#bold}{$email}{/bold} címre. Írja be ide. A kód egyszer használatos és 15 percig érvényes.'
         userNotFound: 'A felhasználó nem található.'
         email:
-            subject: 'A bejelentkezési kódod: {#morpheme name=code/}'
+            subject: 'A bejelentkezési kódod: \{\{code\}\}'
             instruction: 'Az e-mail címed megerősítéséhez írd be a weboldalon a következő egyszer használatos kódot:'
             extra: 'Ha nem Ön rendelte ezt a kódot, egyszerűen hagyja figyelmen kívül ezt az üzenetet.'
         why: >

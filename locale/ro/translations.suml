@@ -690,7 +690,7 @@ user:
         emailSent: 'Ți-am trimis un email cu un cod format din 6 cifre. Introdu-l aici. Codul poate fi folosit o singură dată și rămâne valid timp de 15 minute de la trimiterea email-ului.'
         userNotFound: 'Utilizatorul nu a fost găsit.'
         email:
-            subject: 'Codul tău de logare este {#morpheme name=code/}'
+            subject: 'Codul tău de logare este \{\{code\}\}'
             instruction: 'Pentru a-ți confirma adresa de e-mail, folosește acest cod:'
             extra: 'Dacă nu ai aprobat trimiterea acestui cod, pur și simplu ignoră acest mail.'
         why: >

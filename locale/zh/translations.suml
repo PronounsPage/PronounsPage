@@ -400,7 +400,7 @@ user:
         emailSent: '我們剛才通過電子郵件向您發送了一組6位數字代碼，請在此輸入。代碼有效期為15分鐘，並只可使用一次。'
         userNotFound: '找不到用戶。'
         email:
-            subject: '您的登錄代碼是：{#morpheme name=code/}'
+            subject: '您的登錄代碼是：\{\{code\}\}'
             instruction: '如要確認您的電郵地址，請在網站中使用以下代碼：{$code}'
             extra: '如果你您沒有要求這個代碼，請忽略此電郵。'
         why: >

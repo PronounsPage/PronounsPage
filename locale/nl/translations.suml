@@ -430,7 +430,7 @@ user:
         emailSent: 'We hebben een {#bold}e-mail{/bold} verstuurd met een code bestaande uit 6 getallen. Voer deze code hier in. De code is voor eenmalig gebruik en vervalt na 15 minuten.'
         userNotFound: 'Gebruiker niet gevonden.'
         email:
-            subject: 'Jouw logincode is {#morpheme name=code/}'
+            subject: 'Jouw logincode is \{\{code\}\}'
             instruction: 'Voer de volgende code in om jouw e-mailadres te bevestigen:'
             extra: 'Als je deze code niet hebt aangevraagd, kun je dit bericht gewoon negeren.'
         why: >

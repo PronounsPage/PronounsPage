@@ -520,7 +520,7 @@ user:
             uzebla nur unu fojon kaj validas dum 15 minutoj.
         userNotFound: 'Konto ne trovita.'
         email:
-            subject: 'Via kodo por ensaluti estas {#morpheme name=code/}'
+            subject: 'Via kodo por ensaluti estas \{\{code\}\}'
             instruction: 'Por konfirmi vian retpoŝtadreson, enigu jenan unufojan kodon ĉe la retejo:'
             extra: 'Se vi ne petis ĉi tiun kodon, simple ignoru ĉi tiun mesaĝon.'
         why: 'Registriĝinte vi povos prizorgi viajn kartojn ({#link to=|/@example|}similajn al ĉi tiu{/link}).'

@@ -394,7 +394,7 @@ user:
         emailSent: 'Te enviamos um email {#bold}{$email}{/bold} com um código de 6 dígitos. Digite aqui. O código é pode ser usado apenas uma vez e é válido por 15 minutos.'
         userNotFound: 'Usuarie não encontrade.'
         email:
-            subject: 'O código de início da sessão é {#morpheme name=code/}'
+            subject: 'O código de início da sessão é \{\{code\}\}'
             instruction: 'Para confirmar seu endereço de email, entre com o seguinte código no site:'
             extra: 'Se não solicitou este código, simplesmente ignore esta mensagem.'
         why: >

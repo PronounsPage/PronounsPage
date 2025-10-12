@@ -1463,7 +1463,7 @@ user:
         emailSent: 'Na Twój adres {#bold}{$email}{/bold} wysłałośmy email z sześciocyfrowym kodem. Wpisz go poniżej. Kod jest jednorazowy i ważny przez 15 minut.'
         userNotFound: 'Konto nie zostało znalezione.'
         email:
-            subject: 'Twój kod logowania to {#morpheme name=code/}'
+            subject: 'Twój kod logowania to \{\{code\}\}'
             instruction: 'Aby potwierdzić swój adres email, wpisz na stronie następujący jednorazowy kod:'
             extra: 'Jeśli nie zamawiałxś tego kodu, po prostu zignoruj tę wiadomość.'
         why: >

@@ -822,7 +822,7 @@ user:
             Kotan kann bert brúkast einaferð, og er bara galdandi í 15 minuttir.
         userNotFound: 'Brúkarin var ikki funnin.'
         email:
-            subject: 'Tín innritingar kota er {#morpheme name=code/}'
+            subject: 'Tín innritingar kota er \{\{code\}\}'
             instruction: 'Skriva inn fylgjandi einnýtis kotuna á heimasíðuna fyri at vátta tína teldupostadressu:'
             extra: 'Um tú ikki hevur umbiði hesa kotuna, skúgva so hesi boðini til viks.'
         why: >

@@ -784,7 +784,7 @@ user:
         emailSent: 'Me har sendt deg ein e-post {#bold}{$email}{/bold} med ein 6-sifra kode. Skriv han ned her. Koden er ein eingangskode og kan brukast i 15 minutter.'
         userNotFound: 'Brukar ikkje funne.'
         email:
-            subject: 'Innloggingskoden din er {#morpheme name=code/}'
+            subject: 'Innloggingskoden din er \{\{code\}\}'
             instruction: 'For å stadfeste e-postadressa di, ver venleg og skriv den fylgjande koden på nettstaden:'
             extra: 'Viss du ikkje bad om denne koden, kan du ignorere denne meldinga.'
         why: >

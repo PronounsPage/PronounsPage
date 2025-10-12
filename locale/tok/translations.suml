@@ -181,7 +181,7 @@ user:
         emailSent: 'mi pana e nanpa nasa luka wan tawa sina {#bold}{$email}{/bold}. o pana e nanpa lon ni. nanpa ni li ken e sina lon tenpo wan taso lon tenpo poka taso.'
         userNotFound: 'sijelo ni li lon ala.'
         email:
-            subject: 'nanpa nasa sina li {#morpheme name=code/}'
+            subject: 'nanpa nasa sina li \{\{code\}\}'
             instruction: 'o pana e nanpa ni lon ilo la mi kama sona e sina:'
             extra: 'sina wile ala e nanpa ni la o weka e lipu ni. ale li pona.'
         why: >
