@@ -238,17 +238,6 @@ export default defineNuxtConfig({
             }
         },
         async 'nitro:config'(nitroConfig) {
-            nitroConfig.virtual ??= {};
-            // workaround to have a dynamic import with variables which currently does not work in Rollup
-            // https://github.com/rollup/rollup/issues/2097
-            nitroConfig.virtual['#virtual/calendar/events.ts'] = () => {
-                const imports = localeDescriptions.map((locale) => {
-                    return `${locale.code}: async () =>
-                            (await import('~~/locale/${locale.code}/calendar/events.ts')).default`;
-                });
-                return `export default {${imports.join(', ')}};`;
-            };
-
             nitroConfig.publicAssets ??= [];
             nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
                 baseURL: `/docs/${code}`,

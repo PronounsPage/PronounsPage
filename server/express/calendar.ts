@@ -185,18 +185,6 @@ router.get(
     }),
 );
 
-router.get(`/queer-calendar-:locale.ics`, handleErrorAsync(async (req, res) => {
-    const locale = req.params.locale as LocaleCode;
-    const [translator, calendar] =
-        await Promise.all([loadTranslator(locale), loadCalendar(locale)]);
-    const events: Record<number, Event[]> = {};
-    for (const year of calendar.getAllYears()) {
-        events[year.year] = year.events;
-    }
-
-    renderEvents(events, translator, res, req.query.only_first_days !== undefined);
-}));
-
 router.get(`/queer-calendar-:locale-:year-:uuid.ics`, handleErrorAsync(async (req, res) => {
     const locale = req.params.locale as LocaleCode;
     const [translator, calendar] = await Promise.all([loadTranslator(locale), loadCalendar(locale)]);
@@ -218,6 +206,18 @@ router.get(`/queer-calendar-:locale-:year.ics`, handleErrorAsync(async (req, res
     }
 
     renderEvents({ [year.year]: year.events }, translator, res);
+}));
+
+router.get(`/queer-calendar-:locale.ics`, handleErrorAsync(async (req, res) => {
+    const locale = req.params.locale as LocaleCode;
+    const [translator, calendar] =
+        await Promise.all([loadTranslator(locale), loadCalendar(locale)]);
+    const events: Record<number, Event[]> = {};
+    for (const year of calendar.getAllYears()) {
+        events[year.year] = year.events;
+    }
+
+    renderEvents(events, translator, res, req.query.only_first_days !== undefined);
 }));
 
 export default router;

@@ -23,6 +23,19 @@ const generateJsonSchema = async (path: string, typeName: string) => {
     );
 };
 
+const generateCalendarEventsModule = async () => {
+    // workaround to have a dynamic import with variables which currently does not work in Rollup
+    // https://github.com/rollup/rollup/issues/2097
+    const imports = localeDescriptions.map((locale) => {
+        return `${locale.code}: async () => (await import('~~/locale/${locale.code}/calendar/events.ts')).default,\n`;
+    });
+    const content = `import type { Event } from '#shared/calendar/helpers.ts';\n` +
+        `import type { LocaleCode } from '~~/locale/locales.ts';\n\n` +
+        `export const calendarEventsByLocale: Partial<Record<LocaleCode, () => Promise<Event[]>>> = ` +
+        `{\n${imports.join('')}};`;
+    await fs.writeFile(`${__dirname}/calendar.ts`, content);
+};
+
 const generateFontsModule = async () => {
     const configByLocale = Object.fromEntries(await Promise.all(localeDescriptions.map(async (locale) => {
         return [locale.code, await loadSuml<Config>(`locale/${locale.code}/config.suml`)] as const;
@@ -41,5 +54,6 @@ await Promise.all([
     generateJsonSchema(`${__dirname}/config.ts`, 'Config'),
     generateJsonSchema(`${__dirname}/translations.ts`, 'Translations'),
     generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounsData'),
+    generateCalendarEventsModule(),
     generateFontsModule(),
 ]);
