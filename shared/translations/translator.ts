@@ -21,8 +21,9 @@ export class Translator {
     translate(
         key: string,
         params: Record<string, string | number> = {},
+        fallback: string | string[] | undefined = undefined,
     ): string {
-        return this.getMessageFormat(key).format(params);
+        return this.getMessageFormat(key, fallback).format(params);
     }
 
     translateList(key: string, params: Record<string, string | number> = {}): string[] {
@@ -45,37 +46,20 @@ export class Translator {
         return this.getMessageFormat(key).formatToParts(params);
     }
 
-    getMessageFormat(key: string): MessageFormat {
+    getMessageFormat(key: string, fallback: string | string[] | undefined = undefined): MessageFormat {
         if (this.messageFormats.has(key)) {
             return this.messageFormats.get(key)!;
         }
+        const value = this.get(key);
         let messageFormat;
         try {
-            messageFormat = new MessageFormat(undefined, this.buildMessageFormatSource(this.get(key)));
+            messageFormat = new MessageFormat(undefined, this.buildMessageFormatSource(value ?? fallback));
         } catch (error) {
             console.error(key, error);
             messageFormat = new MessageFormat(undefined, '');
         }
-        this.messageFormats.set(key, messageFormat);
-        return messageFormat;
-    }
-
-    // TODO DRY
-    formatValue(
-        value: string | string[],
-        params: Record<string, string | number> = {},
-    ): string {
-        return this.getMessageFormatForValue(value).format(params);
-    }
-
-    // TODO DRY
-    getMessageFormatForValue(value: string | string[]): MessageFormat {
-        let messageFormat;
-        try {
-            messageFormat = new MessageFormat(undefined, this.buildMessageFormatSource(value));
-        } catch (error) {
-            console.error(value, error);
-            messageFormat = new MessageFormat(undefined, '');
+        if (value) {
+            this.messageFormats.set(key, messageFormat);
         }
         return messageFormat;
     }

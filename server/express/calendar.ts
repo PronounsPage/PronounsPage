@@ -61,14 +61,6 @@ const renderEvents = (
     );
 };
 
-const getEventName = (name: string, translator: Translator): string => {
-    name = translator.has(`calendar.events.${name}`)
-        ? translator.translate(`calendar.events.${name}`)
-        : translator.formatValue(name);
-    name = name.replace(/{.*?=(.*?)}/g, '$1');
-    return name;
-};
-
 const buildMessage = (
     events: string[],
     locale: LocaleDescription,
@@ -100,7 +92,7 @@ const eventsSummary = async (config: Config, day: Day, locale: LocaleDescription
     const events = [];
     if (eventsRaw !== undefined && eventsRaw.length > 0) {
         for (const event of eventsRaw) {
-            events.push(getEventName(event.name, translator));
+            events.push(translator.translate(`calendar.events.${(event.name)}`, {}, event.name));
             delete event.daysMemoise;
         }
     }
