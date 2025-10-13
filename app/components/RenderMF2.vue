@@ -2,7 +2,7 @@
 // circumvent translator, if a message in MF2 format is already known (eg. custom locale events)
 // TODO DRY
 // TODO types
-import {MessageFormat} from "messageformat";
+import { MessageFormat } from 'messageformat';
 
 const props = defineProps<{
     text: string;

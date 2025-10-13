@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import RenderMF2 from './RenderMF2.vue';
+
 import { EventLevel } from '#shared/calendar/helpers.ts';
 import type { Event, Day } from '#shared/calendar/helpers.ts';
 import { newDate } from '#shared/helpers.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import RenderMF2 from "./RenderMF2.vue";
 
 const props = withDefaults(defineProps<{
     event: Event;
