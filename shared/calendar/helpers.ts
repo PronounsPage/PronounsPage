@@ -189,7 +189,7 @@ export class Event {
         let last = days[days.length - 1];
         if (onlyFirstDays && !first.equals(last)) {
             last = first;
-            name += ` (${translator.translate('calendar.start')}`;
+            name += ` (${translator.translate('calendar.start')})`;
         }
         last = last.next();
 
