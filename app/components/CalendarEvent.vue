@@ -3,6 +3,7 @@ import { EventLevel } from '#shared/calendar/helpers.ts';
 import type { Event, Day } from '#shared/calendar/helpers.ts';
 import { newDate } from '#shared/helpers.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
+import RenderMF2 from "./RenderMF2.vue";
 
 const props = withDefaults(defineProps<{
     event: Event;
@@ -53,7 +54,7 @@ const eventDays = computed((): Day[] => {
         <Icon v-else :v="event.display.name" />
     </template>
     <T v-if="$te(`calendar.events.${event.name}`, true)">calendar.events.{{ event.name }}</T>
-    <LinkedText v-else :text="event.name" />
+    <RenderMF2 v-else :text="event.name" />
     <a
         v-if="ics && event.level !== EventLevel.CustomDay"
         :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid(getUrlForLocale(config.locale))}.ics`"

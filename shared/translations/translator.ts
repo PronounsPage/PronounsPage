@@ -60,6 +60,26 @@ export class Translator {
         return messageFormat;
     }
 
+    // TODO DRY
+    formatValue(
+        value: string | string[],
+        params: Record<string, string | number> = {},
+    ): string {
+        return this.getMessageFormatForValue(value).format(params);
+    }
+
+    // TODO DRY
+    getMessageFormatForValue(value: string | string[]): MessageFormat {
+        let messageFormat;
+        try {
+            messageFormat = new MessageFormat(undefined, this.buildMessageFormatSource(value));
+        } catch (error) {
+            console.error(value, error);
+            messageFormat = new MessageFormat(undefined, '');
+        }
+        return messageFormat;
+    }
+
     buildMessageFormatSource(value: string | string[] | undefined): string {
         if (Array.isArray(value)) {
             return value.map((item) => `{#item}${item}{/item}`).join('');

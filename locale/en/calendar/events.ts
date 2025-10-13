@@ -11,7 +11,7 @@ export default [
     new Event('{#link to=|/terminology#transgender|}Trans{/link} Visibility Month (Brazil)', 'Transgender', 1, month, EventLevel.Month, ['transgender']),
     new Event('{#link to=|/terminology#lesbian|}Lesbian{/link} Visibility Month (Brazil)', 'Lesbian', 8, month, EventLevel.Month, ['lesbian']),
     new Event('Diversity Month (Uruguay)', 'LGBTQ', 9, month, EventLevel.Month),
-    new Event('{#link to=|/terminology#asexual}Asexual{/link} Visibility Month (Brazil)', 'Asexual', 10, month, EventLevel.Month, ['asexual', 'asexual spectrum']),
+    new Event('{#link to=|/terminology#asexual|}Asexual{/link} Visibility Month (Brazil)', 'Asexual', 10, month, EventLevel.Month, ['asexual', 'asexual spectrum']),
     new Event('Disability Pride Month', '_Disability', 7, month, EventLevel.Month),
     new Event('{#link to=|https://transcember.net|}Transcember: transgender health awareness month (Poland){/link}', '_Transcember', 12, month, EventLevel.Month),
 

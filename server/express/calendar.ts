@@ -62,7 +62,9 @@ const renderEvents = (
 };
 
 const getEventName = (name: string, translator: Translator): string => {
-    name = translator.get<string | undefined>(`calendar.events.${name}`) ?? name;
+    name = translator.has(`calendar.events.${name}`)
+        ? translator.translate(`calendar.events.${name}`)
+        : translator.formatValue(name);
     name = name.replace(/{.*?=(.*?)}/g, '$1');
     return name;
 };
