@@ -1,24 +1,21 @@
 <script setup lang="ts">
 // circumvent translator, if a message in MF2 format is already known (eg. custom locale events)
-// TODO DRY
-import { MessageFormat } from 'messageformat';
-import type { MessagePart } from 'messageformat';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     text: string;
-}>();
+    params?: Record<string, string | number>;
+}>(), {
+    params: () => ({}),
+});
 
-const parts = ref<MessagePart<never>[]>([]);
-
-try {
-    const messageFormat = new MessageFormat(undefined, props.text);
-    parts.value = messageFormat.formatToParts({});
-} catch (caughtError) {
-    parts.value = [];
-}
-
+const { $translator: translator } = useNuxtApp();
 const renderMessageParts = useMessagePartsRenderer();
-const render = () => renderMessageParts(parts.value, {}, {});
+
+const render = () => renderMessageParts(
+    translator.getMessageFormat('', props.text).formatToParts(props.params),
+    {},
+    {},
+);
 </script>
 
 <template>
