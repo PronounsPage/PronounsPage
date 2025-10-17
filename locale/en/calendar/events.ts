@@ -107,7 +107,7 @@ export default [
     new Event('{#link to=|/terminology#transgender|}Trans{/link} Rights Day (Argentina)', 'Transgender', 3, day(18), EventLevel.Day, ['transgender']),
     new Event('{#link to=|/terminology#nonbinary|}Nonbinary{/link} People\'s Day (Poland)', 'Nonbinary', 3, day(9), EventLevel.Day, ['nonbinary']),
     new Event('{#link to=|https://en.wikipedia.org/wiki/Matthew_Shepard|}Matthew Shepard{/link} Day of Remembrance', '_black-ribbon', 10, day(12), EventLevel.Day),
-    new Event('{#link to=|/terminology#transgender|}Trans-}, {#link to=|/terminology#travesti|}Travesti{/link} and {#link to=|/terminology#nonbinary|}Non-Binary{/link} Visibility Day (Paraguay)', 'Transgender', 10, day(15), EventLevel.Day, ['transgender', 'nonbinary', 'travesti']),
+    new Event('{#link to=|/terminology#transgender|}Trans-{/link}, {#link to=|/terminology#travesti|}Travesti{/link} and {#link to=|/terminology#nonbinary|}Non-Binary{/link} Visibility Day (Paraguay)', 'Transgender', 10, day(15), EventLevel.Day, ['transgender', 'nonbinary', 'travesti']),
     new Event('Missing and Murdered Indigenous Women, Girls, and {#link to=|/terminology#two%20spirit|}Two Spirit{/link} Awareness Day', 'Two Spirit_', 5, day(5), EventLevel.Day, ['two spirit']),
     new Event('{#link to=|/terminology#travesti|}Travesti{/link} and {#link to=|/terminology#transgender|}Transgender{/link} Pride Day (Brazil)', 'Transgender', 5, day(15), EventLevel.Day, ['transgender', 'travesti']),
     new Event('National AIDS Day (Uruguay)', '_red-ribbon', 7, day(29), EventLevel.Day, ['aids']),

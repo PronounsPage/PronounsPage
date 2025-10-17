@@ -1,5 +1,5 @@
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
-import { parseMessage, validate, visit } from 'messageformat';
+import { parseMessage, visit } from 'messageformat';
 import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
@@ -21,7 +21,6 @@ const typeFlexibleKeys = new Set(['home.generator.alt']);
 
 interface CustomMatchers<R> {
     toMatchBaseTranslationSchema(): R;
-    toBeValidMessageFormat2Syntax(key: string): R;
     toBeValidPath(
         paths: RegExp[],
         config: Config,
@@ -80,29 +79,6 @@ function recursivelyValidateSchema(actual: Translations, base: Translations, par
         }
     }
     return messages;
-}
-
-function toBeValidMessageFormat2Syntax(this: MatcherState, actual: string, key: string): SyncExpectationResult {
-    let error = undefined;
-    try {
-        const message = parseMessage(actual);
-        validate(message);
-    } catch (caughtError) {
-        error = caughtError;
-    }
-    if (error === undefined) {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
-                'to be invalid MessageFormat 2 syntax',
-            pass: true,
-        };
-    } else {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
-                `to be valid MessageFormat 2 syntax: ${error}`,
-            pass: false,
-        };
-    }
 }
 
 function toBeValidPath(
@@ -202,4 +178,4 @@ describe.each(codes)('translations for $0', async (code) => {
     });
 });
 
-expect.extend({ toMatchBaseTranslationSchema, toBeValidPath, toBeValidMessageFormat2Syntax });
+expect.extend({ toMatchBaseTranslationSchema, toBeValidPath });

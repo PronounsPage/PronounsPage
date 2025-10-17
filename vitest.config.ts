@@ -1,6 +1,10 @@
 import { defineVitestProject } from '@nuxt/test-utils/config';
 import { defineConfig } from 'vitest/config';
 
+const setupFiles = [
+    './test/matchers.ts',
+];
+
 export default defineConfig({
     test: {
         projects: [
@@ -14,6 +18,7 @@ export default defineConfig({
                         '~~': new URL('.', import.meta.url).pathname,
                         '~': new URL('./app', import.meta.url).pathname,
                     },
+                    setupFiles,
                 },
             },
             await defineVitestProject({
@@ -26,6 +31,7 @@ export default defineConfig({
                             domEnvironment: 'jsdom',
                         },
                     },
+                    setupFiles,
                 },
             }),
         ],

@@ -33,7 +33,7 @@ export default [
     new Event('{#link to=|https://dezanove.pt/direitos-lgbti-viseu-marcha-a-10-de-1471763|}Marcha pelos Direitos LGBTI+ de Viseu{/link} (Portugal)', 'LGBTQ', 10, dayYear(10, 2021), EventLevel.Day),
     new Event('{#link to=|https://dezanove.pt/sao-joao-da-madeira-acolhe-marcha-do-1527929|}1ª Marcha do Orgulho LGBTI+ em São João da Madeira{/link} (Portugal)', 'LGBTQ', 9, dayYear(18, 2021), EventLevel.Day),
     new Event('{#link to=|https://dezanove.pt/sao-joao-da-madeira-acolhe-marcha-do-1527929|}2ª edição da Marcha do Orgulho LGBTI+ de Santarém{/link} (Portugal)', 'LGBTQ', 9, dayYear(4, 2021), EventLevel.Day),
-    new Event('{#link to=|https://www.rea.pt/madeirapride|}Madeira Pride} (Portugal)', 'LGBTQ', 10, dayYear(9, 2021), EventLevel.Day),
+    new Event('{#link to=|https://www.rea.pt/madeirapride|}Madeira Pride{/link} (Portugal)', 'LGBTQ', 10, dayYear(9, 2021), EventLevel.Day),
     new Event('{#link to=|https://dezanove.pt/braga-mostra-as-cores-do-arco-iris-a-17-1460027|}Marcha pelos Direitos LGBTI de Braga{/link} (Portugal)', 'LGBTQ', 7, dayYear(17, 2021), EventLevel.Day),
     new Event('{#link to=|https://dezanove.pt/a-2amarcha-do-orgulho-lgbt-de-barcelos-1491136|}2ª Marcha do Orgulho LGBTI+ de Barcelos{/link} (Portugal)', 'LGBTQ', 7, dayYear(10, 2021), EventLevel.Day),
     new Event('{#link to=|https://dezanove.pt/a-2amarcha-do-orgulho-lgbt-de-barcelos-1491136|}2ª Marcha do Orgulho LGBTI+ de Barcelos{/link} (Portugal)', 'LGBTQ', 7, dayYear(10, 2021), EventLevel.Day),
