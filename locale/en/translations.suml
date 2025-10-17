@@ -1537,7 +1537,7 @@ translationMode:
         Remember to click on the button “Commit changes” once you're done.
     logIn: 'You need to be logged in to propose translations'
     translate: 'Translate {$key}'
-    base: 'Base'
+    base: 'Source text'
     translation: 'Translation'
     preview: 'Preview'
     changes: 'Changes'

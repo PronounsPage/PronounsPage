@@ -69,7 +69,7 @@ onKeyStroke('Enter', (event) => {
         </p>
         <div class="border-top p-3">
             <p class="h6">
-                <Icon v="square" />
+                <Icon v="file" />
                 {{ $t('translationMode.base') }}
             </p>
             <div v-if="Array.isArray(baseValue)" class="d-flex flex-column gap-1">
