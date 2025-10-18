@@ -731,6 +731,7 @@ profile:
             bold: 'Negrito'
             italics: 'Itálico'
             small: 'Pequeno'
+            spoiler: 'Ocultado (spoiler, aviso de conteúdo) '
         validation:
             missingIcon: 'Ícone é necessário'
             missingDescription: 'Descrição é necessária'
@@ -849,6 +850,8 @@ profile:
         accessDenied: 'Este cartão só é visível para os usuáries registades.'
     pronunciation:
         ipa: 'Pronúncia usando IPA'
+        voice:
+            without: '(sem voz)'
 
 share: 'Compartilhar'
 
