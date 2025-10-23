@@ -201,7 +201,7 @@ nouns:
     neuter: 'neŭtrala'
     neuterShort: 'neŭt.'
     nonbinary: 'neduuma'
-    nonbinaryShort: 'neduuma'
+    nonbinaryShort: 'ipa'
 
     singular: 'singulara'
     singularShort: 'sing.'
@@ -550,7 +550,7 @@ user:
                 ligilo al via profilo estos kodita per malpli agrabla signoĉeno: «@{$encoded}».
         changeEmail:
             header: 'Retpoŝtadreso'
-            action: 'Ŝanĝi' # TODO more explicitly "Change email"
+            action: 'Ŝanĝi retpoŝtadreson'
             invalid: 'Nevalida retpoŝtadreso.'
             taken: 'La retpoŝtadreso jam estas uzata.'
             confirm: 'Konfirmu vian retpoŝtadreson'
@@ -558,7 +558,7 @@ user:
     logoutAll: 'Elsaluti el ĉiuj kontoj.'
     avatar:
         header: 'Profilbildo'
-        change: 'Ŝanĝi'
+        change: 'Ŝanĝi profilbildon'
         failed: 'Por ripari la mankon de profilbildo, bonvolu rekonekti al viaj sociaj retejoj.'
         social: >
             Vi povas ankaŭ kopii profilbildon el via konektita socireteja konto – simple alklaku ĝin en la listo sube.
@@ -568,7 +568,7 @@ user:
         header: 'Ensalutmetodoj'
         list: 'Konekto al sociaj retejoj'
         connect: 'Konekti'
-        refresh: 'Aktualigi'
+        refresh: 'Reŝargi'
         disconnect: 'Malkonekti'
         disconnectConfirm: >
             Ĉu vi certas, ke vi volas forigi ĉi tiun konekton? (Vi ĉiam povos ensaluti per retpoŝtadreso {$email})
@@ -845,6 +845,8 @@ profile:
                 header: 'Por ensalutintoj kaj robotoj'
         always: 'Viaj uzantonomo, profilbildo kaj pronomoj restos publikaj senkonsidere de la videblecaj agordoj.'
         accessDenied: 'Ĉi tiu karto videblas nur al ensalutintaj uzantoj.'
+    embed:
+        header: 'Enkorpigi la kodon'
     card:
         link: 'Bildo de la karto'
         generate: 'Generi'
@@ -1189,6 +1191,10 @@ translationMode:
         kiu oni povas modifi la tradukon kaj komparu ĝin kun la angla teksto. Memoru klaki la butonon "fari ŝanĝojn" post
         kiam oni estas farita.
     logIn: 'Oni devas esti ensalutinta por proponi tradukojn'
+    translate: 'Tradukado de {$key}'
+    base: 'Bazo'
+    translation: 'Traduko'
+    preview: 'Antaŭvido'
     changes: 'Ŝanĝoj'
     commit: 'Faru ŝanĝojn'
     revert: 'Reverti ŝanĝojn'
