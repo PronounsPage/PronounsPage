@@ -13,7 +13,17 @@ export default [
     new Event('Diversity Month (Uruguay)', 'LGBTQ', 9, month, EventLevel.Month),
     new Event('{#link to=|/terminology#asexual|}Asexual{/link} Visibility Month (Brazil)', 'Asexual', 10, month, EventLevel.Month, ['asexual', 'asexual spectrum']),
     new Event('Disability Pride Month', '_Disability', 7, month, EventLevel.Month),
-    new Event('{#link to=|https://transcember.net|}Transcember: transgender health awareness month (Poland){/link}', '_Transcember', 12, month, EventLevel.Month),
+    new Event(
+        '{#link to=|https://transcember.net|}Transcember: transgender health awareness month (Poland){/link}',
+        '_Transcember',
+        12,
+        month,
+        EventLevel.Month,
+        [],
+        null,
+        null,
+        (year) => year === 2024,
+    ),
 
     // --- static date ---
     new Event('Harvey Milk Day', null, 5, day(22), EventLevel.Day),
