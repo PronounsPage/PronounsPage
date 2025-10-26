@@ -92,7 +92,7 @@ const visibleEntriesByYear = computed(() => {
                 <li class="list-inline-item">
                     <T>links.translinguistics.tags</T><T>quotation.colon</T>
                 </li>
-                <li v-for="tag in tags" class="list-inline-item">
+                <li v-for="tag in tags" class="list-inline-item" :key="tag">
                     <a
                         href="#"
                         :class="['badge', selectedTag === tag ? 'text-bg-primary' : 'text-bg-light border']"
@@ -104,10 +104,10 @@ const visibleEntriesByYear = computed(() => {
             </ul>
         </section>
 
-        <section v-for="entriesYear in visibleEntriesByYear">
+        <section v-for="entriesYear in visibleEntriesByYear" :key="entriesYear.year">
             <h3>{{ entriesYear.year }}</h3>
             <ul class="list-unstyled">
-                <li v-for="entry in entriesYear.entries" class="mb-3">
+                <li v-for="entry in entriesYear.entries" :key="entry.reference" class="mb-3">
                     <AcademicReference :entry="entry" />
                 </li>
             </ul>
