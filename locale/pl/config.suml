@@ -1293,7 +1293,7 @@ links:
                     w drugiej - omawiane są jego językowe aspekty, w trzeciej - prezentowane wyniki przeprowadzonego
                     przez autora badania ankietowego wśród polskojęzycznych osób niebinarnych;
                     w części czwartej następuje podsuwmowanie rozważań i wskazanie możliwych kierunków dalszych badań.
-            tags: ['badanie kwestionariuszowe', 'neutratywy', 'niebinarność']
+            tags: ['badania kwestionariuszowe', 'neutratywy', 'niebinarność']
         -
             year: 2021
             reference: >
@@ -2195,6 +2195,30 @@ links:
                 - >
                     <strong>Kontakt do autorki:</strong> emilka.krawczyk.13@gmail.com
             tags: ['język mediów', 'niebinarność', 'przekład']
+        -
+            year: 2025
+            reference: >
+                Sadowska, Marta. 2025. {/docs/pl/Marta_Sadowska_praca_mgr.pdf=Non-Binary Language in Translation: A Comparative Analysis of Polish Subtitle Strategies for English-Language Series and a Focus Group Study on the Perspective of Polish Non-Binary Speakers.} Praca magisterska. Uniwersytet Warszawski.
+            abstract:
+                - >
+                    This thesis explores the role of audiovisual translation in supporting gender inclusivity,
+                    focusing specifically on English-to-Polish subtitle translation strategies. Since the Polish
+                    language is heavily gendered, translating gender-neutral English pronouns poses significant
+                    linguistic and cultural challenges. After an introduction to the theory of gender identities
+                    and language concerning gender neutrality in both English and Polish, possible translation
+                    strategies are described with authentic examples. Special attention is given to four most
+                    commonly used strategies: the neuter pronouns <em>ono/jego</em>, the adoption of neopronouns
+                    <em>onu/jenu</em> (also known as <em>dukaizmy</em>), as well as the use of masculine and
+                    nonmasculine plural forms. A focus group study was conducted with Polish non-binary speakers
+                    to examine the four different strategies for translating gender-neutral English forms into
+                    Polish subtitles. The study aimed to identify translation strategies that meet the expectations
+                    of non-binary individuals while preserving inclusivity and clarity for the general audience.
+                    The neuter pronouns were widely preferred as existing in the Polish language, preserving
+                    inclusivity. <em>Dukaizmy</em> were also approved as a possible alternative, especially
+                    in a gaming context. Plural forms were often found confusing and misgendering. The thesis
+                    contributes to a better understanding of the reception of inclusive language in subtitles
+                    and highlights gaps in current translation practices.
+            tags: ['dukaizmy', 'niebinarność', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny', 'wywiady']
 
     mediaGuests:
         -
