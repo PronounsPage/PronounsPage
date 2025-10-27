@@ -601,8 +601,15 @@ user:
 profile:
     description: 'Leírás'
     names: 'Nevek'
+    namesInfo: >
+        A {#bold}neveidet{/bold} vagy a neved {#bold}kezdőbetűidet{/bold} helyesírással, és opcionálisan kiejtéssel is megadhatod. Ne
+        feledd, hogy a kiejtést IPA-ben (Nemzetközi Fonetikus Ábécé) kell megadnod, hogy az univerzálisan elismert
+        formátumban. Ha a használt hangszintetizátor nem a helyes kiejtést adja vissza, megpróbálhatsz másikra váltani,
+        vagy teljesen kikapcsolni a kifejezést, ha túl messze van a helyes kiejtéstől.
     pronunciation:
         ipa: 'Kiejtés IPA használatával'
+        voice:
+            without: '(kifejezés nélkül)'
     words: 'Szavak'
     wordsColumnHeader: 'Az oszlop fejléce'
     birthday: 'Életkor'
@@ -671,6 +678,7 @@ profile:
             bold: 'Félkövér'
             italics: 'Dőlt'
             small: 'Kicsi'
+            spoiler: 'Rejtett (spoiler, tartalmi figyelmeztetés)'
         validation:
             missingIcon: 'Az ikon kötelező'
             missingDescription: 'A leírás kötelező'
@@ -831,6 +839,8 @@ profile:
                 description: 'Csak a bejelentkezett felhasználók láthatják a teljes kártyádat.'
         always: 'A felhasználóneved, avatárod és névmásod nyilvános marad a láthatósági beállításoktól függetlenül.'
         accessDenied: 'Ez a kártya csak bejelentkezett felhasználók számára látható.'
+    embed:
+        header: 'Beágyazási kód'
 
 share: 'Megosztás'
 
@@ -1139,6 +1149,10 @@ translationMode:
         amelyben módosíthatja a fordítást, és összehasonlíthatja az angol szöveggel.
         Ne felejtse el a „Változtatások rögzítése” gombra kattintani, ha elkészült.
     logIn: 'Fordítások javaslatához be kell jelentkeznie'
+    translate: 'Lefordítás {$key}'
+    base: 'Forrásszöveg '
+    translation: 'Fordítás '
+    preview: 'Előnézet'
     changes: 'Változások'
     commit: 'Változtatásokat végrehajtani'
     revert: 'Változtatások visszaállítása'
