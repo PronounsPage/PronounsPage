@@ -1192,7 +1192,7 @@ translationMode:
         kiam oni estas farita.
     logIn: 'Oni devas esti ensalutinta por proponi tradukojn'
     translate: 'Tradukado de {$key}'
-    base: 'Bazo'
+    base: 'Fontoteksto'
     translation: 'Traduko'
     preview: 'Antaŭvido'
     changes: 'Ŝanĝoj'

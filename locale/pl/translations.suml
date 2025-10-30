@@ -1563,8 +1563,15 @@ user:
 profile:
     description: 'Opis'
     names: 'Imiona'
+    namesInfo: >
+        Możesz wpisać tu swoje {#bold} imiona {/bold} lub {#bold} inicjały {/bold} oraz opcjonalnie ich wymowę. Pamiętaj,
+        że wymowa powinna być zapisana w MAF (międzynarodowym alfabecie fonetycznym), który jest uniwersalnie
+        rozpoznawanym formatem. Jeśli syntezator mowy nie odzwierciedla właściwej wymowy, można spróbować użyć innego
+        głosu lub, jeśli to nie pomaga, całkowicie wyłączyć syntezę mowy.
     pronunciation:
         ipa: 'Wymowa w IPA'
+        voice:
+            without: '(bez głosu)'
     pronouns: 'Zaimki'
     pronounsInfo: >
         Możesz tu wpisać {#bold}zaimek{/bold} (np. „onu”, „on/jego”) lub wkleić {#bold}linka{/bold} do niego (np. „https://zaimki.pl/ona/ich”).
@@ -2189,6 +2196,10 @@ translationMode:
         w którym możesz zedytować tłumaczenie i porównać je do tekstu angielskiego.
         Pamiętaj kliknąć „Zapisz zmiany”, gdy skończysz.
     logIn: 'Musisz się zalogować, żeby proponować tłumaczenia'
+    translate: 'Przetłumacz {$key}'
+    base: 'Treść oryginału'
+    translation: 'Tłumaczenie'
+    preview: 'Podgląd'
     changes: 'Zmiany'
     commit: 'Zatwierdź zmiany'
     revert: 'Wycofaj zmiany'
