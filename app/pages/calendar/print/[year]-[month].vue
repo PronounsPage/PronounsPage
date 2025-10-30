@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import {setPageLayout, useNuxtApp, useRoute} from 'nuxt/app';
+import { Info } from 'luxon';
+import { setPageLayout, useNuxtApp, useRoute } from 'nuxt/app';
 
+import { Day, iterateMonth } from '#shared/calendar/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import { loadCalendar } from '~/src/data.ts';
-import {Day, iterateMonth} from '#shared/calendar/helpers.ts';
-import { Info } from "luxon";
 
 definePageMeta({
     name: 'calendarPrintMont',
@@ -34,8 +34,8 @@ const calendarYear = (await loadCalendar()).getYear(year);
     <div v-if="config.calendar?.enabled && calendarYear" class="page d-flex flex-column">
         <h1 class="d-flex justify-content-between">
             <span>
-                <strong><T>calendar.months.{{month}}</T></strong>
-                <small>{{year}}</small>
+                <strong><T>calendar.months.{{ month }}</T></strong>
+                <small>{{ year }}</small>
             </span>
 
             <div class="d-flex flex-column text-end">
@@ -52,8 +52,10 @@ const calendarYear = (await loadCalendar()).getYear(year);
         </h1>
 
         <div class="calendar">
-            <div v-for="dayName in Info.weekdays('long', {locale: config.locale})" :key="dayName">
-                <h3 class="h5 text-muted text-center m-2">{{ dayName }}</h3>
+            <div v-for="dayName in Info.weekdays('long', { locale: config.locale })" :key="dayName">
+                <h3 class="h5 text-muted text-center m-2">
+                    {{ dayName }}
+                </h3>
             </div>
         </div>
         <div class="calendar flex-grow-1">

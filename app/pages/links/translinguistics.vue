@@ -92,7 +92,7 @@ const visibleEntriesByYear = computed(() => {
                 <li class="list-inline-item">
                     <T>links.translinguistics.tags</T><T>quotation.colon</T>
                 </li>
-                <li v-for="tag in tags" class="list-inline-item" :key="tag">
+                <li v-for="tag in tags" :key="tag" class="list-inline-item">
                     <a
                         href="#"
                         :class="['badge', selectedTag === tag ? 'text-bg-primary' : 'text-bg-light border']"
