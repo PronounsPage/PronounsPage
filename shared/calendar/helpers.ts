@@ -1,6 +1,7 @@
 import type { EventAttributes } from 'ics';
 import nepali from 'nepali-calendar-js';
 import { v5 as uuid5 } from 'uuid';
+import sha1 from 'sha1';
 
 import { newDate, sha256, clearLinkedText } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
@@ -194,6 +195,7 @@ export class Event {
         last = last.next();
 
         return {
+            uid: sha1(name + first.toString()) + '@pronouns.page',
             title: name,
             start: [first.year, first.month, first.day],
             end: [last.year, last.month, last.day],
