@@ -182,6 +182,7 @@ links:
     links:
         -
             icon: 'globe-europe'
+            lang: ['en']
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– inspiro por ĉi tiu retejo.'
@@ -192,22 +193,24 @@ links:
             headline: 'Gender reform in Esperanto'
         -
             icon: 'globe-europe'
-            lang: ['eo']
             url: 'https://tersiso.net/'
             headline: 'Terminaro pri Seksa Identeco kaj Seksa Orientiĝo'
             extra: '(atentu: la paĝo preferas uzi la radikon «seks» celante ankaŭ genron)'
         -
             icon: 'globe-europe'
-            lang: ['eo']
             url: 'https://eo.wikipedia.org/wiki/Seksne%C5%ADtrala_homa_triapersona_pronomo'
             headline: 'Seksneŭtrala homa triapersona pronomo'
             extra: '(kiel supre)'
         -
             icon: 'play-circle'
-            lang: ['eo']
             url: 'https://www.youtube.com/watch?v=TCgmsZm7jRc'
             headline: 'Esperanta GLAT-a retejo: Pronomejo.net'
             extra: ' – Amadeo Sendiulo'
+        -
+            icon: 'play-circle'
+            url: 'https://www.youtube.com/@mibabilaspripluramemo-r9o'
+            headline: 'mibabilaspripluramemo'
+            extra: 'YouTube-kanalo pri pluramemo'
 
     academic: {}
     mediaGuests: []
