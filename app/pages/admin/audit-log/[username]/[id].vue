@@ -98,7 +98,7 @@ const categories = computed(() => {
                                 <strong>{{ logEntry.event.split('/')[0] }}</strong>/{{ logEntry.event.split('/')[1] }}
                             </td>
                             <td>
-                                <pre v-if="logEntry.payload">{{ JSON.stringify(logEntry.payload, null, 4) }}</pre>
+                                <pre v-if="logEntry.payload" class="user-select-all">{{ JSON.stringify(logEntry.payload, null, 4) }}</pre>
                             </td>
                         </tr>
                     </tbody>
