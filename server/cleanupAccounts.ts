@@ -124,7 +124,7 @@ async function removeWarned(db: Database) {
             OR (
                 bannedReason IS NOT NULL
                 AND inactiveWarning IS NOT NULL
-                AND inactiveWarning < ${now - twoWeeks}
+                AND inactiveWarning < ${now - month}
             )
             )
     `);
