@@ -18,7 +18,6 @@ console.log(execute ? 'WILL EXECUTE!' : 'Dry run');
 const now = +newDate();
 const month = 30 * 24 * 60 * 60 * 1000;
 const week = 7 * 24 * 60 * 60 * 1000;
-const twoWeeks = 14 * 24 * 60 * 60 * 1000;
 
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
