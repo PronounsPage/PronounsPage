@@ -607,11 +607,11 @@ faq:
             question: 'Kann eg havi fleiri kort undir einum brúkara?'
             answer:
                 - >
-                    Tað er nokk tann mest eftirspurda møguleikan vit hava fingið! 😅 Vit eru heilt sikkurt opin til
-                    hugskoti, tað hevði hjálp systemir ella fólk sum vilja hava ymiskt kort fyri teirra almenna nýstlu
-                    ella fyri tætt vinfólk. Tíanverri krevur hendan møguleikan {#italics}nógvar{/italics} broytingar í kotuna og
-                    eisini testing. Vit fara at prøva at ráðfesta tað høgt, men vit hava eina rúgvu av annað arbeiði, so
-                    vit kunnu ikki siga nakað spesifikt dato.
+                    Tað er nokk tann mest eftirspurda møguleikan vit hava fingið! 😅 Vit eru heilt sikkurt opin fyri
+                    hugskotinum, tað hevði hjálp systemir ella fólk sum vilja hava ymiskt kort fyri teirra almenna nýtslu
+                    ella fyri tætt vinfólk. Tíanverri krevur hendan møguleikan {#italics}nógvar{/italics} broytingar í
+                    kotuna og eisini testing. Vit fara at prøva at ráðfesta tað høgt, men vit hava eina rúgvu av annað
+                    arbeiði, so vit kunnu ikki siga nakað ávíst dato.
         # customise-opinions:
         #     question: 'Can I customise the “legend/opinions” field even more?'
         #     answer:
@@ -940,8 +940,15 @@ user:
 profile:
     description: 'Frágreiðing'
     names: 'Nøvn'
+    namesInfo: >
+        Tú kanst skriva tíni {#bold}nøvn{/bold} ella {#bold}forbókstavir{/bold} við stavingini. Tað er valfrítt at skriva
+        teirra framburð. Hav í huga at tú mást skriva framburðin í IPA (International Phonetic Alphabet) so at tað er í
+        einum standard formatti. Um tað brúkta røddatól ikki gevur rætta framburð, kanst tú prøva at skifta til ein annan
+        ella bara sløkkja fyri røddina um hon er alt ov nógv við síðurnar av
     pronunciation:
         ipa: 'Framburður við IPA (altjóða ljóðstavraðið)'
+        voice:
+            without: '(uttan rødd)'
     pronouns: 'Fornøvn'
     pronounsInfo: >
         Tú kanst skriva eitt {#bold}fornavn{/bold} (t.d. “tey” ella “hon/hennara”) ella eina {#bold}leinku{/bold}
@@ -988,7 +995,7 @@ profile:
         link: '(valfrítt) Leinki til fleiri upplýsingar'
         alt: '(valfrítt) Alternativur tekstur ið lýsir hvussu flaggið sær út (sí omanfyri)'
         altExample: 'Eitt dømi av hvussu alternativið teksturin kann vera orðaður'
-    links: 'Leinkur'
+    links: 'Leinki'
     linksRecommended: 'Vit viðmæla at leinkja til'
     verifiedLinks:
         header: 'Váttaðar leinkur'
@@ -1020,6 +1027,7 @@ profile:
             bold: 'Feitar stavir'
             italics: 'Skákskrift'
             small: 'Lítlir'
+            spoiler: 'Fjalt (spoylari, innihaldsávaring)'
         validation:
             missingIcon: 'Ein ímynd er kravd'
             missingDescription: 'Ein lýsing er kravd'
@@ -1051,7 +1059,7 @@ profile:
         no: 'Nei'
     bannerButton: 'Stovnað eitt kort'
     card:
-        link: 'Kort mynd'
+        link: 'Mynd av kortinum'
         generate: 'Generate'
         generating: 'Generatión í gongd… Tað kann taka nakrar minuttir.'
     empty: 'Hesin persónurin hevur ikki stovnað nøkur kort enn.'
@@ -1150,8 +1158,8 @@ profile:
         header: 'Kalendari'
         info:
             - >
-                Í hettar økið kanst tú stovnað tín egna kalendara, sum verður vístur á tínum kortið og kann koyrast í tín
-                kalendara app.
+                Í hesum økinum kanst tú stovnað tín egna kalendara sum verður vístur á tínum kortið og sum kann setast
+                inn í tín kalendara app.
             - >
                 Vel frá listanum av alment hátíðarhildnar hendingar úr kvir-kalendaranum, ella legg tínar egnu persónligu
                 kvir-hendingar: so sum ársdagin tú komst út, byrjaði HRT, broytti navn, o.s.fv.
@@ -1483,9 +1491,9 @@ mode:
     light: 'Ljóst tema'
     automatic: 'Sjálvvirkandi'
     dark: 'Myrkt tema'
-    accessibility: 'Atkomuligheitsinnstillingar'
+    accessibility: 'Atkomuligheitstillingar'
     reducedColours: 'Kámari litir'
-    reducedItems: 'Minkað tal av vístum lutum'
+    reducedItems: 'Minkað mongd av vístum lutum'
 
 ban:
     reason: 'Grundgeving fyri bann'
@@ -1532,6 +1540,10 @@ translationMode:
         hvar tú kanst broyta týðingina og samanbera hana við enska tekstin.
         Minst til at trýsta á “Send inn broytingar”.
     logIn: 'Tú mást rita inn fyri at tillaga týðingar'
+    translate: 'Umset {$key}'
+    base: 'Upprunnatekstur'
+    translation: 'Umseting'
+    preview: 'Forsýning'
     changes: 'Broytingar'
     commit: 'Send inn broytingar'
     revert: 'Bakað broytingar aftur'
