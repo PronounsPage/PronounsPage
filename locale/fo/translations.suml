@@ -959,6 +959,8 @@ profile:
     wordsColumnHeader: 'Teigshøvd'
     birthday: 'Ár'
     birthdayInfo: 'Vit útgeva ikki tín føðingardag, bara tann útroknaða aldurin.'
+    embed:
+        header: 'Innfeld koda'
     timezone:
         header: 'Tíðarsona'
         placeholder: 'Vel tína tíðarsonu'
