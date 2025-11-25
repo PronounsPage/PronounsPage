@@ -353,15 +353,14 @@ faq:
                     og noyðast heldur ikki at brúka nevtral fornøvn, o.s.v..
                     Tað handlar um at vera leys frá kynsrollur, ikki um at skapað nýggjar.
         why-respect:
-            question: 'Hví skal eg hava virðing fyri nøkur {#italics}løgin{/italics} fornøvn?'
+            question: 'Hví skal eg hava virðing fyri nøkrum {#italics}løgnum{/italics} fornøvnum?'
             answer:
                 - >
-                    Tí at umrøða fólk, soleiðis tey vilja verða umrødd er grundarlagið
-                    undir okkara sosialu viðurskiftum. Tú hevði jú ikki kallað Mariu “Rebekka”.
-                    Har eru eisini fólk sum hvørki vilja vera kallað “{#link to=|/hann|}hann{/link}” ella “{#link to=|/hon|}hon{/link}”.
-                    Um tú ikki góðtekur tað, setur tað bara {#italics}teg{/italics} í ringt ljós.
-                - >
-                    Tað er bara at venja seg við “løgin fornøvn”.
+                    Tí at umrøða fólk, soleiðis tey vilja verða umrødd er grundarlagið undir okkara sosialu viðurskiftum.
+                    Tú hevði jú ikki kallað Mariu “Rebekka”. Har eru eisini fólk sum hvørki vilja vera kallað “{#link
+                    to=|/hann|}hann{/link}” ella “{#link to=|/hon|}hon{/link}”. Um tú ikki góðtekur tað, setur tað bara
+                    {#italics}teg{/italics} í ringt ljós.
+                - 'Tað er bara at venja seg við “løgnum fornøvnum”.'
         made-up:
             question: 'Hesi fornøvnini eru uppspunnin!'
             answer:
@@ -594,15 +593,14 @@ faq:
                     alt eftir hvat tú koyrir í títt kort (so sum leinkur til tínar vangar),
                     so kann tað verða nemt fyri fólk sum koma á títt kort at eyðmerkja hvør tú ert.
         verified-links:
-            question: 'Hvussu kann eg fáa leinkurnar á mínum korti váttaðar?'
+            question: 'Hvussu kann eg fáa leinkini á mínum korti váttaðar?'
             answer:
                 - >
-                    Í tínum {#link to=|/brúkari|}brúkara stillingar{/link} kanst tú sambinda og ósambinda fleiri triða-part brúkarar,
-                    sum loyvir tær at brúka teir til innriting.
-                    Um tú so eisini vilt útgeva leinkið til tín triða-part vanga á tínum korti,
-                    so verður tað leinki markera við eitt íkon av einum skjøldri ({#icon name=shield-check/}).
-                    Tað fer eisini at hava eitt {#code}rel="me"{/code} merki,
-                    so at tænastur so sum Mastodon kunnu vátta tað hinvegin runt eisini.
+                    Í tínum {#link to=|/brúkari|}brúkara stillingar{/link} kanst tú sambinda og ósambinda fleiri
+                    triða-part brúkarar, sum loyvir tær at brúka teir til innriting. Um tú so eisini vilt útgeva leinkið
+                    til tín triða-part vanga á tínum korti, so verður tað leinkið markera við eitt íkon av einum skjøldri
+                    ({#icon name=shield-check/}). Tað fer eisini at hava eitt {#code}rel="me"{/code} merki, so at
+                    tænastur so sum Mastodon kunnu vátta tað hinvegin eisini.
         mutiple-cards:
             question: 'Kann eg havi fleiri kort undir einum brúkara?'
             answer:
@@ -959,6 +957,8 @@ profile:
     wordsColumnHeader: 'Teigshøvd'
     birthday: 'Ár'
     birthdayInfo: 'Vit útgeva ikki tín føðingardag, bara tann útroknaða aldurin.'
+    embed:
+        header: 'Innfeld koda'
     timezone:
         header: 'Tíðarsona'
         placeholder: 'Vel tína tíðarsonu'
