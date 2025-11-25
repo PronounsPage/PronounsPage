@@ -398,10 +398,6 @@ user:
         instancePlaceholder: 'Instansia'
         domainPlaceholder: 'Dominio'
         deprecated: 'Despresyado'
-        depreciationNotice: >
-            Este no es un mantenedor de autentifikasyon kreivle.
-            {#link to=$link}Ve este atadijo para mas detalyos{/link}.
-            Rekomendamos fuertemente ke te asegures de tener un metodo diferente de koneksyon desponible.
     code:
         action: 'Balidar'
         invalid: 'Kodiche enfirmo.'

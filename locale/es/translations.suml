@@ -560,10 +560,6 @@ user:
         instancePlaceholder: 'Instancia'
         domainPlaceholder: 'Dominio'
         deprecated: 'Desacreditado'
-        depreciationNotice: >
-            Este no es un proveedor de autenticación confiable.
-            {#link to=$link}Revisa este enlace para más detalles{/link}.
-            Recomendamos ampliamente que te asegures de tener un método distinto de inicio de sesión disponible.
         broken: 'Roto 😢'
         brokenNotice: >
             Estamos experimentando problemas técnicos con el método de autenticación... Si no te funciona, por favor

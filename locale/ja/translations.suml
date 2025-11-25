@@ -460,10 +460,6 @@ user:
         instancePlaceholder: 'サーバー'
         domainPlaceholder: 'ドメイン'
         deprecated: '非推奨'
-        depreciationNotice: >
-            この認証の方法は頼もしくないです。
-            {#link to=$link}クリクして情報を表示します{/link}.
-            他の方法でログインすることをおすすめします。
     code:
         action: '確認'
         invalid: '無効なコード'

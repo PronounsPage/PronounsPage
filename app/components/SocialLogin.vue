@@ -43,7 +43,7 @@
         v-else-if="options.deprecated"
         :href="link"
         class="btn btn-outline-secondary btn-sm"
-        @click.prevent="depreciationNotice(options.deprecated)"
+        @click.prevent="deprecationNotice(options.deprecated)"
     >
         <Icon :v="options.icon || provider" set="b" />
         {{ options.name }}
@@ -106,8 +106,11 @@ export default {
             this.formShown = true;
             this.$nextTick(() => this.$refs.instance.focus());
         },
-        async depreciationNotice(link) {
-            await this.dialogue.confirm(this.$t('user.login.depreciationNotice', { link }), 'warning');
+        async deprecationNotice(link) {
+            await this.dialogue.alert(
+                this.$t('user.login.deprecationNotice') + ` <a href="${link}" target="_blank" rel="noopener"><span class="fal fa-link" aria-label="Link"></span></a>`,
+                'warning'
+            );
             window.location.href = this.link;
         },
         async brokenNotice() {

@@ -565,10 +565,6 @@ user:
         passwordless: 'Trang web này không lưu trữ bất kì mật khẩu nào. {#link to=|https://avris.it/blog/passwords-are-passé|}Tìm hiểu thêm tại đây - bài viết bằng tiếng Anh.{/link}'
         domainPlaceholder: 'Tên miền'
         deprecated: 'Đã xóa bỏ'
-        depreciationNotice: >
-            Đây không phải là nhà cung cấp xác thực đáng tin cậy.
-            {#link to=$link}Hãy đọc ở đây để biết thêm chi tiết{/link}.
-            Chúng tôi khuyên bạn dùng một phương thức đăng nhập khác.
         broken: 'Lỗi đăng nhập 😢'
         brokenNotice: >
             Chúng tôi đang gặp phải một số vấn đề kỹ thuật với phương thức đăng nhập này. Nếu bạn không đăng nhập được,

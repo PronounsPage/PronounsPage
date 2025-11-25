@@ -699,10 +699,6 @@ user:
         instancePlaceholder: 'Instanță'
         domainPlaceholder: 'Domeniu'
         deprecated: 'Nesigur'
-        depreciationNotice: >
-            Acesta nu-i un furnizor de autentificare sigur.
-            {#link to=$link}Verifică acest link pentru mai multe detalii{/link}.
-            Îți recomandăm să fii sigurix că ai și o altă metodă de logare.
     code:
         action: 'Validează'
         invalid: 'Codul nu este valid.'

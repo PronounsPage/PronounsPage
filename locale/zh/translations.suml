@@ -409,10 +409,6 @@ user:
         instancePlaceholder: '伺服器'
         domainPlaceholder: '域名'
         deprecated: '已過時的登入方法'
-        depreciationNotice: >
-            這不是一個可靠的登入方式。
-            {#link to=$link}點擊此連結以獲得詳細資訊{/link}。
-            我們建議您確保有其它可用的登入方式。
     code:
         action: '確認'
         invalid: '代碼不正確'

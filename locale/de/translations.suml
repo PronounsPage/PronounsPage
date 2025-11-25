@@ -769,10 +769,6 @@ user:
         instancePlaceholder: 'Instanz'
         domainPlaceholder: 'Domain'
         deprecated: 'Abgeraten'
-        depreciationNotice: >
-            Dieser Authentifizierungsanbieter ist nicht zuverlässig.
-            {#link to=$link}Mehr Infos findest du unter folgendem Link{/link}.
-            Wir empfehlen dringend eine andere Authentifizierungsmethode zu aktivieren.
         broken: 'Defekt 😢'
         brokenNotice: >
             Zur Zeit haben wir technische Probleme bei dieser Authentifizierungsmethode…

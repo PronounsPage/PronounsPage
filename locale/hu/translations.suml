@@ -516,10 +516,6 @@ user:
         instancePlaceholder: 'Példa'
         domainPlaceholder: 'Domain'
         deprecated: 'Elavult'
-        depreciationNotice: >
-            Ez nem egy megbízható hitelesítési szolgáltató.
-            {#link to=$link}További részletekért tekintse meg ezt a linket{/link}.
-            Javasoljuk, hogy győződjön meg arról, hogy van-e elérhető másik bejelentkezési mód.
         broken: 'Elromlott 😢'
         brokenNotice: >
             Technikai problémáink vannak a hitelesítési módszerrel… Ha nem működik, kérjük, jelentkezzen be e-mail

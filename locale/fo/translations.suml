@@ -831,10 +831,6 @@ user:
         instancePlaceholder: 'Instansa'
         domainPlaceholder: 'Økisnavn'
         deprecated: 'Avtikið'
-        depreciationNotice: >
-            Hettar er ikki ein álítandi samgildistænastuveitara.
-            {#link to=$link}Hygg her fyri meira upplýsing{/link}.
-            Vit viðmæla staðiliga til at syrgja fyri, at tú hevur ein annan samgildistænastuveitara.
         broken: 'Brotið 😢'
         brokenNotice: >
             Vit hava tekniskar trupulleikar við samgildisháttin…

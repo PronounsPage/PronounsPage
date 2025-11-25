@@ -795,11 +795,6 @@ user:
         instancePlaceholder: 'Instans'
         domainPlaceholder: 'Domene'
         deprecated: 'Avviklet '
-        depreciationNotice: >
-            Dette er ikke en pålitelig autentiserings måte.
-            {#link to=$link}Sjekk ut denne lenka for flere detaljer{/link}.
-            Vi vil sterkt anbefale at du har en annen form
-            for å logge inn tilgjengelig.
         broken: 'Fungerer ikke 😢'
         brokenNotice: >
             Vi har tekniske problem med autentiseringsmetoden…

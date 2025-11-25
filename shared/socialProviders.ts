@@ -45,6 +45,7 @@ export const socialProviders: Record<string, SocialProvider> = {
         redirectViaHome: true,
         avatars: true,
         // broken: true,
+        deprecated: 'https://en.pronouns.page/blog/apple-login-deprecated',
     },
     twitter: {
         name: 'Twitter',

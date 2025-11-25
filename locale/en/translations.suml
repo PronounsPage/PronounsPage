@@ -832,10 +832,10 @@ user:
         instancePlaceholder: 'Instance'
         domainPlaceholder: 'Domain'
         deprecated: 'Deprecated'
-        depreciationNotice: >
-            This is not a reliable authentication provider.
-            {#link to=$link}Check out this link for more details{/link}.
-            We highly recommend making sure that you have a different login method available.
+        deprecationNotice: >
+            We do not support this authentication provider anymore and might remove it in the future.
+            Make sure that you have a different login method available.
+            Check out this link for more details:
         broken: 'Broken 😢'
         brokenNotice: >
             We're having technical problems with the authentication method…

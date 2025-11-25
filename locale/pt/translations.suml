@@ -518,10 +518,6 @@ user:
         instancePlaceholder: 'Instância'
         domainPlaceholder: 'Domain'
         deprecated: 'Método obsoleto'
-        depreciationNotice: >
-            Este não é um provedor de autenticação confiável.
-            {#link to=$link}Clique neste link para mais detalhes{/link}.
-            Nós recomendamos fortemente que você também tenha um método secundário para fazer login.
         broken: 'Corrompido 😢'
         brokenNotice: >
             Estamos tendo problemas técnicos com o método de autenticação… Por favor, faça login com e-mail ou outro

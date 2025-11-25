@@ -756,10 +756,6 @@ user:
 
         domainPlaceholder: 'Dominio'
         deprecated: 'Obsoleto'
-        depreciationNotice: >
-            Questo non è un provider di autenticazione affidabile.
-            {#link to=$link}Dai un’occhiata a questo link per i dettagli{/link}.
-            È raccomandato  che tu abbia anche un metodo diverso di login.
         broken: 'Rotto 😢'
         brokenNotice: >
             Stiamo riscontrando problemi tecnici con il metodo di autenticazione... Se non funziona per te, accedi

@@ -689,10 +689,6 @@ user:
         instancePlaceholder: 'Örnek'
         domainPlaceholder: 'Alan adı'
         deprecated: 'Kullanımdan kaldırıldı'
-        depreciationNotice: >
-            Bu, güvenli bir kimlik doğrulama sağlayıcısı değil.
-            {#link to=$link}Daha fazla ayrıntı için bu bağlantıya göz atın{/link}.
-            Farklı bir oturum açma yöntemi kullanmanızı önemle tavsiye ederiz.
         broken: 'Arızalı 😢'
         brokenNotice: >
             Kimlik doğrulama sağlayıcısı ile teknik problemler yaşıyoruz...

@@ -506,10 +506,6 @@ user:
         instancePlaceholder: 'Instans'
         domainPlaceholder: 'Domän'
         deprecated: 'Ur bruk'
-        depreciationNotice: >
-            Detta är inte en pålitlig autentiseringsleverantör.
-            {#link to=$link}Klicka på denna länk för fler detaljer{/link}.
-            Vi rekommenderar starkt att du har en annan inloggningsmetod tillgänglig.
     code:
         action: 'Bekräfta'
         invalid: 'Ogiltig kod.'

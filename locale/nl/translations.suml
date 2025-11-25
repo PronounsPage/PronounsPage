@@ -439,10 +439,6 @@ user:
         instancePlaceholder: 'Instantie'
         domainPlaceholder: 'Domein'
         deprecated: 'Verouderd'
-        depreciationNotice: >
-            Dit is een onbetrouwbaar authenticatiesysteem.
-            {#link to=$link}Klik op deze link voor meer informatie.{/link}.
-            We raden je sterk aan om een andere login methode te kiezen.
     code:
         action: 'Valideer'
         invalid: 'Ongeldige code.'

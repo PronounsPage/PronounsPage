@@ -461,10 +461,6 @@ user:
         instancePlaceholder: 'Instance'
         domainPlaceholder: 'Domaine'
         deprecated: 'Obsolète'
-        depreciationNotice: >
-            Cette source d'authentification n'est pas fiable.
-            {#link to=$link}Plus d'info{/link}.
-            Nous vous suggérons fortement de vérifier si vous avez une seconde méthode d'authentification.
     code:
         action: 'Valider'
         invalid: 'Code invalide.'

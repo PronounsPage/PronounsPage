@@ -530,9 +530,6 @@ user:
         broken: 'Aj ve, kara! Rompite 😢'
         instancePlaceholder: 'Apero'
         oauthError: 'Dum aŭtentigado okazis eraro… Bonvolu reprovi aŭ uzi alian metodon de aŭtentigo.'
-        depreciationNotice: >
-            Ĉi tio ne estas fidinda provizanto de aŭtentigo. {#link to=$link}Alklaku ĉi
-            tien por legi pli{/link}. Ni tre rekomendas certigi, ke vi povas uzi alian metodon de aŭtentigo.
         brokenNotice: >
             Ni havas teknikajn problemojn pri la metodo de aŭtentigo… Se ĝi ne funkcias por vi, bonvolu ensaluti per via
             retpoŝtadreso (aŭ alia metodo).

@@ -486,10 +486,6 @@ user:
         instancePlaceholder: 'Eksemplar'
         domainPlaceholder: 'Domeen'
         deprecated: 'Mittesoovitatav'
-        depreciationNotice: >
-            See ei ole töökindel autentimisteenuse pakkuja.
-            {#link to=$link}Loe siit lisaks{/link}.
-            Soovitame tungivalt mõne teise sisselogimismeetodi lisamist.
     code:
         action: 'Valideeri'
         invalid: 'Sobimatu kood.'

@@ -1476,6 +1476,11 @@ user:
             Ten dostawca uwierzytelniania nie jest godny zaufania.
             {#link to=$link}Więcej szczegółów pod tym linkiem{/link}.
             Mocno polecamy włączenie innej metody uwierzytelniania.
+
+        deprecationNotice: >
+            Nie wspieramy już tego dostawcy uwierzytelniania, w przyszłości może zostać usunięty.
+            Upewnij się, że masz inną metodę logowania ustawioną na swoim koncie.
+            Więcej informacji znajdziesz pod tym linkiem:
         broken: 'Popsute 😢'
         brokenNotice: >
             Mamy problemy techniczne z tym sposobem uwierzytelniania… Jeśli w Twoim przypadku ona nie działa, spróbuj

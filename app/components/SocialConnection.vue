@@ -11,7 +11,7 @@
                 v-if="providerOptions.deprecated"
                 type="button"
                 class="badge badge-sm text-bg-light border border-warning"
-                @click="depreciationNotice(providerOptions.deprecated)"
+                @click="deprecationNotice(providerOptions.deprecated)"
             >
                 <Icon v="exclamation-triangle" />
                 <T>user.login.deprecated</T>
@@ -123,8 +123,11 @@ export default {
                 this.disconnecting = false;
             }
         },
-        async depreciationNotice(link) {
-            await this.dialogue.alert(this.$t('user.login.depreciationNotice', { link }), 'warning');
+        async deprecationNotice(link) {
+            await this.dialogue.alert(
+                this.$t('user.login.deprecationNotice') + ` <a href="${link}" target="_blank" rel="noopener"><span class="fal fa-link" aria-label="Link"></span></a>`,
+                'warning'
+            );
         },
         async brokenNotice() {
             await this.dialogue.alert(this.$t('user.login.brokenNotice'), 'warning');
