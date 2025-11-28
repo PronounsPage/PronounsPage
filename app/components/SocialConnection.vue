@@ -125,8 +125,8 @@ export default {
         },
         async deprecationNotice(link) {
             await this.dialogue.alert(
-                this.$t('user.login.deprecationNotice') + ` <a href="${link}" target="_blank" rel="noopener"><span class="fal fa-link" aria-label="Link"></span></a>`,
-                'warning'
+                `${this.$t('user.login.deprecationNotice')} <a href="${link}" target="_blank" rel="noopener"><span class="fal fa-link" aria-label="Link"></span></a>`,
+                'warning',
             );
         },
         async brokenNotice() {
