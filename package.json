@@ -104,7 +104,7 @@
         "eslint-plugin-jsonc": "^2.20.1",
         "eslint-plugin-yml": "^1.18.0",
         "execa": "^9.5.2",
-        "express": "^4.17.1",
+        "express": "^4.22.1",
         "express-session": "^1.17.1",
         "h3-express": "https://github.com/pixunil/h3-express#built",
         "html-validate": "^10.0.0",
