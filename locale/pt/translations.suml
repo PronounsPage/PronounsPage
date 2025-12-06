@@ -482,6 +482,9 @@ translationMode:
     changes: 'Alterações '
     header: 'Modo de Tradução'
     logIn: 'Você precisa fazer login para propor traduções'
+    translate: 'Traduzir {$key}'
+    base: 'Texto original'
+    translation: 'Tradução'
     commit: 'Enviar mudanças'
     revert: 'Reverter mudanças'
     pause: 'Pausar Modo de Tradução'
@@ -756,7 +759,7 @@ profile:
         description: 'Só você pode ver esta seção'
     language:
         header: 'Idioma'
-        description: 'O cartão de @{$username} também está disponível nas seguintes línguas'
+        description: 'O cartão de @{$username} também está disponível nas seguintes linguagens'
     sensitive:
         header: 'Aviso de conteúdo'
         info: >
@@ -824,8 +827,8 @@ profile:
             name: 'Nome do evento (por exemplo: “início de TH”)'
         publicEvents:
             header: 'Eventos do Calendário Queer'
-    creation: 'Cartão criado'
-    lastUpdate: 'Última atualização do cartão'
+    creation: 'Cartão criado em'
+    lastUpdate: 'Última vez atualizado em'
     visibility:
         header: 'Visibilidade'
         options:
@@ -844,6 +847,8 @@ profile:
             Seu nome de usuárie, avatar e pronomes permanecerão públicos independentemente das configurações de
             visibilidade.
         accessDenied: 'Este cartão só é visível para os usuáries registades.'
+    embed:
+        header: 'Código incorporado'
     pronunciation:
         ipa: 'Pronúncia usando IPA'
         voice:
@@ -1258,7 +1263,7 @@ calendar:
     events:
         pride_month: 'Mês do Orgulho'
         trans_month: 'Mês da Consciência Trans'
-        zaimki_birthday: 'Aniversário do pronouns.page'
+        zaimki_birthday: 'Aniversário de Pronouns.page'
         agender_day: 'Dia do Orgulho Agênero'
         asexuality_day: 'Dia Internacional da Assexualidade'
         bisexuality_day: 'Dia de Comemorar a Bissexualidade'
