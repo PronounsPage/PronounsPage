@@ -527,6 +527,9 @@ user:
         passwordless: >
             La retejo konservas neniujn pasvortojn. {#link to=|https://avris.it/blog/passwords-are-passé|}Pli da informoj.{/link}
         deprecated: 'Evitinda'
+        deprecationNotice: >
+            Ni ne plu subtenas ĉi tiun aŭtentigan metodon kaj eblas, ke ni poste forigos ĝin. Certiĝu, ke vi havas alian
+            ensalutmetodon. Eksciu pli per ĉi tiu ligilo:
         broken: 'Aj ve, kara! Rompite 😢'
         instancePlaceholder: 'Apero'
         oauthError: 'Dum aŭtentigado okazis eraro… Bonvolu reprovi aŭ uzi alian metodon de aŭtentigo.'
@@ -941,7 +944,7 @@ english:
             {#bold}Recently people started using “ge-” for singular words, making them gender neutral. For example “gepatro” means a parent of any gender.{/bold} Despite “amiko” (friend) being considered gender neutral, it is advisable to use “gekoramiko” for a romantic partner as “koramiko” may still be understood as “boyfriend”.
         - |
             “{#bold}-iĉ-{/bold}” is a non-standard but recently popular masculine suffix that works like “-in-”. In an ideal word, “patriĉo” would mean “father” and “patro” could mean “parent”, however, users of “-iĉ-” know that they would be misunderstood if they started using words like “patro” as neutral today.
-            The intention behind “-iĉ-” is to prevent masculine from being default in the language. When “man” is “viriĉo”, “virino” doesn’t sounds like just an addition to man. Some, inclduing Pronomejo.net go further and avoid the words “viro” and “virino” altogether using “uliĉo” and “ulino” instead (although these do not determine maturity). The suffix “-iĉ-” is not only for people, “bull” can be “boviĉo” instead of “virbovo”.
+            The intention behind “-iĉ-” is to prevent masculine from being default in the language. When “man” is “viriĉo”, “virino” doesn’t sounds like just an addition to man. Some, including Pronomejo.net go further and avoid the words “viro” and “virino” altogether using “uliĉo” and “ulino” instead (although these do not determine maturity). The suffix “-iĉ-” is not only for people, “bull” can be “boviĉo” instead of “virbovo”.
             “-iĉ-” is not random, it is based on the diminutive masculine suffix “-ĉj-” in analogy to “-in-” sharing the letter “n” with “-nj-”.
         - |
             “{#bold}-ip-”{/bold} is a non-standard {#bold}non-binary suffix{/bold}. It is used the same way as “-in-” and “-iĉ-” but for people who don’t identify either as a man or a woman. So “patripo” is a non-binary parent and “amikipo” is a non-binary friend. Mind that it is NOT a gender neutral suffix.
