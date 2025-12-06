@@ -769,6 +769,11 @@ user:
         instancePlaceholder: 'Instanz'
         domainPlaceholder: 'Domain'
         deprecated: 'Abgeraten'
+        deprecationNotice: >
+            Wir unterstützen diese Authentifizierungsmethode nicht mehr und werden sie möglicherweise
+            zu einem späteren Zeitpunkt entfernen.
+            Stelle sicher, dass du eine andere Authentifizierungsmethode eingestellt hast.
+            Für weitere Details folge diesem Link:
         broken: 'Defekt 😢'
         brokenNotice: >
             Zur Zeit haben wir technische Probleme bei dieser Authentifizierungsmethode…
