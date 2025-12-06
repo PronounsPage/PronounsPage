@@ -831,6 +831,9 @@ user:
         instancePlaceholder: 'Instansa'
         domainPlaceholder: 'Økisnavn'
         deprecated: 'Avtikið'
+        deprecationNotice: >
+            Vit stuðla ikki hendan samgildisháttin meira og fjerna hana møguliga í framtíðini. Tryggja tær at tú hevur
+            ein annan innritingarhátt kláran. Sí hettar leinkið fyri meira upplýsingar:
         broken: 'Brotið 😢'
         brokenNotice: >
             Vit hava tekniskar trupulleikar við samgildisháttin…
