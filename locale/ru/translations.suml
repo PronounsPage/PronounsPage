@@ -103,6 +103,8 @@ pronouns:
     others: 'Другие формы'
     othersRaw: 'другие'
     or: 'или'
+    hidden:
+        expand: 'показать ещё'
     grammarTable: 'Грамматика'
 
 pronunciation:

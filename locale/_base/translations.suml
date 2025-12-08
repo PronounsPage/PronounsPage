@@ -123,6 +123,8 @@ pronouns:
     others: 'Other forms'
     othersRaw: 'other'
     or: 'or'
+    hidden:
+        expand: 'show more pronouns'
     grammarTable: 'Table'
 
 pronunciation:

@@ -14,6 +14,8 @@ const pronounLibrary = await loadPronounLibrary(config);
 
 const glue = ` ${translator.translate('pronouns.or')} `;
 
+const showHidden = ref(false);
+
 const visiblePronouns = computed(() => {
     return props.pronouns
         .map((pronoun) => {
@@ -25,7 +27,7 @@ const visiblePronouns = computed(() => {
                         short: usage.short.options.join(usage.short.glue),
                     };
                 }
-            } else if (!pronoun.hidden) {
+            } else if (!pronoun.hidden || showHidden.value) {
                 return {
                     path: pronoun.canonicalName,
                     short: pronoun.name(glue),
@@ -36,6 +38,10 @@ const visiblePronouns = computed(() => {
             }
         })
         .filter((entry) => entry !== undefined);
+});
+
+const hiddenCount = computed(() => {
+    return props.pronouns.filter((pronoun) => typeof pronoun !== 'string' && pronoun.hidden).length;
 });
 </script>
 
@@ -52,4 +58,13 @@ const visiblePronouns = computed(() => {
             <NormativeBadge v-if="pronoun.normative" />
         </li>
     </ul>
+    <button
+        v-if="hiddenCount > 0 && !showHidden"
+        type="button"
+        class="btn btn-link d-block btn-sm text-start mt-1 ps-0 py-0 text-wrap"
+        @click="showHidden = true"
+    >
+        <Icon v="plus-circle" />
+        <T>pronouns.hidden.expand</T>
+    </button>
 </template>
