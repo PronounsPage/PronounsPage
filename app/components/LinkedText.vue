@@ -3,12 +3,12 @@ import { h, mergeProps } from 'vue';
 import type { VNode } from 'vue';
 
 import useConfig from '../composables/useConfig.ts';
-import useSpelling from '../composables/useSpelling.ts';
 
 import Icon from './Icon.vue';
 
 import { NuxtLink } from '#components';
 import { escapeHtml } from '#shared/helpers.ts';
+import { useSpellingStore } from '~/store/spelling.ts';
 
 const props = defineProps<{
     text: string | undefined;
@@ -17,7 +17,8 @@ const props = defineProps<{
 }>();
 
 const config = useConfig();
-const { handleSpelling, wrapperClass } = useSpelling();
+const { handleSpelling } = useSpellingStore();
+const { wrapperClass } = storeToRefs(useSpellingStore());
 
 const attrs = useAttrs();
 

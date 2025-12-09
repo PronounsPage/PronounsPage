@@ -1,11 +1,7 @@
-import { useCookie } from 'nuxt/app';
-import type { NuxtApp } from 'nuxt/app';
-
-import useConfig from './useConfig.ts';
-
+import { useCookie } from '#app';
+import type { NuxtApp } from '#app';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { escapeHtml } from '#shared/helpers.ts';
-import { useMainStore } from '~/store/index.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 declare global {
@@ -58,6 +54,10 @@ const spellings: Partial<Record<LocaleCode, Record<string, (app: NuxtApp) => Pro
             ]);
             return {
                 apply: (text) => {
+                    if (!import.meta.client) {
+                        return text;
+                    }
+
                     return text.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
                         if (htmlTag) {
                             return htmlTag;
@@ -90,28 +90,26 @@ const spellings: Partial<Record<LocaleCode, Record<string, (app: NuxtApp) => Pro
     },
 };
 
-export default () => {
+export const useSpellingStore = defineStore('spelling', () => {
     const app = useNuxtApp();
     const config = useConfig();
-    const store = useMainStore();
-    const spellingCookie = useCookie('spelling', longtimeCookieSetting);
 
-    const setSpelling = (spelling: string): void => {
-        store.setSpelling(spelling);
-        spellingCookie.value = store.spelling;
-    };
+    const spellingCode = useCookie('spelling', longtimeCookieSetting);
+    const spelling = shallowRef<Spelling | undefined>();
 
-    const spelling = ref<Spelling | undefined>();
-
-    watchEffect(async () => {
-        if (!store.spelling || !spellings[config.locale]?.[store.spelling]) {
+    const loadSpelling = async () => {
+        if (!spellingCode.value || !spellings[config.locale]?.[spellingCode.value]) {
             spelling.value = undefined;
             return;
         }
-        spelling.value = await spellings[config.locale]![store.spelling](app);
-    });
+        spelling.value = await spellings[config.locale]![spellingCode.value](app);
+    };
+
+    watch(spellingCode, loadSpelling);
 
     return {
+        spellingCode,
+        loadSpelling,
         handleSpelling: (text: string): string => {
             if (!spelling.value) {
                 return text;
@@ -128,7 +126,7 @@ export default () => {
                     return escapeHtml(name);
                 }
 
-                if (store.spelling === 'sitelen') {
+                if (spellingCode.value === 'sitelen') {
                     return `jan <span class="cartouche">${escapeHtml(m[2])}</span>`;
                 }
 
@@ -137,6 +135,5 @@ export default () => {
 
             return escapeHtml(name);
         },
-        setSpelling,
     };
-};
+});

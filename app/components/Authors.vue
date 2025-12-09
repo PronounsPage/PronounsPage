@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useFetch } from 'nuxt/app';
 
-import useSpelling from '~/composables/useSpelling.ts';
+import { useSpellingStore } from '~/store/spelling.ts';
 import type { ContactAuthor } from '~~/locale/config.ts';
 
 defineProps<{
     bigteam?: boolean;
 }>();
 
-const { convertName } = useSpelling();
+const { convertName } = useSpellingStore();
 const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer', { lazy: true });
 </script>
 
