@@ -9,68 +9,25 @@ interface Ad {
     chance?: number;
 }
 
-const SHOP_LINK = 'https://shop.pronouns.page';
-const SHOP_DESC = 'Pronouns Page merch is here! Get yours at shop.pronouns.page or Etsy!';
-// const WORKSHOPS_PL_LINK = 'https://zaimki.pl/szkolenia';
-// const WORKSHOPS_PL_DESC = 'Oferujemy szkolenia i warsztaty dla firm i organizacji';
-// const WORKSHOPS_EN_LINK = 'https://en.pronouns.page/workshops';
-// const WORKSHOPS_EN_DESC = 'We offer training and workshops for companies and organisations.';
-
 export const adsInternal: Ad[] = [
     {
-        enabled: false,
+        enabled: true,
         locale: 'en',
-        image: 'shop-vt.png',
-        placeholders: ['aside-left-middle'],
-        link: SHOP_LINK,
+        image: 'bobi-adulting-hoodie-vt.png',
+        placeholders: ['aside-left', 'aside-right'],
+        link: 'https://bobi.wtf/clothing/169-3821-adulting-hoodie.html#/2-size-s/20-color-black',
         display: 'd-none d-md-block',
-        alt: SHOP_DESC,
+        alt: 'Six seven! Because adulting be like: NOPE! BOBI! Click before adulthood finds you again!',
     },
     {
-        enabled: false,
+        enabled: true,
         locale: 'en',
-        image: 'shop-hz.png',
-        placeholders: ['aside-right-top'],
-        link: SHOP_LINK,
-        display: 'd-block d-lg-none',
-        alt: SHOP_DESC,
+        image: 'bobi-adulting-tote-vt.png',
+        placeholders: ['aside-left', 'aside-right'],
+        link: 'https://bobi.wtf/accessories/171-3883-adulting-eco-tote-bag.html#/20-color-black',
+        display: 'd-none d-md-block',
+        alt: 'Six seven! Because adulting be like: NOPE! BOBI! Click before adulthood finds you again!',
     },
-    // {
-    //     enabled: true,
-    //     locale: 'pl',
-    //     image: 'workshops-pl.png',
-    //     placeholders: ['content-0'],
-    //     link: WORKSHOPS_PL_LINK,
-    //     display: 'd-none d-md-block',
-    //     alt: WORKSHOPS_PL_DESC,
-    // },
-    // {
-    //     enabled: true,
-    //     locale: 'pl',
-    //     image: 'workshops-pl-mobile.png',
-    //     placeholders: ['content-mobile-0'],
-    //     link: WORKSHOPS_PL_LINK,
-    //     display: 'd-block d-md-none',
-    //     alt: WORKSHOPS_PL_DESC,
-    // },
-    // {
-    //     enabled: false,
-    //     locale: 'en',
-    //     image: 'workshops-en.png',
-    //     placeholders: ['content-0'],
-    //     link: WORKSHOPS_EN_LINK,
-    //     display: 'd-none d-md-block',
-    //     alt: WORKSHOPS_EN_DESC,
-    // },
-    // {
-    //     enabled: false,
-    //     locale: 'en',
-    //     image: 'workshops-en-mobile.png',
-    //     placeholders: ['content-mobile-0'],
-    //     link: WORKSHOPS_EN_LINK,
-    //     display: 'd-block d-md-none',
-    //     alt: WORKSHOPS_EN_DESC,
-    // },
 ];
 
 export default (locale: string): Record<string, (Ad & { chance: number })[]> => {
@@ -85,7 +42,7 @@ export default (locale: string): Record<string, (Ad & { chance: number })[]> => 
             if (!Object.hasOwn(adsInternalPerPlaceholder, placeholder)) {
                 adsInternalPerPlaceholder[placeholder] = [];
             }
-            adsInternalPerPlaceholder[placeholder].push({ chance: 0.25, ...ad });
+            adsInternalPerPlaceholder[placeholder].push({ chance: 0.1, ...ad });
         }
     }
 
