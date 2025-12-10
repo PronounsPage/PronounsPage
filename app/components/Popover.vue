@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { arrow, autoUpdate, flip, shift, size, useFloating } from '@floating-ui/vue';
-import type { Placement } from '@floating-ui/vue';
+import type { Side } from '@floating-ui/vue';
 import type { CSSProperties } from 'vue';
 
 const props = withDefaults(defineProps<{
     tag?: string;
-    placement?: Placement;
+    placement?: Side;
     resize?: boolean;
 }>(), {
     tag: 'span',

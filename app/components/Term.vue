@@ -43,13 +43,18 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
             <LinkedText :text="p" noicons />
         </p>
 
-        <ul class="list-inline mb-2">
+        <ul class="list-inline mb-2" style="font-size: 1.15em;">
             <li v-for="category in term.categories" :key="category" class="list-inline-item">
                 <a v-if="categoryLink" :href="`?category=${category}`" class="badge bg-primary text-white" @click.prevent="emit('filter', category)">
                     {{ categoriesTexts[category] }}
                 </a>
                 <span v-else class="badge bg-primary text-white">
                     {{ categoriesTexts[category] }}
+                </span>
+            </li>
+            <li class="list-inline-item">
+                <span class="badge bg-secondary">
+                    <GxG self="?" attraction="2+" />
                 </span>
             </li>
         </ul>

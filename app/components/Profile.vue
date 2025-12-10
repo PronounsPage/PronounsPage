@@ -54,7 +54,8 @@ const hasDescriptionColumn = computed(() => {
     return (props.profile.age && props.profile.age > minAge) ||
         props.profile.description?.trim().length ||
         props.user.team ||
-        props.profile.timezone
+        props.profile.timezone ||
+        false // TODO props.profile.gxg
     ;
 });
 const mainRowCount = computed(() => {
@@ -128,6 +129,7 @@ const usedOpinions = computed(() => {
                             <Spelling escape :text="line" :markdown="profile.markdown" />
                         </p>
                     </div>
+                    <!-- TODO maybe here -->
                     <p v-if="profile.age && profile.age >= minAge">
                         <Icon v="birthday-cake" />
                         <T v-if="$te('profile.age')">profile.age</T><T v-else>profile.birthday</T><T>quotation.colon</T>
@@ -171,6 +173,11 @@ const usedOpinions = computed(() => {
                             </template>
                         </ExpandableList>
                     </ClientOnly>
+
+                    <p>
+                        <!-- TODO v-if -->
+                        <GxG self="AQm" attraction="Q" />
+                    </p>
                 </div>
             </section>
 
