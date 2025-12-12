@@ -23,7 +23,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
         delay: 3,
         scale: 2,
         launchOptions: {
-            headless: 'new',
+            headless: true,
         },
     });
     pr.source(url, ['1500x300']);
