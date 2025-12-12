@@ -47,7 +47,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             delay: 3,
             scale: 1.5,
             launchOptions: {
-                headless: 'new',
+                headless: true,
             },
         });
 

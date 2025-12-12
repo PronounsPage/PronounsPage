@@ -193,14 +193,14 @@ export class ProfileOptions {
                 const props = query_obj[`lprops[${locale.code}]`];
                 if (props !== undefined) {
                     this.locale_specific_props[locale.code] = ProfileOptions._parse_props(
-                        props as string | string[] | ParsedQs,
+                        props as string | string[] | ParsedQs | ParsedQs[],
                     );
                 }
             }
         }
     }
 
-    static _parse_props(raw_param: string | string[] | ParsedQs | ParsedQs[] | undefined) {
+    static _parse_props(raw_param: string | string[] | ParsedQs | ParsedQs[] | (string | ParsedQs)[] | undefined) {
         if (raw_param === undefined) {
             return {
                 enabled: true,
