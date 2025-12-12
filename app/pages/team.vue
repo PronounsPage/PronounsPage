@@ -88,9 +88,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
         <section>
             <p><T>contact.team.description</T></p>
             <ul v-if="$te('contact.team.extra')">
-                <li v-for="item in $t('contact.team.extra')">
-                    <LinkedText :text="item" />
-                </li>
+                <T list>contact.team.extra</T>
             </ul>
         </section>
 
