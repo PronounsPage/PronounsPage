@@ -99,7 +99,7 @@
         "bootstrap": "^5.3.1",
         "chart.js": "4.4.8",
         "eslint": "^9.39.1",
-        "eslint-formatter-gitlab": "^6.0.1",
+        "eslint-formatter-gitlab": "^7.0.1",
         "eslint-plugin-json-schema-validator": "^5.5.0",
         "eslint-plugin-jsonc": "^2.21.0",
         "eslint-plugin-yml": "^1.19.0",
@@ -115,6 +115,8 @@
         "markdown-it-sup": "^2.0.0",
         "marked": "^0.7.0",
         "nuxt": "^4.2.1",
+        "oxc-minify": "0.102.0",
+        "oxc-parser": "0.102.0",
         "path-to-regexp": "0.1.12",
         "postcss-rtl": "^2.0.0",
         "qr-code-styling": "1.6.0-rc.1",
@@ -126,6 +128,11 @@
         "vue-component-type-helpers": "^3.0.3",
         "vue-tsc": "^3.0.7",
         "vuedraggable": "^4.1.0"
+    },
+    "optionalDependencies": {
+        "@oxc-minify/binding-darwin-arm64": "^0.102.0",
+        "@oxc-parser/binding-darwin-arm64": "^0.102.0",
+        "@oxc-transform/binding-darwin-arm64": "^0.102.0"
     },
     "packageManager": "pnpm@10.15.0",
     "pnpm": {
