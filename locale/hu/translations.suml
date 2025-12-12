@@ -516,6 +516,9 @@ user:
         instancePlaceholder: 'Példa'
         domainPlaceholder: 'Domain'
         deprecated: 'Elavult'
+        deprecationNotice: >
+            „Ezt a hitelesítési szolgáltatót már nem támogatjuk, és lehet, hogy a jövőben teljesen eltávolítjuk. Győződj
+            meg róla, hogy van másik bejelentkezési módod. További részletekért nézd meg ezt a hivatkozást:”
         broken: 'Elromlott 😢'
         brokenNotice: >
             Technikai problémáink vannak a hitelesítési módszerrel… Ha nem működik, kérjük, jelentkezzen be e-mail
