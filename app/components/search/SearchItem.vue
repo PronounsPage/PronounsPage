@@ -6,17 +6,18 @@ const props = defineProps<{
 }>();
 
 const iconBySearchKind: Record<SearchDocument['kind'], string> = {
-    locale: 'language',
-    page: 'file',
-    pronoun: 'tags',
-    noun: 'book',
-    source: 'books',
-    link: 'bookmark',
-    faq: 'map-marker-question',
-    blog: 'pen-nib',
-    term: 'flag',
-    inclusive: 'book-heart',
-    calendar: 'calendar-star',
+    'locale': 'language',
+    'page': 'file',
+    'pronoun': 'tags',
+    'noun': 'book',
+    'noun-convention': 'book-alt',
+    'source': 'books',
+    'link': 'bookmark',
+    'faq': 'map-marker-question',
+    'blog': 'pen-nib',
+    'term': 'flag',
+    'inclusive': 'book-heart',
+    'calendar': 'calendar-star',
 };
 
 const icon = computed(() => {

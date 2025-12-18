@@ -636,6 +636,25 @@ const kinds: SearchKind[] = [
         },
     },
     {
+        kind: 'noun-convention',
+        async getDocuments(config) {
+            if (!config.nouns.enabled || !config.nouns.conventions?.enabled) {
+                return [];
+            }
+
+            const nounsData = await loadNounsData(config.locale);
+            return entriesWithKeys(nounsData.conventions ?? {}).map((nounConvention, id): SearchDocument => {
+                return {
+                    id,
+                    kind: this.kind,
+                    url: `/${encodeURIComponent(nounConvention.key)}`,
+                    title: nounConvention.name,
+                    content: (nounConvention.description ?? []).map((text) => clearLinkedText(text, false)).join(' '),
+                };
+            });
+        },
+    },
+    {
         kind: 'source',
         async getDocuments(config, runtimeConfig) {
             if (!config.sources.enabled) {

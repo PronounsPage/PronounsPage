@@ -7,7 +7,8 @@ interface SearchDocumentImage {
 export interface SearchDocument {
     id: number;
     kind: 'locale' | 'page'
-        | 'pronoun' | 'noun' | 'source' | 'link' | 'faq' | 'blog' | 'term' | 'inclusive' | 'calendar';
+        | 'pronoun' | 'noun' | 'noun-convention'
+        | 'source' | 'link' | 'faq' | 'blog' | 'term' | 'inclusive' | 'calendar';
     url: string;
     title: string;
     titleSmall?: string | undefined;
