@@ -1851,7 +1851,7 @@ census:
             W pytaniach wielokrotnego wyboru {#bold}można zaznaczyć wiele odpowiedzi{/bold}, jak również {#bold}dopisać własne{/bold}.
             By uniknąć tendencyjności, {#bold}kolejność propozycji jest losowa{/bold}.
     descriptionClosed: >
-        Następny Spis odbędzie się w {#bold}lutym{/bold}.
+        Następny Spis odbędzie się w {#bold}lutym 2028{/bold}.
     agree: >
         Wyrażam zgodę na przetwarzanie moich odpowiedzi
         oraz na użycie mojego identyfikatora i {#italics}zanonimizowanej{/italics} wersji mojego adresu IP oraz fingerprintu przeglądarki
