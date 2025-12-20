@@ -2,6 +2,7 @@ import type { Category } from '#shared/classes.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
+import type { Locale } from "date-fns";
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
 
@@ -15,6 +16,7 @@ export interface Config {
      * @default locale
      */
     intlLocale?: string;
+    dateFnsLocale?: Locale;
     style: StyleConfig;
     format?: FormatConfig;
     /**

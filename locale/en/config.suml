@@ -1,4 +1,5 @@
 locale: 'en'
+intlLocale: 'en-GB'
 
 style:
     fontHeadings: ['Quicksand']

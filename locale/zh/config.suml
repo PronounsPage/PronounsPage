@@ -1,4 +1,5 @@
 locale: 'zh'
+intlLocale: 'zh-TW'
 
 style:
     fontHeadings: ['Quicksand', 'Noto Sans TC', 'Noto Sans SC']

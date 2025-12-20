@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import datepicker from '@vuepic/vue-datepicker';
+import { VueDatePicker } from '@vuepic/vue-datepicker';
 
 import type { CustomEvent } from '#shared/calendar/helpers.ts';
 import { newDate } from '#shared/helpers.ts';
@@ -68,7 +68,7 @@ const validation = (v: CustomEvent): string | null => {
         disable-sorting
     >
         <template #default="s">
-            <datepicker
+            <VueDatePicker
                 :model-value="new Date(today.getFullYear(), s.val.month - 1, s.val.day)"
                 :format="formatDate"
                 auto-apply
@@ -77,7 +77,7 @@ const validation = (v: CustomEvent): string | null => {
                 no-today
                 vertical
                 :dark="isDark"
-                :locale="config.locale"
+                :locale="config.dateFnsLocale"
                 @update:model-value="(date: Date) => {
                     s.val.month = date.getMonth() + 1;
                     s.val.day = date.getDate();

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import datepicker from '@vuepic/vue-datepicker';
+import { VueDatePicker } from '@vuepic/vue-datepicker';
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
@@ -586,12 +586,12 @@ const propagateChanged = (field: string, checked: boolean): void => {
                             <T>profile.birthdayInfo</T>
                         </p>
                         <div class="input-group mb-3">
-                            <datepicker
+                            <VueDatePicker
                                 v-model="formData.birthday"
                                 inline
                                 auto-apply
                                 :enable-time-picker="false"
-                                :flow="formData.birthday !== null ? [] : ['year', 'month', 'calendar']"
+                                :flow="formData.birthday !== null ? undefined : { steps: ['year', 'month', 'calendar'], partial: false }"
                                 :start-date="maxBirthdate"
                                 :min-date="minBirthdate"
                                 :max-date="maxBirthdate"
@@ -599,7 +599,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 no-today
                                 vertical
                                 :dark="isDark"
-                                :locale="config.locale"
+                                :locale="config.dateFnsLocale"
                             />
                         </div>
                         <PropagateCheckbox v-if="otherProfiles > 0" field="birthday" :before="beforeChanges.birthday" :after="formData.birthday" @change="propagateChanged" />

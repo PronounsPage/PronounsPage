@@ -51,6 +51,16 @@ export default defineNuxtPlugin({
             Settings.defaultLocale = 'en';
         }
 
+        try {
+            const localeCode = config.intlLocale || config.locale;
+            config.dateFnsLocale = (await import(`date-fns/locale/${localeCode}`))[localeCode.replace('-', '')];
+        } catch (e) {
+            console.error('aaa', e) // TODO works on SSR, but in client: Failed to resolve module specifier 'date-fns/locale/pl'
+            config.dateFnsLocale = (await import('date-fns/locale/en-US')).enUS
+        }
+
+        console.log('aaa', config.dateFnsLocale);
+
         return {
             provide: {
                 // identifier must be different to config because it is already reserved for Nuxt runtime config
