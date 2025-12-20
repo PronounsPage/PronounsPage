@@ -89,7 +89,7 @@
         "@vite-pwa/nuxt": "^1.0.7",
         "@vitest/coverage-v8": "^4.0.15",
         "@vue/test-utils": "^2.4.6",
-        "@vuepic/vue-datepicker": "^11.0.2",
+        "@vuepic/vue-datepicker": "^12.1.0",
         "@vueuse/core": "^13.1.0",
         "avris-columnist": "^0.3.4",
         "avris-futurus": "^1.0.2",
