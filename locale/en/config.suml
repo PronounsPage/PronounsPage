@@ -428,6 +428,10 @@ links:
             icon: 'play-circle'
             url: 'https://youtu.be/8eIm8lUsdUY'
             headline: 'Gendersternchen – This Asterisk Is Shaping German Politics'
+        -
+            icon: 'cut'
+            url: 'https://my.pronou.nz/'
+            headline: 'my.pronou.nz – a link shortener for pronouns.page, by @AuroraLilly'
     academic: {}
     mediaGuests:
         -
