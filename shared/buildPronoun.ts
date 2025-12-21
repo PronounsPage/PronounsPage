@@ -266,7 +266,7 @@ export const buildPronoun = (
         path.length <= NULL_PRONOUNS_MAXLENGTH + 1) {
         pronoun = buildPronounFromTemplate(config, path.substring(1), {
             description: config.pronouns.null.routes.map((variant) => {
-                return `{/${variant}=${headerForVariant('null', variant, translator)}}`;
+                return `{/${variant}=${translator.translate('pronouns.null.header', { variant })}}`;
             }).join(' / '),
             history: translator.translate('pronouns.null.description'),
             morphemes: config.pronouns.null.morphemes,
@@ -289,10 +289,10 @@ export const buildPronounUsage = (
 ): PronounUsage | null => {
     const normalisedPath = normaliseKey(path);
     if (config.pronouns.null && config.pronouns.null.routes?.includes(normalisedPath)) {
-        return { short: { options: [shortForVariant('null', normalisedPath, translator)] } };
+        return { short: { options: [translator.translate('pronouns.null.short', { variant: normalisedPath })] } };
     }
     if (config.pronouns.mirror && config.pronouns.mirror.routes.includes(normalisedPath)) {
-        const short = shortForVariant('mirror', normalisedPath, translator);
+        const short = translator.translate('pronouns.mirror.short', { variant: normalisedPath });
         return { short: { options: [short] } };
     }
     if (config.pronouns.any) {
@@ -308,7 +308,7 @@ export const buildPronounUsage = (
         }
     }
     if (config.pronouns.ask && config.pronouns.ask.routes.includes(normalisedPath)) {
-        return { short: { options: [shortForVariant('ask', normalisedPath, translator)] } };
+        return { short: { options: [translator.translate('pronouns.ask.short', { variant: normalisedPath })] } };
     }
 
     const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);
@@ -316,16 +316,6 @@ export const buildPronounUsage = (
         return { short: { options: pronoun.nameOptions(), glue: ` ${translator.translate('pronouns.or')} ` }, pronoun };
     }
     return null;
-};
-
-export const headerForVariant = (usage: 'null' | 'mirror' | 'ask', variant: string, translator: Translator) => {
-    const specificTranslationKey = `pronouns.${usage}.header.${variant}`;
-    return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
-};
-
-export const shortForVariant = (usage: 'null' | 'mirror' | 'ask', variant: string, translator: Translator) => {
-    const specificTranslationKey = `pronouns.${usage}.short.${variant}`;
-    return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
 };
 
 export const buildAnyPronounsList = (config: Config, pronounLibrary: PronounLibrary): string[] => {

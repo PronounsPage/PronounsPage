@@ -71,13 +71,19 @@ pronouns:
         header: 'Utskiftbare former'
         raw: 'Utskiftbare'
     null:
-        header:
-            avoiding: 'Unngår kjønna former'
-            no-pronouns: 'ingen pronomen'
-            null: 'null pronomen'
-        short:
-            no-pronouns: 'ingen pronomen'
-            null: 'null pronomen'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                unngår {{Unngår kjønna former}}
+                ingen-pronomen {{ingen pronomen}}
+                null {{null pronomen}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                ingen-pronomen {{ingen pronomen}}
+                null {{null pronomen}}
+                * {{{$variant}}}
         description: >
             Noen folk foretrekker å ikke bruke noen pronomen og i stedet bli kalt ved navn, initial,
             ved å utelate pronomen i passiv form, eller ved å omstrukturere setninga.
@@ -90,9 +96,13 @@ pronouns:
         base: 'Emoji (husk å bytte til emoji-tastaturet på enheten din)'
     generated: 'Disse pronomenene har blitt laget ved bruk av en generator. Teamet bak pronouns.page er ikke ansvarlig for resultata.'
     mirror:
-        header:
-            speil: 'Speilpronomen'
-            speilpronominal: 'Speilpronominal'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                speil {{Speilpronomen}}
+                speilpronominal {{Speilpronominal}}
+                * {{{$variant}}}
+        short: '{$variant}'
         description: >
             En person som bruker speilpronomen, ønsker å bli omtalt med de samme pronomena
             som personen som snakker om hen.
@@ -108,12 +118,18 @@ pronouns:
             så er det også andre som ikke bryr seg om hvilke pronomen du bruker for dem, eller bruker alle pronomen - så lenge det er klart hvem man snakker om.
         options: 'sjekk ut valgene her {#icon name=share/}{#link to=|/pronomen|}her{/link}.'
     ask:
-        header:
-            spoer: 'Spør om pronomen'
-            spoer-meg: 'Spør meg'
-        short:
-            spoer: 'spør'
-            spoer-meg: 'spør meg'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                spoer {{Spør om pronomen}}
+                spoer-meg {{Spør meg}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                spoer {{spør}}
+                spoer-meg {{spør meg}}
+                * {{{$variant}}}
         description: >
             Noen folk foretrekker å bli spurt om pronomena sine regelmessig, siden de kan
             endre seg avhengig av situasjonen, tid eller kjønnsidentiteten sin flyt.

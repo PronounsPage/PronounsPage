@@ -72,8 +72,12 @@ pronouns:
         raw: 'substituibile'
     generated: 'Aceste pronume au fost create cu ajutorul unui generator. Echipa Pronouns.page nu își asumă responsabilitatea.'
     mirror:
-        header:
-            mirror: 'Pronume-oglindă / Oglindă-pronominal'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                mirror {{Pronume-oglindă / Oglindă-pronominal}}
+                * {{{$variant}}}
+        short: '{$variant}'
         description: >
             O persoană ce folosește pronume-oglindă dorește să fie adresată cu aceleași pronume pe care le folosește persoana ce vorbește.
         example:
@@ -89,12 +93,18 @@ pronouns:
             context despre cine se vorbește.
         options: 'vezi pronumele {#icon name=share/}{#link to=|/pronume|}aici{/link}.'
     null:
-        header:
-            evitare: 'Evitarea pronumelor cu gen'
-            fara-pronume: 'fără pronume'
-            nume: 'doar nume'
-        short:
-            fara-pronume: 'fără pronume'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                evitare {{Evitarea pronumelor cu gen}}
+                fara-pronume {{fără pronume}}
+                nume {{doar nume}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                fara-pronume {{fără pronume}}
+                * {{{$variant}}}
         description: >
             Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, după inițială sau
             evitând pronumele folosind voce pasivă sau restructurând propozițiile.

@@ -88,8 +88,12 @@ pronouns:
     sentence: >
         Puedes modificar los links predeterminados para que la URL se lea como esta frase; por ejemplo:
     null:
-        header:
-            evitar: 'Evitar formas de género'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                evitar {{Evitar formas de género}}
+                * {{{$variant}}}
+        short: '{$variant}'
         description: >
             Algunas personas prefieren no usar pronombres, sino ser referidas por su nombre, por su inicial,
             omitir oraciones en voz activa o reestructurar la frase.
@@ -99,10 +103,16 @@ pronouns:
         button: 'Generar un enlace con un emoji'
         base: 'Emoji (recuerda cambiar al teclado de emojis en tu dispositivo)'
     mirror:
-        header:
-            espejo: 'Pronombres Espejo'
-        short:
-            espejo: 'Pronombres Espejo'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                espejo {{Pronombres Espejo}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                espejo {{Pronombres Espejo}}
+                * {{{$variant}}}
         description: >
             Una persona que use pronombres espejo quiere que se le trate con los pronombres de la persona con quien está hablando.
         example:

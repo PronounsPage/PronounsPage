@@ -83,6 +83,8 @@ pronouns:
         header: 'Interchangeable forms'
         raw: 'interchangeable'
     null:
+        header: '{$variant}'
+        short: '{$variant}'
         description: >
             Some people prefer not using any pronouns, instead being referred by name, initial,
             omitting pronouns with passive voice, or restructuring the sentence.
@@ -95,9 +97,8 @@ pronouns:
         base: 'Emoji (remember to switch to the emoji keyboard of your device)'
     generated: 'Those pronouns have been created using a generator. The team of pronouns.page is not responsible for it.'
     mirror:
-        header:
-            mirror: 'Mirror pronouns'
-            mirrorpronominal: 'Mirrorpronominal'
+        header: '{$variant}'
+        short: '{$variant}'
         description: >
             A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
         example:
@@ -112,6 +113,8 @@ pronouns:
             others don't mind being addressed in any way – as long as the context is clear as to who one talks about.
         options: 'check out the options {#icon name=share/}{#link to=|/pronouns|}here{/link}.'
     ask:
+        header: '{$variant}'
+        short: '{$variant}'
         description: >
             Some people prefer to be asked after pronouns regularly,
             as they might change depending on situation, time or fluidity of gender identity.
