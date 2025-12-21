@@ -78,6 +78,8 @@ pronouns:
     or: 'aŭ'
     grammarTable: 'Tabelo'
     null:
+        header: '{$variant}'
+        short: '{$variant}'
         button: 'Generi ligilon kun nomo aŭ inicialo'
         base: 'Nomo aŭ inicialo'
         description: >
@@ -91,10 +93,16 @@ pronouns:
         button: 'Generi ligilon kun emoĝio'
         base: 'Entajpi emoĝiojn (memoru elekti emoĝi-klavaron ĉe via aparato)'
     mirror:
-        header:
-            spegul-pronomoj: 'Spegul-pronomoj'
-        short:
-            spegul-pronomoj: 'Spegul-pronomoj'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                spegul-pronomoj {{Spegul-pronomoj}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                spegul-pronomoj {{Spegul-pronomoj}}
+                * {{{$variant}}}
         description: >
             Havanto de spegul-pronomoj volas, ke oni uzu siajn pronomoj parolante pri ri.
         example:

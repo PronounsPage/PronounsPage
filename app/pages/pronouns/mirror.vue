@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { shortForVariant } from '#shared/buildPronoun.ts';
-
 definePageMeta({
     translatedPaths: (config) => {
         if (!config.pronouns.enabled || !config.pronouns.mirror) {
@@ -20,7 +18,7 @@ const route = useRoute();
 const variant = route.meta.variant as string;
 
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('mirror', variant, translator)}`,
+    title: `${translator.translate('pronouns.intro')}: ${translator.translate('pronouns.mirror.short', { variant })}`,
     description: translator.translate('pronouns.mirror.description'),
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);
@@ -36,7 +34,7 @@ useSimpleHead({
         <section>
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
-                    <strong><Spelling :text="shortForVariant('mirror', variant, translator)" /></strong>
+                    <strong><T :params="{ variant }">pronouns.mirror.short</T></strong>
                 </h2>
             </div>
         </section>
@@ -63,7 +61,7 @@ useSimpleHead({
         <PronounGroup :pronouns="config.pronouns.mirror.routes" />
 
         <section>
-            <Share :title="`${$t('pronouns.intro')}: ${shortForVariant('mirror', variant, translator)}`" />
+            <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.mirror.short', { variant })}`" />
         </section>
 
         <Separator icon="info" />

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { shortForVariant } from '#shared/buildPronoun.ts';
-
 definePageMeta({
     translatedPaths: (config) => {
         if (!config.pronouns.enabled || !config.pronouns.ask) {
@@ -20,7 +18,7 @@ const route = useRoute();
 const variant = route.meta.variant as string;
 
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`,
+    title: `${translator.translate('pronouns.intro')}: ${translator.translate('pronouns.ask.short', { variant })}`,
     description: translator.translate('pronouns.ask.description'),
     banner: `api/banner/${variant}.png`,
 }, translator);
@@ -36,7 +34,7 @@ useSimpleHead({
         <section>
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
-                    <strong><Spelling :text="shortForVariant('ask', variant, translator)" /></strong>
+                    <strong><T :params="{ variant }">pronouns.ask.short</T></strong>
                 </h2>
             </div>
         </section>
@@ -63,7 +61,7 @@ useSimpleHead({
         <PronounGroup :pronouns="config.pronouns.ask.routes" />
 
         <section>
-            <Share :title="`${$t('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`" />
+            <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.ask.short', { variant })}`" />
         </section>
 
         <Separator icon="info" />

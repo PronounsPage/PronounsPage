@@ -68,10 +68,16 @@ pronouns:
         raw: 'замінні'
     generated: 'Ці займенники були створені за допомогою генератора. Команда pronouns.page не несе за них відповідальність'
     mirror:
-        header:
-            mirror: 'Дзеркальні займенники'
-        short:
-            mirror: 'Дзеркальні'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                mirror {{Дзеркальні займенники}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                mirror {{Дзеркальні}}
+                * {{{$variant}}}
         description: >
             Людина, що використовує дзеркальні займенники, воліє, щоб співрозмовни_ця використовува_ла щодо них власні займенники.
         example:
@@ -90,10 +96,16 @@ pronouns:
     or: 'або'
     grammarTable: 'Граматика'
     null:
-        header:
-            avoiding: 'Уникнення ґендерних форм'
-        short:
-            avoiding: 'уникнення'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                avoiding {{Уникнення ґендерних форм}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                avoiding {{уникнення}}
+                * {{{$variant}}}
         description: >
             Деякі небінарні люди воліють використовувати форми, в яких не вказується ґендер замість форм з ґендерними закінченнями.
             Також важливо використовувати такі форми, говорячи про людей, чиї займенники невідомі.

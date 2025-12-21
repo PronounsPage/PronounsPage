@@ -55,10 +55,16 @@ pronouns:
         raw: '交換可能'
     generated: 'ジェネレータでこの三人称代名詞を作りました。Pronouns.pageのチームは関わっていません。'
     mirror:
-        header:
-            ミラー: 'ミラープロナウン'
-        short:
-            ミラー: 'ミラープロナウン'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                ミラー {{ミラープロナウン}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                ミラー {{ミラープロナウン}}
+                * {{{$variant}}}
         description: >
             ミラープロナウンの使用者とは、会話の相手が自らを指すのに使ってほしいものと同一の三人称代名詞を、自分に対しても使ってほしい、と考える人のことです。
         example:

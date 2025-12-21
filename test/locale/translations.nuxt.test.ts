@@ -116,6 +116,20 @@ function listTranslations(translator: Translator): { key: string; value: string 
         });
 }
 
+const getVariantLiteralKeys = (source: unknown): string[] => {
+    if (typeof source !== 'string') {
+        return [];
+    }
+    const message = parseMessage(source);
+    const keys: string[] = [];
+    visit(message, {
+        variant(variant) {
+            keys.push(...variant.keys.filter((key) => key.type !== '*').map((key) => key.value));
+        },
+    });
+    return keys;
+};
+
 vi.mock('~/src/data.ts');
 
 const codes = ['_base', ...locales.map((locale) => locale.code)];
@@ -166,28 +180,40 @@ describe.each(codes)('translations for $0', async (code) => {
         }
     });
 
+    test('pronouns.null.header contains translations for every config.pronouns.null.routes', () => {
+        if (config.pronouns.null) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.null.header'));
+            expect(config.pronouns.null.routes).toEqual(expect.arrayContaining(keys));
+        }
+    });
+    test('pronouns.null.short contains translations for every config.pronouns.null.routes', () => {
+        if (config.pronouns.null) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.null.short'));
+            expect(config.pronouns.null.routes).toEqual(expect.arrayContaining(keys));
+        }
+    });
     test('pronouns.mirror.header contains translations for every config.pronouns.mirror.routes', () => {
         if (config.pronouns.mirror) {
-            expect(config.pronouns.mirror.routes).toEqual(
-                expect.arrayContaining(Object.keys(deepGet(translations, 'pronouns.mirror.header') ?? {})),
-            );
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.mirror.header'));
+            expect(config.pronouns.mirror.routes).toEqual(expect.arrayContaining(keys));
         }
     });
     test('pronouns.mirror.short contains translations for every config.pronouns.mirror.routes', () => {
         if (config.pronouns.mirror) {
-            expect(config.pronouns.mirror.routes).toEqual(
-                expect.arrayContaining(Object.keys(deepGet(translations, 'pronouns.mirror.short') ?? {})),
-            );
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.mirror.short'));
+            expect(config.pronouns.mirror.routes).toEqual(expect.arrayContaining(keys));
         }
     });
     test('pronouns.ask.header contains translations for every config.pronouns.ask.routes', () => {
         if (config.pronouns.ask) {
-            expect(Object.keys(deepGet(translations, 'pronouns.ask.header') ?? {})).toEqual(config.pronouns.ask.routes);
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.ask.header'));
+            expect(config.pronouns.ask.routes).toEqual(expect.arrayContaining(keys));
         }
     });
     test('pronouns.ask.short contains translations for every config.pronouns.ask.routes', () => {
         if (config.pronouns.ask) {
-            expect(Object.keys(deepGet(translations, 'pronouns.ask.short') ?? {})).toEqual(config.pronouns.ask.routes);
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.ask.short'));
+            expect(config.pronouns.ask.routes).toEqual(expect.arrayContaining(keys));
         }
     });
 });

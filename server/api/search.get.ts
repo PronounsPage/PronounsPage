@@ -6,7 +6,6 @@ import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
-import { shortForVariant } from '#shared/buildPronoun.ts';
 import { Day } from '#shared/calendar/helpers.ts';
 import forbidden from '#shared/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '#shared/helpers.ts';
@@ -534,7 +533,7 @@ const kinds: SearchKind[] = [
                             id: documents.length,
                             kind: this.kind,
                             url: `/${encodeURIComponent(variant)}`,
-                            title: shortForVariant('null', variant, translator),
+                            title: translator.translate('pronouns.null.short', { variant }),
                             content: clearLinkedText(translator.translate('pronouns.null.description'), false),
                         });
                     }
@@ -554,7 +553,7 @@ const kinds: SearchKind[] = [
                             id: documents.length,
                             kind: this.kind,
                             url: `/${encodeURIComponent(variant)}`,
-                            title: shortForVariant('mirror', variant, translator),
+                            title: translator.translate('pronouns.mirror.short', { variant }),
                             content: translator.translate('pronouns.mirror.description'),
                         });
                     }
@@ -583,7 +582,7 @@ const kinds: SearchKind[] = [
                             id: documents.length,
                             kind: this.kind,
                             url: `/${encodeURIComponent(variant)}`,
-                            title: shortForVariant('ask', variant, translator),
+                            title: translator.translate('pronouns.ask.short', { variant }),
                             content: clearLinkedText(translator.translate('pronouns.ask.description'), false),
                         });
                     }
