@@ -95,6 +95,16 @@ pronouns:
         button: 'Generate a link with an emoji'
         base: 'Emoji (remember to switch to the emoji keyboard of your device)'
     generated: 'Those pronouns have been created using a generator. The team of pronouns.page is not responsible for it.'
+    mirror:
+        header:
+            mirror: 'Mirror pronouns'
+            mirrorpronominal: 'Mirrorpronominal'
+        description: >
+            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
+        example:
+            - 'Person A uses mirror pronouns.'
+            - 'Person B uses {#link to=|/she|}she/her{/link}, so when she talks about person A, she uses “she/her” to refer to her.'
+            - 'Person C uses {#link to=|/ze|}ze/hir{/link} interchangeably with {#link to=|/fae|}fæ/fær{/link}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
     any:
         header: 'Any pronouns'
         short: 'any'

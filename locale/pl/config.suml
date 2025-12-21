@@ -303,14 +303,7 @@ pronouns:
                     - ['nie chodź samemu', 'nie chodź samotnie']
                     - ['nigdy nie będziesz szło samo', 'nigdy nie będziesz iść samotnie']
     mirror:
-        route: 'lustrzane'
-        name: 'Zaimki lustrzane'
-        description: >
-            Osoba używająca zaimków lustrzanych chce, by zwracano się do niej / mówiono o niej takimi formami, jakich samx się używa.
-        example:
-            - 'Osoba A używa zaimków lustrzanych.'
-            - 'Osoba B używa {/ona=rodzaju żeńskiego}, więc zwracając się do osoby A lub mówiąc o niej będzie używała form żeńskich.'
-            - 'Osoba C używa {/onu=dukaizmów} wymiennie z {/ono=rodzajem neutralnym}, więc zwracając się do osoby A lub mówiąc o num będzie używała form postpłciowych bądź neutralnych.'
+        routes: ['lustrzane']
     others: 'Pozostałe formy'
     sentence:
         subdomains: ['moje', 'nasze']

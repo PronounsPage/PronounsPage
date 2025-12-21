@@ -454,14 +454,7 @@ describe('building the short of a pronoun usage', () => {
     describe('of mirror pronouns', () => {
         beforeEach(() => {
             config.pronouns.mirror = {
-                route: 'mirror',
-                name: 'Mirror pronouns / Mirrorpronominal',
-                description: 'A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.',
-                example: [
-                    'Person A uses mirror pronouns.',
-                    'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.',
-                    'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fæ uses either ze/hir or fæ/fær to refer to fær.',
-                ],
+                routes: ['mirror'],
             };
         });
 

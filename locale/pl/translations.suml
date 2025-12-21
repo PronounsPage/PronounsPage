@@ -88,6 +88,15 @@ pronouns:
         header: 'Formy wymienne'
         raw: 'wymienne'
     generated: 'Ta forma została stworzona za pomocą generatora. Ekipa zaimki.pl nie jest za nią odpowiedzialna.'
+    mirror:
+        header:
+            lustrzane: 'Zaimki lustrzane'
+        description: >
+            Osoba używająca zaimków lustrzanych chce, by zwracano się do niej / mówiono o niej takimi formami, jakich samx się używa.
+        example:
+            - 'Osoba A używa zaimków lustrzanych.'
+            - 'Osoba B używa {#link to=|/ona|}rodzaju żeńskiego{/link}, więc zwracając się do osoby A lub mówiąc o niej będzie używała form żeńskich.'
+            - 'Osoba C używa {#link to=|/onu|}dukaizmów{/link} wymiennie z {#link to=|/ono|}rodzajem neutralnym{/link}, więc zwracając się do osoby A lub mówiąc o num będzie używała form postpłciowych bądź neutralnych.'
     any:
         header: 'Dowolne zaimki'
         short: 'dowolne'

@@ -61,7 +61,9 @@ const links = computed((): HeaderLink[] => {
                 }
             }
             if (config.pronouns.mirror) {
-                extra.push(`${prefix}/${config.pronouns.mirror.route}`);
+                for (const route of config.pronouns.mirror.routes) {
+                    extra.push(`pronouns-${route}`);
+                }
             }
             if (config.pronouns.ask) {
                 for (const route of config.pronouns.ask.routes) {

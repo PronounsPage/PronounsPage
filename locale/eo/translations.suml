@@ -90,6 +90,17 @@ pronouns:
     emoji:
         button: 'Generi ligilon kun emoĝio'
         base: 'Entajpi emoĝiojn (memoru elekti emoĝi-klavaron ĉe via aparato)'
+    mirror:
+        header:
+            spegul-pronomoj: 'Spegul-pronomoj'
+        short:
+            spegul-pronomoj: 'Spegul-pronomoj'
+        description: >
+            Havanto de spegul-pronomoj volas, ke oni uzu siajn pronomoj parolante pri ri.
+        example:
+            - 'Persono A uzas spegul-pronomojn.'
+            - 'Persono B uzas «{#link to=|/ŝi|}ŝi{/link}», do kiam ŝi parolas pri la persono A, ankaŭ ŝi uzas «ŝi».'
+            - 'Persono C uzas «{#link to=|/ŝli|}ŝli{/link}» interŝanĝeble kun «{#link to=|/ri|}ri{/link}», do kiam ri parolas pri la persono A, ri uzas aŭ «{ŝli}» aŭ «{ri}».'
 
 pronunciation:
     play: 'Ludi sonpecon'

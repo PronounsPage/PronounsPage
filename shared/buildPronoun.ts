@@ -291,11 +291,8 @@ export const buildPronounUsage = (
     if (config.pronouns.null && config.pronouns.null.routes?.includes(normalisedPath)) {
         return { short: { options: [shortForVariant('null', normalisedPath, translator)] } };
     }
-    if (config.pronouns.mirror && config.pronouns.mirror.route === normalisedPath) {
-        const specificTranslationKey = 'pronouns.mirror.short';
-        const short = translator.has(specificTranslationKey)
-            ? translator.translate(specificTranslationKey)
-            : normalisedPath;
+    if (config.pronouns.mirror && config.pronouns.mirror.routes.includes(normalisedPath)) {
+        const short = shortForVariant('mirror', normalisedPath, translator);
         return { short: { options: [short] } };
     }
     if (config.pronouns.any) {
@@ -321,12 +318,12 @@ export const buildPronounUsage = (
     return null;
 };
 
-export const headerForVariant = (usage: 'null' | 'ask', variant: string, translator: Translator) => {
+export const headerForVariant = (usage: 'null' | 'mirror' | 'ask', variant: string, translator: Translator) => {
     const specificTranslationKey = `pronouns.${usage}.header.${variant}`;
     return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
 };
 
-export const shortForVariant = (usage: 'null' | 'ask', variant: string, translator: Translator) => {
+export const shortForVariant = (usage: 'null' | 'mirror' | 'ask', variant: string, translator: Translator) => {
     const specificTranslationKey = `pronouns.${usage}.short.${variant}`;
     return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
 };

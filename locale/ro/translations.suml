@@ -71,6 +71,15 @@ pronouns:
         header: 'Forme subsituibile'
         raw: 'substituibile'
     generated: 'Aceste pronume au fost create cu ajutorul unui generator. Echipa Pronouns.page nu își asumă responsabilitatea.'
+    mirror:
+        header:
+            mirror: 'Pronume-oglindă / Oglindă-pronominal'
+        description: >
+            O persoană ce folosește pronume-oglindă dorește să fie adresată cu aceleași pronume pe care le folosește persoana ce vorbește.
+        example:
+            - 'Persoana A folosește pronume-oglindă.'
+            - 'Persoana B folosește {#link to=|/ea|}ea/ei{/link}, deci când ea vorbește despre persoana A, ea folosește „ea/ei” să se refere la ea.'
+            - 'Persoana C folosește {#link to=|/ze/hir/însuși|}ze/hir{/link} substituibil cu {#link to=|/fæ/fær/însăși|}fæ/fær{/link}, deci când ze vorbește despre persoana A, fæ folosește ori ze/hir or fæ/fær să se refere la fæ.'
     any:
         header: 'Orice pronume'
         short: 'oricare'

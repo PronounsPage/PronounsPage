@@ -77,13 +77,16 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
         </li>
         <li v-if="config.pronouns.mirror" id="mirror" class="list-group-item">
             <p class="h5">
-                <PronounsIndexLink :path="config.pronouns.mirror.route">
-                    <LinkedText :text="config.pronouns.mirror.name" />
-                </PronounsIndexLink>
+                <template v-for="(variant, i) in config.pronouns.mirror.routes" :key="variant">
+                    {{ i === 0 ? '' : ' / ' }}
+                    <PronounsIndexLink :path="variant">
+                        <Spelling :text="headerForVariant('mirror', variant, $translator)" />
+                    </PronounsIndexLink>
+                </template>
             </p>
-            <p v-if="config.pronouns.mirror.description" class="small my-1">
+            <p class="small my-1">
                 <Icon v="info-circle" />
-                <LinkedText :text="config.pronouns.mirror.description" />
+                <T>pronouns.mirror.description</T>
             </p>
         </li>
         <li v-if="config.pronouns.any" class="list-group-item">
