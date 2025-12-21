@@ -549,13 +549,15 @@ const kinds: SearchKind[] = [
                     });
                 }
                 if (config.pronouns.mirror) {
-                    documents.push({
-                        id: documents.length,
-                        kind: this.kind,
-                        url: `/${encodeURIComponent(config.pronouns.mirror.route)}`,
-                        title: clearLinkedText(config.pronouns.mirror.name, false),
-                        content: clearLinkedText(config.pronouns.mirror.description, false),
-                    });
+                    for (const variant of config.pronouns.mirror.routes) {
+                        documents.push({
+                            id: documents.length,
+                            kind: this.kind,
+                            url: `/${encodeURIComponent(variant)}`,
+                            title: shortForVariant('mirror', variant, translator),
+                            content: translator.translate('pronouns.mirror.description'),
+                        });
+                    }
                 }
                 if (config.pronouns.any) {
                     documents.push({

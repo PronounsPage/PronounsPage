@@ -97,9 +97,31 @@ pronouns:
     emoji:
         button: 'Generiere einen Link mit einem Emoji'
         base: 'Emoji (wechsle zu der Emoji-Tastatur auf deinem Gerät)'
-    mirror:
-        short: 'Spiegelpronomen'
     generated: 'Diese Pronomen wurden mit Hilfe eines Generators erstellt. Das Team von pronouns.page ist nicht verantwortlich für diese.'
+    mirror:
+        header:
+            spiegelpronomen: 'Spiegelpronomen'
+            mirror-pronouns: 'Mirror Pronouns'
+        short:
+            spiegelpronomen: 'Spiegelpronomen'
+            mirror-pronouns: 'Mirror Pronouns'
+        description: >
+            Eine Person, die Spiegelpronomen verwendet, möchte mit den gleichen Pronomen angesprochen werden,
+            wie die Person, die gerade spricht.
+            Siehe {#link to=|https://queer-lexikon.net/2023/03/14/kummerkastenantwort-3-378-wie-funktionieren-mirror-pronouns|}{#italics}Wie funktionieren mirror pronouns?{/italics} im Queer Lexikon{/link}
+        example:
+            - >
+                Person A benutzt Spiegelpronomen.
+            - >
+                Person B benutzt {#link to=|/er|}er/ihm{/link}, wenn er über Person A spricht,
+                benutzt er „er/ihm“ um über ihn zu sprechen.
+            - >
+                Person C benutzt {#link to=|/dey|}dey/denen{/link} und {#link to=|/en/em|}en/em{/link},
+                wenn dey über Person A spricht, benutzt en entweder „dey/denen“ oder „en/em“.
+            - >
+                Person D benutzt keine Pronomen, wenn Person D über Person A spricht,
+                wird der Name von Person A verwendet oder die Sätze so umformuliert,
+                dass keine geschlechtsspezifischen Pronomen auftreten.
     any:
         header: 'Alle Pronomen/beliebige Pronomen'
         short: 'alle'

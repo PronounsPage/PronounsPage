@@ -98,6 +98,17 @@ pronouns:
     emoji:
         button: 'Generar un enlace con un emoji'
         base: 'Emoji (recuerda cambiar al teclado de emojis en tu dispositivo)'
+    mirror:
+        header:
+            espejo: 'Pronombres Espejo'
+        short:
+            espejo: 'Pronombres Espejo'
+        description: >
+            Una persona que use pronombres espejo quiere que se le trate con los pronombres de la persona con quien está hablando.
+        example:
+            - 'La Persona A usa pronombres espejo.'
+            - 'La Persona B usa {#link to=|/ella|}ella/la{/link}, así que cuando ella hable sobre la Persona A, ella usará “ella/la”.'
+            - 'La Persona C usa {#link to=|/elli|}elli/li{/link} junto con {#link to=|/ellæ|}ellæ/læ{/link} indistintamente, así que cuando elli hable sobre la Persona A, ellæ usará elli/li o ellæ/læ.'
 
 sources:
     header: 'Fuentes'

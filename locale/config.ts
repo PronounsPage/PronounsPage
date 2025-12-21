@@ -359,21 +359,9 @@ interface EmojiPronounsConfig {
 
 interface MirrorPronounsConfig {
     /**
-     * route path for mirror pronoun usage (translated)
+     * route paths for mirror pronoun usage (translated)
      */
-    route: string;
-    /**
-     * short description in the header (translated)
-     */
-    name: string;
-    /**
-     * longer description as text (translated)
-     */
-    description: string;
-    /**
-     * example for mirror pronoun usage, typically a short story with several persons
-     */
-    example: string[];
+    routes: string[];
 }
 
 interface AskPronounsConfig {

@@ -93,6 +93,21 @@ pronouns:
         button: 'Ger eitt leinki við eitt kenslutekn'
         base: 'Kenslutekn (minst til at skifta til knappaborðið við kensluteknum á tínari eind)'
     generated: 'Hesi fornøvnini eru gjørd við einum generator. Toymið aftanfyri fornøvn.fo hevur ikki ábyrgd av tí.'
+    mirror:
+        header:
+            spegl: 'Spegilsfornøvn'
+        short:
+            spegl: 'Spegilsfornøvn'
+        description: >
+            Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
+        example:
+            - 'Persónur A brúkar spegilsfornøvn.'
+            - >
+                Persónur B brúkar {#link to=|/hon|}hon/hennara{/link}, so tá hon tosar um persón A,
+                brúkar hon "hon/hennara" at umtalað hana við
+            - >
+                Persónur C brúkar {#link to=|/tey|}tey/teirra{/link} skiftandi við {#link to=|/hin|}hin/hinara{/link},
+                so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.
     any:
         header: 'Øll fornøvn'
         short: 'øll'

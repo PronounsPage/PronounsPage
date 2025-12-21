@@ -100,14 +100,7 @@ pronouns:
             second_article: ''
         examples: ['💫', '💙']
     mirror:
-        route: 'mirror'
-        name: 'Pronume-oglindă / Oglindă-pronominal'
-        description: >
-            O persoană ce folosește pronume-oglindă dorește să fie adresată cu aceleași pronume pe care le folosește persoana ce vorbește.
-        example:
-            - 'Persoana A folosește pronume-oglindă.'
-            - 'Persoana B folosește {/ea=ea/ei}, deci când ea vorbește despre persoana A, ea folosește „ea/ei” să se refere la ea.'
-            - 'Persoana C folosește {/ze/hir/însuși=ze/hir} substituibil cu {/fæ/fær/însăși=fæ/fær}, deci când ze vorbește despre persoana A, fæ folosește ori ze/hir or fæ/fær să se refere la fæ.'
+        routes: ['mirror']
     others: 'Alte pronume'
     shortMorphemes: 3
 

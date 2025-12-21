@@ -109,14 +109,7 @@ pronouns:
                     - ['Si, le compré un regalo a ella', 'Si, lo le compré un regalo']
     emoji: false
     mirror:
-        route: 'espejo'
-        name: 'Pronombres Espejo'
-        description: >
-            Una persona que use pronombres espejo quiere que se le trate con los pronombres de la persona con quien está hablando.
-        example:
-            - 'La Persona A usa pronombres espejo.'
-            - 'La Persona B usa {/ella=ella/la}, así que cuando ella hable sobre la Persona A, ella usará “ella/la”.'
-            - 'La Persona C usa {/elli=elli/li} junto con {/ellæ=ellæ/læ} indistintamente, así que cuando elli hable sobre la Persona A, ellæ usará elli/li o ellæ/læ.'
+        routes: ['espejo']
     others: 'Otros pronombres'
     sentence:
         subdomains: ['mis', 'nuestros']

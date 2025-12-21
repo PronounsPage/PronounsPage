@@ -166,6 +166,20 @@ describe.each(codes)('translations for $0', async (code) => {
         }
     });
 
+    test('pronouns.mirror.header contains translations for every config.pronouns.mirror.routes', () => {
+        if (config.pronouns.mirror) {
+            expect(config.pronouns.mirror.routes).toEqual(
+                expect.arrayContaining(Object.keys(deepGet(translations, 'pronouns.mirror.header') ?? {})),
+            );
+        }
+    });
+    test('pronouns.mirror.short contains translations for every config.pronouns.mirror.routes', () => {
+        if (config.pronouns.mirror) {
+            expect(config.pronouns.mirror.routes).toEqual(
+                expect.arrayContaining(Object.keys(deepGet(translations, 'pronouns.mirror.short') ?? {})),
+            );
+        }
+    });
     test('pronouns.ask.header contains translations for every config.pronouns.ask.routes', () => {
         if (config.pronouns.ask) {
             expect(Object.keys(deepGet(translations, 'pronouns.ask.header') ?? {})).toEqual(config.pronouns.ask.routes);

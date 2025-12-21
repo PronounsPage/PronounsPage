@@ -94,6 +94,17 @@ pronouns:
         button: 'Genera un collegamento con un emoji'
         base: 'Emoji (ricordati di passare alla tastiera emoji del tuo dispositivo)'
     generated: 'Questi pronomi sono stati creati con il generatore e il team di pronomi.page non ne assume la responsabilità.'
+    mirror:
+        header:
+            specchio: 'Pronomi specchio'
+        short:
+            specchio: 'pronomi specchio'
+        description: >
+            Una persona che usa i pronomi specchio vuole che le ci si riferisca con gli stessi pronomi della persona con cui sta parlando.
+        example:
+            - 'A usa i pronomi specchio'
+            - 'B usa {#link to=|/lei|}lei/le{/link}, quindi quando A parla con B, A userà i pronomi lei/le per riferirsi a se stessa.'
+            - 'C usa {#link to=|/ləi|}ləi/lɜ{/link} in modo intercambiabile con {#link to=|/loi|}loi/lu{/link}, quindi quando A parla con ləi, A può usare sia ləi/lɜ che loi/lu per riferirsi a se stessu.'
     any:
         header: 'Qualsiasi pronome'
         short: 'Qualsiasi'

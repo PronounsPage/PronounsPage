@@ -71,14 +71,7 @@ pronouns:
                     - ['Dạ, em mua rồi ạ. Ngày mai em sẽ tặng anh ấy ạ.', 'Dạ, em mua rồi ạ. Mai em mang quà đi tặng ạ.']
     emoji: false
     mirror:
-        route: 'nhất-dạng'
-        name: 'Xưng hô giống người đang đối thoại (dùng danh xưng nhất dạng)'
-        description: >
-            Một người dùng danh xưng nhất dạng muốn được dùng cùng danh xưng với người nói.
-        example:
-            - 'Bạn A dùng danh xưng nhất dạng.'
-            - 'Bạn B dùng {/cô ấy=cô ấy}, khi B nhắc đến A, B cũng dùng “cô ấy” để nhắc tới cô ấy (A).'
-            - 'Bạn C dùng {/anh ấy=anh ấy} song song với {/họ=họ}, vì vậy, khi C nhắc đến A, C dùng “anh ấy” hoặc “họ” để nói tới họ (A).'
+        routes: ['nhất-dạng']
     others: 'Các danh xưng khác'
 
 pronunciation:

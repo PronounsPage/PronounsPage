@@ -89,6 +89,17 @@ pronouns:
         button: 'Generer ei lenke med en emoji'
         base: 'Emoji (husk å bytte til emoji-tastaturet på enheten din)'
     generated: 'Disse pronomenene har blitt laget ved bruk av en generator. Teamet bak pronouns.page er ikke ansvarlig for resultata.'
+    mirror:
+        header:
+            speil: 'Speilpronomen'
+            speilpronominal: 'Speilpronominal'
+        description: >
+            En person som bruker speilpronomen, ønsker å bli omtalt med de samme pronomena
+            som personen som snakker om hen.
+        example:
+            - 'Person A bruker speilpronomen.'
+            - 'Person B bruker {#link to=|/hun|}hun/henne{/link}, så når hun snakker om person A, bruker hun «hun/henne» om henne.'
+            - 'Person C bruker {#link to=|/hin|}hin/hins{/link} om hverandre med {#link to=|/hen|}hen/hens{/link}, så når hin snakker om person A, bruker hen enten hin/hins eller hen/hens om hen.'
     any:
         header: 'Alle pronomen'
         short: 'alle'

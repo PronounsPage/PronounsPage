@@ -84,14 +84,7 @@ pronouns:
             possessive_pl_a: '#ajn'
         examples: ['💫', '💙', '✳️']
     mirror:
-        route: 'spegul-pronomoj'
-        name: 'Spegul-pronomoj'
-        description: >
-            Havanto de spegul-pronomoj volas, ke oni uzu siajn pronomoj parolante pri ri.
-        example:
-            - 'Persono A uzas spegul-pronomojn.'
-            - 'Persono B uzas «{/ŝi=ŝi}», do kiam ŝi parolas pri la persono A, ankaŭ ŝi uzas «ŝi».'
-            - 'Persono C uzas «{/ŝli=ŝli}» interŝanĝeble kun «{/ri=ri}», do kiam ri parolas pri la persono A, ri uzas aŭ «{ŝli}» aŭ «{ri}».'
+        routes: ['spegul-pronomoj']
     others: 'Other pronouns'
     shortMorphemes: 1
 

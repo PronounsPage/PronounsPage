@@ -87,6 +87,17 @@ pronouns:
         button: 'Tạo đường link với tên hoặc tên viết tắt'
         base: 'Tên hoặc tên viết tắt'
     generated: 'Những danh xưng này đã được tạo bằng trình tạo danh xưng. Tập thể pronouns.page không chịu bất kì trách nhiệm gì về những danh xưng này.'
+    mirror:
+        header:
+            nhất-dạng: 'Xưng hô giống người đang đối thoại (dùng danh xưng nhất dạng)'
+        short:
+            nhất-dạng: 'nhất dạng'
+        description: >
+            Một người dùng danh xưng nhất dạng muốn được dùng cùng danh xưng với người nói.
+        example:
+            - 'Bạn A dùng danh xưng nhất dạng.'
+            - 'Bạn B dùng {#link to=|/cô ấy|}cô ấy{/link}, khi B nhắc đến A, B cũng dùng “cô ấy” để nhắc tới cô ấy (A).'
+            - 'Bạn C dùng {#link to=|/anh ấy|}anh ấy{/link} song song với {#link to=|/họ|}họ{/link}, vì vậy, khi C nhắc đến A, C dùng “anh ấy” hoặc “họ” để nói tới họ (A).'
     any:
         header: 'Bất kì danh xưng nào'
         short: 'bất kì'
