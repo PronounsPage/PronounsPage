@@ -4,7 +4,7 @@ import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
-import { buildPronoun, parsePronouns } from '#shared/buildPronoun.ts';
+import { buildPronoun, parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import type { Pronoun } from '#shared/classes.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
@@ -139,6 +139,7 @@ describe.each(codes)('translations for $0', async (code) => {
     const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
     const translator = new Translator(translations, baseTranslations, config);
     const pronouns = parsePronouns(config, await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`));
+    const pronounGroups = parsePronounGroups(await loadTsv(`locale/${code}/pronouns/pronounGroups.tsv`));
 
     beforeAll(() => {
         // for router.options.ts
@@ -180,6 +181,12 @@ describe.each(codes)('translations for $0', async (code) => {
         }
     });
 
+    test('pronouns.any.group.short contains variants for pronoun groups', () => {
+        if (config.pronouns.any) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.any.group.short'));
+            expect(pronounGroups.map((group) => group.key)).toEqual(expect.arrayContaining(keys));
+        }
+    });
     test('pronouns.null.header contains translations for every config.pronouns.null.routes', () => {
         if (config.pronouns.null) {
             const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.null.header'));

@@ -141,12 +141,13 @@ pronouns:
             Auch wenn es für manche Menschen sehr wichtig ist, dass bestimmte Pronomen benutzt werden, wenn über sie geredet wird, ist es anderen egal, welche Pronomen für sie verwendet werden.
         options: 'Überprüfe die Optionen {#icon name=share/}{#link to=|/pronomen|}hier{/link}.'
         group:
-            neutrum:
-                short: 'alle mit Neutrum'
-            neopronomen:
-                short: 'alle Neopronomen'
-            sonderzeichen:
-                short: 'alle mit Sonderzeichen'
+            short: |
+                .input {$group :string}
+                .match $group
+                    neutrum {{alle mit Neutrum}}
+                    neopronomen {{alle Neopronomen}}
+                    sonderzeichen {{alle mit Sonderzeichen}}
+                    * {{alle {$group}}}
     ask:
         header: |
             .input {$variant :string}

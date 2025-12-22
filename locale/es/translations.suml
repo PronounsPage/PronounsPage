@@ -77,6 +77,8 @@ pronouns:
     any:
         header: 'Cualquier pronombre'
         short: 'cualquiera'
+        group:
+            short: 'cualquiera {$group}'
         description: >
             Aunque para mucha gente sea muy importante que se utilicen pronombres específicos para hablar de elles,
             a otres no les molesta que les llamen de cualquier manera - mientras que en el contexto sea claro a quién se está hablando.

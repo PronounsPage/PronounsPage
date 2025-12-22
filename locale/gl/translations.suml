@@ -73,6 +73,8 @@ pronouns:
     any:
         header: 'Qualquer pronome'
         short: 'qualquer'
+        group:
+            short: 'qualquer {$group}'
         description: >
             Enquanto para muita gente é importante que se utilize pronomes específicos para falar dels,
             a outres não ês incomoda que sejam chamades de qualquer maneira - conquanto que no contexto esteja claro com quem se está falando.

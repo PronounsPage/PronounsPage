@@ -62,6 +62,8 @@ pronouns:
     any:
         header: '任何代詞'
         short: '任何'
+        group:
+            short: '任何 {$group}'
         description: >
             對不少人來説，以特定的代名詞來稱呼他們是十分重要的。
             同時，亦有人並不在乎別人怎麼叫他們。

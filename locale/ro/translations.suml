@@ -87,6 +87,8 @@ pronouns:
     any:
         header: 'Orice pronume'
         short: 'oricare'
+        group:
+            short: 'oricare {$group}'
         description: >
             Chiar dacă pentru majoritatea persoanelor este foarte important ca oamenii să folosească pronumele potrivite
             pentru ei, pe alții nu îi deranjează să le fie adresați în orice fel – atâta timp cât îți poți da seama din
