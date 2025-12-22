@@ -119,6 +119,8 @@ pronouns:
     any:
         header: 'Qualsiasi pronome'
         short: 'Qualsiasi'
+        group:
+            short: 'Qualsiasi {$group}'
         description: >
             Anche se per molte persone è incredibilmente importante che si usino pronomi specifici per parlare di loro,
             ad altre non importa essere chiamate in un certo modo, fino a quando nel contesto è chiaro a chi si stia

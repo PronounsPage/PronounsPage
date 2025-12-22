@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import { MergedPronounGroup, PronounGroup, PronounLibrary } from '#shared/classes.ts';
-import { deepSet } from '#shared/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { Translations } from '~~/locale/translations.ts';
@@ -178,31 +177,5 @@ describe('when merging pronoun groups by key', () => {
                 },
             ]),
         });
-    });
-});
-
-describe('when displaying merged groups', () => {
-    test('and no group specific translation is available, the key is used', () => {
-        const group = new PronounGroup('Binary forms', ['he', 'she'], null, 'normative-ish');
-        const merged = new MergedPronounGroup('normative', [
-            {
-                group,
-                groupPronouns: { he: pronouns.he, she: pronouns.she },
-            },
-        ]);
-        expect(merged.short(translator)).toBe('any normative');
-    });
-
-    test('and a group specific translation is available, the translation is used', () => {
-        deepSet(translations, 'pronouns.any.group.normative.short', 'both binaries');
-
-        const group = new PronounGroup('Binary forms', ['he', 'she'], null, 'normative-ish');
-        const merged = new MergedPronounGroup('normative', [
-            {
-                group,
-                groupPronouns: { he: pronouns.he, she: pronouns.she },
-            },
-        ]);
-        expect(merged.short(translator)).toBe('both binaries');
     });
 });

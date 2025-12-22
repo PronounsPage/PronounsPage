@@ -122,6 +122,8 @@ pronouns:
     any:
         header: 'Øll fornøvn'
         short: 'øll'
+        group:
+            short: 'øll {$group}'
         description: >
             Sjálvt um fyri nógvum er tað sera týdningarmikið at fólk brúka bestemt fornøvn at tosa um tey,
             so eru tað eisini onnur sum ikki leggja í hvørji fornøvn man brúkar fyri tey

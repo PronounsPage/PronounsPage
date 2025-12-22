@@ -113,14 +113,14 @@ pronouns:
             А другим людям не мешает или даже приятно, когда к ним обращаются с помощью любых местоимений, если из контекста известно, о ком идёт речь.
         options: 'Просмотреть варианты {#icon name=share/}{#link to=|/pronouns|}тут{/link}.'
         group:
-            normative:
-                short: 'любые нормативные'
-            normative-ish:
-                short: 'любые близкие к нормативным'
-            graphical:
-                short: 'любые графические'
-            neopronouns:
-                short: 'любые неоместоимения'
+            short: |
+                .input {$group :string}
+                .match $group
+                    normative {{любые нормативные}}
+                    normative-ish {{любые близкие к нормативным}}
+                    graphical {{любые графические}}
+                    neopronouns {{любые неоместоимения}}
+                    * {{любые {$group}}}
     others: 'Другие формы'
     othersRaw: 'другие'
     or: 'или'

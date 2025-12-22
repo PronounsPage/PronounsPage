@@ -60,6 +60,8 @@ pronouns:
     any:
         header: 'Mistahes asesõnad'
         short: 'mistahes'
+        group:
+            short: 'mistahes {$group}'
     others: ''
     othersRaw: ''
     or: 'või'

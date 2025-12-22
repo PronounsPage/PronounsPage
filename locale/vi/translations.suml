@@ -113,6 +113,8 @@ pronouns:
     any:
         header: 'Bất kì danh xưng nào'
         short: 'bất kì'
+        group:
+            short: 'bất kì {$group}'
         description: >
             Mặc dù đối với nhiều người, việc mọi người sử dụng danh xưng cụ thể để nói về họ là rất quan trọng,
             có những người không phiền khi được xưng bằng bất cứ cách nào – miễn là người nói nói rõ mình đang đề cập đến ai.

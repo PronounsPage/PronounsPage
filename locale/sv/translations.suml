@@ -76,6 +76,8 @@ pronouns:
     any:
         header: 'Vilka pronomen som helst'
         short: 'vilka som helst'
+        group:
+            short: 'vilka som helst {$group}'
         description: >
             Även om det för många är otroligt viktigt att man använder specifika pronomen för att prata om dem
             så har andra inget emot att bli tilltalade på vilket sätt som helst - så länge som det är tydligt vem man pratar om.

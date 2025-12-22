@@ -118,6 +118,8 @@ pronouns:
     any:
         header: 'Any pronouns'
         short: 'any'
+        group:
+            short: 'any {$group}'
         description: >
             Even though for many people it's incredibly important that people use specific pronouns to talk about them,
             others don't mind being addressed in any way – as long as the context is clear as to who one talks about.

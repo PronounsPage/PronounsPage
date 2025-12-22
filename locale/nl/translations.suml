@@ -72,6 +72,8 @@ pronouns:
     any:
         header: 'Elk voornaamwoord'
         short: 'elk'
+        group:
+            short: 'elk {$group}'
         description: >
             Ook al is het voor veel mensen erg belangrijk dat men specifieke voornaamwoorden gebruikt om over hun te praten,
             vinden anderen het geen probleem om op wat voor manier dan ook aangesproken te worden

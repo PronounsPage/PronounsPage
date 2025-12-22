@@ -490,12 +490,16 @@ describe('building the short of a pronoun usage', () => {
         });
     });
     describe('of any group', () => {
+        beforeEach(() => {
+            deepSet(translations, 'pronouns.any.group.short', 'any {$group}');
+        });
+
         test('without specific translation', () => {
             const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
             expect(actual).toEqual({ short: { options: ['any normative'] } });
         });
         test('with specific translation', () => {
-            deepSet(translations, 'pronouns.any.group.normative.short', 'both binaries');
+            deepSet(translations, 'pronouns.any.group.short', 'both binaries');
 
             const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
             expect(actual).toEqual({ short: { options: ['both binaries'] } });

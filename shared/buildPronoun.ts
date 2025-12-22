@@ -303,7 +303,7 @@ export const buildPronounUsage = (
         if (normalisedPath.startsWith(prefix)) {
             const merged = pronounLibrary.byKey()[normalisedPath.substring(prefix.length)];
             if (merged) {
-                return { short: { options: [merged.short(translator)] } };
+                return { short: { options: [translator.translate('pronouns.any.group.short', { group: merged.key })] } };
             }
         }
     }

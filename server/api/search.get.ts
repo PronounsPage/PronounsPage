@@ -566,12 +566,12 @@ const kinds: SearchKind[] = [
                         title: translator.translate('pronouns.any.short'),
                         content: clearLinkedText(translator.translate('pronouns.any.description'), false),
                     });
-                    for (const [variant, merged] of Object.entries(pronounLibrary.byKey())) {
+                    for (const group of Object.keys(pronounLibrary.byKey())) {
                         documents.push({
                             id: documents.length,
                             kind: this.kind,
-                            url: `/${encodeURIComponent(config.pronouns.any)}:${encodeURIComponent(variant)}`,
-                            title: merged.short(translator),
+                            url: `/${encodeURIComponent(config.pronouns.any)}:${encodeURIComponent(group)}`,
+                            title: translator.translate('pronouns.any.group.short', { group }),
                             content: clearLinkedText(translator.translate('pronouns.any.description'), false),
                         });
                     }

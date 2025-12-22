@@ -216,6 +216,40 @@ const convertToMatch = (key: string): Migration => {
     };
 };
 
+const convertGroupShortToMatch = (): Migration => {
+    return async (translationsDocument) => {
+        const path = 'pronouns.any.group'.split('.');
+        const node = traverse(translationsDocument, path);
+        if (node === undefined) {
+            const parent = traverse(translationsDocument, path.slice(0, -1));
+            if (parent === undefined || !(parent instanceof DictNode)) {
+                return undefined;
+            }
+            const index = parent.items.findIndex((entry) => entry.key === 'short');
+            const short = parent.items[index].value as SingleLineScalarNode;
+            parent.items.splice(index + 1, 0, new DictEntry('group', new DictNode([
+                new DictEntry('short', new SingleLineScalarNode(`${short.value} {$group}`, [], undefined), []),
+            ], []), []));
+            return 'added pronouns.any.group.short';
+        }
+        if (!(node instanceof DictNode) || node.items.some((item) => item.key === 'short')) {
+            return undefined;
+        }
+
+        const fallback = traverse(translationsDocument, 'pronouns.any.short'.split('.'));
+        const entry = new DictEntry('short', new VerbatimStringNode([
+            '.input {$group :string}',
+            '.match $group',
+            ...node.items.map((item) => {
+                return `    ${item.key} {{${((item.value as DictNode).items[0].value as SingleLineScalarNode).value}}}`;
+            }),
+            `    * {{${(fallback as SingleLineScalarNode).value} {$group}}}`,
+        ]), []);
+        node.items = [entry];
+        return 'converted pronouns.any.group.short to match';
+    };
+};
+
 const migrations: Migration[] = [
     appendToEnd('user.logout', '%username%', ' @'),
     appendToEnd('user.deleteAccount', '%username%', ' @'),
@@ -230,6 +264,7 @@ const migrations: Migration[] = [
     convertToMatch('pronouns.mirror.short'),
     convertToMatch('pronouns.ask.header'),
     convertToMatch('pronouns.ask.short'),
+    convertGroupShortToMatch(),
 ];
 
 export const migrateTranslationFiles = async (locale: LocaleCode | '_base') => {

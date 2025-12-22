@@ -67,6 +67,8 @@ pronouns:
     any:
         header: 'Ajnaj pronomoj'
         short: 'ajnaj'
+        group:
+            short: 'ajnaj {$group}'
         description: >
             Kvankam por multaj homoj estas tre grave, ke oni uzu specifajn pronomojn priparolante ilin, por aliaj homoj
             tute bonas ajnaj pronomoj – se estas klare, pri kiu oni parolas.

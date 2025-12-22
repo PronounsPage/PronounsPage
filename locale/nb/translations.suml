@@ -113,6 +113,8 @@ pronouns:
     any:
         header: 'Alle pronomen'
         short: 'alle'
+        group:
+            short: 'alle {$group}'
         description: >
             Selv om det for mange folk er veldig viktig at andre bruker spesifikke pronomen til å omtale dem
             så er det også andre som ikke bryr seg om hvilke pronomen du bruker for dem, eller bruker alle pronomen - så lenge det er klart hvem man snakker om.

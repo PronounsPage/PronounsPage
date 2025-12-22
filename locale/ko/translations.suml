@@ -74,6 +74,8 @@ pronouns:
     any:
         header: '아무 대명사'
         short: '아무'
+        group:
+            short: '아무 {$group}'
         description: >
             많은 사람들한테는 똑바로 쓴 대명사가 중요하는데,
             어떤 사람들은 아무 대명사가 괜찮습니다.
