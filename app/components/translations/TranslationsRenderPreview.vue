@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { parseMessage, visit } from 'messageformat';
+import type { Model } from 'messageformat';
 import { useNuxtApp } from 'nuxt/app';
 
 const props = defineProps<{
@@ -10,7 +11,17 @@ const props = defineProps<{
 
 const { $translator: translator } = useNuxtApp();
 
-const message = computed(() => parseMessage(translator.buildMessageFormatSource(props.value)));
+const message = ref<Model.Message | undefined>();
+const error = ref<unknown | undefined>();
+
+watchEffect(() => {
+    try {
+        message.value = parseMessage(translator.buildMessageFormatSource(props.value));
+        error.value = undefined;
+    } catch (caughtError) {
+        error.value = caughtError;
+    }
+});
 
 const params = computed(() => {
     if (message.value === undefined) {
@@ -26,28 +37,14 @@ const params = computed(() => {
     });
     return params;
 });
-
-const { attrs, parts, error } = useTranslatable(
-    () => props.translationKey,
-    params,
-    props.translatable,
-    () => props.value,
-);
-const renderMessageParts = useMessagePartsRenderer();
-
-const render = () => renderMessageParts(
-    parts.value,
-    attrs.value,
-    { preview: true },
-);
 </script>
 
 <template>
-    <template v-if="error">
+    <T v-if="!error" :translatable :params :preview-value="value">{{ translationKey }}</T>
+    <template v-else>
         {{ value }}
+        <div v-if="error" class="alert alert-danger mt-2">
+            {{ error }}
+        </div>
     </template>
-    <render v-else />
-    <div v-if="error" class="alert alert-danger mt-2">
-        {{ error }}
-    </div>
 </template>

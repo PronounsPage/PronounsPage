@@ -2,10 +2,14 @@
 import { mergeProps } from 'vue';
 import type { VNode } from 'vue';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     params?: Record<string, string | number>;
     list?: boolean;
-}>();
+    translatable?: boolean;
+    previewValue?: string | string[];
+}>(), {
+    translatable: true,
+});
 
 const slots = defineSlots<{
     default(): VNode[];
@@ -15,14 +19,19 @@ const key = computed(() => {
     return (slots.default()[0].children as string || '').trim();
 });
 
-const { attrs: attrsForTranslatable, parts } = useTranslatable(key, () => props.params ?? {}, true);
+const { attrs: attrsForTranslatable, parts } = useTranslatable(
+    key,
+    () => props.params ?? {},
+    () => props.translatable,
+    () => props.previewValue,
+);
 const renderMessageParts = useMessagePartsRenderer();
 
 const attrs = useAttrs();
 const render = () => renderMessageParts(
     parts.value,
     mergeProps(attrs, attrsForTranslatable.value),
-    { list: props.list },
+    { list: props.list, preview: props.previewValue !== undefined },
 );
 </script>
 
