@@ -37,10 +37,40 @@ const params = computed(() => {
     });
     return params;
 });
+
+const selectors = computed(() => {
+    if (message.value === undefined || message.value.type === 'message') {
+        return [];
+    }
+    return message.value.selectors.map((variableRef) => variableRef.name);
+});
+
+const variants = computed(() => {
+    if (message.value === undefined || message.value.type === 'message') {
+        return [];
+    }
+    return message.value.variants.map((variant) => {
+        const paramsForSelectors = Object.fromEntries(selectors.value
+            .map((selector, index) => [selector, variant.keys[index]] as const)
+            .filter(([_, key]) => key.type === 'literal')
+            .map(([selector, key]) => [selector, key.value ?? ''] as const));
+        return { keys: variant.keys, params: { ...params.value, ...paramsForSelectors } };
+    });
+});
 </script>
 
 <template>
-    <T v-if="!error" :translatable :params :preview-value="value">{{ translationKey }}</T>
+    <template v-if="!error">
+        <T v-if="selectors.length === 0" :translatable :params :preview-value="value">{{ translationKey }}</T>
+        <table v-else>
+            <tr v-for="(variant, index) of variants" :key="index">
+                <td v-for="(key, keyIndex) of variant.keys" :key="keyIndex">
+                    <code>{{ key.type === 'literal' ? key.value : '*' }}</code>
+                </td>
+                <td><T :translatable :params="variant.params" :preview-value="value">{{ translationKey }}</T></td>
+            </tr>
+        </table>
+    </template>
     <template v-else>
         {{ value }}
         <div v-if="error" class="alert alert-danger mt-2">
