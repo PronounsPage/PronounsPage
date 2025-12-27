@@ -1,8 +1,8 @@
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 import { parseMessage, visit } from 'messageformat';
-import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
-import type { RouteRecordRaw } from 'vue-router';
+import { createMemoryHistory, createRouter } from 'vue-router';
+import type { Router } from 'vue-router';
 
 import { buildPronoun, parsePronouns } from '#shared/buildPronoun.ts';
 import type { Pronoun } from '#shared/classes.ts';
@@ -22,7 +22,7 @@ const typeFlexibleKeys = new Set(['home.generator.alt']);
 interface CustomMatchers<R> {
     toMatchBaseTranslationSchema(): R;
     toBeValidPath(
-        paths: RegExp[],
+        router: Router,
         config: Config,
         translator: Translator,
         pronouns: Record<string, Pronoun>,
@@ -84,15 +84,15 @@ function recursivelyValidateSchema(actual: Translations, base: Translations, par
 function toBeValidPath(
     this: MatcherState,
     actual: string,
-    paths: RegExp[],
+    router: Router,
     config: Config,
     translator: Translator,
     pronouns: Record<string, Pronoun>,
     key: string,
 ): SyncExpectationResult {
     const encoded = encodeURI(actual);
-    const pass = paths.some((matcher) => encoded.match(matcher)) ||
-        buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
+    const location = router.resolve(encoded);
+    const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
     if (pass) {
         return {
             message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
@@ -142,8 +142,8 @@ describe.each(codes)('translations for $0', async (code) => {
     });
 
     test('contain valid internal links', async () => {
-        const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
-        const paths = routes.filter((route) => route.name !== 'path').map((route) => pathToRegexp(route.path));
+        const routes = await routerOptions.routes!(global.originalRoutes);
+        const router = createRouter({ routes, history: createMemoryHistory() });
 
         for (const { key, value } of listTranslations(translator)) {
             const message = parseMessage(value);
@@ -158,7 +158,7 @@ describe.each(codes)('translations for $0', async (code) => {
                         }
                         const match = markup.options.to.value.match(/^(\/.+?)(?:\?.+)?(?:#.+)?$/);
                         if (match) {
-                            expect(match[1]).toBeValidPath(paths, config, translator, pronouns, key);
+                            expect(match[1]).toBeValidPath(router, config, translator, pronouns, key);
                         }
                     }
                 },
