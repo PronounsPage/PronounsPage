@@ -1,4 +1,3 @@
-import fs from 'fs';
 import type { Readable } from 'stream';
 
 import * as Sentry from '@sentry/node';
