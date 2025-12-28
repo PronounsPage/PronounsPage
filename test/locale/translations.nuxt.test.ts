@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import type { Router } from 'vue-router';
 
-import { buildPronoun, parsePronouns } from '#shared/buildPronoun.ts';
+import { buildPronoun, parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import type { Pronoun } from '#shared/classes.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
@@ -116,6 +116,20 @@ function listTranslations(translator: Translator): { key: string; value: string 
         });
 }
 
+const getVariantLiteralKeys = (source: unknown): string[] => {
+    if (typeof source !== 'string') {
+        return [];
+    }
+    const message = parseMessage(source);
+    const keys: string[] = [];
+    visit(message, {
+        variant(variant) {
+            keys.push(...variant.keys.filter((key) => key.type !== '*').map((key) => key.value));
+        },
+    });
+    return keys;
+};
+
 vi.mock('~/src/data.ts');
 
 const codes = ['_base', ...locales.map((locale) => locale.code)];
@@ -125,6 +139,7 @@ describe.each(codes)('translations for $0', async (code) => {
     const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
     const translator = new Translator(translations, baseTranslations, config);
     const pronouns = parsePronouns(config, await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`));
+    const pronounGroups = parsePronounGroups(await loadTsv(`locale/${code}/pronouns/pronounGroups.tsv`));
 
     beforeAll(() => {
         // for router.options.ts
@@ -166,14 +181,46 @@ describe.each(codes)('translations for $0', async (code) => {
         }
     });
 
+    test('pronouns.any.group.short contains variants for pronoun groups', () => {
+        if (config.pronouns.any) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.any.group.short'));
+            expect(pronounGroups.map((group) => group.key)).toEqual(expect.arrayContaining(keys));
+        }
+    });
+    test('pronouns.null.header contains translations for every config.pronouns.null.routes', () => {
+        if (config.pronouns.null) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.null.header'));
+            expect(config.pronouns.null.routes).toEqual(expect.arrayContaining(keys));
+        }
+    });
+    test('pronouns.null.short contains translations for every config.pronouns.null.routes', () => {
+        if (config.pronouns.null) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.null.short'));
+            expect(config.pronouns.null.routes).toEqual(expect.arrayContaining(keys));
+        }
+    });
+    test('pronouns.mirror.header contains translations for every config.pronouns.mirror.routes', () => {
+        if (config.pronouns.mirror) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.mirror.header'));
+            expect(config.pronouns.mirror.routes).toEqual(expect.arrayContaining(keys));
+        }
+    });
+    test('pronouns.mirror.short contains translations for every config.pronouns.mirror.routes', () => {
+        if (config.pronouns.mirror) {
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.mirror.short'));
+            expect(config.pronouns.mirror.routes).toEqual(expect.arrayContaining(keys));
+        }
+    });
     test('pronouns.ask.header contains translations for every config.pronouns.ask.routes', () => {
         if (config.pronouns.ask) {
-            expect(Object.keys(deepGet(translations, 'pronouns.ask.header') ?? {})).toEqual(config.pronouns.ask.routes);
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.ask.header'));
+            expect(config.pronouns.ask.routes).toEqual(expect.arrayContaining(keys));
         }
     });
     test('pronouns.ask.short contains translations for every config.pronouns.ask.routes', () => {
         if (config.pronouns.ask) {
-            expect(Object.keys(deepGet(translations, 'pronouns.ask.short') ?? {})).toEqual(config.pronouns.ask.routes);
+            const keys = getVariantLiteralKeys(deepGet(translations, 'pronouns.ask.short'));
+            expect(config.pronouns.ask.routes).toEqual(expect.arrayContaining(keys));
         }
     });
 });

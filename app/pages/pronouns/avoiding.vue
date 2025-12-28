@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import { shortForVariant } from '#shared/buildPronoun.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -24,7 +23,7 @@ if (!config.pronouns.enabled || !config.pronouns.null) {
 }
 
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('null', variant, translator)}`,
+    title: `${translator.translate('pronouns.intro')}: ${translator.translate('pronouns.null.short', { variant })}`,
     description: translator.translate('pronouns.null.description'),
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);
@@ -40,9 +39,7 @@ useSimpleHead({
         <section>
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
-                    <strong>
-                        <Spelling :text="shortForVariant('null', variant, translator)" />
-                    </strong>
+                    <strong><T :params="{ variant }">pronouns.null.short</T></strong>
                 </h2>
             </div>
         </section>
@@ -65,7 +62,7 @@ useSimpleHead({
         <PronounGroup :pronouns="config.pronouns.null.routes" />
 
         <section>
-            <Share :title="`${$t('pronouns.intro')}: ${shortForVariant('null', variant, translator)}`" />
+            <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.null.short', { variant })}`" />
         </section>
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />

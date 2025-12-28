@@ -117,18 +117,7 @@ pronouns:
             pronoun_dative: '#'
         examples: ['💫', '💙']
     mirror:
-        route: 'spegl'
-        name: 'Spegilsfornøvn'
-        description: >
-            Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
-        example:
-            - 'Persónur A brúkar spegilsfornøvn.'
-            - >
-                Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A,
-                brúkar hon "hon/hennara" at umtalað hana við
-            - >
-                Persónur C brúkar {/tey=tey/teirra} skiftandi við {/hin=hin/hinara},
-                so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.
+        routes: ['spegl']
     others: 'Onnur fornøvn'
 
 pronunciation:

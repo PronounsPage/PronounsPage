@@ -72,16 +72,24 @@ pronouns:
     any:
         header: 'Elk voornaamwoord'
         short: 'elk'
+        group:
+            short: 'elk {$group}'
         description: >
             Ook al is het voor veel mensen erg belangrijk dat men specifieke voornaamwoorden gebruikt om over hun te praten,
             vinden anderen het geen probleem om op wat voor manier dan ook aangesproken te worden
             - zolang de context duidelijk maakt wie hiermee wordt gerefereerd.
         options: 'bekijk de mogelijkheden {#icon name=share/}{#link to=|/voornaamwoorden|}hier{/link}.'
     null:
-        header:
-            geen-voornaamwoorden: 'Geen voornaamwoorden'
-        short:
-            geen-voornaamwoorden: 'geen voornaamwoorden'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                geen-voornaamwoorden {{Geen voornaamwoorden}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                geen-voornaamwoorden {{geen voornaamwoorden}}
+                * {{{$variant}}}
         description: >
             Sommige mensen gebruiken liever geen enkel voornaamwoord, en worden liever aangesproken met
             hun naam, initialen, of willen liever dat je voornaamwoorden ontwijkt door passieve zinnen te maken.

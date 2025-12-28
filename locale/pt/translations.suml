@@ -81,6 +81,8 @@ pronouns:
     any:
         header: 'Qualquer pronome'
         short: 'qualquer'
+        group:
+            short: 'qualquer {$group}'
         description: >
             Enquanto para muites é importante que se utilize conjuntos específicos para falar com elus e delus,
             a outres não es incomoda que sejam tratades de qualquer maneira - conquanto que no contexto seja evidente com/de quem se está falando.

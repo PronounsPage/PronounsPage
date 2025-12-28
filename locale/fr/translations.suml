@@ -71,6 +71,8 @@ pronouns:
     any:
         header: 'N''importe quels pronoms'
         short: 'n’importe'
+        group:
+            short: 'n’importe {$group}'
         description: >
             Même si pour beaucoup de gens, c'est extrêmement important qu'on utilise des pronoms spécifiques pour parler d'eux,
             d'autres ne voient pas de problème à ce qu'on s'adresse à eux de n'importe quelle façon –

@@ -65,6 +65,8 @@ pronouns:
     any:
         header: 'Bármilyen névmás'
         short: 'Bármily.'
+        group:
+            short: 'Bármily. {$group}'
         description: >
             Habár sok ember számára hihetetlenül fontos, hogy konkrét névmásokat használjanak, amikor róluk beszélnek,
             másoknak nem okoz gondot, ha bármilyen módon megszólítják őket – feltéve, hogy a kontextus egyértelmű, hogy kiről van szó.

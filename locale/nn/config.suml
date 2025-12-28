@@ -106,15 +106,7 @@ pronouns:
             possessive: '#s'
         examples: ['💫', '💙']
     mirror:
-        route: 'spegel'
-        name: 'Spegelpronomen / Spegelpronominal'
-        description: >
-            Ein person som brukar spegelpronomen, ynskjer å verta omtala med dei same pronomena
-            som personen som snakkar om hen.
-        example:
-            - 'Person A brukar spegelpronomen.'
-            - 'Person B brukar {/ho=ho/henne}, so når ho snakkar om person A, brukar ho «ho/henne» om henne.'
-            - 'Person C brukar {/hin=hin/hins} om einannan med {/hen=hen/hens}, so når hin snakkar om person A, brukar hen anten hin/hins eller hen/hens om hen.'
+        routes: ['spegel', 'spegelpronominal']
     ask:
         routes: ['spoer', 'spoer-meg']
     others: 'Andre pronomen'

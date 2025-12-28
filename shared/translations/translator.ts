@@ -23,7 +23,7 @@ export class Translator {
         params: Record<string, string | number> = {},
         fallback: string | string[] | undefined = undefined,
     ): string {
-        return this.getMessageFormat(key, fallback).format(params);
+        return this.getMessageFormat(key, fallback).format(params).replaceAll(/[\u2068\u2069]/g, '');
     }
 
     translateList(key: string, params: Record<string, string | number> = {}): string[] {

@@ -71,13 +71,19 @@ pronouns:
         header: 'Utskiftberre former'
         raw: 'utskiftberre'
     null:
-        header:
-            avoiding: 'Unngår kjønna former'
-            no-pronouns: 'ingen pronomen'
-            null: 'null pronomen'
-        short:
-            no-pronouns: 'ingen pronomen'
-            null: 'null pronomen'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                unngår {{Unngår kjønna former}}
+                ingen-pronomen {{ingen pronomen}}
+                null {{null pronomen}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                ingen-pronomen {{ingen pronomen}}
+                null {{null pronomen}}
+                * {{{$variant}}}
         description: >
             Nokre folk føretrekkjer å ikkje bruke nokre pronomen og i staden verta kalla ved namn, initial,
             ved å utelate pronomen i passiv form, eller ved å omstrukturere setninga.
@@ -89,20 +95,43 @@ pronouns:
         button: 'Generer ei lenkje med ein emoji'
         base: 'Emoji (hugs å byte til emoji-tastaturet på eininga di)'
     generated: 'Desse pronomena har vorte laga ved bruk av ein generator. Teamet bak pronouns.page er ikkje ansvarleg for resultata.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                spegel {{Spegelpronomen}}
+                spegelpronominal {{Spegelpronominal}}
+                * {{{$variant}}}
+        short: '{$variant}'
+        description: >
+            Ein person som brukar spegelpronomen, ynskjer å verta omtala med dei same pronomena
+            som personen som snakkar om hen.
+        example:
+            - 'Person A brukar spegelpronomen.'
+            - 'Person B brukar {#link to=|/ho|}ho/henne{/link}, so når ho snakkar om person A, brukar ho «ho/henne» om henne.'
+            - 'Person C brukar {#link to=|/hin|}hin/hins{/link} om einannan med {#link to=|/hen|}hen/hens{/link}, so når hin snakkar om person A, brukar hen anten hin/hins eller hen/hens om hen.'
     any:
         header: 'Alle pronomen'
         short: 'alle'
+        group:
+            short: 'alle {$group}'
         description: >
             Sjølv om det for mange folk er veldig viktig at andre brukar spesifikke pronomen til å omtale dei
             so er det ogso andre som ikkje bryr seg om kva pronomen du brukar for dei, eller brukar alle pronomen - so lenge det er klart kven ein snakkar om.
         options: 'sjekk ut vala her {#icon name=share/}{#link to=|/pronomen|}her{/link}.'
     ask:
-        header:
-            spoer: 'Spør om pronomen'
-            spoer-meg: 'Spør meg'
-        short:
-            spoer: 'spør'
-            spoer-meg: 'spør meg'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                spoer {{Spør om pronomen}}
+                spoer-meg {{Spør meg}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                spoer {{spør}}
+                spoer-meg {{spør meg}}
+                * {{{$variant}}}
         description: >
             Nokre folk føretrekkjer å verta spurt om pronomena sine regelmessig, sidan dei kan
             endra seg avhengig av situasjonen, tid eller kjønnsidentiteten sin flyt.

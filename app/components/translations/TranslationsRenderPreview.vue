@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { parseMessage, visit } from 'messageformat';
+import type { Model } from 'messageformat';
 import { useNuxtApp } from 'nuxt/app';
 
 const props = defineProps<{
@@ -10,7 +11,17 @@ const props = defineProps<{
 
 const { $translator: translator } = useNuxtApp();
 
-const message = computed(() => parseMessage(translator.buildMessageFormatSource(props.value)));
+const message = ref<Model.Message | undefined>();
+const error = ref<unknown | undefined>();
+
+watchEffect(() => {
+    try {
+        message.value = parseMessage(translator.buildMessageFormatSource(props.value));
+        error.value = undefined;
+    } catch (caughtError) {
+        error.value = caughtError;
+    }
+});
 
 const params = computed(() => {
     if (message.value === undefined) {
@@ -27,27 +38,43 @@ const params = computed(() => {
     return params;
 });
 
-const { attrs, parts, error } = useTranslatable(
-    () => props.translationKey,
-    params,
-    props.translatable,
-    () => props.value,
-);
-const renderMessageParts = useMessagePartsRenderer();
+const selectors = computed(() => {
+    if (message.value === undefined || message.value.type === 'message') {
+        return [];
+    }
+    return message.value.selectors.map((variableRef) => variableRef.name);
+});
 
-const render = () => renderMessageParts(
-    parts.value,
-    attrs.value,
-    { preview: true },
-);
+const variants = computed(() => {
+    if (message.value === undefined || message.value.type === 'message') {
+        return [];
+    }
+    return message.value.variants.map((variant) => {
+        const paramsForSelectors = Object.fromEntries(selectors.value
+            .map((selector, index) => [selector, variant.keys[index]] as const)
+            .filter(([_, key]) => key.type === 'literal')
+            .map(([selector, key]) => [selector, key.value ?? ''] as const));
+        return { keys: variant.keys, params: { ...params.value, ...paramsForSelectors } };
+    });
+});
 </script>
 
 <template>
-    <template v-if="error">
-        {{ value }}
+    <template v-if="!error">
+        <T v-if="selectors.length === 0" :translatable :params :preview-value="value">{{ translationKey }}</T>
+        <table v-else>
+            <tr v-for="(variant, index) of variants" :key="index">
+                <td v-for="(key, keyIndex) of variant.keys" :key="keyIndex">
+                    <code>{{ key.type === 'literal' ? key.value : '*' }}</code>
+                </td>
+                <td><T :translatable :params="variant.params" :preview-value="value">{{ translationKey }}</T></td>
+            </tr>
+        </table>
     </template>
-    <render v-else />
-    <div v-if="error" class="alert alert-danger mt-2">
-        {{ error }}
-    </div>
+    <template v-else>
+        {{ value }}
+        <div v-if="error" class="alert alert-danger mt-2">
+            {{ error }}
+        </div>
+    </template>
 </template>

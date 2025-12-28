@@ -75,13 +75,18 @@ pronouns:
         header: 'formar ið kunnu skiftast um'
         raw: 'kann skiftast um'
     null:
-        header:
-            avoiding: 'At ikki brúka kynja formar'
-            no-pronouns: 'eingin fornøvn'
-            null: 'null fornøvn'
-        short:
-            no-pronouns: 'eingin fornøvn'
-            null: 'null fornøvn'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                eingin-fornøvn {{eingin fornøvn}}
+                null {{null fornøvn}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                eingin-fornøvn {{eingin fornøvn}}
+                null {{null fornøvn}}
+                * {{{$variant}}}
         description: >
             Summi fólk vilja heldur ikki brúka nøkur fornøvn, ístaðin at fólk tosa við og um tey við navn, forbókstavir,
             sleppa undan fornøvn við passivari rødd, ella við at umorða setningin.
@@ -93,21 +98,50 @@ pronouns:
         button: 'Ger eitt leinki við eitt kenslutekn'
         base: 'Kenslutekn (minst til at skifta til knappaborðið við kensluteknum á tínari eind)'
     generated: 'Hesi fornøvnini eru gjørd við einum generator. Toymið aftanfyri fornøvn.fo hevur ikki ábyrgd av tí.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                spegl {{Spegilsfornøvn}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                spegl {{Spegilsfornøvn}}
+                * {{{$variant}}}
+        description: >
+            Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
+        example:
+            - 'Persónur A brúkar spegilsfornøvn.'
+            - >
+                Persónur B brúkar {#link to=|/hon|}hon/hennara{/link}, so tá hon tosar um persón A,
+                brúkar hon "hon/hennara" at umtalað hana við
+            - >
+                Persónur C brúkar {#link to=|/tey|}tey/teirra{/link} skiftandi við {#link to=|/hinn|}hinn/hins{/link},
+                so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.
     any:
         header: 'Øll fornøvn'
         short: 'øll'
+        group:
+            short: 'øll {$group}'
         description: >
             Sjálvt um fyri nógvum er tað sera týdningarmikið at fólk brúka bestemt fornøvn at tosa um tey,
             so eru tað eisini onnur sum ikki leggja í hvørji fornøvn man brúkar fyri tey
             - so leingi sum tað er greitt í kontekstinum hvønn man tosar um.
         options: 'Sí møguleikarnar {#icon name=share/}{#link to=|/fornøvn|}her{/link}.'
     ask:
-        header:
-            ask: 'Spyr um fornøvn'
-            ask-me: 'Spyr meg'
-        short:
-            ask: 'spyr'
-            ask-me: 'spyr meg'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                ask {{Spyr um fornøvn}}
+                ask-me {{Spyr meg}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                ask {{spyr}}
+                ask-me {{spyr meg}}
+                * {{{$variant}}}
         description: >
             Summi fólk dáma betur at vera spurd um fornøvn regluliga,
             tí fornøvnini kunnu broytast eftir umstøðum, tíð ella eftir flótandi støðuna av kynssamleikanum.

@@ -4,7 +4,7 @@ definePageMeta({
         if (!config.pronouns.enabled || !config.pronouns.mirror) {
             return [];
         }
-        return withPronounPrefixes(config, [`/${encodeURIComponent(config.pronouns.mirror.route)}`]);
+        return withPronounPrefixesWithVariant(config, config.pronouns.mirror.routes);
     },
 });
 
@@ -15,9 +15,11 @@ if (!config.pronouns.enabled || !config.pronouns.mirror) {
 
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
+const variant = route.meta.variant as string;
+
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${config.pronouns.mirror.name}`,
-    description: config.pronouns.mirror.description,
+    title: `${translator.translate('pronouns.intro')}: ${translator.translate('pronouns.mirror.short', { variant })}`,
+    description: translator.translate('pronouns.mirror.description'),
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);
 </script>
@@ -32,7 +34,7 @@ useSimpleHead({
         <section>
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
-                    <strong><Spelling :text="config.pronouns.mirror.name" /></strong>
+                    <strong><T :params="{ variant }">pronouns.mirror.short</T></strong>
                 </h2>
             </div>
         </section>
@@ -43,23 +45,23 @@ useSimpleHead({
                 <T>pronouns.examples.header</T><T>quotation.colon</T>
             </h2>
             <ul>
-                <li v-for="(example, i) in config.pronouns.mirror.example" :key="i">
-                    <LinkedText :text="example" />
-                </li>
+                <T list>pronouns.mirror.example</T>
             </ul>
         </section>
 
         <section>
             <div class="alert alert-light">
                 <Icon v="info-circle" />
-                <LinkedText :text="config.pronouns.mirror.description" />
+                <T>pronouns.mirror.description</T>
             </div>
         </section>
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
+        <PronounGroup :pronouns="config.pronouns.mirror.routes" />
+
         <section>
-            <Share :title="`${$t('pronouns.intro')}: ${config.pronouns.mirror.name}`" />
+            <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.mirror.short', { variant })}`" />
         </section>
 
         <Separator icon="info" />

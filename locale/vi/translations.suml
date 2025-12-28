@@ -75,21 +75,46 @@ pronouns:
         header: 'Danh xưng hoán đổi'
         raw: 'hoán đổi'
     null:
-        header:
-            tránh: 'Tránh các từ chỉ giới tính'
-            bỏ-danh-xưng: 'không dùng danh xưng'
-            tên: 'danh xưng là tên'
-        short:
-            bỏ-danh-xưng: 'bỏ danh xưng'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                tránh {{Tránh các từ chỉ giới tính}}
+                bỏ-danh-xưng {{không dùng danh xưng}}
+                tên {{danh xưng là tên}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                bỏ-danh-xưng {{bỏ danh xưng}}
+                * {{{$variant}}}
         description: >
             Có người không muốn dùng bất cứ danh xưng nào, thay vào đó là tên, tên viết tắt/kí hiệu,
             việc lược bỏ danh xưng bằng cấu trúc câu bị động, hoặc thay đổi cấu trúc câu nói.
         button: 'Tạo đường link với tên hoặc tên viết tắt'
         base: 'Tên hoặc tên viết tắt'
     generated: 'Những danh xưng này đã được tạo bằng trình tạo danh xưng. Tập thể pronouns.page không chịu bất kì trách nhiệm gì về những danh xưng này.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                nhất-dạng {{Xưng hô giống người đang đối thoại (dùng danh xưng nhất dạng)}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                nhất-dạng {{nhất dạng}}
+                * {{{$variant}}}
+        description: >
+            Một người dùng danh xưng nhất dạng muốn được dùng cùng danh xưng với người nói.
+        example:
+            - 'Bạn A dùng danh xưng nhất dạng.'
+            - 'Bạn B dùng {#link to=|/cô ấy|}cô ấy{/link}, khi B nhắc đến A, B cũng dùng “cô ấy” để nhắc tới cô ấy (A).'
+            - 'Bạn C dùng {#link to=|/anh ấy|}anh ấy{/link} song song với {#link to=|/họ|}họ{/link}, vì vậy, khi C nhắc đến A, C dùng “anh ấy” hoặc “họ” để nói tới họ (A).'
     any:
         header: 'Bất kì danh xưng nào'
         short: 'bất kì'
+        group:
+            short: 'bất kì {$group}'
         description: >
             Mặc dù đối với nhiều người, việc mọi người sử dụng danh xưng cụ thể để nói về họ là rất quan trọng,
             có những người không phiền khi được xưng bằng bất cứ cách nào – miễn là người nói nói rõ mình đang đề cập đến ai.

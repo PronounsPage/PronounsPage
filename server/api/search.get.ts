@@ -6,7 +6,6 @@ import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
-import { shortForVariant } from '#shared/buildPronoun.ts';
 import { Day } from '#shared/calendar/helpers.ts';
 import forbidden from '#shared/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '#shared/helpers.ts';
@@ -534,7 +533,7 @@ const kinds: SearchKind[] = [
                             id: documents.length,
                             kind: this.kind,
                             url: `/${encodeURIComponent(variant)}`,
-                            title: shortForVariant('null', variant, translator),
+                            title: translator.translate('pronouns.null.short', { variant }),
                             content: clearLinkedText(translator.translate('pronouns.null.description'), false),
                         });
                     }
@@ -549,13 +548,15 @@ const kinds: SearchKind[] = [
                     });
                 }
                 if (config.pronouns.mirror) {
-                    documents.push({
-                        id: documents.length,
-                        kind: this.kind,
-                        url: `/${encodeURIComponent(config.pronouns.mirror.route)}`,
-                        title: clearLinkedText(config.pronouns.mirror.name, false),
-                        content: clearLinkedText(config.pronouns.mirror.description, false),
-                    });
+                    for (const variant of config.pronouns.mirror.routes) {
+                        documents.push({
+                            id: documents.length,
+                            kind: this.kind,
+                            url: `/${encodeURIComponent(variant)}`,
+                            title: translator.translate('pronouns.mirror.short', { variant }),
+                            content: translator.translate('pronouns.mirror.description'),
+                        });
+                    }
                 }
                 if (config.pronouns.any) {
                     documents.push({
@@ -565,12 +566,12 @@ const kinds: SearchKind[] = [
                         title: translator.translate('pronouns.any.short'),
                         content: clearLinkedText(translator.translate('pronouns.any.description'), false),
                     });
-                    for (const [variant, merged] of Object.entries(pronounLibrary.byKey())) {
+                    for (const group of Object.keys(pronounLibrary.byKey())) {
                         documents.push({
                             id: documents.length,
                             kind: this.kind,
-                            url: `/${encodeURIComponent(config.pronouns.any)}:${encodeURIComponent(variant)}`,
-                            title: merged.short(translator),
+                            url: `/${encodeURIComponent(config.pronouns.any)}:${encodeURIComponent(group)}`,
+                            title: translator.translate('pronouns.any.group.short', { group }),
                             content: clearLinkedText(translator.translate('pronouns.any.description'), false),
                         });
                     }
@@ -581,7 +582,7 @@ const kinds: SearchKind[] = [
                             id: documents.length,
                             kind: this.kind,
                             url: `/${encodeURIComponent(variant)}`,
-                            title: shortForVariant('ask', variant, translator),
+                            title: translator.translate('pronouns.ask.short', { variant }),
                             content: clearLinkedText(translator.translate('pronouns.ask.description'), false),
                         });
                     }
