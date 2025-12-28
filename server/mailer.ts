@@ -33,8 +33,9 @@ const sendEmail = async (
             from: from || process.env.MAILER_FROM,
             attachments: [
                 {
-                    filename: 'logo.svg',
-                    path: `${rootDir}/public/logo/logo-primary.svg`,
+                    // svg looks better (eg. on retina), but some email clients don't size it properly
+                    filename: 'logo.png',
+                    path: `${rootDir}/public/logo/logo-primary-mail.png`,
                     cid: 'logo@pronouns.page',
                 },
             ],
