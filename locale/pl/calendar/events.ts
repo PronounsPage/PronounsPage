@@ -24,7 +24,7 @@ export default [
     // --- months ---
     new Event('{#link to=|/spis|}Niebinarny Spis Powszechny{/link}', 'Nonbinary', 2, month, EventLevel.Month, ['nonbinary']),
     new Event(
-        '{#link to=|https://transcember.net|}Transcember – miesiąc świadomości zdrowia osób transpłciowych{/link}',
+        '{#link to=|https://transcember.zaimki.pl|}Transcember – miesiąc świadomości zdrowia osób transpłciowych{/link}',
         '_Transcember',
         12,
         month,

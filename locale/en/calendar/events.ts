@@ -14,7 +14,7 @@ export default [
     new Event('{#link to=|/terminology#asexual|}Asexual{/link} Visibility Month (Brazil)', 'Asexual', 10, month, EventLevel.Month, ['asexual', 'asexual spectrum']),
     new Event('Disability Pride Month', '_Disability', 7, month, EventLevel.Month),
     new Event(
-        '{#link to=|https://transcember.net|}Transcember: transgender health awareness month (Poland){/link}',
+        '{#link to=|https://transcember.zaimki.pl|}Transcember: transgender health awareness month (Poland){/link}',
         '_Transcember',
         12,
         month,
