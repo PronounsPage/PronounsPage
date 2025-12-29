@@ -118,6 +118,7 @@ build:
             - 'public/fonts'
             - 'public/logo/logo.svg'
             - 'public/logo/logo-primary.svg'
+            - 'public/logo/logo-primary-mail.png'
             - 'public/bg.png'
             - 'server'
             - 'shared'
