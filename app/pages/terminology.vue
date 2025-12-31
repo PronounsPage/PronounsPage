@@ -9,15 +9,10 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 
-function handleTranslation(translatorParam: typeof translator) {
-    const description = translatorParam.translate('terminology.info');
-    return {
-        title: translatorParam.translate('terminology.headerLong'),
-        description: Array.isArray(description) ? description[0] : description,
-    };
-}
-
-useSimpleHead(handleTranslation(translator), translator);
+useSimpleHead({
+    title: translator.translate('terminology.headerLong'),
+    description: translator.translateList('terminology.info')[0],
+}, translator);
 </script>
 
 <template>
