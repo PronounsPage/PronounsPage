@@ -809,8 +809,8 @@ contact:
         translations:
             header: 'Legg afturat ella rætta umsetingar'
             description: >
-                Manglar ein týðingarstrengur ella er hann skeivur?
-                Trýst á Tillaga týðingar” í síðufótinum og fylg vegleiðingini.
+                Manglar ein týðingarstrengur ella er hann skeivur? Trýst á “Tillaga týðingar” í síðufótinum og fylg
+                vegleiðingini.
         version:
             header: 'Stovnað eina nýggja málútgávu'
             description: >
