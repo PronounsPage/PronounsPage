@@ -35,7 +35,7 @@ export class Translator {
                     list.push('');
                 }
                 list[list.length - 1] += part.value;
-            } else if (part.type === 'markup' && part.kind === 'open' && (part.name === 'paragraph' || part.name === 'item')) {
+            } else if (part.type === 'markup' && part.kind === 'open' && part.name === 'item') {
                 list.push('');
             }
         }
