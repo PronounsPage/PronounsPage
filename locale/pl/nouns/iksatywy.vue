@@ -65,7 +65,7 @@ const config = useConfig();
 useSimpleHead({
     title: translator.translate('nouns.xNouns.header'),
     banner: `img/${config.locale}/flags/iksatywy.png`,
-    description: translator.translate('nouns.xNouns.info')[0],
+    description: translator.translateList('nouns.xNouns.info')[0],
 }, translator);
 
 provide(neutralGenderNameInjectionKey, translator.translate('nouns.xNouns.label'));
