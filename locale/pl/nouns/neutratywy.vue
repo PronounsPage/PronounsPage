@@ -18,7 +18,7 @@ const config = useConfig();
 useSimpleHead({
     title: translator.translate('nouns.neuterNouns.header'),
     banner: `img/${config.locale}/flags/łoś.jpg`,
-    description: translator.translate('nouns.neuterNouns.info')[0],
+    description: translator.translateList('nouns.neuterNouns.info')[0],
 }, translator);
 
 const neuterExtendedDeclension: NounDeclension = {
