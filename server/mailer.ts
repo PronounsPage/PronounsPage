@@ -104,7 +104,7 @@ const templates: Record<string, Template> = {
             </div>
         `,
     },
-    notify: {
+    moderationSummary: {
         subject: 'There are entries awaiting moderation',
         text: 'Entries awaiting moderation:\n\n{{list:stats}}',
         html: `
