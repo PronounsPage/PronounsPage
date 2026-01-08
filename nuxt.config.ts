@@ -14,7 +14,7 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-const version = (await $`git log -n 1 --pretty=format:"%H"`).stdout.toString('utf-8');
+const version = (await $`git log -n 1 --pretty=format:"%H"`.quiet()).text();
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');

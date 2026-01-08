@@ -5,7 +5,7 @@ import SentryCli from '@sentry/cli';
 import './setup.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 
-const version = (await $`git log -n 1 --pretty=format:"%H"`).stdout.toString();
+const version = (await $`git log -n 1 --pretty=format:"%H"`).text();
 
 const notifyRelease = async () => {
     if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {

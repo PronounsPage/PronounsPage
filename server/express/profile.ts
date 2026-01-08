@@ -186,7 +186,6 @@ export class ProfileOptions {
             return;
         }
 
-        // @ts-expect-error -- ParsedQs type is not perfect
         this.default_props = ProfileOptions._parse_props(query_obj.props);
 
         if (locales) {
