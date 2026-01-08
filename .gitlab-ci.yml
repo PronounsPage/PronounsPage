@@ -18,9 +18,7 @@ check:
         - set -o pipefail
         - export NODE_ENV=development
         - apt-get update && apt-get install -y curl unzip
-        # 2. Run the official Bun installation script via curl
         - curl -fsSL https://bun.sh/install | bash
-        # 3. Add the Bun binary directory to the PATH for the current session
         - export PATH="$HOME/.bun/bin:$PATH"
         - >
             start_section () {
@@ -53,7 +51,7 @@ check:
         - end_section
 
         - start_section "Unit Tests"
-        - bun --bun run vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
+        - npm test --reporter=default --reporter=junit --outputFile=junit.xml || record_failure
         - end_section
 
         - start_section "Check linting rules"
@@ -86,9 +84,12 @@ check:
     artifacts:
         reports:
             junit: junit.xml
-            coverage_report:
-                coverage_format: cobertura
-                path: coverage/cobertura-coverage.xml
+            # NOTE: Sadly, Bun does not yet support the 'node:inspect' module which is required by cobertura,
+            # so we cannot yet generate coverage reports in that format. I hope that we will be able to do it soon
+
+            # coverage_report:
+            #     coverage_format: cobertura
+            #     path: coverage/cobertura-coverage.xml
             codequality: gl-codequality.json
     timeout: 20m
 

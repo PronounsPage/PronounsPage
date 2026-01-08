@@ -13,7 +13,7 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
 	bun install
 	bun --bun run prepare-dev
-	bun --bun run run-file server/migrate.ts
+	bun server/migrate.ts
 
 lint:
 	bun --bun run lint
@@ -26,12 +26,12 @@ run:
 
 build: install
 	bun --bun run build
-	bun --bun run run-file server/sentry.ts release
+	bun server/sentry.ts release
 deploy:
 	bun install -P
-	bun --bun run run-file server/migrate.ts
+	bun server/migrate.ts
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
-	-bun --bun run run-file server/sentry.ts deploy
+	-bun server/sentry.ts deploy
 
 migrate:
-	bun --bun run run-file server/migrate.ts
+	bun server/migrate.ts

@@ -7,7 +7,7 @@
         "./server/dotenv.ts"
     ],
     "scripts": {
-        "prepare-dev": "nuxt prepare && bun --bun run run-file locale/generate.ts",
+        "prepare-dev": "nuxt prepare && bun locale/generate.ts",
         "dev": "nuxt dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
         "run-file": "JITI_ALIAS='{\"~~\":\"#root\"}' node --import=jiti/register --env-file=.env",

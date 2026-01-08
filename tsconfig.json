@@ -30,6 +30,14 @@
         "moduleResolution": "bundler",
         "allowImportingTsExtensions": true,
         "verbatimModuleSyntax": true,
-        "noEmit": true
+        "noEmit": true,
+        
+        // Mappers
+        "paths": {
+            "~~/*": ["./*"],
+            "~/*": ["./app/*"],
+            "#shared/*": ["./shared/*"],
+            "#build/*": ["./build/*"]
+        }
     }
 }
