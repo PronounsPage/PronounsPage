@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+
 import { useNuxtApp } from 'nuxt/app';
 import type { FetchOptions } from 'ofetch';
 import { getCurrentInstance, h, render } from 'vue';
