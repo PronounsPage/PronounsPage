@@ -13,11 +13,15 @@ check:
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
-    image: oven/bun:latest
+    image: node:22.16.0
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
-        - apt update && apt install -y git
+        - apt-get update && apt-get install -y curl unzip
+        # 2. Run the official Bun installation script via curl
+        - curl -fsSL https://bun.sh/install | bash
+        # 3. Add the Bun binary directory to the PATH for the current session
+        - export PATH="$HOME/.bun/bin:$PATH"
         - >
             start_section () {
                 current_section=$1;
@@ -116,7 +120,8 @@ build:
             - 'locale'
             - 'migrations'
             - 'public/fonts'
-            - 'public/logo'
+            - 'public/logo/logo.svg'
+            - 'public/logo/logo-primary.svg'
             - 'public/bg.png'
             - 'server'
             - 'shared'
