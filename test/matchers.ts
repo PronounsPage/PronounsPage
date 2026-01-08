@@ -1,19 +1,19 @@
 import type { AsyncExpectationResult, SyncExpectationResult, MatcherState } from '@vitest/expect';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
+import { parseMessage, validate } from 'messageformat';
+import type { Router } from 'vue-router';
 
-import { loadSuml } from '~~/server/loader.ts';
 import { buildPronoun } from '#shared/buildPronoun.ts';
 import type { Pronoun } from '#shared/classes.ts';
-import { Translator } from '#shared/translations/translator.ts';
+import { Example } from '#shared/language/examples.ts';
+import type { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
-
-import { Example } from '#shared/language/examples.ts';
+import { loadSuml } from '~~/server/loader.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 const typeFlexibleKeys = new Set(['home.generator.alt']);
-
 
 const validator = new HtmlValidate({
     extends: [
@@ -53,7 +53,7 @@ export async function toBeValidHTML(actual: string): AsyncExpectationResult {
     }
 }
 
-export function specificTypeOf(value: unknown): string | null {
+function specificTypeOf(value: unknown): string | null {
     if (typeof value === 'object') {
         if (value === null) {
             return null;
@@ -82,7 +82,7 @@ export function toMatchBaseTranslationSchema(actual: Translations): SyncExpectat
     }
 }
 
-export function recursivelyValidateSchema(actual: Translations, base: Translations, parentKey: string = ''): string[] {
+function recursivelyValidateSchema(actual: Translations, base: Translations, parentKey: string = ''): string[] {
     const messages = [];
     for (const [property, value] of Object.entries(actual)) {
         const key = parentKey ? `${parentKey}.${property}` : property;
@@ -103,15 +103,15 @@ export function recursivelyValidateSchema(actual: Translations, base: Translatio
 export function toBeValidPath(
     this: MatcherState,
     actual: string,
-    paths: RegExp[],
+    router: Router,
     config: Config,
     translator: Translator,
     pronouns: Record<string, Pronoun>,
     key: string,
 ): SyncExpectationResult {
     const encoded = encodeURI(actual);
-    const pass = paths.some((matcher) => encoded.match(matcher)) ||
-        buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
+    const location = router.resolve(encoded);
+    const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
     if (pass) {
         return {
             message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
@@ -142,6 +142,33 @@ export function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncE
         return {
             message: () => 'expected example to have invalid morphemes',
             pass: true,
+        };
+    }
+}
+
+export function toBeValidMessageFormat2Syntax(
+    this: MatcherState,
+    actual: string,
+    key: string,
+): SyncExpectationResult {
+    let error = undefined;
+    try {
+        const message = parseMessage(actual);
+        validate(message);
+    } catch (caughtError) {
+        error = caughtError;
+    }
+    if (error === undefined) {
+        return {
+            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                'to be invalid MessageFormat 2 syntax',
+            pass: true,
+        };
+    } else {
+        return {
+            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                `to be valid MessageFormat 2 syntax: ${error}`,
+            pass: false,
         };
     }
 }

@@ -3,26 +3,26 @@ import 'vitest';
 import type {
     AsymmetricMatchersContaining as VitestAsymmetricMatchersContaining,
     Assertion as VitestAssertion,
-    ExpectStatic as VitestExpectStatic
+    ExpectStatic as VitestExpectStatic,
 } from 'vitest';
+
+import type { Pronoun } from '#shared/classes.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { Translations } from '~~/locale/translations.ts';
-import type { Pronoun } from '#shared/classes.ts';
 import 'bun';
 
-interface MyCustomMatchers <R> {
+interface MyCustomMatchers<R> {
     toMatchBaseTranslationSchema(): R;
     toBeValidPath(
-        paths: RegExp[],
+        router: Router,
         config: Config,
         translator: Translator,
         pronouns: Record<string, Pronoun>,
-        key: string
+        key: string,
     ): R;
     toBeValidMessageFormat2Syntax(key: string): R;
     toBeValidHTML(): Promise<R>;
-    toHaveValidMorphemes( morphemes: string[]): R;
+    toHaveValidMorphemes(morphemes: string[]): R;
 }
 
 declare module 'vitest' {

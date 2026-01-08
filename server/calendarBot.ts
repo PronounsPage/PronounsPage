@@ -30,7 +30,7 @@ type Publishers = {
         image: ReadStream | null,
         rootId: PublisherIds[P] | undefined,
         previousId: PublisherIds[P] | undefined,
-        locale: string
+        locale: string,
     ) => Promise<PublisherIds[P] | undefined>;
 };
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import type { LocaleDescription, LocaleCode } from '~~/locale/locales.ts';
+import type { LocaleDescription } from '~~/locale/locales.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

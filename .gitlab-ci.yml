@@ -13,10 +13,13 @@ check:
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
-    image: oven/bun:latest
+    image: oven/bun:debian
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
+        - >
+            apt-get update -y
+            apt-get install -y git 
         - >
             start_section () {
                 current_section=$1;
@@ -40,7 +43,6 @@ check:
         - start_section "Install Dependencies & Setup Environment"
         - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
         - git config --global credential.helper store
-        - corepack enable pnpm
         - make install || record_failure
         - end_section
 

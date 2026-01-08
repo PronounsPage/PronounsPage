@@ -5,7 +5,7 @@ import SQL from 'sql-template-strings';
 import { decodeTime, ulid } from 'ulid';
 
 import type { Config } from '../locale/config.ts';
-import type { LocaleDescription, LocaleCode } from '../locale/locales.ts';
+import type { LocaleDescription } from '../locale/locales.ts';
 import type { Translations } from '../locale/translations.ts';
 
 import { newDate } from '#shared/helpers.ts';

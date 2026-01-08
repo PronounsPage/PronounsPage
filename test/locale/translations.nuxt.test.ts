@@ -1,11 +1,9 @@
-import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 import { parseMessage, visit } from 'messageformat';
 import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
-import { buildPronoun, parsePronouns } from '#shared/buildPronoun.ts';
-import type { Pronoun } from '#shared/classes.ts';
+import { parsePronouns } from '#shared/buildPronoun.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import routerOptions from '~/router.options.ts';
@@ -87,4 +85,3 @@ describe.each(codes)('translations for $0', async (code) => {
         }
     });
 });
-
