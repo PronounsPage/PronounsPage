@@ -1,11 +1,10 @@
-import childProcess from 'node:child_process';
-import { promisify } from 'node:util';
 import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
+import { $ } from 'bun';
 
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
@@ -15,8 +14,7 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-const exec = promisify(childProcess.exec);
-const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
+const version = (await $`git log -n 1 --pretty=format:"%H"`).stdout.toString('utf-8');
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
@@ -108,7 +106,7 @@ export default defineNuxtConfig({
         esbuild: {
             options: esBuildOptions,
         },
-        preset: 'node-cluster',
+        preset: 'bun',
         storage: {
             calendar: {
                 driver: 'fs-lite',

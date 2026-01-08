@@ -3,7 +3,7 @@ import { sendRedirect } from 'h3';
 import type { LazyDatabase } from '..';
 
 import locales from '~~/locale/locales.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
+import type { LocaleDescription, LocaleCode } from '~~/locale/locales.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 
 /**

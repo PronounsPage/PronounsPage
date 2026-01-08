@@ -13,7 +13,7 @@ check:
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
-    image: node:22.16.0
+    image: oven/bun:latest
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
@@ -45,15 +45,15 @@ check:
         - end_section
 
         - start_section "Type checking"
-        - pnpm nuxt typecheck || record_failure
+        - bun --bun run nuxt typecheck || record_failure
         - end_section
 
         - start_section "Unit Tests"
-        - pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
+        - bun --bun run vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
         - end_section
 
         - start_section "Check linting rules"
-        - pnpm lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
+        - bun --bun run lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
         - end_section
 
         - start_section "Check for fixable problems"
@@ -63,12 +63,12 @@ check:
         # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
-        - pnpm run-file server/migrate.ts || record_failure "Smoke test migrate"
-        - pnpm run-file server/calendarBot.ts en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
-        - pnpm run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
-        - pnpm run-file server/notify.ts || record_failure "Smoke test notify"
-        - pnpm run-file server/stats.ts || record_failure "Smoke test stats"
-        - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
+        - bun --bun run run-file server/migrate.ts || record_failure "Smoke test migrate"
+        - bun --bun run run-file server/calendarBot.ts en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
+        - bun --bun run run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
+        - bun --bun run run-file server/notify.ts || record_failure "Smoke test notify"
+        - bun --bun run run-file server/stats.ts || record_failure "Smoke test stats"
+        - bun --bun run run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
         - end_section
 
         - >

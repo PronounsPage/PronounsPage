@@ -1,16 +1,6 @@
-/locale/*/db.sqlite
+*.sqlite*
 
-/db.sqlite
-/db.sqlite-shm
-/db.sqlite-wal
-/db.sqlite-*
-
-/audit.sqlite
-
-/*.sqlite
-
-/daemonise.json
-/daemonise.log
+/daemonise.*
 
 /keys
 

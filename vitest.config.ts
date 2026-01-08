@@ -1,9 +1,7 @@
 import { defineVitestProject } from '@nuxt/test-utils/config';
 import { defineConfig } from 'vitest/config';
 
-const setupFiles = [
-    './test/matchers.ts',
-];
+const setupFiles = ['./test/setup.ts'];
 
 export default defineConfig({
     test: {

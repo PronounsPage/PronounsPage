@@ -1,13 +1,10 @@
-import childProcess from 'node:child_process';
-import { promisify } from 'node:util';
-
+import { $ } from 'bun';
 import SentryCli from '@sentry/cli';
 
 import './setup.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 
-const exec = promisify(childProcess.exec);
-const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
+const version = (await $`git log -n 1 --pretty=format:"%H"`).stdout.toString();
 
 const notifyRelease = async () => {
     if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {

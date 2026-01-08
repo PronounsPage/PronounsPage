@@ -10,7 +10,7 @@ import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
+import type { LocaleDescription, LocaleCode } from '~~/locale/locales.ts';
 
 // no need to be super secure, just a sign that the page is not public
 const TESTER_PASSWORD_HASH = '3754c03824c4ea3b13e7b4b2d7ad35992dbf64f9ee680493fc7093bf176f49e5';
@@ -229,7 +229,7 @@ const loadAds = async (): Promise<void> => {
 
 <style lang="scss">
     @import "~/assets/variables";
-    @import "../../node_modules/.pnpm/avris-sorter@0.0.3/node_modules/avris-sorter/dist/Sorter.min.css";
+    @import "~~/node_modules/avris-sorter/dist/Sorter.min.css";
 
     .vh {
         min-height: calc(100vh - #{$header-height});

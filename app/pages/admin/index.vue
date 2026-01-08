@@ -9,7 +9,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadConfig } from '~/src/data.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
+import type { LocaleDescription, LocaleCode } from '~~/locale/locales.ts';
 
 const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
 useSimpleHead({

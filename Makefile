@@ -11,28 +11,27 @@ install:
 	if [ ! -d "${KEYS_DIR}" ]; then mkdir -p ${KEYS_DIR}; openssl genrsa  -out ${KEYS_DIR}/private.pem 2048; openssl rsa -in ${KEYS_DIR}/private.pem -outform PEM -pubout -out ${KEYS_DIR}/public.pem; fi
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
-	pnpm install
-	pnpm prepare-dev
-	pnpm run-file server/migrate.ts
+	bun install
+	bun --bun run prepare-dev
+	bun --bun run run-file server/migrate.ts
 
 lint:
-	pnpm lint
+	bun --bun run lint
 
 test:
-	pnpm test
+	bun --bun run test
 
 run:
-	pnpm dev
+	bun --bun run dev
 
 build: install
-	pnpm build
-	pnpm run-file server/sentry.ts release
-
+	bun --bun run build
+	bun --bun run run-file server/sentry.ts release
 deploy:
-	pnpm install -P
-	pnpm run-file server/migrate.ts
+	bun install -P
+	bun --bun run run-file server/migrate.ts
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
-	-pnpm run-file server/sentry.ts deploy
+	-bun --bun run run-file server/sentry.ts deploy
 
 migrate:
-	pnpm run-file server/migrate.ts
+	bun --bun run run-file server/migrate.ts
