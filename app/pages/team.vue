@@ -3,11 +3,11 @@ import { useNuxtApp, useAsyncData } from 'nuxt/app';
 
 import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
-import useSpelling from '../composables/useSpelling.ts';
 
 import { random } from '#shared/helpers.ts';
 import type { Admin } from '#shared/user.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
+import { useSpellingStore } from '~/store/spelling.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 definePageMeta({
@@ -26,7 +26,7 @@ useSimpleHead({
     title: translator.translate('contact.team.name'),
     description: translator.translate('contact.team.description'),
 }, translator);
-const { convertName } = useSpelling();
+const { convertName } = useSpellingStore();
 
 const teamAsyncData = useAsyncData(async () => {
     const membersByLocaleRaw = await $fetch('/api/admin/list');
@@ -88,9 +88,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
         <section>
             <p><T>contact.team.description</T></p>
             <ul v-if="$te('contact.team.extra')">
-                <li v-for="item in $t('contact.team.extra')">
-                    <LinkedText :text="item" />
-                </li>
+                <T list>contact.team.extra</T>
             </ul>
         </section>
 

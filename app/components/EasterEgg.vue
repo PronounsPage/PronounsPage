@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
-import { useMainStore } from '../store/index.ts';
 
+import { useSpellingStore } from '~/store/spelling.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -10,7 +10,6 @@ const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'Ar
 interface Egg {
     spelling: string;
     message: string;
-    init?: () => Promise<void>;
 }
 
 const EGGS_BY_LOCALE: Partial<Record<LocaleCode, Egg>> = {
@@ -21,25 +20,11 @@ const EGGS_BY_LOCALE: Partial<Record<LocaleCode, Egg>> = {
     en: {
         spelling: 'shavian',
         message: 'Congrats! You\'ve discovered an easter egg!<br/>Check out details in the footer, all the way down!',
-        init(): Promise<void> {
-            return new Promise((resolve, reject) => {
-                const font = document.createElement('link');
-                font.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap';
-                font.rel = 'stylesheet';
-                document.head.appendChild(font);
-
-                const script = document.createElement('script');
-                script.src = 'https://unpkg.com/to-shavian@0.3.1/dist/index.js';
-                script.onload = () => resolve();
-                script.onerror = () => reject(new Error(`Script load error for ${script.src}`));
-                document.head.appendChild(script);
-            });
-        },
     },
 };
 
 const config = useConfig();
-const store = useMainStore();
+const { spellingCode } = storeToRefs(useSpellingStore());
 const dialogue = useDialogue();
 
 const lastCharacters = ref<string[]>([]);
@@ -48,11 +33,8 @@ const egg = EGGS_BY_LOCALE[config.locale];
 const keypressed = async (event: KeyboardEvent) => {
     lastCharacters.value = [...lastCharacters.value.slice(-9), event.key];
     if (lastCharacters.value.join(',') === konami.join(',') && egg) {
-        if (egg.init) {
-            await egg.init();
-        }
         await dialogue.alert(egg.message);
-        store.setSpelling(egg.spelling);
+        spellingCode.value = egg.spelling;
     }
 };
 onMounted(() => {
@@ -68,7 +50,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div v-if="egg && store.spelling === egg.spelling" class="my-5">
+    <div v-if="egg && spellingCode === egg.spelling" class="my-5">
         <Separator icon="smile-wink" />
         <div class="row my-5">
             <div class="col-12 col-md-6 offset-md-3">
@@ -82,7 +64,7 @@ onUnmounted(() => {
                     </p>
                     <p>
                         <a href="https://futurysci.avris.it" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="Więcej informacji" /></a>
-                        <button type="button" class="btn btn-outline-danger btn-sm" @click="store.setSpelling(null)">
+                        <button type="button" class="btn btn-outline-danger btn-sm" @click="spellingCode = null">
                             <Spelling text="Wyłącz" />
                         </button>
                     </p>
@@ -97,7 +79,7 @@ onUnmounted(() => {
                     </p>
                     <p>
                         <a href="https://www.shavian.info/" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="More info" /></a>
-                        <button type="button" class="btn btn-outline-danger btn-sm" @click="store.setSpelling(null)">
+                        <button type="button" class="btn btn-outline-danger btn-sm" @click="spellingCode = null">
                             <Spelling text="Disable" />
                         </button>
                     </p>

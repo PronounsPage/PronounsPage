@@ -1,4 +1,3 @@
-import fs from 'fs';
 import type { Readable } from 'stream';
 
 import * as Sentry from '@sentry/node';
@@ -11,8 +10,6 @@ import { rootDir } from './paths.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 
 const color = '#C71585';
-const logo = fs.readFileSync(`${rootDir}/public/logo/logo-primary.svg`).toString('utf-8');
-const logoEncoded = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 
 let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
 if (!transport && env === 'development') {
@@ -34,6 +31,14 @@ const sendEmail = async (
             text,
             html,
             from: from || process.env.MAILER_FROM,
+            attachments: [
+                {
+                    // svg looks better (eg. on retina), but some email clients don't size it properly
+                    filename: 'logo.png',
+                    path: `${rootDir}/public/logo/logo-primary-mail.png`,
+                    cid: 'logo@pronouns.page',
+                },
+            ],
         });
 
         if (env === 'development') {
@@ -80,14 +85,16 @@ const templates: Record<string, Template> = {
                     'background': '#f8f8f8',
                     'border-bottom': '1px solid #aaa',
                     'font-size': '20px',
+                    'font-weight': 'bold',
                     color,
                 })}">
-                    <img src="${logoEncoded}" style="${processStyles({
-                        'height': '24px',
-                        'width': '24px',
-                        'position': 'ralative',
-                        'top': '6px',
+                    <img src="cid:logo@pronouns.page" style="${processStyles({
+                        'height': '32px',
+                        'width': '32px',
+                        'position': 'relative',
+                        'top': '4px',
                         'margin-right': '6px',
+                        'display': 'inline-block',
                     })}" alt="Logo"/>
                     [[title]]
                 </div>
@@ -97,7 +104,7 @@ const templates: Record<string, Template> = {
             </div>
         `,
     },
-    notify: {
+    moderationSummary: {
         subject: 'There are entries awaiting moderation',
         text: 'Entries awaiting moderation:\n\n{{list:stats}}',
         html: `

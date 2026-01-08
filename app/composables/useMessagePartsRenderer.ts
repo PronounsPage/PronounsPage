@@ -2,6 +2,7 @@ import type { MessagePart } from 'messageformat';
 import { h, mergeProps } from 'vue';
 
 import { Icon, NuxtLink } from '#components';
+import { useSpellingStore } from '~/store/spelling.ts';
 
 interface RenderOptions {
     list?: boolean;
@@ -9,7 +10,8 @@ interface RenderOptions {
 }
 
 export default () => {
-    const { handleSpelling, wrapperClass } = useSpelling();
+    const { handleSpelling } = useSpellingStore();
+    const { wrapperClass } = storeToRefs(useSpellingStore());
 
     return (parts: MessagePart<never>[], attrs: Record<string, unknown>, renderOptions: RenderOptions = {}) => {
         const stack: { name: string; options?: Record<string, unknown>; children: (VNode | string)[] }[] = [

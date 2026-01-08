@@ -83,7 +83,7 @@ const config = useConfig();
 useSimpleHead({
     title: translator.translate('nouns.dukajNouns.header'),
     banner: `img/${config.locale}/flags/dukaizmy.jpg`,
-    description: translator.translate('nouns.dukajNouns.info')[0],
+    description: translator.translateList('nouns.dukajNouns.info')[0],
 }, translator);
 
 provide(neutralGenderNameInjectionKey, translator.translate('nouns.dukajNouns.label'));

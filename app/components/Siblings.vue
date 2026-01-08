@@ -33,7 +33,7 @@ const config = useConfig();
             </a>
         </li>
         <li class="mb-2">
-            <a href="https://transcember.net" target="_blank" rel="noopener">
+            <a href="https://transcember.zaimki.pl" target="_blank" rel="noopener">
                 <Icon v="transcember.svg" />
                 <span v-if="config.locale === 'pl'">Transcember – miesiąc świadomości zdrowia osób transpłciowych</span>
                 <span v-else>Transcember – transgender health awareness month</span>

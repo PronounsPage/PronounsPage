@@ -309,7 +309,7 @@ groups:
         conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'binnen-i']
         description: >
             Diese Formen benutzen Sonderzeichen, die der Trennung der Bestandteile dienen
-            und vor einem Vokal als {https://de.wikipedia.org/wiki/Glottaler_Plosiv=Glottisschlag} ausgesprochen werden.
+            und vor einem Vokal als {#link to=|https://de.wikipedia.org/wiki/Glottaler_Plosiv|}Glottisschlag{/link} ausgesprochen werden.
 conventions:
     maskulinum:
         name: 'Maskulinum'
@@ -550,7 +550,7 @@ conventions:
         collapsible: true
         description:
             - >
-                Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.
+                Bekannt als {#link to=|https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/|}Entgendern nach Phettberg{/link}.
             - 'Im Singular wird als Artikel das Neutrum verwendet.'
         morphemes:
             article_n: 'das'
@@ -594,12 +594,12 @@ conventions:
         description:
             - >
                 Verwendet u.a. in den Romanen
-                „{https://projektwerkstatt.de/media/text/ebooks_hinter_den_laboren.pdf=Hinter den Laboren}“
-                und „{https://projektwerkstatt.de/media/text/ebooks_suizidalien.pdf=Suizidalien}“,
+                „{#link to=|https://projektwerkstatt.de/media/text/ebooks_hinter_den_laboren.pdf|}Hinter den Laboren{/link}“
+                und „{#link to=|https://projektwerkstatt.de/media/text/ebooks_suizidalien.pdf|}Suizidalien{/link}“,
                 sowie bekannt in aktivistischen Kontexten.
             - >
-                Eine Variante benutzt {https://uebers-klima-reden.de/aktivisti/=das -i Suffix als geschlechtsneutralen Pluralmarker},
-                medial ist jedoch {https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/=das -i Suffix als Singularmarker und -is als Pluralmarker} etabliert.
+                Eine Variante benutzt {#link to=|https://uebers-klima-reden.de/aktivisti/|}das -i Suffix als geschlechtsneutralen Pluralmarker{/link},
+                medial ist jedoch {#link to=|https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/|}das -i Suffix als Singularmarker und -is als Pluralmarker{/link} etabliert.
             - 'Im Singular wird als Artikel das Neutrum verwendet.'
         morphemes:
             article_n: 'das'
@@ -641,8 +641,8 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.'
-            - 'Siehe auch: {/en/em=Neopronomen „en“}'
+            - 'Formen vorgestellt vom {#link to=|https://geschlechtsneutral.net/|}Verein für geschlechtsneutrales Deutsch{/link}.'
+            - 'Siehe auch: {#link to=|/en/em|}Neopronomen „en“{/link}'
         morphemes:
             article_n: 'de'
             article_g: 'ders'
@@ -683,8 +683,8 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}'
-            - 'Siehe auch: {/nin=Neopronomen „nin/nim“}.'
+            - 'Formen vorgestellt von {#link to=|https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf|}Cabala de Sylvain und Carsten Balzer{/link}'
+            - 'Siehe auch: {#link to=|/nin|}Neopronomen „nin/nim“{/link}.'
         morphemes:
             article_n: 'din'
             article_g: 'dins'
@@ -722,7 +722,7 @@ conventions:
         collapsible: true
         description:
             - 'Formen vorgestellt von Lann Hornscheidt.'
-            - 'Siehe auch: {/ens=Neopronomen „ens“}.'
+            - 'Siehe auch: {#link to=|/ens|}Neopronomen „ens“{/link}.'
             - '„ens“ ist dabei dem Mittelteil aus „Mensch“ entnommen.'
         morphemes:
             article_n: 'dens'
@@ -752,8 +752,8 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von {https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/=Lann Hornscheidt und Lio Oppenländer}.'
-            - 'Siehe auch: {/ex=Neopronomen „ex“}.'
+            - 'Formen vorgestellt von {#link to=|https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/|}Lann Hornscheidt und Lio Oppenländer{/link}.'
+            - 'Siehe auch: {#link to=|/ex|}Neopronomen „ex“{/link}.'
             - >
                 „ex“ steht für Exit Gender und soll in Abgrenzung zu anderen Formen explizit beschreiben,
                 dass sich eine Person nicht über Gender versteht.
@@ -777,8 +777,8 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.'
-            - 'Siehe auch: {/oj=Neopronomen „oj/ojm“}.'
+            - 'Formen vorgestellt von {#link to=|https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik|}Frumble{/link}.'
+            - 'Siehe auch: {#link to=|/oj|}Neopronomen „oj/ojm“{/link}.'
             - >
                 Die Idee ist, die theoretisch unspezifischen Formen auf -t, -ent, -ant und -or
                 im Singular nicht durchzugendern:
@@ -810,7 +810,7 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von {https://geschlechtsneutralesdeutsch.com/=Geschlechtsneutrales Deutsch}.'
+            - 'Formen vorgestellt von {#link to=|https://geschlechtsneutralesdeutsch.com/|}Geschlechtsneutrales Deutsch{/link}.'
         morphemes:
             article_n: 'dai'
             article_g: 'dais'

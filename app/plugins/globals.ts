@@ -5,6 +5,7 @@ import { decodeTime } from 'ulid';
 
 import { LoadScriptError } from '#shared/errors.ts';
 import { useMainStore } from '~/store/index.ts';
+import { useSpellingStore } from '~/store/spelling.ts';
 
 declare global {
     interface Window {
@@ -32,16 +33,16 @@ declare module 'vue' {
     }
 }
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(async (nuxtApp) => {
     const store = useMainStore(nuxtApp.$pinia as Pinia);
-    const spellingCookie = useCookie('spelling');
-    store.setSpelling(spellingCookie.value ?? null);
     const translationsCookie = useCookie<Record<string, string>>('translations');
     store.restoreTranslations(translationsCookie.value);
     const translationModeVisibleCookie = useCookie('translationModeVisible');
     if (translationModeVisibleCookie.value) {
         store.showTranslationMode();
     }
+
+    await useSpellingStore(nuxtApp.$pinia as Pinia).loadSpelling();
 
     const awaitLoadedClass = (node: Element): Promise<void> => {
         return new Promise((resolve) => {

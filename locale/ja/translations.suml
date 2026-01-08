@@ -54,9 +54,28 @@ pronouns:
         header: '交換可能バージョン'
         raw: '交換可能'
     generated: 'ジェネレータでこの三人称代名詞を作りました。Pronouns.pageのチームは関わっていません。'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                ミラー {{ミラープロナウン}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                ミラー {{ミラープロナウン}}
+                * {{{$variant}}}
+        description: >
+            ミラープロナウンの使用者とは、会話の相手が自らを指すのに使ってほしいものと同一の三人称代名詞を、自分に対しても使ってほしい、と考える人のことです。
+        example:
+            - 'Bさんは{彼}と呼ばれたいので、Aさんに対しても{彼}と呼びます。'
+            - 'Cさんは{あの人}と呼ばれたいので、Aさんに対しても{あの人}と呼びます。'
+            - 'Dさんは{彼女}または{#link to=|/ジ,0,ネオプロノウン|}ジ{/link}と呼ばれたいので、Aさんに対しても{彼女}または{#link to=|ジ,0,ネオプロノウン|}ジ{/link}と呼びます。'
     any:
         header: '三人称代名詞のどれでも'
         short: 'いずれか'
+        group:
+            short: 'いずれか {$group}'
         description: >
             多くの人にとって、特定の三人称代名詞を使うことはとても重要です。
             ある人にとっては、文脈が明確であれば、三人称代名詞の好みはありません。

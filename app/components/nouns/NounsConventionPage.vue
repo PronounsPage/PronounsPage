@@ -80,12 +80,12 @@ const nounConventionGroup = computed(() => {
     <section v-if="nounConvention.warning || nounConvention.description">
         <div v-if="nounConvention.warning" class="alert alert-warning">
             <Icon v="exclamation-triangle" />
-            <LinkedText :text="nounConvention.warning" />
+            <RenderMF2 :text="nounConvention.warning" />
         </div>
 
         <div v-for="(text, index) of nounConvention.description" :key="index" class="alert alert-light">
             <Icon v="info-circle" />
-            <LinkedText :text />
+            <RenderMF2 :text />
         </div>
     </section>
 

@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { h, mergeProps } from 'vue';
 
-import useSpelling from '../composables/useSpelling.ts';
-
 import { escapeHtml } from '#shared/helpers.ts';
 import { safeInlineMarkdown } from '#shared/simpleMarkdown.ts';
+import { useSpellingStore } from '~/store/spelling.ts';
 
 const props = defineProps<{
     text: string | undefined;
@@ -12,7 +11,8 @@ const props = defineProps<{
     markdown?: boolean;
 }>();
 
-const { handleSpelling, wrapperClass } = useSpelling();
+const { handleSpelling } = useSpellingStore();
+const { wrapperClass } = storeToRefs(useSpellingStore());
 
 const attrs = useAttrs();
 

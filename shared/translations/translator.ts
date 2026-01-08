@@ -23,7 +23,7 @@ export class Translator {
         params: Record<string, string | number> = {},
         fallback: string | string[] | undefined = undefined,
     ): string {
-        return this.getMessageFormat(key, fallback).format(params);
+        return this.getMessageFormat(key, fallback).format(params).replaceAll(/[\u2068\u2069]/g, '');
     }
 
     translateList(key: string, params: Record<string, string | number> = {}): string[] {
@@ -35,7 +35,7 @@ export class Translator {
                     list.push('');
                 }
                 list[list.length - 1] += part.value;
-            } else if (part.type === 'markup' && part.kind === 'open' && part.name === 'paragraph') {
+            } else if (part.type === 'markup' && part.kind === 'open' && part.name === 'item') {
                 list.push('');
             }
         }

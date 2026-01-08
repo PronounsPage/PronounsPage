@@ -736,15 +736,6 @@ export class MergedPronounGroup {
         this.key = key;
         this.groups = groups;
     }
-
-    short(translator: Translator): string {
-        const specificTranslationKey = `pronouns.any.group.${this.key}.short`;
-        if (translator.has(specificTranslationKey)) {
-            return translator.translate(specificTranslationKey);
-        } else {
-            return `${translator.translate('pronouns.any.short')} ${this.key}`;
-        }
-    }
 }
 
 export class PronounLibrary {

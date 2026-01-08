@@ -73,6 +73,8 @@ pronouns:
     any:
         header: 'Kualkier pronombre'
         short: 'kualkier'
+        group:
+            short: 'kualkier {$group}'
         description: >
             Aunke para muncha djente sea muy emportante ke se uzen pronombres espesifikos para avlar de eyes,
             a otres no les molesta ke les llamen de kualkier manera - mientres ke en el konteksto sea klaro a ken se esta avlando.

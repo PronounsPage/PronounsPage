@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { buildAnyPronounsList, headerForVariant } from '#shared/buildPronoun.ts';
+import { buildAnyPronounsList } from '#shared/buildPronoun.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 
 defineProps<{
@@ -52,7 +52,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
                 <template v-for="(variant, i) in config.pronouns.null.routes" :key="variant">
                     {{ i === 0 ? '' : ' / ' }}
                     <PronounsIndexLink :path="variant">
-                        <Spelling :text="headerForVariant('null', variant, $translator)" />
+                        <T :params="{ variant }">pronouns.null.header</T>
                     </PronounsIndexLink>
                 </template>
                 <NormativeBadge />
@@ -77,13 +77,16 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
         </li>
         <li v-if="config.pronouns.mirror" id="mirror" class="list-group-item">
             <p class="h5">
-                <PronounsIndexLink :path="config.pronouns.mirror.route">
-                    <LinkedText :text="config.pronouns.mirror.name" />
-                </PronounsIndexLink>
+                <template v-for="(variant, i) in config.pronouns.mirror.routes" :key="variant">
+                    {{ i === 0 ? '' : ' / ' }}
+                    <PronounsIndexLink :path="variant">
+                        <T :params="{ variant }">pronouns.mirror.header</T>
+                    </PronounsIndexLink>
+                </template>
             </p>
-            <p v-if="config.pronouns.mirror.description" class="small my-1">
+            <p class="small my-1">
                 <Icon v="info-circle" />
-                <LinkedText :text="config.pronouns.mirror.description" />
+                <T>pronouns.mirror.description</T>
             </p>
         </li>
         <li v-if="config.pronouns.any" class="list-group-item">
@@ -103,7 +106,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
                 <template v-for="(variant, i) in config.pronouns.ask.routes" :key="variant">
                     {{ i === 0 ? '' : ' / ' }}
                     <PronounsIndexLink :path="variant">
-                        <Spelling :text="headerForVariant('ask', variant, $translator)" />
+                        <T :params="{ variant }">pronouns.ask.header</T>
                     </PronounsIndexLink>
                 </template>
             </p>

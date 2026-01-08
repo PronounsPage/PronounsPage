@@ -316,14 +316,7 @@ pronouns:
             i: 'i'
         examples: ['💫', '💙']
     mirror:
-        route: 'specchio'
-        name: 'Pronomi specchio'
-        description: >
-            Una persona che usa i pronomi specchio vuole che le ci si riferisca con gli stessi pronomi della persona con cui sta parlando.
-        example:
-            - 'A usa i pronomi specchio'
-            - 'B usa {/lei=lei/le}, quindi quando A parla con B, A userà i pronomi lei/le per riferirsi a se stessa.'
-            - 'C usa {/ləi=ləi/lɜ} in modo intercambiabile con {/loi=loi/lu}, quindi quando A parla con ləi, A può usare sia ləi/lɜ che loi/lu per riferirsi a se stessu.'
+        routes: ['specchio']
     others: 'Altri pronomi'
     sentence:
         subdomains: ['i-miei', 'i-nostri']

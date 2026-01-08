@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import LocaleLink from '~/components/LocaleLink.vue';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 interface Count {
     name?: string;
@@ -12,7 +13,7 @@ interface Count {
 
 const props = withDefaults(
     defineProps<{
-        locale?: string;
+        locale?: LocaleCode;
         icon: string;
         header: string;
         link?: string;
@@ -40,18 +41,17 @@ const counterClass = (count: number, warning: number | undefined, danger: number
 
 <template>
     <div class="col-12 col-lg-3">
-        <component
-            :is="link ? LocaleLink : 'div'"
-            :link
-            :locale="link ? locale : undefined"
+        <div
             class="card mb-3"
             style="min-height: 128px;"
         >
             <div class="card-body text-center d-flex align-items-center">
                 <div class="w-100">
                     <h4>
-                        <Icon :v="icon" />
-                        {{ header }}
+                        <component :is="link ? LocaleLink : 'span'" :link :locale="link ? locale : undefined">
+                            <Icon :v="icon" />
+                            {{ header }}
+                        </component>
                     </h4>
                     <ul class="list-inline h5">
                         <li
@@ -72,6 +72,6 @@ const counterClass = (count: number, warning: number | undefined, danger: number
                     <slot></slot>
                 </div>
             </div>
-        </component>
+        </div>
     </div>
 </template>

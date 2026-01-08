@@ -11,7 +11,7 @@ definePageMeta({
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
     title: translator.translate('workshops.headerLong'),
-    description: translator.translate('workshops.content')[0],
+    description: translator.translateList('workshops.content')[0],
 }, translator);
 
 const config = useConfig();

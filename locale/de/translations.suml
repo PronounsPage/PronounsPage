@@ -78,16 +78,22 @@ pronouns:
         header: 'Austauschbare Formen'
         raw: 'austauschbar'
     null:
-        header:
-            name: 'Name'
-            initialen: 'Initialen'
-            keine-pronomen: 'keine Pronomen'
-            vermeiden: 'Pronomen vermeiden'
-        short:
-            name: 'Name'
-            initialen: 'Initialen'
-            keine-pronomen: 'keine Pronomen'
-            vermeiden: 'Pronomen vermeiden'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                name {{Name}}
+                initialen {{Initialen}}
+                keine-pronomen {{keine Pronomen}}
+                vermeiden {{Pronomen vermeiden}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                name {{Name}}
+                initialen {{Initialen}}
+                keine-pronomen {{keine Pronomen}}
+                vermeiden {{Pronomen vermeiden}}
+                * {{{$variant}}}
         description: >
             Einige Leute ziehen es vor, keine Pronomen zu verwenden.
             Stattdessen wird der Name oder der Initiale verwendet
@@ -97,9 +103,37 @@ pronouns:
     emoji:
         button: 'Generiere einen Link mit einem Emoji'
         base: 'Emoji (wechsle zu der Emoji-Tastatur auf deinem Gerät)'
-    mirror:
-        short: 'Spiegelpronomen'
     generated: 'Diese Pronomen wurden mit Hilfe eines Generators erstellt. Das Team von pronouns.page ist nicht verantwortlich für diese.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                spiegelpronomen {{Spiegelpronomen}}
+                mirror-pronouns {{Mirror Pronouns}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                spiegelpronomen {{Spiegelpronomen}}
+                mirror-pronouns {{Mirror Pronouns}}
+                * {{{$variant}}}
+        description: >
+            Eine Person, die Spiegelpronomen verwendet, möchte mit den gleichen Pronomen angesprochen werden,
+            wie die Person, die gerade spricht.
+            Siehe {#link to=|https://queer-lexikon.net/2023/03/14/kummerkastenantwort-3-378-wie-funktionieren-mirror-pronouns|}{#italics}Wie funktionieren mirror pronouns?{/italics} im Queer Lexikon{/link}
+        example:
+            - >
+                Person A benutzt Spiegelpronomen.
+            - >
+                Person B benutzt {#link to=|/er|}er/ihm{/link}, wenn er über Person A spricht,
+                benutzt er „er/ihm“ um über ihn zu sprechen.
+            - >
+                Person C benutzt {#link to=|/dey|}dey/denen{/link} und {#link to=|/en/em|}en/em{/link},
+                wenn dey über Person A spricht, benutzt en entweder „dey/denen“ oder „en/em“.
+            - >
+                Person D benutzt keine Pronomen, wenn Person D über Person A spricht,
+                wird der Name von Person A verwendet oder die Sätze so umformuliert,
+                dass keine geschlechtsspezifischen Pronomen auftreten.
     any:
         header: 'Alle Pronomen/beliebige Pronomen'
         short: 'alle'
@@ -107,19 +141,25 @@ pronouns:
             Auch wenn es für manche Menschen sehr wichtig ist, dass bestimmte Pronomen benutzt werden, wenn über sie geredet wird, ist es anderen egal, welche Pronomen für sie verwendet werden.
         options: 'Überprüfe die Optionen {#icon name=share/}{#link to=|/pronomen|}hier{/link}.'
         group:
-            neutrum:
-                short: 'alle mit Neutrum'
-            neopronomen:
-                short: 'alle Neopronomen'
-            sonderzeichen:
-                short: 'alle mit Sonderzeichen'
+            short: |
+                .input {$group :string}
+                .match $group
+                    neutrum {{alle mit Neutrum}}
+                    neopronomen {{alle Neopronomen}}
+                    sonderzeichen {{alle mit Sonderzeichen}}
+                    * {{alle {$group}}}
     ask:
-        header:
-            nachfragen: 'Pronomen nachfragen'
-            frage-mich: 'Frage mich'
-        short:
-            nachfragen: 'nachfragen'
-            frage-mich: 'frage mich'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                nachfragen {{Pronomen nachfragen}}
+                frage-mich {{Frage mich}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                frage-mich {{frage mich}}
+                * {{{$variant}}}
         description: >
             Einige Leute ziehen es vor nach den Pronomen regelmäßig gefragt zu werden,
             da sie sich abhängig von Situation, Zeit oder Geschlechtsfluidität möglicherweise ändern.
@@ -128,7 +168,7 @@ pronouns:
                 Person A möchte nach Pronomen gefragt werden.
             - >
                 Person B trifft Person A.
-                Bevor geschlechtsspezifische für Person A verwendet werden, fragt Person B „Was sind deine Pronomen?“
+                Bevor geschlechtsspezifische Wörter für Person A verwendet werden, fragt Person B „Was sind deine Pronomen?“
             - >
                 Person A antwortet „{#link to=|/dey|}dey/denen{/link}, aber bitte frage mich morgen erneut.“
     comprehensive:

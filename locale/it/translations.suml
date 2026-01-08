@@ -74,15 +74,20 @@ pronouns:
         header: 'forme intercambiabili'
         raw: 'intercambiabile'
     null:
-        header:
-            evitare: 'Evitare sostantivi che siano “genderati”'
-            niente-pronomi: 'Niente pronomi'
-            nessun-pronome: 'Nessun pronome'
-            nome: 'Il proprio nome'
-        short:
-            niente-pronomi: 'niente pronomi'
-            nessun-pronome: 'nessun pronome'
-            nome: 'nome'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                evitare {{Evitare sostantivi che siano “genderati”}}
+                niente-pronomi {{Niente pronomi}}
+                nessun-pronome {{Nessun pronome}}
+                nome {{Il proprio nome}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                niente-pronomi {{niente pronomi}}
+                nessun-pronome {{nessun pronome}}
+                * {{{$variant}}}
         description: >
             Alcune persone preferiscono non usare pronomi, preferiscono invece essere chiamate col proprio nome,
             l’iniziale, omettendo pronomi con voce passiva o ristrutturando la frase.
@@ -94,9 +99,28 @@ pronouns:
         button: 'Genera un collegamento con un emoji'
         base: 'Emoji (ricordati di passare alla tastiera emoji del tuo dispositivo)'
     generated: 'Questi pronomi sono stati creati con il generatore e il team di pronomi.page non ne assume la responsabilità.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                specchio {{Pronomi specchio}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                specchio {{pronomi specchio}}
+                * {{{$variant}}}
+        description: >
+            Una persona che usa i pronomi specchio vuole che le ci si riferisca con gli stessi pronomi della persona con cui sta parlando.
+        example:
+            - 'A usa i pronomi specchio'
+            - 'B usa {#link to=|/lei|}lei/le{/link}, quindi quando A parla con B, A userà i pronomi lei/le per riferirsi a se stessa.'
+            - 'C usa {#link to=|/ləi|}ləi/lɜ{/link} in modo intercambiabile con {#link to=|/loi|}loi/lu{/link}, quindi quando A parla con ləi, A può usare sia ləi/lɜ che loi/lu per riferirsi a se stessu.'
     any:
         header: 'Qualsiasi pronome'
         short: 'Qualsiasi'
+        group:
+            short: 'Qualsiasi {$group}'
         description: >
             Anche se per molte persone è incredibilmente importante che si usino pronomi specifici per parlare di loro,
             ad altre non importa essere chiamate in un certo modo, fino a quando nel contesto è chiaro a chi si stia

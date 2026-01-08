@@ -6,7 +6,7 @@ import dbConnection from './db.ts';
 import type { UserRow } from './express/user.ts';
 import mailer from './mailer.ts';
 
-import { newDate, isGrantedForUser, isPermissionArea } from '#shared/helpers.ts';
+import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadTranslator } from '~~/server/data.ts';
@@ -97,7 +97,8 @@ async function notify() {
     let count = 0;
     for (const m of awaitingModeration) {
         for (const admin of admins) {
-            if ((!isPermissionArea(m.type) || isGrantedForUser(admin, m.locale, m.type)) &&
+            const area = (['reports', 'ban-proposals'].includes(m.type) ? 'users' : m.type) as PermissionAreas;
+            if ((isGrantedForUser(admin, m.locale, area)) &&
                 shouldNotify(admin.adminNotifications)) {
                 awaitingModerationGrouped[admin.email] ||= {};
                 awaitingModerationGrouped[admin.email][`${m.locale || '*'}-${m.type}`] = m.c;
@@ -115,7 +116,7 @@ async function notify() {
         const stats = awaitingModerationGrouped[email];
         console.log('Sending email:', email, stats);
 
-        await mailer(email, 'notify', await loadTranslator('_'), { stats });
+        await mailer(email, 'moderationSummary', await loadTranslator('_'), { stats });
     }
 
     await db.close();

@@ -88,9 +88,24 @@ pronouns:
         header: 'Formy wymienne'
         raw: 'wymienne'
     generated: 'Ta forma została stworzona za pomocą generatora. Ekipa zaimki.pl nie jest za nią odpowiedzialna.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                lustrzane {{Zaimki lustrzane}}
+                * {{{$variant}}}
+        short: '{$variant}'
+        description: >
+            Osoba używająca zaimków lustrzanych chce, by zwracano się do niej / mówiono o niej takimi formami, jakich samx się używa.
+        example:
+            - 'Osoba A używa zaimków lustrzanych.'
+            - 'Osoba B używa {#link to=|/ona|}rodzaju żeńskiego{/link}, więc zwracając się do osoby A lub mówiąc o niej będzie używała form żeńskich.'
+            - 'Osoba C używa {#link to=|/onu|}dukaizmów{/link} wymiennie z {#link to=|/ono|}rodzajem neutralnym{/link}, więc zwracając się do osoby A lub mówiąc o num będzie używała form postpłciowych bądź neutralnych.'
     any:
         header: 'Dowolne zaimki'
         short: 'dowolne'
+        group:
+            short: 'dowolne {$group}'
         description: >
             Choć dla wielu osób niezmiernie ważne jest, by używać wobec nich konkretnych zaimków,
             innym nie przeszkadza zwracanie się w dowolny sposób – o ile wiadomo z kontekstu, że to o nich mowa.
@@ -103,8 +118,12 @@ pronouns:
         Oprócz domyślnych linków możesz też podlinkować do swoich zaimków tak,
         aby URL czytało się niemal jak zdanie; na przykład:
     null:
-        header:
-            unikanie: 'Unikanie form nacechowanych płciowo'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                unikanie {{Unikanie form nacechowanych płciowo}}
+                * {{{$variant}}}
+        short: '{$variant}'
         description: >
             Niektóre osoby niebinarne preferują używanie form unikających precyzowania płci
             zamiast tych nacechowanych czy to binarnie czy niebinarnie.
@@ -1851,7 +1870,7 @@ census:
             W pytaniach wielokrotnego wyboru {#bold}można zaznaczyć wiele odpowiedzi{/bold}, jak również {#bold}dopisać własne{/bold}.
             By uniknąć tendencyjności, {#bold}kolejność propozycji jest losowa{/bold}.
     descriptionClosed: >
-        Następny Spis odbędzie się w {#bold}lutym{/bold}.
+        Następny Spis odbędzie się w {#bold}lutym 2028{/bold}.
     agree: >
         Wyrażam zgodę na przetwarzanie moich odpowiedzi
         oraz na użycie mojego identyfikatora i {#italics}zanonimizowanej{/italics} wersji mojego adresu IP oraz fingerprintu przeglądarki

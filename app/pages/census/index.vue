@@ -16,7 +16,7 @@ const dialogue = useDialogue();
 
 useSimpleHead({
     title: translator.translate('census.headerLong'),
-    description: translator.translate('census.description')[0],
+    description: translator.translateList('census.description')[0],
     banner: `img/${config.locale}/census/census-banner.png`,
 }, translator);
 

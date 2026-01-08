@@ -67,6 +67,8 @@ pronouns:
     any:
         header: 'Ajnaj pronomoj'
         short: 'ajnaj'
+        group:
+            short: 'ajnaj {$group}'
         description: >
             Kvankam por multaj homoj estas tre grave, ke oni uzu specifajn pronomojn priparolante ilin, por aliaj homoj
             tute bonas ajnaj pronomoj – se estas klare, pri kiu oni parolas.
@@ -78,6 +80,8 @@ pronouns:
     or: 'aŭ'
     grammarTable: 'Tabelo'
     null:
+        header: '{$variant}'
+        short: '{$variant}'
         button: 'Generi ligilon kun nomo aŭ inicialo'
         base: 'Nomo aŭ inicialo'
         description: >
@@ -90,6 +94,23 @@ pronouns:
     emoji:
         button: 'Generi ligilon kun emoĝio'
         base: 'Entajpi emoĝiojn (memoru elekti emoĝi-klavaron ĉe via aparato)'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                spegul-pronomoj {{Spegul-pronomoj}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                spegul-pronomoj {{Spegul-pronomoj}}
+                * {{{$variant}}}
+        description: >
+            Havanto de spegul-pronomoj volas, ke oni uzu siajn pronomoj parolante pri ri.
+        example:
+            - 'Persono A uzas spegul-pronomojn.'
+            - 'Persono B uzas «{#link to=|/ŝi|}ŝi{/link}», do kiam ŝi parolas pri la persono A, ankaŭ ŝi uzas «ŝi».'
+            - 'Persono C uzas «{#link to=|/ŝli|}ŝli{/link}» interŝanĝeble kun «{#link to=|/ri|}ri{/link}», do kiam ri parolas pri la persono A, ri uzas aŭ «{ŝli}» aŭ «{ri}».'
 
 pronunciation:
     play: 'Ludi sonpecon'

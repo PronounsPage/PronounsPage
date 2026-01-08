@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
 
-import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import { useMainStore } from '~/store/index.ts';
+import { useSpellingStore } from '~/store/spelling.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 defineProps<{
@@ -11,7 +10,7 @@ defineProps<{
 }>();
 
 const config = useConfig();
-const store = useMainStore();
+const { spellingCode } = storeToRefs(useSpellingStore());
 
 const spellings: Partial<Record<LocaleCode, Record<string, string>>> = {
     zh: { traditional: '繁體', simplified: '简体' },
@@ -32,18 +31,13 @@ for (const [parentLocale, localesRelatedToParent] of Object.entries(relatedLocal
     }
 }
 
-const spellingCookie = useCookie('spelling', longtimeCookieSetting);
-const getSpelling = () => {
-    return store.spelling || (
+const effectiveSpellingCode = computed(() => {
+    return spellingCode.value || (
         Object.hasOwn(spellings, config.locale)
             ? Object.keys(spellings[config.locale]!)[0]
             : null
     );
-};
-const setSpelling = (spelling: string) => {
-    store.setSpelling(spelling);
-    spellingCookie.value = store.spelling;
-};
+});
 </script>
 
 <template>
@@ -52,9 +46,9 @@ const setSpelling = (spelling: string) => {
             <button
                 v-for="(display, code) in spellings[config.locale]"
                 type="button"
-                :class="['btn btn-sm', getSpelling() === code ? 'btn-secondary disabled' : 'btn-outline-secondary', code === 'sitelen' ? 'sitelen' : '']"
-                :disabled="getSpelling() === code"
-                @click="setSpelling(code)"
+                :class="['btn btn-sm', effectiveSpellingCode === code ? 'btn-secondary disabled' : 'btn-outline-secondary', code === 'sitelen' ? 'sitelen' : '']"
+                :disabled="effectiveSpellingCode === code"
+                @click="spellingCode = code"
             >
                 {{ display }}
             </button>

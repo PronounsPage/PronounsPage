@@ -23,7 +23,7 @@ const visibleNounConventions = computed(() => {
     </p>
     <p v-if="nounConventionGroup.description" class="small my-1">
         <Icon v="info-circle" />
-        <LinkedText :text="nounConventionGroup.description" />
+        <RenderMF2 :text="nounConventionGroup.description" />
     </p>
     <ul>
         <NounsConventionsIndexItem

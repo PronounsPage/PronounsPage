@@ -456,25 +456,7 @@ pronouns:
             adverb_by: '#seits'
         examples: ['💫', '🧡', '🦄']
     mirror:
-        route: 'spiegelpronomen'
-        name: 'Spiegelpronomen / Mirror Pronouns'
-        description: >
-            Eine Person, die Spiegelpronomen verwendet, möchte mit den gleichen Pronomen angesprochen werden,
-            wie die Person, die gerade spricht.
-            Siehe {https://queer-lexikon.net/2023/03/14/kummerkastenantwort-3-378-wie-funktionieren-mirror-pronouns/=
-            <em>Wie funktionieren mirror pronouns?</em> im Queer Lexikon}
-        example:
-            - 'Person A benutzt Spiegelpronomen.'
-            - >
-                Person B benutzt {/er=er/ihm}, wenn er über Person A spricht,
-                benutzt er „er/ihm“ um über ihn zu sprechen.
-            - >
-                Person C benutzt {/dey=dey/denen} und {/en/em=en/em}, wenn dey über Person A spricht,
-                benutzt en entweder „dey/denen“ oder „en/em“.
-            - >
-                Person D benutzt keine Pronomen, wenn Person D über Person A spricht,
-                wird der Name von Person A verwendet oder die Sätze so umformuliert,
-                dass keine geschlechtsspezifischen Pronomen auftreten.
+        routes: ['spiegelpronomen', 'mirror-pronouns']
     ask:
         routes: ['nachfragen', 'frage-mich']
     others: 'Andere Pronomen'

@@ -10,7 +10,6 @@ export interface RootState {
     token: string | null;
     user: User | null;
     preToken: string | null;
-    spelling: string | null;
     highlightedMorphemes: Set<string>;
     lightboxUrl: string | null;
     selectedDay: Day | null;
@@ -28,7 +27,6 @@ export const useMainStore = defineStore('main', {
         token: null,
         user: null,
         preToken: null,
-        spelling: null,
         highlightedMorphemes: new Set(),
         lightboxUrl: null,
         selectedDay: null,
@@ -66,9 +64,6 @@ export const useMainStore = defineStore('main', {
         },
         cancelMfa() {
             this.preToken = null;
-        },
-        setSpelling(spelling: string | null) {
-            this.spelling = spelling;
         },
         highlightMorphemes(morphemes: Set<string>) {
             this.highlightedMorphemes = morphemes;

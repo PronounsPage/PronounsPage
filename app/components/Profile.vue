@@ -9,8 +9,8 @@ import type { Profile, UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
-import useSpelling from '~/composables/useSpelling.ts';
 import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
+import { useSpellingStore } from '~/store/spelling.ts';
 
 const props = withDefaults(defineProps<{
     user: UserWithProfiles;
@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<{
 });
 
 const { $translator: translator } = useNuxtApp();
-const { convertName } = useSpelling();
+const { convertName } = useSpellingStore();
 const config = useConfig();
 const dialogue = useDialogue();
 

@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { useFetch } from 'nuxt/app';
+
+import { useSpellingStore } from '~/store/spelling.ts';
+import type { ContactAuthor } from '~~/locale/config.ts';
+
+defineProps<{
+    bigteam?: boolean;
+}>();
+
+const { convertName } = useSpellingStore();
+const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer', { lazy: true });
+</script>
+
 <template>
     <ul class="list-unstyled">
         <li class="mb-2">
@@ -38,27 +52,3 @@
         </template>
     </ul>
 </template>
-
-<script lang="ts">
-import { useFetch } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import type { ContactAuthor } from '../../locale/config.ts';
-import useConfig from '../composables/useConfig.ts';
-import useSpelling from '../composables/useSpelling.ts';
-
-export default defineComponent({
-    props: {
-        bigteam: { type: Boolean },
-    },
-    setup() {
-        const { convertName } = useSpelling();
-        const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer', { lazy: true });
-        return {
-            config: useConfig(),
-            convertName,
-            authors,
-        };
-    },
-});
-</script>
