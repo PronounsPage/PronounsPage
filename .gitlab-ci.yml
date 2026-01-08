@@ -17,8 +17,7 @@ check:
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
-        - >
-            apt-get install -y git
+        - apt update && apt install -y git
         - >
             start_section () {
                 current_section=$1;
