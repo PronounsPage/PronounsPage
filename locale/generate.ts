@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 
-import { createGenerator } from 'ts-json-schema-generator';
+// import { createGenerator } from 'ts-json-schema-generator';
 
 import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
@@ -8,20 +8,20 @@ import { loadSuml } from '~~/server/loader.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const generateJsonSchema = async (path: string, typeName: string) => {
-    const schema = createGenerator({
-        path,
-        tsconfig: `${__dirname}/../.nuxt/tsconfig.node.json`,
-        strictTuples: true,
-        markdownDescription: true,
-        // speed up schema generation; type checking happens separately
-        skipTypeCheck: true,
-    }).createSchema(typeName);
-    await fs.writeFile(
-        `${__dirname}/${typeName[0].toLowerCase()}${typeName.substring(1)}.schema.json`,
-        `${JSON.stringify(schema, null, 4)}\n`,
-    );
-};
+// const generateJsonSchema = async (path: string, typeName: string) => {
+//     const schema = createGenerator({
+//         path,
+//         tsconfig: `${__dirname}/../.nuxt/tsconfig.node.json`,
+//         strictTuples: true,
+//         markdownDescription: true,
+//         // speed up schema generation; type checking happens separately
+//         skipTypeCheck: true,
+//     }).createSchema(typeName);
+//     await fs.writeFile(
+//         `${__dirname}/${typeName[0].toLowerCase()}${typeName.substring(1)}.schema.json`,
+//         `${JSON.stringify(schema, null, 4)}\n`,
+//     );
+// };
 
 const generateCalendarEventsModule = async () => {
     // workaround to have a dynamic import with variables which currently does not work in Rollup
@@ -51,9 +51,9 @@ const generateFontsModule = async () => {
 };
 
 await Promise.all([
-    generateJsonSchema(`${__dirname}/config.ts`, 'Config'),
-    generateJsonSchema(`${__dirname}/translations.ts`, 'Translations'),
-    generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounsData'),
+    // generateJsonSchema(`${__dirname}/config.ts`, 'Config'),
+    // generateJsonSchema(`${__dirname}/translations.ts`, 'Translations'),
+    // generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounsData'),
     generateCalendarEventsModule(),
     generateFontsModule(),
 ]);
