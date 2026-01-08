@@ -18,8 +18,7 @@ check:
         - set -o pipefail
         - export NODE_ENV=development
         - >
-            apt-get update -y
-            apt-get install -y git 
+            apt-get install -y git
         - >
             start_section () {
                 current_section=$1;
