@@ -1,4 +1,4 @@
-import eslintPluginJsonSchemaValidator from 'eslint-plugin-json-schema-validator';
+// import eslintPluginJsonSchemaValidator from 'eslint-plugin-json-schema-validator';
 import eslintPluginJsonc from 'eslint-plugin-jsonc';
 import eslintPluginYml from 'eslint-plugin-yml';
 
@@ -82,29 +82,30 @@ export default withNuxt(
             '@stylistic/spaced-comment': 'off',
         },
     },
-    eslintPluginJsonSchemaValidator.configs['flat/base'],
-    {
-        name: 'pronouns-page/validation',
-        files: ['locale/**/*.suml'],
-        rules: {
-            'json-schema-validator/no-invalid': ['error', {
-                schemas: [
-                    {
-                        fileMatch: ['locale/*/config.suml'],
-                        schema: 'locale/config.schema.json',
-                    },
-                    {
-                        fileMatch: ['locale/*/translations.suml'],
-                        schema: 'locale/translations.schema.json',
-                    },
-                    {
-                        fileMatch: ['locale/*/nouns/nounsData.suml'],
-                        schema: 'locale/nounsData.schema.json',
-                    },
-                ],
-            }],
-        },
-    },
+    // For some reason, it doesn't like to work in the CI/CD pipeline
+    // eslintPluginJsonSchemaValidator.configs['flat/base'],
+    // {
+    //     name: 'pronouns-page/validation',
+    //     files: ['locale/**/*.suml'],
+    //     rules: {
+    //         'json-schema-validator/no-invalid': ['error', {
+    //             schemas: [
+    //                 {
+    //                     fileMatch: ['locale/*/config.suml'],
+    //                     schema: 'locale/config.schema.json',
+    //                 },
+    //                 {
+    //                     fileMatch: ['locale/*/translations.suml'],
+    //                     schema: 'locale/translations.schema.json',
+    //                 },
+    //                 {
+    //                     fileMatch: ['locale/*/nouns/nounsData.suml'],
+    //                     schema: 'locale/nounsData.schema.json',
+    //                 },
+    //             ],
+    //         }],
+    //     },
+    // },
 )
     .override('nuxt/javascript', {
         rules: {

@@ -51,7 +51,7 @@ check:
         - end_section
 
         - start_section "Unit Tests"
-        - npm test --reporter=default --reporter=junit --outputFile=junit.xml || record_failure
+        - bun --bun run test --reporter=default --reporter=junit --outputFile=junit.xml || record_failure
         - end_section
 
         - start_section "Check linting rules"
@@ -65,12 +65,12 @@ check:
         # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
-        - bun --bun run run-file server/migrate.ts || record_failure "Smoke test migrate"
-        - bun --bun run run-file server/calendarBot.ts en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
-        - bun --bun run run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
-        - bun --bun run run-file server/notify.ts || record_failure "Smoke test notify"
-        - bun --bun run run-file server/stats.ts || record_failure "Smoke test stats"
-        - bun --bun run run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
+        - bun server/migrate.ts || record_failure "Smoke test migrate"
+        - bun server/calendarBot.ts en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
+        - bun server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
+        - bun server/notify.ts || record_failure "Smoke test notify"
+        - bun server/stats.ts || record_failure "Smoke test stats"
+        - bun server/subscriptions.ts || record_failure "Smoke test subscriptions"
         - end_section
 
         - >

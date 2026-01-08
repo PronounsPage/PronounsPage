@@ -12,7 +12,7 @@ install:
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
 	bun install
-	bun --bun run prepare-dev
+	bunx --bun nuxt prepare
 	bun server/migrate.ts
 
 lint:

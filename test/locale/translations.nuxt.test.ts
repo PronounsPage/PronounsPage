@@ -1,10 +1,8 @@
 import { parseMessage, visit } from 'messageformat';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
-import type { Router } from 'vue-router';
 
-import { buildPronoun, parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
-import type { Pronoun } from '#shared/classes.ts';
+import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import routerOptions from '~/router.options.ts';
