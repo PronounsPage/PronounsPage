@@ -122,10 +122,10 @@
         "sass-embedded": "^1.89.2",
         "tree-kill": "^1.2.2",
         "ts-json-schema-generator": "^1.5.0",
-        "typescript": "^5.9.2",
+        "typescript": "^5.9.3",
         "vitest": "^4.0.15",
         "vue-component-type-helpers": "^3.0.3",
-        "vue-tsc": "^3.0.7",
+        "vue-tsc": "^3.2.2",
         "vuedraggable": "^4.1.0"
     },
     "optionalDependencies": {
