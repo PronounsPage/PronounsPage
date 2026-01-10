@@ -1,6 +1,7 @@
 import { fromUnionEntries } from '#shared/helpers.ts';
 import type { GrammarTableDefinition } from '#shared/language/grammarTables.ts';
 import type { MorphemeValue } from '#shared/language/morphemes.ts';
+import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export const genders = ['masc', 'fem', 'neutr', 'nb'] as const;
@@ -49,7 +50,7 @@ export const symbolsByNumeri: Record<Numerus, string> = {
 export type NounCaseKey = string;
 
 export interface NounWord {
-    spelling: string;
+    stems: Record<NounStemKey, string>;
     /**
      * whether this word is regular
      * - `undefined` means an irregular word
@@ -61,7 +62,10 @@ export interface NounWord {
     declension?: NounDeclensionKey | NounDeclension;
 }
 
-export type NounWordsRaw = Partial<Record<Gender, Partial<Record<Numerus, (NounWord | string)[]>>>>;
+export interface NounWordRaw extends Omit<NounWord, 'stems'> {
+    spelling: string;
+}
+export type NounWordsRaw = Partial<Record<Gender, Partial<Record<Numerus, (NounWordRaw | string)[]>>>>;
 
 export type NounWords = Partial<Record<Gender, Partial<Record<Numerus, NounWord[]>>>>;
 
@@ -88,13 +92,36 @@ export interface NounConvention {
     templates: Record<NounClassKey, NounConventionTemplate>;
 }
 
+export const buildNounWordForNounClassExample = (
+    nounClass: WithKey<NounClass>,
+    nounConvention: WithKey<NounConvention>,
+): NounWord | undefined => {
+    const template = nounConvention.templates[nounClass.key];
+    if (template === undefined) {
+        return undefined;
+    }
+    const stems = Object.fromEntries(Object.entries(nounClass.exampleStems)
+        .map(([stemKey, stem]) => {
+            if (stemKey === 'default' && template.stem !== undefined) {
+                stem = nounClass.exampleStems[template.stem];
+            }
+            return [stemKey, stem + template.suffix];
+        }));
+
+    return {
+        stems,
+        convention: nounConvention.key,
+        declension: template.declension,
+    };
+};
+
 interface NounConventionTemplate {
     stem?: string;
     suffix: string;
     declension: NounDeclensionKey;
 }
 
-export type NounStemKey = string;
+export type NounStemKey = 'default' | string;
 interface NounStem {
     name: string;
     example: string;
@@ -113,22 +140,51 @@ export interface NounClassExample {
 type NounDeclensionKey = string;
 export interface NounDeclension {
     name?: string;
-    singular?: Record<NounCaseKey, string[]>;
-    plural?: Record<NounCaseKey, string[]>;
+    singular?: Record<NounCaseKey, NounDeclensionVariant | string[]>;
+    plural?: Record<NounCaseKey, NounDeclensionVariant | string[]>;
 }
+
+export interface NounDeclensionVariant {
+    stem?: NounStemKey;
+    suffixes: string[];
+}
+
+export const hasDeclension = (word: NounWord, numerus: Numerus, nounsData: NounsData) => {
+    if (word.declension === undefined) {
+        return false;
+    }
+    const declension = typeof word.declension === 'string'
+        ? nounsData.declensions?.[word.declension]?.[numerus]
+        : word.declension[numerus];
+    return declension !== undefined;
+};
 
 export const resolveDeclensionByCase = (
     word: NounWord,
     numerus: Numerus,
     nounsData: NounsData,
-): Record<NounCaseKey, string[]> | undefined => {
+): Record<NounCaseKey, NounDeclensionVariant> | undefined => {
     if (word.declension === undefined) {
         return undefined;
     }
-    if (typeof word.declension === 'string') {
-        return nounsData.declensions?.[word.declension]?.[numerus];
+    const declension = typeof word.declension === 'string'
+        ? nounsData.declensions?.[word.declension]?.[numerus]
+        : word.declension[numerus];
+    if (declension === undefined) {
+        return undefined;
     }
-    return word.declension[numerus];
+    return normaliseDeclensionByCase(declension);
+};
+
+export const normaliseDeclensionByCase = (
+    declension: Record<NounCaseKey, NounDeclensionVariant | string[]>,
+): Record<NounCaseKey, NounDeclensionVariant> => {
+    return Object.fromEntries(Object.entries(declension)
+        .map(([key, value]) => [key, normaliseDeclensionVariant(value)]));
+};
+
+const normaliseDeclensionVariant = (variantOrSuffixes: NounDeclensionVariant | string[]) => {
+    return Array.isArray(variantOrSuffixes) ? { suffixes: variantOrSuffixes } : variantOrSuffixes;
 };
 
 export const resolveArticles = (
@@ -156,14 +212,14 @@ export const getFirstDeclension = (
     word: NounWord,
     nounsData: NounsData,
     articles: Record<NounCaseKey, string>,
-    declensionByCase: Record<NounCaseKey, string[]> | undefined,
-): string => {
+    declensionByCase: Record<NounCaseKey, NounDeclensionVariant> | undefined,
+): string | undefined => {
     if (nounsData.cases === undefined) {
-        return word.spelling;
+        return word.stems.default;
     }
     const caseAbbreviation = Object.keys(nounsData.cases)[0];
-    const ending = declensionByCase?.[caseAbbreviation][0] ?? '';
-    return `${articles[caseAbbreviation] ?? ''}${word.spelling}${ending}`;
+    const suffix = declensionByCase?.[caseAbbreviation].suffixes[0] ?? '';
+    return `${articles[caseAbbreviation] ?? ''}${word.stems.default}${suffix}`;
 };
 
 export const resolveFirstDeclension = (word: NounWord, numerus: Numerus, nounsData: NounsData) => {
@@ -176,6 +232,15 @@ export const resolveFirstDeclension = (word: NounWord, numerus: Numerus, nounsDa
     }
     const declensionByCase = resolveDeclensionByCase(word, numerus, nounsData);
     return getFirstDeclension(word, nounsData, articles, declensionByCase);
+};
+
+export const decline = (
+    stems: string | Record<NounStemKey, string>,
+    declensionVariant: NounDeclensionVariant,
+    template: NounConventionTemplate | undefined = undefined,
+): string[] => {
+    const stem = typeof stems === 'string' ? stems : stems[declensionVariant.stem ?? template?.stem ?? 'default'];
+    return declensionVariant.suffixes.map((declensionSuffix) => `${stem}${template?.suffix ?? ''}${declensionSuffix}`);
 };
 
 export interface NounDeclensionsByFirstCase {
@@ -196,11 +261,12 @@ export const buildNounDeclensionsByFirstCase = (
     return fromUnionEntries(numeri.map((numerus) => {
         return [numerus, Object.fromEntries(Object.entries(declensions)
             .flatMap(([declensionKey, declension]) => {
-                const endings = declension[numerus]?.[firstCaseAbbreviation];
-                if (endings === undefined) {
+                const variant = declension[numerus]?.[firstCaseAbbreviation];
+                if (variant === undefined) {
                     return [];
                 }
-                return endings.map((ending) => [ending, declensionKey] as const);
+                const suffixes = Array.isArray(variant) ? variant : variant.suffixes;
+                return suffixes.map((suffix) => [suffix, declensionKey] as const);
             })
             .toSorted(([suffixA], [suffixB]) => suffixA.length - suffixB.length))] as const;
     }));
@@ -239,7 +305,7 @@ export const resolveWordsFromClassInstance = (
             continue;
         }
         const word: NounWord = {
-            spelling: stem + template.suffix,
+            stems: { default: stem + template.suffix },
             regularity: convention.collapsible ? 'collapsible' : 'standalone',
             convention: conventionKey,
             declension: template.declension,
