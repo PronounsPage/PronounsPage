@@ -37,18 +37,21 @@ const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 const usernameFromRoute = route.params.username as string;
 const userAsyncData = useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(usernameFromRoute)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
-const profile = computed(() => {
+const profile = ref<Partial<Profile> | null>(null);
+watchEffect(() => {
     if (!userAsyncData.data.value) {
-        return null;
+        profile.value = null;
+        return;
     }
 
     for (const locale in userAsyncData.data.value.profiles) {
         if (locale === config.locale) {
-            return applyProfileVisibilityRules(visitor(), userAsyncData.data.value.profiles[locale], false);
+            profile.value = applyProfileVisibilityRules(visitor(), userAsyncData.data.value.profiles[locale], false);
+            return;
         }
     }
 
-    return null;
+    profile.value = null;
 });
 const username = computed(() => {
     if (!userAsyncData.data.value) {
@@ -336,7 +339,7 @@ const embedCode = computed(() => {
                                     <Spinner />
                                     <T>profile.card.generating</T>
                                 </small>
-                                <span v-else>
+                                <template v-else>
                                     <a
                                         v-if="profile.card"
                                         :href="profile.card"
@@ -378,7 +381,7 @@ const embedCode = computed(() => {
                                             <T>mode.dark</T>
                                         </button>
                                     </small>
-                                </span>
+                                </template>
                             </div>
                         </template>
                         <a v-if="!embedMenuVisible" href="#" class="list-group-item list-group-item-action list-group-item-hoverable" @click.prevent="embedMenuVisible = true">
