@@ -1,9 +1,9 @@
-import { $ } from 'bun';
 import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
+import { $ } from 'bun';
 import { defineNuxtConfig } from 'nuxt/config';
 
 import type { Config } from './locale/config.ts';
