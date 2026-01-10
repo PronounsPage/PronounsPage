@@ -193,16 +193,16 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                     <thead>
                         <tr>
                             <th>Area</th>
-                            <th v-for="month in months">
+                            <th v-for="(month, m) in months" :key="m">
                                 {{ month }}
                             </th>
                             <th>Sum</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="area in areas">
+                        <tr v-for="area in areas" :key="area">
                             <th>{{ area }}</th>
-                            <td v-for="(month, m) in months">
+                            <td v-for="(month, m) in months" :key="m">
                                 <input
                                     :ref="(el) => cells.set(`${m}-${areas.indexOf(area)}`, el as HTMLInputElement)"
                                     v-model.number="timesheet[year][m][area]"
@@ -226,7 +226,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                         </tr>
                         <tr>
                             <th>Sum</th>
-                            <td v-for="(month, m) in months">
+                            <td v-for="(month, m) in months" :key="m">
                                 <strong>
                                     {{ sumCells(undefined, m) }}
                                 </strong>
@@ -244,7 +244,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
             <section>
                 <p>
                     <strong>Transfer method:</strong>
-                    <span v-for="(label, value) in transferMethods" class="form-check form-check-inline">
+                    <span v-for="(label, value) in transferMethods" :key="value" class="form-check form-check-inline">
                         <input
                             :id="`method_${value}`"
                             v-model="transferMethod"

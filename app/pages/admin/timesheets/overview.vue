@@ -149,23 +149,23 @@ const isInRange = (year: number, month: number): boolean => {
                 <div class="input-group mb-3">
                     <span class="input-group-text">Start:</span>
                     <select v-model.number="startYear" class="form-control">
-                        <option v-for="year in years" :value="year">
+                        <option v-for="year in years" :key="year" :value="year">
                             {{ year }}
                         </option>
                     </select>
                     <select v-model.number="startMonth" class="form-control">
-                        <option v-for="(month, m) in MONTHS" :value="m">
+                        <option v-for="(month, m) in MONTHS" :key="m" :value="m">
                             {{ month }}
                         </option>
                     </select>
                     <span class="input-group-text">End:</span>
                     <select v-model.number="endYear" class="form-control">
-                        <option v-for="year in years" :value="year">
+                        <option v-for="year in years" :key="year" :value="year">
                             {{ year }}
                         </option>
                     </select>
                     <select v-model.number="endMonth" class="form-control">
-                        <option v-for="(month, m) in MONTHS" :value="m">
+                        <option v-for="(month, m) in MONTHS" :key="m" :value="m">
                             {{ month }}
                         </option>
                     </select>
@@ -181,7 +181,7 @@ const isInRange = (year: number, month: number): boolean => {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="(hours, username) in hoursSummary">
+                    <tr v-for="(hours, username) in hoursSummary" :key="username">
                         <th>
                             <LocaleLink locale="_" :link="`/@${username}`">
                                 @{{ username }}
