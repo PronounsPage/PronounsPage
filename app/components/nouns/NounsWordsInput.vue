@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import type { NounWord } from '#shared/nouns.ts';
+import type { NounWordRaw } from '#shared/nouns.ts';
 import { loadNounsData } from '~/src/data.ts';
 
 defineProps<{
     editDeclensions?: boolean;
 }>();
 
-const modelValue = defineModel<NounWord[]>({ required: true });
+const modelValue = defineModel<NounWordRaw[]>({ required: true });
 
 const config = useConfig();
 
 const nounsData = await loadNounsData();
 
-const prototype: NounWord = {
+const prototype: NounWordRaw = {
     spelling: '',
 };
 </script>

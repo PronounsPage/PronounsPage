@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { resolveFirstDeclension } from '#shared/nouns.ts';
-import type { NounConvention, NounWord } from '#shared/nouns.ts';
+import { buildNounWordForNounClassExample, hasDeclension, resolveFirstDeclension } from '#shared/nouns.ts';
+import type { NounConvention } from '#shared/nouns.ts';
 import { loadNounsData } from '~/src/data.ts';
 
 const props = defineProps<{
@@ -13,26 +13,12 @@ if (nounsData === undefined || nounsData.classes === undefined) {
     throw new Error('nounsData is undefined');
 }
 
-const nounClassKey = Object.keys(nounsData.classes)[0];
+const nounClass = entriesWithKeys(nounsData.classes)[0];
 
-const template = props.nounConvention.templates[nounClassKey];
-
-const stems = nounsData.classes[nounClassKey].exampleStems;
-
-const stem = computed(() => {
-    return stems[template.stem ?? 'default'];
-});
-
-const word = computed((): NounWord => ({
-    spelling: stem.value + template.suffix,
-    convention: props.nounConvention.key,
-    declension: template.declension,
-}));
-
-const declension = nounsData.declensions?.[template.declension];
+const word = computed(() => buildNounWordForNounClassExample(nounClass, props.nounConvention));
 
 const singularExample = computed(() => {
-    if (declension?.singular?.n === undefined) {
+    if (word.value === undefined || !hasDeclension(word.value, 'singular', nounsData)) {
         return undefined;
     }
 
@@ -40,7 +26,7 @@ const singularExample = computed(() => {
 });
 
 const pluralExample = computed(() => {
-    if (declension?.plural?.n === undefined) {
+    if (word.value === undefined || !hasDeclension(word.value, 'plural', nounsData)) {
         return undefined;
     }
 

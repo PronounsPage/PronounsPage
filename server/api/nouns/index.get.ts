@@ -18,6 +18,7 @@ const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
             downgradedNoun[gender + (numerus === 'singular' ? '' : 'Pl')] = wordSpellings.join('|');
         }
     }
+    // TODO
     return downgradedNoun;
 };
 

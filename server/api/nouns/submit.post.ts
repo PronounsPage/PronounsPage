@@ -15,7 +15,7 @@ const minimizeWords = (words: NounWords): NounWordsRaw => {
                 .map(([numerus, wordsOfNumerus]) => {
                     return [numerus, wordsOfNumerus.map((word): NounWord | string => {
                         if (!word.convention && !word.declension) {
-                            return word.spelling;
+                            return word.stems.default;
                         }
                         return word;
                     })] as const;
@@ -35,7 +35,7 @@ const generateKey = (words: NounWords, classInstance: NounClassInstance | null):
     const word = Object.values(words)
         .map((wordsByNumerus) => wordsByNumerus.singular?.[0])
         .find((word) => word !== undefined);
-    return word?.spelling.toLowerCase() ?? '';
+    return word?.stems.default.toLowerCase() ?? '';
 };
 
 export default defineEventHandler(async (event) => {
