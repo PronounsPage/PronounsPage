@@ -66,7 +66,7 @@ const transferDetails = ref<TimesheetData['details']>({
     notes: persistent.value?.details?.notes || '',
 });
 
-const focusMonth = ref<keyof typeof months | null>(null);
+const focusMonth = ref<number | null>(null);
 const focusArea = ref<number | null>(null);
 
 const dt = (year: number, month: number) => {
@@ -137,7 +137,7 @@ const cellKeydown = (e: KeyboardEvent) => {
 const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof months | undefined) => {
     let sum = 0;
     for (const m of Object.keys(timesheet.value[year.value])) {
-        if (month !== undefined && parseInt(m) !== parseInt(month as any as string)) {
+        if (month !== undefined && parseInt(m) !== parseInt(month)) {
             continue;
         }
         for (const a in timesheet.value[year.value][m]) {
@@ -214,7 +214,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                                     style="min-width: 3rem"
                                     :disabled="dt(year, +m) < closed || dt(year, +m) > max"
                                     required
-                                    @focus="focusMonth = m;focusArea = areas.indexOf(area)"
+                                    @focus="focusMonth = parseInt(m); focusArea = areas.indexOf(area)"
                                     @keydown="cellKeydown"
                                 >
                             </td>
