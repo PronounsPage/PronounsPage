@@ -66,7 +66,7 @@ const transferDetails = ref<TimesheetData['details']>({
     notes: persistent.value?.details?.notes || '',
 });
 
-const focusMonth = ref<keyof typeof months | null>(null);
+const focusMonth = ref<number | null>(null);
 const focusArea = ref<number | null>(null);
 
 const dt = (year: number, month: number) => {
@@ -137,7 +137,7 @@ const cellKeydown = (e: KeyboardEvent) => {
 const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof months | undefined) => {
     let sum = 0;
     for (const m of Object.keys(timesheet.value[year.value])) {
-        if (month !== undefined && parseInt(m) !== parseInt(month as any as string)) {
+        if (month !== undefined && parseInt(m) !== parseInt(month)) {
             continue;
         }
         for (const a in timesheet.value[year.value][m]) {
@@ -193,16 +193,16 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                     <thead>
                         <tr>
                             <th>Area</th>
-                            <th v-for="month in months">
+                            <th v-for="(month, m) in months" :key="m">
                                 {{ month }}
                             </th>
                             <th>Sum</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="area in areas">
+                        <tr v-for="area in areas" :key="area">
                             <th>{{ area }}</th>
-                            <td v-for="(month, m) in months">
+                            <td v-for="(month, m) in months" :key="m">
                                 <input
                                     :ref="(el) => cells.set(`${m}-${areas.indexOf(area)}`, el as HTMLInputElement)"
                                     v-model.number="timesheet[year][m][area]"
@@ -214,7 +214,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                                     style="min-width: 3rem"
                                     :disabled="dt(year, +m) < closed || dt(year, +m) > max"
                                     required
-                                    @focus="focusMonth = m;focusArea = areas.indexOf(area)"
+                                    @focus="focusMonth = parseInt(m); focusArea = areas.indexOf(area)"
                                     @keydown="cellKeydown"
                                 >
                             </td>
@@ -226,7 +226,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                         </tr>
                         <tr>
                             <th>Sum</th>
-                            <td v-for="(month, m) in months">
+                            <td v-for="(month, m) in months" :key="m">
                                 <strong>
                                     {{ sumCells(undefined, m) }}
                                 </strong>
@@ -244,7 +244,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
             <section>
                 <p>
                     <strong>Transfer method:</strong>
-                    <span v-for="(label, value) in transferMethods" class="form-check form-check-inline">
+                    <span v-for="(label, value) in transferMethods" :key="value" class="form-check form-check-inline">
                         <input
                             :id="`method_${value}`"
                             v-model="transferMethod"

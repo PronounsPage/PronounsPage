@@ -43,7 +43,7 @@ export const AREAS = [
     'other',
 ] as const;
 
-export const MONTHS = {
+export const MONTHS: Record<'1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12', string> = {
     1: 'Jan',
     2: 'Feb',
     3: 'Mar',
