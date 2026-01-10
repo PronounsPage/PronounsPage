@@ -46,9 +46,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             darkMode: mode === 'dark',
             delay: 3,
             scale: 1.5,
-            launchOptions: {
-                headless: true,
-            },
+            timeout: 30,
         });
 
         for (const { locale, username } of profiles) {
