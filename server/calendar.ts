@@ -22,9 +22,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
     const pr = new Pageres({
         delay: 3,
         scale: 2,
-        launchOptions: {
-            headless: true,
-        },
+        timeout: 30,
     });
     pr.source(url, ['1500x300']);
     for (const buffer of await pr.run()) {
