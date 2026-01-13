@@ -56,6 +56,7 @@ export function listMissingTranslations(
         if (keyMatches(
             'home.welcome',
             'contact.faq',
+            'contact.support',
             'contact.technical',
             'contact.hate',
             'contact.team.extra',

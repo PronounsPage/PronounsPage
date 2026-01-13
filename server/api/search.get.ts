@@ -386,6 +386,9 @@ const kinds: SearchKind[] = [
                         translator.has('contact.faq')
                             ? translator.translate('contact.faq')
                             : '',
+                        translator.has('contact.support')
+                            ? translator.translate('contact.support')
+                            : '',
                         translator.has('contact.technical')
                             ? translator.translate('contact.technical')
                             : '',

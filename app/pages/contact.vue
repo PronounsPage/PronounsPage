@@ -36,6 +36,11 @@ const links = groupBy(
                 <T>contact.faq</T>
             </p>
 
+            <p v-if="$te('contact.support')">
+                <Icon v="user-headset" />
+                <T>contact.support</T>
+            </p>
+
             <p v-if="$te('contact.technical')">
                 <Icon v="cogs" />
                 <T>contact.technical</T>
