@@ -95,7 +95,7 @@ const usedOpinions = computed(() => {
                             <nuxt-link
                                 v-if="user.team || profile.teamName || profile.footerName"
                                 :to="{ name: 'team' }"
-                                class="badge bg-primary text-white"
+                                class="badge bg-primary text-white badge-lg"
                             >
                                 <Icon v="collective-logo.svg" class="inverted" />
                                 <T>contact.team.member</T>
