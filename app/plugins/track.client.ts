@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/vue';
+import * as Sentry from '@sentry/nuxt';
 import { defineNuxtPlugin, useRouter } from 'nuxt/app';
 import type { RouteLocationNormalized } from 'vue-router';
 
