@@ -160,8 +160,9 @@ const loadAdsForProvider = {
             undefined,
             'head',
         );
-        // },
-        // pushup: async (): Promise<void> => {
+        await loadAdsForProvider.pushup();
+    },
+    pushup: async (): Promise<void> => {
         await loadScript(
             'adpushup',
             'https://cdn.adpushup.com/47589/adpushup.js',

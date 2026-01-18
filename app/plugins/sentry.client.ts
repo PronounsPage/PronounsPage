@@ -45,6 +45,10 @@ export default defineNuxtPlugin((nuxtApp) => {
                 'https://ced-ns.sascdn.com',
                 'https://a.teads.tv',
                 'https://s.yimg.com',
+                'https://analytics.google.com',
+                'https://pagead2.googlesyndication.com',
+                'https://cpt.geniee.jp',
+                'https://cdn.adpushup.com',
             ];
 
             // filter out exceptions originating from third party
@@ -57,6 +61,12 @@ export default defineNuxtPlugin((nuxtApp) => {
                         return null;
                     }
                 }
+            }
+
+            // warnings without an exception that include a full URL (rather than just /api/…)
+            // are likely from third-party scripts
+            if (!event.exception && event.message?.includes('https://')) {
+                return null;
             }
 
             // do not send user information as Sentry somehow automatically detects username, email and user id
