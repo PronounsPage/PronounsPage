@@ -327,6 +327,12 @@ We cannot process personal data of minors under 13 years old, as described in ou
 
 Unfortunately, I need to remove your account.
 `,
+                'FB data removal confirmation': `Hi!
+
+We've received (via Facebook's system) your request to remove your data from our database.
+
+We've removed your Pronouns.page account as requested.
+`,
             },
 
             moderationQueue: undefined,
