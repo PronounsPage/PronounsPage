@@ -26,8 +26,9 @@ run:
 	pnpm dev
 
 build: install
-	pnpm build
-	pnpm run-file server/sentry.ts release
+	sentry-cli releases new $(git log -n 1 --pretty=format:"%H") && \
+    sentry-cli releases set-commits --auto $(git log -n 1 --pretty=format:"%H") && \
+    sentry-cli releases finalize $(git log -n 1 --pretty=format:"%H")
 
 deploy:
 	pnpm install -P
