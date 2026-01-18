@@ -10,7 +10,7 @@ const exec = promisify(childProcess.exec);
 const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
 
 const notifyRelease = async () => {
-    if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {
+    if (!process.env.SENTRY_DSN) {
         process.stdout.write('SENTRY_DSN is not defined, skipping deployment information to Sentry');
         return;
     }
@@ -24,7 +24,7 @@ const notifyRelease = async () => {
 };
 
 const notifyDeployment = async () => {
-    if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {
+    if (!process.env.SENTRY_DSN) {
         process.stdout.write('SENTRY_DSN is not defined, skipping deployment information to Sentry');
         return;
     }
