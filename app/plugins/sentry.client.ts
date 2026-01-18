@@ -19,6 +19,10 @@ export default defineNuxtPlugin((nuxtApp) => {
         environment: env,
         integrations: [
             Sentry.browserTracingIntegration({ router, enableInp: true }),
+            Sentry.thirdPartyErrorFilterIntegration({
+                filterKeys: ['pronounspageapp'],
+                behaviour: 'drop-error-if-contains-third-party-frames',
+            }),
         ],
         tracesSampleRate: 0.1,
         attachStacktrace: true,
@@ -49,7 +53,13 @@ export default defineNuxtPlugin((nuxtApp) => {
                 'https://pagead2.googlesyndication.com',
                 'https://cpt.geniee.jp',
                 'https://cdn.adpushup.com',
+                'https://live.primis.tech',
+                'https://resources.infolinks.com',
+                'https://js.ad-score.com',
+                'https://tagan.adlightning.com',
             ];
+
+            // TODO it should be handled by Sentry.thirdPartyErrorFilterIntegration, clean up or revert after testing
 
             // filter out exceptions originating from third party
             for (const exception of event.exception?.values || []) {
