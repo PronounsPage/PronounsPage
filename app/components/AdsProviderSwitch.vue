@@ -1,15 +1,9 @@
 <script lang="ts" setup>
 import { useLocalStorage } from '@vueuse/core';
 
-const providerStorage = useLocalStorage<string | undefined | null>('ads-provider', undefined, { initOnMounted: true });
+import { ENABLED_ADS_PROVIDERS } from '#shared/ads';
 
-const PROVIDERS = {
-    'Geniee': 'geniee',
-    'Publift': 'publift',
-    'AdPushup': 'pushup',
-    'None': 'none',
-    'Reset (random)': null,
-};
+const providerStorage = useLocalStorage<string | undefined | null>('ads-provider', undefined, { initOnMounted: true });
 
 const setProvider = (provider: string | null) => {
     providerStorage.value = provider;
@@ -21,7 +15,7 @@ const setProvider = (provider: string | null) => {
 
 <template>
     <ul v-if="providerStorage !== undefined" class="list-inline">
-        <li v-for="(provider, label) in PROVIDERS" :key="label" class="list-inline-item">
+        <li v-for="(provider, label) in ENABLED_ADS_PROVIDERS" :key="label" class="list-inline-item">
             <button
                 type="button"
                 :class="['btn btn-sm', providerStorage === provider ? 'btn-info' : 'btn-outline-info']"

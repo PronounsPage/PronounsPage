@@ -3,6 +3,7 @@ import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
+import { ENABLED_ADS_PROVIDERS } from '#shared/ads';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
@@ -121,7 +122,7 @@ const confirmAge = async (): Promise<void> => {
 
 const provider = useStorage<string | null>('ads-provider', null);
 
-if (provider.value === null) {
+if (provider.value === null || !(provider.value in ENABLED_ADS_PROVIDERS)) {
     provider.value = 'publift';
 }
 
@@ -179,7 +180,6 @@ const loadAds = async (): Promise<void> => {
     }
 
     try {
-        console.log('loading', provider.value);
         const key = provider.value as keyof typeof loadAdsForProvider;
         if (!Object.hasOwn(loadAdsForProvider, key)) {
             throw new Error(`Invalid provider: ${key}`);
