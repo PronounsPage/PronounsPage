@@ -575,7 +575,17 @@ export const findAdmins = async (db: Database, locale: LocaleCode, area: Permiss
 };
 
 export const isValidLink = (url: string | URL): boolean => {
-    return URL.canParse(url) ? /^(http(s)?)|mailto:/.test(new URL(url).protocol) : false;
+    if (typeof URL.canParse === 'function') {
+        return URL.canParse(url) ? /^(https?:|mailto:)/.test(new URL(url).protocol) : false;
+    }
+
+    // Fallback for older browsers
+    try {
+        const parsedUrl = new URL(url instanceof URL ? url.toString() : url);
+        return /^(https?:|mailto:)/.test(parsedUrl.protocol);
+    } catch (e) {
+        return false;
+    }
 };
 
 export const addSlash = (link: string): string => {
