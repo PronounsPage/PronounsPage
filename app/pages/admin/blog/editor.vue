@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDebounce, useLocalStorage } from '@vueuse/core';
+import { refDebounced, useLocalStorage } from '@vueuse/core';
 import marked from 'marked';
 
 import { extractMetadata } from '#shared/blog/metadata.ts';
@@ -13,7 +13,7 @@ const content = useLocalStorage(
     '# title\n<small>YYYY-MM-DD | author</small>\n\n![alt text for image](/img/{locale}/blog/slug.png)\n\ncontent',
     { initOnMounted: true },
 );
-const debouncedContent = useDebounce(content, 500, { maxWait: 5_000 });
+const debouncedContent = refDebounced<string>(content, 500, { maxWait: 5_000 });
 
 const post = ref<Post | undefined>();
 const parsed = ref<MarkdownInfo | undefined>();
