@@ -40,13 +40,15 @@ const notifyDeployment = async () => {
 };
 
 const main = async () => {
-    switch (process.argv[1]) {
+    switch (process.argv[2]) {
         case 'release':
             await notifyRelease();
             break;
         case 'deploy':
             await notifyDeployment();
             break;
+        default:
+            throw new Error(`Unknown command: ${process.argv[2]}`);
     }
 };
 
