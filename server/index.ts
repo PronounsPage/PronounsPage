@@ -1,4 +1,5 @@
-import * as Sentry from '@sentry/node';
+import type { StartSpanOptions } from '@sentry/core';
+import * as Sentry from '@sentry/nuxt';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import session from 'express-session';
@@ -17,7 +18,6 @@ import grantOverridesRoute from './express/grantOverrides.ts';
 import imagesRoute from './express/images.ts';
 import mfaRoute from './express/mfa.ts';
 import profileRoute from './express/profile.ts';
-import sentryRoute from './express/sentry.ts';
 import subscriptionRoute from './express/subscription.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
@@ -93,8 +93,6 @@ router.use(async function (req, res, next) {
 
 router.use(grantOverridesRoute);
 router.use(grant.express()(config));
-
-router.use(sentryRoute);
 
 router.use(userRoute);
 router.use(profileRoute);
