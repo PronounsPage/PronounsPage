@@ -42,7 +42,6 @@
             "groupName": "typescript",
             "matchPackageNames": [
                 "typescript",
-                "ts-node",
                 "vue-tsc"
             ],
             "automerge": true,
