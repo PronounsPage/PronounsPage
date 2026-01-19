@@ -29,6 +29,11 @@ const darkMode = store.darkMode;
             icon: 'calendar-star',
             condition: config.calendar && config.calendar.enabled,
         }, {
+            header: 'mutualAid.header',
+            name: 'mutualAid',
+            icon: 'hand-holding-heart',
+            condition: config.mutualAid && config.mutualAid.enabled,
+        }, {
             header: 'names.header',
             name: 'names',
             icon: 'signature',
