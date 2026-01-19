@@ -21,7 +21,10 @@
             "matchPackageNames": [
                 "eslint**",
                 "@nuxt/eslint"
-            ]
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "test",
@@ -30,7 +33,10 @@
                 "@nuxt/test-utils",
                 "@playwright/test",
                 "@vitest/coverage-v8"
-            ]
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "typescript",
@@ -38,7 +44,10 @@
                 "typescript",
                 "ts-node",
                 "vue-tsc"
-            ]
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "nuxt",
