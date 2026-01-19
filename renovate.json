@@ -52,10 +52,11 @@
             "groupName": "nuxt",
             "matchPackageNames": [
                 "nuxt",
-                "@nuxtjs/plausible",
+                "@nuxtjs/**",
                 "@pinia/nuxt",
                 "@vite-pwa/nuxt"
-            ]
+            ],
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "sentry",
