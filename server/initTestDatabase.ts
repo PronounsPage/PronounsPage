@@ -3,7 +3,7 @@ import { ulid } from 'ulid';
 
 import './dotenv.ts';
 
-import dbConnection, { LazyDatabase } from './db.ts';
+import { LazyDatabase } from './db.ts';
 import { env } from './env.ts';
 import jwt from './jwt.ts';
 
@@ -24,19 +24,15 @@ if (env !== 'development') {
 /**
  * Runs the migrations in the migrations directory.
  */
-async function migrate(): Promise<void> {
-    const db = new LazyDatabase();
+async function migrate(db: LazyDatabase): Promise<void> {
     await db.migrate({ migrationsPath: `${__dirname}/../migrations` });
-    await db.close();
 }
 
 /**
  * Creates a test database with a test user named "admin" with the role "*".
  * Creates an authentication token and prints it to stdout.
  */
-async function initTestDatabase(): Promise<string> {
-    const db = await dbConnection();
-
+async function initTestDatabase(db: LazyDatabase): Promise<string> {
     await db.get(SQL`
         INSERT OR IGNORE INTO users (id, username, usernameNorm, email, roles, avatarSource, lastActive)
         VALUES (
@@ -66,13 +62,12 @@ async function initTestDatabase(): Promise<string> {
         authenticated: true,
     };
 
-    const token = await jwt.sign('_', adminUser, '3650d', process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '');
-
-    await db.close();
-    return token;
+    return await jwt.sign('_', adminUser, '3650d', process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '');
 }
 
-await migrate();
-const token = await initTestDatabase();
+const db = new LazyDatabase();
+await migrate(db);
+const token = await initTestDatabase(db);
+await db.close();
 
 console.log(token);

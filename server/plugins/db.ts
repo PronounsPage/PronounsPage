@@ -2,7 +2,7 @@ import { eventHandler } from 'h3';
 import { defineNitroPlugin } from 'nitropack/runtime';
 
 import { closeAuditLogConnection } from '../audit.ts';
-import { LazyDatabase } from '../index.ts';
+import { LazyDatabase } from '../db.ts';
 
 export default defineNitroPlugin((nitroApp) => {
     nitroApp.h3App.stack.unshift({
