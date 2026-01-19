@@ -26,53 +26,49 @@ const shouldNotify = (frequency: number) => {
 async function notify() {
     const db = new LazyDatabase();
 
-    const awaitingModeration: {
-        type: PermissionAreas & {};
-        locale: LocaleCode;
-        c: number;
-    }[] = [
-        ...await db.all(SQL`
+    const awaitingModeration = [
+        ...await db.all<{ type: 'nouns'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'nouns' as type, locale, count(*) as c
             FROM nouns
             WHERE approved = 0 AND deleted=0
             GROUP BY locale
         `),
-        ...await db.all(SQL`
+        ...await db.all<{ type: 'inclusive'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'inclusive' as type, locale, count(*) as c
             FROM inclusive
             WHERE approved = 0 AND deleted=0
             GROUP BY locale
         `),
-        ...await db.all(SQL`
+        ...await db.all<{ type: 'terms'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'terms' as type, locale, count(*) as c 
             FROM terms
             WHERE approved = 0 AND deleted=0
             GROUP BY locale
         `),
-        ...await db.all(SQL`
+        ...await db.all<{ type: 'sources'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'sources' as type, locale, count(*) as c
             FROM sources
             WHERE approved = 0 AND deleted=0
             GROUP BY locale
         `),
-        ...await db.all(SQL`
+        ...await db.all<{ type: 'names'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'names' as type, locale, count(*) as c
             FROM names
             WHERE approved = 0 AND deleted=0
             GROUP BY locale
         `),
-        ...await db.all(SQL`
+        ...await db.all<{ type: 'translations'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'translations' as type, locale, count(*) as c
             FROM translations
             WHERE status = 0 OR status = 1
             GROUP BY locale
         `),
-        ...await db.all(SQL`
+        ...await db.all<{ type: 'reports'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'reports' as type, null as locale, count(*) as c
             FROM reports
             WHERE isHandled = 0
         `),
-        ...await db.all(SQL`
+        ...await db.all<{ type: 'ban-proposals'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'ban-proposals' as type, null as locale, (
                 SELECT count(*)
                 FROM ban_proposals p

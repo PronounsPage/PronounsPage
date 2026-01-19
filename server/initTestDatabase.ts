@@ -7,6 +7,8 @@ import { LazyDatabase } from './db.ts';
 import { env } from './env.ts';
 import jwt from './jwt.ts';
 
+import type { UserRow } from '~~/server/express/user.ts';
+
 // This module creates a test user in the database with the username "admin"
 // that has the "*" role. It also creates an authentication token for the user,
 // and returns the token. This token can be used to authenticate as the admin
@@ -46,7 +48,7 @@ async function initTestDatabase(db: LazyDatabase): Promise<string> {
         )
     `);
 
-    const adminId = (await db.get(SQL`
+    const adminId = (await db.get<{ id: UserRow['id'] }>(SQL`
         SELECT id FROM users WHERE username = 'admin'
     `))?.id;
 

@@ -9,9 +9,9 @@ export type SQLQuery = sqlite.ISqlite.SqlType;
 export type MigrationParams = sqlite.IMigrate.MigrationParams;
 
 export interface Database {
-    get<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined>;
-    each<T = any>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number>;
-    all<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T[]>;
+    get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined>;
+    each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number>;
+    all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]>;
     migrate(config?: MigrationParams): Promise<void>;
     close(): Promise<void>;
 }
@@ -51,17 +51,17 @@ export class LazyDatabase implements Database {
         };
     }
 
-    async get<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
+    async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
         await this.init();
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
     }
 
-    async each<T = any>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
+    async each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
         await this.init();
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.each(sql, callback));
     }
 
-    async all<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
+    async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
         await this.init();
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));
     }

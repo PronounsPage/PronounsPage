@@ -165,7 +165,7 @@ async function calculate() {
     const translator = await loadTranslator('_');
 
     const sent: Record<string, unknown[]> = {};
-    for (const { subscription_id, campaign } of await db.all(SQL`SELECT * FROM subscription_messages`)) {
+    for (const { subscription_id, campaign } of await db.all<any>(SQL`SELECT * FROM subscription_messages`)) {
         if (sent[subscription_id] === undefined) {
             sent[subscription_id] = [];
         }
@@ -174,7 +174,7 @@ async function calculate() {
 
     const now = newDate();
 
-    for (const { id, locale, type, email } of await db.all(SQL`SELECT * FROM subscriptions`)) {
+    for (const { id, locale, type, email } of await db.all<any>(SQL`SELECT * FROM subscriptions`)) {
         const campaign = CAMPAIGNS.filter((n) => {
             return n.type === type &&
                 now >= n.sendAt &&
