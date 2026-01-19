@@ -60,10 +60,12 @@ export default {
     data() {
         return {
             isMobile: undefined,
-            adsInternal: getAdsInternal(this.config.locale),
+            adsInternal: {},
         };
     },
-    mounted() {
+    async mounted() {
+        this.adsInternal = await getAdsInternal(this.config.locale);
+
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         this.handleResize();
         window.addEventListener('resize', this.handleResize);
