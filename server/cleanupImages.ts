@@ -3,7 +3,7 @@ import './setup.ts';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
-import dbConnection from './db.ts';
+import { LazyDatabase } from './index.ts';
 
 import type { Profile } from '#shared/profile.ts';
 
@@ -37,7 +37,7 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
 
 async function cleanup(): Promise<void> {
     console.log('--- Fetching ids expected to stay ---');
-    const db = await dbConnection();
+    const db = new LazyDatabase();
 
     const avatars: Record<string, true> = {};
     for (const row of await db.all(`
@@ -82,7 +82,7 @@ async function cleanup(): Promise<void> {
     }
 
     const cards: Record<string, true> = {};
-    for (const row of await db.all<Pick<Profile, 'card'>[]>(`
+    for (const row of await db.all<Pick<Profile, 'card'>>(`
         SELECT card
         FROM profiles
         WHERE card is not null AND card != ''

@@ -5,8 +5,8 @@ import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import dbConnection from './db.ts';
 import type { Database } from './db.ts';
+import { LazyDatabase } from './index.ts';
 
 import { getLocaleUrls } from '#shared/domain.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -116,7 +116,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 };
 
 (async (): Promise<void> => {
-    const db = await dbConnection();
+    const db = new LazyDatabase();
     while (true) {
         for (const mode of modes) {
             await sleep(3000);

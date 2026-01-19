@@ -4,7 +4,7 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
 
-import dbConnection from './db.ts';
+import { LazyDatabase } from './index.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';
@@ -161,7 +161,7 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2025, a wersja skr
 ];
 
 async function calculate() {
-    const db = await dbConnection();
+    const db = new LazyDatabase();
     const translator = await loadTranslator('_');
 
     const sent: Record<string, unknown[]> = {};

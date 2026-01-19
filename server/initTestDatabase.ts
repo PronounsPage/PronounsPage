@@ -5,6 +5,7 @@ import './dotenv.ts';
 
 import dbConnection from './db.ts';
 import { env } from './env.ts';
+import { LazyDatabase } from './index.ts';
 import jwt from './jwt.ts';
 
 // This module creates a test user in the database with the username "admin"
@@ -25,7 +26,7 @@ if (env !== 'development') {
  * Runs the migrations in the migrations directory.
  */
 async function migrate(): Promise<void> {
-    const db = await dbConnection();
+    const db = new LazyDatabase();
     await db.migrate({ migrationsPath: `${__dirname}/../migrations` });
     await db.close();
 }

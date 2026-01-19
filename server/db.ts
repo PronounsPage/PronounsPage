@@ -4,10 +4,13 @@ import sqlite3 from 'sqlite3';
 import { rootDir } from './paths.ts';
 
 export type SQLQuery = sqlite.ISqlite.SqlType;
+export type MigrationParams = sqlite.IMigrate.MigrationParams;
+
 export interface Database {
-    get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined>;
-    each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number>;
-    all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]>;
+    get<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined>;
+    each<T = any>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number>;
+    all<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T[]>;
+    migrate(config?: MigrationParams): Promise<void>;
     close(): Promise<void>;
 }
 

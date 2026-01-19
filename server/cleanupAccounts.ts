@@ -4,8 +4,8 @@ import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import dbConnection from './db.ts';
 import type { Database } from './db.ts';
+import { LazyDatabase } from './index.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';
@@ -140,12 +140,14 @@ async function removeWarned(db: Database) {
 }
 
 async function cleanup() {
-    const db = await dbConnection();
+    const db = new LazyDatabase();
 
     await db.get('PRAGMA foreign_keys = ON');
 
     await warnInactive(db);
     await removeWarned(db);
+
+    await db.close();
 }
 
 cleanup();

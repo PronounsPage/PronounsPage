@@ -2,8 +2,8 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
-import dbConnection from './db.ts';
 import copyImage from './imageCopy.ts';
+import { LazyDatabase } from './index.ts';
 
 import { newDate, random } from '#shared/helpers.ts';
 import { LinkAnalyser } from '#shared/links.ts';
@@ -12,7 +12,7 @@ const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 (async () => {
     const analyser = new LinkAnalyser();
-    const db = await dbConnection();
+    const db = new LazyDatabase();
     while (true) {
         const chunk = await db.all(
             SQL`SELECT url

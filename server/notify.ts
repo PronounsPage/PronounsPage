@@ -2,8 +2,8 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
-import dbConnection from './db.ts';
 import type { UserRow } from './express/user.ts';
+import { LazyDatabase } from './index.ts';
 import mailer from './mailer.ts';
 
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
@@ -24,7 +24,7 @@ const shouldNotify = (frequency: number) => {
 };
 
 async function notify() {
-    const db = await dbConnection();
+    const db = new LazyDatabase();
 
     const awaitingModeration: {
         type: PermissionAreas & {};
@@ -87,7 +87,7 @@ async function notify() {
         return;
     }
 
-    const admins = await db.all<Pick<UserRow, 'email' | 'roles' | 'adminNotifications'>[]>(SQL`
+    const admins = await db.all<Pick<UserRow, 'email' | 'roles' | 'adminNotifications'>>(SQL`
         SELECT email, roles, adminNotifications
         FROM users
         WHERE roles != '' AND roles != '*-external'

@@ -10,7 +10,7 @@ import { defineExpressHandler, getH3Event } from 'h3-express';
 import './dotenv.ts';
 
 import dbConnection from './db.ts';
-import type { Database, SQLQuery } from './db.ts';
+import type { Database, SQLQuery, MigrationParams } from './db.ts';
 import adminRoute from './express/admin.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
@@ -89,24 +89,37 @@ export class LazyDatabase implements Database {
         };
     }
 
-    async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
+    async get<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
         await this.init();
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
     }
 
-    async each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
+    async each<T = any>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
         await this.init();
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.each(sql, callback));
     }
 
-    async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
+    async all<T = any>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
         await this.init();
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));
+    }
+
+    async migrate(config?: MigrationParams): Promise<void> {
+        await this.init();
+        return this.db!.migrate(config);
     }
 
     async close(): Promise<void> {
         if (this.db !== null) {
             try {
+                Sentry.addBreadcrumb({
+                    category: 'database',
+                    message: 'closing sqlite connection – LazyDatabase',
+                    level: 'info',
+                    data: {
+                        stack: new Error().stack,
+                    },
+                });
                 await this.db.close();
                 this.db = null;
             } catch (error) {
@@ -124,8 +137,21 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.db = new LazyDatabase();
         res.on('finish', async () => {
-            await req.db.close();
-            await closeAuditLogConnection();
+            // TODO: waiting 1s is an experiment.
+            // maybe the "database is closed" errors come from response already being closed
+            // while some query is still running in the background? (missing "await"?)
+            setTimeout(async () => {
+                Sentry.addBreadcrumb({
+                    category: 'database',
+                    message: 'closing sqlite connection – router finish',
+                    level: 'info',
+                    data: {
+                        stack: new Error().stack,
+                    },
+                });
+                await req.db.close();
+                await closeAuditLogConnection();
+            }, 1000);
         });
         res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');
@@ -155,6 +181,14 @@ router.use(discord);
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
+    Sentry.addBreadcrumb({
+        category: 'database',
+        message: 'closing sqlite connection – 500 handler',
+        level: 'info',
+        data: {
+            stack: new Error().stack,
+        },
+    });
     req.db.close();
     closeAuditLogConnection();
 });
