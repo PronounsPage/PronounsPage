@@ -4,7 +4,7 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
 
-import { LazyDatabase } from './index.ts';
+import { LazyDatabase } from './db.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';

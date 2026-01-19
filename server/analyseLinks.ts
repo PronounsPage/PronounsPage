@@ -2,8 +2,8 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
+import { LazyDatabase } from './db.ts';
 import copyImage from './imageCopy.ts';
-import { LazyDatabase } from './index.ts';
 
 import { newDate, random } from '#shared/helpers.ts';
 import { LinkAnalyser } from '#shared/links.ts';

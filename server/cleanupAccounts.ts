@@ -4,8 +4,8 @@ import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
+import { LazyDatabase } from './db.ts';
 import type { Database } from './db.ts';
-import { LazyDatabase } from './index.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';

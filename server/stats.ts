@@ -2,7 +2,7 @@ import './setup.ts';
 
 import util from 'util';
 
-import { LazyDatabase } from './index.ts';
+import { LazyDatabase } from './db.ts';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { calculateStats } from '~~/server/buildStats.ts';

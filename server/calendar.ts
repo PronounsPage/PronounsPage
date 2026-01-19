@@ -7,7 +7,7 @@ import Pageres from 'pageres';
 
 import type { Config } from '../locale/config.ts';
 
-import { LazyDatabase } from './index.ts';
+import { LazyDatabase } from './db.ts';
 
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import { getLocaleUrls } from '#shared/domain.ts';

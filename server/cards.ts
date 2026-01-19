@@ -5,8 +5,8 @@ import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
+import { LazyDatabase } from './db.ts';
 import type { Database } from './db.ts';
-import { LazyDatabase } from './index.ts';
 
 import { getLocaleUrls } from '#shared/domain.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';

@@ -1,4 +1,4 @@
-import { LazyDatabase } from './index.ts';
+import { LazyDatabase } from './db.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

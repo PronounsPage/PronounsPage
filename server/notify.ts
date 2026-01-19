@@ -2,8 +2,8 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
+import { LazyDatabase } from './db.ts';
 import type { UserRow } from './express/user.ts';
-import { LazyDatabase } from './index.ts';
 import mailer from './mailer.ts';
 
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';

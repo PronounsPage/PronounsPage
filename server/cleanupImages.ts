@@ -3,7 +3,7 @@ import './setup.ts';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
-import { LazyDatabase } from './index.ts';
+import { LazyDatabase } from './db.ts';
 
 import type { Profile } from '#shared/profile.ts';
 
