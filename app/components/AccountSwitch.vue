@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import * as Sentry from '@sentry/vue';
+import * as Sentry from '@sentry/nuxt';
 
 import { useMainStore } from '~/store/index.ts';
 
