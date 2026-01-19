@@ -127,6 +127,7 @@ const groups = computed((): Group[] => {
                     </p>
                     <ul v-if="notes" class="small">
                         <li v-for="note in notes">
+                            <!-- eslint-disable-next-line vue/no-v-html -->
                             <span v-html="note"></span>
                         </li>
                     </ul>
@@ -135,6 +136,7 @@ const groups = computed((): Group[] => {
                     </p>
                     <ul v-if="queryString" class="small">
                         <li v-for="(description, param) in queryString">
+                            <!-- eslint-disable-next-line vue/no-v-html -->
                             <code>{{ param }}</code> – <span v-html="description"></span>
                         </li>
                     </ul>

@@ -262,6 +262,7 @@ const addBrackets = (str: string): string => {
         <div v-if="!impersonationActive">
             <iframe
                 v-for="domain in universalDomains"
+                :key="domain"
                 :src="`${domain}/api/user/logout-universal`"
                 style="width: 1px; height: 1px; opacity: .01"
             >
@@ -278,7 +279,7 @@ const addBrackets = (str: string): string => {
                 <T>terms.update.intro</T>
             </p>
             <ul>
-                <li v-for="change in $t('terms.update.changes')">
+                <li v-for="change in $t('terms.update.changes')" :key="change">
                     <LinkedText :text="change" />
                 </li>
             </ul>
@@ -624,6 +625,7 @@ const addBrackets = (str: string): string => {
         <div>
             <iframe
                 v-for="domain in universalDomains"
+                :key="domain"
                 :src="`${domain}/api/user/init-universal/${tokenCookie}`"
                 style="width: 1px; height: 1px; opacity: .01"
             >

@@ -1,8 +1,6 @@
 <template>
-    <span
-        v-if="v && svgs[v as string] !== undefined"
-        v-html="svgs[v as string]"
-    ></span>
+    <!-- eslint-disable-next-line vue/no-v-html -->
+    <span v-if="v && svgs[v as string] !== undefined" v-html="svgs[v as string]"></span>
     <img
         v-else-if="iconSource"
         :src="iconSource"

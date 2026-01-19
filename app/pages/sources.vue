@@ -147,6 +147,7 @@ provide(changeSourceInjectionKey, {
                             </p>
                             <div v-if="group.description" class="small my-1">
                                 <Icon v="info-circle" />
+                                <!-- eslint-disable-next-line vue/no-v-html -->
                                 <em v-html="group.description"></em>
                             </div>
                             <ul class="list-unstyled">

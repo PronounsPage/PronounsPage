@@ -85,7 +85,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="proposal in banProposals">
+                                <tr v-for="proposal in banProposals" :key="proposal.id">
                                     <td>{{ $datetime($ulidTime(proposal.id)) }}</td>
                                     <td>
                                         <a :href="`${getUrlForLocale('_')}/@${proposal.bannedByUsername}`" target="_blank" rel="noopener">
@@ -190,6 +190,7 @@
                                     @{{ message.adminUsername }}
                                 </a>
                             </td>
+                            <!-- eslint-disable-next-line vue/no-v-html -->
                             <td v-html="nl2br(message.message)"></td>
                         </tr>
                     </tbody>

@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
 import { loadWords, Noun } from '#shared/classes.ts';

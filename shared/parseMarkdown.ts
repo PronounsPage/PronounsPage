@@ -2,8 +2,8 @@ import { fetchJson } from './fetchJson.ts';
 
 import type { Translator } from '#shared/translations/translator.ts';
 
-let census_groups: Record<string, string> = {};
-let census_comparisons: Record<string, string> = {};
+let censusGroups: Record<string, string> = {};
+let censusComparisons: Record<string, string> = {};
 
 const replaceQuoteEntity = (string: string): string => string.replace(/&quot;/g, '"');
 
@@ -131,15 +131,15 @@ export default async function parseMarkdown(markdown: string, translator: Transl
             .replace(/<p>{graph=([^}]+)}<\/p>/g, '<iframe class="graph" src="$1.html" loading="lazy"></iframe>')
 
             .replace(/<p>{set_census_groups=(.+?)}<\/p>/gms, (_, value) => {
-                census_groups = JSON.parse(replaceQuoteEntity(value));
+                censusGroups = JSON.parse(replaceQuoteEntity(value));
                 return '';
             })
             .replace(/<p>{set_census_comparisons=(.+?)}<\/p>/gms, (_, value) => {
-                census_comparisons = JSON.parse(replaceQuoteEntity(value));
+                censusComparisons = JSON.parse(replaceQuoteEntity(value));
                 return '';
             })
-            .replace(/<p>{census_groups(:.+?)?}<\/p>(.+?)<p>{\/census_groups}<\/p>/gms, mainPlusDetails(census_groups, false))
-            .replace(/<p>{census_comparisons(:.+?)?}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(census_comparisons, true))
+            .replace(/<p>{census_groups(:.+?)?}<\/p>(.+?)<p>{\/census_groups}<\/p>/gms, mainPlusDetails(censusGroups, false))
+            .replace(/<p>{census_comparisons(:.+?)?}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(censusComparisons, true))
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
             .replace(/ id=""/g, '')
             .replace(/<p>{wide_table}<\/p>/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')

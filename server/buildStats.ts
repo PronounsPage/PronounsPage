@@ -82,6 +82,7 @@ const checkPlausible = async (url: string): Promise<PlausibleData | undefined> =
 
 const checkHeartbeat = async (): Promise<Record<string, { uptime: number; avgResponseTime: number }>> => {
     const heartbeat: Record<string, { uptime: number; avgResponseTime: number }> = {};
+    /* eslint-disable no-empty */
     try {
         const payload = (await (await fetch(`${process.env.NUXT_PUBLIC_HEARTBEAT_LINK}/30d.json`)).json()).pages as
             Record<string, { uptime: number; avgResponseTime: number }>;

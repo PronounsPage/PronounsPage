@@ -31,6 +31,7 @@ const { data: moderation } = await useFetch('/api/admin/moderation', {
             </h4>
         </summary>
         <div class="border-top p-3">
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <div v-if="typeof moderation[type] === 'string'" v-html="moderation[type]"></div>
             <ul v-else>
                 <li v-for="k in moderation[type]">

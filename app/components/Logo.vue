@@ -59,8 +59,10 @@ const resetFlagIfNotOverwritten = (): void => {
         :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''"
         @transitionend="resetFlagIfNotOverwritten"
     >
+        <!-- eslint-disable-next-line vue/no-v-html -->
         <span class="logo" v-html="svg"></span>
     </span>
+    <!-- eslint-disable-next-line vue/no-v-html -->
     <span v-else :class="['logo', $attrs.class]" v-html="svg"></span>
 </template>
 

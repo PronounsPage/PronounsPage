@@ -1325,3 +1325,13 @@ export class Person {
         this.sources = sources;
     }
 }
+
+export interface AbuseReport {
+    id: string;
+    profiles: string;
+    susUsername: string;
+    reporterUsername: string;
+    comment: string;
+    isAutomatic: boolean;
+    isHandled: boolean;
+}

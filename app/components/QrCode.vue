@@ -1,4 +1,5 @@
 <template>
+    <!-- eslint-disable-next-line vue/no-v-html -->
     <div ref="svg" :class="border ? 'border' : ''" v-bind="$attrs" v-html="svg"></div>
     <button
         v-if="download && svg"

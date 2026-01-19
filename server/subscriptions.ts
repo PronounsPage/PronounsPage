@@ -1,4 +1,4 @@
-/* eslint-disable @stylistic/max-len, camelcase */
+/* eslint-disable camelcase */
 import './setup.ts';
 
 import SQL from 'sql-template-strings';

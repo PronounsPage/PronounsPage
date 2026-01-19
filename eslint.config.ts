@@ -108,7 +108,7 @@ export default withNuxt(
 )
     .override('nuxt/javascript', {
         rules: {
-            'camelcase': ['warn', { properties: 'never' }],
+            'camelcase': ['warn', { properties: 'never', allow: ['^base_id$'] }],
             'curly': 'warn',
             'dot-notation': 'warn',
             'eqeqeq': 'warn',
@@ -171,7 +171,6 @@ export default withNuxt(
             '@stylistic/function-paren-newline': ['warn', 'multiline-arguments'],
             '@stylistic/implicit-arrow-linebreak': 'warn',
             '@stylistic/linebreak-style': 'warn',
-            '@stylistic/max-len': ['warn', { code: 120 }],
             '@stylistic/no-extra-semi': 'warn',
             '@stylistic/no-mixed-operators': ['warn', {
                 groups: [['&&', '||']],
