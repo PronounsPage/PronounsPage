@@ -1,5 +1,3 @@
-import adsInternal from '~~/moderation/adsInternal.js';
-
 export const ENABLED_ADS_PROVIDERS = {
     'Publift': 'publift',
     // 'Geniee': 'geniee',
@@ -35,9 +33,11 @@ export const adPlaceholders = {
     'footer': { slotId: '22990470037', name: '71161633/PRNNSPG_pronounspage/footer' },
 };
 
-export const getAdsInternal = (locale: string): Record<string, (Ad & { chance: number })[]> => {
+export const getAdsInternal = async (locale: string): Promise<Record<string, (Ad & { chance: number })[]>> => {
+    const adsInternal = (await import('~~/moderation/adsInternal.js')).default as Ad[];
+
     const adsInternalPerPlaceholder: Record<string, (Ad & { chance: number })[]> = {};
-    for (const ad of (adsInternal as Ad[])) {
+    for (const ad of adsInternal) {
         const rightLocale = ad.locale === null || ad.locale === locale;
         if (!ad.enabled || !rightLocale) {
             continue;
