@@ -135,7 +135,7 @@
                         </button>
                     </p>
                 </div>
-                <textarea v-model="user.bannedReason" class="form-control" rows="3" :placeholder="`${$t('ban.reason')} ${$t('ban.visible')}`" :disabled="saving"></textarea>
+                <textarea v-model="localBannedReason" class="form-control" rows="3" :placeholder="`${$t('ban.reason')} ${$t('ban.visible')}`" :disabled="saving"></textarea>
                 <div class="form-group">
                     <p class="my-1">
                         <label><strong><T>ban.terms</T><T>quotation.colon</T></strong></label>
@@ -143,7 +143,7 @@
                     <div style="columns: 3" class="small">
                         <div v-for="violation in [...forbidden, 'miscellaneous']" :key="violation" class="form-check ps-0">
                             <label>
-                                <input v-model="user.bannedTerms" type="checkbox" :value="violation" :disabled="violation === 'ableism' && new Date < new Date(2023, 3, 6)">
+                                <input v-model="localBannedTerms" type="checkbox" :value="violation" :disabled="violation === 'ableism' && new Date < new Date(2023, 3, 6)">
                                 <T>terms.content.content.violationsExamples.{{ violation }}</T>
                             </label>
                         </div>
@@ -152,7 +152,7 @@
                 <button
                     type="button"
                     class="btn btn-danger d-block-force w-100 mt-2"
-                    :disabled="user.bannedReason === '' || saving"
+                    :disabled="localBannedReason === '' || saving"
                     @click="ban"
                 >
                     <Icon v="ban" />
@@ -339,6 +339,10 @@ We've removed your Pronouns.page account as requested.
             moderationQueue: undefined,
             moderationQueueCaret: undefined,
             moderationQueueIndex: undefined,
+
+            // Local copies to avoid mutating props
+            localBannedReason: this.user.bannedReason || '',
+            localBannedTerms: this.user.bannedTerms ? [...this.user.bannedTerms] : [],
         };
     },
     computed: {
@@ -396,8 +400,8 @@ We've removed your Pronouns.page account as requested.
             this.saving = true;
             try {
                 await this.dialogue.postWithAlertOnError(`/api/admin/propose-ban/${encodeURIComponent(this.user.username)}`, {
-                    reason: this.user.bannedReason,
-                    terms: this.user.bannedTerms,
+                    reason: this.localBannedReason,
+                    terms: this.localBannedTerms,
                 });
                 window.location.reload();
             } finally {
@@ -435,8 +439,8 @@ We've removed your Pronouns.page account as requested.
             window.location.reload();
         },
         copyProposal(proposal) {
-            this.user.bannedReason = proposal.bannedReason;
-            this.user.bannedTerms = proposal.bannedTerms.split(',');
+            this.localBannedReason = proposal.bannedReason;
+            this.localBannedTerms = proposal.bannedTerms.split(',');
         },
         async sendMessage() {
             if (!this.message) {

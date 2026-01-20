@@ -20,7 +20,7 @@ import blueSkySvg from '~~/public/img/bluesky.svg?raw';
 
 const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ');
 
-const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, any> } => {
+const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, string> } => {
     const rawValues = Array.isArray(v) ? v : [v];
     let values = rawValues.filter((x) => !!x) as string[];
 

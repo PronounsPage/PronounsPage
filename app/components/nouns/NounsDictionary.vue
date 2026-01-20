@@ -71,12 +71,18 @@ const reloadNouns = async (): Promise<void> => {
     form.value?.focus(false);
 };
 
-const nouns = computed(() => {
-    if (nounsAsyncData.status.value !== 'success') {
-        return {};
-    }
-    return nounsAsyncData.data.value!;
-});
+const nouns = ref<Record<string, Noun>>({});
+
+watch(
+    () => nounsAsyncData,
+    (newEntriesAsyncData) => {
+        nouns.value = newEntriesAsyncData.status.value === 'success'
+            ? newEntriesAsyncData.data.value!
+            : {};
+    },
+    { immediate: true, deep: true },
+);
+
 const visibleNouns = computed(() => {
     return Object.values(nouns.value).filter((n) => n.matches(filter.value));
 });
@@ -96,7 +102,9 @@ const edit = (noun: Noun): void => {
 const approve = async (noun: Noun): Promise<void> => {
     await dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);
     if (noun.base) {
-        delete nouns.value[noun.base];
+        nouns.value = Object.fromEntries(
+            Object.entries(nouns.value).filter(([key]) => key !== noun.base),
+        );
     }
     noun.approved = true;
     noun.base = null;
@@ -109,7 +117,9 @@ const remove = async (noun: Noun): Promise<void> => {
     await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/nouns/remove/${noun.id}`);
-    delete nouns.value[noun.id];
+    nouns.value = Object.fromEntries(
+        Object.entries(nouns.value).filter(([key]) => key !== noun.id),
+    );
 };
 
 defineExpose({ loadNouns });

@@ -46,6 +46,19 @@ export default {
             generating: false,
         };
     },
+    computed: {
+        ...mapState(useMainStore, [
+            'darkMode',
+        ]),
+    },
+    watch: {
+        darkMode() {
+            this.render();
+        },
+        url() {
+            this.render();
+        },
+    },
     mounted() {
         this.render();
     },
@@ -110,19 +123,6 @@ export default {
 
                 this.generating = false;
             });
-        },
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'darkMode',
-        ]),
-    },
-    watch: {
-        darkMode() {
-            this.render();
-        },
-        url() {
-            this.render();
         },
     },
 };

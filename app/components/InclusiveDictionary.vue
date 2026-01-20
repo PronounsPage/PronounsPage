@@ -55,12 +55,18 @@ const reloadEntries = async (): Promise<void> => {
     form.value?.focus(false);
 };
 
-const entries = computed(() => {
-    if (entriesAsyncData.status.value !== 'success') {
-        return {};
-    }
-    return entriesAsyncData.data.value!;
-});
+const entries = ref<Record<string, InclusiveEntry>>({});
+
+watch(
+    () => entriesAsyncData,
+    (newEntriesAsyncData) => {
+        entries.value = newEntriesAsyncData.status.value === 'success'
+            ? newEntriesAsyncData.data.value!
+            : {};
+    },
+    { immediate: true, deep: true },
+);
+
 const visibleEntries = computed(() => {
     return Object.values(entries.value).filter((entry) => entry.matches(filter.value));
 });
@@ -76,7 +82,9 @@ const edit = (entry: InclusiveEntry) => {
 const approve = async (entry: InclusiveEntry): Promise<void> => {
     await dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
     if (entry.base) {
-        delete entries.value[entry.base];
+        entries.value = Object.fromEntries(
+            Object.entries(entries.value).filter(([key]) => key !== entry.base),
+        );
     }
     entry.approved = true;
     entry.base = null;
@@ -89,7 +97,9 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
     await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
-    delete entries.value[entry.id];
+    entries.value = Object.fromEntries(
+        Object.entries(entries.value).filter(([key]) => key !== entry.id),
+    );
 };
 </script>
 

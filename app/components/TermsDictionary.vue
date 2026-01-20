@@ -56,12 +56,18 @@ const reloadEntries = async (): Promise<void> => {
     form.value?.focus(false);
 };
 
-const entries = computed((): Record<string, TermsEntry> => {
-    if (entriesAsyncData.status.value !== 'success') {
-        return {};
-    }
-    return entriesAsyncData.data.value!;
-});
+const entries = ref<Record<string, TermsEntry>>({});
+
+watch(
+    () => entriesAsyncData,
+    (newEntriesAsyncData) => {
+        entries.value = newEntriesAsyncData.status.value === 'success'
+            ? newEntriesAsyncData.data.value!
+            : {};
+    },
+    { immediate: true, deep: true },
+);
+
 const visibleEntries = computed((): TermsEntry[] => {
     const values = Object.values(entries.value).filter((n) => n.matches(filter.value));
     if (filter.value.text) {
@@ -91,7 +97,9 @@ const edit = (entry: TermsEntry): void => {
 const approve = async (entry: TermsEntry): Promise<void> => {
     await dialogue.postWithAlertOnError(`/api/terms/approve/${entry.id}`);
     if (entry.base) {
-        delete entries.value[entry.base];
+        entries.value = Object.fromEntries(
+            Object.entries(entries.value).filter(([key]) => key !== entry.base),
+        );
     }
     entry.approved = true;
     entry.base = null;
@@ -104,7 +112,9 @@ const remove = async (entry: TermsEntry): Promise<void> => {
     await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/terms/remove/${entry.id}`);
-    delete entries.value[entry.id];
+    entries.value = Object.fromEntries(
+        Object.entries(entries.value).filter(([key]) => key !== entry.id),
+    );
 };
 
 const year = (await loadCalendar()).getCurrentYear()!;
