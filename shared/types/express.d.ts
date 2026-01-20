@@ -9,7 +9,7 @@ declare global {
             user: User | null;
             isGranted: (area?: PermissionAreas, locale?: LocaleCode) => boolean;
             db: Database;
-            // FIXME: this is redundant to @types/express-session, but somehow Typescript does not pick it up
+            // TODO: this is redundant to @types/express-session, but somehow Typescript does not pick it up
             session: session.Session & Partial<session.SessionData>;
         }
     }

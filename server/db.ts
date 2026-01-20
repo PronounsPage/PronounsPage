@@ -28,16 +28,12 @@ export class LazyDatabase implements Database {
         this.db = null;
     }
 
-    async init(pragma: boolean = true): Promise<void> {
+    async init(): Promise<void> {
         if (this.db !== null) {
             return;
         }
 
         this.db = await dbConnection();
-
-        if (!pragma) {
-            return;
-        }
 
         // https://kerkour.com/sqlite-for-servers
         await this.db.get('PRAGMA journal_mode = WAL;');
@@ -74,7 +70,7 @@ export class LazyDatabase implements Database {
     }
 
     async migrate(config?: MigrationParams): Promise<void> {
-        await this.init(false);
+        await this.init();
         return this.db!.migrate(config);
     }
 
