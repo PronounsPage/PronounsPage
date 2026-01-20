@@ -28,17 +28,24 @@ export class LazyDatabase implements Database {
         this.db = null;
     }
 
-    async init(): Promise<void> {
-        if (this.db === null) {
-            this.db = await dbConnection();
-            // https://kerkour.com/sqlite-for-servers
-            await this.db.get('PRAGMA journal_mode = WAL;');
-            await this.db.get('PRAGMA busy_timeout = 5000;');
-            await this.db.get('PRAGMA synchronous = NORMAL;');
-            await this.db.get('PRAGMA cache_size = 1000000000;');
-            await this.db.get('PRAGMA foreign_keys = true;');
-            await this.db.get('PRAGMA temp_store = memory;');
+    async init(pragma: boolean = true): Promise<void> {
+        if (this.db !== null) {
+            return;
         }
+
+        this.db = await dbConnection();
+
+        if (!pragma) {
+            return;
+        }
+
+        // https://kerkour.com/sqlite-for-servers
+        await this.db.get('PRAGMA journal_mode = WAL;');
+        await this.db.get('PRAGMA busy_timeout = 5000;');
+        await this.db.get('PRAGMA synchronous = NORMAL;');
+        await this.db.get('PRAGMA cache_size = 1000000000;');
+        await this.db.get('PRAGMA foreign_keys = true;');
+        await this.db.get('PRAGMA temp_store = memory;');
     }
 
     buildSpanOptions(sql: SQLQuery): StartSpanOptions {
@@ -67,7 +74,7 @@ export class LazyDatabase implements Database {
     }
 
     async migrate(config?: MigrationParams): Promise<void> {
-        await this.init();
+        await this.init(false);
         return this.db!.migrate(config);
     }
 
