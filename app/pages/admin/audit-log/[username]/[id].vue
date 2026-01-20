@@ -52,6 +52,7 @@ const categories = computed(() => {
             <div v-if="categories.size > 0" class="btn-group">
                 <button
                     v-for="category in categories"
+                    :key="category"
                     type="button"
                     :class="['btn', category === categoryFilter ? 'btn-primary' : 'btn-outline-primary']"
                     @click="categoryFilter = categoryFilter === category ? null : category"
@@ -72,7 +73,7 @@ const categories = computed(() => {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="logEntry in visibleLogEntries">
+                        <tr v-for="logEntry in visibleLogEntries" :key="logEntry.id">
                             <th>
                                 {{ $datetime($ulidTime(logEntry.id)) }}
                             </th>

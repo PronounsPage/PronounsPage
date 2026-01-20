@@ -31,9 +31,9 @@ const dark = '#212529';
 
 export default {
     props: {
-        url: { required: true },
-        text1: { },
-        text2: { },
+        url: { required: true, type: String },
+        text1: { type: String },
+        text2: { type: String },
         download: { type: Boolean },
         border: { type: Boolean },
     },

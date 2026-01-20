@@ -561,6 +561,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                             <T>profile.linksRecommended</T>
                             <a
                                 v-for="provider in recommendedLinkProviders"
+                                :key="provider.name"
                                 :href="provider.homepage"
                                 target="_blank"
                                 rel="noopener"
@@ -626,7 +627,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.words</T>
                     </template>
                     <template #words>
-                        <template v-for="i in [0, 1, 2, 3]">
+                        <template v-for="i in [0, 1, 2, 3]" :key="i">
                             <h4 class="h5">
                                 <T>profile.column</T> {{ i + 1 }}
                             </h4>
@@ -671,10 +672,10 @@ const propagateChanged = (field: string, checked: boolean): void => {
                     </template>
                     <template #visibility>
                         <ul class="list-unstyled ms-2">
-                            <li v-for="[k, v] in Object.entries(ProfileVisibility).filter(([_, k]) => Number.isInteger(k))" class="mb-2">
+                            <li v-for="[k, v] in Object.entries(ProfileVisibility).filter(([_, k]) => Number.isInteger(k))" :key="k" class="mb-2">
                                 <label class="form-check-label">
                                     <input v-model="formData.visibility" type="radio" :value="v" class="form-check-input">
-                                    <Icon v-for="icon in visibilityIcons[v as ProfileVisibility]" :v="icon" class="ms-2 " />
+                                    <Icon v-for="icon in visibilityIcons[v as ProfileVisibility]" :key="icon" :v="icon" class="ms-2 " />
                                     <T>profile.visibility.options.{{ k }}.header</T>
                                     <br>
                                     <small class="text-muted"><T>profile.visibility.options.{{ k }}.description</T></small>

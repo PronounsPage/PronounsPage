@@ -246,7 +246,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                 <T>nouns.submit.moderation</T>
             </p>
             <ul v-if="Object.keys(abbreviations).length > 0" class="small text-muted">
-                <li v-for="(meaning, abbr) in abbreviations">
+                <li v-for="(meaning, abbr) in abbreviations" :key="abbr">
                     {{ abbr }} – {{ meaning }}
                 </li>
             </ul>

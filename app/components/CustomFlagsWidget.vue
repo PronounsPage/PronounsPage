@@ -115,9 +115,9 @@ export default {
     },
     props: {
         modelValue: { required: true, type: Array },
-        name: { default: 'images' },
-        maxLength: { default: 24 },
-        sizes: { default: 'all' },
+        name: { default: 'images', type: String },
+        maxLength: { default: 24, type: Number },
+        sizes: { default: 'all', type: String },
         maxitems: { default: null, type: Number },
     },
     emits: ['update:modelValue'],

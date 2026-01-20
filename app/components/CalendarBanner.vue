@@ -32,8 +32,8 @@ const events = calendar.getCurrentYear()!.eventsByDate[props.day.toString()];
             </p>
         </div>
         <ul class="list-unstyled my-3 ms-3">
-            <li v-for="event in events" class="mb-2">
-                <CalendarEvent :key="event.name" :event="event" />
+            <li v-for="event in events" :key="event.name" class="mb-2">
+                <CalendarEvent :event="event" />
             </li>
         </ul>
         <nuxt-link v-if="link" :to="{ name: 'calendar' }" class="small">

@@ -106,7 +106,7 @@ defineExpose({ reset, focus });
                     <td :colspan="columns">
                         <nav v-if="pages > 1">
                             <ul class="pagination pagination-sm justify-content-center mb-0">
-                                <li v-for="p in pagesRange" :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']">
+                                <li v-for="p in pagesRange" :key="p.page" :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']">
                                     <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
                                         {{ p.text }}
                                     </a>
@@ -152,7 +152,7 @@ defineExpose({ reset, focus });
                     <td :colspan="columns + 1">
                         <nav v-if="pages > 1">
                             <ul class="pagination pagination-sm justify-content-center">
-                                <li v-for="p in pagesRange" :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']">
+                                <li v-for="p in pagesRange" :key="p.page" :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']">
                                     <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
                                         {{ p.text }}
                                     </a>

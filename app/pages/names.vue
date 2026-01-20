@@ -143,7 +143,7 @@ const namesCountPending = () => {
                 <Loading :value="namesAsyncData.data.value">
                     <ul class="list-group small">
                         <template v-if="visibleNames.length">
-                            <li v-for="name in visibleNames" :class="['list-group-item', name.approved ? '' : 'marked']">
+                            <li v-for="name in visibleNames" :key="name.id" :class="['list-group-item', name.approved ? '' : 'marked']">
                                 <NamesEntry :name="name">
                                     <ul class="list-inline small">
                                         <template v-if="$isGranted(PermissionAreas.Names)">

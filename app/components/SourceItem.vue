@@ -88,6 +88,7 @@ const addMarks = (t: string) => {
             <li class="list-inline-item">
                 <span
                     v-for="p in source.pronouns"
+                    :key="p"
                     :class="['badge', pronounLibrary.isCanonical(p) || (config.sources.extraTypes || []).includes(p) ? 'bg-success' : 'bg-danger', 'm-1']"
                 >
                     <Spelling :text="p" />
@@ -110,7 +111,7 @@ const addMarks = (t: string) => {
                 <ImageThumb v-for="image in source.images" :id="image" :key="image" class="m-2" size="8rem" />
             </div>
             <ul v-if="source.fragments.length">
-                <li v-for="fragment in source.fragments" class="text-break">
+                <li v-for="fragment in source.fragments" :key="fragment" class="text-break">
                     <T>quotation.start</T><Spelling :text="addMarks(fragment.replace(/\n/g, '<br/>'))" /><T>quotation.end</T>
                 </li>
             </ul>
@@ -128,7 +129,7 @@ const addMarks = (t: string) => {
                 </button>
             </p>
             <ul v-if="versionsShown" class="clearfix">
-                <template v-for="version in source.versions">
+                <template v-for="version in source.versions" :key="version.locale">
                     <li v-if="$locales[version.locale] !== undefined">
                         <h4 class="h6 mb-2">
                             <strong>

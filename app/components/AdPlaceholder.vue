@@ -72,6 +72,7 @@ export default {
 
         this.$nextTick(() => {
             const fusetag = window.fusetag || (window.fusetag = { que: [] });
+            // eslint-disable-next-line @typescript-eslint/no-this-alias
             const that = this;
             fusetag.que.push(function () {
                 fusetag.registerZone(`fuse-${that.adConfig.slotId}`);

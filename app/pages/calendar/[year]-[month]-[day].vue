@@ -73,7 +73,7 @@ const basic = route.query.layout === 'basic';
                             <DateWords :day="day" />
                         </h3>
                         <ul class="list-unstyled mb-0">
-                            <li v-for="event in year!.eventsByDate[day.toString()]" class="mb-2">
+                            <li v-for="event in year!.eventsByDate[day.toString()]" :key="event.name" class="mb-2">
                                 <CalendarEvent :key="event.name" :event="event" :year="year!.year" ics />
                             </li>
                         </ul>

@@ -59,7 +59,7 @@
                     <T>user.mfa.recovery.save</T>
                 </p>
                 <ul class="mb-4">
-                    <li v-for="code in recoveryCodes">
+                    <li v-for="code in recoveryCodes" :key="code">
                         {{ code }}
                     </li>
                 </ul>

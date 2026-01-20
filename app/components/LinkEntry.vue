@@ -9,12 +9,12 @@ defineProps<{
 <template>
     <li class="my-2">
         <Icon :v="link.icon" :set="link.iconSet || 'l'" />
-        <span v-for="lang in link.lang || []" class="badge bg-light text-dark border">{{ lang }}</span>
+        <span v-for="lang in link.lang || []" :key="lang" class="badge bg-light text-dark border">{{ lang }}</span>
         <a :href="link.url" target="_blank" rel="noopener">
             <LinkedText :text="link.headline" />
         </a>
         <LinkedText :text="link.extra || ''" />
-        <p v-for="quote in link.quote ? Array.isArray(link.quote) ? link.quote : [link.quote] : []" class="small pl-4">
+        <p v-for="quote in link.quote ? Array.isArray(link.quote) ? link.quote : [link.quote] : []" :key="quote" class="small pl-4">
             <T>quotation.start</T><LinkedText :text="quote" /><T>quotation.end</T>
         </p>
         <blockquote v-if="link.response">

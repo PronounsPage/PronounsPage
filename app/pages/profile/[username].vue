@@ -455,7 +455,7 @@ const embedCode = computed(() => {
                                     </a>
                                 </p>
                                 <ul>
-                                    <template v-for="authenticator in authenticators">
+                                    <template v-for="authenticator in authenticators" :key="authenticator.id">
                                         <li
                                             v-if="showExpiredAuthenticators || authenticator.validUntil === null"
                                             :class="authenticator.validUntil === null ? '' : 'small text-muted'"
@@ -549,7 +549,7 @@ const embedCode = computed(() => {
                 </p>
             </div>
 
-            <a v-for="link in verifiedLinks" :href="link" rel="me">&nbsp;</a>
+            <a v-for="link in verifiedLinks" :key="link" :href="link" rel="me">&nbsp;</a>
 
             <Ban :user="user" />
         </div>

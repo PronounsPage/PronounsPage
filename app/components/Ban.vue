@@ -18,7 +18,7 @@
                     <p><T>report.terms</T><T>quotation.colon</T></p>
                     <blockquote>
                         <T>terms.content.content.violations</T>
-                        <template v-for="(violation, i) in forbidden">
+                        <template v-for="(violation, i) in forbidden" :key="violation">
                             <T>terms.content.content.violationsExamples.{{ violation }}</T><template v-if="i !== forbidden.length - 1">
                                 ,
                             </template>
@@ -95,7 +95,7 @@
                                     <td>{{ proposal.bannedReason }}</td>
                                     <td>
                                         <ul>
-                                            <li v-for="term in proposal.bannedTerms.split(',')">
+                                            <li v-for="term in proposal.bannedTerms.split(',')" :key="term">
                                                 {{ term }}
                                             </li>
                                         </ul>
@@ -141,7 +141,7 @@
                         <label><strong><T>ban.terms</T><T>quotation.colon</T></strong></label>
                     </p>
                     <div style="columns: 3" class="small">
-                        <div v-for="violation in [...forbidden, 'miscellaneous']" class="form-check ps-0">
+                        <div v-for="violation in [...forbidden, 'miscellaneous']" :key="violation" class="form-check ps-0">
                             <label>
                                 <input v-model="user.bannedTerms" type="checkbox" :value="violation" :disabled="violation === 'ableism' && new Date < new Date(2023, 3, 6)">
                                 <T>terms.content.content.violationsExamples.{{ violation }}</T>
@@ -183,15 +183,15 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="message in messages">
-                            <td>{{ $datetime($ulidTime(message.id)) }}</td>
+                        <tr v-for="msg in messages" :key="msg.id">
+                            <td>{{ $datetime($ulidTime(msg.id)) }}</td>
                             <td>
-                                <a :href="`${getUrlForLocale('_')}/@${message.adminUsername}`" target="_blank" rel="noopener">
-                                    @{{ message.adminUsername }}
+                                <a :href="`${getUrlForLocale('_')}/@${msg.adminUsername}`" target="_blank" rel="noopener">
+                                    @{{ msg.adminUsername }}
                                 </a>
                             </td>
                             <!-- eslint-disable-next-line vue/no-v-html -->
-                            <td v-html="nl2br(message.message)"></td>
+                            <td v-html="nl2br(msg.message)"></td>
                         </tr>
                     </tbody>
                 </table>
@@ -209,7 +209,7 @@
                     <li class="list-inline-item">
                         Templates:
                     </li>
-                    <li v-for="(templateContent, templateName) in modMessageTemplates" class="list-inline-item">
+                    <li v-for="(templateContent, templateName) in modMessageTemplates" :key="templateName" class="list-inline-item">
                         <a href="#" @click.prevent="message = templateContent">{{ templateName }}</a>
                     </li>
                 </ul>
@@ -270,8 +270,8 @@ import { getUrlForLocale } from '~/src/domain.ts';
 
 export default {
     props: {
-        user: { required: true },
-        profile: {},
+        user: { type: Object, required: true },
+        profile: { type: Object, default: () => ({}) },
     },
     setup() {
         return {

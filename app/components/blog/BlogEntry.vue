@@ -36,7 +36,7 @@ const link = computed((): RouteLocationRaw => {
                     <Icon v="calendar" />
                     {{ post.date }}
                 </li>
-                <li v-for="author in post.authors" class="list-inline-item">
+                <li v-for="author in post.authors" :key="author" class="list-inline-item">
                     <nuxt-link v-if="author.startsWith('@')" :to="`/${author}`" class="badge bg-light text-dark border">
                         <Icon v="collective-logo.svg" class="invertible" />
                         {{ author }}

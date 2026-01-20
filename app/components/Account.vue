@@ -103,15 +103,21 @@ const authMethodsCount = computed(() => {
         (hasEmail.value ? 1 : 0);
 });
 
+type ChangeResponse = {
+    error?: string;
+    authId?: string;
+    token?: string;
+};
+
 watch(email, (v) => {
     if (v !== user.value?.email) {
         showCaptcha.value = true;
     }
 });
 watch(socialLookup, async (v) => {
-    const response = await dialogue.postWithAlertOnError<any>('/api/user/set-social-lookup', { socialLookup: v });
+    const response = await dialogue.postWithAlertOnError<ChangeResponse>('/api/user/set-social-lookup', { socialLookup: v });
 
-    await setToken(response.token);
+    await setToken(response.token!);
 });
 
 const router = useRouter();
@@ -136,7 +142,7 @@ const changeUsername = async () => {
     }
     savingUsername.value = true;
     try {
-        const response = await dialogue.postWithAlertOnError<any>('/api/user/change-username', {
+        const response = await dialogue.postWithAlertOnError<ChangeResponse>('/api/user/change-username', {
             username: username.value,
         });
 
@@ -166,7 +172,7 @@ const changeEmail = async () => {
     }
     savingEmail.value = true;
     try {
-        const response = await dialogue.postWithAlertOnError<any>('/api/user/change-email', {
+        const response = await dialogue.postWithAlertOnError<ChangeResponse>('/api/user/change-email', {
             email: email.value,
             authId: changeEmailAuthId.value,
             code: code.value,
@@ -179,7 +185,7 @@ const changeEmail = async () => {
         }
 
         if (!changeEmailAuthId.value) {
-            changeEmailAuthId.value = response.authId;
+            changeEmailAuthId.value = response.authId || null;
             message.value = 'user.login.emailSent';
             messageParams.value = { email: addBrackets(email.value) };
             messageIcon.value = 'envelope-open-text';
@@ -191,7 +197,7 @@ const changeEmail = async () => {
             messageParams.value = {};
             code.value = null;
 
-            await setToken(response.token);
+            await setToken(response.token || null);
             message.value = 'crud.saved';
             messageParams.value = {};
             messageIcon.value = 'check-circle';
@@ -228,9 +234,9 @@ const deleteAccount = async () => {
     }
 };
 const setAvatar = async (source: string | null) => {
-    const response = await dialogue.postWithAlertOnError<any>('/api/user/set-avatar', { source });
+    const response = await dialogue.postWithAlertOnError<{ token: string }>('/api/user/set-avatar', { source });
 
-    await setToken(response.token);
+    await setToken(response.token || null);
 };
 const uploaded = async (ids: string[]) => {
     await setAvatar(`${runtimeConfig.public.cloudfront}/images/${ids[0]}-avatar.png`);

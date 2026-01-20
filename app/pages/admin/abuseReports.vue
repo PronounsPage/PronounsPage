@@ -118,7 +118,7 @@ const filteredAbuseReports = computed(() => {
                         <option :value="undefined">
                             All automatic keywords
                         </option>
-                        <option v-for="keyword in keywords" :value="keyword">
+                        <option v-for="keyword in keywords" :key="keyword" :value="keyword">
                             {{ keyword }}
                         </option>
                     </select>
@@ -128,7 +128,7 @@ const filteredAbuseReports = computed(() => {
                         <option :value="undefined">
                             All language versions
                         </option>
-                        <option v-for="locale in $locales" :value="locale.code">
+                        <option v-for="locale in $locales" :key="locale.code" :value="locale.code">
                             {{ locale.fullName }}
                         </option>
                     </select>

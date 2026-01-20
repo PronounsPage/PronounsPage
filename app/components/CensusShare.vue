@@ -10,7 +10,7 @@
 <script>
 export default {
     props: {
-        text: { required: true },
+        text: { type: String, required: true },
     },
 };
 </script>

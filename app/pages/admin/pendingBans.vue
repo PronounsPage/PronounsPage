@@ -47,7 +47,7 @@ const allLocales = Object.fromEntries(localeDescriptions.map((localeDescription)
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="proposal in banProposals">
+                        <tr v-for="proposal in banProposals" :key="proposal.username">
                             <td>
                                 <a :href="`${getUrlForLocale('_')}/@${proposal.username}`" target="_blank" rel="noopener">
                                     @{{ proposal.username }}

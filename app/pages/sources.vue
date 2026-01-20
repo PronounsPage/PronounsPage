@@ -141,7 +141,7 @@ provide(changeSourceInjectionKey, {
                         <T>sources.toc</T>
                     </button>
                     <ul v-if="tocShown" class="list-group">
-                        <li v-for="[group, groupPronouns] in tocPronounGroups" class="list-group-item">
+                        <li v-for="[group, groupPronouns] in tocPronounGroups" :key="group.name" class="list-group-item">
                             <p class="h5">
                                 {{ group.name }}
                             </p>
@@ -151,7 +151,7 @@ provide(changeSourceInjectionKey, {
                                 <em v-html="group.description"></em>
                             </div>
                             <ul class="list-unstyled">
-                                <template v-for="pronoun in groupPronouns">
+                                <template v-for="pronoun in groupPronouns" :key="pronoun.canonicalName">
                                     <li
                                         v-if="config.sources.mergePronouns?.[pronoun.canonicalName] === undefined"
                                         :key="pronoun.canonicalName"
@@ -198,7 +198,7 @@ provide(changeSourceInjectionKey, {
                     :categories="categories"
                 />
 
-                <template v-for="pronoun in pronouns">
+                <template v-for="pronoun in pronouns" :key="pronoun.canonicalName">
                     <section v-if="config.sources.mergePronouns?.[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length">
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
@@ -216,7 +216,7 @@ provide(changeSourceInjectionKey, {
                 </template>
 
                 <a :id="$t('pronouns.alt.raw')"></a>
-                <template v-for="multiple in sourceLibrary.multiple">
+                <template v-for="multiple in sourceLibrary.multiple" :key="multiple">
                     <section v-if="sourceLibrary.getForPronoun(multiple).length">
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(multiple)"

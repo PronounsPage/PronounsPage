@@ -10,9 +10,9 @@
 <script>
 export default {
     props: {
-        field: { required: true },
-        before: { required: true },
-        after: { required: true },
+        field: { required: true, type: String },
+        before: { required: true, type: Object },
+        after: { required: true, type: Object },
     },
     emits: ['change'],
     data() {

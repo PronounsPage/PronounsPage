@@ -31,8 +31,8 @@
                 </div>
                 <div class="card-body">
                     <ul class="list-unstyled mb-0">
-                        <li v-for="event in year.eventsByDate[d.toString()]" class="mb-2">
-                            <CalendarEvent :key="event.name" :event="event" :year="year.year" ics />
+                        <li v-for="event in year.eventsByDate[d.toString()]" :key="event.name" class="mb-2">
+                            <CalendarEvent :event="event" :year="year.year" ics />
                         </li>
                     </ul>
                 </div>

@@ -51,14 +51,14 @@ const translationMode = async () => {
                         <T>footer.links</T><T>quotation.colon</T>
                     </p>
                     <ul class="list-unstyled mb-4">
-                        <template v-for="(groupLinks, group) in links">
+                        <template v-for="(groupLinks, group) in links" :key="group">
                             <li v-if="$t(`contact.groups.${group}`)">
                                 <strong><T>contact.groups.{{ group }}</T><T>quotation.colon</T></strong>
                             </li>
                             <li v-for="link in groupLinks" :key="link.url" class="mb-2">
                                 <a :href="link.url" target="_blank" rel="me">
                                     <Icon :v="link.icon" :set="link.iconSet || 'l'" />
-                                    <span v-for="lang in link.lang || []" class="badge bg-light text-dark border">
+                                    <span v-for="lang in link.lang || []" :key="lang" class="badge bg-light text-dark border">
                                         {{ lang }}
                                     </span>
                                     {{ link.headline }}
@@ -217,7 +217,7 @@ const translationMode = async () => {
         </div>
     </footer>
     <div v-else>
-        <template v-for="groupLinks in links">
+        <template v-for="groupLinks in links" :key="groupLinks[0]?.url">
             <a v-for="link in groupLinks" :key="link.url" :href="link.url" target="_blank" rel="me">&nbsp;</a>
         </template>
     </div>

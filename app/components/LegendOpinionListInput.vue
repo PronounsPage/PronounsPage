@@ -66,12 +66,12 @@ const validation = (v: Opinion) => {
                 @change="s.update(s.val)"
             >
             <select v-model="s.val.colour" :class="['form-control', s.val.colour ? `colour-${s.val.colour}` : 'text-muted']" :disabled="readonly" @change="s.update(s.val)">
-                <option v-for="colour in colours" :value="colour">
+                <option v-for="colour in colours" :key="colour" :value="colour">
                     {{ $t(`profile.opinions.colours.${colour || '_'}`) }}
                 </option>
             </select>
             <select v-model="s.val.style" :class="['form-control', s.val.style || 'text-muted']" :disabled="readonly" @change="s.update(s.val)">
-                <option v-for="st in styles" :value="st">
+                <option v-for="st in styles" :key="st" :value="st">
                     {{ $t(`profile.opinions.styles.${st || '_'}`) }}
                 </option>
             </select>

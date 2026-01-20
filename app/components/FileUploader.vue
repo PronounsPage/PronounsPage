@@ -35,12 +35,12 @@
 <script>
 export default {
     props: {
-        url: { required: true },
+        url: { type: String, required: true },
         multiple: { type: Boolean },
-        mime: { default: '*/*' },
-        name: { default: 'files' },
+        mime: { type: String, default: '*/*' },
+        name: { type: String, default: 'files' },
         form: { type: Boolean },
-        classes: { default: 'btn btn-outline-primary btn-sm' },
+        classes: { type: String, default: 'btn btn-outline-primary btn-sm' },
     },
     emits: ['uploaded'],
     data() {

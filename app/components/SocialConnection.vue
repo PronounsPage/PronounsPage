@@ -92,9 +92,9 @@ import useSocial from '../composables/useSocial.ts';
 
 export default {
     props: {
-        provider: { required: true },
-        providerOptions: { required: true },
-        connection: {},
+        provider: { required: true, type: String },
+        providerOptions: { required: true, type: Object },
+        connection: { type: Object },
     },
     emits: ['setAvatar', 'disconnected'],
     setup() {

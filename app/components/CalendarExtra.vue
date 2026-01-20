@@ -43,7 +43,14 @@ const icsLink = computed(() => {
                     Bots:
                 </p>
                 <p class="mb-0">
-                    <a v-for="bot in bots" :href="bot.url" target="_blank" rel="noopener" class="btn btn-outline-primary m-1">
+                    <a
+                        v-for="bot in bots"
+                        :key="bot.url"
+                        :href="bot.url"
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-outline-primary m-1"
+                    >
                         <Icon :v="bot.icon" :set="bot.iconSet || 'b'" />
                         {{ bot.headline }}
                     </a>
@@ -98,7 +105,7 @@ const icsLink = computed(() => {
                 <T>profile.links</T>
             </h3>
             <ul>
-                <li v-for="source in config.calendar.sources">
+                <li v-for="source in config.calendar.sources" :key="source">
                     <a :href="source" target="_blank" rel="noopener">
                         {{ clearUrl(source) }}
                     </a>

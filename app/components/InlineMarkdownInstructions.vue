@@ -18,7 +18,7 @@ const examples = ref(false);
         </div>
         <table v-if="examples" class="table table-sm table-striped">
             <tbody>
-                <tr v-for="example in $tl('profile.markdown.examples')">
+                <tr v-for="example in $tl('profile.markdown.examples')" :key="example">
                     <th class="fw-normal">
                         {{ example }}
                     </th>

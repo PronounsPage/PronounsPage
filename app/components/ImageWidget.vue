@@ -33,12 +33,12 @@ export default {
         draggable,
     },
     props: {
-        modelValue: {},
+        modelValue: { type: Array },
         multiple: { type: Boolean },
-        name: { default: 'images' },
-        sizes: { default: 'all' },
-        smallSize: { default: 'thumb' },
-        bigSize: { default: 'big' },
+        name: { default: 'images', type: String },
+        sizes: { default: 'all', type: String },
+        smallSize: { default: 'thumb', type: String },
+        bigSize: { default: 'big', type: String },
     },
     emits: ['update:modelValue'],
     setup() {

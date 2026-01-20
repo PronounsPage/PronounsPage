@@ -158,7 +158,7 @@ const impersonate = async (email: string) => {
                     icon="bell"
                     header="Email notifications"
                 >
-                    <span v-for="(label, value) in { 0: 'Never', 1: 'Daily', 7: 'Weekly' }" class="form-check form-check-inline">
+                    <span v-for="(label, value) in { 0: 'Never', 1: 'Daily', 7: 'Weekly' }" :key="value" class="form-check form-check-inline">
                         <input
                             :id="`notificationFrequency_${value}`"
                             v-model="adminNotifications"
