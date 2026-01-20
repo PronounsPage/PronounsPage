@@ -387,7 +387,7 @@ const startSurvey = () => {
 
             <div v-if="user?.username === 'andrea'" class="mt-4 btn-group w-100">
                 <button
-                    v-for="(question, i) in questions"
+                    v-for="(_, i) in questions"
                     :key="i"
                     type="button"
                     :class="['btn', q === i ? 'btn-primary' : 'btn-outline-primary']"

@@ -81,6 +81,7 @@ const calendarYear = (await loadCalendar()).getYear(year);
                             />
                             <Icon v-else :v="event.display.name" />
 
+                            <!-- eslint-disable-next-line no-irregular-whitespace -->
                             {{ translator.translate(`calendar.events.${(event.name)}`, {}, event.name).replaceAll('/', '/​') }}
 
                             <span

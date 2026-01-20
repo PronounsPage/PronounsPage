@@ -754,6 +754,7 @@ export class PronounLibrary {
     *split(filter: ((pronoun: Pronoun) => boolean) | null = null, includeOthers: boolean = true):
     Generator<[PronounGroup, Pronoun[]]> {
         let pronounsLeft = Object.keys(this.pronouns);
+        // eslint-disable-next-line @typescript-eslint/no-this-alias
         const that = this;
 
         for (const g of this.groups) {
