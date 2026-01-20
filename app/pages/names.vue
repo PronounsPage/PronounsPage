@@ -49,12 +49,17 @@ watch(filter, () => {
     setHash('', filter.value);
 });
 
-const names = computed(() => {
-    if (namesAsyncData.status.value !== 'success') {
-        return {};
-    }
-    return namesAsyncData.data.value!;
-});
+const names = ref<Record<string, Name>>({});
+
+watch(
+    () => namesAsyncData,
+    (newEntriesAsyncData) => {
+        names.value = newEntriesAsyncData.status.value === 'success'
+            ? newEntriesAsyncData.data.value!
+            : {};
+    },
+    { immediate: true, deep: true },
+);
 
 const filterBar = useTemplateRef('filterBar');
 onMounted(async () => {
@@ -78,9 +83,9 @@ const edit = (name: Name) => {
 const dialogue = useDialogue();
 const approve = async (name: Name) => {
     await dialogue.postWithAlertOnError(`/api/names/approve/${name.id}`);
-    if (name.base) {
-        delete names.value[name.base];
-    }
+    names.value = Object.fromEntries(
+        Object.entries(names.value).filter(([key]) => key !== name.base),
+    );
     name.approved = true;
     name.base = null;
 };
@@ -92,7 +97,9 @@ const remove = async (name: Name) => {
     await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/names/remove/${name.id}`);
-    delete names.value[name.id];
+    names.value = Object.fromEntries(
+        Object.entries(names.value).filter(([key]) => key !== name.id),
+    );
 };
 
 // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
