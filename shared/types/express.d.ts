@@ -20,6 +20,7 @@ declare module 'express-session' {
             instance: string;
             client_id?: string;
             client_secret?: string;
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             response?: any;
         };
     }

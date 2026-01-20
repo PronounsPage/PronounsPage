@@ -17,6 +17,7 @@ const filter = ref('');
 const suggestedLocales = ref<LocaleDescription[]>([]);
 
 onMounted(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const browserLocales = window.navigator.languages || [window.navigator.language || (window.navigator as any).userLanguage];
 
     const supportedLocaleCodes = new Set(browserLocales
