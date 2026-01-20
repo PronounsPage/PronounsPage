@@ -1,4 +1,3 @@
-import type { StartSpanOptions } from '@sentry/core';
 import * as Sentry from '@sentry/nuxt';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
