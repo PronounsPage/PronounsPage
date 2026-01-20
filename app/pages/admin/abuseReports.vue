@@ -35,7 +35,7 @@ const keywords = computed(() => {
         }
     }
 
-    return [...keywords].sort();
+    return [...keywords].sort() as string[];
 });
 
 const abuseReportsActiveCount = computed(() => {

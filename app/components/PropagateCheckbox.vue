@@ -11,8 +11,8 @@
 export default {
     props: {
         field: { required: true, type: String },
-        before: { required: true, type: Object },
-        after: { required: true, type: Object },
+        before: { required: true }, // eslint-disable-line vue/require-prop-types
+        after: { required: true }, // eslint-disable-line vue/require-prop-types
     },
     emits: ['change'],
     data() {

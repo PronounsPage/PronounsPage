@@ -152,7 +152,7 @@ const changeUsername = async () => {
         }
 
         await removeToken(user.value.username);
-        await setToken(response.token);
+        await setToken(response.token || null);
         username.value = user.value.username;
         message.value = 'crud.saved';
         messageParams.value = {};
