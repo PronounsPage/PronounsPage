@@ -4,11 +4,13 @@ import type { Database } from '~~/server/db.ts';
 
 declare global {
     namespace Express {
-        export interface Request {
+        interface Request {
             rawUser: User | undefined;
             user: User | null;
             isGranted: (area?: PermissionAreas, locale?: LocaleCode) => boolean;
             db: Database;
+            // TODO: this is redundant to @types/express-session, but somehow Typescript does not pick it up
+            session: session.Session & Partial<session.SessionData>;
         }
     }
 }

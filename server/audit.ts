@@ -43,6 +43,18 @@ export const connect = async (): Promise<sqlite.Database> => {
                 CREATE INDEX IF NOT EXISTS "audit_log_aboutUserId" ON "audit_log" ("aboutUserId");
             `);
         }
+
+        connection.on('close', () => {
+            Sentry.addBreadcrumb({
+                category: 'database',
+                message: 'closing sqlite connection (audit) – onClose event',
+                level: 'info',
+                data: {
+                    stack: new Error().stack,
+                },
+            });
+            connection = null;
+        });
     }
 
     return connection;
@@ -50,6 +62,14 @@ export const connect = async (): Promise<sqlite.Database> => {
 
 export const closeAuditLogConnection = async () => {
     if (connection) {
+        Sentry.addBreadcrumb({
+            category: 'database',
+            message: 'closing sqlite connection (audit) – close',
+            level: 'info',
+            data: {
+                stack: new Error().stack,
+            },
+        });
         await connection.close();
         connection = null;
     }
