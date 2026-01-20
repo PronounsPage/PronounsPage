@@ -4,7 +4,7 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
 
-import dbConnection from './db.ts';
+import { LazyDatabase } from './db.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';
@@ -161,11 +161,11 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2025, a wersja skr
 ];
 
 async function calculate() {
-    const db = await dbConnection();
+    const db = new LazyDatabase();
     const translator = await loadTranslator('_');
 
     const sent: Record<string, unknown[]> = {};
-    for (const { subscription_id, campaign } of await db.all(SQL`SELECT * FROM subscription_messages`)) {
+    for (const { subscription_id, campaign } of await db.all<any>(SQL`SELECT * FROM subscription_messages`)) {
         if (sent[subscription_id] === undefined) {
             sent[subscription_id] = [];
         }
@@ -174,7 +174,7 @@ async function calculate() {
 
     const now = newDate();
 
-    for (const { id, locale, type, email } of await db.all(SQL`SELECT * FROM subscriptions`)) {
+    for (const { id, locale, type, email } of await db.all<any>(SQL`SELECT * FROM subscriptions`)) {
         const campaign = CAMPAIGNS.filter((n) => {
             return n.type === type &&
                 now >= n.sendAt &&

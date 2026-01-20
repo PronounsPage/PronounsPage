@@ -1,4 +1,3 @@
-import type { StartSpanOptions } from '@sentry/core';
 import * as Sentry from '@sentry/nuxt';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
@@ -9,8 +8,7 @@ import { defineExpressHandler, getH3Event } from 'h3-express';
 
 import './dotenv.ts';
 
-import dbConnection from './db.ts';
-import type { Database, SQLQuery } from './db.ts';
+import { LazyDatabase } from './db.ts';
 import adminRoute from './express/admin.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
@@ -58,63 +56,6 @@ router.use(session({
     store: new StorageStore(),
 }));
 
-export class LazyDatabase implements Database {
-    db: Database | null;
-
-    constructor() {
-        this.db = null;
-    }
-
-    async init(): Promise<void> {
-        if (this.db === null) {
-            this.db = await dbConnection();
-            // https://kerkour.com/sqlite-for-servers
-            await this.db.get('PRAGMA journal_mode = WAL;');
-            await this.db.get('PRAGMA busy_timeout = 5000;');
-            await this.db.get('PRAGMA synchronous = NORMAL;');
-            await this.db.get('PRAGMA cache_size = 1000000000;');
-            await this.db.get('PRAGMA foreign_keys = true;');
-            await this.db.get('PRAGMA temp_store = memory;');
-        }
-    }
-
-    buildSpanOptions(sql: SQLQuery): StartSpanOptions {
-        return {
-            name: typeof sql === 'string' ? sql : sql.sql,
-            op: 'db',
-            attributes: {
-                'db.system': 'sqlite',
-            },
-        };
-    }
-
-    async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
-        await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
-    }
-
-    async each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
-        await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.each(sql, callback));
-    }
-
-    async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
-        await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));
-    }
-
-    async close(): Promise<void> {
-        if (this.db !== null) {
-            try {
-                await this.db.close();
-                this.db = null;
-            } catch (error) {
-                Sentry.captureException(error);
-            }
-        }
-    }
-}
-
 router.use(async function (req, res, next) {
     try {
         const authentication = await useAuthentication(getH3Event(req));
@@ -123,8 +64,21 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.db = new LazyDatabase();
         res.on('finish', async () => {
-            await req.db.close();
-            await closeAuditLogConnection();
+            // TODO: waiting 1s is an experiment.
+            // maybe the "database is closed" errors come from response already being closed
+            // while some query is still running in the background? (missing "await"?)
+            setTimeout(async () => {
+                Sentry.addBreadcrumb({
+                    category: 'database',
+                    message: 'closing sqlite connection – router finish',
+                    level: 'info',
+                    data: {
+                        stack: new Error().stack,
+                    },
+                });
+                await req.db.close();
+                await closeAuditLogConnection();
+            }, 1000);
         });
         res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');
@@ -152,6 +106,14 @@ router.use(discord);
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
+    Sentry.addBreadcrumb({
+        category: 'database',
+        message: 'closing sqlite connection – 500 handler',
+        level: 'info',
+        data: {
+            stack: new Error().stack,
+        },
+    });
     req.db.close();
     closeAuditLogConnection();
 });
