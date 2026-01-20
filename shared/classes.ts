@@ -1332,6 +1332,15 @@ export interface AbuseReport {
     susUsername: string;
     reporterUsername: string;
     comment: string;
-    isAutomatic: boolean;
-    isHandled: boolean;
+    isAutomatic: 0 | 1;
+    isHandled: 0 | 1;
+}
+
+export interface AuditLogEntry {
+    id: string;
+    userId: string;
+    username: string;
+    aboutUserId: string | null;
+    event: string;
+    payload: string | null;
 }

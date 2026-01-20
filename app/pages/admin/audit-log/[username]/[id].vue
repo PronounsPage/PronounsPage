@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
 
+import type { AuditLogEntry } from '#shared/classes';
 import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -10,7 +11,7 @@ useSimpleHead({
 }, translator);
 
 const route = useRoute();
-const { data: logEntries } = await useFetch<any[]>(
+const { data: logEntries } = await useFetch<AuditLogEntry[]>(
     `/api/admin/audit-log/${route.params.username}/${route.params.id}`,
     { default: () => [] },
 );

@@ -88,7 +88,7 @@ async function cleanup(): Promise<void> {
         WHERE card is not null AND card != ''
     `)) {
         cards[row.card!.match(
-            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`,
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
         )![1]] = true;
     }
     for (const row of await db.all(`
@@ -97,7 +97,7 @@ async function cleanup(): Promise<void> {
         WHERE cardDark is not null AND cardDark != ''
     `)) {
         const m = row.cardDark!.match(
-            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`,
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
         );
         if (!m) {
             console.error(row.cardDark);
