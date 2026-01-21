@@ -669,6 +669,32 @@ links:
                         zostawiając “normalnych”, cisheteroseksualnych jednostek. Jednocześnie bez
                         wyroku sądu nie możemy zarządzać swoją płodnością i przejść przez ważne dla
                         osób transpłciowych operacje takie jak histerektomia czy orchidektomia.
+                -
+                    icon: 'comment-alt-edit'
+                    url: 'https://czasopisma.uwr.edu.pl/eh/article/view/17928'
+                    headline: 'Traducir sin violencia. El lenguaje no binario en la traducción española de la novela “Girl, Woman, Other” de Bernardine Evaristo'
+                    extra: ' – Joanna Nowak-Michalska (2025), <em>Acta Universitatis Wratislaviensis</em> 4366: 25-38'
+                    quote: >
+                        El  presente  estudio  propone  examinar  cómo  Julia  Osuna  Aguilar  enfrenta  el
+                        desafío  de  tra-ducir al español el lenguaje no binario empleado en la novela
+                        Girl, Woman, Other, de Bernardine Evaristo,  publicada  en  2019.  Se  analiza
+                        si  esta  traducción  puede  considerarse  una  traducción  sin  violencia, es decir,
+                        si no invisibiliza al personaje no binario, ysi este mantiene en el texto meta, al igual
+                        que en el original, formas lingüísticas no binarias.
+                        Asimismo,  se  presentan  brevemente  las  estrategias  lingüísticas  más  comunes
+                        utilizadas  en  español para representar apersonas no binarias yse comparan con las
+                        soluciones adoptadas por la traductora, con el fin de determinar si la traducción refleja
+                        la realidad lingüística actual en España en  lo  que  respecta  al  lenguaje  no  binario
+                        osi  más  bien  sigue  el  modelo  del  texto  original.  En  el  análisis se toman como
+                        referencia las nociones de traducción-documento ytraducción-instrumento propuestas por
+                        Nord (1997), así como los tres modos de traducción de textos literarios queer iden-tificados
+                        por Démont (2017).
+                        Como conclusión del análisis, se puede afirmar que la traductora ha intentado reflejar
+                        la situa-ción lingüística actual del lenguaje no binario en España, utilizando recursos
+                        empleados habitual-mente  por  personas  hispanohablantes  no  binarias  yconsiderando
+                        los  contextos  comunicativos  en  los que suelen aplicarse. Así, ha optado principalmente
+                        por el uso del pronombre elle yel morfema -e, mientras que ha restringido el uso del
+                        morfema -x al discurso digital.
         media:
             name: 'Medialne wypowiedzi osób i oficjalne stanowiska instytucji akademickich'
             entries:
@@ -1975,6 +2001,10 @@ links:
                     jest bliskie językowej rzeczywistości naszych czasów. W przypadku zaimków i czasowników
                     odnoszących się do niebinarnej postaci Morgan tłumaczka stosuje rodzaj neutralny, którego
                     używa także w przypadku określających ją rzeczowników, tworząc innowacyjne neutratywy.
+                - >
+                    W 2025 roku autorka opublikowała także artykuł poświęcony hiszpańskiemu przekładowi powieści,
+                    który można znaleźć pod {https://czasopisma.uwr.edu.pl/eh/article/view/17928/16626=tym linkiem}
+                    oraz w dziale {https://zaimki.pl/nauka=Nauka}.
             tags: ['język literatury', 'neutratywy', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny']
         -
             year: 2023
