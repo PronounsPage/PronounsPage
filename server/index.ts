@@ -1,4 +1,3 @@
-import * as Sentry from '@sentry/nuxt';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import session from 'express-session';
@@ -24,6 +23,7 @@ import { config } from './social.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import formatError from '#shared/error.ts';
 import { closeAuditLogConnection } from '~~/server/audit.ts';
+import { logBreadcrumb } from "#shared/debug.ts";
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
@@ -64,21 +64,9 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.db = new LazyDatabase();
         res.on('finish', async () => {
-            // TODO: waiting 1s is an experiment.
-            // maybe the "database is closed" errors come from response already being closed
-            // while some query is still running in the background? (missing "await"?)
-            // setTimeout(async () => {
-                Sentry.addBreadcrumb({
-                    category: 'database',
-                    message: 'closing sqlite connection – router finish',
-                    level: 'info',
-                    data: {
-                        stack: new Error().stack,
-                    },
-                });
-                await req.db.close();
-                await closeAuditLogConnection();
-            // }, 1000);
+            logBreadcrumb('db', 'main db closing: on response finish');
+            await req.db.close();
+            await closeAuditLogConnection();
         });
         res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');
@@ -105,16 +93,9 @@ router.use(discord);
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
-    res.status(500).send('Unexpected server error');
-    Sentry.addBreadcrumb({
-        category: 'database',
-        message: 'closing sqlite connection – 500 handler',
-        level: 'info',
-        data: {
-            stack: new Error().stack,
-        },
-    });
+    logBreadcrumb('db', 'main db closing: 500 handler');
     req.db.close();
+    res.status(500).send('Unexpected server error');
     closeAuditLogConnection();
 });
 

@@ -11,6 +11,7 @@ import { env } from './env.ts';
 import type { UserRow } from './express/user.ts';
 
 import { rootDir } from '~~/server/paths.ts';
+import { logBreadcrumb } from "#shared/debug.ts";
 
 interface Payload {
     userId?: string;
@@ -20,6 +21,7 @@ interface Payload {
 let connection: sqlite.Database | null = null;
 export const connect = async (): Promise<sqlite.Database> => {
     if (!connection) {
+        logBreadcrumb('db', 'audit db opening');
         connection = await sqlite.open({
             filename: `${rootDir}/audit.sqlite`,
             driver: sqlite3.Database,
@@ -45,14 +47,6 @@ export const connect = async (): Promise<sqlite.Database> => {
         }
 
         connection.on('close', () => {
-            Sentry.addBreadcrumb({
-                category: 'database',
-                message: 'closing sqlite connection (audit) – onClose event',
-                level: 'info',
-                data: {
-                    stack: new Error().stack,
-                },
-            });
             connection = null;
         });
     }
@@ -62,14 +56,7 @@ export const connect = async (): Promise<sqlite.Database> => {
 
 export const closeAuditLogConnection = async () => {
     if (connection) {
-        Sentry.addBreadcrumb({
-            category: 'database',
-            message: 'closing sqlite connection (audit) – close',
-            level: 'info',
-            data: {
-                stack: new Error().stack,
-            },
-        });
+        logBreadcrumb('db', 'audit db closing');
         await connection.close();
         connection = null;
     }

@@ -4,6 +4,7 @@ import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 
 import { rootDir } from './paths.ts';
+import { logBreadcrumb } from "#shared/debug.ts";
 
 export type SQLQuery = sqlite.ISqlite.SqlType;
 export type MigrationParams = sqlite.IMigrate.MigrationParams;
@@ -33,14 +34,7 @@ export class LazyDatabase implements Database {
             return;
         }
 
-        Sentry.addBreadcrumb({
-            category: 'database',
-            message: 'initialising sqlite connection',
-            level: 'info',
-            data: {
-                stack: new Error().stack,
-            },
-        });
+        logBreadcrumb('db', 'main db opening');
 
         this.db = await dbConnection();
 
@@ -86,14 +80,7 @@ export class LazyDatabase implements Database {
     async close(): Promise<void> {
         if (this.db !== null) {
             try {
-                Sentry.addBreadcrumb({
-                    category: 'database',
-                    message: 'closing sqlite connection – LazyDatabase',
-                    level: 'info',
-                    data: {
-                        stack: new Error().stack,
-                    },
-                });
+                logBreadcrumb('db', 'main db closing');
                 await this.db.close();
                 this.db = null;
             } catch (error) {
