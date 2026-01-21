@@ -4,6 +4,8 @@ import { defineNitroPlugin } from 'nitropack/runtime';
 import { closeAuditLogConnection } from '../audit.ts';
 import { LazyDatabase } from '../db.ts';
 
+import { logBreadcrumb } from '#shared/debug';
+
 export default defineNitroPlugin((nitroApp) => {
     nitroApp.h3App.stack.unshift({
         route: '',
@@ -11,14 +13,10 @@ export default defineNitroPlugin((nitroApp) => {
             if (!event.context.db) {
                 event.context.db = new LazyDatabase();
             }
-            event.node.res.on('close', async () => {
-                // TODO: waiting 1s is an experiment.
-                // maybe the "database is closed" errors come from response already being closed
-                // while some query is still running in the background? (missing "await"?)
-                // setTimeout(async () => {
-                    await event.context.db.close();
-                    await closeAuditLogConnection();
-                // }, 1000);
+            event.node.res.on('finish', async () => {
+                logBreadcrumb('db', 'main & audit db closing: h3 on finish');
+                await event.context.db.close();
+                await closeAuditLogConnection();
             });
         }),
     });

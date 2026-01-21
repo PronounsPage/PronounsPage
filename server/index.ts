@@ -21,9 +21,9 @@ import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { logBreadcrumb } from '#shared/debug.ts';
 import formatError from '#shared/error.ts';
 import { closeAuditLogConnection } from '~~/server/audit.ts';
-import { logBreadcrumb } from "#shared/debug.ts";
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
@@ -64,7 +64,7 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.db = new LazyDatabase();
         res.on('finish', async () => {
-            logBreadcrumb('db', 'main db closing: on response finish');
+            logBreadcrumb('db', 'main & audit db closing: express on response finish');
             await req.db.close();
             await closeAuditLogConnection();
         });

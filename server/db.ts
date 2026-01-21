@@ -4,7 +4,8 @@ import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 
 import { rootDir } from './paths.ts';
-import { logBreadcrumb } from "#shared/debug.ts";
+
+import { logBreadcrumb } from '#shared/debug.ts';
 
 export type SQLQuery = sqlite.ISqlite.SqlType;
 export type MigrationParams = sqlite.IMigrate.MigrationParams;

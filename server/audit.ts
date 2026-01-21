@@ -10,8 +10,8 @@ import { ulid } from 'ulid';
 import { env } from './env.ts';
 import type { UserRow } from './express/user.ts';
 
+import { logBreadcrumb } from '#shared/debug.ts';
 import { rootDir } from '~~/server/paths.ts';
-import { logBreadcrumb } from "#shared/debug.ts";
 
 interface Payload {
     userId?: string;
