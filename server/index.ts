@@ -67,7 +67,7 @@ router.use(async function (req, res, next) {
             // TODO: waiting 1s is an experiment.
             // maybe the "database is closed" errors come from response already being closed
             // while some query is still running in the background? (missing "await"?)
-            setTimeout(async () => {
+            // setTimeout(async () => {
                 Sentry.addBreadcrumb({
                     category: 'database',
                     message: 'closing sqlite connection – router finish',
@@ -78,7 +78,7 @@ router.use(async function (req, res, next) {
                 });
                 await req.db.close();
                 await closeAuditLogConnection();
-            }, 1000);
+            // }, 1000);
         });
         res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');

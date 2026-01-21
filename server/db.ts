@@ -33,6 +33,15 @@ export class LazyDatabase implements Database {
             return;
         }
 
+        Sentry.addBreadcrumb({
+            category: 'database',
+            message: 'initialising sqlite connection',
+            level: 'info',
+            data: {
+                stack: new Error().stack,
+            },
+        });
+
         this.db = await dbConnection();
 
         // https://kerkour.com/sqlite-for-servers

@@ -15,10 +15,10 @@ export default defineNitroPlugin((nitroApp) => {
                 // TODO: waiting 1s is an experiment.
                 // maybe the "database is closed" errors come from response already being closed
                 // while some query is still running in the background? (missing "await"?)
-                setTimeout(async () => {
+                // setTimeout(async () => {
                     await event.context.db.close();
                     await closeAuditLogConnection();
-                }, 1000);
+                // }, 1000);
             });
         }),
     });
