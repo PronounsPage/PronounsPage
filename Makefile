@@ -19,6 +19,9 @@ install:
 lint:
 	pnpm lint
 
+type:
+	pnpm nuxt typecheck
+
 test:
 	pnpm test
 

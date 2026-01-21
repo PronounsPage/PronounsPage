@@ -34,7 +34,7 @@ export class LazyDatabase implements Database {
         if (this.db !== null) {
             // try to recover from `SQLITE_MISUSE: Database handle is closed`
             try {
-                await this.db.get("SELECT 1");
+                await this.db.get('SELECT 1');
                 return;
             } catch (error) {
                 logBreadcrumb('db', 'main db re-opening !');

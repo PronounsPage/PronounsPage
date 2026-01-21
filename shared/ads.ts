@@ -33,9 +33,7 @@ export const adPlaceholders = {
     'footer': { slotId: '22990470037', name: '71161633/PRNNSPG_pronounspage/footer' },
 };
 
-export const getAdsInternal = async (locale: string): Promise<Record<string, (Ad & { chance: number })[]>> => {
-    const adsInternal = (await import('~~/moderation/adsInternal.js')).default as Ad[];
-
+export const prepareAdsInternal = (locale: string, adsInternal: Ad[]): Record<string, (Ad & { chance: number })[]> => {
     const adsInternalPerPlaceholder: Record<string, (Ad & { chance: number })[]> = {};
     for (const ad of adsInternal) {
         const rightLocale = ad.locale === null || ad.locale === locale;
