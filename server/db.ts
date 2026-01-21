@@ -32,7 +32,14 @@ export class LazyDatabase implements Database {
 
     async init(): Promise<void> {
         if (this.db !== null) {
-            return;
+            // try to recover from `SQLITE_MISUSE: Database handle is closed`
+            try {
+                await this.db.get("SELECT 1");
+                return;
+            } catch (error) {
+                logBreadcrumb('db', 'main db re-opening !');
+                Sentry.captureException(error);
+            }
         }
 
         logBreadcrumb('db', 'main db opening');
