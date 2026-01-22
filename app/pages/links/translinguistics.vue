@@ -76,7 +76,7 @@ const visibleEntriesByYear = computed(() => {
 
         <section itemscope itemtype="https://schema.org/FAQPage">
             <Answer
-                v-for="question in Object.keys($t('links.translinguistics.faq'))"
+                v-for="question in translator.keys('links.translinguistics.faq')"
                 :id="question"
                 :key="question"
                 :ref="question.replace(/-/g, '_')"
