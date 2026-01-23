@@ -51,7 +51,7 @@ const downloadsCount = (release: ZineRelease): number => {
 
         <section v-if="config.links.zine.releases.length">
             <ul class="list-unstyled">
-                <li v-for="release in config.links.zine.releases" class="row">
+                <li v-for="release in config.links.zine.releases" :key="release.title" class="row">
                     <div class="col-12 col-lg-3">
                         <img :src="`/img/${config.locale}/zine/${release.cover}`" class="cover border shadow">
                     </div>
@@ -59,7 +59,7 @@ const downloadsCount = (release: ZineRelease): number => {
                         <h3>{{ release.title }}</h3>
                         <LinkedText :text="release.description" />
                         <ul class="list-inline my-3">
-                            <li v-for="({ filename, icon }, format) in release.downloads" class="list-inline-item download-btn">
+                            <li v-for="({ filename, icon }, format) in release.downloads" :key="format" class="list-inline-item download-btn">
                                 <a
                                     :href="`/api/download/${filename}`"
                                     class="btn btn-primary m-1"
@@ -73,7 +73,7 @@ const downloadsCount = (release: ZineRelease): number => {
                             </li>
                         </ul>
                         <ul v-if="release.extra" class="small">
-                            <li v-for="line in release.extra">
+                            <li v-for="line in release.extra" :key="line">
                                 <LinkedText :text="line" />
                             </li>
                         </ul>

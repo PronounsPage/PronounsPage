@@ -45,6 +45,7 @@ const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['b
                 <Icon v="pen-nib" />
                 Blog editor
             </h2>
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <div v-html="moderation?.blog"></div>
 
             <textarea v-model="content" class="form-control" rows="10"></textarea>

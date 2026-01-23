@@ -17,7 +17,7 @@ const emit = defineEmits<{
             <T>profile.sensitive.header</T><T>quotation.colon</T>
         </p>
         <ul>
-            <li v-for="warning in warnings">
+            <li v-for="warning in warnings" :key="warning">
                 {{ warning }}
             </li>
         </ul>

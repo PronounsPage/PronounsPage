@@ -29,7 +29,7 @@ const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer', { 
             <Spinner />
         </li>
         <template v-else>
-            <li v-for="author in authors" class="mb-2">
+            <li v-for="author in authors" :key="author.footerName" class="mb-2">
                 <Icon :v="'group' in author ? 'users' : 'user'" />
                 <a v-if="'link' in author" :href="author.link" target="_blank" rel="noopener">
                     <Spelling :text="convertName(author.footerName)" />

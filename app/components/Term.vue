@@ -30,7 +30,7 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
 
 <template>
     <div>
-        <p v-for="(p, i) in term.definition.split('\n\n')" class="mb-1">
+        <p v-for="(p, i) in term.definition.split('\n\n')" :key="i" class="mb-1">
             <template v-if="i === 0">
                 <span v-if="term.key && $isGranted(PermissionAreas.Terms)" class="badge bg-primary text-white">
                     <T>sources.submit.key</T><T>quotation.colon</T>
@@ -55,9 +55,10 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
         </ul>
 
         <p v-if="flags && (term.flags.length || term.images.length)" class="text-center">
-            <img v-for="flag in term.flags" :src="`/flags/${flag}.png`" class="flag m-1" loading="lazy">
+            <img v-for="flag in term.flags" :key="flag" :src="`/flags/${flag}.png`" class="flag m-1" loading="lazy">
             <img
                 v-for="image in term.images"
+                :key="image"
                 :src="buildImageUrl($config.public.cloudfront, image, 'flag')"
                 class="flag m-1"
                 loading="lazy"
@@ -72,7 +73,7 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
                 </nuxt-link>:
             </p>
             <ul class="list-unstyled">
-                <li v-for="event in events" class="mb-2 ms-3">
+                <li v-for="event in events" :key="event.name" class="mb-2 ms-3">
                     <CalendarEvent :event="event" ics />
                     <span v-if="$te(`calendar.events.${event.name}___timeDescription`)">
                         <T>calendar.celebrating_custom</T>
@@ -99,7 +100,7 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
             </ul>
         </div>
 
-        <div v-for="t in censusKeys">
+        <div v-for="t in censusKeys" :key="t">
             <CensusStat
                 v-for="potentialType in ['labelsGender', 'labelsSexuality', 'labelsRomantic']"
                 :key="potentialType"
@@ -121,7 +122,7 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
                 </button>
             </p>
             <ul v-if="versionsShown">
-                <template v-for="version in term.versions">
+                <template v-for="version in term.versions" :key="version.locale">
                     <li v-if="$locales[version.locale] !== undefined">
                         <h4 class="h6 mb-2">
                             <strong>

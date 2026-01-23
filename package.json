@@ -12,7 +12,7 @@
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
         "run-file": "JITI_ALIAS='{\"~~\":\"#root\"}' node --import=jiti/register --env-file=.env",
         "typecheck": "nuxt typecheck",
-        "lint": "eslint . --fix",
+        "lint": "eslint . --format gitlab --color --fix",
         "test": "vitest"
     },
     "imports": {

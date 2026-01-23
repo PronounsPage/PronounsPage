@@ -18,7 +18,7 @@
                     <p><T>report.terms</T><T>quotation.colon</T></p>
                     <blockquote>
                         <T>terms.content.content.violations</T>
-                        <template v-for="(violation, i) in forbidden">
+                        <template v-for="(violation, i) in forbidden" :key="violation">
                             <T>terms.content.content.violationsExamples.{{ violation }}</T><template v-if="i !== forbidden.length - 1">
                                 ,
                             </template>
@@ -85,7 +85,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="proposal in banProposals">
+                                <tr v-for="proposal in banProposals" :key="proposal.id">
                                     <td>{{ $datetime($ulidTime(proposal.id)) }}</td>
                                     <td>
                                         <a :href="`${getUrlForLocale('_')}/@${proposal.bannedByUsername}`" target="_blank" rel="noopener">
@@ -95,7 +95,7 @@
                                     <td>{{ proposal.bannedReason }}</td>
                                     <td>
                                         <ul>
-                                            <li v-for="term in proposal.bannedTerms.split(',')">
+                                            <li v-for="term in proposal.bannedTerms.split(',')" :key="term">
                                                 {{ term }}
                                             </li>
                                         </ul>
@@ -135,15 +135,15 @@
                         </button>
                     </p>
                 </div>
-                <textarea v-model="user.bannedReason" class="form-control" rows="3" :placeholder="`${$t('ban.reason')} ${$t('ban.visible')}`" :disabled="saving"></textarea>
+                <textarea v-model="localBannedReason" class="form-control" rows="3" :placeholder="`${$t('ban.reason')} ${$t('ban.visible')}`" :disabled="saving"></textarea>
                 <div class="form-group">
                     <p class="my-1">
                         <label><strong><T>ban.terms</T><T>quotation.colon</T></strong></label>
                     </p>
                     <div style="columns: 3" class="small">
-                        <div v-for="violation in [...forbidden, 'miscellaneous']" class="form-check ps-0">
+                        <div v-for="violation in [...forbidden, 'miscellaneous']" :key="violation" class="form-check ps-0">
                             <label>
-                                <input v-model="user.bannedTerms" type="checkbox" :value="violation" :disabled="violation === 'ableism' && new Date < new Date(2023, 3, 6)">
+                                <input v-model="localBannedTerms" type="checkbox" :value="violation" :disabled="violation === 'ableism' && new Date < new Date(2023, 3, 6)">
                                 <T>terms.content.content.violationsExamples.{{ violation }}</T>
                             </label>
                         </div>
@@ -152,7 +152,7 @@
                 <button
                     type="button"
                     class="btn btn-danger d-block-force w-100 mt-2"
-                    :disabled="user.bannedReason === '' || saving"
+                    :disabled="localBannedReason === '' || saving"
                     @click="ban"
                 >
                     <Icon v="ban" />
@@ -183,14 +183,15 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="message in messages">
-                            <td>{{ $datetime($ulidTime(message.id)) }}</td>
+                        <tr v-for="msg in messages" :key="msg.id">
+                            <td>{{ $datetime($ulidTime(msg.id)) }}</td>
                             <td>
-                                <a :href="`${getUrlForLocale('_')}/@${message.adminUsername}`" target="_blank" rel="noopener">
-                                    @{{ message.adminUsername }}
+                                <a :href="`${getUrlForLocale('_')}/@${msg.adminUsername}`" target="_blank" rel="noopener">
+                                    @{{ msg.adminUsername }}
                                 </a>
                             </td>
-                            <td v-html="nl2br(message.message)"></td>
+                            <!-- eslint-disable-next-line vue/no-v-html -->
+                            <td v-html="nl2br(msg.message)"></td>
                         </tr>
                     </tbody>
                 </table>
@@ -208,7 +209,7 @@
                     <li class="list-inline-item">
                         Templates:
                     </li>
-                    <li v-for="(templateContent, templateName) in modMessageTemplates" class="list-inline-item">
+                    <li v-for="(templateContent, templateName) in modMessageTemplates" :key="templateName" class="list-inline-item">
                         <a href="#" @click.prevent="message = templateContent">{{ templateName }}</a>
                     </li>
                 </ul>
@@ -269,8 +270,8 @@ import { getUrlForLocale } from '~/src/domain.ts';
 
 export default {
     props: {
-        user: { required: true },
-        profile: {},
+        user: { type: Object, required: true },
+        profile: { type: Object, default: () => ({}) },
     },
     setup() {
         return {
@@ -338,6 +339,10 @@ We've removed your Pronouns.page account as requested.
             moderationQueue: undefined,
             moderationQueueCaret: undefined,
             moderationQueueIndex: undefined,
+
+            // Local copies to avoid mutating props
+            localBannedReason: this.user.bannedReason || '',
+            localBannedTerms: this.user.bannedTerms ? [...this.user.bannedTerms] : [],
         };
     },
     computed: {
@@ -395,8 +400,8 @@ We've removed your Pronouns.page account as requested.
             this.saving = true;
             try {
                 await this.dialogue.postWithAlertOnError(`/api/admin/propose-ban/${encodeURIComponent(this.user.username)}`, {
-                    reason: this.user.bannedReason,
-                    terms: this.user.bannedTerms,
+                    reason: this.localBannedReason,
+                    terms: this.localBannedTerms,
                 });
                 window.location.reload();
             } finally {
@@ -434,8 +439,8 @@ We've removed your Pronouns.page account as requested.
             window.location.reload();
         },
         copyProposal(proposal) {
-            this.user.bannedReason = proposal.bannedReason;
-            this.user.bannedTerms = proposal.bannedTerms.split(',');
+            this.localBannedReason = proposal.bannedReason;
+            this.localBannedTerms = proposal.bannedTerms.split(',');
         },
         async sendMessage() {
             if (!this.message) {

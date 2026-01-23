@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
 import type { SourceType } from '#shared/classes.ts';

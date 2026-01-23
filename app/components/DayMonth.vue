@@ -1,12 +1,12 @@
 <template>
     <div class="d-flex flex-grow-1">
         <select v-model="month" class="form-select">
-            <option v-for="m in 12" :value="m">
+            <option v-for="m in 12" :key="m" :value="m">
                 <T>calendar.months.{{ m }}</T>
             </option>
         </select>
         <select v-model="day" class="form-select">
-            <option v-for="d in 31" :value="d">
+            <option v-for="d in 31" :key="d" :value="d">
                 {{ d }}
             </option>
         </select>

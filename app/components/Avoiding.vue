@@ -30,7 +30,7 @@ const sources = computed(() => {
 
 <template>
     <div v-if="config.pronouns.null && config.pronouns.null.ideas && config.pronouns.null.ideas.length">
-        <section v-for="idea in config.pronouns.null.ideas">
+        <section v-for="idea in config.pronouns.null.ideas" :key="idea.header">
             <h3>
                 {{ idea.header }}
             </h3>
@@ -41,7 +41,7 @@ const sources = computed(() => {
                 <NormativeBadge />
             </p>
             <ul>
-                <li v-for="[exampleFrom, exampleTo] in idea.examples">
+                <li v-for="[exampleFrom, exampleTo] in idea.examples" :key="exampleFrom">
                     <LinkedText :text="exampleFrom" /> → <strong><LinkedText :text="exampleTo" /></strong>
                 </li>
             </ul>

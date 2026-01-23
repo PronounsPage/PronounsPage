@@ -24,6 +24,7 @@ useSimpleHead({
 <template>
     <Page>
         <div class="blog-post">
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <div v-html="content"></div>
 
             <Separator icon="heart" />

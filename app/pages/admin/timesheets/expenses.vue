@@ -32,6 +32,7 @@ const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['e
                     </nuxt-link>
                 </span>
             </p>
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <div v-html="moderation?.expenses"></div>
         </div>
     </Page>

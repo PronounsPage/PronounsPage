@@ -83,7 +83,7 @@ const labels = ref(route.query.labels === 'true');
 
             <template v-if="basic">
                 <section v-if="labels" class="columns-4 pb-4">
-                    <div v-for="i in 12" class="py-3">
+                    <div v-for="i in 12" :key="i" class="py-3">
                         <h3 class="text-center">
                             <T>calendar.months.{{ i }}</T>
                         </h3>
@@ -92,7 +92,7 @@ const labels = ref(route.query.labels === 'true');
                 </section>
 
                 <section v-else class="row pb-4">
-                    <div v-for="i in 12" class="col-12 col-sm-6 col-lg-3 py-3">
+                    <div v-for="i in 12" :key="i" class="col-12 col-sm-6 col-lg-3 py-3">
                         <h3 class="text-center">
                             <T>calendar.months.{{ i }}</T>
                         </h3>
@@ -105,7 +105,7 @@ const labels = ref(route.query.labels === 'true');
                     <CalendarEventsList :year="year" />
                 </section>
                 <section v-else class="row">
-                    <div v-for="i in 12" class="col-12 col-sm-6 col-lg-4 py-3">
+                    <div v-for="i in 12" :key="i" class="col-12 col-sm-6 col-lg-4 py-3">
                         <h3 class="text-center">
                             <T>calendar.months.{{ i }}</T>
                         </h3>

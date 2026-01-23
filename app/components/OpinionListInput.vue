@@ -15,6 +15,7 @@
                 <ul class="list-unstyled icons-list p-1 text-center mb-0">
                     <li
                         v-for="(opinion, key) in opinions"
+                        :key="key"
                         class="list-inline-item"
                     >
                         <button
@@ -29,6 +30,7 @@
                 <ul v-if="customOpinions.length" class="list-unstyled icons-list p-1 text-center mb-0">
                     <li
                         v-for="opinion in customOpinions"
+                        :key="opinion.icon"
                         class="list-inline-item"
                     >
                         <button
@@ -56,22 +58,22 @@ import opinions from '#shared/opinions.ts';
 
 export default {
     props: {
-        modelValue: {},
+        modelValue: { type: Array },
         prototype: {
             default: () => {
                 return { value: '', opinion: 'meh' };
             },
             type: Object,
         },
-        group: {},
-        validation: {},
+        group: { type: String },
+        validation: { type: Function },
         customOpinions: {
             default: () => {
                 return [];
             },
             type: Array,
         },
-        maxlength: { default: 32 },
+        maxlength: { default: 32, type: Number },
         maxitems: { default: null, type: Number },
     },
     emits: ['update:modelValue'],

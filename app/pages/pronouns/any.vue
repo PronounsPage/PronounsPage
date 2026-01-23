@@ -94,7 +94,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
                 </h2>
 
                 <ul>
-                    <template v-for="exampleCategory in exampleCategories">
+                    <template v-for="exampleCategory in exampleCategories" :key="exampleCategory.name">
                         <ExampleCategoryListItem
                             v-if="!exampleCategory.comprehensive || comprehensive"
                             :example-category="exampleCategory"

@@ -1,8 +1,6 @@
 <template>
-    <span
-        v-if="v && svgs[v as string] !== undefined"
-        v-html="svgs[v as string]"
-    ></span>
+    <!-- eslint-disable-next-line vue/no-v-html -->
+    <span v-if="v && svgs[v as string] !== undefined" v-html="svgs[v as string]"></span>
     <img
         v-else-if="iconSource"
         :src="iconSource"
@@ -22,7 +20,7 @@ import blueSkySvg from '~~/public/img/bluesky.svg?raw';
 
 const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ');
 
-const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, any> } => {
+const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, string> } => {
     const rawValues = Array.isArray(v) ? v : [v];
     let values = rawValues.filter((x) => !!x) as string[];
 

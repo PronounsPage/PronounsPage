@@ -227,7 +227,7 @@ const startSurvey = () => {
                 <div class="col-12 col-lg-6">
                     <div v-if="Object.keys(config.census.results).length > 0" class="alert alert-info">
                         <ul class="list-unstyled mb-0">
-                            <li v-for="(text, link) in config.census.results" class="h5 m-3">
+                            <li v-for="(text, link) in config.census.results" :key="link" class="h5 m-3">
                                 <router-link v-if="typeof text === 'string'" :to="`/blog/${link}`">
                                     <Icon v="file-chart-line" />
                                     {{ text }}
@@ -238,7 +238,7 @@ const startSurvey = () => {
                                         {{ text._ }}
                                     </router-link>
                                     <ul class="list-unstyled small">
-                                        <template v-for="(subText, subLink) in text">
+                                        <template v-for="(subText, subLink) in text" :key="subLink">
                                             <li v-if="subLink !== '_'">
                                                 <span style="display: inline-block; width: 1.5em"></span>
                                                 <router-link :to="`/blog/${subLink}`">
@@ -301,7 +301,7 @@ const startSurvey = () => {
                 {{ q + 1 }}. {{ question.question }}
             </p>
             <div v-if="question.instruction" class="alert alert-info small">
-                <p v-for="(line, i) in question.instruction" :class="i === question.instruction.length - 1 ? 'mb-0' : ''">
+                <p v-for="(line, i) in question.instruction" :key="i" :class="i === question.instruction.length - 1 ? 'mb-0' : ''">
                     <LinkedText :text="line" />
                 </p>
             </div>
@@ -314,7 +314,7 @@ const startSurvey = () => {
             </div>
             <form ref="questionform" @submit.prevent="q++">
                 <div v-if="question.type === 'radio'" :class="['form-group', question.optionsSorted.length > 10 ? 'multi-column' : '']">
-                    <div v-for="[option, help] in question.optionsSorted" class="form-check mb-2">
+                    <div v-for="[option, help] in question.optionsSorted" :key="option" class="form-check mb-2">
                         <label class="form-check-label small">
                             <input
                                 v-model="answers[q]"
@@ -337,7 +337,7 @@ const startSurvey = () => {
                     </div>
                 </div>
                 <div v-else-if="question.type === 'checkbox'" :class="['form-group', question.optionsSorted.length > 10 ? 'multi-column' : '']">
-                    <div v-for="[option, help] in question.optionsSorted" class="form-check mb-2">
+                    <div v-for="[option, help] in question.optionsSorted" :key="option" class="form-check mb-2">
                         <label class="form-check-label small">
                             <input v-model="answers[q]" type="checkbox" class="form-check-input" :value="option">
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
@@ -387,7 +387,8 @@ const startSurvey = () => {
 
             <div v-if="user?.username === 'andrea'" class="mt-4 btn-group w-100">
                 <button
-                    v-for="(question, i) in questions"
+                    v-for="(_, i) in questions"
+                    :key="i"
                     type="button"
                     :class="['btn', q === i ? 'btn-primary' : 'btn-outline-primary']"
                     :disabled="q === i"

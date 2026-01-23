@@ -20,11 +20,11 @@ declare global {
     interface Window {
         dataLayer: unknown[];
         gnshbrequest: {
-            cmd: any[];
+            cmd: unknown[];
             forceInternalRequest: () => void;
         };
         adpushup: {
-            que: any[];
+            que: unknown[];
         };
     }
 }

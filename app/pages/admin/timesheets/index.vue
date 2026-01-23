@@ -171,6 +171,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                     </nuxt-link>
                 </span>
             </p>
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <div v-html="moderation?.timesheets"></div>
 
             <hr>

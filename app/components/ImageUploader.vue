@@ -16,10 +16,10 @@
 export default {
     props: {
         multiple: { type: Boolean },
-        name: { default: 'images' },
+        name: { default: 'images', type: String },
         form: { type: Boolean },
         small: { type: Boolean },
-        sizes: { default: 'all' },
+        sizes: { default: 'all', type: String },
     },
     emits: ['uploaded'],
     methods: {

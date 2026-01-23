@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
 
+import type { UserWithProfiles } from '#shared/profile';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -22,14 +23,14 @@ useSimpleHead({
     banner: `api/banner/@${username}.png`,
 }, translator);
 
-const { data: user } = await useFetch<any>(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`, {
+const { data: user } = await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`, {
     headers: {
         authorization: `Bearer ${route.query.token}`,
     },
 });
 
 const profile = computed(() => {
-    for (const locale in user.value.profiles) {
+    for (const locale in user.value?.profiles) {
         if (locale === config.locale) {
             return user.value.profiles[locale];
         }
@@ -40,7 +41,7 @@ const profile = computed(() => {
 </script>
 
 <template>
-    <Profile v-if="profile" :user="user" :profile="profile" is-static>
+    <Profile v-if="user && profile" :user="user" :profile="profile" is-static>
         <nuxt-link to="/">
             <h1 class="text-nowrap h5">
                 <Logo style="font-size: 1.3em;" />

@@ -39,6 +39,7 @@ onKeyStroke('Enter', () => emit('confirm'));
                     </p>
                 </div>
                 <div v-if="message" class="modal-body">
+                    <!-- eslint-disable-next-line vue/no-v-html -->
                     <p :class="[margin ? 'py-5 text-center' : '']" v-html="message"></p>
                 </div>
                 <div v-if="choice" class="modal-footer">

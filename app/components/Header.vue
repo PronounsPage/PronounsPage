@@ -513,7 +513,7 @@ const dismissCensus = (): void => {
             </p>
             <blockquote class="small">
                 <T>terms.content.content.violations</T>
-                <template v-for="(violation, i) in forbidden">
+                <template v-for="(violation, i) in forbidden" :key="violation">
                     <T :class="[$user()!.bannedTerms?.includes(violation) ? 'fw-bold' : '']">terms.content.content.violationsExamples.{{ violation }}</T><template v-if="i !== forbidden.length - 1">
                         ,
                     </template>

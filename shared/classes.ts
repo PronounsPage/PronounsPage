@@ -95,8 +95,9 @@ export interface Filter {
 export interface Entry {
     id: string;
     approved: boolean;
+    base: string | null;
 
-    matches(filter: Filter): boolean;
+    matches(filter: Filter | string): boolean;
 }
 
 export type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
@@ -136,7 +137,7 @@ export class Source implements Entry {
     spoiler: boolean;
     submitter: string | null;
     approved: boolean;
-    base_id: string | null;
+    base: string | null;
     key: string | null;
     versions: Source[];
     locale: LocaleCode;
@@ -169,7 +170,7 @@ export class Source implements Entry {
         this.spoiler = !!spoiler;
         this.submitter = submitter;
         this.approved = approved;
-        this.base_id = base_id;
+        this.base = base_id;
         this.key = key;
         this.versions = versions.map((v) => new Source(config, v));
         this.locale = locale;
@@ -210,7 +211,8 @@ export class Source implements Entry {
         return Source.TYPES[this.type];
     }
 
-    matches(filter: Filter) {
+    matches(filter: Filter | string) {
+        filter = filter as Filter;
         return (!filter.text || !!this.index?.includes(filter.text.toLowerCase())) &&
             (!filter.category || this.type === filter.category) &&
             this.matchesModeration(filter.moderation);
@@ -754,6 +756,7 @@ export class PronounLibrary {
     *split(filter: ((pronoun: Pronoun) => boolean) | null = null, includeOthers: boolean = true):
     Generator<[PronounGroup, Pronoun[]]> {
         let pronounsLeft = Object.keys(this.pronouns);
+        // eslint-disable-next-line @typescript-eslint/no-this-alias
         const that = this;
 
         for (const g of this.groups) {
@@ -945,7 +948,8 @@ export class Noun implements Entry {
             .map((word) => word.spelling);
     }
 
-    matches(filter: Filter) {
+    matches(filter: Filter | string) {
+        filter = filter as Filter;
         return this.matchesText(filter.text) &&
             (!filter.category || this.categories.includes(filter.category)) &&
             this.matchesModeration(filter.moderation);
@@ -1106,7 +1110,8 @@ export class InclusiveEntry implements Entry {
         this.clarification = clarification || null;
     }
 
-    matches(filter: Filter) {
+    matches(filter: Filter | string) {
+        filter = filter as Filter;
         return this.matchesText(filter.text) &&
             (!filter.category || this.categories.includes(filter.category)) &&
             this.matchesModeration(filter.moderation);
@@ -1191,7 +1196,8 @@ export class TermsEntry implements Entry {
         this.versions = versions.map((v) => new TermsEntry(v));
     }
 
-    matches(filter: Filter) {
+    matches(filter: Filter | string) {
+        filter = filter as Filter;
         return this.matchesText(filter.text) &&
             (!filter.category || this.categories.includes(filter.category)) &&
             this.matchesModeration(filter.moderation);
@@ -1252,7 +1258,7 @@ export interface NameRaw {
     author: string | null;
 }
 
-export class Name {
+export class Name implements Entry {
     id: string;
     name: string;
     origin: string | null;
@@ -1290,7 +1296,8 @@ export class Name {
         this.author = author;
     }
 
-    matches(filter: string): boolean {
+    matches(filter: Filter | string) {
+        filter = filter as string;
         if (!filter) {
             return true;
         }
@@ -1324,4 +1331,23 @@ export class Person {
         }
         this.sources = sources;
     }
+}
+
+export interface AbuseReport {
+    id: string;
+    profiles: string;
+    susUsername: string;
+    reporterUsername: string;
+    comment: string;
+    isAutomatic: 0 | 1;
+    isHandled: 0 | 1;
+}
+
+export interface AuditLogEntry {
+    id: string;
+    userId: string;
+    username: string;
+    aboutUserId: string | null;
+    event: string;
+    payload: string | null;
 }

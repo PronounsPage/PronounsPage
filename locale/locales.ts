@@ -1,5 +1,3 @@
-/* eslint-disable @stylistic/max-len */
-
 export type LocaleCode =
     | '_'
     | 'de'

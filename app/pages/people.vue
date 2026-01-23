@@ -32,7 +32,7 @@ useSimpleHead({
         </section>
 
         <ul class="list-group">
-            <li v-for="person in people" class="list-group-item">
+            <li v-for="person in people" :key="person.name" class="list-group-item">
                 <h3 class="h4">
                     <strong>
                         {{ person.name }}
@@ -42,10 +42,10 @@ useSimpleHead({
                     {{ person.description }}
                 </p>
                 <ul class="mb-2">
-                    <li v-for="(pronouns, locale) in person.pronouns">
+                    <li v-for="(pronouns, locale) in person.pronouns" :key="locale">
                         <T>people.languages.{{ locale }}</T><T>quotation.colon</T>
                         <ul class="list-inline d-inline">
-                            <li v-for="pronoun in pronouns" class="list-inline-item">
+                            <li v-for="pronoun in pronouns" :key="pronoun.link" class="list-inline-item">
                                 <LocaleLink :link="`/${pronoun.link}`" :locale="locale">
                                     <strong>{{ pronoun.display }}</strong>
                                 </LocaleLink>

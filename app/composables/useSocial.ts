@@ -8,7 +8,7 @@ export default () => {
     const buildSocialLoginConnectLink = (
         locale: LocaleCode,
         provider: string,
-        providerOptions: Record<string, any>,
+        providerOptions: Record<string, unknown>,
         instance: string | null = null,
     ): string => {
         const url = providerOptions.redirectViaHome

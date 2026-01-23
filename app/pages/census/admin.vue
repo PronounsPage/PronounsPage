@@ -15,22 +15,44 @@ definePageMeta({
 const config = useConfig();
 const dialogue = useDialogue();
 
-const queue = ref<any | undefined>();
+interface CensusAnswer {
+    id: string;
+    answers: Record<string, string>;
+    writins: Record<string, string>;
+}
+
+interface ModerationQueue {
+    count: number;
+    next: {
+        id: string;
+        answers: string;
+        writins: string;
+    } | null;
+}
+
+const queue = ref<ModerationQueue | undefined>();
 const hideEmpty = ref(false);
+
+const suspect = ref<CensusAnswer | null>(null);
 
 const fetch = async () => {
     queue.value = await $fetch('/api/census/moderation/queue');
-    if (queue.value.next) {
-        queue.value.next.answers = JSON.parse(queue.value.next.answers);
-        queue.value.next.writins = JSON.parse(queue.value.next.writins);
+    if (queue.value?.next) {
+        suspect.value = {
+            id: queue.value.next.id,
+            answers: JSON.parse(queue.value.next.answers),
+            writins: JSON.parse(queue.value.next.writins),
+        };
     }
 };
 
 onMounted(fetch);
 
 const decide = async (decision: boolean) => {
-    const id = queue.value.next.id;
+    const id = suspect.value!.id;
     queue.value = undefined;
+    suspect.value = null;
+
     await dialogue.postWithAlertOnError('/api/census/moderation/decide', {
         id,
         decision: decision ? 1 : 0,
@@ -40,6 +62,7 @@ const decide = async (decision: boolean) => {
 };
 const skip = async () => {
     queue.value = undefined;
+    suspect.value = null;
     await fetch();
     window.scrollTo(0, 0);
 };
@@ -73,19 +96,19 @@ const skip = async () => {
                     <template v-for="(question, i) in config.census.questions">
                         <li
                             v-if="!hideEmpty ||
-                                queue.next.writins[i.toString()] ||
-                                queue.next.answers[i.toString()] && question.type === 'textarea'"
+                                suspect!.writins[i.toString()] ||
+                                suspect!.answers[i.toString()] && question.type === 'textarea'"
                             :key="i"
                         >
                             <p>{{ question.question }}</p>
                             <p
-                                v-if="queue.next.answers[i.toString()]"
+                                v-if="suspect!.answers[i.toString()]"
                                 :class="question.type === 'textarea' ? 'bg-primary text-white p-2 rounded' : ''"
                             >
-                                <strong>{{ queue.next.answers[i.toString()] }}</strong>
+                                <strong>{{ suspect!.answers[i.toString()] }}</strong>
                             </p>
-                            <p v-if="queue.next.writins[i.toString()]" class="bg-primary text-white p-2 rounded">
-                                <strong><em>{{ queue.next.writins[i.toString()] }}</em></strong>
+                            <p v-if="suspect!.writins[i.toString()]" class="bg-primary text-white p-2 rounded">
+                                <strong><em>{{ suspect!.writins[i.toString()] }}</em></strong>
                             </p>
                         </li>
                     </template>

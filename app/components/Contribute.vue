@@ -17,7 +17,7 @@ const areas = {
             <T>contact.contribute.intro</T>
         </p>
         <div class="row small">
-            <div v-for="(icon, area) in areas" class="col-12 col-lg-3">
+            <div v-for="(icon, area) in areas" :key="area" class="col-12 col-lg-3">
                 <h4 class="h4 mt-3">
                     <Icon :v="icon" />
                     <T>contact.contribute.{{ area }}.header</T>

@@ -27,7 +27,7 @@ defineProps<{
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="{ pronoun, formal, romanised, ipa, meaning } in table">
+                <tr v-for="{ pronoun, formal, romanised, ipa, meaning } in table" :key="pronoun">
                     <th>
                         <LinkedText :text="pronoun" />
                     </th>

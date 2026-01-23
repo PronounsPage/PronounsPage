@@ -23,7 +23,7 @@
                         <Icon v="building" />
                         {{ book.publisher }}
                     </p>
-                    <p v-for="p in book.description" class="small">
+                    <p v-for="p in book.description" :key="p" class="small">
                         <LinkedText :text="p" />
                     </p>
                     <p v-if="book.review">
