@@ -1,6 +1,6 @@
 <template>
     <div class="row">
-        <div v-for="columnEventObjects in eventObjectsColumns" class="col-md-6">
+        <div v-for="(columnEventObjects, index) in eventObjectsColumns" :key="index" class="col-md-6">
             <ul class="list-unstyled">
                 <li v-for="event in columnEventObjects" :key="event.name" class="mb-2">
                     <CalendarEvent

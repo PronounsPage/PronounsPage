@@ -1,2 +1,3 @@
 <template>
+    <span></span>
 </template>

@@ -10,7 +10,6 @@ const props = defineProps<{
     load?: boolean;
 }>();
 
-const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const filter = useFilterWithCategory();
 
@@ -21,7 +20,6 @@ watch(filter, () => {
         dictionarytable.value.focus();
     }
 });
-const form = useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form');
 
 const entriesAsyncData = useAsyncData(async () => {
     const entriesRaw = await $fetch('/api/inclusive');
@@ -45,22 +43,15 @@ const entriesAsyncData = useAsyncData(async () => {
     deep: true,
 });
 
-onMounted(async () => {
-    if (props.load) {
-        await entriesAsyncData.execute();
-    }
-});
-const reloadEntries = async (): Promise<void> => {
-    await entriesAsyncData.execute();
-    form.value?.focus(false);
-};
+const form = useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form');
 
-const entries = computed(() => {
-    if (entriesAsyncData.status.value !== 'success') {
-        return {};
-    }
-    return entriesAsyncData.data.value!;
-});
+const { reloadEntries, entries, edit, approve, hide, remove } = useDictionary<InclusiveEntry>(
+    'inclusive',
+    entriesAsyncData,
+    props.load,
+    form,
+);
+
 const visibleEntries = computed(() => {
     return Object.values(entries.value).filter((entry) => entry.matches(filter.value));
 });
@@ -68,29 +59,6 @@ const visibleEntries = computed(() => {
 const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((category) => {
     return [category.key, category.text];
 }) ?? []);
-
-const dialogue = useDialogue();
-const edit = (entry: InclusiveEntry) => {
-    form.value?.edit(entry);
-};
-const approve = async (entry: InclusiveEntry): Promise<void> => {
-    await dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
-    if (entry.base) {
-        delete entries.value[entry.base];
-    }
-    entry.approved = true;
-    entry.base = null;
-};
-const hide = async (entry: InclusiveEntry): Promise<void> => {
-    await dialogue.postWithAlertOnError(`/api/inclusive/hide/${entry.id}`);
-    entry.approved = false;
-};
-const remove = async (entry: InclusiveEntry): Promise<void> => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
-
-    await dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
-    delete entries.value[entry.id];
-};
 </script>
 
 <template>

@@ -27,6 +27,7 @@ declare module 'locale/pl/nouns/iksatywy.tsv' {
 }
 
 declare module '*.tsv' {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const data: Record<string, any>[];
     export default data;
 }

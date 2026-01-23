@@ -1,7 +1,7 @@
 <template>
     <component :is="block || switchable ? 'div' : 'span'">
         <ul v-if="switchable" class="nav nav-tabs">
-            <li v-for="v in views" class="nav-item">
+            <li v-for="v in views" :key="v" class="nav-item">
                 <a :class="['nav-link', v === selectedView ? 'active' : '']" href="#" @click.prevent="selectedView = v">
                     {{ v }}
                     <span v-if="v === 'diff' && countChanges > 0" class="badge bg-warning">{{ countChanges }}</span>
@@ -25,7 +25,7 @@ import diff from 'generic-diff';
 
 export default {
     props: {
-        view: { default: 'before' },
+        view: { default: 'before', type: String },
         switchable: { type: Boolean },
         block: { type: Boolean },
     },

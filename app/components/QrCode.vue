@@ -1,4 +1,5 @@
 <template>
+    <!-- eslint-disable-next-line vue/no-v-html -->
     <div ref="svg" :class="border ? 'border' : ''" v-bind="$attrs" v-html="svg"></div>
     <button
         v-if="download && svg"
@@ -30,9 +31,9 @@ const dark = '#212529';
 
 export default {
     props: {
-        url: { required: true },
-        text1: { },
-        text2: { },
+        url: { required: true, type: String },
+        text1: { type: String },
+        text2: { type: String },
         download: { type: Boolean },
         border: { type: Boolean },
     },
@@ -44,6 +45,19 @@ export default {
             svg: undefined,
             generating: false,
         };
+    },
+    computed: {
+        ...mapState(useMainStore, [
+            'darkMode',
+        ]),
+    },
+    watch: {
+        darkMode() {
+            this.render();
+        },
+        url() {
+            this.render();
+        },
     },
     mounted() {
         this.render();
@@ -109,19 +123,6 @@ export default {
 
                 this.generating = false;
             });
-        },
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'darkMode',
-        ]),
-    },
-    watch: {
-        darkMode() {
-            this.render();
-        },
-        url() {
-            this.render();
         },
     },
 };

@@ -12,7 +12,7 @@ const details = ref(false);
     <div>
         <p class="reference">
             <LinkedText :text="entry.reference" />
-            <span v-for="lang in entry.lang || []" class="badge bg-light text-dark border">{{ lang }}</span>
+            <span v-for="lang in entry.lang || []" :key="lang" class="badge bg-light text-dark border">{{ lang }}</span>
             <a v-if="!details" href="#" class="badge text-bg-light border ms-2" @click.prevent="details = true">
                 <Icon v="angle-right" /> <T>links.translinguistics.details</T>
             </a>
@@ -21,7 +21,7 @@ const details = ref(false);
             </a>
         </p>
         <div v-if="details" class="my-2">
-            <p v-for="p in entry.abstract" class="abstract">
+            <p v-for="p in entry.abstract" :key="p" class="abstract">
                 <LinkedText :text="p" />
             </p>
         </div>
@@ -29,7 +29,7 @@ const details = ref(false);
             <li class="list-inline-item">
                 <T>links.translinguistics.tags</T><T>quotation.colon</T>
             </li>
-            <li v-for="tag in entry.tags" class="list-inline-item">
+            <li v-for="tag in entry.tags" :key="tag" class="list-inline-item">
                 <span class="badge text-bg-primary">{{ tag }}</span>
             </li>
         </ul>

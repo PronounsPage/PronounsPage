@@ -14,7 +14,7 @@
             </div>
             <Separator icon="list" />
         </section>
-        <section v-for="section in config.links.academic">
+        <section v-for="section in config.links.academic" :key="section.name!">
             <h3 v-if="section.name">
                 {{ section.name }}
             </h3>

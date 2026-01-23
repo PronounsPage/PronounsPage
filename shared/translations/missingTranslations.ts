@@ -46,7 +46,7 @@ export function listMissingTranslations(
         }
 
         // disclaimer is only required when optional translations are present for a non-English locale
-        if ((!has('terms.content') && !has('privacy.content') || config.locale === 'en') &&
+        if (((!has('terms.content') && !has('privacy.content')) || config.locale === 'en') &&
             keyMatches('terms.translationDisclaimer')
         ) {
             return false;

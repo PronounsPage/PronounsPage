@@ -104,10 +104,12 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         }
     };
     const removeToken = async (username: string | null = null): Promise<void> => {
-        const accounts = await getAccounts();
+        let accounts = await getAccounts();
 
         if (store.user) {
-            delete accounts[username || store.user.username];
+            accounts = Object.fromEntries(
+                Object.entries(accounts).filter(([key]) => key !== username && key !== store.user!.username),
+            );
         }
         if (!username) {
             if (Object.keys(accounts).length === 0) {

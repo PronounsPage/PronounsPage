@@ -225,7 +225,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="{ username, isMember, count } in contributors">
+                                <tr v-for="{ username, isMember, count } in contributors" :key="username">
                                     <td>
                                         <nuxt-link :to="`/@${username}`">@{{ username }}</nuxt-link>
                                         <span v-if="isMember" class="badge bg-primary text-white">

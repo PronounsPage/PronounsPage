@@ -3,9 +3,13 @@ import './setup.ts';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
-import dbConnection from './db.ts';
+import { LazyDatabase } from './db.ts';
 
 import type { Profile } from '#shared/profile.ts';
+import type { ProfileRow } from '~~/server/express/profile.ts';
+import type { UserRow } from '~~/server/express/user.ts';
+import type { SourceRow } from '~~/server/sources.ts';
+import type { TermRow } from '~~/server/terms.ts';
 
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
 
@@ -37,19 +41,19 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
 
 async function cleanup(): Promise<void> {
     console.log('--- Fetching ids expected to stay ---');
-    const db = await dbConnection();
+    const db = new LazyDatabase();
 
     const avatars: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<UserRow, 'avatarSource'>>(`
         SELECT avatarSource
         FROM users
         WHERE avatarSource LIKE 'https://%/images/%'
     `)) {
-        avatars[row.avatarSource.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')[1]] = true;
+        avatars[row.avatarSource!.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')![1]] = true;
     }
 
     const flags: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<ProfileRow, 'customFlags'>>(`
         SELECT customFlags
         FROM profiles
         WHERE customFlags != '[]'
@@ -60,18 +64,18 @@ async function cleanup(): Promise<void> {
     }
 
     const sources: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<SourceRow, 'images'>>(`
         SELECT images
         FROM sources
         WHERE images is not null AND images != '' AND deleted = 0
     `)) {
-        for (const key of row.images.split(',')) {
+        for (const key of row.images!.split(',')) {
             sources[key] = true;
         }
     }
 
     const terms: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<TermRow, 'images'>>(`
         SELECT images
         FROM terms
         WHERE images is not null AND images != ''
@@ -82,22 +86,22 @@ async function cleanup(): Promise<void> {
     }
 
     const cards: Record<string, true> = {};
-    for (const row of await db.all<Pick<Profile, 'card'>[]>(`
+    for (const row of await db.all<Pick<Profile, 'card'>>(`
         SELECT card
         FROM profiles
         WHERE card is not null AND card != ''
     `)) {
         cards[row.card!.match(
-            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`,
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
         )![1]] = true;
     }
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<Profile, 'cardDark'>>(`
         SELECT cardDark
         FROM profiles
         WHERE cardDark is not null AND cardDark != ''
     `)) {
         const m = row.cardDark!.match(
-            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`,
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
         );
         if (!m) {
             console.error(row.cardDark);

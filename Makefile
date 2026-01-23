@@ -16,14 +16,22 @@ install:
 	pnpm prepare-dev
 	pnpm run-file server/migrate.ts
 
-lint:
-	pnpm lint
+run:
+	pnpm dev
+
+ci: install type test-run lint
+
+type:
+	pnpm nuxt typecheck
 
 test:
 	pnpm test
 
-run:
-	pnpm dev
+test-run:
+	pnpm test --silent --run
+
+lint:
+	pnpm lint
 
 build: install
 	pnpm build

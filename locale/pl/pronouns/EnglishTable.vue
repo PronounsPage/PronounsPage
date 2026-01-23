@@ -21,7 +21,7 @@ const pronouns = await loadPronouns(config);
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(description, pronoun) in table">
+                <tr v-for="(description, pronoun) in table" :key="pronoun">
                     <th>
                         <nuxt-link :to="`/${pronouns[pronoun].canonicalName}`">
                             {{ pronouns[pronoun].name() }}

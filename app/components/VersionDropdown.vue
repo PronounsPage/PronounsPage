@@ -45,6 +45,7 @@ const effectiveSpellingCode = computed(() => {
         <div v-if="Object.hasOwn(spellings, config.locale)" class="btn-group m-2">
             <button
                 v-for="(display, code) in spellings[config.locale]"
+                :key="code"
                 type="button"
                 :class="['btn btn-sm', effectiveSpellingCode === code ? 'btn-secondary disabled' : 'btn-outline-secondary', code === 'sitelen' ? 'sitelen' : '']"
                 :disabled="effectiveSpellingCode === code"
@@ -56,6 +57,7 @@ const effectiveSpellingCode = computed(() => {
         <div v-if="Object.hasOwn(relatedLocalesLookup, config.locale)" class="btn-group m-2">
             <a
                 v-for="(display, code) in relatedLocalesLookup[config.locale]"
+                :key="code"
                 :href="getUrlForLocale(code)"
                 :class="['btn btn-sm', config.locale === code ? 'btn-secondary disabled' : 'btn-outline-secondary']"
             >

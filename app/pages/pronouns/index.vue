@@ -26,7 +26,7 @@ const config = useConfig();
                 <Icon v="lightbulb-on" />
                 <T>pronouns.sentence</T>
                 <ul class="mb-0">
-                    <li v-for="example in config.pronouns.sentence.examples">
+                    <li v-for="example in config.pronouns.sentence.examples" :key="example">
                         <a :href="`https://${example}`" target="_blank" rel="noopener">{{ example }}</a>
                     </li>
                 </ul>
@@ -64,7 +64,7 @@ const config = useConfig();
                 theme-color-level('primary', $alert-bg-level),
                 theme-color-level('primary', $alert-border-level),
                 theme-color-level('primary', $alert-color-level)
-            );FIXME*/
+            );TODO*/
         }
         &.form-control {
             width: auto;

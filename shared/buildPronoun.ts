@@ -4,7 +4,7 @@ import type { PronounData, PronounGroupData } from '../locale/data.ts';
 
 import { Pronoun, PronounGroup } from './classes.ts';
 import type { PronounLibrary, PronounUsage } from './classes.ts';
-import Compressor from './compressor.ts';
+import compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
 
 import type { Translator } from '#shared/translations/translator.ts';
@@ -221,7 +221,7 @@ export const buildPronoun = (
                     }
                     return base.morphemes[morpheme];
                 }).concat(baseArray ? baseArray.slice(baseArray.length - 2) : ['0', '']);
-                const uncompressed = Compressor.uncompress(pronounStr, baseArrayWithDowngradedMorphemes, config.locale);
+                const uncompressed = compressor.uncompress(pronounStr, baseArrayWithDowngradedMorphemes, config.locale);
                 pronounStr = config.pronouns.morphemes.map((morpheme) => {
                     const index = oldMorphemeVersion.indexOf(morpheme);
                     if (index >= 0) {
@@ -256,7 +256,7 @@ export const buildPronoun = (
 
     let pronoun = pronounStr.length === 1
         ? base
-        : Pronoun.from(Compressor.uncompress(pronounStr, baseArray, config.locale), config);
+        : Pronoun.from(compressor.uncompress(pronounStr, baseArray, config.locale), config);
 
     if (!pronoun && config.pronouns.emoji !== false && isEmoji(path)) {
         pronoun = buildPronounFromTemplate(config, path, config.pronouns.emoji);

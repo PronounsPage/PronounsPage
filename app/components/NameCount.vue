@@ -26,8 +26,8 @@ const count = (name: string, sex: string, ordinal: string) => {
 
 <template>
     <ul>
-        <template v-for="version in versions">
-            <li v-for="(ordinalDesc, ordinal) in config.names.countOrdinal" class="my-1">
+        <template v-for="version in versions" :key="version">
+            <li v-for="(ordinalDesc, ordinal) in config.names.countOrdinal" :key="ordinal" class="my-1">
                 <strong>
                     {{ version }}
                     <small v-if="ordinalDesc">({{ ordinalDesc }})</small>:

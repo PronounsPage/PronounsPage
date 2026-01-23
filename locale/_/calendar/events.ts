@@ -303,7 +303,7 @@ export default [
             if (d.dayOfWeek === 6) {
                 saturdays++;
             }
-            if (saturdays === 2 || saturdays === 3 && d.dayOfWeek === 6) {
+            if ((saturdays === 2 || saturdays === 3) && d.dayOfWeek === 6) {
                 yield d;
             }
         }

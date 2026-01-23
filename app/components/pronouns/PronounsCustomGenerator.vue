@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ExampleCategory, Pronoun } from '#shared/classes.ts';
-import Compressor from '#shared/compressor.ts';
+import compressor from '#shared/compressor.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const config = useConfig();
@@ -63,7 +63,7 @@ const longPath = computed((): string => {
     const base = pronouns[selectedPronoun.value.morphemes[config.pronouns.morphemes![0]]!];
 
     return base
-        ? Compressor.compress(
+        ? compressor.compress(
                 selectedPronoun.value.toArray().map((x) => x.split('|')[0]),
                 base.toArray().map((x) => x.split('|')[0]),
             ).join(',')

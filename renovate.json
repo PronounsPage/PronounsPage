@@ -21,7 +21,10 @@
             "matchPackageNames": [
                 "eslint**",
                 "@nuxt/eslint"
-            ]
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "test",
@@ -30,24 +33,30 @@
                 "@nuxt/test-utils",
                 "@playwright/test",
                 "@vitest/coverage-v8"
-            ]
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "typescript",
             "matchPackageNames": [
                 "typescript",
-                "ts-node",
                 "vue-tsc"
-            ]
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "nuxt",
             "matchPackageNames": [
                 "nuxt",
-                "@nuxtjs/plausible",
+                "@nuxtjs/**",
                 "@pinia/nuxt",
                 "@vite-pwa/nuxt"
-            ]
+            ],
+            "dependencyDashboardApproval": false
         },
         {
             "groupName": "sentry",

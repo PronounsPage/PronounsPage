@@ -1,7 +1,7 @@
 <template>
     <section v-show="products.length > 0">
         <div ref="columnist" class="row columnist-wall">
-            <div v-for="product in products" :class="`col-6 col-md-${col} pb-3 columnist-column`">
+            <div v-for="product in products" :key="product.id" :class="`col-6 col-md-${col} pb-3 columnist-column`">
                 <a :href="product.onlineStoreUrl" target="_blank" rel="noopener" class="card hover-shadow text-decoration-none">
                     <img :src="product.images[0].src" :alt="product.title" class="card-img-top">
                     <div class="card-footer text-center small">
@@ -27,7 +27,7 @@ import { random } from '#shared/helpers.ts';
 
 export default {
     props: {
-        col: { default: 3 },
+        col: { default: 3, type: Number },
     },
     setup() {
         return {

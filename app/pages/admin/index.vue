@@ -158,7 +158,7 @@ const impersonate = async (email: string) => {
                     icon="bell"
                     header="Email notifications"
                 >
-                    <span v-for="(label, value) in { 0: 'Never', 1: 'Daily', 7: 'Weekly' }" class="form-check form-check-inline">
+                    <span v-for="(label, value) in { 0: 'Never', 1: 'Daily', 7: 'Weekly' }" :key="value" class="form-check form-check-inline">
                         <input
                             :id="`notificationFrequency_${value}`"
                             v-model="adminNotifications"
@@ -200,8 +200,8 @@ const impersonate = async (email: string) => {
                 />
             </div>
 
-            <template v-for="{ name, extra, config, published, code: locale } in visibleLocales" :key="locale">
-                <h3 :style="`--font-headings: ${formatFonts(config.style.fontHeadings)}`">
+            <template v-for="{ name, extra, config: localeConfig, published, code: locale } in visibleLocales" :key="locale">
+                <h3 :style="`--font-headings: ${formatFonts(localeConfig.style.fontHeadings)}`">
                     {{ name }} {{ extra ? `(${extra})` : '' }}
                     <small v-if="!published" class="text-muted">(not published yet)</small>
                 </h3>

@@ -49,11 +49,11 @@ check:
         - end_section
 
         - start_section "Unit Tests"
-        - pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
+        - pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage --silent || record_failure
         - end_section
 
         - start_section "Check linting rules"
-        - pnpm lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
+        - pnpm lint || record_failure
         - end_section
 
         - start_section "Check for fixable problems"

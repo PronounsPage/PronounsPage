@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
 import { clearKey, PermissionAreas, sortClearedLinkedText } from '#shared/helpers.ts';
@@ -6,7 +5,7 @@ import type { User } from '#shared/user.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
 
-interface TermRow {
+export interface TermRow {
     id: string;
     term: string;
     original: string | null;

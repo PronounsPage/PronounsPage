@@ -50,7 +50,7 @@ import allLocales from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 
-interface LinkRow {
+export interface LinkRow {
     url: string | null;
     expiresAt: number | null;
     favicon: string | null;
