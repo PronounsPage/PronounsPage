@@ -43,7 +43,7 @@ import { mapState } from 'pinia';
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 
-import { adPlaceholders, getAdsInternal } from '#shared/ads.ts';
+import { adPlaceholders, prepareAdsInternal } from '#shared/ads.ts';
 import { random, randomItemWeighted } from '#shared/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
@@ -117,8 +117,11 @@ export default {
             'adPlaceholdersVisible',
         ]),
     },
-    async mounted() {
-        this.adsInternal = await getAdsInternal(this.config.locale);
+    mounted() {
+        this.adsInternal = prepareAdsInternal(
+            this.config.locale,
+            useRuntimeConfig().public.adsInternal,
+        );
 
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         this.handleResize();
@@ -126,7 +129,6 @@ export default {
 
         this.$nextTick(() => {
             const fusetag = window.fusetag || (window.fusetag = { que: [] });
-            // eslint-disable-next-line @typescript-eslint/no-this-alias
             const that = this;
             fusetag.que.push(function () {
                 fusetag.registerZone(`fuse-${that.adConfig.slotId}`);

@@ -19,6 +19,9 @@ install:
 lint:
 	pnpm lint
 
+type:
+	pnpm nuxt typecheck
+
 test:
 	pnpm test
 
@@ -33,6 +36,7 @@ deploy:
 	pnpm install -P
 	pnpm run-file server/migrate.ts
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
+	-pnpm run-file server/sentry.ts deploy
 
 migrate:
 	pnpm run-file server/migrate.ts

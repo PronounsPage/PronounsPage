@@ -59,7 +59,7 @@ const mastodonGetOAuthKeys = async (db: Database, instance: string) => {
     }).then((res) => res.json());
     assert(keys.client_id && keys.client_secret && !keys.error);
     // TODO figure out why it doesn't work
-    // db.get(SQL`
+    // await db.get(SQL`
     //     INSERT INTO oauth_keys (instance, provider, client_id, client_secret)
     //     VALUES (${instance}, 'mastodon', ${keys.client_id}, ${keys.client_secret})
     // `);

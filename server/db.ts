@@ -1,9 +1,11 @@
-import type { StartSpanOptions } from '@sentry/core';
 import * as Sentry from '@sentry/node';
+import type { StartSpanOptions } from '@sentry/types';
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 
 import { rootDir } from './paths.ts';
+
+import { logBreadcrumb } from '#shared/debug.ts';
 
 export type SQLQuery = sqlite.ISqlite.SqlType;
 export type MigrationParams = sqlite.IMigrate.MigrationParams;
@@ -30,8 +32,17 @@ export class LazyDatabase implements Database {
 
     async init(): Promise<void> {
         if (this.db !== null) {
-            return;
+            // try to recover from `SQLITE_MISUSE: Database handle is closed`
+            try {
+                await this.db.get('SELECT 1');
+                return;
+            } catch (error) {
+                logBreadcrumb('db', 'main db re-opening !');
+                Sentry.captureException(error);
+            }
         }
+
+        logBreadcrumb('db', 'main db opening');
 
         this.db = await dbConnection();
 
@@ -77,14 +88,7 @@ export class LazyDatabase implements Database {
     async close(): Promise<void> {
         if (this.db !== null) {
             try {
-                Sentry.addBreadcrumb({
-                    category: 'database',
-                    message: 'closing sqlite connection – LazyDatabase',
-                    level: 'info',
-                    data: {
-                        stack: new Error().stack,
-                    },
-                });
+                logBreadcrumb('db', 'main db closing');
                 await this.db.close();
                 this.db = null;
             } catch (error) {

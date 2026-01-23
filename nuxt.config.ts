@@ -4,11 +4,13 @@ import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
+import adsInternal from './moderation/adsInternal.js';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
@@ -55,7 +57,6 @@ export default defineNuxtConfig({
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
         '@nuxt/eslint',
-        '@sentry/nuxt/module',
     ],
     devtools: {
         enabled: true,
@@ -86,19 +87,17 @@ export default defineNuxtConfig({
             sentry: {
                 dsn: '',
             },
+            adsInternal,
         },
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
-    sourcemap: {
-        client: 'hidden',
-    },
+    sourcemap: true,
     compatibilityDate: '2024-07-06',
     nitro: {
         typescript: {
             tsConfig: {
                 compilerOptions,
-                include: ['../sentry.server.config.ts'],
             },
         },
         rollupConfig: {
@@ -137,6 +136,14 @@ export default defineNuxtConfig({
             sumlPlugin(),
             tsvPlugin(),
             yamlPlugin(),
+            sentryVitePlugin({
+                disable: !process.env.SENTRY_AUTH_TOKEN,
+                telemetry: false,
+                org: process.env.SENTRY_ORG,
+                project: process.env.SENTRY_PROJECT,
+                authToken: process.env.SENTRY_AUTH_TOKEN,
+                applicationKey: 'pronounspageapp',
+            }),
         ],
         css: {
             preprocessorOptions: {
@@ -298,15 +305,6 @@ export default defineNuxtConfig({
                     handler: 'NetworkFirst',
                 },
             ],
-        },
-    },
-    sentry: {
-        telemetry: false,
-        org: process.env.SENTRY_ORG,
-        project: process.env.SENTRY_PROJECT,
-        authToken: process.env.SENTRY_AUTH_TOKEN,
-        unstable_sentryBundlerPluginOptions: {
-            applicationKey: 'pronounspageapp',
         },
     },
 });
