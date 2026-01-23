@@ -52,10 +52,10 @@ watch(filter, () => {
 const names = ref<Record<string, Name>>({});
 
 watch(
-    () => namesAsyncData,
-    (newEntriesAsyncData) => {
-        names.value = newEntriesAsyncData.status.value === 'success'
-            ? newEntriesAsyncData.data.value!
+    () => namesAsyncData.status,
+    (namesAsyncData) => {
+        names.value = namesAsyncData.status.value === 'success'
+            ? namesAsyncData.data.value!
             : {};
     },
     { immediate: true, deep: true },

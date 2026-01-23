@@ -74,10 +74,10 @@ const reloadNouns = async (): Promise<void> => {
 const nouns = ref<Record<string, Noun>>({});
 
 watch(
-    () => nounsAsyncData,
-    (newEntriesAsyncData) => {
-        nouns.value = newEntriesAsyncData.status.value === 'success'
-            ? newEntriesAsyncData.data.value!
+    () => nounsAsyncData.status,
+    () => {
+        nouns.value = nounsAsyncData.status.value === 'success'
+            ? nounsAsyncData.data.value!
             : {};
     },
     { immediate: true, deep: true },

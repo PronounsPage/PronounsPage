@@ -58,10 +58,10 @@ const reloadEntries = async (): Promise<void> => {
 const entries = ref<Record<string, InclusiveEntry>>({});
 
 watch(
-    () => entriesAsyncData,
-    (newEntriesAsyncData) => {
-        entries.value = newEntriesAsyncData.status.value === 'success'
-            ? newEntriesAsyncData.data.value!
+    () => entriesAsyncData.status,
+    () => {
+        entries.value = entriesAsyncData.status.value === 'success'
+            ? entriesAsyncData.data.value!
             : {};
     },
     { immediate: true, deep: true },
