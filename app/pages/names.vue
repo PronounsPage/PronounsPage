@@ -5,7 +5,6 @@ import { Name } from '#shared/classes.ts';
 import { buildDict, PermissionAreas } from '#shared/helpers.ts';
 import type NameSubmitForm from '~/components/NameSubmitForm.vue';
 import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
 import useHash from '~/composables/useHash.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -42,24 +41,21 @@ const namesAsyncData = useAsyncData(async () => {
     deep: true,
 });
 
+const form = useTemplateRef<InstanceType<typeof NameSubmitForm>>('form');
+
+const { entries: names, edit, approve, hide, remove } = useDictionary<Name>(
+    'names',
+    namesAsyncData,
+    false,
+    form,
+);
+
 const config = useConfig();
 
 const filter = ref('');
 watch(filter, () => {
     setHash('', filter.value);
 });
-
-const names = ref<Record<string, Name>>({});
-
-watch(
-    () => namesAsyncData.status,
-    (namesAsyncData) => {
-        names.value = namesAsyncData.status.value === 'success'
-            ? namesAsyncData.data.value!
-            : {};
-    },
-    { immediate: true, deep: true },
-);
 
 const filterBar = useTemplateRef('filterBar');
 onMounted(async () => {
@@ -74,33 +70,6 @@ onMounted(async () => {
 const visibleNames = computed(() => {
     return Object.values(names.value).filter((n) => n.matches(filter.value));
 });
-
-const form = useTemplateRef<InstanceType<typeof NameSubmitForm>>('form');
-const edit = (name: Name) => {
-    form.value?.edit(name);
-};
-
-const dialogue = useDialogue();
-const approve = async (name: Name) => {
-    await dialogue.postWithAlertOnError(`/api/names/approve/${name.id}`);
-    names.value = Object.fromEntries(
-        Object.entries(names.value).filter(([key]) => key !== name.base),
-    );
-    name.approved = true;
-    name.base = null;
-};
-const hide = async (name: Name) => {
-    await dialogue.postWithAlertOnError(`/api/names/hide/${name.id}`);
-    name.approved = false;
-};
-const remove = async (name: Name) => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
-
-    await dialogue.postWithAlertOnError(`/api/names/remove/${name.id}`);
-    names.value = Object.fromEntries(
-        Object.entries(names.value).filter(([key]) => key !== name.id),
-    );
-};
 
 // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
 const namesCountApproved = () => {

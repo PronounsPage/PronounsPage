@@ -15,7 +15,6 @@ const props = defineProps<{
 
 provide(collapseNounWordsInjectionKey, props.nounConvention === undefined);
 
-const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const filter = useFilterWithCategory();
 
@@ -28,7 +27,6 @@ watch(filter, () => {
         dictionarytable.value.focus();
     }
 });
-const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
 const nounsAsyncData = useAsyncData(
     () => props.nounConvention ? `nouns-${props.nounConvention.key}` : 'nouns',
@@ -56,36 +54,22 @@ const nounsAsyncData = useAsyncData(
     },
 );
 
-const loadNouns = async (): Promise<void> => {
-    if (nounsAsyncData.data.value === undefined) {
-        await nounsAsyncData.execute();
-    }
-};
-onMounted(async () => {
-    if (props.load) {
-        await loadNouns();
-    }
-});
-const reloadNouns = async (): Promise<void> => {
-    await nounsAsyncData.execute();
-    form.value?.focus(false);
-};
+const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
-const nouns = ref<Record<string, Noun>>({});
-
-watch(
-    () => nounsAsyncData.status,
-    () => {
-        nouns.value = nounsAsyncData.status.value === 'success'
-            ? nounsAsyncData.data.value!
-            : {};
-    },
-    { immediate: true, deep: true },
+const { loadEntries, reloadEntries, entries: nouns, edit, approve, hide, remove } = useDictionary<Noun>(
+    'nouns',
+    nounsAsyncData,
+    props.load,
+    form,
 );
 
 const visibleNouns = computed(() => {
     return Object.values(nouns.value).filter((n) => n.matches(filter.value));
 });
+
+defineExpose({ loadNouns: loadEntries });
+
+const nounsData = await loadNounsData();
 
 const moderationFilters = computed((): Filter['moderation'][] => {
     const categories: Filter['moderation'][] = ['unapproved'];
@@ -94,37 +78,6 @@ const moderationFilters = computed((): Filter['moderation'][] => {
     }
     return categories;
 });
-
-const dialogue = useDialogue();
-const edit = (noun: Noun): void => {
-    form.value?.edit(noun);
-};
-const approve = async (noun: Noun): Promise<void> => {
-    await dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);
-    if (noun.base) {
-        nouns.value = Object.fromEntries(
-            Object.entries(nouns.value).filter(([key]) => key !== noun.base),
-        );
-    }
-    noun.approved = true;
-    noun.base = null;
-};
-const hide = async (noun: Noun): Promise<void> => {
-    await dialogue.postWithAlertOnError(`/api/nouns/hide/${noun.id}`);
-    noun.approved = false;
-};
-const remove = async (noun: Noun): Promise<void> => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
-
-    await dialogue.postWithAlertOnError(`/api/nouns/remove/${noun.id}`);
-    nouns.value = Object.fromEntries(
-        Object.entries(nouns.value).filter(([key]) => key !== noun.id),
-    );
-};
-
-defineExpose({ loadNouns });
-
-const nounsData = await loadNounsData();
 </script>
 
 <template>
@@ -251,7 +204,7 @@ const nounsData = await loadNounsData();
         <template v-if="config.nouns.submit && showSubmitForm">
             <Separator icon="plus" />
 
-            <NounsSubmitForm ref="form" @submit="reloadNouns()" />
+            <NounsSubmitForm ref="form" @submit="reloadEntries()" />
         </template>
     </Loading>
 </template>
