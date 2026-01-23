@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import type { MutualAidNotice } from '#shared/mutualAid';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import type { MutualAidNotice } from "#shared/mutualAid";
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.mutualAid),
@@ -21,7 +21,7 @@ const SECTION_ICONS = {
     crowdfunding: 'piggy-bank',
     research: 'poll-people',
     bulletin: 'thumbtack',
-}
+};
 
 const fixtures: Record<string, MutualAidNotice[]> = {
     crowdfunding: [
@@ -36,7 +36,7 @@ const fixtures: Record<string, MutualAidNotice[]> = {
                 known: 22,
                 gave: 105,
                 suspicious: 1,
-            }
+            },
         },
     ],
     research: [
@@ -63,7 +63,7 @@ const fixtures: Record<string, MutualAidNotice[]> = {
                 filled: 8,
                 suspicious: 0,
             },
-        }
+        },
     ],
     bulletin: [
         {
@@ -76,10 +76,10 @@ const fixtures: Record<string, MutualAidNotice[]> = {
             reactions: {
                 like: 12,
                 suspicious: 0,
-            }
+            },
         },
     ],
-}
+};
 </script>
 
 <template>
@@ -96,17 +96,17 @@ const fixtures: Record<string, MutualAidNotice[]> = {
         </section>
 
         <section class="row">
-            <div v-for="(sectionIcon, section) in SECTION_ICONS" class="col-12 col-lg-4">
+            <div v-for="(sectionIcon, section) in SECTION_ICONS" :key="section" class="col-12 col-lg-4">
                 <h3>
                     <Icon :v="sectionIcon" />
-                    <T>mutualAid.{{ section}}.header</T>
+                    <T>mutualAid.{{ section }}.header</T>
                 </h3>
                 <p>
-                    <T>mutualAid.{{ section}}.description</T>
+                    <T>mutualAid.{{ section }}.description</T>
                 </p>
-                <MutualAidNotice v-for="notice in fixtures[section]" :notice="notice"/>
+                <MutualAidNotice v-for="notice in fixtures[section]" :key="notice" :notice="notice" />
                 <p class="text-center">
-                    <button class="btn btn-primary">
+                    <button type="button" class="btn btn-primary">
                         <Icon v="plus-circle" />
                         <T>mutualAid.add.action</T>
                     </button>
