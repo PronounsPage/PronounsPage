@@ -53,7 +53,7 @@ check:
         - end_section
 
         - start_section "Check linting rules"
-        - pnpm lint | grep -v "^\S*warn" || record_failure
+        - pnpm lint || record_failure
         - end_section
 
         - start_section "Check for fixable problems"
