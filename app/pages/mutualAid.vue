@@ -104,7 +104,7 @@ const fixtures: Record<string, MutualAidNotice[]> = {
                 <p>
                     <T>mutualAid.{{ section }}.description</T>
                 </p>
-                <MutualAidNotice v-for="notice in fixtures[section]" :key="notice" :notice="notice" />
+                <MutualAidNotice v-for="notice in fixtures[section]" :key="notice.id" :notice="notice" />
                 <p class="text-center">
                     <button type="button" class="btn btn-primary">
                         <Icon v="plus-circle" />
