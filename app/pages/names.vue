@@ -19,7 +19,7 @@ useSimpleHead({
 }, translator);
 const { handleHash, setHash } = useHash();
 
-const namesAsyncData = useAsyncData(async () => {
+const namesAsyncData = useAsyncData('names', async () => {
     const namesRaw = await $fetch('/api/names');
 
     return buildDict(function* () {
