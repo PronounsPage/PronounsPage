@@ -127,6 +127,7 @@ build:
             - 'package.json'
             - 'pnpm-lock.yaml'
             - 'run-wrapper.sh'
+            - 'sentry.scripts.config.ts'
         exclude:
             - 'locale/*/docs/*'
             - 'locale/*/img/*'

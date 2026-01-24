@@ -208,7 +208,13 @@ export default defineNuxtConfig({
                     '~~/*': ['../*'],
                 },
             },
-            include: ['../eslint.config.ts', '../vitest.config.ts', '../shared/types/*.d.ts', '../helpers/**/*'],
+            include: [
+                '../eslint.config.ts',
+                '../sentry.scripts.config.ts',
+                '../vitest.config.ts',
+                '../shared/types/*.d.ts',
+                '../helpers/**/*',
+            ],
         },
         sharedTsConfig: {
             compilerOptions,
