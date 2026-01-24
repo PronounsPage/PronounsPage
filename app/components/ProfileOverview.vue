@@ -5,7 +5,7 @@ import type { LocaleDescription } from '~~/locale/locales.ts';
 
 const props = defineProps<{
     username: string;
-    profile: Profile;
+    profile?: Profile | undefined;
     locale: LocaleDescription;
 }>();
 
