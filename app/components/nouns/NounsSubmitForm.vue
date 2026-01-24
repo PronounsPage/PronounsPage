@@ -132,7 +132,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                     <T>nouns.submit.regular.header</T>
                 </h5>
                 <div class="p-3 border border-top-0 mb-3">
-                    <NounsRegularWordsSubform v-model="form.classInstance" class="mb-2" />
+                    <NounsRegularWordsSubform v-model="form.classInstance" />
                 </div>
                 <h5 class="border mb-0 p-3 bg-light">
                     <Icon v="stream" />
