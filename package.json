@@ -10,7 +10,7 @@
         "prepare-dev": "nuxt prepare && pnpm run-file locale/generate.ts",
         "dev": "nuxt dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
-        "run-file": "JITI_ALIAS='{\"~~\":\"#root\"}' node --import=jiti/register --env-file=.env",
+        "run-file": "JITI_ALIAS='{\"~~\":\"#root\"}' node --import=jiti/register --import ./sentry.scripts.config.ts --env-file=.env",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
         "test": "vitest"
