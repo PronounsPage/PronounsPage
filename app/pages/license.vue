@@ -6,7 +6,7 @@ import parseMarkdown from '#shared/parseMarkdown.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
-const { data: license } = useAsyncData(async () => {
+const { data: license } = useAsyncData('license', async () => {
     const markdown = (await import('../../LICENSE.md')).default;
     return parseMarkdown(markdown, translator);
 });

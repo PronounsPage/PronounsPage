@@ -21,7 +21,7 @@ watch(filter, () => {
     }
 });
 
-const entriesAsyncData = useAsyncData(async () => {
+const entriesAsyncData = useAsyncData('inclusive', async () => {
     const entriesRaw = await $fetch('/api/inclusive');
 
     return buildDict(function* () {

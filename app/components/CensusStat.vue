@@ -17,7 +17,7 @@ const config = useConfig();
 
 const edition = config.census.enabled ? config.census.latestResults : undefined;
 
-const { data: percentage } = useAsyncData(async () => {
+const { data: percentage } = useAsyncData(`census-${edition}`, async () => {
     if (!edition) {
         return null;
     }
