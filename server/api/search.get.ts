@@ -25,6 +25,7 @@ import {
     loadPronounLibrary,
     loadTranslator,
 } from '~~/server/data.ts';
+import type { Database } from '~~/server/db.ts';
 import { getInclusiveEntries } from '~~/server/inclusive.ts';
 import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
 import { rootDir } from '~~/server/paths.ts';
@@ -35,7 +36,7 @@ import { getTermsEntries } from '~~/server/terms.ts';
 interface SearchKind {
     kind: SearchDocument['kind'];
     options?: Partial<Options<SearchDocument>>;
-    getDocuments(config: Config, runtimeConfig: RuntimeConfig): Promise<SearchDocument[]>;
+    getDocuments(config: Config, runtimeConfig: RuntimeConfig, db: Database): Promise<SearchDocument[]>;
     transformDocument?(transformed: SearchDocument, termsByField: Record<string, string[]>): void;
 }
 
@@ -54,8 +55,9 @@ const getSearchDocumentsAndIndex = defineCachedFunction(async (
     kind: SearchKind,
     config: Config,
     runtimeConfig: RuntimeConfig,
+    db: Database,
 ): Promise<{ documents: SearchDocument[]; index: MiniSearch<SearchDocument> | AsPlainObject }> => {
-    const documents = await kind.getDocuments(config, runtimeConfig);
+    const documents = await kind.getDocuments(config, runtimeConfig, db);
     const index = new MiniSearch<SearchDocument>({ ...kind.options, ...DEFAULT_OPTIONS });
     index.addAll(documents);
     return { documents, index };
@@ -69,8 +71,9 @@ const loadSearchDocumentsAndIndex = async (
     kind: SearchKind,
     config: Config,
     runtimeConfig: RuntimeConfig,
+    db: Database,
 ): Promise<LoadedSearchKind> => {
-    const { documents, index } = await getSearchDocumentsAndIndex(kind, config, runtimeConfig);
+    const { documents, index } = await getSearchDocumentsAndIndex(kind, config, runtimeConfig, db);
     if (!(index instanceof MiniSearch)) {
         return { kind, documents, index: MiniSearch.loadJS(index, { ...kind.options, ...DEFAULT_OPTIONS }) };
     }
@@ -81,8 +84,9 @@ const loadIndices = async (
     kinds: SearchKind[],
     config: Config,
     runtimeConfig: RuntimeConfig,
+    db: Database,
 ): Promise<Map<SearchDocument['kind'], LoadedSearchKind>> => {
-    const promises = kinds.map((kind) => loadSearchDocumentsAndIndex(kind, config, runtimeConfig));
+    const promises = kinds.map((kind) => loadSearchDocumentsAndIndex(kind, config, runtimeConfig, db));
     const indices = await Promise.all(promises);
     return new Map(indices.map((loadedKind) => [loadedKind.kind.kind, loadedKind]));
 };
@@ -605,7 +609,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'noun',
-        async getDocuments(config) {
+        async getDocuments(config, _runtimeConfig, db) {
             if (!config.nouns.enabled) {
                 return [];
             }
@@ -614,7 +618,6 @@ const kinds: SearchKind[] = [
 
             const base = encodeURIComponent(config.nouns.route);
 
-            const db = useDatabase();
             const nouns = (await getNounEntries(db, () => false, config.locale))
                 .map((nounRaw) => buildNoun(nounRaw, config, nounsData));
             return nouns.map((noun, id): SearchDocument => {
@@ -660,14 +663,13 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'source',
-        async getDocuments(config, runtimeConfig) {
+        async getDocuments(config, runtimeConfig, db) {
             if (!config.sources.enabled) {
                 return [];
             }
 
             const base = encodeURIComponent(config.sources.route);
 
-            const db = useDatabase();
             const sources = await getSourcesEntries(db, () => false, config.locale, undefined);
             return sources.map((source, id): SearchDocument => {
                 let title = '';
@@ -785,14 +787,13 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'term',
-        async getDocuments(config, runtimeConfig) {
+        async getDocuments(config, runtimeConfig, db) {
             if (!config.terminology.enabled) {
                 return [];
             }
 
             const base = encodeURIComponent(config.terminology.route);
 
-            const db = useDatabase();
             const terms = await getTermsEntries(db, () => false, config.locale);
             return terms.map((term, id): SearchDocument => {
                 const title = term.term.replaceAll('|', ', ');
@@ -824,7 +825,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'inclusive',
-        async getDocuments(config) {
+        async getDocuments(config, _runtimeConfig, db) {
             if (!config.inclusive.enabled) {
                 return [];
             }
@@ -832,7 +833,6 @@ const kinds: SearchKind[] = [
             const base = encodeURIComponent(config.inclusive.route);
             const translator = await loadTranslator(config.locale);
 
-            const db = useDatabase();
             const inclusiveEntries = await getInclusiveEntries(db, () => false, config.locale);
             return inclusiveEntries.map((inclusiveEntry, id): SearchDocument => {
                 const insteadOf = inclusiveEntry.insteadOf.split('|');
@@ -919,7 +919,7 @@ export default defineEventHandler(async (event) => {
     }
 
     const config = await loadConfig(getLocale(event));
-    const indices = await loadIndices(kinds, config, useRuntimeConfig(event));
+    const indices = await loadIndices(kinds, config, useRuntimeConfig(event), useDatabase(event));
     return searchIndices(indices, normalisedQuery)
         .slice(0, SEARCH_LIMIT)
         .map((result) => transformResult(indices, result));

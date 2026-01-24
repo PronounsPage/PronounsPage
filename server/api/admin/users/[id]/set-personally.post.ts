@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id');
     const body = await readBody(event);
 
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     await db.get(SQL`
         UPDATE users

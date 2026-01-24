@@ -58,7 +58,7 @@ export default defineEventHandler(async (event) => {
         .append(conditionsSql)
         .append(' GROUP BY u.id)');
 
-    const db = useDatabase();
+    const db = useDatabase(event);
     return {
         count: (await db.get<{ c: number }>(countSql))!.c,
         data: (await db.all<Pick<

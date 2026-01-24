@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
 
     const term = `%${getRouterParam(event, 'term')}%`;
-    const db = useDatabase();
+    const db = useDatabase(event);
     return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
         SELECT i.*, u.username AS author FROM inclusive i
         LEFT JOIN users u ON i.author_id = u.id

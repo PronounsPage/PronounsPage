@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, PermissionAreas.Code);
 
     const locale = getLocale(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     await db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.MERGED}
         WHERE locale = ${locale} AND status = ${TRANSLATION_STATUS.APPROVED}`);

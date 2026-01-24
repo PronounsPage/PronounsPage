@@ -35,7 +35,7 @@ export default defineEventHandler(async (event) => {
         });
     }
     const slug = getRouterParam(event, 'slug')!;
-    const db = useDatabase();
+    const db = useDatabase(event);
     await db.get(SQL`DELETE FROM blog_reactions
        WHERE locale = ${locale} AND slug = ${slug} AND user_id = ${user.id} AND emoji = ${emoji}`);
     if (body.reaction) {

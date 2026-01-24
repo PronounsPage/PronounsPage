@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, PermissionAreas.Panel);
 
-    const db = useDatabase();
+    const db = useDatabase(event);
     const stats = await fetchStats(db);
     if (stats === null) {
         throw createError({

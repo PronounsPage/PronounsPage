@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, [PermissionAreas.Translations, PermissionAreas.Code]);
 
     const locale = getLocale(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     const contributors = [];
     const translationCountByContributor = db.all<{ author_id: string; c: number }>(SQL`
         SELECT author_id, count(*) AS c FROM translations

@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
 
     const locale = getLocale(event);
     const body = await readBody(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     await db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.APPROVED} WHERE id = ${body.id}`);
 
     for (const { email } of await findAdmins(db, locale, PermissionAreas.Code)) {

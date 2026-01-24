@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
 
     const { isGranted } = await useAuthentication(event);
 
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     const term = getRouterParam(event, 'term')!;
     return (await getNounEntries(db, isGranted, locale))

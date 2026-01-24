@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const db = useDatabase();
+    const db = useDatabase(event);
     const id = getRouterParam(event, 'id');
     return (await db.all<AuthenticatorRow>(SQL`
         SELECT * FROM authenticators

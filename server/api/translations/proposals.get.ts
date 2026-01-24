@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, [PermissionAreas.Translations, PermissionAreas.Code]);
 
     const locale = getLocale(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     return (await db.all<{ id: string; tKey: string; tValue: string; author: string }>(SQL`
             SELECT t.id, t.tKey, t.tValue, u.username AS author, t.status
