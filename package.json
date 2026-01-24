@@ -25,9 +25,9 @@
         "@aws-sdk/client-s3": "^3.525.0",
         "@floating-ui/vue": "^1.1.9",
         "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
-        "@sentry/browser": "^7.109.0",
         "@sentry/cli": "^2.31.0",
-        "@sentry/node": "^7.109.0",
+        "@sentry/node": "^10.34.0",
+        "@sentry/nuxt": "^10.34.0",
         "abort-controller": "^3.0.0",
         "canvas": "^3.2.0",
         "clipboard": "^2.0.11",
@@ -37,6 +37,7 @@
         "he-date": "^1.2.2",
         "html2canvas": "^1.4.1",
         "ics": "^3.7.6",
+        "import-in-the-middle": "^2.0.4",
         "jiti": "^2.5.1",
         "jose": "^5.9.6",
         "js-base64": "^3.5.2",
@@ -70,9 +71,6 @@
         "@pinia/nuxt": "^0.11.3",
         "@playwright/test": "^1.57.1",
         "@rollup/plugin-yaml": "^4.1.2",
-        "@sentry/types": "^7.109.0",
-        "@sentry/vite-plugin": "^2.22.0",
-        "@sentry/vue": "^8.55.0",
         "@smithy/types": "^2.12.0",
         "@types/connect": "^3.4.38",
         "@types/express": "^4.17.21",
@@ -145,6 +143,9 @@
             "sqlite3",
             "unrs-resolver",
             "vue-demi"
-        ]
+        ],
+        "overrides": {
+            "@vercel/nft": "^0.27.4"
+        }
     }
 }
