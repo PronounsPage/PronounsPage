@@ -6,6 +6,6 @@ export default defineEventHandler(async (event) => {
     checkIsConfigEnabled(await loadConfig(locale), 'inclusive');
 
     const { isGranted } = await useAuthentication(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     return await getInclusiveEntries(db, isGranted, locale);
 });

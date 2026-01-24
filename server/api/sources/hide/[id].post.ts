@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, PermissionAreas.Sources);
 
     const id = getRouterParam(event, 'id');
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     await db.get(SQL`
         UPDATE sources

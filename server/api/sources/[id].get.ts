@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
 
     const id = getRouterParam(event, 'id');
-    const db = useDatabase();
+    const db = useDatabase(event);
     return await linkOtherVersions(db, isGranted, locale, await db.all(SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id

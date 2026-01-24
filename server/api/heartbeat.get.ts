@@ -1,10 +1,10 @@
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
     const { version } = useRuntimeConfig();
 
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     try {
         const { migrationsCount } = await db.get(

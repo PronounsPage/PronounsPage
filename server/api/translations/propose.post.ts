@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
 
     const locale = getLocale(event);
     const body = await readBody(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     for (const [tKey, tValue] of Object.entries(body.changes)) {
         // TODO single insert
         await db.get(SQL`INSERT INTO translations (id, locale, tKey, tValue, status, author_id)

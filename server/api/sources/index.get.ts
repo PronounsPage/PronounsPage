@@ -8,6 +8,6 @@ export default defineEventHandler(async (event) => {
     const pronounsFilter = getQuery(event).pronoun as string | undefined;
 
     const { isGranted } = await useAuthentication(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     return await getSourcesEntries(db, isGranted, locale, pronounsFilter);
 });

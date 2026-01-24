@@ -1,7 +1,7 @@
 import SQL from 'sql-template-strings';
 
-export default defineEventHandler(async (): Promise<Record<string, string>> => {
-    const db = useDatabase();
+export default defineEventHandler(async (event): Promise<Record<string, string>> => {
+    const db = useDatabase(event);
 
     const keys = await db.all<{ key: string }>(SQL`
         SELECT trim(key) AS key

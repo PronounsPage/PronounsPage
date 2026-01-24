@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
     const query = getQuery(event);
 
     const { isGranted } = await useAuthentication(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     const nouns = await getNounEntries(db, isGranted, locale);
     if (query.version !== '2') {
         const config = await loadConfig(locale);

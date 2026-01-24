@@ -62,6 +62,6 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     return await getAdminList(db, locale);
 });
