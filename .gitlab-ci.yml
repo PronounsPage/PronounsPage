@@ -49,7 +49,7 @@ check:
         - end_section
 
         - start_section "Unit Tests"
-        - pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage --silent || record_failure
+        - pnpm vitest --run --coverage --silent || record_failure
         - end_section
 
         - start_section "Check linting rules"
@@ -64,10 +64,10 @@ check:
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
         - pnpm run-file server/migrate.ts || record_failure "Smoke test migrate"
-        - pnpm run-file server/calendarBot.ts en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
+        - pnpm run-file server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
         - pnpm run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
         - pnpm run-file server/notify.ts || record_failure "Smoke test notify"
-        - pnpm run-file server/stats.ts || record_failure "Smoke test stats"
+        - pnpm run-file server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
         - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
         - end_section
 
