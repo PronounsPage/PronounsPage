@@ -22,7 +22,7 @@ watch(filter, () => {
     }
 });
 
-const entriesAsyncData = useAsyncData(async () => {
+const entriesAsyncData = useAsyncData('terms', async () => {
     const entriesRaw = await $fetch('/api/terms');
 
     return buildDict(function* () {

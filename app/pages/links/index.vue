@@ -15,7 +15,7 @@ useSimpleHead({
 }, translator);
 
 const blogShown = config.links.blog && !config.links.splitBlog;
-const { data: posts } = useAsyncData(async () => {
+const { data: posts } = useAsyncData('blog-posts', async () => {
     if (!blogShown) {
         return [];
     }

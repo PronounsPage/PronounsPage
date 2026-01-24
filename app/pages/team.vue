@@ -28,7 +28,7 @@ useSimpleHead({
 }, translator);
 const { convertName } = useSpellingStore();
 
-const teamAsyncData = useAsyncData(async () => {
+const teamAsyncData = useAsyncData('team', async () => {
     const membersByLocaleRaw = await $fetch('/api/admin/list');
     const membersByLocale: Partial<Record<LocaleCode | '', Admin[]>> = Object.fromEntries(Object.entries(membersByLocaleRaw)
         .filter(([_, members]) => {
