@@ -43,7 +43,7 @@ export default defineConfig({
                 '**/spa-loading-template.html',
                 '**/.DS_Store',
             ],
-            reporter: ['text-summary', 'lcov'],
+            reporter: ['text-summary', 'cobertura', 'lcov'],
             reportsDirectory: './coverage',
         },
     },
