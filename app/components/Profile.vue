@@ -2,7 +2,7 @@
 import { useNuxtApp } from 'nuxt/app';
 import { computed } from 'vue';
 
-import type { TermsEntryRaw } from '#shared/classes.ts';
+import type { TermsEntryBasics } from '#shared/classes.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { buildImageUrl } from '#shared/helpers.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
@@ -15,7 +15,7 @@ import { useSpellingStore } from '~/store/spelling.ts';
 const props = withDefaults(defineProps<{
     user: UserWithProfiles;
     profile: Partial<Profile>;
-    terms?: TermsEntryRaw[] | null;
+    terms?: TermsEntryBasics[] | null;
     isStatic?: boolean;
     expandLinks?: boolean;
 }>(), {

@@ -2,7 +2,7 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import type { TermsEntryRaw } from '#shared/classes.ts';
+import type { TermsEntryBasics } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { sleep, PermissionAreas } from '#shared/helpers.ts';
@@ -85,7 +85,7 @@ await userAsyncData;
 
 const user = userAsyncData.data;
 
-const terms = ref<TermsEntryRaw[]>([]);
+const terms = ref<TermsEntryBasics[]>([]);
 const cardMenuVisible = ref(false);
 const embedMenuVisible = ref(false);
 const icsMenuVisible = ref(false);
@@ -117,7 +117,7 @@ onMounted(async () => {
         if (isSafari()) {
             await sleep(500); // spread out less important requests, it seems to cause issues on safari
         }
-        terms.value = await $fetch('/api/terms');
+        terms.value = await $fetch('/api/terms/basics');
     }
     if (user.value && multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])) {
         authenticators.value = await $fetch(`/api/admin/authenticators/${user.value.id}`);

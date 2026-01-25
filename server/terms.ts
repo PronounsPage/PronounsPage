@@ -21,6 +21,13 @@ export interface TermRow {
     key: string | null;
 }
 
+export interface TermRowBasics {
+    id: string;
+    key: string | null;
+    term: string;
+    original: string | null;
+}
+
 export type TermRowWithAuthor = TermRow & { author: User['username'] };
 
 export const linkOtherVersions = async (
@@ -75,6 +82,27 @@ export const getTermsEntries = defineCachedFunction(async (
     name: 'terms',
     getKey: (db, isGranted, locale) => locale,
     shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Terms),
+    maxAge: 24 * 60 * 60,
+});
+
+export const getTermsEntriesBasics = defineCachedFunction(async (
+    db: Database,
+    locale: string,
+): Promise<TermRowBasics[]> => {
+    return sortClearedLinkedText(
+        await db.all<TermRowBasics>(
+            SQL`
+            SELECT id, key, term, original FROM terms
+            WHERE locale = ${locale}
+            AND approved = 1
+            AND deleted = 0
+        `,
+        ),
+        'term',
+    );
+}, {
+    name: 'terms-basics',
+    getKey: (db, locale) => locale,
     maxAge: 24 * 60 * 60,
 });
 

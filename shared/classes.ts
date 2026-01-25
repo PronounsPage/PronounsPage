@@ -1162,6 +1162,13 @@ export interface TermsEntryRaw {
     versions?: TermsEntryRaw[];
 }
 
+export interface TermsEntryBasics {
+    id: string;
+    term: string;
+    original: string | null;
+    key?: string | null;
+}
+
 export class TermsEntry implements Entry {
     id: string;
     term: string[];
