@@ -429,6 +429,10 @@ links:
             icon: 'book-open'
             url: 'https://genderdysphoria.fyi/'
             headline: 'genderdysphoria.fyi'
+        -
+            icon: 'tools'
+            url: 'https://simpleicons.org/?q=pronounspage'
+            headline: 'simpleicons – a brand icon library that includes our logo'
     academic: {}
     mediaGuests:
         -

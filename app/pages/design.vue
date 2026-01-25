@@ -118,6 +118,13 @@ const getPrimaryUri = (links: Record<string, string>) => {
                     Noto Color Emoji
                 </a>
             </li>
+            <li>
+                <a href="https://simpleicons.org/?q=pronounspage" target="_blank" rel="noopener">
+                    <Icon v="external-link-alt" class="small" />
+                    Simple Icons
+                </a>
+                – a brand icon library that includes our logo
+            </li>
         </ul>
 
         <h3>Colours</h3>
