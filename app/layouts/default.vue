@@ -3,7 +3,7 @@ import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
-import { ENABLED_ADS_PROVIDERS } from '#shared/ads';
+import { ENABLED_ADS_PROVIDERS } from '#shared/ads.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
@@ -122,7 +122,7 @@ const confirmAge = async (): Promise<void> => {
 
 const provider = useStorage<string | null>('ads-provider', null);
 
-if (provider.value === null || !(provider.value in ENABLED_ADS_PROVIDERS)) {
+if (provider.value === null || !Object.values(ENABLED_ADS_PROVIDERS).includes(provider.value)) {
     provider.value = 'publift';
 }
 
