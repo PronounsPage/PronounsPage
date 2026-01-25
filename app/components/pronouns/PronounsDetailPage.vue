@@ -172,7 +172,7 @@ const counterFast = () => {
         </ul>
     </section>
 
-    <CensusStat type="pronouns" :item="pronoun.name(glue)" colour="info" />
+    <CensusStat :types="['pronouns']" :items="[pronoun.name(glue)]" colour="info" />
 
     <section v-if="pronoun.history">
         <template v-for="(part, index) in pronoun.history.replace(/\\@/g, '###').split('@')" :key="index">

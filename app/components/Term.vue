@@ -100,14 +100,10 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
             </ul>
         </div>
 
-        <div v-for="t in censusKeys" :key="t">
-            <CensusStat
-                v-for="potentialType in ['labelsGender', 'labelsSexuality', 'labelsRomantic']"
-                :key="potentialType"
-                :type="potentialType"
-                :item="t"
-            />
-        </div>
+        <CensusStat
+            :types="['labelsGender', 'labelsSexuality', 'labelsRomantic']"
+            :items="[...censusKeys]"
+        />
 
         <div v-if="versions && term.versions.length" class="my-3 mx-2">
             <p>

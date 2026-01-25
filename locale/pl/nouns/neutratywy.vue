@@ -315,7 +315,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
         <div class="d-flex flex-column flex-md-row">
             <div>
                 <T>nouns.neuterNouns.info</T>
-                <CensusStat type="nouns" item="neutratywy" colour="info" />
+                <CensusStat :types="['nouns']" :items="['neutratywy']" colour="info" />
                 <Share :title="$t('nouns.neuterNouns.header')" />
             </div>
             <figure>
