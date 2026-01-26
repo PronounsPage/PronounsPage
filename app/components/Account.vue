@@ -128,7 +128,7 @@ onMounted(async () => {
     }
 
     const redirectTo = window.sessionStorage.getItem('after-login');
-    if (user.value && redirectTo) {
+    if (user && redirectTo) {
         window.sessionStorage.removeItem('after-login');
         await router.push(redirectTo);
     }

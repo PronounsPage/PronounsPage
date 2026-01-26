@@ -11,7 +11,7 @@ export default defineNitroPlugin((nitroApp) => {
         route: '',
         handler: eventHandler(async (event) => {
             if (!event.context.db) {
-                event.context.db = new LazyDatabase();
+                event.context.db = new LazyDatabase(true);
             }
             event.node.res.on('finish', async () => {
                 logBreadcrumb('db', 'main & audit db closing: h3 on finish');

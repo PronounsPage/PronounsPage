@@ -62,7 +62,7 @@ router.use(async function (req, res, next) {
         req.rawUser = authentication.rawUser;
         req.user = authentication.user;
         req.isGranted = authentication.isGranted;
-        req.db = new LazyDatabase();
+        req.db = new LazyDatabase(true);
         res.on('finish', async () => {
             logBreadcrumb('db', 'main & audit db closing: express on response finish');
             await req.db.close();

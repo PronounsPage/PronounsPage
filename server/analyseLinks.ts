@@ -4,6 +4,7 @@ import SQL from 'sql-template-strings';
 
 import { LazyDatabase } from './db.ts';
 import copyImage from './imageCopy.ts';
+import { printMemoryUsage } from './memory.ts';
 
 import { newDate, random } from '#shared/helpers.ts';
 import { LinkAnalyser } from '#shared/links.ts';
@@ -15,6 +16,7 @@ const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
     const analyser = new LinkAnalyser();
     const db = new LazyDatabase();
     while (true) {
+        printMemoryUsage();
         const chunk = await db.all<Pick<LinkRow, 'url'>>(
             SQL`SELECT url
             FROM links

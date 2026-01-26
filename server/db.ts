@@ -25,9 +25,11 @@ const dbConnection = (): Promise<sqlite.Database> => sqlite.open({
 
 export class LazyDatabase implements Database {
     db: Database | null;
+    isHttpServer: boolean;
 
-    constructor() {
+    constructor(isHttpServer = false) {
         this.db = null;
+        this.isHttpServer = isHttpServer;
     }
 
     async init(): Promise<void> {
@@ -50,7 +52,9 @@ export class LazyDatabase implements Database {
         await this.db.get('PRAGMA journal_mode = WAL;');
         await this.db.get('PRAGMA busy_timeout = 5000;');
         await this.db.get('PRAGMA synchronous = NORMAL;');
-        await this.db.get('PRAGMA cache_size = 1000000000;');
+        if (this.isHttpServer) {
+            await this.db.get('PRAGMA cache_size = -4000;');
+        }
         await this.db.get('PRAGMA foreign_keys = true;');
         await this.db.get('PRAGMA temp_store = memory;');
     }
