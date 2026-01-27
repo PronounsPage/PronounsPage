@@ -112,7 +112,7 @@
         "markdown-it-sub": "^2.0.0",
         "markdown-it-sup": "^2.0.0",
         "marked": "^0.7.0",
-        "nuxt": "^4.2.2",
+        "nuxt": "^4.3.0",
         "oxc-minify": "0.102.0",
         "oxc-parser": "0.102.0",
         "postcss-rtl": "^2.0.0",
