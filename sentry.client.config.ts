@@ -42,9 +42,9 @@ Sentry.init({
             'https://resources.infolinks.com',
             'https://js.ad-score.com',
             'https://tagan.adlightning.com',
+            'https://g2.gumgum.com/hbid/imp',
+            'https://fastlane.rubiconproject.com',
         ];
-
-        // TODO it should be handled by Sentry.thirdPartyErrorFilterIntegration, clean up or revert after testing
 
         // filter out exceptions originating from third party
         for (const exception of event.exception?.values || []) {
