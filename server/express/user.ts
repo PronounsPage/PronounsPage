@@ -157,11 +157,12 @@ export const findAuthenticatorsByUser = async (
     let query = SQL`
         SELECT * FROM authenticators
         WHERE userId = ${user.id}
-        AND (validUntil IS NULL OR validUntil > ${now()})
     `;
     if (type) {
         query = query.append(SQL`AND type = ${type}`);
     }
+    query = query.append(SQL`AND (validUntil IS NULL OR validUntil > ${now()})`);
+
     const authenticators = await db.all<AuthenticatorRow>(query);
 
     return authenticators.map((a) => ({
