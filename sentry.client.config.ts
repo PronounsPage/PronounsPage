@@ -45,6 +45,8 @@ Sentry.init({
             'https://tagan.adlightning.com',
             'https://g2.gumgum.com',
             'https://fastlane.rubiconproject.com',
+            'https://imasdk.googleapis.com',
+            'https://serve.simpli.padsquad.com',
         ];
 
         const originatingFromThirdParty = (uri: string | null | undefined) => {
