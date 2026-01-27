@@ -97,8 +97,9 @@ export class LazyDatabase implements Database {
         if (this.db !== null) {
             try {
                 logBreadcrumb('db', 'main db – closing');
-                await this.db.close();
+                const _conn = this.db;
                 this.db = null;
+                await _conn.close();
             } catch (error) {
                 Sentry.captureException(error);
             }

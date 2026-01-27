@@ -57,8 +57,9 @@ export const connect = async (): Promise<sqlite.Database> => {
 export const closeAuditLogConnection = async () => {
     if (connection) {
         logBreadcrumb('db', 'audit db – closing');
-        await connection.close();
+        const _conn = connection;
         connection = null;
+        await _conn.close();
     }
 };
 
