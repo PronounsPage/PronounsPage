@@ -3,12 +3,13 @@ import * as Sentry from '@sentry/nuxt';
 Sentry.init({
     dsn: useRuntimeConfig().public.sentry?.dsn,
     environment: useRuntimeConfig().public.env,
-    integrations: [
-        Sentry.thirdPartyErrorFilterIntegration({
-            filterKeys: ['pronounspageapp'],
-            behaviour: 'drop-error-if-contains-third-party-frames',
-        }),
-    ],
+    // disabled for now: i caught it blocking first-party errors
+    // integrations: [
+    //     Sentry.thirdPartyErrorFilterIntegration({
+    //         filterKeys: ['pronounspageapp'],
+    //         behaviour: 'drop-error-if-contains-third-party-frames',
+    //     }),
+    // ],
     tracesSampleRate: 0.1,
     attachStacktrace: true,
     tunnel: '/api/sentry/tunnel',
@@ -49,6 +50,13 @@ Sentry.init({
         const originatingFromThirdParty = (uri: string | null | undefined) => {
             return uri && denyUrls.some((denyUrl) => uri.includes(denyUrl));
         };
+
+        // skip if postWithAlertOnError encounters a known error message
+        for (const exception of event.exception?.values || []) {
+            if (exception.value?.includes('failed with error code')) {
+                return null;
+            }
+        }
 
         // filter out exceptions originating from third party
         for (const exception of event.exception?.values || []) {
