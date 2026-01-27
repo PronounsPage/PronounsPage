@@ -44,7 +44,7 @@ export class LazyDatabase implements Database {
             }
         }
 
-        logBreadcrumb('db', 'main db opening');
+        logBreadcrumb('db', 'main db – opening');
 
         this.db = await dbConnection();
 
@@ -71,28 +71,32 @@ export class LazyDatabase implements Database {
 
     async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
         await this.init();
+        logBreadcrumb('db', 'main db – get');
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
     }
 
     async each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
         await this.init();
+        logBreadcrumb('db', 'main db – each');
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.each(sql, callback));
     }
 
     async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
         await this.init();
+        logBreadcrumb('db', 'main db – all');
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));
     }
 
     async migrate(config?: MigrationParams): Promise<void> {
         await this.init();
+        logBreadcrumb('db', 'main db – migrate');
         return this.db!.migrate(config);
     }
 
     async close(): Promise<void> {
         if (this.db !== null) {
             try {
-                logBreadcrumb('db', 'main db closing');
+                logBreadcrumb('db', 'main db – closing');
                 await this.db.close();
                 this.db = null;
             } catch (error) {

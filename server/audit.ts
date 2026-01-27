@@ -21,7 +21,7 @@ interface Payload {
 let connection: sqlite.Database | null = null;
 export const connect = async (): Promise<sqlite.Database> => {
     if (!connection) {
-        logBreadcrumb('db', 'audit db opening');
+        logBreadcrumb('db', 'audit db – opening');
         connection = await sqlite.open({
             filename: `${rootDir}/audit.sqlite`,
             driver: sqlite3.Database,
@@ -56,7 +56,7 @@ export const connect = async (): Promise<sqlite.Database> => {
 
 export const closeAuditLogConnection = async () => {
     if (connection) {
-        logBreadcrumb('db', 'audit db closing');
+        logBreadcrumb('db', 'audit db – closing');
         await connection.close();
         connection = null;
     }
@@ -73,6 +73,8 @@ export const auditLog = async (
     const db = await connect();
 
     try {
+        logBreadcrumb('db', `audit db – insert: ${event}`);
+
         const compressedPayload = payload
             ? await gzip(Buffer.from(JSON.stringify(payload)) as Uint8Array)
             : null;
