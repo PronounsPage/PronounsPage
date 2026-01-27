@@ -113,8 +113,7 @@ export default (to: string = 'body') => {
                 await alert(errorMessage, 'danger');
                 throw new Error(error.data?.error
                     ? `POST to ${url} failed with error code: ${error.data?.error}`
-                    : `POST to ${url} failed with unknown error: ${JSON.stringify(error)}`
-                );
+                    : `POST to ${url} failed with unknown error: ${JSON.stringify(error)}`);
             });
     };
 
