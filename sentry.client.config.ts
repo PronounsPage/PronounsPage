@@ -42,26 +42,39 @@ Sentry.init({
             'https://resources.infolinks.com',
             'https://js.ad-score.com',
             'https://tagan.adlightning.com',
-            'https://g2.gumgum.com/hbid/imp',
+            'https://g2.gumgum.com',
             'https://fastlane.rubiconproject.com',
         ];
+
+        const originatingFromThirdParty = (uri: string | null | undefined) => {
+            return uri && denyUrls.some((denyUrl) => uri.includes(denyUrl));
+        };
 
         // filter out exceptions originating from third party
         for (const exception of event.exception?.values || []) {
             for (const frame of exception.stacktrace?.frames || []) {
-                const originatingFromThirdParty = denyUrls.some((denyUrl) => {
-                    return frame.abs_path?.startsWith(denyUrl) || frame.filename?.startsWith(denyUrl);
-                });
-                if (originatingFromThirdParty) {
+                if (originatingFromThirdParty(frame.abs_path) || originatingFromThirdParty(frame.filename)) {
                     return null;
                 }
             }
         }
 
-        // warnings without an exception that include a full URL (rather than just /api/…)
-        // are likely from third-party scripts
-        if (!event.exception && event.message?.includes('https://')) {
-            return null;
+        // filter out warnings originating from third party
+        if (!event.exception) {
+            if (originatingFromThirdParty(event.message)) {
+                return null;
+            }
+
+            // recognise N+1
+            const spanCounts: Record<string, number> = {};
+            for (const span of event.spans || []) {
+                if (span.description && originatingFromThirdParty(span.description)) {
+                    spanCounts[span.description] = (spanCounts[span.description] || 0) + 1;
+                }
+            }
+            if (Object.values(spanCounts).some((count) => count >= 5)) {
+                return null;
+            }
         }
 
         // do not send user information as Sentry somehow automatically detects username, email and user id
