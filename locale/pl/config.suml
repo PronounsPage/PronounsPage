@@ -4472,4 +4472,4 @@ api:
         terms_search: ['/api/terms/search/apłciow']
 
         profile_get: ['/api/profile/get/andrea?version=2']
-        user_socialLookup: ['/api/user/social-lookup/twitter/AvrisIT']
+        user_socialLookup: ['/api/user/social-lookup/twitter/neutratywy']
