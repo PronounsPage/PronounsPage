@@ -369,9 +369,9 @@ pronouns:
                 header: 'Name oder Initialen anstelle von Pronomen'
                 normative: true
                 examples:
-                    - ['Ich habe gestern mit ihm gesprochen', 'Ich habe gestern mit {/:Sky=Sky} gesprochen']
-                    - ['Sie ist sehr hübsch', '{/:Soph=Soph} ist sehr hübsch']
-                    - ['Ihre Abschlussfeier beginnt bald', '{/:K=K}s Abschlussfeier beginnt bald']
+                    - ['Ich habe gestern mit ihm gesprochen', 'Ich habe gestern mit {#link to=|/:Sky|}Sky{/link} gesprochen']
+                    - ['Sie ist sehr hübsch', '{#link to=|/:Soph|}Soph{/link} ist sehr hübsch']
+                    - ['Ihre Abschlussfeier beginnt bald', '{#link to=|/:K|}K{/link}s Abschlussfeier beginnt bald']
             -
                 header: 'Passive Formulierung'
                 normative: true

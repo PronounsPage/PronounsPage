@@ -42,7 +42,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             </p>
             <p v-if="config.pronouns.multiple.description" class="small my-1">
                 <Icon v="info-circle" />
-                <LinkedText :text="config.pronouns.multiple.description" />
+                <RenderMF2 :text="config.pronouns.multiple.description" />
             </p>
             <SimplePronounList v-if="examples" :pronouns="config.pronouns.multiple.examples" class="mb-3" />
             <PronounsMultipleGenerator />
@@ -70,7 +70,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             </p>
             <div v-if="config.pronouns.emoji.history" class="small my-1">
                 <Icon v="info-circle" />
-                <LinkedText :text="config.pronouns.emoji.history" />
+                <RenderMF2 :text="config.pronouns.emoji.history" />
             </div>
             <SimplePronounList v-if="examples" :pronouns="config.pronouns.emoji.examples" class="mb-3" />
             <PronounsEmojiGenerator />

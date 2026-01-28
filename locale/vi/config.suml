@@ -37,11 +37,11 @@ pronouns:
                 header: 'Dùng tên hoặc kí hiệu thay cho danh xưng'
                 normative: true
                 examples:
-                    - ['Hôm qua tôi đã nói chuyện với anh ấy', 'Hôm qua tôi đã nói chuyện với {/:Vanh=Vanh}']
-                    - ['Cô ấy đẹp ghê', '{/:Giang=Giang} đẹp ghê']
+                    - ['Hôm qua tôi đã nói chuyện với anh ấy', 'Hôm qua tôi đã nói chuyện với {#link to=|/:Vanh|}Vanh{/link}']
+                    - ['Cô ấy đẹp ghê', '{#link to=|/:Giang|}Giang{/link} đẹp ghê']
                     -
                         - 'Lễ tốt nghiệp của cậu ấy sắp bắt đầu'
-                        - 'Lễ tốt nghiệp của {/:A=A} sắp bắt đầu'
+                        - 'Lễ tốt nghiệp của {#link to=|/:A|}A{/link} sắp bắt đầu'
             -
                 header: 'Câu nói bị động'
                 normative: true

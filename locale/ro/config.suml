@@ -60,8 +60,8 @@ pronouns:
                 header: 'Folosește nume sau inițiale în loc de pronume'
                 normative: true
                 examples:
-                    - ['Am vorbit cu el ieri', 'Am vorbit cu {/:Felix=Felix} ieri']
-                    - ['Ea este foarte frumoasă', '{/:Vex=Vex} este foarte frumosix']
+                    - ['Am vorbit cu el ieri', 'Am vorbit cu {#link to=|/:Felix|}Felix{/link} ieri']
+                    - ['Ea este foarte frumoasă', '{#link to=|/:Vex|}Vex{/link} este foarte frumosix']
             -
                 header: 'Voce pasivă'
                 normative: true
@@ -91,7 +91,7 @@ pronouns:
                     - ['Da, i l-am cumpărat pentru ea. I-l voi da ei mâine.', 'Da, i-am cumpărat. I-l voi da mâine.']
     emoji:
         description: 'Pronume Emoji'
-        history: 'Pronumele {https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emoji} sunt destinate pentru comunicarea online și nu ar trebui pronunțate'
+        history: 'Pronumele {#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emoji{/link} sunt destinate pentru comunicarea online și nu ar trebui pronunțate'
         morphemes:
             pronoun_n: '#'
             pronoun_dg: 'lui #'

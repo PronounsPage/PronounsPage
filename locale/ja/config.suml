@@ -28,7 +28,7 @@ pronouns:
     null: false
     emoji:
         description: '絵文字代名詞'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=絵文字自己}の三人称代名詞は、オンラインでの使用を目的としていて、発音することを意図していません。'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}絵文字自己{/link}の三人称代名詞は、オンラインでの使用を目的としていて、発音することを意図していません。'
         morphemes:
             base_pronoun: '#'
         examples: ['💫', '💙']

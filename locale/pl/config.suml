@@ -86,7 +86,7 @@ pronouns:
                                 - 'pronoun_l'
         - >
             Skąd w polszczyźnie tyle różnych form zaimków? Zapraszamy do lektury artykułu:
-            {/jak-dzia%C5%82aj%C4%85-zaimki=Co warto wiedzieć o używaniu (i tworzeniu) zaimków?}
+            {#link to=|/jak-dzia%C5%82aj%C4%85-zaimki|}Co warto wiedzieć o używaniu (i tworzeniu) zaimków?{/link}
         -
             columnHeader:
                 -
@@ -150,7 +150,7 @@ pronouns:
         examples: ['on&ona', 'on&ono', 'ona&ono', 'on&onu', 'ona&onu', 'ono/jego&ono/jej']
     emoji:
         description: 'Emojiself'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} to formy stworzone dla komunikacji online, nie są wymawialne.'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojiself{/link} to formy stworzone dla komunikacji online, nie są wymawialne.'
         morphemes:
             pronoun_n: '#'
             pronoun_possessive: '#'
