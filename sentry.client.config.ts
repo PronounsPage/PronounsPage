@@ -47,6 +47,7 @@ Sentry.init({
             'https://fastlane.rubiconproject.com',
             'https://imasdk.googleapis.com',
             'https://serve.simpli.padsquad.com',
+            'https://spellknight.com',
         ];
 
         const originatingFromThirdParty = (uri: string | null | undefined) => {
