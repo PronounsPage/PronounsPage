@@ -1,0 +1,1137 @@
+translinguistics:
+    -
+        year: 1994
+        reference: >
+            Termińska, Kamilla. 1994. {#bold}Androgynia we współczesnej polszczyźnie.{/bold}
+            [w:] Janusz Anusiewicz i Kwiryna Handke (red.) {#italics}Język a kultura. Tom 9. Płeć w języku i kulturze.{/italics}
+            Wrocław: Wiedza o kulturze. 31-43.
+        abstract:
+            - >
+                Mit androgyne, jeden z wielkich zasadniczych, najbardziej rozpowszechnionych mitów świata, pełen jest
+                tęsknoty za pierwotną jednością, niezmąconym, harmonijnym porozumieniem dwu płci, nostalgicznej
+                refleksji nad sensem dwupłciowości. (…) Dla językoznawcy interesujące są dwa problemy: 1) androgynia
+                jako zjawisko zewnętrzne wobec języka i sposób mówienia o niej, oraz 2) androgynia jako zjawisko
+                tkwiące w języku, mówienie referencjalnym językiem {#italics}androgyne{/italics}.
+            - >
+                {#bold}Komentarz:{/bold} Autorka wspomina w tekście o osobach transpłciowych,
+                korzystając z medycznej kategorii {#italics}transseksualizmu{/italics}.
+        tags: ['badania dyskursu', 'transpłciowość']
+    -
+        year: 2010
+        reference: >
+            Dynarski, Wiktor. 2010. {https://kph.org.pl/publikacje/raport2010_podreczniki_akademickie.pdf=Tematyka
+            transpłciowości w wybranych publikacjach oraz jej usytuowanie we współczesnych dyskursach akademickich}.
+            [w:] Agata Loewe (red.) {#italics}Raport o homo-, biseksualności i transpłciowości w polskich podręcznikach akademickich.{/italics}
+            Warszawa: Kampania Przeciw Homofobii. 65-78.
+        abstract:
+            - >
+                Niniejszy tekst stanowi analizę zjawiska transpłciowości we współczesnych dyskursach medycznym i socjologicznym
+                (z dużym naciskiem na polskie realia), umożliwioną dzięki zebranemu materiałowi piśmiennemu podczas
+                trwania projektu „Monitoring podręczników akademickich”.
+        tags: ['badania dyskursu', 'transpłciowość']
+    -
+        year: 2011
+        reference: >
+            Dynarski, Wiktor. 2011. {https://www.academia.edu/3646878/Analiza_wybranych_bada%C5%84_nad_p%C5%82ciowo%C5%9Bci%C4%85_Piotra_W%C5%82asta_z_perspektywy_transgender_studies
+            =Analiza wybranych prac nad płciowością Piotra Własta z perspektywy transgender studies}. Praca magisterska. Uniwersytet Warszawski.
+        abstract:
+            - >
+                Celem pracy jest przedstawienie postaci Piotra Własta z perspektywy transgender studies, szczególnie zaś
+                zagadnień związanych z płciowością. Analiza wybranych badań historyczno-literackich (w tym Edwarda Bonieckiego,
+                Marii Janion oraz Izabeli Filipiak) odbywa się poprzez porównanie z dostępnymi transpłciowymi narracjami
+                (beletrystyka, autobiografia oraz akademizm), a także zastosowanie socjologiczno-behawioralnej koncepcji
+                „transpłciowych doświadczeń” autorstwa Richarda Ekinsa i Davida Kinga. Doświadczenia migracji, negacji oraz przewyższania stają się podstawami do opisania i skrytykowania dotychczasowych badań nad Piotrem Włastem, zaś celem wywodu jest przybliżyć transpłciową perspektywę oraz zmienić obecny sposób postrzegania osoby znanej jako „Maria Komornicka”.
+        tags: ['badania dyskursu', 'transpłciowość']
+    -
+        year: 2012
+        reference: >
+            Rzeczkowski, Marcin. 2012. {#bold}Poza rodzajami męskim i żeńskim – trzecie płcie a język polski.{/bold}
+            [w:] Mariusz Kraska, Anna Gumowska i Joanna Wróbel (red.) {#italics}Między nieobecnością a nadmiarem.
+            O niedopowiedzeniu i nienasyceniu we współczesnej kulturze.{/italics} Gdańsk: Wydawnictwo Uniwersytetu Gdańskiego. 203-212.
+        abstract:
+            - >
+                W powszechnej świadomości ludzka płeć jest w naturalny sposób dychotomiczna i jednorodna: uważa się,
+                że człowiek może być albo kobietą, albo mężczyzną. Jest to jednak poważne uproszczenie. (…)
+                Niektórzy, zdając sobie sprawę z faktu istnienie ludzi, których nie można w sposób jednoznaczny przypisać
+                do kategorii „kobieta” lub „mężczyzna”, mówią o istnieniu tak zwanej „trzeciej płci”.
+                Jednak, ze względu na ogromne zróżnicowanie ludzi nieprzynależących jednoznacznie do jednej z płci,
+                można by raczej mówić o „trzecich płciach” (sic!). (…) Trzecie płci nie mają swojego rodzaju gramatycznego,
+                wybierają zatem pomiędzy rodzajem męskim a żeńskim, decydują się na rodzaj nijaki
+                (rzadko, prawdopodobnie ze względu na to, że poza bez-płciowością jest on również bez-osobowy, odczłowieczony)
+                lub – unikając form wskazujących na płeć – konstruują własny język w sposób podobny do tego,
+                w jaki konstruują inne elementy składające się na nich płciowość.
+        tags: ['badania dyskursu', 'niestandardowe formy rodzajowe', 'niebinarność', 'transpłciowość']
+    -
+        year: 2014
+        reference: >
+            Urbańczyk, Anna, Ewa Okroy i Elżbieta Okroy. 2014. {#bold}Badanie potrzeb osób transpłciowych/​transgenderowych/​trzeciopłciowych
+            związanych z językiem używanym podczas warsztatów i innych sytuacji edukacyjnych.{/bold}
+            [w:] Anna M. Kłonkowska and Katarzyna Bojarska (red.) {#italics}Psychospołeczne, prawne i medyczne aspekty transpłciowości.{/italics}
+            Gdańsk: Wydawnictwo Uniwersytetu Gdańskiego. 105-126.
+        abstract:
+            - >
+                Artykuł prezentuje wyniki badania przeprowadzonego w okresie wrzesień-październik 2012 r.
+                Jest osadzony w kontekście praktyki trenerskiej. Prezentowane wyniki badań mogą być szczególnie
+                przydatne przy organizowaniu konferencji, szkoleń oraz innych wydarzeń o charakterze edukacyjnym.
+                Badanie zostało przeprowadzone w formie internetowej ankiety. Zakwalifikowano do niego 95 osób,
+                które jednocześnie są lub były transpłciowe oraz uczestniczyły lub zamierzały uczestniczyć w warsztatach
+                i innych sytuacjach edukacyjnych. Głównym celem badania było zebranie rekomendacji osób transpłciowych
+                dotyczących języka używanego podczas szkoleń. Temu praktycznemu wymiarowi badania podporządkowane
+                były trzy cele poznawcze: (1) zbadanie sposobu postrzegania języka wrażliwego genderowo przez osoby transpłciowe,
+                (2) zbadanie potrzeb językowych społeczności transpłciowej,
+                (3) sprawdzenie, czy sytuacje warsztatowe i stosowany podczas nich język mogą stwarzać możliwości emancypacyjne i empowermentowe dla osób transpłciowych.
+        tags: ['język równościowy', 'transpłciowość']
+    -
+        year: 2019
+        reference: >
+            Mikłaszewski, Michał Witold [jako: M. Derecka]. 2019.
+            {#link to=|https://www.ejournals.eu/SPL/2019/Issue-3/art/15100/|}Manifestations of Transphobia in Computer-mediated Communication. A Case Study of Language Discrimination in English and Polish Internet-mediated Discourse.{/link}
+            {#italics}Studies in Polish Linguistics.{/italics} 14.3: 101–123. DOI: 10.4467/23005920SPL.19.016.11081
+        abstract:
+            - >
+                This article aims to investigate the linguistic means of transphobic discrimination observed on the Internet.
+                The languages analysed are English and Polish, since they both offer their speakers direct and indirect ways
+                that discrimination manifests itself, yet Polish seems to enable a more noticeable means because of the presence
+                of grammatical gender in the language. The paper discusses twelve samples of Computer-Mediated Communication,
+                using the methodological tools offered by Critical Discourse Analysis and Queer Theory. Based on the analysis
+                of the samples, the article shows that even though transphobia lies mainly in lexical choices of the speaker,
+                it is not always direct, i.e. visible in insults and attacks on a trans person, but is oftentimes indirect,
+                i.e. visible in the incorrect use of personal pronouns in both English and Polish, or in the incorrect use of
+                grammatical gender in Polish. Moreover, while transphobia visible in language is not always intended by the speaker,
+                it can still be considered to be discriminatory.
+        tags: ['badania dyskursu', 'transfobia', 'transpłciowość']
+    -
+        year: 2020
+        reference: >
+            Misiek, Szymon. 2020. {#link to=|https://anglica-journal.com/resources/html/article/details?id=207730|}Misgendered in Translation?: Genderqueerness in Polish Translations of English-Language Television Series.{/link}
+            {#italics}Anglica. An International Journal of English Studies.{/italics} 29.2: 165-185. DOI: 10.7311/0860-5734.29.2.09
+        abstract:
+            - >
+                In recent years, the English-speaking world observed growing awareness of the gender non-binary/​genderqueer community.
+                Among other things, this involved the issue of inclusive language, e.g. the singular they pronoun
+                has been declared the word of the year by the American Dialect Society in 2015, and by Merriam-Webster in 2019.
+                There is also growing media representation of characters using singular they in popular culture.
+                This, however, poses a challenge to translators, as some languages – like Polish – are much more heavily
+                gendered and lack an obvious equivalent of singular they. This article analyses Polish translations of
+                three English-language television series featuring non-binary characters and discusses good practices
+                one can employ when dealing with similar translation challenges.
+        tags: ['niebinarność', 'niestandardowe formy rodzajowe', 'przekład']
+    -
+        year: 2021
+        reference: >
+            Daniec, Magdalena Maria. 2021. {#link to=|/docs/pl/Praca%20Magisterska%20Magdalena%20Daniec.pdf|}Czy w społeczeństwie dychotomicznym płciowo jest możliwość akceptacji niebinarności płciowej? Badanie świadomości responodentów w kwestii projektowania pytań o płeć.{/link}
+            Praca magisterska. Uniwersytet Gdański.
+        abstract:
+            - >
+                Przeprowadzone przeze mnie badania pokazały potencjalne początki przemian społecznych.
+                Badani, którzy bez pomocy, na przykład w formie przykładowej kategoryzacji, w większości byli w stanie
+                podzielić płeć w sposób niebinarny pokazują odchodzenie od dychotomicznego pojmowania płci.
+                Jest to strategia przekraczania binarności, pozwalająca na wprowadzenie trzeciej kategorii płciowej
+                lub w niektórych przypadkach rozdrobnienie kategorii płciowych.
+        tags: ['badania dyskursu', 'badania kwestionariuszowe', 'język równościowy', 'niebinarność', 'wywiady']
+
+    # nie mamy zgody na publikację treści , więc źródło nie jest zbyt przydatne
+    # -
+    #    year: 2021
+    #    reference: >
+    #        Dudas, Michał Jan. 2021. {#bold}Neutrativa im Polnischen. Theorie – Norm – Usus.{/bold} Praca magisterska. Uniwersytet Jana Gutenberga w Moguncji.
+    #    abstract:
+    #        - >
+    #            Äußerst positiv zu bewerten sind folgende Punkte. (a) Die Seite bietet eine optimale Auswahl an Informationen
+    #            und guten Übersichten, wodurch sie auch für Laien sprachlich zugänglich ist. (b) Die Autorys (sowie andere, die zum Projekt beitragen)
+    #            weisen m. E. ein erhöhtes Sprachbewusstsein auf (z. B. im Bereich der komplexen Morphonologie).
+    #            (c) Die Sprachexperimente basieren u. a auf den Leistungen der Übersetzer*innen und die Modifikationen versuchen gleichzeitig,
+    #            die poln. Flexion von der M–F-Binarität loszulösen, ohne das System zu sprengen.
+    #            (d) Formularfelder laden die User*innen zur Kooperation ein. (e) Schließlich verwenden die Autorys auf der Seite konsequent die nichtbinären Formen.
+    #    tags: ['neutratywy', 'niebinarność', 'niestandardowe formy rodzajowe']
+
+    -
+        year: 2021
+        reference: >
+            Misiek, Szymon. 2021. {#link to=|https://journals.umcs.pl/et/article/view/11729|}Niebinarność płciowa w języku polskim. Badanie pilotażowe.{/link}
+            {#italics}Etnolingwistyka. Problemy języka i kultury{/italics}. 33: 287-303. DOI: 10.17951/et.2021.33.287
+        abstract:
+            - >
+                Niniejszy artykuł ma na celu zarysowanie zjawiska niebinarności płciowej i doświadczeń językowych
+                osób niebinarnych posługujących się językiem polskim. W części pierwszej mowa o pjęciu niebinarności płciowej,
+                w drugiej - omawiane są jego językowe aspekty, w trzeciej - prezentowane wyniki przeprowadzonego
+                przez autora badania ankietowego wśród polskojęzycznych osób niebinarnych;
+                w części czwartej następuje podsuwmowanie rozważań i wskazanie możliwych kierunków dalszych badań.
+        tags: ['badania kwestionariuszowe', 'neutratywy', 'niebinarność']
+    -
+        year: 2021
+        reference: >
+            Majewska, Matylda. 2021. {#link to=|/docs/pl/Praca%20Licencjacka%20Matylda%20Majewska.pdf|} Oddziaływanie języka na poczucie tożsamości płciowej osób niebinarnych.{/link}
+            Praca licencjacka. Uniwersytet Gdański.
+        abstract:
+            - >
+                Niniejsza praca będzie się składać z trzech części. W pierwszej części, a mianowicie w dwóch pierwszych rozdziałach,
+                zostaną omówione zagadnienia teoretyczne nawiązujące do tematu; wyjaśnione kwestie niezbędne do zrozumienia
+                i zagłębienia się w pole rozważań. Przedstawione teorie ukazują korelacje używanego języka z poczuciem tożsamości człowieka.
+                Zostanie przedstawiona również charakterystyka upłciowionych form języka polskiego i w jaki sposób niektóre
+                z nich można zastąpić używając języka neutralnego. Następnie w części metodologicznej opisana zostanie problematyka
+                i cel badania, jak i podany będzie główny problem badawczy oraz szczegółowe pytania, kluczowe dla niniejszej pracy.
+                Przedstawione zostaną narzędzia i metody użyte do badania oraz sposób doboru próby i scenariusz badania,
+                na podstawie którego były przeprowadzane wywiady z osobami uczestniczącymi. W ostatnim rozdziale analitycznym,
+                przeprowadzona zostanie analiza wywiadów oraz ukazane są ogólne wnioski i przemyślenia na temat badania.
+                W analizie wyróżniono, takie kwestie jak: postrzeganie swojej tożsamości płciowej, przez osoby niebinarne,
+                na przestrzeni lat; sposób określania siebie i radzenie sobie z formami nakierunkowanymi na płeć;
+                doświadczenia podczas komunikacji z otoczeniem, w tym informowanie otoczenia o swoich preferowanych formach;
+                oddziaływanie form językowych na tożsamość płciową osób niebinarnych; upłciawianie, szufladkowanie
+                i wkładanie w role społeczne osób niebinarnych; język neutralny w piśmie i mowie.
+        tags: ['język a tożsamość', 'niebinarność', 'wywiady']
+    -
+        year: 2022
+        reference: >
+            Gębka-Wolak, Małgorzata, 2022. {#link to=|http://www.uwm.edu.pl/polonistyka/pracejezykoznawcze/pol/pliki/Prace_Jezykoznawcze_24_1_2022.pdf|}Językowe wykładniki niebinarności płciowej w polszczyźnie. Część 2: Innowacje a system i tendencje rozwojowe.{/link}
+            {#italics}Prace Językoznawcze.{/italics} 24.1.: 101-116. DOI: 10.31648/pj.7602
+        abstract:
+            - >
+                Artykuł stanowi drugą część rozważań dotyczących możliwości przekształcania polszczyzny w język
+                bardziej niż dotychczas neutralizujący opozycję płci, a zarazem dysponujący środkami do jej ujęcia niebinarnego.
+                Przedmiotem analizy są służące temu celowi innowacje językowe zebrane na stronie zaimki.pl.
+                Dokonano ich podziału według kryterium przynależności do podsystemu języka na słowotwórcze, fleksyjne i leksykalne.
+                Uwzględniając prywatywne opozycje binarności i neutralności, przedstawiono ponadto rozszerzoną strukturę semantycznej kategorii płci.
+                Zestawiono następnie wykładniki tradycyjnych wartości płci (męska, żeńska) i innowacyjnych (niebinarna, neutralna).
+                W artykule wskazano również czynniki ograniczające perspektywę wdrożenia omawianych innowacji do funkcjonującego systemu językowego.
+                Są to: wielość arbitralnie wprowadzanych środków językowych, ich wariantywność i fakultatywność, indywidualizacja wyborów językowych,
+                ograniczenie roli wewnątrzjęzykowych czynników rozwoju języka. Jednocześnie stawia się hipotezę, że pod wpływem
+                czynników społecznych polszczyzna będzie ewoluowała w stronę języka inkluzywnego. Bardzo ostrożnie można prognozować,
+                że w ogólnej odmianie polszczyzny będą się stabilizowały innowacje o charakterze systemowym, czyli takie,
+                które albo już są w systemie, choć mają inne funkcje bądź zakres użycia, albo powielają znany mechanizm.
+            - >
+                {#bold}Komentarz:{/bold} Część pierwsza, zob. Walkiewicz (2022). Publikacji towarzyszył {#link to=|https://portal.umk.pl/pl/article/u-progu-jezykowej-rewolucji|}wywiad{/link}
+                z autorkami. Z niektórymi tezami artykułu (który dotyczy treści naszego serwisu), polemizowałośmy we {#link to=|/blog/walkiewicz-g%C4%99bka-wolak|}wpisie na blogu{/link}.
+        tags: ['dukaizmy', 'neutratywy', 'niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2022
+        reference: >
+            Walkiewicz, Aleksandra. 2022. {#link to=|https://czasopisma.uwm.edu.pl/index.php/pj/article/download/7599/5925|}Językowe wykładniki niebinarności płciowej w polszczyźnie. Część 1.: Wprowadzenie do tematyki i próba systematyzacji.{/link}
+            {#italics}Prace Językoznawcze.{/italics} 24.1: 85-100. DOI: 10.31648/pj.7599
+        abstract:
+            - >
+                Artykuł stanowi pierwszą, wstępną część rozważań dotyczących językowych środków wyrażania niebinarności płciowej w polszczyźnie.
+                Analizy dokonano na podstawie informacji zawartych w portalu zaimki.pl. Badany materiał pozwolił stwierdzić istnienie trzech
+                – nie do końca spójnych – strategii związanych z językowymi wykładnikami niebinarności, obejmujących:
+                1. inkluzywność w ramach istniejącego podziału binarnego, 2. neutralizację językowych wykładników gramatycznej kategorii rodzaju,
+                3. eksponowanie płci spoza układu binarnego. Proponowane rozwiązania sklasyfikowano następnie ze względu na stopień ich zgodności
+                z systemem językowym. Dla każdej innowacji zarysowano także potencjalne problemy, związane z ich wprowadzeniem na stałe do polszczyzny.
+                Analiza jest osadzona w metodologii strukturalnej i skupia się na opisie poszczególnych propozycji.
+                Wizję holistyczną polszczyzny niebinarnej jako pewnej ogólnej koncepcji, jej założenia i konsekwencje pokazano
+                zaś w drugiej części tych rozważań, opublikowanej w osobnym tekście.
+            - >
+                {#bold}Komentarz:{/bold} Część druga, zob. Gębka-Wolak (2022). Publikacji towarzyszył {#link to=|https://portal.umk.pl/pl/article/u-progu-jezykowej-rewolucji|}wywiad{/link} z autorkami.
+                Z niektórymi tezami artykułu (który dotyczy treści naszego serwisu), polemizowałośmy we {#link to=|/blog/walkiewicz-g%C4%99bka-wolak|}wpisie na blogu{/link}.
+        tags: ['dukaizmy', 'neutratywy', 'niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2021
+        reference: >
+            Kujawa, Ewa. 2022. {#bold}„Postpłciowe deklinacje” – nowe formy gramatyczne w powieści Jacka Dukaja „Perfekcyjna Niedoskonałość”.{/bold}
+            [w:] Tomasz Korpysz i Anna Kozłowska (red.) {#italics}Język pisarzy: problemy gramatyki.{/italics} Warszawa: Wydawnictwo Naukowe Uniwersytetu Kardynała Stefana Wyszyńskiego. 175-190.
+        abstract:
+            - >
+                Artykuł ukazuje kreatywne użycie języka polskiego na przykładzie powieści Perfekcyjna niedoskonałość Jacka Dukaja,
+                w odniesieniu do statusu płciowego postaci i ich podejście do ciała. Akcja powieści rozgrywa się w dalekiej przyszłości,
+                a bohaterów nie ogranicza kategoria płci - choć czasem materializują się w ciałach, ich umysły żyją w przestrzeni wirtualnej.
+                Inni korzystają ponadto ze sztucznych substytutów ciał, co stwarza nowe sposoby mówienia o ciele i okazje
+                do opisywania takich sytuacji przez narratora. Najistotniejszą jednak językową innowacją jest utworzenie nowego rodzaju gramatycznego
+                dla post-płciowych postaci. Niniejszy artykuł śledzi nowe końcówki fleksyjne we wszystkich odmiennych przez rodzaj częściach mowy
+                - zaimkach, przymiotnikach, liczebnikach i czasownikach - oraz w posiadających rodzaj rzeczownikach.
+                Posługując się nazwami własnymi i generycznymi określeniami jako przykładami, autorka bada sposób w jaki Dukaj
+                konsekwentnie przeprowadza tę skomplikowaną rodzajową operację na języku polskim. Porównanie końcówek do tych
+                faktycznie występujących w języku polskim wskazuje na podobieństwa do paradygmatu męskiego, a czasem do żeńskiego i nijakiego.
+                Morfem -u wykorzystano jak charakterystyczny element tego nowego typu języka.
+        tags: ['dukaizmy', 'język literatury', 'niestandardowe formy rodzajowe']
+    -
+        year: 2004
+        reference: >
+            Pisarkowa, Krystyna. 2004. {#link to=|http://mbc.malopolska.pl/dlibra/docmetadata?id=34041&from=publication|}Czy paradygmat polskiego czasownika obejmuje trzy rodzaje?{/link}
+            {#italics}Język Polski.{/italics} 84.4: 291-293.
+        abstract:
+            - >
+                Kto obserwuje liczne zaskakujące, bo dziwne ewolucje współczesnych zachowań językowych,
+                czasem rzeczywiście dowodzące beztroski, nawet lekkomyślności, przydybie się na niepokoju,
+                czy lekkomyślność ta jest wykroczeniem poza granice „systemu” gramatycznego.
+                Pytania takie mogą dręczyć zwłaszcza Polaków obdarzonych i wyjątkowo rozległą wiedzą, i wyobraźnią językową,
+                a także wrażliwych na zjawiska zaskakujące, bo rzadkie, na struktury stosowane wyjątkowo,
+                bo odpowiadające wyjątkowym okolicznościom. Często rozstrzygnięcia, czy to formy poprawne, choć oryginalne,
+                szukają korespondenci u redakcji pism językoznawczych albo u Rady Języka Polskiego. Przedmiotem takiego
+                dialogu stało się niedawno nadesłane do Rady pytanie, czy czasownik polski dopuszcza użycie formy neutrum
+                dla 1. i 2. osoby liczby pojedynczej czasu przeszłego: {#italics}spałom{/italics}, {#italics}spałoś{/italics}, {#italics}wiedziałom{/italics}.
+        tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2005
+        reference: >
+            Kowalik, Krystyna. 2005. {#link to=|http://mbc.malopolska.pl/dlibra/docmetadata?id=34441&from=publication|}Glosa o statusie form typu {#italics}byłom{/italics}, {#italics}byłoś{/italics}.{/link}
+            {#italics}Język Polski.{/italics} 85.1: 66-68.
+        abstract:
+            - >
+                Rozważając status form czasu przeszłego 1 i 2 osoby lp. rodzaju nijakiego należy uwzględnić dwa punkty widzenia:
+                po pierwsze trzeba na te formy spojrzeć jako na fakty językowe, po drugie na sposób, w jaki się je traktuje w opisach.
+                Niewątpliwie dla większości czasowników nie ma formalnych przeszkód do tworzenia tych form.
+                Wynikają one z paradygmatyki polskich leksemów czasownikowych.
+        tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2019
+        reference: >
+            Adamczyk, Mateusz. 2019. {#link to=|https://yadda.icm.edu.pl/yadda/element/bwmeta1.element.ojs-doi-10_33896_PorJ_2019_10_7|}{#italics}Interseksualny{/italics} a {#italics}interpłciowy{/italics} – poza binarnością.{/link}
+            {#italics}Poradnik Językowy.{/italics} 10: 101-103. DOI: 10.33896/PorJ.2019.10.7
+        abstract:
+            - >
+                W języku nauki nie obowiązuje sztywny podział na dwie płcie, a ponadto – rozmaite jej odmiany wyróżnia się
+                nie tylko na podstawie odmienności w budowie organizmów,6 co ilustrują takie połączenia jak płeć psychologiczna,
+                płeć biologiczna czy płeć kulturowa. I to właśnie na gruncie naukowym wyrósł termin {#italics}interseks{/italics}
+                oraz jednostki należące do tej samej rodziny wyrazowej – {#italics}interseksualny{/italics} oraz {#italics}interseksualność{/italics}.
+                (…) Od pewnego czasu jednak – zarówno w tekstach z obszaru nauk społecznych, jak i w tekstach niespecjalistycznych – wyrazy
+                {#italics}interseks{/italics}, {#italics}interseksualizm{/italics} oraz {#italics}interseksualny{/italics} w odniesieniu do ludzi zastępowane
+                są szeregiem {#italics}interpłciowy{/italics}, {#italics}interpłciowość{/italics}.
+        tags: ['interpłciowość', 'leksyka']
+    -
+        year: 2014
+        reference: >
+            Dyszak, Andrzej S. 2014. {#bold}Nazwy nieheteroseksualnych kobiet we współczesnej polszczyźnie standardowej i potocznej.{/bold}
+            {#italics}Speculum Linguisticum.{/italics} 2: 46-60
+        abstract:
+            - >
+                Użyty w tytule niniejszego artykułu przymiotnik {#italics}nieheteroseksualny{/italics} (jako określenia rzeczownika {#italics}kobiety{/italics})
+                obejmuje swoim zakresem takie możliwe przejawy seksualności kobiet, jak homoseksualizm, biseksualizm, transseksualizm i transwestytyzm.
+                (…) Warto w tym miejscu wyjaśnić, że potencjalne formy różnorodzajowe rzeczownika {#italics}transseksualista{/italics},
+                które miałyby wskazywać na rodzaj naturalny (płeć) osoby transseksualnej, nazywałyby odpowiednio: biologicznego mężczyznę,
+                który czuje się kobietą/uznaje siebie za kobietę w męskim ciele (nieistotne są w tym wypadku męskie cechy fizyczne,
+                do których usunięcia osoba taka dąży; ważna jest żeńska psychika) – {#italics}transseksualistka{/italics}, biologiczną kobietę,
+                która czuje się mężczyzną/uznaje się za mężczyznę w kobiecym ciele (nieistotne są w tym wypadku żeńskie cechy fizyczne,
+                do usunięcia których osoba taka dąży; ważna jest męska psychika – {#italics}transseksualista{/italics}.
+            - >
+                {#bold}Komentarz:{/bold} Autor korzysta z wywodzących się z języka diagnostyki medycznej pojęć
+                {#italics}transseksualizm{/italics} i {#italics}transwestytyzm{/italics}, które rozpatruje jako elementy seksualności na równi z orientacją seksualną.
+                Pisze też o „biologicznych mężczyznach uważających się za kobiety”, które to określenie
+                – choć powszechne w czasach powstania tekstu – jest nieścisłe i może być uznane za transfobiczne
+                (zob. {#link to=|/terminologia#p%C5%82e%C4%87%20biologiczna|}wpis{/link} w naszym słowniku terminologii).
+        tags: ['leksyka', 'transpłciowość']
+    -
+        year: 2020
+        reference: >
+            Kujawska-Kot, Anna. 2020. {#link to=|https://czasopisma.ltn.lodz.pl/Przeglad-Socjologiczny/article/view/785|}Bohater transseksualny w objęciach binarnego kodu płci. O parajęzykowych i werbalnych formach komunikowania.{/link}
+            {#italics}Przegląd Socjologiczny{/italics} 69.1: 55–80. DOI: 10.26485/PS/2020/69.1/3
+        abstract:
+            - >
+                W artykule zostaje postawiona teza o wzmożonym pragnieniu posiadania przez bohaterów transseksualnych
+                właściwie upłciowionego głosu, który w  połączeniu ze światem werbalnym staje się wyrazem tożsamości płciowej.
+                Autorka, badając różne teksty kultury, rozpatruje genderową wokalną metamorfozę w trakcie procesu tranzycji,
+                zwraca przy tym uwagę na rolę hipotekstów. Odpowiada na pytania dotyczące motywacji transkobiet i trans-mężczyzn przy wyborze imienia.
+                Zajmuje się również językowym obrazem transbohaterów zgodnym z płcią psychiczną oraz sytuacją komunikacyjną.
+            - >
+                {#bold}Komentarz:{/bold} Autorka pisze o osobach transpłciowych przy pomocy medycznej kategorii {#italics}transseksualności{/italics}.
+                Wymienia też {#link to=|/terminologia#deadname|}deadname'y{/link} opisywanych postaci, w tym współcześnie żyjących osób.
+        tags: ['badania dyskursu', 'głos', 'transpłciowość']
+    -
+        year: 2022
+        reference: >
+            Misiek, Szymon. 2022. {#link to=|https://repozytorium.ur.edu.pl/items/1740ef1d-991e-4e7f-a788-49edf748f005|}Niestandardowe formy rodzajowe w wybranych polskich tekstach literackich.{/link}
+            [w:] Agnieszka Buk, Piotr Maziarz i Debora Onik-Maziarz (red.) {#italics}New Vistas in Language Studies – Young Scholars’ Perspective.{/italics} Rzeszów: Wydawnictwo Uniwersytetu Rzeszowskiego. 166-179.
+        abstract:
+            - >
+                Język jest niezwykle istotną kwestią dla całej społeczności osób transpłciowych -- to właśnie w tej sferze tożsamość płciowa
+                może zostać wyrażona i uznana (bądź nie) przez innych. W szczególnej sytuacji znajdują się osoby niebinarne,
+                które jako niebędące (w pełni i wyłacznie) kobietami ani mężczyznami, moga nie chcieć stosować tradycyjnych męskich lub żeńskich
+                form rodzajowych (co może stanowić wyzwanie w przypadku języków tak silnie upłciowionych jak polski).
+                Jak pokazują ostatnie badania, polskojęzyczne osoby niebinarne wykazują się dużą innowacyjnościa, sięgając po niestandardowe,
+                w tym neologiczne, formy. W niniejszym artykule omawiam przykłady takich form zaczerpnięte z polskich tekstów literackich.
+                Przyglądam się nie tylko ich morfologii, ale też kontekstowi użycia (tj. jakie postacie się nimi posługują i czy w tekście pojawia się dyskusja metajęzykowa).
+        tags: ['dukaizmy', 'język literatury', 'niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2023
+        reference: >
+            Misiek, Szymon. 2023. {#link to=|https://journals.umcs.pl/et/article/view/14646/pdf|}Czy potrzebna jest {#italics}trans lingwistyka{/italics}?{/link}
+            {#italics}Etnolingwistyka. Problemy języka i kultury.{/italics} 35: 205-219. DOI: 10.17951/et.2023.35.205
+        abstract:
+            - >
+                Artykuł stanowi propozycje wprowadzenia do polskiego językoznawstwa opisanego przez Zimmana (2020) paradygmatu trans lingwistyki
+                jako zbioru różnorodnych metodologicznie badan nad językowymi przejawami zjawiska transpłciowości prowadzonych z perspektywy osób transpłciowych.
+                Badania takie uwzględniają swoje społeczne konteksty (por. Bieńkowska 2014) i wpisują się w nurt „humanistyki zaangażowanej” (por. Kochanowski 2013).
+                Dalsza część tekstu jest próbą usystematyzowania i krytycznej analizy dotychczasowych polskich prac dotyczących omawianej tematyki i wyznaczenia możliwych kierunków przyszłych badań.
+        tags: ['niebinarność', 'przegląd badań', 'transpłciowość']
+    -
+        year: 2018
+        reference: >
+            Pieciul-Karmińska, Eliza. 2018. {#link to=|http://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.ojs-doi-10_17951_et_2018_30_113|}Nijakość w języku i neutralność w literaturze jako sygnał odmienności kulturowej?{/link}
+            {#italics}Etnolingwistyka. Problemy języka i kultury.{/italics} 30: 113-132. DOI: 10.17951/et.2018.30.113
+        abstract:
+            - >
+                W myśl koncepcji „językowego obrazu świata” struktura gramatyczna może podpowiadać określone treści, uwypuklać je i akcentować,
+                sprzyjając powstawaniu swoistego „świato-oglądu” (unikatowego i często nieprzetłumaczalnego).
+                Taka struktura jest rodzaj nijaki w języku niemieckim, gdyż jego częstsze użycie spowodowane jest brakiem końcówek
+                rodzajowych w formach czasownika, oraz faktem, iż wszystkie zdrobnienia (posiadające końcówkę „-chen”, „-lein”)
+                są z zasady rodzaju nijakiego (stąd chociażby zaskakująca dla polszczyzny gramatyczna nijakość „dziewczyny” w języku niemieckim).
+                Szczególnie istotny jest w tym kontekście zaimek „es”, który nie tylko zastępuje rzeczowniki w rodzaju nijakim,
+                lecz spełnia ponadto szereg istotnych funkcji gramatycznych. Nieprzypadkowo Siegmund Freud wybrał „das Es”
+                jako nazwę dla opisywanej przez siebie kategorii dziecięcości (tłumaczonej na język polski za angielskim przekładem mylnie jako „id”).
+                Produktywność i częstotliwość użycia rodzaju nijakiego pozostawia oczywiście ślad. W literaturze pięknej kategoria ta służy nie tylko
+                do wyrażania treści związanych z nijakością/dziecięcością, lecz werbalizuje również zjawiska związane z neutralnością/uniwersalnością,
+                co pokazuje na przykładach zaczerpniętych z baśni braci Grimm i Ernsta Theodora Amadeusa Hoffmana oraz współczesnej literatury dziecięcej (książek Paula Maara).
+                Następnie chciałabym zapytać, co dzieje się z kategoria nijakości w sytuacji przekładu na język polski
+                i czy jej redukcja wiąże się wyłącznie z faktem nieprzekładalności językowej i „terrorem polszczyzny”, czy może być także nieświadomym
+                (a może świadomym) odrzuceniem tej kategorii na rzecz dychotomizacji świata na żywioł męski i żeński.
+                Na przykładzie jednego zjawiska gramatycznego pokazuje, w jaki sposób elementy języka manifestują się w literaturze
+                i czy mogą stanowić barierę kulturowa w sytuacji przekładu na inny język.
+        tags: ['język literatury', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny']
+    -
+        year: 2009
+        reference: >
+            Żmigrodzka, Bożena. 2009. {#bold}Próba interpretacji ciągu elementów grafemicznych „byłom” w tekstach internetowych.{/bold}
+            [w:] Olga Wolińska i Mariola Szymczak-Rozlach (red.) {#italics}Języki zachodnio-słowiańskie w XXI wieku, t. 3, Współczesne języki słowiańskie.{/italics}
+            Katowice: Wydawnictwo Uniwersytetu Śląskiego. 282–295.
+        abstract:
+            - >
+                Artykuł poświęcony jest kwestii gramatycznej i semantycznej interpretacji ciągu grafemicznego {#italics}byłom{/italics},
+                z którym możemy spotkać się w polskim Internecie. Omawiane w artykule teksty odnaleziono przy pomocy wyszukiwarki
+                Google.pl i cechują się one raczej potocznym stylem wypowiedzi. Autorka proponuje kilka możliwości interpretacji ciągu:
+                (1) błędnie zapisany biernik lub narzędnik r. żeńskiego lp. BYŁY lub jednostki leksykalnej MOJA BYŁA – zamiast {#italics}byłą{/italics};
+                (2) różne formy cz. przeszłego czasownika BYĆ, zwłaszcza: a) 1. os. lp. r. męskiego/żeńskiego cz. przeszłego (zamiast {#italics}byłam{/italics});
+                b) 3. os. lp. r. nijakiego (zamiast {#italics}było{/italics}); c) faktyczne użycie 1. os. lp. r. nijakiego.
+                Forma opisana w 2c jest w polskiej koniugacji formą całkowicie regularną, aczkolwiek raczej rzadką w prawdziwych tekstach.
+                Część przykładów typu 2a i 2b można rozpatrywać jako element autokreacji twórcy tekstu, pozostałe – jako wynik pomyłki.
+        tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2016
+        reference: >
+            Żmigrodzka, Bożena. 2016. {#link to=|https://jezyk-polski.pl/index.php/jp/article/view/164/102|}Nowe zastosowania form czasownikowych 1. i 2. os. lp. rodzaju nijakiego czasu przeszłego we współczesnych tekstach.{/link}
+            {#italics}Język Polski.{/italics} 96.2: 51-72.
+        abstract:
+            - >
+                Artykuł omawia bardzo rzadko występujące formy pierwszej i drugiej osobę liczby pojedynczej rodzaju nijakiego
+                czasu przeszłego czasowników (np. byłom, byłoś), których użycie tradycyjnie ograniczało się do antropomorfizowanych przedmiotów,
+                których nazwy są rodzaju nijakiego. We współczesnych tekstach literackich oraz wypowiedziach internetowych
+                wspomniane formy występują w zwrotach do innych - nazywając nadawcę lub odbiorcę aktu komunikacji.
+                Nowe funkcje związane są z wyrażaniem nietypowości, nienormatywności, trudności w klasyfikacji wspomnianych osób -
+                w kontekście ich płci, ale także społecznych, ideologicznych lub osobistych cech. Mogą także sygnalizować tymczasowe zagubienie.
+                Bywają używane w odniesieniu do nienarodzonych dzieci, gdy ich płeć jest jeszcze nieznana lub sugerują „dziecięce usposobienie” osoby dorosłej.
+                Omawiane w artykule formy mogą też służyć jako element wielopoziomowej narracji.
+                W literaturze odnoszą się do postpłciowych lub pozbawionych płci postaci, a także postaci wirtualnych.
+        tags: ['dukaizmy', 'język literatury', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2005
+        reference: >
+            Żmigrodzcy, Bożena i Piotr. 2005. {#link to=|http://mbc.malopolska.pl/dlibra/docmetadata?id=34441&from=publication|}W sprawie form czasu przeszłego typu {#italics}byłom{/italics}, {#italics}byłoś{/italics} (na marginesie artykułu Krystyny Pisarkowej).{/link}
+            {#italics}Język Polski.{/italics} 85.1: 59-65.
+        abstract:
+            - >
+                W artykule pt. {#italics}Czy paradygmat polskiego czasownika obejmuje trzy rodzaje?{/italics} (JP LXXXIV, 2004, s. 291-3)
+                Krystyna Pisarkowa przedstawiła relację z dyskusji nad statusem form 1. i 2. os. lp. czasu przeszłego
+                {#italics}byłoś{/italics}, {#italics}byłom{/italics} (i podobnych), jaka odbyła się na forum Rady Języka Polskiego, oraz podała
+                przykłady takiego użycia, wydobyte z dwóch tekstów należących do szeroko pojmowanego stylu religijnego:
+                Biblii w przekładzie Jakuba Wujka i Tryptyku Jana Pawła II. W niniejszym tekście pragnęlibyśmy zaproponować
+                kilka uzupełnień – nie tylko ściśle materiałowych – do tej wypowiedzi.
+        tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2019
+        reference: >
+            Mikołajczak, Ilona. 2019. {#link to=|https://pressto.amu.edu.pl/index.php/pspsj/article/view/21753|}Neologizmy artystyczne jako przedmiot badań nad poprawnością językową (na materiale wybranych utworów Jacka Dukaja).{/link}
+            {#italics}Poznańskie Studia Polonistyczne. Seria Językoznawcza.{/italics} 26.2: 127-138. DOI: 10.14746/pspsj.2019.26.2.9
+        abstract:
+            - >
+                Celem artykułu było przedstawienie wniosków z badania artystycznych neologizmów pod względem poprawności językowej.
+                Tekst rozpoczyna się od przeglądu współczesnej literatury podmiotu, która stopniowo odchodzi od badania tekstów literackich pod względem
+                poprawności językowej pomimo długoletniej tradycji uwzględniania ich w badaniach. Następnie autorka przechodzi
+                do szczegółowego omówienia koncepcji poprawności językowej w rozumieniu Warszawskiej Szkoły Językoznawstwa
+                i analizuje prozę Jacka Dukaja pod względem poprawności językowej, jednocześnie argumentując za zasadnością tego typu analizy.
+                Analiza prowadzi do pytań o przydatność poszczególnych kryteriów poprawności i o to, co można uznać za błąd językowy w tekście literackicm.
+                Efektem rozważań autorki jest propozycja nowego systemu klasyfikacji kryteriów językowej poprawności, która może być przydatna w kodyfikacji języka.
+        tags: ['dukaizmy', 'język literatury', 'niestandardowe formy rodzajowe']
+    -
+        year: 2020
+        reference: >
+            Dębińska, Maria. 2020. {#link to=|https://www.academia.edu/45648461/Transp%C5%82ciowo%C5%9B%C4%87_w_Polsce_Wytwarzanie_kategorii|}Transpłciowość w Polsce. Wytwarzanie kategorii.{/link}
+            Warszawa: Wydawnictwo Instytutu Archeologii i Etnologii Polskiej Akademii Nauk.
+        abstract:
+            - >
+                Niniejsza książka sytuuje się w ramach antropologicznych badań nad płcią i seksualnością,
+                a jej przedmiotem jest historia konstruowania transpłciowości jako kategorii tożsamościowej
+                i politycznej w polskich dyskursach medycznych, prawniczych i aktywistycznych. Transpłciowość definiuję
+                jako spektrum nienormatywnych doświadczeń, form ekspresji płci oraz związanych z nimi praktyk mających
+                na celu osiągnięcie upragnionych form upłciowienia – płeć stanowi bowiem, w ramach przyjętej
+                tutaj perspektywy, rodzaj obwarowanej szeregiem norm i sankcji praktyki społecznej. (...)
+                Choć niniejsza książka sytuuje się w ramach antropologii społecznej, jej celem nie jest przedstawienie
+                etnograficznego opisu środowiska osób transpłciowych w Polsce. Zawiera raczej „etnografię kategorii” (Valentine 2007),
+                w której śledzę sposoby działania rozmaitych koncepcji związanych z płciową nienormatywnością.
+                Czytelniczka znajdzie tu więc informacje dotyczące rozwoju środowiska osób transpłciowych
+                w Polsce czy indywidualnych strategii budowania transpłciowych tożsamości, jednak kwestie te
+                nie są głównym przedmiotem analizy. Ta dotyczy przede wszystkim społecznych procesów wytwarzania
+                kategorii transpłciowości oraz ich historycznych uwarunkowań. Takie sformułowanie problemu badawczego
+                wynika z dwóch założeń: po pierwsze, że kategorie, którymi się posługujemy, są wytworem określonych
+                praktyk i relacji społecznych, a po drugie, że transpłciowość w związku z tym należy uznać za lokalną
+                zachodnią kategorię będącą pochodną splotu społecznych i politycznych uwarunkowań takich jak kolonializm
+                czy rozwój dwudziestowiecznej seksuologii i endokrynologii. A zatem żeby móc opisać jak transpłciowość
+                funkcjonuje w polskich dyskursach medycznych i aktywistycznych, trzeba najpierw zidentyfikować główne nici tego splotu.
+        tags: ['badania dyskursu', 'język mediów', 'transpłciowość']
+    -
+        year: 2017
+        reference: >
+            Janion, Ludmiła. 2017. {#link to=|https://depot.ceon.pl/handle/123456789/15066|}„To jest genetycznie zakodowane”: patologizacja i normalizacja transseksualizmu w polskich mediach w latach dziewięćdziesiątych.{/link}
+            [w:] Joanna Hańderek i Natalia Kućma (red.) {#italics}Wykluczenia.{/italics} Kraków: Osrodek Badawczy FactaFicta. 125–144.
+        abstract:
+            - >
+                W rozdziale Ludmiła Janion przygląda się powstałym w latach 1990-tych reportażom, artykułom i programom
+                telewizyjnym poświęconych transseksualności. Autorka wskazuje jak, dzięki zbieżnym interesom dziennikarzy,
+                seksuologów i osób pragnących korekty płci, wyłonił się spójny dyskurs nt. transseksualności.
+                Typowa transseksualna narracja biegnie od poczucia niezgodności płciowej w dzieciństwie i wykluczenia społecznego,
+                przez przełomowy moment, w którym osoba uświadamia sobie swój transseksualizm, po medyczną diagnozę
+                i długo oczekiwaną korektę płci, dzięki której można wreszcie stworzyć szczęśliwy związek.
+                Media ukazywały wyłącznie całkowicie udane procesy korekty płci. Niewystarczającą ilość uwagi
+                poświęcano doświadczeniom osób, które nie zakwalifikowały się do zabiegu, zrezygnowały z niego lub
+                nie były całkiem zadowolone z efektów. Transseksualizm przedstawiano jako rzadką somatyczną chorobę,
+                którą da się całkowicie wyleczyć przy pomocy operacji. Sugerowano, że ma podstawy genetyczne lub wynika z nieprawidłowej płci mózgu.
+                Ukazanie transseksualizmu jako wrodzonej fizycznej wady, na którą dotknięta nią osoba nie ma wpływu,
+                sprzyjało szerzeniu współczucia dla osób transseksualnych i uzyskaniu wsparcia niektórych przedstawicieli
+                Kościoła Katolickiego. Jednocześnie, odwracało uwagę od czynników, które ukształtowały społeczny odbiór transseksualności,
+                takich jak mizoginia, homofobia i transfobia. Przekaz medialny jedynie wzmacniał te dotyczące płci stereotypy.
+                Transseksualne kobiety ukazywano jako zseksualizowane obiekty, z kolei transseksualnych mężczyzn – jako macho.
+                Przekonujące odgrywanie płciowych ról legitymizowało korektę płci, a heteroseksualne małżeństwo – najlepiej kościelne
+                – było ostatecznym dowodem udanej tranzycji. Transseksualizm ukazywano ze współczuciem, nierzadko kosztem homoseksualności,
+                transwestytyzmu i feminizmu. Dominacja takiego obrazu transseksualizmu umożliwiła stosunkowo łatwy dostęp do darmowych operacji korekty płci,
+                lecz także powstrzymywała alternatywne sposoby wyrażania płciowej różnorodności, a także odpolityczniła transseksualizm.
+            - >
+                {#bold}Komentarz:{/bold} Autorka zaznacza, że posługuje się terminem {#italics}transseksualizm{/italics} dla uniknięcia anachronizmu,
+                ponieważ pojawiał się on w analizowanych przez nią tekstach medialnych. Zwraca uwagę, że może być patologizujący
+                i właściwsze do opisu zjawisk społecznych będzie określenie {#italics}transseksualność{/italics}
+                (por. {#italics}homoseksualizm{/italics} vs. {#italics}homoseksualność{/italics}), które funkcjonowało w badaniach społecznych przed upowszechnieniem terminu {#italics}transpłciowość{/italics}.
+        tags: ['badania dyskursu', 'język mediów', 'transpłciowość']
+    -
+        year: 2016
+        reference: >
+            Janion, Ludmiła. 2016. {#bold}Wstydliwa choroba, seksualne oszustwo, wypracowana normalność: odmienność płciowa w polskich filmach dokumentalnych.{/bold}
+            [w:] Anna Jawor, Anna Kurowicka (red.) {#italics}Polska transformacja seksualna.{/italics} Warszawa: Wydawnictwo Naukowe Scholar. 99–124.
+        abstract:
+            - >
+                Od momentu swojego powstania w połowie XIX wieku zachodnia seksuologia próbuje klasyfikować różne sposoby odchodzenia
+                od płciowo-seksualnej normy. Z początku przekraczanie społecznych zasad regulujących ekspresję płciową łączone było
+                przez seksuologów z homoseksualnością. W latach dwudziestych XX wieku powstało pojęcie transwestytyzmu,
+                odnoszące się do czerpania przyjemności z noszenia strojów i z zachowań nietypowych dla danej płci.
+                Natomiast w latach pięćdziesiątych seksuolodzy wyodrębnili z transwestytyzmu transseksualizm.
+                Za pomocą tej kategorii charakteryzowano osoby dążące do operacji, nazywanej wtedy „zmianą płci” – nowego zabiegu medycznego,
+                z którym eksperymentowano w Europie od lat trzydziestych XX stulecia. Z czasem transseksualizm stał się kulturowym
+                i medycznym wzorem płciowej odmienności, jej najbardziej radykalną, ale i paradygmatyczną formą.
+        tags: ['badania dyskursu', 'język mediów', 'transpłciowość']
+    -
+        year: 2019
+        reference: >
+            Adamczyk, Mateusz. 2019. {#bold}Płeć w polszczyźnie.{/bold} Warszawa: Wydział Polonistyki Uniwersytetu Warszawskiego.
+        abstract:
+            - >
+                Pierwsza część pracy (…) dotyczy etymologii leksemu {#italics}płeć{/italics} oraz zmian semantycznych,
+                jakie zaszły w jego obrębie w ciągu wieków. Analizie poddany został materiał leksykograficzny,
+                w skład którego wchodziły eksplikacje słownikowe oraz przywoływane przez ich autorów przykłady
+                użyć omawianego tu wyrazu w tekstach. (…)  Analiza ta stała się podstawą dalszych rozważań nad semantyką płci,
+                w szczególności zaś roli pierwiastków semantycznych etymologicznie pierwotnych we współczesnym
+                rozumieniu omawianego tu leksemu. Druga część pracy (…) jest częścią zasadniczą i została podzielona na dwa rozdziały.
+                Stanowi próbę opisu leksemu {#italics}płeć{/italics} we współczesnym języku polskim ze wskazaniem jego
+                funkcjonowania w obszarach odmiany polszczyzny potocznej oraz naukowej. Każdy rozdział
+                zawiera charakterystykę mechanizmów mających wpływ na kształt opisywanej odmiany języka.
+                Należy do nich przede wszystkim sposób konceptualizacji zjawisk, a co za tym idzie
+                – ich kategoryzacja, której specyfika (jak postaramy się wykazać) wpływa na różne rozumienie
+                omawianego tu leksemu w języku potocznym i naukowym. Ustalenia te pozwalają w późniejszym
+                opisie na komparatystyczną analizę wspomnianej konceptualizacji, a co za tym idzie –
+                pełniejsze zrozumienie relacji zależności obu odmian języka i funkcjonowanie na ich gruncie leksemu
+                {#italics}płeć{/italics}. Takie ujęcie prezentowanej w pracy tematyki daje możliwość zaobserwowania zjawiska
+                przenikania elementów specjalistycznych do języka ogólnego. Jego szczegółowa analiza na przykładzie
+                zmian w konceptualizacji fenomenu płci wypełnia trzecią (i zarazem ostatnią) część niniejszego
+                opracowania, dając jednocześnie asumpt do dalszych badań nad funkcjonowaniem słownictwa specjalistycznego
+                w polszczyźnie ogólnej na przykładzie pojęć innych niż płeć.
+            - >
+                {#bold}Komentarz:{/bold} Autor omawia także pojęcia związane z nienormatywnością płciową takie jak
+                {#italics}trzecia płeć{/italics}, {#italics}bezpłciowy{/italics}, a także pojęcie {#italics}nijakości{/italics} w kontekście rodzaju.
+        tags: ['badania dyskursu', 'leksyka']
+    -
+        year: 2023
+        reference: >
+            Krata, Natalia. 2023. {#link to=|/docs/pl/Praca%20licencjacka%20Natalia%20Krata.pdf|}Język wrażliwy na płeć a postrzeganie ogłoszeń o pracę. Czy inkluzywne formy mogą cokolwiek zmienić?{/link}
+            Praca licencjacka. Uniwersytet im. Adama Mickiewicza w Poznaniu. {#link to=|/docs/pl/Raport%20język%20inkluzywny%20Natalia%20Krata.pdf|}[raport]{/link}.
+        abstract:
+            - >
+                Język wrażliwy na płeć służy do tworzenia komunikatów wolnych od uprzedzeń i stereotypów
+                związanych z płcią, które mogłyby zostać odebrane za dyskryminujące. Nieustannie
+                przypisując obiekty do kategorii, ludzie tworzą reprezentacje poznawcze, do których potem
+                dopasowują określenia językowe. Niektóre z nich cechuje androcentryczna perspektywa,
+                asymetria językowa, a nawet seksizm. Mimo to, stosowanie form inkluzywnych nie zawsze
+                spotyka się dziś z entuzjazmem użytkowników języka polskiego. Dlatego w niniejszej pracy
+                podjęto próbę sprawdzenia, czy warto stosować język wrażliwy na płeć. Osoby badane zostały
+                losowo przydzielone do grup z ogłoszeniami o pracę, które zawierały formy inkluzywne lub
+                były ich pozbawione. Badani_e oceniali_ły ogłoszenia pod kątem zrozumienia treści, chęci
+                wzięcia udziału w procesie rekrutacyjnym oraz wizerunku pracodawcy_czyni. Wyniki
+                pokazały, że inkluzywne formy pomagają w zrozumieniu ogłoszeń o pracę, zwiększają chęć
+                aplikowania oraz polepszają ocenę wizerunku firmy, która prowadzi rekrutację. Dodatkowo
+                analiza wykazała, że wyniki nie zależą od płci osób badanych, natomiast pytania otwarte
+                dostarczyły informacji o wysokiej świadomości uczestników_czek badania w kwestii
+                inkluzywności. Sugeruje to nie tylko wyraźną rolę języka inkluzywnego na decyzje w procesie
+                rekrutacji, ale również zachodzące zmiany w postrzeganiu języka wrażliwego na płeć.
+        tags: ['język równościowy', 'niebinarność', 'wywiady']
+    -
+        year: 2023
+        reference: >
+            Antkowiak, Grzegorz. 2023. {#link to=|/docs/pl/Praca%20magisterska%20Grzegorz%20Antkowiak.pdf|}Publiczna sfera komunikacji: implementacja neutralnego płciowo języka polskiego.{/link}
+            Praca magisterska. Uniwersytet im. Adama Mickiewicza w Poznaniu.
+        abstract:
+            - >
+                Celem pracy było zbadanie, jak język neutralny płciowo mógłby funkcjonować w sferze publicznej języka.
+                W pierwszym rozdziale zostaje przedstawiona charakterystyka, historia i najnowszy stan badań dziedzin
+                {#italics}gender studies{/italics} oraz lingwistyki genderowej. Zbadane zostają zjawiska {#italics}gender mainstream{/italics}
+                oraz seksizmu językowego. Ostatnia część rozdziału została poświęcona opracowaniu obecnych wytycznych
+                względem języka neutralnego. Następny rozdział skupia się na rodzajowości języka polskiego poprzez
+                analizę poszczególnych części mowy i terminologii charakterystycznej dla rodzajów gramatycznych.
+                Zostaje również zbadany system grzeczności oraz jego rola w rodzajowości języka polskiego.
+                Ostatnia część pracy skupia się na wprowadzeniu własnego podziału form neutralnych na trzy
+                kategorie oraz na analizie oraz przekształceniu „Narodowego Spisu Powszechnego Ludności i Mieszkań 2021”
+                na język neutralny. Na podstawie badań zostały ustalone możliwości tworzenia oficjalnych tekstów
+                w polskim języku neutralnym, który może zostać wyrażony poprzez formy w pełni neutralne dla każdej
+                osoby lub przez włączanie do wypowiedzi kategorii rodzajowych zarezerwowanych dla osób niebinarnych.
+                Na końcu przedstawiono prognozy rozwoju języka neutralnego i sugestie jego implementacji w sferze publicznej.
+        tags: ['język równościowy', 'niebinarność', 'neutratywy', 'niestandardowe formy rodzajowe']
+    -
+        year: 2022
+        reference: >
+            Hansen, Karolina i Katarzyna Żółtak. 2022. {#link to=|https://link.springer.com/article/10.1007/s10508-021-02234-y|}Social Perception of Non-Binary Individuals.{/link}
+            {#italics}Archives of Sexual Behavior.{/italics} 51: 2027-2035. DOI: 10.1007/s10508-021-02234-y
+        abstract:
+            - >
+                People can express their identity in different ways, one of which is through language.
+                Non-binary individuals often speak in a gender-neutral way and use specific language forms.
+                Language use not only reveals their identity but also can shape how others perceive them.
+                The present study’s purpose was to analyze how non-binary people are perceived through the language they use.
+                The research was conducted in Polish, a language that is especially challenging for non-binary individuals
+                because it has many gender markers. To avoid using gendered forms, they often use a specific form of passive voice.
+                In an experiment, participants (N=130, 102 women, 28 men) read a gendered (feminine or masculine) text
+                and a gender-neutral text with passive voice. Most gave a masculine name to the person in the neutral text,
+                but addressed them in a gender-neutral way when asked to react to them in presented scenarios.
+                The gender-neutral text was evaluated as being less comprehensible than the gendered texts,
+                and the non-binary person was rated less competent and colder than a man or a woman and was less socially accepted.
+                Furthermore, the negative evaluation of non-binary people seemed to be attributable to unfamiliarity
+                with gender-neutral language and its lower comprehensibility. More research is needed to understand
+                these perceptions better and to be able to prevent their potential negative consequences.
+        tags: ['niebinarność', 'postrzeganie osób niebinarnych', 'niestandardowe formy rodzajowe']
+    -
+        year: 2024
+        reference: >
+            Puchała, Dominik i Karolina Hansen. 2024. {#link to=|https://psycnet.apa.org/doiLanding?doi=10.1037%2Fsgd0000709|}The role of language, appearance, and voice in the social perception of nonbinary individuals.{/link}
+            {#italics}Psychology of Sexual Orientation and Gender Diversity.{/italics} Advance online publication. DOI: 10.1037/sgd0000709
+        abstract:
+            - >
+                Nonbinary individuals express their identity through the use of altered or entirely new linguistic forms.
+                Along with appearance or voice, it can affect how they are perceived by others. Previous studies have either
+                omitted consideration of nonbinary populations entirely or examined elements such as the nonbinary language
+                in isolation from other characteristics that affect perception. The aim of the current study was to investigate
+                the perception of nonbinary people depending on the combination of their appearance, timbre of voice, and linguistic
+                forms they used. An online experiment (N = 242) was conducted using nonbinary past tense verbs in the Polish language.
+                Polish in its normative shape contains many gender markers. Results showed that masculine-sounding nonbinary people
+                were perceived more negatively and were less accepted than binary people. The effect did not occur for feminine-sounding
+                nonbinary people. Our research offers a more holistic understanding of how language discrimination intersects with
+                the external characteristics of nonbinary people. We suggest that support programs could be targeted first to those
+                who are most vulnerable to inferior treatment.
+        tags: ['niebinarność', 'postrzeganie osób niebinarnych', 'głos', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2022
+        reference: >
+            Jaworska, Justyna. 2022. {#link to=|https://www.academia.edu/81910906|}Rozszerzenie znaczenia leksemu {#italics}osoba{/italics} jako przykład nowego typu zmiany semantycznej.{/link}
+            [w:] Przemysław Megger, Monika Miłosz i Aleksandra Orzechowicz (red.) {#italics}Dialogi i monologi.{/italics} Warszawa: Wydział Polonistyki Uniwersytetu Warszawskiego. 71-82.
+        abstract:
+            - >
+                Celem niniejszej pracy jest próba odnotowania rozszerzenia znaczenia leksemu
+                {#italics}osoba{/italics} i zaistniałej w związku z nim językowej zmiany semantycznej, której typ
+                jest nowy na tle prezentowanych w literaturze przedmiotu.
+                W pierwszej części tekstu zostanie omówione pojęcie niebinarności, ponieważ
+                to zapotrzebowanie jej wyrażenia na płaszczyźnie werbalnej, stało się
+                pobudką do zajścia nowej zmiany semantycznej. Następnie zostanie zaprezentowane
+                porównanie leksemów {#italics}człowiek{/italics} i {#italics}osoba{/italics}, wśród których przedstawiciele
+                środowisk niebinarnych mogli wybierać w celu nazwania siebie, by w dalszej
+                kolejności przyjrzeć się temu, co zadziało się z leksemem {#italics}osoba{/italics}. I na koniec
+                zostaną przedstawione rozważania nad tym z jakim właściwie typem zmiany
+                znaczeniowej w obliczu neosemantyzacji leksemu {#italics}osoba{/italics} mamy do czynienia.
+                Jako ilustrację omawianych w tekście szczegółowych kwestii wykorzystano
+                wyszukane ręcznie, pochodzące z różnych źródeł przykłady zastosowania leksemu
+                {#italics}osoba{/italics} osadzone w kontekście wskazującym na nowopowstałe znaczenie.
+                Jednostki zaczerpnięte z sieci zostały opatrzone adresem internetowym i datą dostępu.
+        tags: ['niebinarność', 'osobatywy', 'niestandardowe formy rodzajowe']
+    -
+        year: 2022
+        reference: >
+            Chutnik, Syliwa. 2022. {#link to=|https://ajmp.uwr.edu.pl/wp-content/uploads/sites/39/2022/12/3_Chutnik.pdf|}Negocjacje językowe. Tożsamość, grupy mniejszościowe i literatura.{/link}
+            {#italics}Academic Journal of Modern Philology.{/italics} 17: 27-34. DOI: 10.34616/ajmp.2022.17.3
+        abstract:
+            - >
+                Artykuł przedstawia zmiany, które zaszły w języku opisującym grupy
+                mniejszościowe, szczególnie kobiety, osoby niebinarne i osoby czarnoskóre.
+                Omawia także wyzwania wiążące się z tłumaczeniem literatury dotyczącej
+                owych grup oraz tworzeniem takiej literatury w języku polskim. Opierając się
+                zarówno na oficjalnych źródłach, jak opinia Rady Języka Polskiego
+                przy Polskiej Akademii Nauk, jak i na tworzonych oddolnie przez grupy
+                mniejszościowe poradnikach językowych, artykuł omawia kwestie wymagające
+                poszukiwania i negocjowania odpowiedniego języka (nowych form gramatycznych,
+                zaimków, performatywności), ukazując sposoby na zminimalizowanie
+                nierówności językowych.
+            - >
+                {#bold}Komentarz:{/bold} Do tekstu wkradły się dwa drobne błędy.
+                {#link to=|https://zaimki.pl/dukatywy|}Autoru{/link} powieści graficznej {#italics}Gender Queer{/italics} nazywa się
+                Maia Kobabe (nie „Kobase”), z kolei była prezeska fundacji Trans-Fuzja
+                to Edyta Baker (nie „Becker”).
+        tags: ['język równościowy', 'język literatury', 'niestandardowe formy rodzajowe']
+    -
+        year: 2022
+        reference: >
+            Dybel, Paweł. 2022. {#link to=|https://journals.akademicka.pl/moap/article/view/4834|}Niejednoznaczność płciowa w wypowiedziach postaci w japońskich komiksach manga oraz w ich polskim przekładach.{/link}
+            {#italics}Między Oryginałem a Przekładem.{/italics} 28.4: 71-105. DOI: 10.12797/MOaP.28.2022.58.04
+        abstract:
+            - >
+                Celem niniejszego artykułu jest przedstawienie tego, w jaki sposób twórcy
+                tekstów popkultury japońskiej, jakimi są mangi, wykorzystują fakt, że
+                w języku japońskim nie istnieje gramatyczna kategoria rodzaju. Przedstawiono
+                w nim to, w jaki sposób płeć desygnatu bywa definiowana bądź sugerowa-
+                na w tekstach, jak również przeanalizowano materiał badawczy pochodzący
+                z japońskich mang oraz ich polskich przekładów, wskazując na zastosowane
+                w nich strategie.
+            - >
+                {#bold}Komentarz autora (ze wstępu):{/bold} Warto w tym miejscu zaznaczyć,
+                że tematem niniejszych rozważań nie jest to, w jaki sposób w języku japońskim
+                wyrażają się osoby niebinarne bądź transpłciowe, ani też to, jakie wnioski
+                mogą ztego wyciągnąć osoby tego typu posługujące się językiem polskim.
+                Jest to zagadnienie na osobny artykuł. Tutaj nacisk zostanie
+                położony na oddanie pewnych kwestii niejednoznacznych płciowo wprzekładzie
+                tekstów kultury, co może, lecz nie musi, stanowić punkt wyjścia do dalszych
+                rozważań, również takich dotyczących wspomnianych tematów.
+        tags: ['język literatury', 'przekład']
+    -
+        year: 2022
+        reference: >
+            Nowakowska, Maria Magdalena. 2022. {#link to=|https://czasopisma.uni.lodz.pl/kpc/article/view/13570/15384|}Uwagi o (nie)istniejących formach rodzajowych czasownika i ich miejscu w nauczaniu języka polskiego jako obcego.{/link}
+            {#italics}Acta Universitatis Lodziensis. Kształcenie Polonistyczne Cudzoziemców.{/italics} 29: 305-315. DOI: 10.18778/0860-6587.29.20
+        abstract:
+            - >
+                Artykuł poświęcony jest nijakim formom czasownika 1. i 2. osoby liczby
+                pojedynczej czasu przeszłego (a także przyszłego tzw. złożonego i trybu
+                warunkowego). Jego celem jest zbadanie, czy formy te są prezentowane
+                w podręcznikach do nauki języka polskiego jako obcego i gramatykach języka
+                polskiego (dla cudzoziemców). Okazuje się, że owe formy są w wydawnictwach
+                dla cudzoziemców pomijane, podobnie jak i w polskich gramatykach, a stanowisko
+                językoznawców wobec nich nie jest jednoznaczne. Autorka stoi na stanowisku wprowadzenia pełnej
+                prezentacji czasownikowych form rodzajowych w podręcznikach do nauki języka
+                polskiego jako obcego (a także w gramatykach), motywując ją przede wszystkim systemowością
+                wzorców koniugacyjnych czasu przeszłego (przyszłego złożonego i trybu
+                warunkowego) także pod względem rodzaju gramatycznego. Zwraca też uwagę
+                na coraz większe zainteresowanie formami rodzaju nijakiego osób z kręgu
+                {#italics}genderqueer{/italics} oraz możliwością ich użycia w stosunku do osób niebinarnych
+                i przez nie same.
+            - >
+                {#bold}Komentarz:{/bold} Przywołując przykłady treści z naszego serwisu, autorka określa
+                {#link to=|/neutratywy|}neutratywy{/link}, {#link to=|/dukatywy|}dukatywy{/link}, {#link to=|/iksatywy|}iksatywy{/link}
+                i {#link to=|/osobatywy|}osobatywy{/link} mianem „różn[ych] sposob[ów] tworzenia form rodzaju neutralnego”,
+                choć „rodzaj neutralny” to termin, który proponujemy zamiast „rodzaju nijakiego”,
+                a zatem, tylko neutratywy - jako osbowe rzeczowniki w rodzaju neutralnym - kwalifikują się
+                jako formy rodzaju neutralnego.
+        tags: ['język równościowy', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2022
+        reference: >
+            Kołodziejek, Ewa. 2022. {#link to=|https://wnus.usz.edu.pl/sj/pl/issue/1252/article/19934/|}Normatywne aspekty komunikacji inkluzywnej.{/link}
+            {#italics}Studia Językoznawcze.{/italics} 21: 23-34. DOI: 10.18276/sj.2022.21-02
+        abstract:
+            - >
+                Autorka artykułu pokazuje, z jakimi problemami musi zetknąć się uczestnik komunikacji
+                językowej, jeśli respektuje zasady inkluzywności i chce pozostać w zgodzie z normą językową.
+                Językowa inkluzywność dotyczy osób i grup społecznych dyskryminowanych ze względu na cechy,
+                na które nie mają one wpływu, m.in. płeć, rasę, kolor skóry, orientację seksualną,
+                przynależność do mniejszości narodowej, sprawność fizyczną, kondycję psychiczną.
+                Problemy normatywne związane z mówieniem i pisaniem o tych grupach są rozpatrywane
+                na różnych poziomach organizacji tekstu: semantyczno-pragmatycznej, leksykalnej,
+                fleksyjnej, składniowej.
+        tags: ['język równościowy', 'niestandardowe formy rodzajowe']
+    -
+        year: 2015
+        reference: >
+            Dzięgiel, Ewa. 2015. {#link to=|http://www.uwm.edu.pl/polonistyka/pracejezykoznawcze/eng/pliki/Prace-J-17-4-2015.pdf|}Rodzaj gramatyczny a płeć: przykład neutrum ekspresywnego w odniesieniu do osób i zwierząt w jednej z polskich gwar na Ukrainie.{/link}
+            {#italics}Prace Językoznawcze.{/italics} 17.4: 13-23.
+        abstract:
+            - >
+                Artykuł omawia zjawisko ekspresywnego użycia form rodzaju nijakiego
+                w odniesieniu do osób i zwierząt na podstawie materiału pochodzącego
+                z dialektów języka polskiego i polszczyzny potocznej.
+        tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2022
+        reference: >
+            Oleksy, Karol. 2022. {#link to=|/docs/pl/Karol-Oleksy-licencjat.pdf|}Uciec przed binarnością. Wykładniki niebinarności płciowej w języku polskim i czeskim.{/link}
+            Praca licencjacka. Uniwersytet Jagielloński.
+        abstract:
+            - >
+                Tematem niniejszej pracy jest porównanie wykładników niebinarności płciowej w polszczyźnie
+                i czeszczyźnie. W ramach pracy przeprowadzono ankietę wśród 87 polsko- i 127 czeskojęzycznych
+                osób niebinarnych, które zapytano o używane przez nie formy wyrazów. Zgromadzony materiał
+                z obydwu języków ukazał formy wyrazów, którymi osoby niebinarne płciowo określają siebie
+                oraz które preferują przy zwracaniu się do nich przez osoby trzecie. Z analizy odpowiedzi
+                wynika, że polszczyzna i czeszczyzna osób niebinarnych jest różnorodna i niejednolita.
+                Najważniejszą różnicą między oboma systemami jest częstsze używanie rodzaju nijakiego
+                i neozaimków przez osoby polskojęzyczne w porównaniu z osobami czeskojęzycznymi. W ankiecie
+                umieszczono także pytania o poglądy na temat relacji języka z niebinarnością płciową.
+                Z odpowiedzi na te pytania wynika, że choć osoby niebinarne postrzegają język jako istotny
+                dla odbierania ich samych w społeczeństwie, to ani język czeski ani język polski
+                nie zapewniają odpowiednich środków, aby mogły wyrażać się w zgodzie z ich tożsamością płciową.
+        tags: ['badania kwestionariuszowe', 'dukaizmy', 'niebinarność', 'niestandardowe formy rodzajowe', 'osobatywy', 'polski a inne języki', 'rodzaj neutralny']
+    -
+        year: 2024
+        reference: >
+            Kantyka, Agnieszka. 2024. {#link to=|/docs/pl/Polish translations of non-binary genders in fantasy - Agnieszka Kantyka.pdf|}Polish translations of non-binary genders in fantasy as seen in {#italics}Nimona{/italics}, {#italics}She-Ra and the Princesses of Power{/italics}, {#italics}The Owl House{/italics}, {#italics}The Sandman{/italics}, {#italics}Hades{/italics} and {#italics}Hades II{/italics}.{/link}
+            Praca magisterska. Uniwersytet Jagielloński.
+        abstract:
+            - >
+                This thesis analyses the Polish translations of Anglophone fantasy media containing characters
+                whose gender identity can be labelled as non-binary. It contains a description of the forms of
+                Polish which might constitute a solution to the translatorial problem of rendering a character’s
+                non-binary gender identity linguistically. Those forms are divided into three categories:
+                highlighting a gender identity beyond the binary, obstructing a gender identity and creating
+                a binary gender identity. The analysis of the solutions employed in translation focuses on
+                such characters as Nimona in N.D. Stevenson’s graphic novel {#italics}Nimona{/italics} and the film adaptation of
+                said comic book, Double Trouble in N.D. Stevenson’s animated show {#italics}She-Ra and the Princesses
+                of Power{/italics}, Raine Whispers in Dana Terrace’s cartoon {#italics}The Owl House{/italics}, Lucifer Morningstar and
+                Desire in both Neil Gaiman’s graphic novel {#italics}The Sandman{/italics} and its TV adaptation, as well as
+                Chaos in the video game {#italics}Hades{/italics} and its sequel, {#italics}Hades II{/italics}. In most cases the characters were
+                (mis)translated using a binary gender and thus their non-binary identity was erased, an
+                error which could be corrected via one of the methods suggested in the thesis.
+                The (mis)translations have an effect on both the worlds depicted in the pieces of media
+                discussed, especially on the relations between the characters, as well as on the real world.
+                The real world consequences include linguistic impoverishment of the target language, since
+                the novel non-binary forms are not employed and instead replaced with more conservative
+                solutions to the translatorial problem. Those (mis)translation also negatively impact
+                the real-life non-binary individuals and their visibility and can be seen as forms
+                of transphobia.
+        tags: ['język literatury', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny']
+    -
+        year: 2024
+        reference: >
+            Wiatrowska, Antonina. 2024. {#link to=|/docs/pl/Praca Licencjaka Antonina Wiatrowska.pdf|}Non-Binary Language Forms in the Polish and German Translations of Bernardine Evaristo’s British Novel {#italics}Girl, Woman, Other{/italics}.{/link}
+            Praca licencjacka. Uniwersytet Warszawski.
+        abstract:
+            - >
+                The thesis discusses the topic of forms concerning non-binary persons in English, Polish
+                and German. The subject of the study is Bernardine Evaristo's British novel {#italics}Girl, Woman, Other{/italics}
+                and its translations into Polish by Aga Zano and into German by Tanja Handels. After an
+                introduction to the theory of literary translation and a presentation of the translation strategies
+                most relevant to the study, inclusive forms are defined and described, as well as their history of
+                occurrence for each of the discussed languages. Such forms are most widely used in English,
+                the most common of which is the non-binary pronoun {#italics}they{/italics}, noted in several dictionaries. Polish
+                inclusive forms have been developed by the collectivity Zaimki.pl, which proposes several
+                gender-neutral solutions for pronouns as well as nouns, verbs, and adjectives. In German, the
+                most common gender-neutral element is the so-called “gender gap”, i.e. the use of typographic
+                marks between the noun stem and its feminine ending. The analytical part of the thesis includes
+                the analysis of the subsection of Evaristo's novel devoted to a nonbinary character
+                Megan/Morgan and of the two translations, focusing on the parts of speech that are gendered in
+                the respective languages. It also shows the inclusive solutions that the translators have chosen.
+                They reflected the most commonly used forms by the Polish- and German-speaking queer
+                communities, paying attention to both their needs and the nature of these languages’ grammar.
+                The two language versions differ in their choice of certain translation strategies, which stems
+                from the language structures of Polish and German.
+        tags: ['język literatury', 'neutratywy', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny']
+    -
+        year: 2024
+        reference: >
+            Nowak-Michalska, Joanna. 2024. {#link to=|https://journals.akademicka.pl/moap/article/view/5975|}Język niebinarny jako wyzwanie translatorskie na przykładzie tłumaczenia powieści Bernardine Evaristo pt. {#italics}Girl, Woman, Other.{/italics}{/link} {#italics}Między Oryginałem a Przekładem.{/italics} 3.65: 27-45. DOI: 10.12797/MOaP.30.2024.65.02
+        abstract:
+            - >
+                Jednym z większych wyzwań dla tłumaczy języka polskiego w ostatnich latach jest oddanie
+                w języku polskim niebinarności. Obecnie w języku polskim stosuje się różnorodne strategie
+                w celu neutralizacji binarnej opozycji płci wykorzystujące środki wpisujące się w istniejący
+                system językowy lub całkowicie innowacyjne. Część z nich zakłada tworzenie komunikatów,
+                w których informacja o płci w ogóle się nie pojawia (np. osobatywy – {#italics}osoba studiująca{/italics},
+                używanie form bezosobowych), inne wprowadzają do języka specjalne formy dla osób niebinarnych
+                (np. neutralne rzeczowniki – neutratywy). Celem niniejszego artykułu jest analiza rozwiązań,
+                jakie w zakresie języka niebinarnego zastosowała Aga Zano w swoim przekładzie powieści
+                Bernardine Evaristo pt. {#italics}Girl, Woman, Other{/italics}. Przeprowadzone badanie wykazało, że tłumaczka
+                stosuje różnorodne językowe wykładniki niebinarności, co, zgodnie z założonym przez nią celem,
+                jest bliskie językowej rzeczywistości naszych czasów. W przypadku zaimków i czasowników
+                odnoszących się do niebinarnej postaci Morgan tłumaczka stosuje rodzaj neutralny, którego
+                używa także w przypadku określających ją rzeczowników, tworząc innowacyjne neutratywy.
+            - >
+                W 2025 roku autorka opublikowała także artykuł poświęcony hiszpańskiemu przekładowi powieści,
+                który można znaleźć pod {#link to=|https://czasopisma.uwr.edu.pl/eh/article/view/17928/16626|}tym linkiem{/link}
+                oraz w dziale {#link to=|https://zaimki.pl/nauka|}Nauka{/link}.
+        tags: ['język literatury', 'neutratywy', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny']
+    -
+        year: 2023
+        reference: >
+            Lewaszkiewicz, Tadeusz. 2023. {#link to=|https://journals.pan.pl/dlibra/publication/147259/edition/129558/content|}Formy czasu przeszłego rodzaju nijakiego w 1. i 2. osobie liczby pojedynczej typu {#italics}widziałom{/italics}, {#italics}widziałoś{/italics} w językach słowiańskich.{/link} {#italics}Rocznik Slawistyczny.{/italics} 72: 117-143. DOI: 10.24425/rslaw.2023.147259
+        abstract:
+            - >
+                Formy czasu przeszłego rodzaju nijakiego w 1. i 2. osobie liczby pojedynczej typu
+                {#italics}widziałom{/italics}, {#italics}widziałoś{/italics} (jak również formy czasu przyszłego trybu oznajmującego typu
+                {#italics}będę widziało{/italics}, {#italics}będziesz widziało{/italics} i formy w trybie warunkowym typu {#italics}widziałobym{/italics},
+                {#italics}widziałobyś{/italics}) występują we wszystkich głównych językach słowiańskich (tzw. makrojęzykach)
+                i w tzw. słowiańskich mikrojęzykach literackich, ale są to formy potencjalne,
+                tj. występujące bardzo rzadko, chociaż tworzone regularnie. Odnotowały je głównie
+                starsze gramatyki. Niektóre opisy gramatyczne są niepełne, ponieważ ich autorzy
+                wymienili tylko formy rodzaju męskiego. Istnienie form rodzaju żeńskiego traktowali
+                jako sprawę oczywistą, ale nie wiadomo, czy zakładali w 1. i 2. os. lp istnienie
+                form rodzaju nijakiego. Zastanawiające jest, dlaczego niektóre gramatyki słowiańskie
+                wymieniły formy 2. os. lp (typu {#italics}widziałoś{/italics}), ale pominęły formy 1. os. lp (typu {#italics}widziałom){/italics}.
+                Warto podjąć w poszczególnych językach słowiańskich badania nad obecnością w tekstach tych
+                bardzo rzadkich form językowych. Wydaje się, że odpowiednie programy komputerowe umożliwią
+                przeszukiwanie istniejących korpusów językowych i dostarczanie odpowiednich danych na temat
+                form językowych przedstawionych w tym artykule.
+        tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2023
+        reference: >
+            Gardin, Patrycja. 2023. {#link to=|https://anlea.org/revues_rilea/patrycja-gardin-prezes-prezeska-ou-prezeszcze-noms-feminins-et-neutres-en-polonais-contemporain/|}{#italics}Prezes{/italics}, {#italics}prezeska{/italics} ou {#italics}prezeszcze{/italics}…? Noms féminins et neutres en polonais contemporain.{/link} {#italics}Revue internationale des Langues Etrangères Appliquées.{/italics} 2.
+        abstract:
+            - >
+                Le texte aborde la manière dont la langue polonaise contemporaine évolue pour
+                intégrer des formes féminines et neutres. Ces changements reflètent les besoins
+                et préférences des locuteurs, malgré des adaptations parfois imparfaites.
+                L’article explore les mécanismes actuels de féminisation et de neutralisation
+                de la langue polonaise, mettant en lumière leurs implications potentielles
+                dans l’enseignement des langues étrangères.
+        tags: ['neutratywy', 'niestandardowe formy rodzajowe']
+    -
+        year: 2024
+        reference: >
+            Śleziak, Gabriel. 2024. {#link to=|/docs/pl/Sleziak_2024.pdf|}Attempting to Preserve a Non-Binary Character in Polish: A Contrastive Analysis of Polish Translations of Audiovisual Content Promoting {#italics}Monster High{/italics} Doll Franchise.{/link} Praca licencjacka. Uniwersytet Śląski w Katowicach.
+        abstract:
+            - >
+                This paper discusses the problematic nature of translating non-binary characters in literary
+                texts from English into Polish, taking into account both linguistic and extralinguistic factors
+                which might make the said process difficult. It presents a contrastive analysis of two types of
+                audiovisual content, namely a film and a TV cartoon series, promoting {#italics}Monster High{/italics} doll
+                franchise, and their Polish translations, which display different approaches to translating the
+                non-binary character, Frankie Stein, into Polish.
+        tags: ['niebinarność', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny']
+    -
+        year: 2024
+        reference: >
+            Dyszak, Andrzej S. 2024. {#link to=|https://www.ceeol.com/search/article-detail?id=1239181|}Formy męsko- i żeńskoosobowe a niebinarni użytkownicy polszczyzny. U źródeł nowych zjawisk leksykalno-gramatycznych we współczesnym języku polskim.{/link} {#italics}Język Polski.{/italics} 104.1: 32-47. DOI: 10.31286/JP.00965
+        abstract:
+            - >
+                Artykuł omawia obserwowane we współczesnej polszczyźnie zjawiska będące efektem wysiłków
+                mających na celu uniknięcie językowej dyskryminacji osób niebinarnych. Punktem wyjścia
+                dla rozważań jest pytanie o to, czy poprawne jest użycie maskulatywów wobec osób o płci
+                innej niż męska i - w konsekwencji - kwestia tworzenia feminatywów (jako przeciwwagi dla
+                form męskich) oraz unikanie form obu rodzajów form przez osoby niebinarne, co stanowi główny
+                temat artykułu. Źródłem materiału językowego są teksty z magazynu {#italics}DUMA{/italics}, który
+                jest swego rodzaju agorą osób nienormatywnych płciowo. Autor artykułu wyekscyrpował
+                i opisał liczne przykłady osobatywów i innych złożonych wyrażeń (w tym hybrydowych złożeń)
+                oraz złożeń składniowych skonstruowanych przy użyciu wielu zapożyczeń i neologizmów, które
+                to przykłady zestawiono z hasłami ze słowników języka polskiego. Autor przedstawił także
+                przykłady niestandardowych form gramatycznych, które zaproponowano jako sposoby na uniknięcie
+                zaznaczania rodzaju gramatycznego.
+        tags: ['leksyka', 'niebinarność', 'niestandardowe formy rodzajowe', 'osobatywy', 'rodzaj neutralny']
+    -
+        year: 2024
+        reference: >
+            Jagnyziak, Natalia. {#link to=|https://czasopisma.uni.lodz.pl/ws/article/view/24160/24172|}Odbiór metafory „niebinarny-nieludzki” przez osoby niebinarne w dyskusjach online.{/link} {#italics}Władza Sądzenia.{/italics} 26: 24-39. DOI: 10.18778/2300-1690.26.02
+        abstract:
+            - >
+                Tematem artykułu jest opis jednego z typów reprezentacji medialnej niebinarności w mediach.
+                Przedmiotem analizy jest odbiór metafory „nieludzki-niebinarny”. Niebinarni bohaterowie
+                w kulturze popularnej to najczęściej postaci nie ludzkie, np. kosmici, hybrydy. W artykule
+                przedstawiono wyniki analizy jakościowej wypowiedzi internetowych na temat tych przedstawień.
+                Wykazano zróżnicowanie postaw i opinii osób niebinarnych wobec tej metafory. Jest ona postrzegana
+                zarówno pozytywnie, m.in. jako forma fantazji, punkt wyjścia do dyskusji o niebinarności,
+                jak i negatywnie, jako przedstawianie fałszywego obrazu niebinarności.
+        tags: ['badania dyskursu', 'język mediów', 'niebinarność']
+    -
+        year: 2024
+        reference: >
+            Iwanicka, Julia. 2024. {#link to=|https://ojsltn.uni.lodz.pl/Zagadnienia-Rodzajow-Literackich/article/view/2483|}Autobiograficzne poradniki i poradnikowe teksty autobiograficzne — o „zmąconych” wariantach „niebinarnej” prozy non-fiction.{/link} {#italics}Zagadnienia Rodzjów Literackich.{/italics} 67.2: 51-64. DOI: 10.26485/ZRL/2024/67.2/17
+        abstract:
+            - >
+                Celem artykułu jest przedstawienie pewnego wariantu niebinarnej literatury
+                non-fiction i związanych z nią kwesti genologicznych. Ostatnimi czasy termat
+                niebinarnej tożsamości płciowej znacznie zyskał na popularności i zaczęło
+                pojawiać się coraz więcej poświęconych mu tekstów kultury. Mimo to,
+                w polskim literaturoznawstwie brakuje pogłębionej refleksji nad tym zagadnienem.
+                Może to wynikać z faktu, że na polskim rynku jest wciąż niewiele poświęconych
+                niebiarności książek non-fiction, a także stąd, że temat niebinarności
+                wszedł do debaty publicznej stosunkowo niedawno. Z tego względu, przedmiotem
+                analizy będą przede wszystkim współczesne anglojęzyczne wydawnictwa:
+                poradniki samopomocowe i autobiografie. Można w nich dostrzec mieszankę
+                konwencji gatunkowych. Poradniki zawierają elementy autobiograficzne,
+                z kolei w autobiografiach znajdują się treści poradnikowe (na przykład osoby
+                autorskie zwracają się do czytających i przekazują im rady). Autobiografie
+                są także traktowane jak poradniki przez grupę odbiorczą. Może się to wiązać
+                ze społecznym zaangażowaniem omawianych tekstów (ich celem jest poprawa
+                sytuacji społecznej osób niebinarnych) i łączeniem kwestii społecznościowych
+                z indywidualnymi doświadczeniami. Odnosząc się do prac m.in. Eve Kosofsky-Sedgwick,
+                Katarzyny Trzeciak, Stanisława Balbusa i Romualda Cudaka, artykuł ukazuje
+                związki pomiędzy gatunkowym „zmąceniem” badanych tekstów, a ich queerową,
+                nastawioną na społeczność naturą.
+        tags: ['badania dyskursu', 'język literatury', 'niebinarność']
+    -
+        year: 2024
+        reference: >
+            Siwiec, Adam. 2024. {#link to=|https://onomastica.ijp.pan.pl/index.php/ONOM/article/view/498|}Imiona osobowe w polszczyźnie wobec kategorii płci.{/link} {#italics}Onomastica.{/italics} 68.5: 61-78. DOI: 0.17651/ONOMAST.68.5
+        abstract:
+            - >
+                W polszczyźnie mocno obecny jest zwyczaj nadawania imion odbieranych jednoznacznie
+                jako męskie lub kobiece, a forma wielu imion wskazuje na gramatyczny rodzaj męski lub żeński.
+                Społecznie akceptowane formy kodowania informacji o płci zakorzenione są w schematach
+                poznawczych, z których pomocą użytkownik języka rozróżna i kategoryzuje imiona.
+                Owe schematy wiążą formę imienia z daną płcią. Biorąc pod uwagę właściwości fleksyjne
+                imion, można wyróżnić ich mniej lub bardziej protypowe (pod względem przynależności
+                rodzajowej) przykłady. Te bardziej protypowe mają jasno zakodowany rodzaj,
+                tj. zerowa końcówka i rdzeń zakończony na spółgłoskę koduje rodzaj męski,
+                a końcówka {#italics}-a{/italics} - rodzaj żeński. Niemniej, w uzusie są też imiona
+                naruszające ów schemat i mogące funkcjonować zarówno jako kobiece, jak i męskie.
+                Wychodząc z tej perspektywy, można przyjąć szersze spektrum możliwych przypisań
+                rodajowych i niektóre imiona (zwłaszcza nowe, nietradycyjne) przypisać do kategorii uniseks.
+                Presja społeczna i istniejące wzorce kulturowe sprawiają, że takie imiona
+                są dosyć rzadkie, a użytkownicy polszczyzny czerpią je z innych języków,
+                a coraz częściej także z mediów, zwłaszcza z internetu. Polskie zwyczaje nadawania imion
+                się zmieniają; przykładowo, można zaobserwować wzrost popularności imion uniseks.
+                Jednakże, biorąc pod uwagę fakt, że takie imiona nie wskazują na płeć, można się spodziewać,
+                że ich status pozostanie w polszczyźnie marginalny. Osobną wartą zbadania kwestią
+                jest wpływ rozpoznawania różnorodnych tożsamości płciowych na dynamikę praktyk nadawania imion.
+        tags: ['leksyka', 'imiona']
+    -
+        year: 2023
+        reference: >
+            Lorenc, Anna i Joanna Stempień. 2023. {#link to=|https://publikacje.pan.pl/Content/129277/PDF/2022-LGPD-15.pdf|}Standard postępowania logopedycznego w przypadku osób transpłciowych przechodzących tranzycję – wprowadzenie do problematyki oraz propozycja procedur.{/link} [w:] Jolanta Panasiuk (red.) Logopedia jako nauka. Tom I. Przedmiot i metodologia badań. Warszawa: Polska Akademia Nauk. 263-277.
+        abstract:
+            - >
+                Publikacja stanowi propozycję postępowania logopedycznego w przypadku osób transpłciowych
+                przechodzących tranzycję i jest pierwszą próbą zaznajomienia środowiska polskich logopedów
+                z tą tematyką. Scharakteryzowano grupę docelową, określono specyfikę jej potrzeb i możliwości,
+                zaprezentowano podstawowe techniki terapeutyczne. Standard powstał w oparciu o analizę
+                materiałów i publikacji anglojęzycznych (głównie amerykańskich) poświęconych diagnozie
+                i terapii osób transpłciowych oraz dzięki adaptacji metod stosowanych w logopedii artystycznej,
+                a także w przypadkach dysfonii.
+        tags: ['głos', 'transpłciowość']
+    -
+        year: 2024
+        reference: >
+            Stempień, Joanna. 2024. {#link to=|https://czasopisma.uni.lodz.pl/logopedica/article/view/21634|}Feminizujący trening głosu u transpłciowej dwujęzycznej nastolatki z zaburzeniami sprzężonymi. Studium przypadku.{/link} Logopaedica Lodziensia. 9: 119-132. DOI: 10.18778/2544-7238.09.08
+        abstract:
+            - >
+                Feminizująca terapia głosu może być jednym z ważnych etapów tranzycji, czyli procesu korekty
+                płci, dokonywanego przez osoby transpłciowe. Celem takiej terapii jest uzyskanie bardziej
+                „kobiecego” brzmienia głosu poprzez naukę specjalnych technik feminizujących, takich jak na
+                przykład kontrola wysokiej pozycji krtani. Jej pozytywnym efektem może być także zmniejszenie
+                cierpienia wynikającego z niedopasowania odczuwanej tożsamości płciowej do płci przypisanej
+                przy urodzeniu. W artykule zaprezentowano studium przypadku transpłciowej dwujęzycznej
+                nastolatki z zaburzeniami sprzężonymi: dysforią płciową, zaburzeniami depresyjnymi, zespołem
+                Aspergera i nadwrażliwością słuchową. Przedstawiono wyniki wywiadu, etapy terapii, omówiono
+                wykorzystane techniki i strategie terapeutyczne oraz wpływ stanu psychofizycznego pacjentki
+                na przebieg spotkań. Pacjentka wykazywała duże zaangażowanie w proponowane ćwiczenia oraz
+                satysfakcję z obserwowanych zmian w swoim głosie. Jednak mimo opanowania wszystkich technik
+                feminizujących, nie chciała rezygnować ze spotkań z logopedką. Wystandaryzowany model terapii
+                został dostosowany do jej indywidualnych potrzeb m.in. poprzez przygotowanie anglojęzycznych
+                materiałów – oryginalnych tekstów oraz fragmentów filmów z kobiecymi postaciami. Feminizacja
+                głosu u osoby niepełnoletniej może dać poczucie dokonującego się postępu, gdy inne, inwazyjne
+                procedury nie są jeszcze dostępne.
+        tags: ['głos', 'transpłciowość']
+    -
+        year: 2023
+        reference: >
+            Lorenc, Anna i Joanna Stempień. 2023. {#link to=|https://czasopisma.uni.lodz.pl/logopedica/article/view/17025|}Kwestionariusz Samooceny Głosu dla Transpłciowych Kobiet (Trans Woman Voice Questionnaire) – polska adaptacja i walidacja.{/link} Logopaedica Lodziensia. 8: 53-64. DOI: 10.18778/2544-7238.08.04
+        abstract:
+            - >
+                Kwestionariusz Samooceny Głosu dla Transpłciowych Kobiet (Trans Woman Voice Questionnaire
+                – TWVQ) jest narzędziem diagnostycznym stworzonym specjalnie na potrzeby feminizującej
+                terapii głosu. Uzupełnia on obiektywną diagnozę o subiektywne odczucia pacjentki.
+                Terapeuta otrzymuje bezcenne informacje dotyczące jej potrzeb i oczekiwań, a sama pacjentka
+                ma możliwość lepiej uświadomić sobie swój stosunek do własnego głosu. Kwestionariusz
+                – zaprojektowany pierwotnie w języku angielskim – wymagał przełożenia na język polski.
+                Proces tłumaczenia, a później adaptacji i walidacji został przeprowadzony zgodnie
+                z rygorystycznymi wytycznymi Światowej Organizacji Zdrowia, w tym z udziałem transpłciowych
+                pacjentek. Polska wersja TWVQ została zaakceptowana przez współautorkę oryginału i jest
+                za darmo dostępna w internecie. Logopedzi i logopedki w Polsce otrzymali specjalistyczne
+                narzędzie pomocne w terapii transpłciowych pacjentek.
+        tags: ['głos', 'transpłciowość']
+    -
+        year: 2024
+        reference: >
+            Krawczyk, Emilia. 2024. {#bold}Strategies, solutions and errors in translating non-binary language in reality competition shows based on the voice-over and subtitles in the Polish version of the fourth season of the British make-up competition {#italics}Glow Up{/italics}.{/bold} Praca licencjacka. Uniwersytet Warszawski.
+        abstract:
+            - >
+                This thesis explores the strategies, solutions, and common errors involved in translating
+                non-binary language within reality competition shows, focusing specifically on the Polish
+                version of the fourth season of {#italics}Glow Up{/italics}, a British make-up competition. The theoretical
+                part of this thesis begins with an examination of non-binary language in both Polish and
+                English. The next chapter delves into the role of the translator, conceptualizing them
+                as creators of reality, who influence linguistic and cultural landscapes to produce
+                an accurate and inclusive translation. The third chapter presents Krzysztof Hejwowski's
+                error classification framework that will be later used to identify and categorize
+                translation errors committed in the Polish translation of the show. The fourth chapter,
+                which is also the analytical part of this thesis, provides a detailed analysis of the
+                Polish translation of the fourth season of {#italics}Glow Up{/italics}, evaluating the solutions implemented
+                and identifying errors that occurred in the translation process. The conclusion that
+                closes this thesis evaluates the translation, but also provides suggestion of what
+                should be further developed in the linguistic research on Polish non-binary language.
+            - >
+                {#bold}Kontakt do autorki:{/bold} emilka.krawczyk.13@gmail.com
+        tags: ['język mediów', 'niebinarność', 'przekład']
+    -
+        year: 2025
+        reference: >
+            Sadowska, Marta. 2025. {#link to=|/docs/pl/Marta_Sadowska_praca_mgr.pdf|}Non-Binary Language in Translation: A Comparative Analysis of Polish Subtitle Strategies for English-Language Series and a Focus Group Study on the Perspective of Polish Non-Binary Speakers.{/link} Praca magisterska. Uniwersytet Warszawski.
+        abstract:
+            - >
+                This thesis explores the role of audiovisual translation in supporting gender inclusivity,
+                focusing specifically on English-to-Polish subtitle translation strategies. Since the Polish
+                language is heavily gendered, translating gender-neutral English pronouns poses significant
+                linguistic and cultural challenges. After an introduction to the theory of gender identities
+                and language concerning gender neutrality in both English and Polish, possible translation
+                strategies are described with authentic examples. Special attention is given to four most
+                commonly used strategies: the neuter pronouns {#italics}ono/jego{/italics}, the adoption of neopronouns
+                {#italics}onu/jenu{/italics} (also known as {#italics}dukaizmy{/italics}), as well as the use of masculine and
+                nonmasculine plural forms. A focus group study was conducted with Polish non-binary speakers
+                to examine the four different strategies for translating gender-neutral English forms into
+                Polish subtitles. The study aimed to identify translation strategies that meet the expectations
+                of non-binary individuals while preserving inclusivity and clarity for the general audience.
+                The neuter pronouns were widely preferred as existing in the Polish language, preserving
+                inclusivity. {#italics}Dukaizmy{/italics} were also approved as a possible alternative, especially
+                in a gaming context. Plural forms were often found confusing and misgendering. The thesis
+                contributes to a better understanding of the reception of inclusive language in subtitles
+                and highlights gaps in current translation practices.
+        tags: ['dukaizmy', 'niebinarność', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny', 'wywiady']
+    -
+        year: 2025
+        reference: >
+            Skłym, Rome. 2025. {#link to=|https://bc.wydawnictwo-tygiel.pl/publikacja/3E75198B-75FE-04C5-9145-598EA9D2A6C5|}Rodzaj gramatyczny a płeć: wskazanie nacechowanych miejsc systemu językowego jako sposób uporządkowania opisu innowacji językowych wytwarzanych na potrzeby osób niebinarnych.{/link} [w:] Aneta Płaza-Stępień (red.) {#italics}Rodzaj - Różnica - Płeć. Monografia Towarzystwa Doktorantów Uniwersytetu Jagiellońskiego.{/italics} Lublin: Wydawnictwo Naukowe TYGIEL. 174-191.
+        abstract:
+            - >
+                Artykuł poświęcony jest stosunkowi między rodzajem gramatycznym a osobami. Temat ten był już
+                omawiany z perspektywy binarnej płciwo: w kontekście asymetrii mężczyzn i kobiet. Językowy
+                androcentryzm wpływa także na osoby niebinarne, jednak istotniejszą kwestią jest wytworzenie
+                strategii, które pozwolą im wyrażac się zgodnie ze swoją tożsamością. Głównym celem artykułu
+                jest wskazanie i opis nacechowanych rodzajowo struktur w polszczyźnie. Ze szczególną uwagą
+                omówione zostają formy rodzaju nijakiego, ponieważ obecnie jego użycie jest jedną ze strategii
+                wyrażania niebinarności. Przegląd struktur może być przydatny przy omawianiu innych innowacyjnych
+                strategii językowych.
+        tags: ['niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+    -
+        year: 2024
+        reference: >
+            Skłym, Rome. 2024. {#link to=|/docs/pl/sklym_mgr.pdf|}Nijaki/neutralny rodzaj gramatyczny w wybranych polskich tekstach literackich - bohater niebinarny i jego poprzednicy (bohatero niebinarne i jejgo poprzednicza.){/link} Praca magisterska. Uniwersytet Jagielloński.
+        abstract:
+            - >
+                Praca skonstruowana jest wokół zagadnienia rodzaju gramatycznego w podręcznikach nazywanego
+                „nijakim”, a współcześnie również „neutralnym”. Formy powiązane z zaimkiem „ono” to tylko
+                jedna z wielu strategii językowych stosowanych obecnie przez polskojęzyczne osoby niebinarne,
+                jednak to na nich skupia się praca, pozostałe zaś potraktowane są kontekstowo. Moim celem jest
+                nakreślenie szczególnej pozycji, jaką w mowie i myśleniu zajmował i zajmuje rodzaj nijaki,
+                a następnie odniesienie istniejących konotacji do bohaterów literackich, którzy w sposób
+                niekonwencjonalny językowo są opisywani za pomocą tej formy gramatycznej lub sami dokonują
+                w niej ekspresji. Będą mnie więc interesować innowacyjne formy takie jak „mówiłom”
+                (zamiast „mówiłem/mówiłam”), “miłe przyjacioło” (zamiast „miły przyjaciel/miła przyjaciółka”)
+                czy “Pano/Pań/Państwo” (w miejsce “Pan/Pani”).Wychodząc od sposobów przejawiania się rodzaju
+                neutralnego w języku polskim, w pierwszej, teoretyczno-kontekstowej części pracy, zajmuję się
+                tematem przemian dotyczących używania omawianych form gramatycznych. Interesuje mnie przede
+                wszystkim, niedawno rozpoczęte na szeroką skalę, adaptowanie języka na swoje potrzeby przez
+                osoby wykraczające poza binarny podział płci. Wskazuję wydarzenia istotne dla recepcji tematu
+                niebinarności w Polsce, dlatego szczególną uwagę poświęcam działaniom Kolektywu Rada Języka
+                Neutralnego. Druga część pracy – analityczna – polega na opisaniu i skomentowaniu kolejnych
+                przedstawień postaci pochodzących z tekstów literackich oryginalnie napisanych po polsku.
+                Omówieni zostają zarówno sami bohaterowie, jak i sposób, w jaki stosowany jest wobec nich
+                rodzaj nijaki. Wspomniany zostaje również temat podmiotu niebinarnego we współczesnej poezji.
+                Zebrane dane pozwalają na wskazanie implikowanych za pomocą rodzaju znaczeń.Praca stanowi
+                próbę opisu dotychczas w niewielkim stopniu opracowanego pola badawczego z pogranicza
+                językoznawstwa i literaturoznawstwa. Obejmuje ono niektóre współczesne praktyki wyrażania
+                płci z pomocą form innowacyjnych językowo, opis niebinarnych postaci literackich posługujących
+                się rodzajem nijakim oraz porównanie ich z bohaterami, wobec których omawiane formy gramatyczne
+                były stosowanej jeszcze przed pojawieniem się w społecznej świadomości możliwości istnienia
+                podmiotu niebinarnego w dzisiejszym rozumieniu tego pojęcia.
+        tags: ['badania dyskursu', 'język literatury', 'niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']

@@ -1,4 +1,4 @@
-import './setup.ts';
+import '../server/setup.ts';
 import { readFile, writeFile } from 'fs/promises';
 import { resolve, parse, format } from 'path';
 
