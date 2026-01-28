@@ -407,7 +407,7 @@ links:
             icon: 'podcast'
             url: 'https://gender.libsyn.com/episode-13-kirby-conrod'
             headline: 'Gender Reveal – Episode 13: Kirby Conrod'
-            extra: ' – Episode about the usage of {/they=they/them} pronouns with a PhD candidate in linguistics'
+            extra: ' – Episode about the usage of {#link to=|/they|}they/them{/link} pronouns with a PhD candidate in linguistics'
         - # TODO might be moved to academic whenever we have more of those
             icon: 'link'
             url: 'https://www.nyu.edu/life/global-inclusion-and-diversity/learning-and-development/toolkits/pronouns.html#resources'

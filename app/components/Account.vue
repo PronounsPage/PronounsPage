@@ -286,7 +286,7 @@ const addBrackets = (str: string): string => {
             </p>
             <ul>
                 <li v-for="change in $tl('terms.update.changes')" :key="change">
-                    {{ change}}
+                    {{ change }}
                 </li>
             </ul>
             <p class="text-center">

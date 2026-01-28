@@ -108,7 +108,7 @@ pronouns:
     emoji:
         description: 'Kenslutekn-fornøvn'
         history: >
-            {https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru
+            {#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}"Emojiself"{/link} fornøvn eru
             ætlað til samskifti á netinum og skulu ikki úttalast.
         morphemes:
             pronoun_nominative: '#'
@@ -225,7 +225,7 @@ english:
             description:
                 - >
                     Because of the limitations of Faroese grammar, or simply because they just prefer it that way,
-                    many non-binary people decide to simply use "he" ({/hann="hann"}) or "hon" ({/hon="hon"})
+                    many non-binary people decide to simply use "he" ({#link to=|/hann|}"hann"{/link}) or "hon" ({#link to=|/hon|}"hon"{/link})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less non-binary! Pronouns ≠ gender.
             table: { hann: 'Masculine', hon: 'Feminine' }
@@ -238,9 +238,9 @@ english:
                 - >
                     The thing is, historically this grammatical gender has only been applied to some inanimate objects and animals, and also kids (in a very limited way).
                     To apply it for adults sounds dehumanizing for most cis listeners and using the neuter forms of verbs in the 1st and 2nd person is so rare that
-                    listeners (falsely) think that it's incorrect. Eg. one could say "barnið er sv<strong>a</strong>ng<strong>t</strong>" (="the kid is hungry"),
-                    but the kid themselves would use the forms corresponding to their assigned gender: "sv<strong>a</strong>ng<strong>ur</strong>/sv<strong>o</strong>ng"
-                    but not "sv<strong>a</strong>ng<strong>t</strong>".
+                    listeners (falsely) think that it's incorrect. Eg. one could say "barnið er sv{#bold}a{/bold}ng{#bold}t{/bold}" (="the kid is hungry"),
+                    but the kid themselves would use the forms corresponding to their assigned gender: "sv{#bold}a{/bold}ng{#bold}ur{/bold}/sv{#bold}o{/bold}ng"
+                    but not "sv{#bold}a{/bold}ng{#bold}t{/bold}".
 
                 - >
                     In a way, a parallel could be drawn between the Faroese neuter forms and the English "it" pronoun. To call someone an "it" is
@@ -251,18 +251,18 @@ english:
             description:
                 - >
                     Using plural forms to describe a single person is basically a loan translation of the English
-                    {https://www.merriam-webster.com/wordplay/singular-nonbinary-they="singular they"}. Keep in mind, though, that Faroese speakers aren't yet too used to
+                    {#link to=|https://www.merriam-webster.com/wordplay/singular-nonbinary-they|}"singular they"{/link}. Keep in mind, though, that Faroese speakers aren't yet too used to
                     the idea of referring to one person in plural forms, so it might lead to misunderstandings.
                 - >
                     The bad news is that there's still three grammatical genders in plural (masculine, feminne, and neuter).
-                    Though the plural neutral adjectives often matches the singular feminine adjectives, which is why most enbies who use {/tey="tey/teirra"} pronouns
+                    Though the plural neutral adjectives often matches the singular feminine adjectives, which is why most enbies who use {#link to=|/tey|}"tey/teirra"{/link} pronouns
                     decide to use feminine adjectives. But, whichever forms are chosen by a person, the plurality itself already points to them being non-binary.
             table: { tey: 'Feminine plurals' }
         -
             name: 'Neopronouns (nýfornøvn)'
             description:
                 - >
-                    The pronouns {/hinn=hinn} are a set of pronouns that LGBT+ Faroe Islands and the Language Council collaborated on, in order to make a gender neutral pronoun.
+                    The pronouns {#link to=|/hinn|}hinn{/link} are a set of pronouns that LGBT+ Faroe Islands and the Language Council collaborated on, in order to make a gender neutral pronoun.
                     It is inspired by the Swedish "hen".
                 - >
                     The project unfortunately never crossed the finish line, and seems to be stuck in limbo right now.
@@ -273,7 +273,7 @@ english:
             description:
                 - >
                     Another approach is to take the parts of a word that differ between the gendered forms, and to use a placeholder to merge the parts together.
-                    For instance "you are good" can be translated as "tú ert góð<strong>/</strong>ur".
+                    For instance "you are good" can be translated as "tú ert góð{#bold}/{/bold}ur".
                 - >
                     The main usage of such forms is to address a group of people or an unspecified person, however non-binary people could use a similar approach too.
                     It's very easy to understand the intent behind using those forms, even to listeners unfamiliar with the concept of non-binary.

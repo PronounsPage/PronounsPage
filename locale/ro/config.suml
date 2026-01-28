@@ -184,8 +184,8 @@ english:
     #        description:
     #            - >
     #                Because of the limitations of Romanian’s grammar, or simply ‘cause they prefer it that way,
-    #                many nonbinary people go for either “he” ({/el=„el”}) or “ei” ({/ei=„ei”})
-    #                (and rarely their female equivalents ({/ea=„ea”} and {/ele=„ele”}) because there are no
+    #                many nonbinary people go for either “he” ({#link to=|/el|}„el”{/link}) or “ei” ({#link to=|/ei|}„ei”{/link})
+    #                (and rarely their female equivalents ({#link to=|/ea|}„ea”{/link} and {#link to=|/ele|}„ele”{/link}) because there are no
     #                real neutral pronouns (equivalent of the singular “they”).
     #                That doesn't make them any less nonbinary! Pronouns ≠ gender.
     #        table: {el: 'Masculine', ei: 'Masculine', ea: 'Feminine', ele: 'Feminine'}

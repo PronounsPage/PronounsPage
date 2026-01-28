@@ -485,7 +485,7 @@ links:
                     icon: 'comment-alt-edit'
                     url: 'http://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.doi-10_2478_v10167-011-0010-y'
                     headline: 'Wpływ Androcentrycznych i Inkluzywnych Płciowo Konstrukcji Językowych Na Skojarzenia z Płcią'
-                    extra: ' – Katarzyna Bojarska (2011). <em>Studia Psychologiczne</em> 49.2: 53-68.'
+                    extra: ' – Katarzyna Bojarska (2011). {#italics}Studia Psychologiczne{/italics} 49.2: 53-68.'
                     quote: >
                         Analizowano płeć 491 postaci narysowanych pod wpływem instrukcji androcentrycznej i inkluzywnej.
                         Męskie formy leksykalne były odbierane jako sugerujące płeć męską,
@@ -499,13 +499,13 @@ links:
                     icon: 'comment-alt-edit'
                     url: 'https://ispan.waw.pl/ireteslaw/handle/20.500.12528/1612'
                     headline: 'Kategorie gramatyczne a językowy obraz świata'
-                    extra: ' – Anna Pajdzińska (2011). <em>Etnolingwistyka. Problemy języka i kultury.</em> 30: 41-54.'
+                    extra: ' – Anna Pajdzińska (2011). {#italics}Etnolingwistyka. Problemy języka i kultury.{/italics} 30: 41-54.'
                     quote: >
                         Uczona nie wyklucza jednak roli stosunków społecznych w kształtowaniu się kategorii męskoosobowości,
                         uznając, że kategoria ta „może być traktowana jako świadectwo uprzywilejowanej pozycji mężczyzn
                         w dawnej Polsce; zrównuje ona gramatycznie kobiety ze światem nie-osób: por. szafy,
-                        drzewa, psy, kobiety <em>stały</em>, ale mężczyźni <em>stali</em>”
-                        \[…]
+                        drzewa, psy, kobiety {#italics}stały{/italics}, ale mężczyźni {#italics}stali{/italics}”
+                        […]
                         Różnice między językami zasadzają się przecież nie na tym, co można,
                         a czego nie można w nich wyrazić, lecz na tym, co użytkownik musi, czego zaś
                         nie musi przekazać. Dlatego też jest tak ważne, by w badaniach językowego
@@ -535,8 +535,8 @@ links:
                     extra: ' – Agnieszka Małocha-Krupa (2018). Oficyna Wydawnicza ATUT/Wrocławskie Wydawnictwo Oświatowe'
                     quote: >
                         Wrocławska językoznawczyni Agnieszka Małocha-Krupa poświęciła nazwom żeńskim wiele artykułów naukowych,
-                        a przede wszystkim opracowała wraz z zespołem pierwszy w dziejach polskiej leksykografii <em>Słownik nazw żeńskich
-                        polszczyzny</em> (wyd. 2015). W nowo wydanej monografii pt. Feminatywum w uwikłaniach językowo-kulturowych autorka
+                        a przede wszystkim opracowała wraz z zespołem pierwszy w dziejach polskiej leksykografii {#italics}Słownik nazw żeńskich
+                        polszczyzny{/italics} (wyd. 2015). W nowo wydanej monografii pt. Feminatywum w uwikłaniach językowo-kulturowych autorka
                         udowadnia, że wiele nazw zawodowych kobiet, ich godności, tytułów, wokół których współcześnie toczą się burzliwe
                         polemiki medialne i akademickie, znanych już było w historii polszczyzny, a sposób wartościowania oraz tworzenia
                         nazewnictwa kobiet był niejednokrotnie zależny od panujących ideologii.
@@ -546,34 +546,34 @@ links:
                     headline: 'Niebinarne i wielowarstwowe pojęcie płci'
                     extra: ' – Renata Ziemińska (2018). Wydawnictwo Naukowe PWN'
                     quote: >
-                        \[Renata Ziemińska], proponując nową strukturę pojęcia płci, porządkuje kategorie i miejsce
+                        [Renata Ziemińska], proponując nową strukturę pojęcia płci, porządkuje kategorie i miejsce
                         funkcjonującego terminu niebinarność, opisuje go w wielowymiarowym sposobie rozumienia płci.
                         Płeć osób jest ukazana jako kombinacja cech z różnych warstw płci, a kluczową rolę pełni samookreślenie.
                         Autorka prezentuje w swej pracy przemyślaną koncepcję, która może ukazać, że nietypowość jest
                         powszechniejsza niż nam się wydaje. Ogromną wartością pracy jest też szczegółowy opis warstwy
                         biologicznej płci (...) Autorka ukazuje wielowarstwowość i nieadekwatność binarnego podziału,
                         który często po prostu nie jest możliwy do zastosowania. (...) W toku swych analiz, nigdy nie traci
-                        z oczu człowieka, praw do samookreślenia i godności \[z recenzji wydawniczej].
+                        z oczu człowieka, praw do samookreślenia i godności [z recenzji wydawniczej].
                 -
                     icon: 'comment-alt-edit'
                     url: 'https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.ojs-doi-10_26881_ss_2019_23_10/c/3818-3197.pdf'
-                    headline: 'Zaimek <em>hen</em> w szwedzkich książkach obrazkowych – siedem lat po <em>Kivi & Monsterhund</em>.'
-                    extra: ' – Anna Klimont (2019). <em>Studia Scandinavica.</em> 23: 175-183'
+                    headline: 'Zaimek {#italics}hen{/italics} w szwedzkich książkach obrazkowych – siedem lat po {#italics}Kivi & Monsterhund{/italics}.'
+                    extra: ' – Anna Klimont (2019). {#italics}Studia Scandinavica.{/italics} 23: 175-183'
                     quote: >
-                        Celem artykułu jest przedstawienie, w jaki sposób neutralny płciowo zaimek <em>hen</em> funkcjonuje
-                        w szwedzkich książeczkach obrazkowych od roku 2012, kiedy to ukazała się książka <em>Kivi & Monsterhund</em>.
-                        Zaimek <em>hen</em> po raz pierwszy wprowadzono do języka szwedzkiego w latach 1960-tych, jednak nie zyskał
-                        on wtedy popularności. Jednakże, w obliczu coraz bardziej ożywionych dyskusji nt. płci, temat <em>hen</em>
+                        Celem artykułu jest przedstawienie, w jaki sposób neutralny płciowo zaimek {#italics}hen{/italics} funkcjonuje
+                        w szwedzkich książeczkach obrazkowych od roku 2012, kiedy to ukazała się książka {#italics}Kivi & Monsterhund{/italics}.
+                        Zaimek {#italics}hen{/italics} po raz pierwszy wprowadzono do języka szwedzkiego w latach 1960-tych, jednak nie zyskał
+                        on wtedy popularności. Jednakże, w obliczu coraz bardziej ożywionych dyskusji nt. płci, temat {#italics}hen{/italics}
                         powrócił w latach dwutysięcznych, zyskując zdecydowanie większe niż wcześniej zainteresowanie.
                         W 2012 roku publikacja książki Jespera Lundqvista sprowokowała debatę, w wyniku której zaimek zaistniał w codziennym języku,
                         zwłaszcza w mediach i polityce. Niemniej, do tej pory opublikowano jedynie sześć książeczek obrazkowych,
-                        w których pojawia się <em>hen</em>. Nie można więc jeszcze stwierdzić, że zaimek zyskał stałe miejsce
+                        w których pojawia się {#italics}hen{/italics}. Nie można więc jeszcze stwierdzić, że zaimek zyskał stałe miejsce
                         w tym gatunku literackim.
                 -
                     icon: 'comment-alt-edit'
                     url: 'https://avant.edu.pl/2020-03-04'
                     headline: 'Społeczne i językowe potencjały kontrhegemoniczne. Feminatywy jako pole walki i negocjacji.'
-                    extra: ' – Anna Adamowicz (2019). <em>AVANT.</em> 11.3'
+                    extra: ' – Anna Adamowicz (2019). {#italics}AVANT.{/italics} 11.3'
                     quote: >
                         Celem niniejszego wywodu jest zbadanie, jakie warunki muszą być spełnione, aby dane
                         działanie można było uznać za potencjalnie kontrhegemoniczne. Pojęcie hegemonii jest
@@ -591,7 +591,7 @@ links:
                     icon: 'comment-alt-edit'
                     url: 'https://avant.edu.pl/wp-content/uploads/R_Zieminska_Teoria_feministyczna_a_niebinarne_pojecie_plci.pdf'
                     headline: 'Teoria feministyczna a niebinarne pojęcie płci'
-                    extra: ' – Renata Ziemińska (2020). <em>AVANT.</em> 11.3'
+                    extra: ' – Renata Ziemińska (2020). {#italics}AVANT.{/italics} 11.3'
                     quote: >
                         Artykuł nawiązuje do feministycznych analiz pojęcia kobiecości, do definiowania kobiet jako grupy
                         na poziomie społecznym lub na poziomie cech cielesnych, a skupia się na ontologii procesu Karen Barad,
@@ -609,7 +609,7 @@ links:
                     icon: 'comment-alt-edit'
                     url: 'https://pressto.amu.edu.pl/index.php/kse/article/view/29748/26385'
                     headline: 'Język wrażliwy na płeć w edukacji. Analiza wybranych dokumentów uniwersyteckich.'
-                    extra: ' – Julia Sawicka (2021). <em>Kultura - Społeczeństwo - Edukacja.</em> 19.1: 203-217'
+                    extra: ' – Julia Sawicka (2021). {#italics}Kultura - Społeczeństwo - Edukacja.{/italics} 19.1: 203-217'
                     quote: >
                         Celem artykułu jest omówienie kwestii związanych z językiem wrażliwym na płeć
                         w kontekści edukacji, a także z użyciem form żeńskich w polszczyźnie. Zagadadnienie
@@ -620,7 +620,7 @@ links:
                     icon: 'comment-alt-edit'
                     url: 'https://tekst-dyskurs.eu/resources/html/article/details?id=234059'
                     headline: 'Do we need Queer Cognitive Linguistics?'
-                    extra: ' – Tomasz Dyrmo (2022). <em>tekst i dyskurs / text und dyskurs.</em> 16: 241-257'
+                    extra: ' – Tomasz Dyrmo (2022). {#italics}tekst i dyskurs / text und dyskurs.{/italics} 16: 241-257'
                     quote: >
                         This article proposes a more inclusive approach to the concept of gender, identity, and non-normativity.
                         Gender is often used in research as a binary category, leading researchers to misrepresent the more complex
@@ -634,10 +634,10 @@ links:
                     icon: 'comment-alt-edit'
                     url: '/docs/pl/Bonczek_2024.pdf'
                     headline: 'An analysis of difficulties and strategies in translating queer terminology based on a comparison of the Polish voice-over and subtitles in the Netflix series “Heartbreak High”.'
-                    extra: ' – Agnieszka Bonczek (2024). Praca licencjacka, <em>Uniwersytet Warszawski.</em>'
+                    extra: ' – Agnieszka Bonczek (2024). Praca licencjacka, {#italics}Uniwersytet Warszawski.{/italics}'
                     quote: >
                         This thesis focuses on difficulties and translation strategies involved in translating
-                        queer terminology based on a fragment of the 2022 Australian series titled <em>Heartbreak High</em>.
+                        queer terminology based on a fragment of the 2022 Australian series titled {#italics}Heartbreak High{/italics}.
                         The introduction, as well as the first chapter is about identifying ballroom culture
                         terminology as queer and explaining how said culture functions abroad and in Poland.
                         The next part of the thesis contains a description of the current state of the terminology
@@ -674,7 +674,7 @@ links:
                     url: 'https://czasopisma.uwr.edu.pl/eh/article/view/17928'
                     lang: ['es']
                     headline: 'Traducir sin violencia. El lenguaje no binario en la traducción española de la novela “Girl, Woman, Other” de Bernardine Evaristo'
-                    extra: ' – Joanna Nowak-Michalska (2025), <em>Acta Universitatis Wratislaviensis</em> 4366: 25-38'
+                    extra: ' – Joanna Nowak-Michalska (2025), {#italics}Acta Universitatis Wratislaviensis{/italics} 4366: 25-38'
                     quote: >
                         El  presente  estudio  propone  examinar  cómo  Julia  Osuna  Aguilar  enfrenta  el
                         desafío  de  tra-ducir al español el lenguaje no binario empleado en la novela
@@ -705,7 +705,7 @@ links:
                     headline: 'Opinia Rady Języka Polskiego o formach „byłom”, „byłoś”, itp. (2003)'
                     quote: >
                         Nigdzie nie występuje zastrzeżenie, że nie tworzy się form 1. i 2. osoby rodzaju nijakiego w czasie przeszłym.
-                        Tak więc z punktu widzenia gramatycznego formy <em>byłom, byłoś, robiłom, robiłoś, widziałom, widziałoś</em> itd.
+                        Tak więc z punktu widzenia gramatycznego formy {#italics}byłom, byłoś, robiłom, robiłoś, widziałom, widziałoś{/italics} itd.
                         są poprawne, zgodne z systemem językowym.
                 -
                     icon: 'comment-alt-edit'
@@ -730,7 +730,7 @@ links:
                         by zwracano się do niego zgodnie z przeżywaną tożsamością, w tym tożsamością płciową.
                         Dotyczy to między innymi przyjętej przez daną osobę formy imienia, form rodzajowych wypowiadanych wobec niej zdań,
                         a także zwracania się do niej zwrotami typowymi wobec płci, w której psychologicznie funkcjonuje.
-                        \[…]
+                        […]
                         Tożsamość płciowa – pojęcie to rozumiemy jako poczucie przynależności osoby do określonej płci,
                         przeżywanie i identyfikowanie siebie jako kobiety, mężczyzny albo osoby innej płci.
                 -
@@ -759,7 +759,7 @@ links:
                     icon: 'newspaper'
                     url: 'https://ksiazki.wp.pl/w-tvp-wysmiewali-osoby-niebinarne-profesor-bralczyk-rozumie-dlaczego-6616979703601760a'
                     headline: 'Opinia prof. Jerzego Bralczyka nt. form neutralnych'
-                    extra: 'w artykule Małgorzaty Mach dla <em>Onet.pl</em> (2021)'
+                    extra: 'w artykule Małgorzaty Mach dla {#italics}Onet.pl{/italics} (2021)'
                     quote: >
                         Jeśli więc osoba niebinarna nie chce wyrażać się ani w rodzaju męskim, ani w rodzaju żeńskim,
                         językoznawca proponuje jej, przynajmniej w liczbie pojedynczej, użycie rodzaju nijakiego.
@@ -774,7 +774,7 @@ links:
                     url: 'https://run.pan.pl/index.php?option=com_content&view=category&layout=blog&id=59&Itemid=286&lang=pl-pl'
                     headline: 'Stanowisko Rady Upowszechniania Nauki Polskiej Akademii Nauk w sprawie sposobu komunikacji naukowej dotyczącej tożsamości płciowej (2022)'
                     quote: >
-                        \[…] komunikacja wiedzy naukowej dotycząca kwestii wrażliwych społecznie powinna uwzględniać
+                        […] komunikacja wiedzy naukowej dotycząca kwestii wrażliwych społecznie powinna uwzględniać
                         dobrostan osób dyskryminowanych, […] powoływanie się przez osoby popularyzujące naukę na wiedzę biologiczną,
                         bez uwzględniania, co w niej jest wynikiem badań empirycznych, których wyniki włączane są
                         w zbiór aktualnie obowiązującej wiedzy, a co jej interpretacją, jest według nas niedopuszczalne.
@@ -786,7 +786,7 @@ links:
                     icon: 'newspaper'
                     url: 'https://www.polityka.pl/tygodnikpolityka/spoleczenstwo/2175043,1,niebinarni-kim-sa-jak-zyja-tekst-ktorego-nie-zrozumie-jaroslaw-kaczynski.read?src=mt'
                     headline: 'Niebinarni: kim są, jak żyją. Tekst, którego nie zrozumie Jarosław Kaczyński.'
-                    extra: 'Agata Szczerbiak i Aleksandra Żelazińska, <em>Polityka</em> (2022)'
+                    extra: 'Agata Szczerbiak i Aleksandra Żelazińska, {#italics}Polityka{/italics} (2022)'
                     quote:
                         - >
                             Świat pędzi do przodu – mówi prof. Mirosław Bańko, językoznawca, leksykograf. –
@@ -817,11 +817,11 @@ links:
                     extra: ' – dr Agata Hącia, Poradnia Językowa Uniwersytetu Warszawskiego (2022)'
                     quote: >
                         Jeśli chodzi o pierwszą sprawę, to kilka takich form notuje witryna Zaimki.pl.
-                        Spośród neutratywów są to: <em>panie, panio, pan, państwo, pano</em>.
+                        Spośród neutratywów są to: {#italics}panie, panio, pan, państwo, pano{/italics}.
                         W zwrotach do adresata stosujemy formę wołacza, która – według tego samego źródła – brzmi
                         (w odniesieniu do kolejno przywołanych wyrazów): _panie, panio, paniu, państwo, pano_.
                         W witrynie tej nie znalazłam dukatywów ani iksatywów o podobnym znaczeniu i funkcji;
-                        jako potencjalny dukatyw można by prawdopodobnie przywołać <em>panu</em>, a jako potencjalny iksatyw <em>panx</em>.
+                        jako potencjalny dukatyw można by prawdopodobnie przywołać {#italics}panu{/italics}, a jako potencjalny iksatyw {#italics}panx{/italics}.
                 -
                     icon: 'comment-alt-edit'
                     url: 'https://sjp.pwn.pl/poradnia/haslo/Neutratywy;23008.html'
@@ -836,8 +836,8 @@ links:
                     extra: ' – Poradnia językowa PWN – komentarz dra Adama Wolańskiego (2023)'
                     quote: >
                         Osobatywy są częścią komunikacji inkluzywnej (niewykluczającej). Nadają się do opisu grup czy też pojedynczych osób,
-                        których płci nie znamy. Mogą służyć jako formy adresatywne w korespondencji, por. np. <em>Drogie Osoby Studiujące!</em>
-                        (sformułowanie: <em>Drogie Studentki, Drodzy Studenci!</em> wyklucza osoby, które nie identyfikują się ani z formami męskimi, ani żeńskimi).
+                        których płci nie znamy. Mogą służyć jako formy adresatywne w korespondencji, por. np. {#italics}Drogie Osoby Studiujące!{/italics}
+                        (sformułowanie: {#italics}Drogie Studentki, Drodzy Studenci!{/italics} wyklucza osoby, które nie identyfikują się ani z formami męskimi, ani żeńskimi).
                         Formy takie są już spotykane w różnych typach piśmiennictwa, w tym również w książkach fachowych.
 
         popular:
@@ -847,51 +847,51 @@ links:
                     icon: 'play-circle'
                     url: 'https://www.youtube.com/watch?v=YOEB6Ixp048'
                     headline: 'Nie-binarny język polski'
-                    extra: ' - seminarium zorganizowane przez koło naukowe <strong>Queer UW</strong> z udziałem Katarzyny Dębskiej i Szymona Miśka (RJN) (2019)'
+                    extra: ' - seminarium zorganizowane przez koło naukowe {#bold}Queer UW{/bold} z udziałem Katarzyny Dębskiej i Szymona Miśka (RJN) (2019)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/330540866965366/videos/977896432960282'
                     headline: 'Osoby, łosie i dukaty – wstęp do neutralnej płciowo i niebinarnej polszczyzny'
-                    extra: '– wykład Sybila Grzybowskiego (RJN) w ramach festiwalu <strong><em>Nowa Siła Kuratorska﻿</em></strong> (2021)'
+                    extra: '– wykład Sybila Grzybowskiego (RJN) w ramach festiwalu {#bold}{#italics}Nowa Siła Kuratorska﻿{/italics}{/bold} (2021)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/teczuj/videos/2996967110625524'
                     headline: 'Panel ekspercki: język neutralny | język osób niebinarnych'
-                    extra: 'z udziałem Huberta Brychczyńskiego, Jagody Nosal oraz Archiego Pałki (RJN) i Andrei Vos (RJN) zorganizowany przez <strong>TęczUJ</strong> (2021)'
+                    extra: 'z udziałem Huberta Brychczyńskiego, Jagody Nosal oraz Archiego Pałki (RJN) i Andrei Vos (RJN) zorganizowany przez {#bold}TęczUJ{/bold} (2021)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/SCORP.IFMSA.Poland/posts/2952524161684978'
                     headline: 'O co chodzi z tymi zaimkami? Co wiesz o niebinarnej polszczyźnie?'
-                    extra: ' - webinar z udziałem Sybila Grzybowskiego (RJN) i Andrei Vos (RJN), <strong>Międzynarodowe Stowarzyszenie Studentów Medycyny IFMSA-Poland</strong> (2021)'
+                    extra: ' - webinar z udziałem Sybila Grzybowskiego (RJN) i Andrei Vos (RJN), {#bold}Międzynarodowe Stowarzyszenie Studentów Medycyny IFMSA-Poland{/bold} (2021)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/gdynaukajestkobieta/videos/193680249317891'
                     headline: 'Tip-top. Krok w stronę feminatywów.'
                     extra: >
-                        – pokaz filmu i dyskusja w ramach projektu <em>Gdy nauka jest kobietą</em> z udziałem prof. Agnieszki Kiełkiewicz-Janowiak,
-                        Mai Staśko i Sybila Grzybowskiego (RJN), <strong>Uniwersytet Adama Mickiewicza w Poznaniu</strong> (2021)
+                        – pokaz filmu i dyskusja w ramach projektu {#italics}Gdy nauka jest kobietą{/italics} z udziałem prof. Agnieszki Kiełkiewicz-Janowiak,
+                        Mai Staśko i Sybila Grzybowskiego (RJN), {#bold}Uniwersytet Adama Mickiewicza w Poznaniu{/bold} (2021)
                 -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/kulturarownosci/videos/6496303737054192/'
                     headline: 'Nauczyłoś się? Podstawy języka neutralnego.'
-                    extra: 'wykład Sybila Grzybowskiego (RJN) na <em>Festiwalu Równych Praw 2021</em> organizwanego przez <strong>Kulturę Równości</strong> (2021)'
+                    extra: 'wykład Sybila Grzybowskiego (RJN) na {#italics}Festiwalu Równych Praw 2021{/italics} organizwanego przez {#bold}Kulturę Równości{/bold} (2021)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/KatedraPerformatykiUniwersytetJagiellonski/videos/398502548530853'
                     headline: 'Moja biologia to nie Twoja mitologia. (Nie)wiedza a miejsce (dla) innych'
                     extra: >
-                        – dyskusja z udziałem Ewy Majewskiej i Wiktora Dynarskiego w ramach cyklu <em>#perfo_dyskutujemy</em>, <strong>Katedra Performatyki UW</strong> (2021)
+                        – dyskusja z udziałem Ewy Majewskiej i Wiktora Dynarskiego w ramach cyklu {#italics}#perfo_dyskutujemy{/italics}, {#bold}Katedra Performatyki UW{/bold} (2021)
                         (o języku niebinarnym od około 1:00:00)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.youtube.com/watch?v=UvRdZKk3RLM'
                     headline: 'Czy język polski jest seksistowski?'
-                    extra: ' – Vlog z kanału <strong>Mateusza Adamczyka</strong> o asymetrii rodzajowo-płciowej, androcentryzmie językowym, inkluzywności, i o tym, czemu „osoba” jest bardziej włączająca niż „człowiek”. (2021)'
+                    extra: ' – Vlog z kanału {#bold}Mateusza Adamczyka{/bold} o asymetrii rodzajowo-płciowej, androcentryzmie językowym, inkluzywności, i o tym, czemu „osoba” jest bardziej włączająca niż „człowiek”. (2021)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.youtube.com/watch?v=hCQhZI3Llts'
                     headline: 'Feminatywy? Tak, ale...'
-                    extra: ' – vlog z kanału <strong>Mateusza Adamczyka</strong>; pod koniec jest też o potrzebie reprezentacji niebinarności w języku (2021)'
+                    extra: ' – vlog z kanału {#bold}Mateusza Adamczyka{/bold}; pod koniec jest też o potrzebie reprezentacji niebinarności w języku (2021)'
                     quote: >
                         Jak pokazują współczesne badania, formy generyczne silniej kojarzą nam się z mężczyznami niż z kobietami,
                         i dlatego nie ma tutaj tej symetrii, ani w języku, ani poza nim.
@@ -901,22 +901,22 @@ links:
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/KatedraPerformatykiUniwersytetJagiellonski/videos/493693892433164'
                     headline: 'W stronę niebinarności. Nowe relacje w języku'
-                    extra: ' – dyskusja z udziałem Andrei Vos (RJN) i Agi Zano w ramach cyklu <em>#perfo_dyskutujemy</em>, <strong>Katedra Performatyki UW</strong> (2022)'
+                    extra: ' – dyskusja z udziałem Andrei Vos (RJN) i Agi Zano w ramach cyklu {#italics}#perfo_dyskutujemy{/italics}, {#bold}Katedra Performatyki UW{/bold} (2022)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.instagram.com/tv/CfJ_qxUo2Ne/'
                     headline: 'Webinar o inkluzywności języka z okazji Pride Month'
-                    extra: ' z udziałem Anety Korycińskiej (Baby od polskiego) oraz Szymona Miśka (RJN) i Andrei Vos (RJN), <strong>European Youth Parliament</strong> (2022)'
+                    extra: ' z udziałem Anety Korycińskiej (Baby od polskiego) oraz Szymona Miśka (RJN) i Andrei Vos (RJN), {#bold}European Youth Parliament{/bold} (2022)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.youtube.com/watch?v=l-YrKLBFXfI'
                     headline: 'Jak mówić, aby nie wykluczać?'
-                    extra: ' – webinar prowadzony przez Archiego Pałkę (RJN) skierowany do osób nauczycielskich, <strong>Stonewall TV</strong> (2022)'
+                    extra: ' – webinar prowadzony przez Archiego Pałkę (RJN) skierowany do osób nauczycielskich, {#bold}Stonewall TV{/bold} (2022)'
                 -
                     icon: 'podcast'
                     url: 'https://www.o-jezyku.pl/2022/07/09/jezyk-neutralny-cala-rozmowa-z-szymonem-miskiem-r1/'
                     headline: 'Niebinarność, inkluzywność i język.'
-                    extra: ' – pierwsza część rozmowy z Szymonem Miśkiem (RJN) w podcaście <strong><em>Językowe Kontrowersje</em></strong> (2022)'
+                    extra: ' – pierwsza część rozmowy z Szymonem Miśkiem (RJN) w podcaście {#bold}{#italics}Językowe Kontrowersje{/italics}{/bold} (2022)'
                     quote:
                         - >
                             W pierwszej części rozmowy skupiamy się na tym, czym w ogóle jest niebinarność i jak jest wyrażana w języku.
@@ -928,7 +928,7 @@ links:
                     icon: 'podcast'
                     url: 'https://www.o-jezyku.pl/2022/07/11/jezyk-neutralny-feminatywy-zaimki-r1-cz-2/'
                     headline: 'Język neutralny, feminatywy, zaimki.'
-                    extra: ' – druga część rozmowy z Szymonem Miśkiem (RJN) w podcaście <strong><em>Językowe Kontrowersje</em></strong> (2022)'
+                    extra: ' – druga część rozmowy z Szymonem Miśkiem (RJN) w podcaście {#bold}{#italics}Językowe Kontrowersje{/italics}{/bold} (2022)'
                     quote:
                         - >
                             W drugiej części przyglądamy się historii zaimków, które mogą być używane przez osoby niebinarne,
@@ -942,7 +942,7 @@ links:
                     icon: 'podcast'
                     url: 'https://www.o-jezyku.pl/2022/07/17/jezyk-neutralny-pojecia-tlumaczenia-r1-cz-3/'
                     headline: 'Język neutralny, pojęcia, tłumaczenia.'
-                    extra: ' – trzecia część rozmowy z Szymonem Miśkiem (RJN) w podcaście <strong><em>Językowe Kontrowersje</em></strong> (2022)'
+                    extra: ' – trzecia część rozmowy z Szymonem Miśkiem (RJN) w podcaście {#bold}{#italics}Językowe Kontrowersje{/italics}{/bold} (2022)'
                     quote:
                         - >
                             W trzecim i ostatnim już odcinku rozmowy o neutratywach omówimy kilka ważnych terminów dotyczących
@@ -955,23 +955,23 @@ links:
                     icon: 'play-circle'
                     url: 'https://web.swps.pl/strefa-kultur/archiwum/601-webinar/25319-gosc-czy-goscini-feminatywy-i-neutratywy-po-polsku-i-po-hiszpansku-webinar'
                     headline: 'Gość czy gościni? Feminatywy i neutratywy po polsku i po hiszpańsku'
-                    extra: ' - webinar z udziałem dra Macieja Jaskota i dr Katarzyny Grunt-Mejer w ramach projektu <em>Strefa Kultur</em>, <strong>Uniwersytet SWPS</strong> (2023)'
+                    extra: ' - webinar z udziałem dra Macieja Jaskota i dr Katarzyny Grunt-Mejer w ramach projektu {#italics}Strefa Kultur{/italics}, {#bold}Uniwersytet SWPS{/bold} (2023)'
                     quote: >
-                        \[…] Dla jednych to nowa norma, dla innych niezrozumiała i niepotrzebna “nowomowa”.
+                        […] Dla jednych to nowa norma, dla innych niezrozumiała i niepotrzebna “nowomowa”.
                         Z drugiej strony, wraz z coraz większą liczbą osób nie identyfikujących się z binarnym podziałem
                         na kobiety i mężczyzn powstaje pytanie o to, jak się do nich zwracać, stąd różne propozycje rozwiązań
                         nazywanych neutratywami. Gość czy gościni? Studenci czy osoby studenckie?
-                        Czy taka debata na temat feminatywów i neutratywów toczy się również w języku hiszpańskim? \[…]
+                        Czy taka debata na temat feminatywów i neutratywów toczy się również w języku hiszpańskim? […]
                 -
                     icon: 'play-circle'
                     url: 'https://www.youtube.com/watch?v=EEBPHfvxE-0'
                     headline: 'Feminatywy, maskulinatywy, osobatywy, neutratywy, dukatywy - Kim jestem? O kim mówię? Do kogo mówię?'
-                    extra: ' – wykład prof. Jolanty Tambor, <strong>Polska Półka Filmowa</strong> (2023)'
+                    extra: ' – wykład prof. Jolanty Tambor, {#bold}Polska Półka Filmowa{/bold} (2023)'
                 -
                     icon: 'play-circle'
                     url: 'https://www.youtube.com/watch?v=MYH2qGScEVk'
                     headline: 'FEMINATYWY. O genderowej nowomowie słów kilka.'
-                    extra: 'Maciej Makselon na <strong>TEDxKoszalin</strong> (2023)'
+                    extra: 'Maciej Makselon na {#bold}TEDxKoszalin{/bold} (2023)'
         other:
             name: 'Inne'
             entries:
@@ -994,7 +994,10 @@ links:
                     headline: 'Hasło „osobatyw”'
                     extra: ' – Obserwatorium Językowe Uniwersytetu Warszawskiego (2022)'
                     quote: >
-                        Osobatyw to wyrażenie niewskazujące na płeć osoby, o której się mówi. Składa się z wyrazu osoba oraz imiesłowu przymiotnikowego lub przymiotnika, np. osoba studencka, osoba partnerska, osoba kandydująca. Osobatywy są częścią komunikacji inkluzywnej (niewykluczającej). Słowo używane zwłaszcza przez osoby działające na rzecz równouprawnienia. \[…] Osobatywy to kompromis. Bo oprócz nich wśród pomysłów na neutralne płciowo rzeczowniki są zgodne gramatycznie z rodzajem neutralnym neutratywy
+                        Osobatyw to wyrażenie niewskazujące na płeć osoby, o której się mówi. Składa się z wyrazu osoba oraz imiesłowu przymiotnikowego lub przymiotnika,
+                        np. osoba studencka, osoba partnerska, osoba kandydująca. Osobatywy są częścią komunikacji inkluzywnej (niewykluczającej).
+                        Słowo używane zwłaszcza przez osoby działające na rzecz równouprawnienia. […] Osobatywy to kompromis.
+                        Bo oprócz nich wśród pomysłów na neutralne płciowo rzeczowniki są zgodne gramatycznie z rodzajem neutralnym neutratywy.
 
     links:
         -
@@ -1051,12 +1054,12 @@ links:
             icon: 'gamepad-alt'
             url: 'https://twitter.com/neutratywy/status/1329918251560787968'
             headline: 'Gra „Bugsnax”'
-            extra: 'w której występuje postać niebinarna używająca {/onu=dukazimów}.'
+            extra: 'w której występuje postać niebinarna używająca {#link to=|/onu|}dukazimów{/link}.'
         -
             icon: 'microphone-stand'
             url: 'https://6kolorowgier.pl/od-poczatku-wiedzialam-ze-nie-chce-przepuszczac-flooftyenu-przez-magiel-ciswashingu-wywiad-z-ola-lubinska-tlumaczka-pierwszej-gry-wideo-z-dukaizmami/'
             headline: '„Od początku wiedziałam, że nie chcę przepuszczać Floofty’enu przez magiel ciswashingu” – wywiad z Olą Lubińską, tłumaczką pierwszej gry wideo z dukaizmami'
-            extra: '– <strong>6 kolorów gier wideo</strong>'
+            extra: '– {#bold}6 kolorów gier wideo{/bold}'
             quote: >
                 Od początku wiedziałam, że nie chcę przepuszczać Floofty’enu przez magiel ciswashingu.
                 To jednak łatwiej było stwierdzić w teorii, niż zastosować w praktyce,
@@ -2296,25 +2299,25 @@ links:
             icon: 'newspaper'
             url: 'https://queer.pl/artykul/204685/zaimkipl-strona-jezyk-polski-niebinarnosc'
             headline: 'Zaimki.pl: powstała strona ułatwiająca dostosowanie języka polskiego osobom niebinarnym. Rozmawialiśmy z jej twórcą i twórczynium'
-            extra: 'rozmowa Klaudii Bobeli z Andreą Vos (RJN) i Pawłem Ausirem Dembowskim (RJN); <strong>Queer.pl</strong> (28.07.2020)'
+            extra: 'rozmowa Klaudii Bobeli z Andreą Vos (RJN) i Pawłem Ausirem Dembowskim (RJN); {#bold}Queer.pl{/bold} (28.07.2020)'
         -
             icon: 'radio'
-            extra: 'Sybil Grzybowski (RJN) i Paweł Ausir Dembowski (RJN) w podkaście Joanny Frejus w <strong>Halo.Radio</strong> (23.08.2020). Niestety odcinek nie jest już dostępny.'
+            extra: 'Sybil Grzybowski (RJN) i Paweł Ausir Dembowski (RJN) w podkaście Joanny Frejus w {#bold}Halo.Radio{/bold} (23.08.2020). Niestety odcinek nie jest już dostępny.'
         -
             icon: 'play-circle'
             url: 'https://www.facebook.com/watch/?v=3605197302863422'
             headline: 'Niebinarność i język.'
-            extra: 'Andrea Vos (RJN), Paweł Ausir Dembowski (RJN) i Kaha prowadząca profil {https://www.instagram.com/inkluzywnamowa=Inkluzywna Mowa} w rozmowie z Magdą Dropek i Julią Nonewicz z <strong>Queerowego Maja</strong> (30.09.2020)'
+            extra: 'Andrea Vos (RJN), Paweł Ausir Dembowski (RJN) i Kaha prowadząca profil {#link to=|https://www.instagram.com/inkluzywnamowa|}Inkluzywna Mowa{/link} w rozmowie z Magdą Dropek i Julią Nonewicz z {#bold}Queerowego Maja{/bold} (30.09.2020)'
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=wpxlmYBZywM'
             headline: 'Jestem osobą niebinarną.'
-            extra: 'Rozmowa Rafała Różewicza z Sybilem Grzybowskim (RJN) na kanale <strong>Stara Piekarnia</strong> (28.12.2020); o <em>Słowniku Neutratywów</em> i <em>zaimki.pl</em> od 6:20'
+            extra: 'Rozmowa Rafała Różewicza z Sybilem Grzybowskim (RJN) na kanale {#bold}Stara Piekarnia{/bold} (28.12.2020); o {#italics}Słowniku Neutratywów{/italics} i {#italics}zaimki.pl{/italics} od 6:20'
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=HOQazoVKf3c'
             headline: 'Godzina bez fikcji (odc. 5).'
-            extra: 'Sybil Grzybowski (RJN), Julia Maciocha i Mateusz Adamczyk w programie Wojciecha Szota na kanale <strong>Reset Obywatelski</strong> (30.12.2020)'
+            extra: 'Sybil Grzybowski (RJN), Julia Maciocha i Mateusz Adamczyk w programie Wojciecha Szota na kanale {#bold}Reset Obywatelski{/bold} (30.12.2020)'
             quote: >
                 Są różne problemy, jedne są bardziej podstawowe, inne mniej, ale wszystkie możemy rozwiązywać jednocześnie.
                 Bo to nie jest tak, że w momencie, w którym rozwiązujemy te bardziej poważne problemy, u kogoś nie znajdzie się siła by rozwiązać te mniejsze.
@@ -2323,7 +2326,7 @@ links:
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=OKI_7pbziLM'
             headline: 'Czy TERF to slur?'
-            extra: 'Anna Tess Gołębiowska (RJN) i Elia Król w podkaście <strong>Pok0chawszy Mówi</strong> Rienki Kasperowicz (18.01.2021); o <em>Słowniku Neutratywów</em> i <em>zaimki.pl</em> od 1:20:00'
+            extra: 'Anna Tess Gołębiowska (RJN) i Elia Król w podkaście {#bold}Pok0chawszy Mówi{/bold} Rienki Kasperowicz (18.01.2021); o {#italics}Słowniku Neutratywów{/italics} i {#italics}zaimki.pl{/italics} od 1:20:00'
             quote: >
                 Pomysł był dość prosty, analogiczny do feminatywów, że skoro feminatywy wkluczają kobiety do obecności w języku,
                 to tak samo powinno się wkluczać osoby niebinarne, które w tym momencie w języku polskim reprezentacji nie mają.
@@ -2336,11 +2339,11 @@ links:
             icon: 'podcast'
             url: 'https://open.spotify.com/episode/286zTXBHA0ChWNaWSwgFa0'
             headline: 'El lenguaje inclusivo de lxs polacxs'
-            extra: 'Paweł Ausir Dembowski (RJN) i Dante Uribe (RJN) w hiszpańskojęzycznym podkaście <strong>Proyecto Polonia</strong> (01.2021)'
+            extra: 'Paweł Ausir Dembowski (RJN) i Dante Uribe (RJN) w hiszpańskojęzycznym podkaście {#bold}Proyecto Polonia{/bold} (01.2021)'
         -
             icon: 'play-circle'
             url: 'https://www.facebook.com/lobby.lgbtq/videos/117221526885267'
-            headline: 'Konferencja prasowa <strong>Lobby LGBTQ</strong> ws. transfobii w <em>Gazecie Wyborczej</em>.'
+            headline: 'Konferencja prasowa {#bold}Lobby LGBTQ{/bold} ws. transfobii w {#italics}Gazecie Wyborczej{/italics}.'
             extra: '– przemówienie Archiego Pałki (RJN) (01.2021)'
             quote: >
                 Każdego dnia walczymy o widoczność osób będących pod parasolem transpłciowości
@@ -2348,32 +2351,32 @@ links:
                 dokładamy wszelkich starań, by rodzaj neutralny nie był rodzajem infantylnym,
                 by zaimki inne niż ona i on przestały brzmieć dziwnie.
                 Robimy to wszystko po to, by żadna osoba nie czuła się i nie była osobą wykluczoną,
-                dlatego właśnie popieramy i podpisałośmy list otwarty do <em>Gazety Wyborczej</em>.
+                dlatego właśnie popieramy i podpisałośmy list otwarty do {#italics}Gazety Wyborczej{/italics}.
         -
             icon: 'play-circle'
             url: 'https://fakty.tvn24.pl/fakty-po-poludniu,96/demi-lovato-mowi-ze-jest-osoba-niebinarna,1061387.html'
             headline: 'Demi Lovato ogłasza, że jest osobą niebinarną'
-            extra: 'Sybil Grzybowski (RJN) w materiale <strong>TVN24</strong> (05.2021)'
+            extra: 'Sybil Grzybowski (RJN) w materiale {#bold}TVN24{/bold} (05.2021)'
         -
             icon: 'play-circle'
             url: 'https://www.facebook.com/gdynaukajestkobieta/videos/193680249317891'
             headline: 'Tip-top. Krok w stronę feminatywów.'
-            extra: 'pokaz filmu i dyskusja w ramach projektu <em>Gdy nauka jest kobietą</em> z udziałem prof. Agnieszki Kiełkiewicz-Janowiak, Mai Staśko i Sybila Grzybowskiego (RJN), <strong>Uniwersytet Adama Mickiewicza w Poznaniu</strong> (09.06.2021)'
+            extra: 'pokaz filmu i dyskusja w ramach projektu {#italics}Gdy nauka jest kobietą{/italics} z udziałem prof. Agnieszki Kiełkiewicz-Janowiak, Mai Staśko i Sybila Grzybowskiego (RJN), {#bold}Uniwersytet Adama Mickiewicza w Poznaniu{/bold} (09.06.2021)'
         -
             icon: 'podcast'
             url: 'https://spoti.fi/3DsrA0J'
             headline: 'Język niebinarny dla początkujących.'
-            extra: 'Archie Pałka (RJN) w podcaście <strong>Dobrze zrozumieć</strong> w ramach kampanii {http://www.todziala.org=<strong>To działa!</strong>} (08.2021)'
+            extra: 'Archie Pałka (RJN) w podcaście {#bold}Dobrze zrozumieć{/bold} w ramach kampanii {#link to=|http://www.todziala.org|}{#bold}To działa!{/bold}{/link} (08.2021)'
         -
             icon: 'play-circle'
             url: 'https://www.facebook.com/kulturarownosci/videos/6496303737054192/'
             headline: 'Nauczyłoś się? Podstawy języka neutralnego'
-            extra: 'wykład Sybila Grzybowskiego (RJN) na <em>Festiwalu Równych Praw 2021</em> organizwanego przez <strong>Kulturę Równości</strong> (30.09.2021)'
+            extra: 'wykład Sybila Grzybowskiego (RJN) na {#italics}Festiwalu Równych Praw 2021{/italics} organizwanego przez {#bold}Kulturę Równości{/bold} (30.09.2021)'
         -
             icon: 'newspaper'
             url: 'https://www.newsweek.pl/polska/spoleczenstwo/zaimki-osobowe-uzywane-wobec-osob-transplciowych-cisplciowych-niebinarnych-neutratywy/fs5cdl5'
             headline: 'Wkurzająca maniera czy początek rewolucji? O co chodzi z zaimkami neutralnymi płciowo.'
-            extra: 'Rozmowa Agnieszki Żądło z Andreą Vos (RJN) i Kafką (RJN), <strong>Newsweek</strong> (18.10.2021)'
+            extra: 'Rozmowa Agnieszki Żądło z Andreą Vos (RJN) i Kafką (RJN), {#bold}Newsweek{/bold} (18.10.2021)'
             quote: >
                 NEWSWEEK: To początek rewolucji w języku?<br>
                 KAFKA: Formy neutralne nie są nowe, a po prostu nie są bardzo powszechne w języku polskim.
@@ -2385,12 +2388,12 @@ links:
             icon: 'newspaper'
             url: 'https://queer.pl/artykul/206004/miedzynarodowy-dzien-zaimkow-rozmowa-z-rada-jezyka-neutralnego-prowadzaca-strone-zaimkipl'
             headline: 'Międzynarodowy Dzień Zaimków: rozmowa z Radą Języka Neutralnego, prowadzącą stronę zaimki.pl'
-            extra: 'rozmowa Julii Grabanii z kolektywem <em>Rada Języka Neutralnego</em> na łamach <strong>Queer.pl</strong> (20.10.2021)'
+            extra: 'rozmowa Julii Grabanii z kolektywem {#italics}Rada Języka Neutralnego{/italics} na łamach {#bold}Queer.pl{/bold} (20.10.2021)'
             quote: >
                 Queer.pl: Czy Waszym zdaniem jest szansa, aby język polski dostosował się w bliższej
                 lub dalszej przyszłości do języka niebinarnego?
                 Chociażby w języku angielskim kwestia ta jest o wiele łatwiejsza z uwagi na bezpłciowe formy czasowników.<br>
-                \[…]<br>
+                […]<br>
                 Archie: Zdaje się być to możliwe. Nie poświęcałobyśmy na ten projekt tyle czasu i energii,
                 gdybyśmy nie wierzyły w jego powodzenie. Grupa osób, które korzystają ze strony zaimki.pl
                 jest na tyle duża, że jesteśmy w stanie stwierdzić, jak wielkie jest zapotrzebowanie
@@ -2400,7 +2403,7 @@ links:
             icon: 'newspaper'
             url: 'https://6kolorowgier.pl/o-jenu-dukaizmy-w-tlumaczeniu/'
             headline: 'O jenu! Dukaizmy w tłumaczeniu!'
-            extra: 'Artykuł na blogu <strong>6 kolorów gier wideo</strong> z wypowiedzią Pawła Ausira Dembowskiego (19.11.2021)'
+            extra: 'Artykuł na blogu {#bold}6 kolorów gier wideo{/bold} z wypowiedzią Pawła Ausira Dembowskiego (19.11.2021)'
             quote: >
                 A co dalej? W którą stronę ten cały proces pójdzie? Pozostaje nam obserwować i szanować to,
                 jeżeli prawdziwa osoba bardziej odnajduje się w dukatywach, iksatywach, neutratywach, osobatywach,
@@ -2410,11 +2413,11 @@ links:
             icon: 'play-circle'
             url: 'https://www.facebook.com/PalacPotockichKrakow/videos/332716851726383'
             headline: 'W(y)kluczenia: Wszystkie się zmieścimy. Rozmowa o inkluzywnej polszczyźnie.'
-            extra: 'Sybil Grzybowski (RJN), Paweł Cywiński i Kamil Kopacewicz w rozmowie z Olą Migalską w ramach cyklu organizowanego przez <strong>Krakowskie Biuro Festiwalowe</strong> (17.12.2021)'
+            extra: 'Sybil Grzybowski (RJN), Paweł Cywiński i Kamil Kopacewicz w rozmowie z Olą Migalską w ramach cyklu organizowanego przez {#bold}Krakowskie Biuro Festiwalowe{/bold} (17.12.2021)'
             quote: >
                 Ja też może od razu jeszcze dodam tak ad vocem do tych emoji, czy też do tego tworzenia konstruktów,
                 z perspektywy osoby należącej do jednej ze stygmatyzowanych mniejszości,
-                że to \[bardzo istotne], jakiego języka użyjemy, patrząc na ten ładunek emocjonalny czy te konstrukty,
+                że to [bardzo istotne], jakiego języka użyjemy, patrząc na ten ładunek emocjonalny czy te konstrukty,
                 jakie tworzą się w głowach osób odbierających.
                 Język może realnie zagrażać lub też ratować życie, po prostu.
         -
@@ -2422,42 +2425,42 @@ links:
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=m_6n2-ef1rw'
             headline: 'Lenguaje inklusivo – tambyen en Ladino.'
-            extra: 'Paweł Ausir Dembowski (RJN) na kanale <strong>Ladino 21</strong> (22.01.2022)'
+            extra: 'Paweł Ausir Dembowski (RJN) na kanale {#bold}Ladino 21{/bold} (22.01.2022)'
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=aU4uPwt0QOU'
             headline: 'Jak mówić neutralnie płciowo?'
-            extra: 'Archie Pałka (RJN) na kanale <strong>Stonewall TV</strong> (19.06.2022)'
+            extra: 'Archie Pałka (RJN) na kanale {#bold}Stonewall TV{/bold} (19.06.2022)'
         -
             icon: 'play-circle'
             url: 'https://www.instagram.com/tv/CgxBjt4D8GQ/'
             headline: 'O języku niebinarnym.'
-            extra: 'Rozmowa Łukasza Chmary z wydawnictwa <strong>We Need Ya</strong> z Andreą Vos (RJN) z okazji premiery książki <em>Wszystkiego, co najlepsze</em> (02.08.2022)'
+            extra: 'Rozmowa Łukasza Chmary z wydawnictwa {#bold}We Need Ya{/bold} z Andreą Vos (RJN) z okazji premiery książki {#italics}Wszystkiego, co najlepsze{/italics} (02.08.2022)'
         -
             icon: 'play-circle'
             url: 'https://youtube.com/watch?v=gTgG9IDOpNc'
             headline: 'Trans Show: Niebinarny j. polski, odc. 3.'
-            extra: 'Andrea Vos (RJN) i Szymon Misiek (RJN) w programie Angeli Getler na kanale <strong>Reset Obywatelski</strong> (26.09.2022)'
+            extra: 'Andrea Vos (RJN) i Szymon Misiek (RJN) w programie Angeli Getler na kanale {#bold}Reset Obywatelski{/bold} (26.09.2022)'
         -
             icon: 'newspaper'
             url: 'https://www.glamour.pl/artykul/jezyka-nie-skrzywdzisz-ale-mozesz-skrzywdzic-czlowieka-andrea-vos-i-anna-tess-golebiowska-o-jezyku-neutralnym-plciowo-221205101113'
             headline: 'Języka nie skrzywdzisz, ale możesz skrzywdzić człowieka'
-            extra: 'Andrea Vos (RJN) i Anna Tess Gołębiowska (RJN) w rozmowie z Anną Jastrzebską dla <strong>Glamour</strong> (05.12.2021)'
+            extra: 'Andrea Vos (RJN) i Anna Tess Gołębiowska (RJN) w rozmowie z Anną Jastrzebską dla {#bold}Glamour{/bold} (05.12.2021)'
         -
             icon: 'radio'
             url: 'https://audycje.tokfm.pl/podcast/133977,-Zaglada-jezyka-i-jego-jej-ich-psucie-Czy-wojne-o-feminatywy-zastapi-wojna-o-jezyk-neutralny-plciowo'
             headline: '"Zagłada języka i jego/jej/ich psucie". Czy wojnę o feminatywy zastąpi wojna o język neutralny płciowo?'
-            extra: 'Szymon Misiek (RJN) u Anny Piekutowskiej w audycji <strong>Poranek Radia TOK FM</strong> (08.01.2023)'
+            extra: 'Szymon Misiek (RJN) u Anny Piekutowskiej w audycji {#bold}Poranek Radia TOK FM{/bold} (08.01.2023)'
         -
             icon: 'newspaper'
             url: 'https://styl.interia.pl/spoleczenstwo/news-nie-jestesmy-kobietami-ani-mezczyznami-osoby-niebinarne-walc,nId,6898437'
             headline: '“Nie jesteśmy kobietami ani mężczyznami”. Osoby niebinarne walczą o uznanie ich tożsamości.'
-            extra: 'Andrea Vos (RJN) i Anna Tess Gołębiowska (RJN) w rozmowie z Julią Grabią na portalu <strong>Styl.pl</strong> (14.07.2023)'
+            extra: 'Andrea Vos (RJN) i Anna Tess Gołębiowska (RJN) w rozmowie z Julią Grabią na portalu {#bold}Styl.pl{/bold} (14.07.2023)'
         -
             icon: 'newspaper'
             url: 'https://www.vogue.pl/a/jak-nowoczesnie-mowic-o-kwestiach-plci-i-spolecznosci-lgbt'
             headline: 'Lekcja polskiego: Jak nowocześnie mówić o kwestiach płci i społeczności LGBT+?'
-            extra: 'Archie Pałka (RJN) opowiada o języku inkluzywnym w artykule Basi Czyżewskiej dla <strong>Vogue Polska</strong> (04.11.2023)'
+            extra: 'Archie Pałka (RJN) opowiada o języku inkluzywnym w artykule Basi Czyżewskiej dla {#bold}Vogue Polska{/bold} (04.11.2023)'
             quote: >
                 Terminy czy słowa nie są złe w oczywisty sposób, często się dezaktualizują, zmieniają intencje rozmówców
                 i ranią – mówi Archie Pałka (on-ono/jego), osoba trenerska w grupie Stonewall i osoba członkowska
@@ -2467,20 +2470,20 @@ links:
             icon: 'podcast'
             url: 'https://diuna.biz/szymon-misiek/?fbclid=IwAR1DF1louZWjM9WjUH-0pCXA9v8HnEci3BmDJjC-IUaqI5hEeUeNlcgnda0'
             headline: '#144 Jak mówić niebinarnie?'
-            extra: 'Szymon Misiek (RJN) w podkaście <strong>PRZEtłumacze</strong> (04.03.2024)'
+            extra: 'Szymon Misiek (RJN) w podkaście {#bold}PRZEtłumacze{/bold} (04.03.2024)'
         -
             icon: 'newspaper'
             url: 'https://forsal.pl/gospodarka/polityka/artykuly/9443751,pani-minister-ministra-a-moze-ministrze-nowy-rzad-nowy-jezyk.html'
             headline: 'Pani minister, ministra, a może… ministrzę? Nowy rząd, nowy język'
-            extra: 'Szymon Misiek (RJN) wypowiedział się na potrzeby artykułu Jolanty Nabiałek dla <strong>Forsal.pl</strong> (08.03.2024)'
+            extra: 'Szymon Misiek (RJN) wypowiedział się na potrzeby artykułu Jolanty Nabiałek dla {#bold}Forsal.pl{/bold} (08.03.2024)'
             quote: >
                 Z przeprowadzanego przez nasz kolektyw od 2021 roku badania „Niebinarny Spis Powszechny” wynika, że
                 coraz większej ilości osób niebinarnych odpowiada używanie rodzaju neutralnego. W ostatniej edycji
-                zadeklarowało to aż 48 proc.! Tym osobom odpowiadają wyrażenia w rodzaju: <em>byłom wesołe, wykonałoś
-                zadanie, ono jest bardzo kompetentne</em>. Ale jeśli chodzi o same neutratywy, czyli rzeczowniki osobowe
+                zadeklarowało to aż 48 proc.! Tym osobom odpowiadają wyrażenia w rodzaju: {#italics}byłom wesołe, wykonałoś
+                zadanie, ono jest bardzo kompetentne{/italics}. Ale jeśli chodzi o same neutratywy, czyli rzeczowniki osobowe
                 w rodzaju neutralnym, to są one dużo mniej popularne (w zeszłorocznej edycji używanie ich deklarowało
                 11,7 proc. osób respondenckich). Być może wynika to z tego, że często nie mamy pewności, jak je tworzyć:
-                <em>ministrze, ministrzę, ministro, ministrum</em>?
+                {#italics}ministrze, ministrzę, ministro, ministrum{/italics}?
         -
             icon: 'podium'
             headline: 'Ono, onu, they, xe'
@@ -2531,12 +2534,12 @@ links:
             icon: 'newspaper'
             url: 'https://queer.pl/artykul/205052/niebinarne-postaci-w-uniwersum-gwiezdnych-wojen-jak-unika-sie-neutratywow-w-polskim-tlumaczeniu'
             headline: 'Niebinarne postaci w uniwersum "Gwiezdnych wojen". Jak unika się neutratywów w polskim tłumaczeniu?'
-            extra: ' - <em>Queer.pl</em> (12.11.2020)'
+            extra: ' - {#italics}Queer.pl{/italics} (12.11.2020)'
         -
             icon: 'newspaper'
             url: 'https://vibez.pl/wydarzenia/osoby-transplciowe-kim-sa-i-jak-sie-do-nich-zwracac-oto-krotki-poradnik-6577363618974496a'
             headline: 'Osoby transpłciowe - kim są i jak się do nich zwracać? Oto krótki poradnik.'
-            extra: ' - Anna Rusak, <strong>Vibez.pl</strong> (20.11.2020)'
+            extra: ' - Anna Rusak, {#bold}Vibez.pl{/bold} (20.11.2020)'
             quote: >
                 Pomocne mogą się też okazać neutratywy, czyli słowa i zwroty, które nie są nacechowane płciowo.
                 Niestety nasz język jest ubogi w formy niebinarne, takie jak choćby angielskie zaimki they/them,
@@ -2550,7 +2553,7 @@ links:
             icon: 'newspaper'
             url: 'https://wyborcza.pl/duzyformat/7,127290,26594089,od-pewnego-czasu-gdy-prowadze-jakies-spotkanie-zwracam-sie.html'
             headline: 'Od pewnego czasu, gdy prowadzę jakieś spotkanie, zwracam się do zebranych per „panie, panowie i osoby niebinarne”'
-            extra: ' - Wojeciech Orliński, <strong>Duży Format</strong> (14.12.2020)'
+            extra: ' - Wojeciech Orliński, {#bold}Duży Format{/bold} (14.12.2020)'
             quote: >
                 Wprawdzie już nie prowadzę słowniczka neologizmów, dalej się jednak uważnie przyglądam przemianom języka.
                 Za najciekawsze słowo roku 2020 uważam "neutratyw".
@@ -2558,19 +2561,19 @@ links:
             icon: 'radio'
             url: 'https://rss.com/podcasts/bezwstydny/75056/'
             headline: 'Niebinarność, neutratywy i prawa człowieka.'
-            extra: 'Rozmowa z Wiktorem Dynarskim w <strong>Bezwstydne Podcast</strong>; o <em>Zaimki.pl</em> i neutratywach w okolicach 13:40'
+            extra: 'Rozmowa z Wiktorem Dynarskim w {#bold}Bezwstydne Podcast{/bold}; o {#italics}Zaimki.pl{/italics} i neutratywach w okolicach 13:40'
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=aOyaeI30uKA'
             headline: '025: Inkluzywny język'
-            extra: 'Kaha z {https://https://www.instagram.com/inkluzywnamowa=Inkluzywnej Mowy} w podkaście <strong>SZAJN na głos</strong> (12.2020); o <em>zaimki.pl</em> w okolicach 11:11'
+            extra: 'Kaha z {#link to=|https://https://www.instagram.com/inkluzywnamowa|}Inkluzywnej Mowy{/link} w podkaście {#bold}SZAJN na głos{/bold} (12.2020); o {#italics}zaimki.pl{/italics} w okolicach 11:11'
         -
             icon: 'book'
             url: 'https://sjp.pwn.pl/mlodziezowe-slowo-roku/haslo/130-tysiecy-zgloszen-w-plebiscycie-Mlodziezowe-Slowo-Roku-2020-Komentarz-Anny-Ewy-Wileczek-po-miesiacu;6952033.html'
             headline: '130 tysięcy zgłoszeń w plebiscycie Młodzieżowe Słowo Roku 2020!'
-            extra: 'Komentarz dr hab. Anny Wileczek w serwisie <strong>sjp.pwn.pl</strong> odnotowujący pojawienie się neutratywu (18.11.2020)'
+            extra: 'Komentarz dr hab. Anny Wileczek w serwisie {#bold}sjp.pwn.pl{/bold} odnotowujący pojawienie się neutratywu (18.11.2020)'
             quote: >
-                \[Młodzież] Dokonuje jednoznacznej identyfikacji osób
+                [Młodzież] Dokonuje jednoznacznej identyfikacji osób
                 – od neutralnych: typiarz/typiara/, ziomal/ziomówa oraz „neutratywnie” motywowanego ziomczę
                 – po nacechowane pozytywnie formy typu: hotówa ‘atrakcyjna osoba najczęściej płci męskiej’
                 lub chad ‘niezwykle przystojny chłopak, obiekt powszechnej adoracji’,
@@ -2579,11 +2582,11 @@ links:
             icon: 'newspaper'
             url: 'https://przekroj.pl/kultura/od-zjarania-swiata-rozmowa-z-marcelim-szpakiem-maciej-stroinski'
             headline: 'Od zjarania świata.'
-            extra: 'Rozmowa Macieja Stroińskiego z tłumaczem Marcelim Szpakiem w <strong>Przekroju</strong> (28.12.2020)'
+            extra: 'Rozmowa Macieja Stroińskiego z tłumaczem Marcelim Szpakiem w {#bold}Przekroju{/bold} (28.12.2020)'
             quote: >
                 Drugi ogromny poligon neopolszczyzny to wszelkiej maści queerowe i gender-benderowe fora, grupy i strony,
-                \[…] tam wykuwa się całkowicie nowa forma języka, dostosowana do opisywania zjawisk dotychczas
-                po polsku nieopisanych lub opisywanych na głębokich zapożyczeniach z angielszczyzny \[…]
+                […] tam wykuwa się całkowicie nowa forma języka, dostosowana do opisywania zjawisk dotychczas
+                po polsku nieopisanych lub opisywanych na głębokich zapożyczeniach z angielszczyzny […]
                 Totalnie kibicuję tym dzieciakom, bo nie walczą z językiem dla popisów formalnych,
                 dogłaskania własnego ego czy czystej radości trollingu (choć są wśród nich też trolle wybitne),
                 tylko potrzebna im taka polszczyzna, w której mogą opisać siebie we własnych kategoriach,
@@ -2596,7 +2599,7 @@ links:
             icon: 'newspaper'
             url: 'https://babaodpolskiego.pl/2021/01/17/neutratywy/'
             headline: 'Neutratywy.'
-            extra: 'Wpis na blogu Anety Korycińskiej <strong>Baba od polskiego</strong> (17.02.2021)'
+            extra: 'Wpis na blogu Anety Korycińskiej {#bold}Baba od polskiego{/bold} (17.02.2021)'
             quote: >
                 W spektrum możliwości  neutralnego języka możecie odnaleźć się na stronie zaimki.pl
                 (to także portal dla wszystkich, którzy w języku szukają przestrzeni dla siebie).
@@ -2606,12 +2609,12 @@ links:
             icon: 'newspaper'
             url: 'https://queer.pl/news/205242/niebinarny-spis-powszechny-dolacz-do-badania-nad-niebinarnoscia-w-jezyku-polskim'
             headline: 'Niebinarny spis powszechny - dołącz do badania nad niebinarnością w języku polskim.'
-            extra: ' - <strong>Queer.pl</strong> (03.02.2021)'
+            extra: ' - {#bold}Queer.pl{/bold} (03.02.2021)'
         -
             icon: 'newspaper'
             url: 'https://formy.xyz/krotka-forma/jak-wspierac-neutralny-genderowo-proces-projektowy/'
             headline: 'Jak wspierać neutralny genderowo proces projektowy?'
-            extra: ' - Katarzyna Milczewska, <strong>formy.xyz</strong> (08.02.2021)'
+            extra: ' - Katarzyna Milczewska, {#bold}formy.xyz{/bold} (08.02.2021)'
             quote: >
                 Mów do osób! Zamiast męskoosobowych rzeczowników stosuj zwrot „osoby”.
                 To dobrze brzmiące, coraz bardziej popularne niebinarne rozwiązanie.
@@ -2623,12 +2626,12 @@ links:
             icon: 'newspaper'
             url: 'https://gazetalubuska.pl/on-ona-onu-trzy-plcie-to-tylko-metafora-czy-osoba-lgbt-czuje-sie-w-gorzowie-bezpiecznie/ar/c15-15436719?fbclid=IwAR1NuRd7YQXFXMdz7UilI7Rsj0NSyzqQap6D_5dIPk_iE4S1a86jthhyMGE'
             headline: 'On, ona, onu. „Trzy płcie to tylko metafora”. Czy osoba LGBT czuje się w Gorzowie bezpiecznie?'
-            extra: ' - Jarosław Miłkowski, <strong>Gazeta Lubuska</strong> (13.02.2021)'
+            extra: ' - Jarosław Miłkowski, {#bold}Gazeta Lubuska{/bold} (13.02.2021)'
         -
             icon: 'tv'
             url: 'https://youtu.be/p6hSUwqZ7v0?t=410'
             headline: 'Lewica na froncie walki z językiem polskim'
-            extra: ' – prześmiewczy (ale, o ironio, edukacyjny i robiący nam zasięgi) materiał o <em>zaimki.pl</em> w rządowej reżimówce <strong>#Jedziemy w TVP Info</strong>'
+            extra: ' – prześmiewczy (ale, o ironio, edukacyjny i robiący nam zasięgi) materiał o {#italics}zaimki.pl{/italics} w rządowej reżimówce {#bold}#Jedziemy w TVP Info{/bold}'
             quote: >
                 Tym razem lewica połączyła siły, aby stworzyć nowy język polski.
                 Jeżeli włożyli Państwo dużo pracy jako dzieci w celu nauczenia się na przykład poprawnego używania zaimków i końcówek,
@@ -2641,33 +2644,33 @@ links:
                 Tego jest bardzo dużo, można sobie poczytać. Oczywiście zachęcam do odwiedzin na stronie internetowej zaimki.pl;
                 można tam poćwiczyć język polski w jego przyszłej, nowej odsłonie.
             response: >
-                Nasza reakcja: {https://twitter.com/neutratywy/status/1370484817859596291=Tweet}
+                Nasza reakcja: {#link to=|https://twitter.com/neutratywy/status/1370484817859596291|}Tweet{/link}
         -
             icon: 'newspaper'
             url: 'https://wpolityce.pl/polityka/543316-feminatywy-sa-juz-passe-problemem-lewicy-sa-neutratywy'
             headline: '"Tęsknię za jenu śmiechem", czyli o zmaganiach lewicowej rewolucji z gramatyką postpłciową'
-            extra: ' - Dorota Łosiewicz, <strong>wPolityce.pl</strong> (16.03.2021)'
+            extra: ' - Dorota Łosiewicz, {#bold}wPolityce.pl{/bold} (16.03.2021)'
             quote: >
                 Nie wiem już czy się śmiać czy płakać.
                 Obawiam się, że to lewicowe szaleństwo nie ma końca lub gdzieś tam przy granicach absurdu
                 będzie musiała czyhać policja myśli, bo inaczej nie da się nad tym zapanować.
             response: >
-                Nasza odpowiedź: {/blog/czytanie-ze-zrozumieniem=„Czytanie ze zrozumieniem”}
+                Nasza odpowiedź: {#link to=|/blog/czytanie-ze-zrozumieniem|}„Czytanie ze zrozumieniem”{/link}
         -
             icon: 'newspaper'
             url: 'https://oko.press/mlodzi-coraz-czesciej-identyfikuja-sie-jako-lgbt-to-rewolucja-z-szacunku-i-empatii/'
             headline: 'Młodzi coraz częściej identyfikują się jako LGBT+. To rewolucja z szacunku i empatii'
-            extra: ' - Halszka Bezkurkow, <strong>OKO.press</strong> (21.03.2021)'
+            extra: ' - Halszka Bezkurkow, {#bold}OKO.press{/bold} (21.03.2021)'
             quote: >
                 „W tym sensie queer jest dla mnie przede wszystkim kulturą życzliwości.”
-                A pierwszą jej praktykę stanowi pytanie o czyjeś zaimki \[link do zaimki.pl].
+                A pierwszą jej praktykę stanowi pytanie o czyjeś zaimki [link do zaimki.pl].
                 To mały, ale wyraźny sygnał, że nie chcę powodować czyjegoś cierpienia,
                 nawet jeśli nie wszystko, co o sobie mówi, jest dla mnie zrozumiałe.
         -
             icon: 'newspaper'
             url: 'https://www.kajmanzzaokladki.pl/2021/03/23/julki-i-konserwy-slowo-o-wspolczesnej-polszczyznie/'
             headline: 'Krótki szkic o współczesnej polszczyźnie'
-            extra: ' – wpis na blogu <strong>Kajman zza okładki </strong> (23.03.2021)'
+            extra: ' – wpis na blogu {#bold}Kajman zza okładki {/bold} (23.03.2021)'
             quote: >
                 Ze wszystkich powyższych przykładów wyłania się dosyć mroczna wizja dzisiejszej polszczyzny –
                 jako narzędzia walki politycznej oraz młota na nielubiane grupy społeczne.
@@ -2694,12 +2697,12 @@ links:
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=V-uZqrT8ovw'
             headline: 'Jak mówić, by nie wykluczać.'
-            extra: 'Odcinek vloga <strong>Mówiąc Inaczej</strong> Pauliny Mikuły (06.05.2021)'
+            extra: 'Odcinek vloga {#bold}Mówiąc Inaczej{/bold} Pauliny Mikuły (06.05.2021)'
         -
             icon: 'newspaper'
             url: 'https://www.plotek.pl/plotek/7,154063,27103090,demi-lovato-oglasza-jestem-osoba-niebinarna.html'
             headline: 'Demi Lovato robi coming out na Instagramie: Identyfikuję się jako osoba niebinarna.'
-            extra: ' - Karolina Gawrot, <strong>Plotek.pl</strong> (19.05.2021)'
+            extra: ' - Karolina Gawrot, {#bold}Plotek.pl{/bold} (19.05.2021)'
             quote: >
                 Demi używa zaimków "they/them", które na polski w kontekście osób niebinarnych możemy tłumaczyć różnorako
                 - nie mamy wypracowanego jednego, konkretnego uzusu.
@@ -2709,7 +2712,7 @@ links:
             icon: 'newspaper'
             url: 'https://kultura.gazeta.pl/kultura/7,127222,27108402,nowa-samantha-w-seksie-w-wielkim-miescie-do-ekipy-dolacza.html'
             headline: 'Nowa Samantha w "Seksie w wielkim mieście"? Do ekipy dołącza niebinarna postać'
-            extra: ' - <strong>Gazeta.pl Kultura</strong> (20.05.2021)'
+            extra: ' - {#bold}Gazeta.pl Kultura{/bold} (20.05.2021)'
             quote: >
                 W języku polskim w kontekście osób niebinarnych nie mamy wypracowanego jednego, konkretnego uzusu.
                 Jedną z możliwości jest stosowanie znaku zastępującego, np. "pisałxm" lub "pisał_m".
@@ -2719,7 +2722,7 @@ links:
             icon: 'newspaper'
             url: 'https://vibez.pl/wydarzenia/dlaczego-demi-lovato-jest-piosenkarko-czyli-jak-mowic-o-osobach-niebinarnych-6641697426492384a'
             headline: 'Dlaczego Demi Lovato jest piosenkarko? Czyli jak mówić o osobach niebinarnych'
-            extra: ' - Anna Rusak, <strong>Vibez.pl</strong> (20.05.2021)'
+            extra: ' - Anna Rusak, {#bold}Vibez.pl{/bold} (20.05.2021)'
             quote: >
                 Im częściej będzie się to działo, tym łatwiej oswoimy się z „piekarko”, „lekarcze” i „hedoniszcze”.
                 Czy dla mnie te słowa wciąż brzmią inaczej i trochę dziwne? Tak. Ale cieszę się, że istnieje narzędzie,
@@ -2728,7 +2731,7 @@ links:
             icon: 'newspaper'
             url: 'https://zycie.hellozdrowie.pl/casey-legler-wiedzieli-jak-ubierac-dziewczyny-nie-spodziewali-sie-mnie/'
             headline: 'Casey Legler: Wiedzieli, jak ubierać dziewczyny – nie spodziewali się mnie. Ubrali mnie w męskie ciuchy, bo takie na mnie pasowały'
-            extra: ' - Jolanta Pawnik, <strong>Hello Zdrowie</strong> (29.05.2021)'
+            extra: ' - Jolanta Pawnik, {#bold}Hello Zdrowie{/bold} (29.05.2021)'
             quote: >
                 Spróbowałyśmy, korzystając z dostępnych źródeł
                 (m.in. Zaimki.pl – serwis zajmujący się popularyzowaniem języka neutralnego płciowo),
@@ -2739,13 +2742,13 @@ links:
         -
             icon: 'newspaper'
             url: 'https://www.filmawka.pl/gender-queer-niebinarna-autobiografia-recenzja/'
-            headline: '“Gender queer” – niebinarna autobiografia \[RECENZJA]'
-            extra: ' – Michał Skrzyński <strong>Filmawka.pl</strong> (04.06.2021)'
+            headline: '“Gender queer” – niebinarna autobiografia [RECENZJA]'
+            extra: ' – Michał Skrzyński {#bold}Filmawka.pl{/bold} (04.06.2021)'
         -
             icon: 'newspaper'
             url: 'https://krytykapolityczna.pl/kraj/januszewska-adamczyk-jezyk-feminatyw/'
             headline: 'Niedasizm językowy nie istnieje'
-            extra: 'Rozmowa Pauliny Januszewskiej z Mateuszem Adamczykiem, <strong>Krytyka Polityczna</strong> (10.06.2021)'
+            extra: 'Rozmowa Pauliny Januszewskiej z Mateuszem Adamczykiem, {#bold}Krytyka Polityczna{/bold} (10.06.2021)'
             quote: >
                 Wiedzę na ten temat najlepiej czerpać od samych osób niebinarnych,
                 bo przecież one najlepiej wiedzą, jak chcą, by o nich mówiono.
@@ -2760,20 +2763,20 @@ links:
             icon: 'newspaper'
             url: 'https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki/'
             headline: 'Mów do mnie, jak ci wygodnie. Nie sprowadzajmy problemów osób niebinarnych do zaimków'
-            extra: ' – Kinga Dunin, <strong>Krytyka Polityczna</strong> (19.06.2021)'
+            extra: ' – Kinga Dunin, {#bold}Krytyka Polityczna{/bold} (19.06.2021)'
             quote: >
                 Polski tłumacz zastępuje je tzw. dukaizmami, także niestworzonym z myślą
                 o osobach niebinarnych pomysłem Jacka Dukaja pochodzącym z powieści Perfekcyjna niedoskonałość.
-                Czyli onu/jenu. To tylko jedna z możliwości \[link do zaimki.pl].
+                Czyli onu/jenu. To tylko jedna z możliwości [link do zaimki.pl].
             response: >
-                    Nasza polemika: {/blog/mów-jak-mi-wygodnie=„Mów do mnie, jak MI wygodnie”}<br>
-                    Nie-polemika Emilii Wiśniewskiej na łamach <strong>Krytyki Politycznej</strong>:
-                    {https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki=„Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz”}
+                    Nasza polemika: {#link to=|/blog/mów-jak-mi-wygodnie|}„Mów do mnie, jak MI wygodnie”{/link}<br>
+                    Nie-polemika Emilii Wiśniewskiej na łamach {#bold}Krytyki Politycznej{/bold}:
+                    {#link to=|https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki|}„Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz”{/link}
         -
             icon: 'newspaper'
             url: 'https://www.polityka.pl/tygodnikpolityka/kultura/2122947,1,konfrontacja-jezyka-z-plcia.read'
             headline: 'Konfrontacja języka z płcią'
-            extra: ' – Bartek Chaciński, <strong>Polityka</strong> (27.06.2021)'
+            extra: ' – Bartek Chaciński, {#bold}Polityka{/bold} (27.06.2021)'
             quote: >
                 To ledwie drobny ślad szerokiej gamy problemów plastycznej i rozbudowanej polszczyzny
                 w konfrontacji z językiem neutralnym, kilka miesięcy temu wyszydzanym
@@ -2789,7 +2792,7 @@ links:
             icon: 'newspaper'
             url: 'https://feminoteka.pl/sztuka-wiele-normalizuje-rozmowa-z-katarzyna-pannan-witerscheim/'
             headline: 'Sztuka wiele normalizuje.'
-            extra: ' – rozmowa Agnieszki Małgowskiej z Katarzyną „Panną N.” Witerscheim, <strong>Feminoteka</strong> (30.06.2021)'
+            extra: ' – rozmowa Agnieszki Małgowskiej z Katarzyną „Panną N.” Witerscheim, {#bold}Feminoteka{/bold} (30.06.2021)'
             quote: >
                 KW: Dotyka mnie bardzo patriarchalny język, dlatego cenię sobie inicjatywy polegające na ewolucji języka.
                 Na tworzeniu bardziej kobiecego języka, ale przede wszystkim takiego, by ludzie mogli wybierać sobie to,
@@ -2800,7 +2803,7 @@ links:
             icon: 'newspaper'
             url: 'https://www.glamour.pl/artykul/emma-corrin-jest-osoba-niebinarna-gwiazda-the-crown-oglasza-ruszam-w-nowa-podroz-210707095140'
             headline: 'Emma Corrin jest osobą niebinarną. Gwiazda „The Crown” ogłasza: „ruszam w podróż w dobrą stronę”'
-            extra: ' – Paulina Klepacz, <strong>Glamour.pl</strong> (07.07.2021)'
+            extra: ' – Paulina Klepacz, {#bold}Glamour.pl{/bold} (07.07.2021)'
             quote: >
                 W naszym kraju osoby niebinarne stosują wymiennie bez hierarchizowania i niezależnie od płci przypisanej im przy urodzeniu zaimki męskie i żeńskie
                 lub właśnie te neutralne płciowo (neutratywy).
@@ -2810,7 +2813,7 @@ links:
             icon: 'newspaper'
             url: 'https://vibez.pl/wydarzenia/jak-pisac-o-osobach-niebinarnych-ja-juz-naprawde-nie-wiem-kto-ma-racje-czyli-dramy-z-zaimkami-6661197309622944a'
             headline: 'Jak pisać o osobach niebinarnych? Ja już naprawdę nie wiem, kto ma rację, czyli dramy z zaimkami'
-            extra: ' – <strong>Vibez.pl</strong> (14.07.2021)'
+            extra: ' – {#bold}Vibez.pl{/bold} (14.07.2021)'
             quote: >
                 Wiecie, chciałabym np. kiedyś porozmawiać z osobą niebinarną, ale wciąż czuje,
                 że za mało wiem, że powiem coś złego czy głupiego, jakoś ją urażę,
@@ -2818,12 +2821,12 @@ links:
                 Fajnie by było gdyby te osoby też otworzyły się na naszą niewiedzę i pozwoliły nam popełniać błędy.
                 W końcu nie piszemy o tym wszystkim, bo chcemy dla nich źle. Wręcz przeciwnie.
             response: >
-                Nasza odpowiedź: {https://twitter.com/neutratywy/status/1416760234673115140=Wątek na Twitterze}
+                Nasza odpowiedź: {#link to=|https://twitter.com/neutratywy/status/1416760234673115140|}Wątek na Twitterze{/link}
         -
             icon: 'newspaper'
             url: 'https://www.gosc.pl./doc/6987301.Jak-zneutralizowac-jezyk'
             headline: 'Jak zneutralizować język'
-            extra: ' – Piotr Legutko, <strong>Gość Niedzielny</strong> (22.07.2021)'
+            extra: ' – Piotr Legutko, {#bold}Gość Niedzielny{/bold} (22.07.2021)'
             quote: >
                 Rośnie „tęczowa” presja na językoznawców, nauczycieli i dziennikarzy.
                 Kochacie polszczyznę? To czas spojrzeć prawdzie w oczy. Język polski jest „binarny do bólu”,
@@ -2845,18 +2848,18 @@ links:
                     To nie jest pocisk, jaki myślicie że jest.
                 - >
                     Nie „autorszcza”, a „autorza”. Można sprawdzić, jakich form używamy:
-                    słownik, który krytykujecie, jest {/neutratywy#autor=na wyciągnięcie ręki}!
+                    słownik, który krytykujecie, jest {#link to=|/neutratywy#autor|}na wyciągnięcie ręki{/link}!
                 - >
                     W skrócie: krótki akapit zajawkowy jest naszpikowany manipulacją, sugeruje jakobyśmy nienawidziły polszczyzny,
                     wkłada słowa w nasze usta i demonstruje brak riserczu na temat, na który piszecie.
                     Nie przekonuje to, by reszta tekstu (czy czasopisma) miała być warta choćby i grosza z prenumeraty.
                 - >
-                    {https://twitter.com/neutratywy/status/1419197039016091650=Wątek na Twitterze}
+                    {#link to=|https://twitter.com/neutratywy/status/1419197039016091650|}Wątek na Twitterze{/link}
         -
             icon: 'newspaper'
             url: 'https://www.miastokobiet.pl/plec-inna-czym-jest-niebinarnosc/'
             headline: 'Płeć: inna. Czym jest niebinarność?'
-            extra: ' – Milo Migacz, <strong>Miasto Kobiet</strong>'
+            extra: ' – Milo Migacz, {#bold}Miasto Kobiet{/bold}'
             quote: >
                 Tworzenie nowych, neutralnych płciowo określeń w języku polskim to ciężka praca.
                 Nie tylko dla ludzi z zewnątrz. My, osoby używające ich na co dzień,
@@ -2867,31 +2870,31 @@ links:
             icon: 'newspaper'
             url: 'https://krytykapolityczna.pl/kraj/emilia-wisniewska-mow-do-mnie-tak-jak-ci-niewygodnie/'
             headline: 'Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz. Nie-polemika z Kingą Dunin'
-            extra: ' – Emilia Wiśniewska w odpowiedzi na {https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki=tekst} Kingi Dunin, <strong>Krytyka Polityczna</strong> (06.08.2021)'
+            extra: ' – Emilia Wiśniewska w odpowiedzi na {#link to=|https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki|}tekst{/link} Kingi Dunin, {#bold}Krytyka Polityczna{/bold} (06.08.2021)'
             quote: >
                 Pomocny w poukładaniu sobie tego bardziej po swojemu był dla mnie tekst, który Andrea opublikowało
-                na stronie zaimki.pl, {/blog/mów-jak-mi-wygodnie=Mów do mnie, jak MI wygodnie}. Andrea zwraca uwagę na to, co i ja wiedziałam,
+                na stronie zaimki.pl, {#link to=|/blog/mów-jak-mi-wygodnie|}Mów do mnie, jak MI wygodnie{/link}. Andrea zwraca uwagę na to, co i ja wiedziałam,
                 siadając do pisania – że doświadczenia niebinarności nie da się skondensować w samym pisaniu o zaimkach.
                 Odsyłam do tego tekstu, bo Andrea trafiło w punkt z wieloma kwestiami problematycznymi w tekście Dunin.
             response: >
-                Nasza reakcja na tekst Kingi Dunin: {https://twitter.com/neutratywy/status/1423636780922949636=Wątek na Twitterze}
+                Nasza reakcja na tekst Kingi Dunin: {#link to=|https://twitter.com/neutratywy/status/1423636780922949636|}Wątek na Twitterze{/link}
         -
             icon: 'newspaper'
             url: 'https://www.sport.pl/igrzyska-olimpijskie/7,154863,27422884,pierwsza-osoba-transplciowa-z-medalem-igrzysk-olimpijskich.html'
             headline: 'Pierwsza osoba transpłciowa z medalem igrzysk olimpijskich. I to od razu złotym!'
-            extra: ' – <strong>Sport.pl</strong> (07.08.2021)'
+            extra: ' – {#bold}Sport.pl{/bold} (07.08.2021)'
             quote: >
                 W kadrze Kanady znalazłx się Quinn (używa tylko imienia), traspłciowx piłkarx,
                 którx zostałx tym samym pierwszą osobą transpłciową i niebinarną,
                 która zdobyła medal igrzysk olimpijskich (w języku angielskim stosuje zaimki they/them,
-                które na polski w kontekście osób niebinarnych możemy tłumaczyć różnorako \[link do zaimki.pl]).
+                które na polski w kontekście osób niebinarnych możemy tłumaczyć różnorako [link do zaimki.pl]).
                 Quinn brałx udział w igrzyskach w Rio i ma w swojej kolekcji brąz, ale wtedy przystąpiłx
                 do rywalizacji jeszcze jako Rebecca Quinn. Coming outu dokonałx w 2020 roku.
         -
             icon: 'newspaper'
             url: 'https://noizz.pl/opinie/minal-rok-od-zatrzymania-margot-co-zmienil-dla-osob-lgbt/23hlwl2'
             headline: 'Minął rok od zatrzymania Margot. Co zmienił dla polskich osób LGBT+?'
-            extra: ' – Maja Heban, <strong>Noizz.pl</strong> (07.08.2021)'
+            extra: ' – Maja Heban, {#bold}Noizz.pl{/bold} (07.08.2021)'
             quote: >
                 Chyba tylko za kadencji byłej posłanki Anny Grodzkiej tyle mówiono o osobach transpłciowych.
                 Tym razem kontekst jest inny niż tłumaczenie, że osoby trans to też ludzie.
@@ -2908,7 +2911,7 @@ links:
             icon: 'b:facebook'
             url: 'https://www.facebook.com/kobiecapilkanozna/posts/834170800822174'
             headline: 'Post o Quinn'
-            extra: ' na fanpejdżu <strong>Kobieca piłka nożna</strong> (09.08.2021)'
+            extra: ' na fanpejdżu {#bold}Kobieca piłka nożna{/bold} (09.08.2021)'
             quote: >
                 Trochę szkoda, że polskie komentatorki w odniesieniu do Quinn używały konsekwentnie formy żeńskiej.
                 Zgaduję, że nie był do złośliwy misgendering, tylko brak pomysłu jak językowo ugryźć tę sytuację.
@@ -2919,12 +2922,12 @@ links:
             icon: 'gamepad'
             url: 'https://www.wydawnictworebel.pl/pages/bohaterowie-z-descent-legendy-mroku-1578.html'
             headline: 'Bohaterowie z Descent: Legendy Mroku; Vaerix – smocza hybryda, wygnaniec'
-            extra: ' – <strong>Wydawnictwo Rebel</strong> (10.08.2021)'
+            extra: ' – {#bold}Wydawnictwo Rebel{/bold} (10.08.2021)'
         -
             icon: 'newspaper'
             url: 'https://www.plotek.pl/plotek/7,154063,27460686,zaskakujace-wyznanie-dziecka-eminema.html'
             headline: 'Dziecko Eminema wyznało, że jest osobą niebinarną. Stevie pokazałx swoją przemianę'
-            extra: ' – Karolina Gawrot, <strong>Plotek</strong> (16.08.2021)'
+            extra: ' – Karolina Gawrot, {#bold}Plotek{/bold} (16.08.2021)'
             quote: >
                 W języku polskim w kontekście osób niebinarnych nie mamy wypracowanego uzusu.
                 Jedną z możliwości jest stosowanie znaku zastępującego, np. "pisałxm" lub "pisał_m".
@@ -2945,10 +2948,10 @@ links:
             icon: 'b:facebook'
             url: 'https://www.facebook.com/6kolorowgierwideo/photos/a.101447011804889/257805982835657/'
             headline: 'Post o dukaizmach w grze Fallout'
-            extra: 'na fanpejdżu <strong>6 kolorów gier wideo</strong> (09.2021)'
+            extra: 'na fanpejdżu {#bold}6 kolorów gier wideo{/bold} (09.2021)'
             quote: >
                 Warto w tym miejscu zacytować raport Słownika Neutratywów Języka Polskiego
-                {/blog/spis-2021=Niebinarny Spis Powszechny 2021}
+                {#link to=|/blog/spis-2021|}Niebinarny Spis Powszechny 2021{/link}
                 ujawnił, że rzeczywiście najczęściej używanymi w mowie formami są binarne:
                 66,4% dla rodzaju żeńskiego i 59,8% dla męskiego:
                 “53,6% osób używa wyłącznie form binarnych. Raptem 8,4% – wyłącznie form niebinarnych.
@@ -2957,7 +2960,7 @@ links:
             icon: 'newspaper'
             url: 'https://m.pch24.pl/wywiad-z-aktywiszczem-czyli-o-niebinarnych-zaimkach-i-jezykowych-wywrotowcach/'
             headline: '„Wywiad z aktywiszczem”. Czyli o niebinarnych zaimkach i językowych wywrotowcach'
-            extra: '– <strong>PCh24.pl</strong> (03.09.2021)'
+            extra: '– {#bold}PCh24.pl{/bold} (03.09.2021)'
             quote: >
                 Zdaniem czołowych aktywistów tego środowiska, zwyczajne stosowanie
                 rodzajów męskiego i żeńskiego wynika z nieuświadomionej przemocy względem osób niebinarnych.
@@ -2967,13 +2970,13 @@ links:
             icon: 'b:facebook'
             url: 'https://www.facebook.com/MexicoMagicoBlog/posts/238339054965464'
             headline: 'Post o inkluzywności w języku hiszpańskim'
-            extra: 'na fanpejdżu <strong>Mexico Magico Blog</strong> (04.09.2021)'
+            extra: 'na fanpejdżu {#bold}Mexico Magico Blog{/bold} (04.09.2021)'
         -
             lang: ['de']
             icon: 'podcast'
             url: 'https://podcasts.apple.com/de/podcast/dr-anna-mr%C3%B3z-sprachwissenschaftlerin/id1485103251?i=1000540979499'
             headline: 'Ein Gespräch mit Dr. Anna Mróz (Sprachwissenschaftlerin)'
-            extra: ' - odcinek podcastu <strong>Mit Polen auf Du und Du</strong>; o <em>Słowniku Neutratywów</em> od około 43. minuty'
+            extra: ' - odcinek podcastu {#bold}Mit Polen auf Du und Du{/bold}; o {#italics}Słowniku Neutratywów{/italics} od około 43. minuty'
             quote: >
                 Die „Neutrativen”, würde das so heißen. Vor einem Jahr ist eine Seite entstanden
                 „Słownik Neutratywów Języka Polskiego”, also ein Wörterbuch der Neutrativen der Polnischen Sprache,
@@ -2983,7 +2986,7 @@ links:
             icon: 'newspaper'
             url: 'https://kultura.onet.pl/wywiady-i-artykuly/marieke-lucas-rijneveld-niepokoj-przychodzi-o-zmierzchu-wywiad/13xfp78'
             headline: 'Marieke Lucas Rijneveld: śmierć brata ukryła się w moim ciele'
-            extra: ' – Joanna Barańska, <strong>Onet Kultura</strong> (03.11.2021)'
+            extra: ' – Joanna Barańska, {#bold}Onet Kultura{/bold} (03.11.2021)'
             quote: >
                 Język polski nie sprzyja mówieniu o osobach niebinarnych, ze względu na odmianę czasowników.
                 Dziękuję zespołowi tranzycja.pl, który doradził mi, jak w odpowiedni sposób przetłumaczyć tę rozmowę,
@@ -2992,7 +2995,7 @@ links:
             icon: 'newspaper'
             url: 'https://www.komputerswiat.pl/artykuly/redakcyjne/wywiad-z-piotrem-w-cholewa-tlumaczem-swiata-dysku-o-technologii-jezyku-i-ksiazkach/4llcgfj'
             headline: 'Wywiad z Piotrem W. Cholewą, tłumaczem "Świata Dysku". O technologii, języku i książkach Pratchetta'
-            extra: ' – Bartłomiej Sieja, <strong>Komputer Świat</strong> (26.11.2021)'
+            extra: ' – Bartłomiej Sieja, {#bold}Komputer Świat{/bold} (26.11.2021)'
             quote: >
                 KŚ: Ale jeżeli dziś przyszedłby ktoś i powiedział, że powinniśmy zaktualizować wszystkie książki, by pojawiły się w nich chociażby feminatywy?<br>
                 Może się narażę troszkę… Feminatywy są w porządku, ale brakuje mi w naszym języku czegoś, co mają w Anglii, czyli określeń neutralnych płciowo. Jako tłumaczowi jest mi ciężko, gdy np. w książce dziewczyna udaje chłopaka lub odwrotnie, to ta osoba cały czas mówi “normalnie”. Tam nie ma “byłem/byłam”, tylko wszystko jest takie samo. Zarówno jest to wygodne dla takiego story, jak i strasznie trudne przy tłumaczeniu. Więc ja osobiście wolałbym nie tyle więcej feminatywów, co określeń gender-neutral.<br>
@@ -3002,12 +3005,12 @@ links:
             icon: 'newspaper'
             url: 'https://aszdziennik.pl/138154,dramat-transfoba-osoby-transplciowe-wciaz-istnieja-nawet-po-miedzynarodow'
             headline: 'Dramat transfoba. Osoby transpłciowe wciąż istnieją, nawet po międzynarodowym dniu ich widoczności'
-            extra: ' – Ola Petrus, <strong>ASZdziennik</strong> (01.04.2022)'
+            extra: ' – Ola Petrus, {#bold}ASZdziennik{/bold} (01.04.2022)'
         -
             icon: 'radio'
             url: 'https://audycje.tokfm.pl/podcast/121993,Czy-Jacek-Dukaj-wie-ze-jest-praojcem-polskich-neutratywow'
             headline: 'Czy Jacek Dukaj wie, że jest praojcem polskich neutratywów?'
-            extra: ' – Rozmowa Jakuba Janiszewskiego z Jackiem Dukajem w programie <em>Nagłe zastępstwo</em> na antenie <strong>TOK FM</strong> (24.04.2022)'
+            extra: ' – Rozmowa Jakuba Janiszewskiego z Jackiem Dukajem w programie {#italics}Nagłe zastępstwo{/italics} na antenie {#bold}TOK FM{/bold} (24.04.2022)'
             quote: >
                 Janiszewski: Te kręgi, które dzisiaj mówią właśnie o używaniu języka neutralnego, propagują język neutralny,
                 właściwie nie tyle chcą narzucać, co raczej mówią, że to jest wyraz wsparcia dla osób,
@@ -3025,23 +3028,23 @@ links:
                 które są im przeznaczone, a te które uważane są za natualne, pasujące, gładko leżą na języku,
                 mówiąc metaforycznie, one zwyciężają.
             response: >
-                Nasza polemika: {/blog/tokfm-janiszewski=„Nasz radykalny projekt polityczny”}
+                Nasza polemika: {#link to=|/blog/tokfm-janiszewski|}„Nasz radykalny projekt polityczny”{/link}
         -
             icon: 'sticky-note'
             url: 'http://qaseees.org/resources/queer-languages-of-eastern-europe-speak-inclusively/'
             headline: 'Queer Languages of Eastern Europe: Speak Inclusively'
-            extra: ' – <strong>Q*ASEEES</strong>'
+            extra: ' – {#bold}Q*ASEEES{/bold}'
         -
             icon: 'newspaper'
             url: 'https://www.polityka.pl/tygodnikpolityka/spoleczenstwo/2175043,1,niebinarni-kim-sa-jak-zyja-tekst-ktorego-nie-zrozumie-jaroslaw-kaczynski.read?src=mt'
             headline: 'Niebinarni: kim są, jak żyją. Tekst, którego nie zrozumie Jarosław Kaczyński'
-            extra: ' – Agata Szczerbiak, Aleksandra Żelazińska, <strong>Polityka</strong> (27.02.2022)'
+            extra: ' – Agata Szczerbiak, Aleksandra Żelazińska, {#bold}Polityka{/bold} (27.02.2022)'
             quote:
                 - >
                     Nic to nie dało, w Polsce spoteczność LGBT+ nadal liczy się głównie sama
                     (powstają rozmaite ankiety dla „osób respondenckich”).
                     Rzeźbi też w polszczyźnie, tworząć neutralne formy tam gdzie ich brakuje,
-                    podpowiadając, do kogo i jak się zwracać itp. \[…]
+                    podpowiadając, do kogo i jak się zwracać itp. […]
                     Rozrasta się w ten sposob m.in Słownik Neutratywów Języka Polskiego (z „polszczyzną niebinarną”)
                     czy Słownik Empatyczny Języka Polskiego (bo język to „jeden z aspektów empatii”).
                     Tu poziom zaawansowania daleko wykracza poza tradycyjny spór o feminatywy,
@@ -3062,7 +3065,7 @@ links:
             icon: 'newspaper'
             url: 'https://noizz.pl/lgbt/ojciec-powiedzial-mi-ze-nasza-wiez-zostala-zerwana-jestem-niebinarne/zjzv9ws'
             headline: 'Ojciec powiedział mi, że nasza więź została zerwana. Jestem niebinarne'
-            extra: ' – Niko Graczyk, <strong>noizz.pl</strong> (06.09.2022)'
+            extra: ' – Niko Graczyk, {#bold}noizz.pl{/bold} (06.09.2022)'
             quote: >
                 Dopiero kiedy pojawił się Słownik Neutratywów Języka Polskiego, a potem zaczął się rozrastać
                 i coraz więcej osób się o nim dowiadywało, zaczęłom się zastanawiać nad tym,
@@ -3072,12 +3075,12 @@ links:
             icon: 'newspaper'
             url: 'https://aszdziennik.pl/143158,czasami-wystarczy-jedno-slowo-ksiazka-dla-dzieci-wie-jak-uczyc'
             headline: 'Tłumaczka książki dla dzieci pokazała, jak jednym słowem zatroszczyć się o wszystkie dzieci'
-            extra: ' – Paweł Mączewski, <strong>ASZdziennik.pl</strong> (08.12.2022)'
+            extra: ' – Paweł Mączewski, {#bold}ASZdziennik.pl{/bold} (08.12.2022)'
         -
             icon: 'newspaper'
             url: 'https://wiadomosci.gazeta.pl/wiadomosci/7,114883,29357242,kim-jest-dziabko-to-rodzic-naszego-rodzica-ale-jest-osoba.html'
             headline: 'Kim jest "dziabko"? To rodzic naszego rodzica, ale jest osobą niebinarną.'
-            extra: ' – Wiktoria Beczek, <strong>gazeta.pl</strong> (14.01.2023)'
+            extra: ' – Wiktoria Beczek, {#bold}gazeta.pl{/bold} (14.01.2023)'
             quote: >
                 Słownik Empatyczny Języka Polskiego, Rada Języka Neutralnego i Słownik Neutratywów Języka Polskiego
                 zaproponowały w ubiegłym roku słowo "dziabko". Dziabko, czyli niebinarny odpowiednik babci i dziadka,
@@ -3086,22 +3089,22 @@ links:
         -
             icon: 'newspaper'
             headline: 'Osoby uczniowskie, czyli genderowa nowomowa'
-            extra: ' – Teresa Stylińska, <strong>DoRzeczy</strong> (19.02.2023)'
+            extra: ' – Teresa Stylińska, {#bold}DoRzeczy{/bold} (19.02.2023)'
             quote: >
                 Autorzy strony internetowej zaimki.pl dokładają wprawdzie starań, by przekonywać ludzi,
                 jak ważne są zaimki trans, ale jest to jednak nisza i margines.
             response: >
-                Nasza odpowiedź: {/blog/konserwatywny-prezent=„Miły prezent od konserwatywnej dziennikarki”}
+                Nasza odpowiedź: {#link to=|/blog/konserwatywny-prezent|}„Miły prezent od konserwatywnej dziennikarki”{/link}
         -
             icon: 'podcast'
             url: 'https://open.spotify.com/episode/1B1rQ3FtqjamBrkv9yyejC'
             headline: 'O rodzaju gramatycznym i filozofii języka #2.5'
-            extra: ' – Rozmowa z Zu Jusińską w podkaście <strong>Oswoić Gender</strong> (03.2023)'
+            extra: ' – Rozmowa z Zu Jusińską w podkaście {#bold}Oswoić Gender{/bold} (03.2023)'
         -
             icon: 'newspaper'
             url: 'https://wyborcza.pl/7,75517,29535749,polska-literatura-niebinarna.html'
             headline: '"Gdy jakieś kłiry to przeczytają, pomyślą, że to też o nich". Polska literatura niebinarna'
-            extra: ' – Wojciech Szot, <strong>wyborcza.pl</strong> (02.04.2023)'
+            extra: ' – Wojciech Szot, {#bold}wyborcza.pl{/bold} (02.04.2023)'
             quote:
                 - >
                     Neutratywy, jak wyjaśniają osoby stojące za Słownikiem Neutratywów Języka Polskiego,
@@ -3136,7 +3139,7 @@ links:
             icon: 'play-circle'
             url: 'https://fakty.tvn24.pl/zobacz-fakty/historyczne-spotkanie-w-sprawie-zwiazkow-partnerskich-fakt-ze-zostalismy-wysluchani-to-jest-duza-zmiana-st7828970'
             headline: '"Historyczne spotkanie" w sprawie związków partnerskich. "Fakt, że zostaliśmy wysłuchani, to jest duża zmiana"'
-            extra: ' – <strong>Fakty TVN24</strong>'
+            extra: ' – {#bold}Fakty TVN24{/bold}'
     recommended:
         -
             icon: 'isjp.svg'
@@ -3379,9 +3382,9 @@ english:
             quote: >
                 Every once in a while I get reminded of just how much of what we do is pretty much invisible for most visitors of Pronouns.page,
                 simply because a big chunk of our work is focused on a language that they don't speak 😅
-                \[…] Over the last few years we're seeing big changes in how nonbinary Polish – or niebinarna polszczyna, or niebinarszczyzna – evolves,
+                […] Over the last few years we're seeing big changes in how nonbinary Polish – or niebinarna polszczyna, or niebinarszczyzna – evolves,
                 gains social acceptance, legitimacy, and popularity among the nonbinary folks themselves.
-                So I wrote down a summary of what we've been up to on the Polish side of Pronouns.page. \[…]
+                So I wrote down a summary of what we've been up to on the Polish side of Pronouns.page. […]
 
     pronounGroups:
         -
@@ -3389,7 +3392,7 @@ english:
             description:
                 - >
                     Because of the limitations of Polish grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
+                    many nonbinary people decide to simply use “he” ({#link to=|/on|}„on”{/link}) or “she” ({#link to=|/ona|}„ona”{/link})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
             table: { on: 'Masculine', ona: 'Feminine' }
@@ -3405,14 +3408,14 @@ english:
                     To apply it for adults sounds dehumanizing for most cis listeners
                     and using the neuter forms of verbs in the 1st and 2nd person
                     is so rare that listeners (falsely) think that it’s incorrect.
-                    Eg. one could say „dziecko zrobił<strong>o</strong>” (=“the kid has done”),
+                    Eg. one could say „dziecko zrobił{#bold}o{/bold}” (=“the kid has done”),
                     but the kid themselves would use the forms corresponding to their assigned gender:
-                    „zrobił<strong>em</strong>”/„zrobił<strong>am</strong>” (=“I have done”),
-                    but not „zrobił<strong>om</strong>”.
+                    „zrobił{#bold}em{/bold}”/„zrobił{#bold}am{/bold}” (=“I have done”),
+                    but not „zrobił{#bold}om{/bold}”.
                 - >
                     In a way, a parallel could be drawn between the Polish neuter forms and the English “it” pronoun.
                     To call someone an “it” is offensive
-                    – unless it itself wants us to use “it/its” {https://twitter.com/search?q=it%2Fits&f=user=(and many do)}.
+                    – unless it itself wants us to use “it/its” {#link to=|https://twitter.com/search?q=it%2Fits&f=user|}(and many do){/link}.
                     The main difference is that English has singular “they”,
                     while Polish doesn’t yet have any normative form that would fit better.
                     That’s why English “it” is niche,
@@ -3429,8 +3432,8 @@ english:
             description:
                 - >
                     Those forms are neologisms, originally created for a science fiction novel
-                    {https://en.wikipedia.org/wiki/Perfect_Imperfection=Perfect Imperfection}
-                    by {https://en.wikipedia.org/wiki/Jacek_Dukaj=Jacek Dukaj} (hence they are also known as “dukaisms”).
+                    {#link to=|https://en.wikipedia.org/wiki/Perfect_Imperfection|}Perfect Imperfection{/link}
+                    by {#link to=|https://en.wikipedia.org/wiki/Jacek_Dukaj|}Jacek Dukaj{/link} (hence they are also known as “dukaisms”).
                     It’s a brand new grammatical gender used by post-human beings (phoebe) that don’t have a specified gender.
                 - >
                     It’s a consistent and relatively complete system, but for people who hear it for the first time,
@@ -3442,13 +3445,13 @@ english:
             description:
                 - >
                     Using plural forms to describe a single person is basically a loan translation
-                    of the English {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=“singular they”},
-                    but it does have roots in Polish {https://pl.wikipedia.org/wiki/Per_wy=historical and regional honorifics} as well.
+                    of the English {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}“singular they”{/link},
+                    but it does have roots in Polish {#link to=|https://pl.wikipedia.org/wiki/Per_wy|}historical and regional honorifics{/link} as well.
                     Keep in mind, though, that Polish speakers aren't yet too used to the idea of referring to one person in plural forms,
                     so it might lead to misunderstandings.
                 - >
                     The bad news is that there’s two grammatical genders in plural:
-                    „{/oni=oni}” for male and mixed-gender groups, and „{/one=one}” for female groups
+                    „{#link to=|/oni|}oni{/link}” for male and mixed-gender groups, and „{#link to=|/one|}one{/link}” for female groups
                     (to oversimplify a lot).
                     Still, whichever forms is chosen by a person, the plurality itself already points to them being nonbinary.
                 - >
@@ -3945,16 +3948,16 @@ census:
             options:
                 -
                     - 'Nie.'
-                    - 'Np. Rozmawiałam z <strong>Alex/Ewa/Jan</strong>; widziałom <strong>Alex/Ewa/Jan</strong>; myślę o <strong>Alex/Ewa/Jan</strong>.'
+                    - 'Np. Rozmawiałam z {#bold}Alex/Ewa/Jan{/bold}; widziałom {#bold}Alex/Ewa/Jan{/bold}; myślę o {#bold}Alex/Ewa/Jan{/bold}.'
                 -
                     - 'Tak, z użyciem końcówek typowych dla męskich imion.'
-                    - 'Np. Rozmawiałam z <strong>Aleksem/Ewem/Janem</strong>; widzałom <strong>Aleksa/Ewa/Jana</strong>; myślę o <strong>Aleksie/Ewie/Janie</strong>.'
+                    - 'Np. Rozmawiałam z {#bold}Aleksem/Ewem/Janem{/bold}; widzałom {#bold}Aleksa/Ewa/Jana{/bold}; myślę o {#bold}Aleksie/Ewie/Janie{/bold}.'
                 -
                     - 'Tak, z użyciem końcówek typowych dla imion kończących się na -a.'
-                    - 'Np. Rozmawiałam z <strong>Aleksą/Ewą/Janą</strong>; widziałom <strong>Aleksę/Ewę/Janę</strong>; myślę o <strong>Aleksie/Ewie/Janie</strong>.'
+                    - 'Np. Rozmawiałam z {#bold}Aleksą/Ewą/Janą{/bold}; widziałom {#bold}Aleksę/Ewę/Janę{/bold}; myślę o {#bold}Aleksie/Ewie/Janie{/bold}.'
                 -
                     - 'Tak, z użyciem końcówek typowych dla rodzaju postpłciowego/dukaizmów.'
-                    - 'Np. Rozmawiałam z <strong>Aleksum/Ewum/Janum</strong>; widziałom <strong>Aleksu/Ewu/Janu</strong>; myślę o <strong>Aleksum/Ewum/Janum</strong>.'
+                    - 'Np. Rozmawiałam z {#bold}Aleksum/Ewum/Janum{/bold}; widziałom {#bold}Aleksu/Ewu/Janu{/bold}; myślę o {#bold}Aleksum/Ewum/Janum{/bold}.'
                 -
                     - 'Tak, w inny sposób (wpisz w komentarzu odmianę imienia lub same końcówki wg wzoru).'
                     - 'Nie ma z nami __; dałom prezent __; spotkałem wczoraj __; byłam tam z __; opowiem Wam o __; hej, __!'
@@ -4285,7 +4288,7 @@ census:
                     Pytania o tranzycję są nieobowiązkowe. Jeśli nie chcesz się dzielić tymi informacjami, zanzacz „nie”.
                     Każde z pytań z osobna również będzie można pominąć.
                 - >
-                    Więcej informacji o procesie tranzycji znajdziesz na stronie {https://tranzycja.pl=tranzycja.pl}.
+                    Więcej informacji o procesie tranzycji znajdziesz na stronie {#link to=|https://tranzycja.pl|}tranzycja.pl{/link}.
             options:
                 - ['tak']
                 - ['nie']
@@ -4306,7 +4309,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['przechodzę, we wszystkich obszarach życia']
                 - ['w części miejsc tak, w części nie']
-                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
+                - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -4321,7 +4324,7 @@ census:
                 - ['zamierzam przejść w przyszłości']
                 - ['jestem w trakcie', 'zbieram dokumenty lub oczekuję na decyzję USC']
                 - ['już przeszł_m proces']
-                - ['przechodzę/przeszł_m <u>de</u>tranzycję', 'tzn. urzędowo wrócił_m do dawnego imienia']
+                - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję', 'tzn. urzędowo wrócił_m do dawnego imienia']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -4340,7 +4343,7 @@ census:
                 - ['jestem w trakcie procesu zmiany na opcję neutraną', 'w jurysdykcji gdzie to możliwe; np. M → X / K → X']
                 - ['już przeszł_m proces zmiany na drugi znacznik binarny', 'M → K / K → M']
                 - ['już przeszł_m proces zmiany na opcję neutraną', 'w jurysdykcji gdzie to możliwe; np. M → X / K → X']
-                - ['przechodzę/przeszł_m <u>de</u>tranzycję', 'prawny powrót do dawnego znacznika płci']
+                - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję', 'prawny powrót do dawnego znacznika płci']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -4357,7 +4360,7 @@ census:
                 - ['nie zamierzam']
                 - ['zamierzam zacząć w przyszłości']
                 - ['tak']
-                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
+                - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -4372,7 +4375,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['przyjmuję hormony']
                 - ['stosuję microdosing']
-                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
+                - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -4387,7 +4390,7 @@ census:
                 - ['zamierzam przejść w przyszłości']
                 - ['przeszł_m część z zabiegów, które chcę przejść']
                 - ['przeszł_m już wszystkie zabiegi, które chcę przejść']
-                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
+                - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -

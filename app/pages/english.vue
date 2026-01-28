@@ -46,7 +46,7 @@ const config = useConfig();
                 {{ pronounGroup.name }}
             </h3>
             <p v-for="p in pronounGroup.description" :key="p">
-                <LinkedText :text="p" />
+                <RenderMF2 :text="p" />
             </p>
             <EnglishTable v-if="pronounGroup.table" :table="pronounGroup.table" />
         </section>

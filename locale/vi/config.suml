@@ -152,7 +152,7 @@ english:
 #            description:
 #                - >
 #                    Because of the limitations of the Vietnamese grammar, or simply because they just prefer it that way,
-#                    many nonbinary people decide to simply use “he” ({/anh ấy=anh ấy}) or “she” ({/cô ấy=cô ấy})
+#                    many nonbinary people decide to simply use “he” ({#link to=|/anh ấy|}anh ấy{/link}) or “she” ({#link to=|/cô ấy|}cô ấy{/link})
 #                    – either the same as their gender assigned at birth or the opposite.
 #                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
 #            table:

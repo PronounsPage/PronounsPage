@@ -406,7 +406,7 @@ english:
             description:
                 - >
                     A causa delle limitazioni della grammatica in  <language>, o semplicemente perché preferiscono,
-                    molte persone non binarie usano “lui” ({/on=„on”}) o “lei” ({/ona=„ona”})
+                    molte persone non binarie usano “lui” ({#link to=|/on|}„on”{/link}) o “lei” ({#link to=|/ona|}„ona”{/link})
                     – possono usare i pronomi che combaciano col genere assegnato alla nascita oppure del genere opposto.
                     Questo però non rende loro meno non-binary! Pronomi ≠ genere.
             table: { on: 'Masculine', ona: 'Feminine' }
