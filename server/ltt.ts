@@ -39,19 +39,21 @@ async function main() {
     const args = process.argv.slice(2);
     
     if (args.length === 0) {
-        console.error('Usage: node ltt.ts <path-to-file> [--escape-html]');
+        console.error('Usage: node ltt.ts <path-to-file> [--escape-html] [--in-place]');
         process.exit(1);
     }
     
     const inputPath = resolve(args[0]);
+    const escapeHtml = args.includes('--escape-html');
+    const inPlace = args.includes('--in-place');
+
     const parsedPath = parse(inputPath);
-    const outputPath = format({
+    const outputPath = inPlace ? inputPath : format({
         dir: parsedPath.dir,
         name: parsedPath.name + '.mf2',
         ext: parsedPath.ext
     });
-    const escapeHtml = args.includes('--escape-html');
-    
+
     try {
         const content = await readFile(inputPath, 'utf-8');
         const result = await linkedTextTranslator(content, escapeHtml);

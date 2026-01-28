@@ -21,7 +21,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
                 </p>
                 <p v-if="group.description" class="small my-1">
                     <Icon v="info-circle" />
-                    <LinkedText :text="group.description" />
+                    <RenderMF2 :text="group.description" />
                 </p>
                 <SimplePronounList :pronouns="groupPronouns" />
             </li>

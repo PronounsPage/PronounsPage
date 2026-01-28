@@ -16,7 +16,7 @@ defineProps<{
                 </p>
                 <p v-if="pronounGroup?.description" class="small my-1">
                     <Icon v="info-circle" />
-                    <LinkedText :text="pronounGroup.description" />
+                    <RenderMF2 :text="pronounGroup.description" />
                 </p>
                 <SimplePronounList :pronouns="Array.isArray(pronouns) ? pronouns : Object.values(pronouns)" />
             </li>
