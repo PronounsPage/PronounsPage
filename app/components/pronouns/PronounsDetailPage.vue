@@ -141,9 +141,7 @@ const counterFast = () => {
             </h2>
             <p v-if="pronoun.description" class="h6 small text-center mb-0 mt-2">
                 <em>
-                    (<LinkedText
-                        escape
-                        noicons
+                    (<RenderMF2
                         :text="Array.isArray(pronoun.description)
                             ? `${$t('pronouns.alt.header')}: ${pronoun.description.join(glue)}`
                             : pronoun.description"
@@ -175,7 +173,7 @@ const counterFast = () => {
     <CensusStat :types="['pronouns']" :items="[pronoun.name(glue)]" colour="info" />
 
     <section v-if="pronoun.history">
-        <template v-for="(part, index) in pronoun.history.replace(/\\@/g, '###').split('@')" :key="index">
+        <template v-for="(part, index) in pronoun.history.split('{#break/}')" :key="index">
             <template v-if="part === '__generator__'">
                 <div v-if="config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
                     <Icon v="exclamation-triangle" />
@@ -184,7 +182,7 @@ const counterFast = () => {
             </template>
             <div v-else class="alert alert-light">
                 <Icon v="info-circle" />
-                <LinkedText :text="part.replace(/###/g, '@')" noicons />
+                <RenderMF2 :text="part" noicons />
             </div>
         </template>
     </section>
