@@ -474,8 +474,8 @@ links:
                     #    filename: 'Poczytałosie 2022.mobi'
                     #    icon: 'tablet-alt'
                 extra:
-                    - 'ISBN wersji elektronicznej: {https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=7417234=978-83-950468-3-4}'
-                    - 'ISBN wersji papierowej: {https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=7417232=978-83-950468-1-0}'
+                    - 'ISBN wersji elektronicznej: {#link to=|https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=7417234|}978-83-950468-3-4{/link}'
+                    - 'ISBN wersji papierowej: {#link to=|https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=7417232|}978-83-950468-1-0{/link}'
 
     academic:
         other-academic:
@@ -3281,7 +3281,7 @@ links:
                     Osobom poszukujących książka daje potrzebne wsparcie i kieruje do wartościowych źródeł,
                     a osbom cispłciowym, zwłaszcza bliskim, pomaga zrozumieć i być lepszymi osobami sojuszniczymi.
                 - >
-                    {/@andrea=Andrea} dokonało konsultacji językowej, a {/@szymon=Szymon} przygotował listę publikacji naukowych
+                    {#link to=|/@andrea|}Andrea{/link} dokonało konsultacji językowej, a {#link to=|/@szymon|}Szymon{/link} przygotował listę publikacji naukowych
                     załączoną do książki. Nasz projekt jest wielokrotnie wspominany w treści, a Kolektyw objął publikację mecenatem.
             review: 'pomiedzy'
         mow-ono:
@@ -3299,7 +3299,7 @@ links:
                     rodziców osób trans (jedna z autorek jest matką nastoletnich osób niebinarnych);
                     książka może być bardzo przydatna właśnie dla nich.
                 - >
-                    {/@szymon=Szymon} dokonał konsultacji językowej i jest wraz z kolektywem wymieniony na stronie redakcyjnej.
+                    {#link to=|/@szymon|}Szymon{/link} dokonał konsultacji językowej i jest wraz z kolektywem wymieniony na stronie redakcyjnej.
             review: 'mow-o-mnie-ono'
         poczytałosie-2022:
             author: 'Praca zbiorowa'
@@ -3330,9 +3330,9 @@ links:
                     zmagająceno się ze swoim zdrowiem psychicznym i odkrywająceno siłę przyjaźni i miłości.
                 - >
                     Tłumacz Artur Łuksza zdecydował się na przełożenie
-                    {https://en.pronouns.page/they=„singular they”} jako formy {/ono/jeno=„ono/jeno”},
+                    {#link to=|https://en.pronouns.page/they|}„singular they”{/link} jako formy {#link to=|/ono/jeno|}„ono/jeno”{/link},
                     a w przedmowie dziękuje ekipie zaimków.pl za pomocne materiały.
-                    {/kolektyw-rjn=Rada Języka Neutralnego} objęła książkę mecenatem merytorycznym.
+                    {#link to=|/kolektyw-rjn|}Rada Języka Neutralnego{/link} objęła książkę mecenatem merytorycznym.
             review: 'mason-deaver-wszystkiego-co-najlepsze'
         gevisser-pink-line:
             author: 'Mark Gevisser'
@@ -3345,9 +3345,9 @@ links:
                     osób queerowych z różnych zakątków świata, pokazując burzliwe i niezmiennie przesuwające się
                     różowe linie – linie frontu walki o prawa człowieka.
                 - >
-                    {/@andrea=Andrea}, na prośbę tłumacza Adriana Stachowskiego, dokonało redakcji merytorycznej
+                    {#link to=|/@andrea|}Andrea{/link}, na prośbę tłumacza Adriana Stachowskiego, dokonało redakcji merytorycznej
                     części książki dotyczącej tożsamości płciowej, zwłaszcza w zakresie terminologii i użycia zaimków.
-                    {/kolektyw-rjn=Rada Języka Neutralnego} objęła książkę mecenatem merytorycznym.
+                    {#link to=|/kolektyw-rjn|}Rada Języka Neutralnego{/link} objęła książkę mecenatem merytorycznym.
             review: 'mark-gevisser-różowa-linia'
         bugsnax:
             author: ~
@@ -3361,7 +3361,7 @@ links:
                     tajemniczego zniknięcia badaczki bugsnaxów.
                     Gra pełna jest queerowych wątków i postaci – wśród nich jest też niebinarnu Floofty.
                 - >
-                    Tłumaczka Ola Lubińska konsultowała z nami {/korpus#bugsnax=użycie} {/onu=dukaizmów}.
+                    Tłumaczka Ola Lubińska konsultowała z nami {#link to=|/korpus#bugsnax|}użycie{/link} {#link to=|/onu|}dukaizmów{/link}.
                     W napisach końcowych gry znalazły się podziękowania dla ekipy zaimków.pl.
 
 people:
@@ -3614,11 +3614,11 @@ census:
             writein: true
             instruction:
                 - >
-                    Chodzi nam o <strong>mowę</strong>. Następne pytanie będzie o pismo.
+                    Chodzi nam o {#bold}mowę{/bold}. Następne pytanie będzie o pismo.
                 - >
                     Więcej informacji <a href="/zaimki" target="_blank">w zakładce „Zaimki”</a>.
                 - >
-                    Interesują nas <strong>preferencje</strong>, więc nawet jeśli chcesz używać danych form,
+                    Interesują nas {#bold}preferencje{/bold}, więc nawet jeśli chcesz używać danych form,
                     ale nie możesz tego bezpiecznie robić, to je zaznacz.
                 - >
                     Przy formach liczby mnogiej nie chodzi nam o grupę Ty + inne osoby,

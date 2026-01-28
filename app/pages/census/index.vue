@@ -302,7 +302,7 @@ const startSurvey = () => {
             </p>
             <div v-if="question.instruction" class="alert alert-info small">
                 <p v-for="(line, i) in question.instruction" :key="i" :class="i === question.instruction.length - 1 ? 'mb-0' : ''">
-                    <LinkedText :text="line" />
+                    <RenderMF2 :text="line" />
                 </p>
             </div>
             <div v-if="question.cw" class="form-check form-switch my-2">
@@ -325,13 +325,13 @@ const startSurvey = () => {
                                 required
                             >
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
-                            <span v-else><LinkedText :text="option" /></span>
+                            <span v-else><RenderMF2 :text="option" /></span>
                             <template v-if="help">
                                 <template v-if="question.expandedHelp">
                                     <br>
-                                    <span class="text-muted"><LinkedText :text="help" /></span>
+                                    <span class="text-muted"><RenderMF2 :text="help" /></span>
                                 </template>
-                                <span v-else class="text-muted">(<LinkedText :text="help" />)</span>
+                                <span v-else class="text-muted">(<RenderMF2 :text="help" />)</span>
                             </template>
                         </label>
                     </div>
@@ -341,13 +341,13 @@ const startSurvey = () => {
                         <label class="form-check-label small">
                             <input v-model="answers[q]" type="checkbox" class="form-check-input" :value="option">
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
-                            <span v-else><LinkedText :text="option" /></span>
+                            <span v-else><RenderMF2 :text="option" /></span>
                             <template v-if="help">
                                 <template v-if="question.expandedHelp">
                                     <br>
-                                    <span class="text-muted"><LinkedText :text="option" /></span>
+                                    <span class="text-muted"><RenderMF2 :text="option" /></span>
                                 </template>
-                                <span v-else class="text-muted">(<LinkedText :text="help" />)</span>
+                                <span v-else class="text-muted">(<RenderMF2 :text="help" />)</span>
                             </template>
                         </label>
                     </div>

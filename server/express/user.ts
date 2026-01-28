@@ -159,7 +159,7 @@ export const findAuthenticatorsByUser = async (
         WHERE userId = ${user.id}
     `;
     if (type) {
-        query = query.append(SQL`AND type = ${type}`);
+        query = query.append(SQL`AND type = ${type} `);
     }
     query = query.append(SQL`AND (validUntil IS NULL OR validUntil > ${now()})`);
 
