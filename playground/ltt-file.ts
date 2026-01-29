@@ -1,7 +1,8 @@
 import '../server/setup.ts';
 import { readFile, writeFile } from 'fs/promises';
 import { resolve, parse, format } from 'path';
-import { linkedTextTranslator } from './ltt';
+
+import { linkedTextTranslator } from './ltt.ts';
 
 async function main() {
     const args = process.argv.slice(2);
