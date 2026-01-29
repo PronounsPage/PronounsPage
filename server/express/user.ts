@@ -92,6 +92,7 @@ const replaceExtension = (username: string): string => username
 
 export const saveAuthenticator = async (
     db: Database,
+    auditDb: Database,
     type: string,
     user: Pick<UserRow, 'id' | 'username'> & Partial<Pick<UserRow, 'socialLookup'>>,
     payload: Record<string, string> | string,
@@ -116,7 +117,7 @@ export const saveAuthenticator = async (
             payload,
         });
     }
-    await auditLog({ user }, 'auth/saved_authenticator', {
+    await auditLog({ user, auditDb }, 'auth/saved_authenticator', {
         type,
         payloadId: recordPayload.id || undefined,
         name: recordPayload.name || undefined,
@@ -515,7 +516,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     if (user) {
         const { block } = await fetchLoginAttempts(req.db, user.id);
         if (block) {
-            await auditLog({ user }, 'auth/login_too_many_attempts');
+            await auditLog({ user, auditDb: req.auditDb }, 'auth/login_too_many_attempts');
             return res.json({ error: 'user.tooManyAttempts' });
         }
     }
@@ -527,33 +528,33 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     };
 
     if (!await validateEmail(payload.email)) {
-        await auditLog({ user }, 'auth/email_invalid', { email: payload.email });
+        await auditLog({ user, auditDb: req.auditDb }, 'auth/email_invalid', { email: payload.email });
         return res.json({ error: 'user.account.changeEmail.invalid' });
     }
 
     if (!user && await lookupBanArchive(req.db, 'email', payload)) {
-        await auditLog({ user }, 'auth/blocked_archive_ban');
+        await auditLog({ user, auditDb: req.auditDb }, 'auth/blocked_archive_ban');
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
     let codeKey: string | null = null;
     if (isTest) {
-        codeKey = await saveAuthenticator(req.db, 'email', user!, payload, 15);
+        codeKey = await saveAuthenticator(req.db, req.auditDb, 'email', user!, payload, 15);
     } else {
         await deduplicateEmail(
             req.db,
             payload.email,
             async () => {
-                codeKey = await saveAuthenticator(req.db, 'email', user!, payload, 15);
+                codeKey = await saveAuthenticator(req.db, req.auditDb, 'email', user!, payload, 15);
 
                 await mailer(payload.email, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
-                await auditLog({ user }, 'auth/requested_email_code', { email: payload.email });
+                await auditLog({ user, auditDb: req.auditDb }, 'auth/requested_email_code', { email: payload.email });
             },
             async () => {
                 const auth = await findLatestEmailAuthenticator(req.db, payload.email, 'email');
                 codeKey = auth ? auth.id : null;
-                await auditLog({ user }, 'auth/requested_email_code_duplicate', { email: payload.email });
+                await auditLog({ user, auditDb: req.auditDb }, 'auth/requested_email_code_duplicate', { email: payload.email });
             },
         );
     }
@@ -667,7 +668,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
             code: makeId(6, '0123456789'),
         };
 
-        const authId = await saveAuthenticator(req.db, 'changeEmail', req.user, payload, 15);
+        const authId = await saveAuthenticator(req.db, req.auditDb, 'changeEmail', req.user, payload, 15);
 
         await mailer(payload.to, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
@@ -817,6 +818,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
 
     await saveAuthenticator(
         req.db,
+        req.auditDb,
         req.params.provider,
         dbUser as UserRow,
         // @ts-expect-error For some reason, the interface is causing issues with the record type

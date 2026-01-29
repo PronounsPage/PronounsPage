@@ -14,5 +14,5 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
     await approveNounEntry(db, id, locale);
 
-    await auditLog({ user }, 'nouns/approved', { id });
+    await auditLog({ user, auditDb: event.context.auditDb }, 'nouns/approved', { id });
 });

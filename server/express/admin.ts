@@ -495,7 +495,7 @@ router.get('/admin/audit-log/:username/:id', handleErrorAsync(async (req, res) =
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    return res.json(await fetchAuditLog(req.params.username, req.params.id, req.params.id));
+    return res.json(await fetchAuditLog(req, req.params.username, req.params.id, req.params.id));
 }));
 
 export default router;

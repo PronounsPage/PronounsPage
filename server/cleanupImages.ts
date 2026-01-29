@@ -3,7 +3,7 @@ import './setup.ts';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
-import { LazyDatabase } from './db.ts';
+import { MainDatabase } from './db.ts';
 
 import type { Profile } from '#shared/profile.ts';
 import type { ProfileRow } from '~~/server/express/profile.ts';
@@ -41,7 +41,7 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
 
 async function cleanup(): Promise<void> {
     console.log('--- Fetching ids expected to stay ---');
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
 
     const avatars: Record<string, true> = {};
     for (const row of await db.all<Pick<UserRow, 'avatarSource'>>(`

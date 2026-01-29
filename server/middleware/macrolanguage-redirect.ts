@@ -3,7 +3,7 @@ import { sendRedirect } from 'h3';
 import locales from '~~/locale/locales.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
-import type { LazyDatabase } from '~~/server/db.ts';
+import type { MainDatabase } from '~~/server/db.ts';
 
 /**
  * When the current locale represents a macrolanguage, redirects the user to the
@@ -66,7 +66,7 @@ export default defineEventHandler(async (event) => {
     // If the requested route is for a user profile, get which individual
     // languages the user has a profile for
     if (path.startsWith('/@') && event.context.db) {
-        const db = event.context.db as LazyDatabase;
+        const db = event.context.db as MainDatabase;
         const username = /^\/@([^/?#]+)/.exec(path)?.[1];
 
         if (!username) {

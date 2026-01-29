@@ -20,5 +20,5 @@ export default defineEventHandler(async (event) => {
         await deduplicateEmailPreset(db, email, 'translationToMerge', await loadTranslator(locale), { locale });
     }
 
-    await auditLog({ user }, 'translations/accepted', { locale, id: body.id });
+    await auditLog({ user, auditDb: event.context.auditDb }, 'translations/accepted', { locale, id: body.id });
 });

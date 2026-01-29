@@ -84,12 +84,12 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Invalid token' });
     }
 
-    await saveAuthenticator(req.db, 'mfa_secret', req.user, req.body.secret);
+    await saveAuthenticator(req.db, req.auditDb, 'mfa_secret', req.user, req.body.secret);
     const recoveryCodes = [];
     for (let i = 0; i < 5; i++) {
         const code = speakeasy.generateSecretASCII(24);
         recoveryCodes.push(code);
-        await saveAuthenticator(req.db, 'mfa_recovery', req.user, code);
+        await saveAuthenticator(req.db, req.auditDb, 'mfa_recovery', req.user, code);
     }
 
     const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);

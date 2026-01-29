@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
     await db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.REJECTED} WHERE id = ${body.id}`);
 
-    await auditLog({ user }, 'translations/rejected', {
+    await auditLog({ user, auditDb: event.context.auditDb }, 'translations/rejected', {
         locale,
         id: body.id,
     });

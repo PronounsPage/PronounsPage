@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
         WHERE id = ${id}
     `);
 
-    await auditLog({ user }, 'inclusive/hidden', { id });
+    await auditLog({ user, auditDb: event.context.auditDb }, 'inclusive/hidden', { id });
 
     await invalidateCacheKind('inclusive', locale);
 });

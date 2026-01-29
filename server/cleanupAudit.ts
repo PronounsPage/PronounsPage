@@ -3,7 +3,7 @@ import './setup.ts';
 import { DateTime } from 'luxon';
 import { ulid } from 'ulid';
 
-import { connect } from './audit.ts';
+import { AuditDatabase } from './db.ts';
 
 const execute = process.env.EXECUTE === '1';
 
@@ -17,7 +17,7 @@ async function cleanup(): Promise<void> {
 
     console.log(`Removing entries older than ${cutoff.toISO()} (${cutoffId})`);
 
-    const db = await connect();
+    const db = new AuditDatabase();
 
     const count = (await db.get<{ c: number }>(
         `SELECT COUNT(*) as c FROM audit_log WHERE id < ?`,
@@ -27,7 +27,7 @@ async function cleanup(): Promise<void> {
     console.log(`Found ${count} entries to remove`);
 
     if (execute) {
-        await db.run(`DELETE FROM audit_log WHERE id < ?`, [cutoffId]);
+        await db.exec(`DELETE FROM audit_log WHERE id < ?`, [cutoffId]);
     }
 }
 
