@@ -36,11 +36,11 @@ export default defineEventHandler(async (event) => {
             ${user.id}, ${body.base}
         )
     `);
-    await auditLog({ user, auditDb: event.context.auditDb }, 'sources/submitted', body);
+    await auditLog(event.context.auditDb, { user }, 'sources/submitted', body);
 
     if (isGranted(PermissionAreas.Sources)) {
         await approveSourceEntry(db, id, locale);
-        await auditLog({ user, auditDb: event.context.auditDb }, 'sources/approved', { id });
+        await auditLog(event.context.auditDb, { user }, 'sources/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

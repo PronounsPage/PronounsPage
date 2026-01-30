@@ -117,7 +117,7 @@ export const saveAuthenticator = async (
             payload,
         });
     }
-    await auditLog({ user, auditDb }, 'auth/saved_authenticator', {
+    await auditLog(auditDb, { user }, 'auth/saved_authenticator', {
         type,
         payloadId: recordPayload.id || undefined,
         name: recordPayload.name || undefined,
@@ -516,7 +516,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     if (user) {
         const { block } = await fetchLoginAttempts(req.db, user.id);
         if (block) {
-            await auditLog({ user, auditDb: req.auditDb }, 'auth/login_too_many_attempts');
+            await auditLog(req.auditDb, { user }, 'auth/login_too_many_attempts');
             return res.json({ error: 'user.tooManyAttempts' });
         }
     }
@@ -528,12 +528,12 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     };
 
     if (!await validateEmail(payload.email)) {
-        await auditLog({ user, auditDb: req.auditDb }, 'auth/email_invalid', { email: payload.email });
+        await auditLog(req.auditDb, { user }, 'auth/email_invalid', { email: payload.email });
         return res.json({ error: 'user.account.changeEmail.invalid' });
     }
 
     if (!user && await lookupBanArchive(req.db, 'email', payload)) {
-        await auditLog({ user, auditDb: req.auditDb }, 'auth/blocked_archive_ban');
+        await auditLog(req.auditDb, { user }, 'auth/blocked_archive_ban');
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -549,12 +549,12 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
 
                 await mailer(payload.email, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
-                await auditLog({ user, auditDb: req.auditDb }, 'auth/requested_email_code', { email: payload.email });
+                await auditLog(req.auditDb, { user }, 'auth/requested_email_code', { email: payload.email });
             },
             async () => {
                 const auth = await findLatestEmailAuthenticator(req.db, payload.email, 'email');
                 codeKey = auth ? auth.id : null;
-                await auditLog({ user, auditDb: req.auditDb }, 'auth/requested_email_code_duplicate', { email: payload.email });
+                await auditLog(req.auditDb, { user }, 'auth/requested_email_code_duplicate', { email: payload.email });
             },
         );
     }
@@ -581,13 +581,13 @@ router.post('/user/validate', handleErrorAsync(async (req, res) => {
 
     const authenticator = await findAuthenticatorById(req.db, req.rawUser.codeKey, 'email');
     if (!authenticator) {
-        await auditLog(req, 'auth/validate_token_expired');
+        await auditLog(req.auditDb, req, 'auth/validate_token_expired');
         return res.json({ error: 'user.tokenExpired' });
     }
 
     const { attemptCount, firstAttemptAt, block } = await fetchLoginAttempts(req.db, authenticator.userId!);
     if (block) {
-        await auditLog(req, 'auth/validate_too_many_attempts');
+        await auditLog(req.auditDb, req, 'auth/validate_too_many_attempts');
         return res.json({ error: 'user.tooManyAttempts' });
     }
 
@@ -598,13 +598,13 @@ router.post('/user/validate', handleErrorAsync(async (req, res) => {
             attemptCount + 1,
             firstAttemptAt || new Date(),
         );
-        await auditLog(req, 'auth/validate_code_invalid');
+        await auditLog(req.auditDb, req, 'auth/validate_code_invalid');
         return res.json({ error: 'user.code.invalid' });
     }
 
     await invalidateAuthenticator(req.db, authenticator.id);
 
-    await auditLog(req, 'auth/validate_code_valid');
+    await auditLog(req.auditDb, req, 'auth/validate_code_valid');
 
     return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.rawUser, true, true) });
 }));
@@ -617,13 +617,13 @@ router.post('/user/change-username', handleErrorAsync(async (req, res) => {
     const newUsername = replaceExtension(req.body.username);
 
     if (newUsername.length < 4 || newUsername.length > 16 || !newUsername.match(usernameRegex)) {
-        await auditLog(req, 'auth/change_username_invalid', { requested: newUsername });
+        await auditLog(req.auditDb, req, 'auth/change_username_invalid', { requested: newUsername });
         return res.json({ error: 'user.account.changeUsername.invalid' });
     }
 
     const dbUser = await req.db.get<UserRow>(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(newUsername)}`);
     if (dbUser && dbUser.id !== req.user.id) {
-        await auditLog(req, 'auth/change_username_taken', { requested: newUsername });
+        await auditLog(req.auditDb, req, 'auth/change_username_taken', { requested: newUsername });
         return res.json({ error: 'user.account.changeUsername.taken' });
     }
 
@@ -635,7 +635,7 @@ router.post('/user/change-username', handleErrorAsync(async (req, res) => {
 
     await resetCards(req.db, req.user.id);
 
-    await auditLog(req, 'auth/changed_username', { newUsername });
+    await auditLog(req.auditDb, req, 'auth/changed_username', { newUsername });
 
     return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user) });
 }));
@@ -646,7 +646,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
     }
 
     if (!await validateEmail(normalise(req.body.email))) {
-        await auditLog(req, 'auth/email_invalid', { email: req.body.email });
+        await auditLog(req.auditDb, req, 'auth/email_invalid', { email: req.body.email });
         return res.json({ error: 'user.account.changeEmail.invalid' });
     }
 
@@ -672,7 +672,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
 
         await mailer(payload.to, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
-        await auditLog(req, 'auth/change_email_requested', {
+        await auditLog(req.auditDb, req, 'auth/change_email_requested', {
             from: req.user.email,
             to: normalise(req.body.email),
         });
@@ -698,7 +698,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
     `);
     req.user.email = (authenticator.payload as Record<string, string>).to!;
 
-    await auditLog(req, 'auth/changed_email', {
+    await auditLog(req.auditDb, req, 'auth/changed_email', {
         from: (authenticator.payload as Record<string, string>).from,
         to: (authenticator.payload as Record<string, string>).to,
     });
@@ -714,7 +714,7 @@ router.post('/user/delete', handleErrorAsync(async (req, res) => {
     await req.db.get('PRAGMA foreign_keys = ON');
     await req.db.get(SQL`DELETE FROM users WHERE id = ${req.user.id}`);
 
-    await auditLog(req, 'auth/removed_own_account');
+    await auditLog(req.auditDb, req, 'auth/removed_own_account');
 
     return res.json(true);
 }));
@@ -727,7 +727,7 @@ router.post('/user/data-erasure/:id', handleErrorAsync(async (req, res) => {
     await req.db.get('PRAGMA foreign_keys = ON');
     await req.db.get(SQL`DELETE FROM users WHERE id = ${req.params.id}`);
 
-    await auditLog(req, 'auth/removed_account_by_request', { userId: req.params.id });
+    await auditLog(req.auditDb, req, 'auth/removed_account_by_request', { userId: req.params.id });
 
     return res.json(true);
 }));
@@ -739,7 +739,7 @@ router.post('/user/:id/set-roles', handleErrorAsync(async (req, res) => {
 
     await req.db.get(SQL`UPDATE users SET roles = ${req.body.roles} WHERE id = ${req.params.id}`);
 
-    await auditLog(req, 'auth/granted_roles', { userId: req.params.id, roles: req.body.roles });
+    await auditLog(req.auditDb, req, 'auth/granted_roles', { userId: req.params.id, roles: req.body.roles });
 
     return res.json('ok');
 }));
@@ -885,7 +885,7 @@ router.post('/user/social-connection/:provider/disconnect', handleErrorAsync(asy
         AND provider = ${req.params.provider}
     `);
 
-    await auditLog(req, 'auth/disconnected', { type: req.params.provider });
+    await auditLog(req.auditDb, req, 'auth/disconnected', { type: req.params.provider });
 
     return res.json('ok');
 }));
@@ -933,7 +933,7 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
 
     await invalidateCache('banner', `${locale}:@${req.user.username}`);
 
-    await auditLog(req, 'auth/changed_avatar', { source: req.body.source });
+    await auditLog(req.auditDb, req, 'auth/changed_avatar', { source: req.body.source });
 
     return res.json({ token: await issueAuthentication(req.db, locale, req.user) });
 }));
@@ -975,7 +975,7 @@ router.get('/admin/impersonate/:email', handleErrorAsync(async (req, res) => {
         `))!.email;
     }
 
-    await auditLog(req, 'auth/impersonated', { email });
+    await auditLog(req.auditDb, req, 'auth/impersonated', { email });
 
     return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), { email }) });
 }));
@@ -1015,13 +1015,13 @@ router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
         for (const authenticator of await findAuthenticatorsByUser(req.db, req.user)) {
             await saveAuthenticatorSocialLookup(req.db, authenticator);
         }
-        await auditLog(req, 'auth/enabled_social_lookup');
+        await auditLog(req.auditDb, req, 'auth/enabled_social_lookup');
     } else {
         await req.db.get(SQL`
             DELETE FROM social_lookup
             WHERE userId = ${req.user.id}
         `);
-        await auditLog(req, 'auth/disabled_social_lookup');
+        await auditLog(req.auditDb, req, 'auth/disabled_social_lookup');
     }
 
     return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user) });

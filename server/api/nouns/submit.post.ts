@@ -69,11 +69,11 @@ export default defineEventHandler(async (event) => {
             0, ${body.base}, ${locale}, ${user.id}
         )
     `);
-    await auditLog({ user, auditDb: event.context.auditDb }, 'nouns/submitted', body);
+    await auditLog(event.context.auditDb, { user }, 'nouns/submitted', body);
 
     if (isGranted(PermissionAreas.Nouns)) {
         await approveNounEntry(db, id, locale);
-        await auditLog({ user, auditDb: event.context.auditDb }, 'nouns/approved', { id });
+        await auditLog(event.context.auditDb, { user }, 'nouns/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

@@ -20,8 +20,8 @@ const gzip = promisify(zlib.gzip);
 const gunzip = promisify(zlib.gunzip);
 
 export const auditLog = async (
+    auditDb: Database,
     req: {
-        auditDb: Database;
         user?: Pick<UserRow, 'id' | 'username'> | null;
         rawUser?: Pick<UserRow, 'id' | 'username'> | undefined;
     },
@@ -34,7 +34,7 @@ export const auditLog = async (
             : null;
 
         const user = req.user || req.rawUser || { id: null, username: null };
-        await req.auditDb.get(SQL`INSERT INTO audit_log (id, userId, aboutUserId, username, event, payload) VALUES (
+        await auditDb.get(SQL`INSERT INTO audit_log (id, userId, aboutUserId, username, event, payload) VALUES (
             ${ulid()}, ${user.id}, ${payload?.userId || null}, ${user.username}, ${event}, ${compressedPayload}
         )`);
     } catch (error) {

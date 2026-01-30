@@ -177,7 +177,7 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
                 ${ulid()}, ${user.id},
                 ${req.user!.id}, ${req.body.terms.join(',')}, ${req.body.reason}
             )`);
-        await auditLog(req, 'mod/proposed_ban', {
+        await auditLog(req.auditDb, req, 'mod/proposed_ban', {
             userId: user.id,
             terms: req.body.terms,
             reason: req.body.reason,
@@ -187,7 +187,7 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
             DELETE FROM ban_proposals
             WHERE userId = ${user.id} AND bannedBy = ${req.user!.id}
         `);
-        await auditLog(req, 'mod/cancelled_ban_proposal', {
+        await auditLog(req.auditDb, req, 'mod/cancelled_ban_proposal', {
             userId: user.id,
         });
     }
@@ -230,7 +230,7 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
             reason: proposal.bannedReason,
             username: normalise(req.params.username),
         });
-        await auditLog(req, 'mod/banned', {
+        await auditLog(req.auditDb, req, 'mod/banned', {
             userId: user.id,
             terms: proposal.bannedTerms,
             reason: proposal.bannedReason,
@@ -242,7 +242,7 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
                 bannedBy = ${req.user!.id}
             WHERE id = ${user.id}
         `);
-        await auditLog(req, 'mod/unbanned', {
+        await auditLog(req.auditDb, req, 'mod/unbanned', {
             userId: user.id,
         });
         await liftBan(req.db, user);
@@ -308,7 +308,7 @@ router.post('/admin/reports/handle/:id', handleErrorAsync(async (req, res) => {
         WHERE id=${req.params.id}
     `);
 
-    await auditLog(req, 'mod/handled_report', {
+    await auditLog(req.auditDb, req, 'mod/handled_report', {
         id: req.params.id,
     });
 
@@ -354,7 +354,7 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
         modUsername: req.user!.username,
     });
 
-    await auditLog(req, 'mod/sent_mod_message', {
+    await auditLog(req.auditDb, req, 'mod/sent_mod_message', {
         userId: user.id,
         message: req.body.message,
     });
@@ -406,7 +406,7 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
         });
     }
 
-    await auditLog(req, 'mod/overwrote_content_warnings', {
+    await auditLog(req.auditDb, req, 'mod/overwrote_content_warnings', {
         userId: user.id,
         warnings: req.body.sensitive,
     });
@@ -427,7 +427,7 @@ router.post('/admin/set-notification-frequency', handleErrorAsync(async (req, re
 
     await req.db.get(SQL`UPDATE users SET adminNotifications = ${frequency} WHERE id = ${req.user!.id}`);
 
-    await auditLog(req, 'team/changed_notification_frequency', { frequency });
+    await auditLog(req.auditDb, req, 'team/changed_notification_frequency', { frequency });
 
     return await loadCurrentUser(req, res);
 }));
@@ -457,7 +457,7 @@ router.post('/admin/timesheet', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.user!.id}
     `);
 
-    await auditLog(req, 'team/updated_timesheets', {
+    await auditLog(req.auditDb, req, 'team/updated_timesheets', {
         timesheets: req.body.timesheets,
     });
 

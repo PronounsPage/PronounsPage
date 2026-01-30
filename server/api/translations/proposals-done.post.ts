@@ -15,5 +15,5 @@ export default defineEventHandler(async (event) => {
     await db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.MERGED}
         WHERE locale = ${locale} AND status = ${TRANSLATION_STATUS.APPROVED}`);
 
-    await auditLog({ user, auditDb: event.context.auditDb }, 'translations/merged', { locale });
+    await auditLog(event.context.auditDb, { user }, 'translations/merged', { locale });
 });

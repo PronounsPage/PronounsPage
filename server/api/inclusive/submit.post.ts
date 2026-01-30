@@ -35,11 +35,11 @@ export default defineEventHandler(async (event) => {
             ${body.categories.join(',')}, ${JSON.stringify(body.links)}, ${body.clarification || null}
         )
     `);
-    await auditLog({ user, auditDb: event.context.auditDb }, 'inclusive/submitted', { ...body });
+    await auditLog(event.context.auditDb, { user }, 'inclusive/submitted', { ...body });
 
     if (isGranted(PermissionAreas.Inclusive)) {
         await approveInclusiveEntry(db, id, locale);
-        await auditLog({ user, auditDb: event.context.auditDb }, 'inclusive/approved', { id });
+        await auditLog(event.context.auditDb, { user }, 'inclusive/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

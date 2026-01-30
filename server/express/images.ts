@@ -107,7 +107,7 @@ router.post('/images/upload', handleErrorAsync(async (req, res) => {
         ids.push(id);
     }
 
-    await auditLog(req, 'images/uploaded', { ids });
+    await auditLog(req.auditDb, req, 'images/uploaded', { ids });
 
     return res.json(ids);
 }));

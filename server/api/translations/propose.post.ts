@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
                                      ${TRANSLATION_STATUS.AWAITING}, ${user.id})`);
     }
 
-    await auditLog({ user, auditDb: event.context.auditDb }, 'translations/proposed', {
+    await auditLog(event.context.auditDb, { user }, 'translations/proposed', {
         locale,
         autoApproved: isGranted(PermissionAreas.Translations),
         changes: body.changes,

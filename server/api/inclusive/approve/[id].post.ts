@@ -14,5 +14,5 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
     await approveInclusiveEntry(db, id, locale);
 
-    await auditLog({ user, auditDb: event.context.auditDb }, 'inclusive/approved', { id });
+    await auditLog(event.context.auditDb, { user }, 'inclusive/approved', { id });
 });

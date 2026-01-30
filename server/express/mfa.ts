@@ -94,14 +94,14 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
 
     const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
 
-    await auditLog(req, 'auth/mfa_initialised');
+    await auditLog(req.auditDb, req, 'auth/mfa_initialised');
 
     return res.cookie('token', token, longtimeCookieSetting).json(recoveryCodes);
 }));
 
 router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     if (!req.rawUser || !req.rawUser.mfaRequired) {
-        await auditLog(req, 'auth/mfa_token_expired');
+        await auditLog(req.auditDb, req, 'auth/mfa_token_expired');
         return res.json({ error: 'user.tokenExpired' });
     }
 
@@ -120,12 +120,12 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
                     { mfa: false, mfaRequired: false },
                 );
 
-                await auditLog(req, 'auth/mfa_recovery_successful');
+                await auditLog(req.auditDb, req, 'auth/mfa_recovery_successful');
                 return res.cookie('token', token, longtimeCookieSetting).json({ token });
             }
         }
 
-        await auditLog(req, 'auth/mfa_recovery_failed');
+        await auditLog(req.auditDb, req, 'auth/mfa_recovery_failed');
         return res.json({ error: 'user.code.invalid' });
     }
 
@@ -133,7 +133,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
 
     const { attemptCount, firstAttemptAt, block } = await fetchLoginAttempts(req.db, authenticator.userId!);
     if (block) {
-        await auditLog(req, 'auth/mfa_too_many_attempts');
+        await auditLog(req.auditDb, req, 'auth/mfa_too_many_attempts');
         return res.json({ error: 'user.tooManyAttempts' });
     }
 
@@ -156,13 +156,13 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
             firstAttemptAt || new Date(),
         );
 
-        await auditLog(req, 'auth/mfa_validation_failed');
+        await auditLog(req.auditDb, req, 'auth/mfa_validation_failed');
         return res.json({ error: 'user.code.invalid' });
     }
 
     const token = await issueAuthentication(req.db, locale, req.rawUser, true, false, { mfaRequired: false });
 
-    await auditLog(req, 'auth/mfa_validation_successful');
+    await auditLog(req.auditDb, req, 'auth/mfa_validation_successful');
     return res.cookie('token', token, longtimeCookieSetting).json({ token });
 }));
 
@@ -175,7 +175,7 @@ router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
 
     const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
 
-    await auditLog(req, 'auth/mfa_disabled');
+    await auditLog(req.auditDb, req, 'auth/mfa_disabled');
     return res.cookie('token', token, longtimeCookieSetting).json({ token });
 }));
 
