@@ -1,5 +1,5 @@
 <template>
-    <Table :data="abuseReports">
+    <Table :data="reports">
         <template #header>
             <div class="bold text-nowrap">
                 Suspicious account
@@ -13,7 +13,7 @@
             <div class="bold text-nowrap">
                 Action
             </div>
-            <div v-if="abuseReports.length && abuseReports[0].snapshot" class="bold text-nowrap">
+            <div v-if="reports.length && reports[0].snapshot" class="bold text-nowrap">
                 Snapshot
             </div>
         </template>
