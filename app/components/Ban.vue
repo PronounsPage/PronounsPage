@@ -347,9 +347,9 @@ We've removed your Pronouns.page account as requested.
     },
     computed: {
         canApplyBan() {
-            return !this.isBanned
-                && (this.$isGranted('users') || this.$isGranted('community'))
-                && (this.banProposals.length >= 2 || this.$isGranted('*'));
+            return !this.isBanned &&
+                (this.$isGranted('users') || this.$isGranted('community')) &&
+                (this.banProposals.length >= 2 || this.$isGranted('*'));
         },
     },
     async mounted() {
