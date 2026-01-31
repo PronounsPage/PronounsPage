@@ -15,27 +15,9 @@
         }
     ],
     "compilerOptions": {
-        // Environment setup & latest features
-        "lib": [
-            "ESNext"
-        ],
-        "types": ["bun-types", "bun"],
-        "target": "ESNext",
-        "module": "Preserve",
-        "moduleDetection": "force",
-        "jsx": "react-jsx",
-        "allowJs": true,
-
-        // Bundler mode
-        "moduleResolution": "bundler",
-        "allowImportingTsExtensions": true,
-        "verbatimModuleSyntax": true,
-        "noEmit": true,
-        
         // Mappers
         "paths": {
             "~~/*": ["./*"],
-            "~/*": ["./app/*"],
             "#shared/*": ["./shared/*"],
             "#build/*": ["./build/*"]
         }

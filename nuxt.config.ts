@@ -46,7 +46,6 @@ const compilerOptions = {
     target: 'ESNext',
     module: 'Preserve',
     moduleDetection: 'force',
-    jsx: 'react-jsx',
     allowJs: true,
     moduleResolution: 'bundler',
     verbatimModuleSyntax: true,
