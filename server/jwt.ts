@@ -1,7 +1,7 @@
 import type { PathLike } from 'node:fs';
 import fs from 'node:fs/promises';
 
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 import { importPKCS8, importSPKI, jwtVerify, SignJWT } from 'jose';
 import type { KeyLike, JWTPayload } from 'jose';
 

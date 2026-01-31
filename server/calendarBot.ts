@@ -4,7 +4,7 @@ import fs from 'fs';
 import type { ReadStream } from 'node:fs';
 
 import { AtpAgent, RichText } from '@atproto/api';
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 // @ts-expect-error Mastodon doesn't have type declarations
 import Mastodon from 'mastodon';
 import Twitter from 'twitter';
@@ -235,7 +235,7 @@ const publish = async <P extends keyof PublisherIds>(publisher: P, message: stri
 
             for (const publisher of process.argv[3].split(',')) {
                 if (isPublisher(publisher)) {
-                    await publish(publisher, message, locale.code);
+                    await publish(publisher, message, locale.code as LocaleCode);
                 }
             }
         } catch (error) {

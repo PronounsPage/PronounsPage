@@ -26,6 +26,7 @@
         "@floating-ui/vue": "^1.1.5",
         "@fortawesome/fontawesome-pro": "gitlab:Avris/FontAwesomePro",
         "@sentry/browser": "^7.109.0",
+        "@sentry/bun": "^10.38.0",
         "@sentry/cli": "^2.31.0",
         "@sentry/node": "^10.34.0",
         "@sentry/nuxt": "^10.34.0",

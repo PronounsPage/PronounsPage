@@ -1,6 +1,6 @@
 import './setup.ts';
 
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';

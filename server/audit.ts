@@ -1,7 +1,7 @@
 import zlib from 'node:zlib';
 import { promisify } from 'util';
 
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 import SQL from 'sql-template-strings';
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';

@@ -13,14 +13,10 @@ check:
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
-    image: node:22.16.0
+    image: oven/bun:1.3.8
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
-        - apt-get update && apt-get install -y curl unzip
-        - curl -fsSL https://bun.sh/install | bash
-        - export PATH="$HOME/.bun/bin:$PATH"
-        - source /root/.bashrc
         - >
             start_section () {
                 current_section=$1;
@@ -100,22 +96,18 @@ build:
     tags: ['build']
     rules:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
-    image: node:22.16.0
+    image: oven/bun:1.3.8
     variables:
         # calendar and .env can be mounted to supply its containing build-time sources
         GIT_CLEAN_FLAGS: '-fx -e calendar -e .env'
     script:
-        - apt-get update && apt-get install -y curl unzip
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
-        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client curl unzip -y )'
+        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
         - eval $(ssh-agent -s)
         - ssh-add
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
         - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
         - chmod 644 ~/.ssh/known_hosts
-
-        - curl -fsSL https://bun.sh/install | bash;
-        - source /root/.bashrc
         - make build
     artifacts:
         access: developer
@@ -148,7 +140,7 @@ build:
         -
             job: 'build'
             artifacts: false
-    image: node:22.16.0
+    image: oven/bun:1.3.8
     before_script:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
         - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'

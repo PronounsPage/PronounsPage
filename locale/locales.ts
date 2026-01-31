@@ -1,5 +1,3 @@
-/* eslint-disable @stylistic/max-len */
-
 export class LocaleDescription<Code extends string = string> {
     constructor(
         public readonly code: Code,
