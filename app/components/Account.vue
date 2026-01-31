@@ -285,8 +285,8 @@ const addBrackets = (str: string): string => {
                 <T>terms.update.intro</T>
             </p>
             <ul>
-                <li v-for="change in $t('terms.update.changes')" :key="change">
-                    <LinkedText :text="change" />
+                <li v-for="change in $tl('terms.update.changes')" :key="change">
+                    <Spelling :text="change" />
                 </li>
             </ul>
             <p class="text-center">

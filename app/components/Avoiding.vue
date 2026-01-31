@@ -42,7 +42,7 @@ const sources = computed(() => {
             </p>
             <ul>
                 <li v-for="[exampleFrom, exampleTo] in idea.examples" :key="exampleFrom">
-                    <LinkedText :text="exampleFrom" /> → <strong><LinkedText :text="exampleTo" /></strong>
+                    <RenderMF2 :text="exampleFrom" /> → <strong><RenderMF2 :text="exampleTo" /></strong>
                 </li>
             </ul>
         </section>

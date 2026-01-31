@@ -57,7 +57,7 @@ const downloadsCount = (release: ZineRelease): number => {
                     </div>
                     <div class="col-12 col-lg-9 py-3 py-lg-0 px-lg-3">
                         <h3>{{ release.title }}</h3>
-                        <LinkedText :text="release.description" />
+                        <RenderMF2 :text="release.description" />
                         <ul class="list-inline my-3">
                             <li v-for="({ filename, icon }, format) in release.downloads" :key="format" class="list-inline-item download-btn">
                                 <a
@@ -74,7 +74,7 @@ const downloadsCount = (release: ZineRelease): number => {
                         </ul>
                         <ul v-if="release.extra" class="small">
                             <li v-for="line in release.extra" :key="line">
-                                <LinkedText :text="line" />
+                                <RenderMF2 :text="line" />
                             </li>
                         </ul>
                         <p v-if="downloadsCount(release)">

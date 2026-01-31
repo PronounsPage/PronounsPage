@@ -24,7 +24,7 @@
                         {{ book.publisher }}
                     </p>
                     <p v-for="p in book.description" :key="p" class="small">
-                        <LinkedText :text="p" />
+                        <RenderMF2 :text="p" />
                     </p>
                     <p v-if="book.review">
                         <nuxt-link

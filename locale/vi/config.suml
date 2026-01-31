@@ -37,11 +37,11 @@ pronouns:
                 header: 'Dùng tên hoặc kí hiệu thay cho danh xưng'
                 normative: true
                 examples:
-                    - ['Hôm qua tôi đã nói chuyện với anh ấy', 'Hôm qua tôi đã nói chuyện với {/:Vanh=Vanh}']
-                    - ['Cô ấy đẹp ghê', '{/:Giang=Giang} đẹp ghê']
+                    - ['Hôm qua tôi đã nói chuyện với anh ấy', 'Hôm qua tôi đã nói chuyện với {#link to=|/:Vanh|}Vanh{/link}']
+                    - ['Cô ấy đẹp ghê', '{#link to=|/:Giang|}Giang{/link} đẹp ghê']
                     -
                         - 'Lễ tốt nghiệp của cậu ấy sắp bắt đầu'
-                        - 'Lễ tốt nghiệp của {/:A=A} sắp bắt đầu'
+                        - 'Lễ tốt nghiệp của {#link to=|/:A|}A{/link} sắp bắt đầu'
             -
                 header: 'Câu nói bị động'
                 normative: true
@@ -152,7 +152,7 @@ english:
 #            description:
 #                - >
 #                    Because of the limitations of the Vietnamese grammar, or simply because they just prefer it that way,
-#                    many nonbinary people decide to simply use “he” ({/anh ấy=anh ấy}) or “she” ({/cô ấy=cô ấy})
+#                    many nonbinary people decide to simply use “he” ({#link to=|/anh ấy|}anh ấy{/link}) or “she” ({#link to=|/cô ấy|}cô ấy{/link})
 #                    – either the same as their gender assigned at birth or the opposite.
 #                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
 #            table:

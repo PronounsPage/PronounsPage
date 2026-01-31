@@ -32,7 +32,7 @@ const listId = makeId(6);
         <slot></slot>
         <div v-if="pronoun && pronoun.sourcesInfo" class="alert alert-info small">
             <Icon v="info-circle" />
-            <LinkedText :text="pronoun.sourcesInfo" />
+            <RenderMF2 :text="pronoun.sourcesInfo" />
         </div>
         <SourcesChart :sources="sources" :label="pronoun ? pronoun.name() : ''" />
         <ul class="list-unstyled">

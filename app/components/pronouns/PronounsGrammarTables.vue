@@ -40,7 +40,7 @@ const examples = computed((): Example[] => {
             :key="t"
         >
             <p v-if="typeof grammarTable === 'string'" class="small">
-                <LinkedText :text="grammarTable" />
+                <RenderMF2 :text="grammarTable" />
             </p>
             <GrammarTable
                 v-else
