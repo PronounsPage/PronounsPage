@@ -235,7 +235,7 @@ const publish = async <P extends keyof PublisherIds>(publisher: P, message: stri
 
             for (const publisher of process.argv[3].split(',')) {
                 if (isPublisher(publisher)) {
-                    await publish(publisher, message, locale.code as LocaleCode);
+                    await publish(publisher, message, locale.code);
                 }
             }
         } catch (error) {

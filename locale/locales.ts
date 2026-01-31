@@ -1,4 +1,4 @@
-export class LocaleDescription<Code extends string = string> {
+export class LocaleDescription<Code extends LocaleCode = LocaleCode> {
     constructor(
         public readonly code: Code,
         public readonly walsCode: string | null,
