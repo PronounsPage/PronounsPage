@@ -15,7 +15,7 @@ check:
         - if: $CI_COMMIT_BRANCH
     image: oven/bun:1.3.8
     before_script:
-        - apt-get update -y && apt-get install git build-essential -q -y
+        - apt-get update -y && apt-get install git build-essential -q -y > /dev/null
         - set -o pipefail
         - export NODE_ENV=development
         - >
@@ -42,9 +42,7 @@ check:
         - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
         - git config --global credential.helper store
         - sed -i 's|gitlab:|https://gitlab.com/|g' package.json
-        - sed -i 's|github:|https://github.com/|g' package.json
         - sed -i 's|gitlab:|https://gitlab.com/|g' bun.lock
-        - sed -i 's|github:|https://github.com/|g' bun.lock
         - make install || record_failure
         - end_section
 
@@ -106,7 +104,7 @@ build:
         # calendar and .env can be mounted to supply its containing build-time sources
         GIT_CLEAN_FLAGS: '-fx -e calendar -e .env'
     before_script:
-        - apt-get update -y && apt-get install git -y
+        - apt-get update -y && apt-get install git build-essential -q -y > /dev/null
         - set -o pipefail
     script:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
