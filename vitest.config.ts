@@ -3,6 +3,11 @@ import { defineConfig } from 'vitest/config';
 
 const setupFiles = ['./test/setup.ts'];
 
+Object.defineProperty(globalThis.navigator, 'hardwareConcurrency', {
+    value: 4,
+    configurable: true,
+});
+
 export default defineConfig({
     test: {
         projects: [

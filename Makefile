@@ -12,7 +12,7 @@ install:
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
 	[ -f moderation/adsInternal.js ] || echo "export default [];" > moderation/adsInternal.js
-	bun install
+	bun install --no-summary
 	bun --bun run prepare-dev
 	bun --bun locale/generate.ts
 	bun server/migrate.ts
