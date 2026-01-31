@@ -57,7 +57,7 @@ class LazyDatabase implements Database {
 
     async exec(sql: SQLQuery, ...args: unknown[]): Promise<void> {
         await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.exec(sql, ...args));
+        return Sentry.startSpan(this.buildSpanOptions(sql) as never, () => this.db!.exec(sql, ...args));
     }
 
     async migrate(config?: MigrationParams): Promise<void> {
