@@ -48,6 +48,7 @@ Sentry.init({
             'https://imasdk.googleapis.com',
             'https://serve.simpli.padsquad.com',
             'https://spellknight.com',
+            'https://cadmus.script.ac',
         ];
 
         const originatingFromThirdParty = (uri: string | null | undefined) => {
