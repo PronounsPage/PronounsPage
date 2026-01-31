@@ -9,7 +9,7 @@
         "@aws-sdk/client-polly": "^3.525.0",
         "@aws-sdk/client-s3": "^3.525.0",
         "@floating-ui/vue": "^1.1.5",
-        "@fortawesome/fontawesome-pro": "gitlab:Avris/FontAwesomePro",
+        "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
         "@sentry/browser": "^7.109.0",
         "@sentry/bun": "^10.38.0",
         "@sentry/cli": "^2.31.0",
@@ -580,7 +580,7 @@
 
     "@floating-ui/vue": ["@floating-ui/vue@1.1.9", "", { "dependencies": { "@floating-ui/dom": "^1.7.4", "@floating-ui/utils": "^0.2.10", "vue-demi": ">=0.13.0" } }, "sha512-BfNqNW6KA83Nexspgb9DZuz578R7HT8MZw1CfK9I6Ah4QReNWEJsXWHN+SdmOVLNGmTPDi+fDT535Df5PzMLbQ=="],
 
-    "@fortawesome/fontawesome-pro": ["@fortawesome/fontawesome-pro@git+ssh://gitlab:Avris/FontAwesomePro#f00db606f659dca78b143b7bcab5671b2cb459a8", {}, "f00db606f659dca78b143b7bcab5671b2cb459a8"],
+    "@fortawesome/fontawesome-pro": ["@fortawesome/fontawesome-pro@git+https://gitlab.com/Avris/FontAwesomePro#f00db606f659dca78b143b7bcab5671b2cb459a8", {}, "f00db606f659dca78b143b7bcab5671b2cb459a8"],
 
     "@gar/promisify": ["@gar/promisify@1.1.3", "", {}, "sha512-k2Ty1JcVojjJFwrg/ThKi2ujJ7XNLYaFGNB/bWT9wGR+oSMJHMa5w+CUq6p/pVrKeNNgA7pCqEcjSnHVoqJQFw=="],
 
