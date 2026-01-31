@@ -1,2 +1,10 @@
 [test]
 root = "test"
+
+[preload]
+files = [
+    "./sentry.scripts.config.ts"
+]
+
+[run]
+bun=true

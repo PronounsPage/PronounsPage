@@ -1,8 +1,8 @@
-import { $ } from 'bun';
 import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
+import { $ } from 'bun';
 import { defineNuxtConfig } from 'nuxt/config';
 
 import type { Config } from './locale/config.ts';
@@ -14,7 +14,7 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-const version = (await $`git log -n 1 --pretty=format:"%H"`.quiet()).text();
+const version = (await $`git log -n 1 --pretty=format:'%H'`.quiet()).text();
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
@@ -39,6 +39,24 @@ if (process.platform === 'win32') {
 const compilerOptions = {
     allowImportingTsExtensions: true,
     noUncheckedIndexedAccess: false,
+    lib: [
+        'ESNext',
+    ],
+    types: ['bun-types', 'bun'],
+    target: 'ESNext',
+    module: 'Preserve',
+    moduleDetection: 'force',
+    jsx: 'react-jsx',
+    allowJs: true,
+    moduleResolution: 'bundler',
+    verbatimModuleSyntax: true,
+    noEmit: true,
+    paths: {
+        '~~/*': ['./*'],
+        '~/*': ['./app/*'],
+        '#shared/*': ['./shared/*'],
+        '#build/*': ['./build/*'],
+    },
 };
 
 const esBuildOptions = {

@@ -7,10 +7,10 @@
         "./server/dotenv.ts"
     ],
     "scripts": {
-        "prepare-dev": "nuxt prepare && bun locale/generate.ts",
+        "prepare-dev": "nuxt prepare && bun --bun -r ./sentry.scripts.config.ts locale/generate.ts",
         "dev": "nuxt dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
-        "run-file": "JITI_ALIAS='{\"~~\":\"#root\"}' node --import=jiti/register --import ./sentry.scripts.config.ts --env-file=.env",
+        "run-file": "bun --bun -r ./sentry.scripts.config.ts",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
         "test": "vitest"
@@ -23,12 +23,11 @@
         "@atproto/api": "^0.13.16",
         "@aws-sdk/client-polly": "^3.525.0",
         "@aws-sdk/client-s3": "^3.525.0",
-        "@floating-ui/vue": "^1.1.5",
+        "@floating-ui/vue": "^1.1.9",
         "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
         "@sentry/browser": "^7.109.0",
         "@sentry/bun": "^10.38.0",
         "@sentry/cli": "^2.31.0",
-        "@sentry/node": "^10.34.0",
         "@sentry/nuxt": "^10.34.0",
         "abort-controller": "^3.0.0",
         "canvas": "^3.2.0",

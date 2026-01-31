@@ -13,12 +13,11 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
 	[ -f moderation/adsInternal.js ] || echo "export default [];" > moderation/adsInternal.js
 	bun install --no-summary
-	bun --bun run prepare-dev
-	bun --bun locale/generate.ts
-	bun server/migrate.ts
+	bun run prepare-dev
+	bun --bun server/migrate.ts
 
 lint:
-	bun --bun run lint
+	bun run lint
 
 run:
 	bun run dev
@@ -26,19 +25,19 @@ run:
 ci: install type test-run lint
 
 type:
-	pnpm nuxt typecheck
+	bun run typecheck
 
 test:
-	bun --bun run test
+	bun run test
 
 build: install
-	bun --bun run build
-	bun server/sentry.ts release
+	bun run build
+	bun --bun server/sentry.ts release
 
 deploy:
 	bun install -P
-	bun server/migrate.ts
+	bun --bun server/migrate.ts
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
 
 migrate:
-	bun server/migrate.ts
+	bun --bun server/migrate.ts
