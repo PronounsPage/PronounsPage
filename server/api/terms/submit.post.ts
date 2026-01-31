@@ -36,11 +36,11 @@ export default defineEventHandler(async (event) => {
             ${body.categories.join(',')}, ${JSON.stringify(body.flags)}, ${body.images ? body.images.join(',') : null}
         )
     `);
-    await auditLog({ user }, 'terms/submitted', body);
+    await auditLog(event.context.auditDb, { user }, 'terms/submitted', body);
 
     if (isGranted(PermissionAreas.Terms)) {
         await approveTermEntry(db, id, locale);
-        await auditLog({ user }, 'terms/approved', { id });
+        await auditLog(event.context.auditDb, { user }, 'terms/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

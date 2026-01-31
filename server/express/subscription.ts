@@ -27,7 +27,7 @@ router.post('/subscription/subscribe', handleErrorAsync(async (req, res) => {
     if (existing!.c === 0) {
         await req.db.get(SQL`INSERT INTO subscriptions (id, locale, type, email) VALUES
             (${ulid()}, ${locale}, ${req.body.type}, ${email})`);
-        await auditLog(req, 'subscription/subscribed', { locale, type: req.body.type, email });
+        await auditLog(req.auditDb, req, 'subscription/subscribed', { locale, type: req.body.type, email });
     }
 
     return res.json('Subscribed');
@@ -41,7 +41,7 @@ router.get('/subscription/unsubscribe', handleErrorAsync(async (req, res) => {
 
     await req.db.get(SQL`DELETE FROM subscriptions WHERE email = ${req.query.email} AND type = ${req.query.type}`);
 
-    await auditLog(req, 'subscription/unsubscribed', {
+    await auditLog(req.auditDb, req, 'subscription/unsubscribed', {
         type: req.query.type,
         email: req.query.email,
     });

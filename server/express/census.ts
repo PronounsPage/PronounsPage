@@ -134,7 +134,7 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
         ${buildFingerprint(req)}
     )`);
 
-    await auditLog(req, 'census/submitted_answer');
+    await auditLog(req.auditDb, req, 'census/submitted_answer');
 
     return res.json(id);
 }));
@@ -313,7 +313,7 @@ router.post('/census/moderation/decide', handleErrorAsync(async (req, res) => {
         UPDATE census SET troll = ${parseInt(req.body.decision)} WHERE id = ${req.body.id} 
     `);
 
-    await auditLog(req, 'census/moderated_answer', {
+    await auditLog(req.auditDb, req, 'census/moderated_answer', {
         id: req.body.id,
         decision: req.body.decision,
     });

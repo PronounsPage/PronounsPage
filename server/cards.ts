@@ -5,7 +5,7 @@ import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import { LazyDatabase } from './db.ts';
+import { MainDatabase } from './db.ts';
 import type { Database } from './db.ts';
 import { printMemoryUsage } from './memory.ts';
 
@@ -122,7 +122,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 };
 
 (async (): Promise<void> => {
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
     while (true) {
         for (const mode of modes) {
             await sleep(3000);

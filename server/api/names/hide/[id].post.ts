@@ -21,5 +21,5 @@ export default defineEventHandler(async (event) => {
 
     await invalidateCache('names', locale);
 
-    await auditLog({ user }, 'names/hidden', { id });
+    await auditLog(event.context.auditDb, { user }, 'names/hidden', { id });
 });

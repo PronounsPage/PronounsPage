@@ -2,7 +2,7 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
-import { LazyDatabase } from './db.ts';
+import { MainDatabase } from './db.ts';
 import type { UserRow } from './express/user.ts';
 import mailer from './mailer.ts';
 
@@ -24,7 +24,7 @@ const shouldNotify = (frequency: number) => {
 };
 
 async function notify() {
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
 
     const awaitingModeration = [
         ...await db.all<{ type: 'nouns'; locale: LocaleCode; c: number }>(SQL`
