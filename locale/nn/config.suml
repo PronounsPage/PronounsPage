@@ -65,11 +65,11 @@ pronouns:
                 header: 'Bruk namn eller initialar i staden for pronomen'
                 normative: true
                 examples:
-                    - ['Eg snakka med han i går', 'Eg snakka med {/:Sky=Sky} i går']
-                    - ['Ho er verkeleg vakker', '{/:Soph=Soph} er verkeleg vakker']
+                    - ['Eg snakka med han i går', 'Eg snakka med {#link to=|/:Sky|}Sky{/link} i går']
+                    - ['Ho er verkeleg vakker', '{#link to=|/:Soph|}Soph{/link} er verkeleg vakker']
                     -
                         - 'Eksamen hennar startar snart'
-                        - '{/:J=J}'' sin eksamen startar snart'
+                        - '{#link to=|/:J|}J{/link}'' sin eksamen startar snart'
             -
                 header: 'Passiv form'
                 normative: true
@@ -99,7 +99,7 @@ pronouns:
                     - ['Ja, eg kjøpte ho til han. Eg gjev ho til han i morgon.', 'Ja, eg kjøpte ho. Eg gjev ho i morgon.']
     emoji:
         description: 'Emojiself-pronomen'
-        history: '{https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns=Emojiself} pronomen er meinte for nettkommunikasjon og er ikkje tenkt å verta uttala.'
+        history: '{#link to=|https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns|}Emojiself{/link} pronomen er meinte for nettkommunikasjon og er ikkje tenkt å verta uttala.'
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'

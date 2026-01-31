@@ -44,11 +44,11 @@ pronouns:
                 header: 'Use names or initials instead of pronouns'
                 normative: true
                 examples:
-                    - ['I talked to him yesterday', 'I talked to {/:Sky=Sky} yesterday']
-                    - ['She is really beautiful', '{/:Soph=Soph} is really beautiful']
+                    - ['I talked to him yesterday', 'I talked to {#link to=|/:Sky|}Sky{/link} yesterday']
+                    - ['She is really beautiful', '{#link to=|/:Soph|}Soph{/link} is really beautiful']
                     -
                         - 'Her graduation starts soon'
-                        - '{/:J=J}''s graduation starts soon'
+                        - '{#link to=|/:J|}J{/link}''s graduation starts soon'
             -
                 header: 'Passive voice'
                 normative: true
@@ -78,7 +78,7 @@ pronouns:
                     - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
     emoji:
         description: 'Emojiself pronouns'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojiself{/link} pronouns are intended for online communication and not supposed to be pronounced.'
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
@@ -170,7 +170,7 @@ english:
             description:
                 - >
                     Because of the limitations of <language> grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
+                    many nonbinary people decide to simply use “he” ({#link to=|/on|}„on”{/link}) or “she” ({#link to=|/ona|}„ona”{/link})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
             table: { on: 'Masculine', ona: 'Feminine' }

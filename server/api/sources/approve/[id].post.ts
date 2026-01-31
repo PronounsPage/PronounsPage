@@ -15,5 +15,5 @@ export default defineEventHandler(async (event) => {
 
     await approveSourceEntry(db, id, locale);
 
-    await auditLog({ user }, 'sources/approved', { id });
+    await auditLog(event.context.auditDb, { user }, 'sources/approved', { id });
 });

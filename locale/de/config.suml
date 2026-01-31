@@ -369,9 +369,9 @@ pronouns:
                 header: 'Name oder Initialen anstelle von Pronomen'
                 normative: true
                 examples:
-                    - ['Ich habe gestern mit ihm gesprochen', 'Ich habe gestern mit {/:Sky=Sky} gesprochen']
-                    - ['Sie ist sehr hübsch', '{/:Soph=Soph} ist sehr hübsch']
-                    - ['Ihre Abschlussfeier beginnt bald', '{/:K=K}s Abschlussfeier beginnt bald']
+                    - ['Ich habe gestern mit ihm gesprochen', 'Ich habe gestern mit {#link to=|/:Sky|}Sky{/link} gesprochen']
+                    - ['Sie ist sehr hübsch', '{#link to=|/:Soph|}Soph{/link} ist sehr hübsch']
+                    - ['Ihre Abschlussfeier beginnt bald', '{#link to=|/:K|}K{/link}s Abschlussfeier beginnt bald']
             -
                 header: 'Passive Formulierung'
                 normative: true
@@ -578,7 +578,7 @@ english:
             description:
                 - >
                     Because of the limitations of Polish grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/er=„er”}) or “she” ({/sie=„sie”})
+                    many nonbinary people decide to simply use “he” ({#link to=|/er|}„er”{/link}) or “she” ({#link to=|/sie|}„sie”{/link})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn’t make them any less nonbinary! Pronouns ≠ gender.
             table:
@@ -597,7 +597,7 @@ english:
                 - >
                     In a way, a parallel could be drawn between the Polish neuter forms and the English “it” pronoun.
                     To call someone an “it” is offensive
-                    – unless it itself wants us to use “it/its” {https://twitter.com/search?q=it%2Fits&f=user=(and many do)}.
+                    – unless it itself wants us to use “it/its” {#link to=|https://twitter.com/search?q=it%2Fits&f=user|}(and many do){/link}.
                     The main difference is that English has singular “they”,
                     while German doesn’t yet have any normative form that would fit better.
                 - >

@@ -4,7 +4,7 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
 
-import { LazyDatabase } from './db.ts';
+import { MainDatabase } from './db.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';
@@ -174,7 +174,7 @@ interface SubscriptionMessage {
 }
 
 async function calculate() {
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
     const translator = await loadTranslator('_');
 
     const sent: Record<string, unknown[]> = {};

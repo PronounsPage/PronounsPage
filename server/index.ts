@@ -7,7 +7,7 @@ import { defineExpressHandler, getH3Event } from 'h3-express';
 
 import './dotenv.ts';
 
-import { LazyDatabase } from './db.ts';
+import { MainDatabase, AuditDatabase } from './db.ts';
 import adminRoute from './express/admin.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
@@ -21,9 +21,7 @@ import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
-import { logBreadcrumb } from '#shared/debug.ts';
 import formatError from '#shared/error.ts';
-import { closeAuditLogConnection } from '~~/server/audit.ts';
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
@@ -62,11 +60,11 @@ router.use(async function (req, res, next) {
         req.rawUser = authentication.rawUser;
         req.user = authentication.user;
         req.isGranted = authentication.isGranted;
-        req.db = new LazyDatabase(true);
+        req.db = new MainDatabase(true);
+        req.auditDb = new AuditDatabase(true);
         res.on('finish', async () => {
-            logBreadcrumb('db', 'main & audit db closing: express on response finish');
             await req.db.close();
-            await closeAuditLogConnection();
+            await req.auditDb.close();
         });
         res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');
@@ -93,10 +91,9 @@ router.use(discord);
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
-    logBreadcrumb('db', 'main db closing: 500 handler');
     req.db.close();
+    req.auditDb.close();
     res.status(500).send('Unexpected server error');
-    closeAuditLogConnection();
 });
 
 router.use((_req, res) => res.status(404).send('Not found'));

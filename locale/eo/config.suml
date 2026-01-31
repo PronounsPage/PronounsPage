@@ -40,11 +40,11 @@ pronouns:
                 header: 'Uzo de nomoj aŭ inicialoj anstataŭ pronomoj'
                 normative: true
                 examples:
-                    - ['Mi parolis kun ŝi hieraŭ', 'Mi parolis kun {/:Skajo=Skajo} hieraŭ']
-                    - ['Ŝi estas belega', '{/:Sofjo=Sofjo} estas belega']
+                    - ['Mi parolis kun ŝi hieraŭ', 'Mi parolis kun {#link to=|/:Skajo|}Skajo{/link} hieraŭ']
+                    - ['Ŝi estas belega', '{#link to=|/:Sofjo|}Sofjo{/link} estas belega']
                     -
                         - 'Ŝia prelego pri Esperanto estis tre interesa.'
-                        - 'Prelego pri Esperanto de {/:J=J} estis tre interesa'
+                        - 'Prelego pri Esperanto de {#link to=|/:J|}J{/link} estis tre interesa'
             -
                 header: 'Pasiva voĉo'
                 normative: true
@@ -74,7 +74,7 @@ pronouns:
                     - ['Jes, mi aĉetis ĝin por ŝi, mi donos ĝin al ŝi morgaŭ.', 'Jes, mi aĉetis ĝin, mi donos ĝin morgaŭ.']
     emoji:
         description: 'Emoĝipronomoj'
-        history: 'Emoĝipronomoj (angle {https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself pronouns}) estas por interreta komunikado kaj ne estas elparoleblaj.'
+        history: 'Emoĝipronomoj (angle {#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojiself pronouns{/link}) estas por interreta komunikado kaj ne estas elparoleblaj.'
         morphemes:
             pronoun_n: '#'
             pronoun_a: '#n'

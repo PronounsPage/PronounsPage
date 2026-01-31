@@ -790,7 +790,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     }
 
     if (req.body.username && req.user.username !== req.body.username) {
-        await auditLog(req, 'profile/username_mismatch', { intended: req.body.username, token: req.user.username });
+        await auditLog(req.auditDb, req, 'profile/username_mismatch', { intended: req.body.username, token: req.user.username });
         return res.status(401).json({ error: 'Payload username does not match the token' });
     }
 
@@ -821,7 +821,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         profile.customEvents.length > 100 ||
         !Object.values(ProfileVisibility).includes(profile.visibility)
     ) {
-        await auditLog(req, 'profile/form_validation_failed', { ...req.body });
+        await auditLog(req.auditDb, req, 'profile/form_validation_failed', { ...req.body });
         return res.status(400).json({ error: 'crud.validation.genericForm' });
     }
 
@@ -1013,7 +1013,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
                     new ProfileOptions({}),
                 )});
         `);
-        await auditLog(req, 'profile/triggered_report', { ...req.body });
+        await auditLog(req.auditDb, req, 'profile/triggered_report', { ...req.body });
     }
 
     if (profile.teamName) {
@@ -1023,7 +1023,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
 
     await req.db.get(SQL`UPDATE users SET inactiveWarning = null WHERE id = ${req.user.id}`);
 
-    await auditLog(req, 'profile/updated', { ...req.body, locale });
+    await auditLog(req.auditDb, req, 'profile/updated', { ...req.body, locale });
 
     return res.json(await fetchProfiles(req.db, locale, req.user.username, true));
 }));
@@ -1035,7 +1035,7 @@ router.post('/profile/delete/:locale', handleErrorAsync(async (req, res) => {
 
     await req.db.get(SQL`DELETE FROM profiles WHERE userId = ${req.user.id} AND locale = ${req.params.locale}`);
 
-    await auditLog(req, 'profile/deleted', { locale: req.params.locale });
+    await auditLog(req.auditDb, req, 'profile/deleted', { locale: req.params.locale });
 
     return res.json(await fetchProfiles(req.db, req.params.locale as LocaleCode, req.user.username, true));
 }));
@@ -1061,7 +1061,7 @@ router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {
         );
     `);
 
-    await auditLog(req, 'mod/reported', {
+    await auditLog(req.auditDb, req, 'mod/reported', {
         userId: user.id,
         comment: req.body.comment,
     });
@@ -1090,7 +1090,7 @@ router.post('/profile/request-card', handleErrorAsync(async (req, res) => {
         `);
     }
 
-    await auditLog(req, 'profile/requested_card_image');
+    await auditLog(req.auditDb, req, 'profile/requested_card_image');
 
     return res.json('OK');
 }));
@@ -1128,7 +1128,7 @@ router.post('/profile/remove-self-circle/:username', handleErrorAsync(async (req
         )
     `);
 
-    await auditLog(req, 'profile/removed_self_from_circle', {
+    await auditLog(req.auditDb, req, 'profile/removed_self_from_circle', {
         userId: user.id,
     });
 
@@ -1199,7 +1199,7 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
         }
     }
 
-    await auditLog(req, 'profile/exported', {
+    await auditLog(req.auditDb, req, 'profile/exported', {
         profiles,
     });
 
