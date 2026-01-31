@@ -14,6 +14,7 @@ install:
 	[ -f moderation/adsInternal.js ] || echo "export default [];" > moderation/adsInternal.js
 	bun install
 	bun --bun run prepare-dev
+	bun --bun locale/generate.ts
 	bun server/migrate.ts
 
 lint:
@@ -33,6 +34,7 @@ test:
 build: install
 	bun --bun run build
 	bun server/sentry.ts release
+
 deploy:
 	bun install -P
 	bun server/migrate.ts
