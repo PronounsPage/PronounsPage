@@ -49,11 +49,11 @@ check:
         - end_section
 
         - start_section "Unit Tests"
-        - bunx --bun vitest --run --silent --reporter=default --reporter=junit --outputFile=junit.xml || record_failure
+        - bun --bun run test --silent --run || record_failure
         - end_section
 
         - start_section "Check linting rules"
-        - bunx eslint . --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
+        - bun --bun run lint || record_failure
         - end_section
 
         - start_section "Check for fixable problems"

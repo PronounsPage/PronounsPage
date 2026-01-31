@@ -13,6 +13,17 @@ import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 
+process.on('uncaughtException', (err) => {
+    if (
+        err instanceof RangeError &&
+        err.message.includes('Maximum call stack size exceeded')
+    ) {
+        // swallow it
+        return;
+    }
+    throw err;
+});
+
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
 function listTranslations(translator: Translator): { key: string; value: string }[] {
