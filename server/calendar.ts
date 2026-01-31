@@ -7,7 +7,7 @@ import Pageres from 'pageres';
 
 import type { Config } from '../locale/config.ts';
 
-import dbConnection from './db.ts';
+import { LazyDatabase } from './db.ts';
 
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import { getLocaleUrls } from '#shared/domain.ts';
@@ -22,9 +22,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
     const pr = new Pageres({
         delay: 3,
         scale: 2,
-        launchOptions: {
-            headless: true,
-        },
+        timeout: 30,
     });
     pr.source(url, ['1500x300']);
     for (const buffer of await pr.run()) {
@@ -38,8 +36,8 @@ const dumpNameDays = async (config: Config): Promise<void> => {
     if (!config.names || !config.names.enabled || !config.names.namedays) {
         return;
     }
-    const db = await dbConnection();
-    const names = await db.all(`
+    const db = new LazyDatabase();
+    const names = await db.all<{ name: string; namedays: string }>(`
         SELECT n.name, n.namedays
         FROM names n
         WHERE n.namedays IS NOT NULL

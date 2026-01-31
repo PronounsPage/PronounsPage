@@ -41,11 +41,11 @@ const config = useConfig();
 
         <Separator v-if="config.english.pronounGroups?.length" icon="list" />
 
-        <section v-for="pronounGroup in config.english.pronounGroups">
+        <section v-for="pronounGroup in config.english.pronounGroups" :key="pronounGroup.name">
             <h3>
                 {{ pronounGroup.name }}
             </h3>
-            <p v-for="p in pronounGroup.description">
+            <p v-for="p in pronounGroup.description" :key="p">
                 <LinkedText :text="p" />
             </p>
             <EnglishTable v-if="pronounGroup.table" :table="pronounGroup.table" />

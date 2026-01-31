@@ -132,7 +132,7 @@ onMounted(async () => {
 
         <div>
             <T>nouns.personNouns.info</T>
-            <CensusStat type="nouns" item="osobatywy" colour="info" />
+            <CensusStat :types="['nouns']" :items="['osobatywy']" colour="info" />
             <Share :title="$t('nouns.personNouns.header')" />
         </div>
 

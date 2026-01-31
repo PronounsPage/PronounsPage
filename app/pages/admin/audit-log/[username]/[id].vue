@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
 
+import type { AuditLogEntry } from '#shared/classes';
 import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -10,7 +11,7 @@ useSimpleHead({
 }, translator);
 
 const route = useRoute();
-const { data: logEntries } = await useFetch<any[]>(
+const { data: logEntries } = await useFetch<AuditLogEntry[]>(
     `/api/admin/audit-log/${route.params.username}/${route.params.id}`,
     { default: () => [] },
 );
@@ -52,6 +53,7 @@ const categories = computed(() => {
             <div v-if="categories.size > 0" class="btn-group">
                 <button
                     v-for="category in categories"
+                    :key="category"
                     type="button"
                     :class="['btn', category === categoryFilter ? 'btn-primary' : 'btn-outline-primary']"
                     @click="categoryFilter = categoryFilter === category ? null : category"
@@ -72,7 +74,7 @@ const categories = computed(() => {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="logEntry in visibleLogEntries">
+                        <tr v-for="logEntry in visibleLogEntries" :key="logEntry.id">
                             <th>
                                 {{ $datetime($ulidTime(logEntry.id)) }}
                             </th>

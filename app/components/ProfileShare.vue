@@ -60,9 +60,9 @@
 <script>
 export default {
     props: {
-        user: { required: true },
+        user: { required: true, type: Object },
         showQrStart: { type: Boolean },
-        mainPronoun: {},
+        mainPronoun: {}, // eslint-disable-line vue/require-prop-types
     },
     data() {
         return {

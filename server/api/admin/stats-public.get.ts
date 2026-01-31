@@ -20,7 +20,7 @@ interface PublicLocaleStats {
 
 export default defineEventHandler(async (event) => {
     const requestedLocale = getLocale(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     const statsAll = await fetchStats(db);
     if (statsAll === null) {
         throw createError({

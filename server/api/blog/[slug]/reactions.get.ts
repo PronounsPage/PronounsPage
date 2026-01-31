@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const db = useDatabase();
+    const db = useDatabase(event);
     const { user } = await useAuthentication(event);
     const slug = getRouterParam(event, 'slug')!;
     return await getPostReactions(db, getLocale(event), slug, user?.id);

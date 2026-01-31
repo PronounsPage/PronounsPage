@@ -78,9 +78,9 @@ export default {
         draggable,
     },
     props: {
-        modelValue: {},
+        modelValue: { type: Array },
         prototype: { default: '', type: [String, Object] },
-        group: {},
+        group: { type: String },
         readonly: { type: Boolean },
         maxlength: { default: 32, type: Number },
         minitems: { default: 0, type: Number },

@@ -76,8 +76,8 @@ import useSocial from '../composables/useSocial.ts';
 
 export default {
     props: {
-        provider: { required: true },
-        options: { required: true },
+        provider: { required: true, type: String },
+        options: { required: true, type: Object },
     },
     setup() {
         const { buildSocialLoginConnectLink } = useSocial();

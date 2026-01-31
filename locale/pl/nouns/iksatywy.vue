@@ -246,7 +246,7 @@ onMounted(async () => {
         <div class="d-flex flex-column flex-md-row">
             <div>
                 <T>nouns.xNouns.info</T>
-                <CensusStat type="nouns" item="iksatywy" colour="info" />
+                <CensusStat :types="['nouns']" :items="['iksatywy']" colour="info" />
                 <Share :title="$t('nouns.xNouns.header')" />
             </div>
             <figure>

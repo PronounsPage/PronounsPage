@@ -3,9 +3,11 @@ import { ulid } from 'ulid';
 
 import './dotenv.ts';
 
-import dbConnection from './db.ts';
+import { LazyDatabase } from './db.ts';
 import { env } from './env.ts';
 import jwt from './jwt.ts';
+
+import type { UserRow } from '~~/server/express/user.ts';
 
 // This module creates a test user in the database with the username "admin"
 // that has the "*" role. It also creates an authentication token for the user,
@@ -24,19 +26,15 @@ if (env !== 'development') {
 /**
  * Runs the migrations in the migrations directory.
  */
-async function migrate(): Promise<void> {
-    const db = await dbConnection();
+async function migrate(db: LazyDatabase): Promise<void> {
     await db.migrate({ migrationsPath: `${__dirname}/../migrations` });
-    await db.close();
 }
 
 /**
  * Creates a test database with a test user named "admin" with the role "*".
  * Creates an authentication token and prints it to stdout.
  */
-async function initTestDatabase(): Promise<string> {
-    const db = await dbConnection();
-
+async function initTestDatabase(db: LazyDatabase): Promise<string> {
     await db.get(SQL`
         INSERT OR IGNORE INTO users (id, username, usernameNorm, email, roles, avatarSource, lastActive)
         VALUES (
@@ -50,7 +48,7 @@ async function initTestDatabase(): Promise<string> {
         )
     `);
 
-    const adminId = (await db.get(SQL`
+    const adminId = (await db.get<{ id: UserRow['id'] }>(SQL`
         SELECT id FROM users WHERE username = 'admin'
     `))?.id;
 
@@ -66,13 +64,12 @@ async function initTestDatabase(): Promise<string> {
         authenticated: true,
     };
 
-    const token = await jwt.sign('_', adminUser, '3650d', process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '');
-
-    await db.close();
-    return token;
+    return await jwt.sign('_', adminUser, '3650d', process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '');
 }
 
-await migrate();
-const token = await initTestDatabase();
+const db = new LazyDatabase();
+await migrate(db);
+const token = await initTestDatabase(db);
+await db.close();
 
 console.log(token);

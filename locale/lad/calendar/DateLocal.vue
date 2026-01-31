@@ -11,7 +11,7 @@ import HeDate from 'he-date';
 
 export default {
     props: {
-        day: { required: true },
+        day: { required: true, type: Object },
         inline: { type: Boolean },
     },
     computed: {

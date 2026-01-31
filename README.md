@@ -227,6 +227,8 @@ A non-comprehensive list of things to look out during development and review:
 
 - When using `$fetch` inside `useAsyncData`, remember that the original URL is not passed, 
   which prevents the locale-detection by locale. In such cases you need to manually provide the `locale` via a query.
+- If you're on Apple M-chip, you might encounter `Cannot find module '@oxc-parser/binding-darwin-arm64'`.
+  Making sure your node version is >=22 should resolve the issue.
 
 ### Integrations
 

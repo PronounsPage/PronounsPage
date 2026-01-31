@@ -6,7 +6,7 @@ import parseMarkdown from '#shared/parseMarkdown.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
-const { data: license } = useAsyncData(async () => {
+const { data: license } = useAsyncData('license', async () => {
     const markdown = (await import('../../LICENSE.md')).default;
     return parseMarkdown(markdown, translator);
 });
@@ -24,6 +24,7 @@ useSimpleHead({
 <template>
     <Page>
         <div class="blog-post">
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <div v-html="content"></div>
 
             <Separator icon="heart" />

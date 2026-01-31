@@ -3,6 +3,7 @@ import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
+import { ENABLED_ADS_PROVIDERS } from '#shared/ads.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
@@ -19,11 +20,11 @@ declare global {
     interface Window {
         dataLayer: unknown[];
         gnshbrequest: {
-            cmd: any[];
+            cmd: unknown[];
             forceInternalRequest: () => void;
         };
         adpushup: {
-            que: any[];
+            que: unknown[];
         };
     }
 }
@@ -121,7 +122,7 @@ const confirmAge = async (): Promise<void> => {
 
 const provider = useStorage<string | null>('ads-provider', null);
 
-if (provider.value === null) {
+if (provider.value === null || !Object.values(ENABLED_ADS_PROVIDERS).includes(provider.value)) {
     provider.value = 'publift';
 }
 
@@ -160,8 +161,9 @@ const loadAdsForProvider = {
             undefined,
             'head',
         );
-        // },
-        // pushup: async (): Promise<void> => {
+        await loadAdsForProvider.pushup();
+    },
+    pushup: async (): Promise<void> => {
         await loadScript(
             'adpushup',
             'https://cdn.adpushup.com/47589/adpushup.js',
@@ -178,7 +180,6 @@ const loadAds = async (): Promise<void> => {
     }
 
     try {
-        console.log('loading', provider.value);
         const key = provider.value as keyof typeof loadAdsForProvider;
         if (!Object.hasOwn(loadAdsForProvider, key)) {
             throw new Error(`Invalid provider: ${key}`);

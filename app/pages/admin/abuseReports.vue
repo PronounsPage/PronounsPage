@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
+import type { AbuseReport } from '#shared/classes';
 import { PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -14,7 +15,7 @@ useSimpleHead({
     title: `${translator.translate('admin.header')} • Abuse reports`,
 }, translator);
 
-const { data: abuseReports } = await useFetch<any[]>('/api/admin/reports', { lazy: true, default: () => [] });
+const { data: abuseReports } = await useFetch<AbuseReport[]>('/api/admin/reports', { lazy: true, default: () => [] });
 
 const config = useConfig();
 
@@ -35,7 +36,7 @@ const keywords = computed(() => {
         }
     }
 
-    return [...keywords].sort();
+    return [...keywords].sort() as string[];
 });
 
 const abuseReportsActiveCount = computed(() => {
@@ -118,7 +119,7 @@ const filteredAbuseReports = computed(() => {
                         <option :value="undefined">
                             All automatic keywords
                         </option>
-                        <option v-for="keyword in keywords" :value="keyword">
+                        <option v-for="keyword in keywords" :key="keyword" :value="keyword">
                             {{ keyword }}
                         </option>
                     </select>
@@ -128,7 +129,7 @@ const filteredAbuseReports = computed(() => {
                         <option :value="undefined">
                             All language versions
                         </option>
-                        <option v-for="locale in $locales" :value="locale.code">
+                        <option v-for="locale in $locales" :key="locale.code" :value="locale.code">
                             {{ locale.fullName }}
                         </option>
                     </select>

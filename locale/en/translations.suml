@@ -711,9 +711,11 @@ contact:
         shop: 'Merch'
     faq: >
         Before you write, {#bold}check out our {/bold}{#link to=|/faq|}{#bold}FAQ{/bold}{/link} – maybe the answer to your question is already there.
+    support: >
+        If you need user support regarding your account, please remember to {#bold}include your username{/bold} in your message.
     technical: >
         Do you see {#bold}a bug{/bold} or have a technical question?
-        Please include your username and {#bold}as many details as possible{/bold} in your message
+        {#bold}Please include your username and as many details as possible{/bold} in your message
         (what does the error message say? are you on your phone or a desktop? which browser do you use?
         what steps can we do to reproduce the issue? can you attach a screenshot or a screen recording? etc.)
         Please also {#bold}try disabling extensions{/bold} that might be breaking the page

@@ -43,15 +43,14 @@ import { mapState } from 'pinia';
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 
-import adPlaceholders from '#shared/adPlaceholders.ts';
-import getAdsInternal from '#shared/adsInternal.ts';
+import { adPlaceholders, prepareAdsInternal } from '#shared/ads.ts';
 import { random, randomItemWeighted } from '#shared/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
 
 export default {
     props: {
-        phkey: { required: true },
+        phkey: { required: true }, // eslint-disable-line vue/require-prop-types
     },
     setup() {
         return {
@@ -61,29 +60,8 @@ export default {
     data() {
         return {
             isMobile: undefined,
-            adsInternal: getAdsInternal(this.config.locale),
+            adsInternal: {},
         };
-    },
-    mounted() {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-        this.handleResize();
-        window.addEventListener('resize', this.handleResize);
-
-        this.$nextTick(() => {
-            const fusetag = window.fusetag || (window.fusetag = { que: [] });
-            const that = this;
-            fusetag.que.push(function () {
-                fusetag.registerZone(`fuse-${that.adConfig.slotId}`);
-            });
-        });
-    },
-    beforeUnmount() {
-        window.removeEventListener('resize', this.handleResize);
-    },
-    methods: {
-        handleResize() {
-            this.isMobile = window.innerWidth < MOBILE_BREAKPOINT;
-        },
     },
     computed: {
         currentKey() {
@@ -138,6 +116,33 @@ export default {
         ...mapState(useMainStore, [
             'adPlaceholdersVisible',
         ]),
+    },
+    mounted() {
+        this.adsInternal = prepareAdsInternal(
+            this.config.locale,
+            useRuntimeConfig().public.adsInternal,
+        );
+
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+        this.handleResize();
+        window.addEventListener('resize', this.handleResize);
+
+        this.$nextTick(() => {
+            const fusetag = window.fusetag || (window.fusetag = { que: [] });
+            // eslint-disable-next-line @typescript-eslint/no-this-alias
+            const that = this;
+            fusetag.que.push(function () {
+                fusetag.registerZone(`fuse-${that.adConfig.slotId}`);
+            });
+        });
+    },
+    beforeUnmount() {
+        window.removeEventListener('resize', this.handleResize);
+    },
+    methods: {
+        handleResize() {
+            this.isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+        },
     },
 };
 </script>

@@ -33,9 +33,16 @@ export default defineConfig({
                 },
             }),
         ],
+        reporters: ['default', 'junit'],
+        outputFile: 'junit.xml',
         coverage: {
             include: ['app/**', 'server/**', 'shared/**'],
-            reporter: ['text', 'cobertura'],
+            exclude: [
+                '**/spa-loading-template.html',
+                '**/.DS_Store',
+            ],
+            reporter: ['text-summary', 'cobertura', 'lcov'],
+            reportsDirectory: './coverage',
         },
     },
 });

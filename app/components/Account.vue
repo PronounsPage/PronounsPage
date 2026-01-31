@@ -103,15 +103,21 @@ const authMethodsCount = computed(() => {
         (hasEmail.value ? 1 : 0);
 });
 
+type ChangeResponse = {
+    error?: string;
+    authId?: string;
+    token?: string;
+};
+
 watch(email, (v) => {
     if (v !== user.value?.email) {
         showCaptcha.value = true;
     }
 });
 watch(socialLookup, async (v) => {
-    const response = await dialogue.postWithAlertOnError<any>('/api/user/set-social-lookup', { socialLookup: v });
+    const response = await dialogue.postWithAlertOnError<ChangeResponse>('/api/user/set-social-lookup', { socialLookup: v });
 
-    await setToken(response.token);
+    await setToken(response.token!);
 });
 
 const router = useRouter();
@@ -122,7 +128,7 @@ onMounted(async () => {
     }
 
     const redirectTo = window.sessionStorage.getItem('after-login');
-    if (user.value && redirectTo) {
+    if (user && redirectTo) {
         window.sessionStorage.removeItem('after-login');
         await router.push(redirectTo);
     }
@@ -136,7 +142,7 @@ const changeUsername = async () => {
     }
     savingUsername.value = true;
     try {
-        const response = await dialogue.postWithAlertOnError<any>('/api/user/change-username', {
+        const response = await dialogue.postWithAlertOnError<ChangeResponse>('/api/user/change-username', {
             username: username.value,
         });
 
@@ -146,7 +152,7 @@ const changeUsername = async () => {
         }
 
         await removeToken(user.value.username);
-        await setToken(response.token);
+        await setToken(response.token || null);
         username.value = user.value.username;
         message.value = 'crud.saved';
         messageParams.value = {};
@@ -166,7 +172,7 @@ const changeEmail = async () => {
     }
     savingEmail.value = true;
     try {
-        const response = await dialogue.postWithAlertOnError<any>('/api/user/change-email', {
+        const response = await dialogue.postWithAlertOnError<ChangeResponse>('/api/user/change-email', {
             email: email.value,
             authId: changeEmailAuthId.value,
             code: code.value,
@@ -179,7 +185,7 @@ const changeEmail = async () => {
         }
 
         if (!changeEmailAuthId.value) {
-            changeEmailAuthId.value = response.authId;
+            changeEmailAuthId.value = response.authId || null;
             message.value = 'user.login.emailSent';
             messageParams.value = { email: addBrackets(email.value) };
             messageIcon.value = 'envelope-open-text';
@@ -191,7 +197,7 @@ const changeEmail = async () => {
             messageParams.value = {};
             code.value = null;
 
-            await setToken(response.token);
+            await setToken(response.token || null);
             message.value = 'crud.saved';
             messageParams.value = {};
             messageIcon.value = 'check-circle';
@@ -228,9 +234,9 @@ const deleteAccount = async () => {
     }
 };
 const setAvatar = async (source: string | null) => {
-    const response = await dialogue.postWithAlertOnError<any>('/api/user/set-avatar', { source });
+    const response = await dialogue.postWithAlertOnError<{ token: string }>('/api/user/set-avatar', { source });
 
-    await setToken(response.token);
+    await setToken(response.token || null);
 };
 const uploaded = async (ids: string[]) => {
     await setAvatar(`${runtimeConfig.public.cloudfront}/images/${ids[0]}-avatar.png`);
@@ -262,6 +268,7 @@ const addBrackets = (str: string): string => {
         <div v-if="!impersonationActive">
             <iframe
                 v-for="domain in universalDomains"
+                :key="domain"
                 :src="`${domain}/api/user/logout-universal`"
                 style="width: 1px; height: 1px; opacity: .01"
             >
@@ -278,7 +285,7 @@ const addBrackets = (str: string): string => {
                 <T>terms.update.intro</T>
             </p>
             <ul>
-                <li v-for="change in $t('terms.update.changes')">
+                <li v-for="change in $t('terms.update.changes')" :key="change">
                     <LinkedText :text="change" />
                 </li>
             </ul>
@@ -624,6 +631,7 @@ const addBrackets = (str: string): string => {
         <div>
             <iframe
                 v-for="domain in universalDomains"
+                :key="domain"
                 :src="`${domain}/api/user/init-universal/${tokenCookie}`"
                 style="width: 1px; height: 1px; opacity: .01"
             >

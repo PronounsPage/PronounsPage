@@ -1,5 +1,5 @@
 <template>
-    <Table :data="abuseReports">
+    <Table :data="reports">
         <template #header>
             <div class="bold text-nowrap">
                 Suspicious account
@@ -13,7 +13,7 @@
             <div class="bold text-nowrap">
                 Action
             </div>
-            <div v-if="abuseReports.length && abuseReports[0].snapshot" class="bold text-nowrap">
+            <div v-if="reports.length && reports[0].snapshot" class="bold text-nowrap">
                 Snapshot
             </div>
         </template>
@@ -25,7 +25,7 @@
                         @{{ s.el.susUsername }}
                     </a>
                     <ul v-if="s.el.profiles" class="small list-inline">
-                        <li v-for="locale in s.el.profiles.split(',')" class="list-inline-item mt-2">
+                        <li v-for="locale in s.el.profiles.split(',')" :key="locale" class="list-inline-item mt-2">
                             <LocaleLink :locale="locale" :link="`/@${s.el.susUsername}`">
                                 {{ $locales[locale]?.fullName || locale }}
                             </LocaleLink>
@@ -41,6 +41,7 @@
                     </a>
                     <small>({{ $datetime($ulidTime(s.el.id)) }})</small>
                 </div>
+                <!-- eslint-disable-next-line vue/no-v-html -->
                 <div class="small" v-html="s.el.isAutomatic ? formatComment(s.el.comment) : s.el.comment"></div>
                 <div>
                     <span v-if="s.el.isHandled" class="badge bg-success">
@@ -86,11 +87,12 @@
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
+// TODO import type { AbuseReport } from '#shared/classes.js';
 import { getUrlForLocale } from '~/src/domain.ts';
 
 export default {
     props: {
-        abuseReports: { required: true },
+        abuseReports: { type: Array, required: true },
         allowResolving: { type: Boolean },
         allowQueue: { type: Boolean },
     },
@@ -98,6 +100,11 @@ export default {
         return {
             config: useConfig(),
             dialogue: useDialogue(),
+        };
+    },
+    data() {
+        return {
+            reports: this.abuseReports, // TODO as AbuseReport[],
         };
     },
     methods: {
@@ -111,7 +118,7 @@ export default {
         async handleReport(id) {
             // await this.dialogue.confirm('Are you sure you want to mark this report as handled?', 'success');
             await this.dialogue.postWithAlertOnError(`/api/admin/reports/handle/${id}`);
-            this.abuseReports = this.abuseReports.map((r) => {
+            this.reports = this.reports.map((r) => {
                 if (r.id === id) {
                     r.isHandled = true;
                 }
@@ -122,7 +129,7 @@ export default {
             return report.profiles && report.profiles.split(',').includes(this.config.locale);
         },
         startQueue(report) {
-            localStorage.setItem('moderationQueue', [...new Set(this.abuseReports.filter((r) => this.canBeInQueue(r)).map((r) => r.susUsername))]);
+            localStorage.setItem('moderationQueue', [...new Set(this.reports.filter((r) => this.canBeInQueue(r)).map((r) => r.susUsername))].join(','));
             localStorage.setItem('moderationQueueCaret', report.susUsername);
             this.$router.push(`/@${report.susUsername}`);
         },

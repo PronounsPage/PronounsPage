@@ -10,9 +10,9 @@
 <script>
 export default {
     props: {
-        field: { required: true },
-        before: { required: true },
-        after: { required: true },
+        field: { required: true, type: String },
+        before: { required: true }, // eslint-disable-line vue/require-prop-types
+        after: { required: true }, // eslint-disable-line vue/require-prop-types
     },
     emits: ['change'],
     data() {

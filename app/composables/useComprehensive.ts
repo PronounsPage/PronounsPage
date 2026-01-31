@@ -11,11 +11,13 @@ export default () => {
                 // prevent warning that $router.replace has no effect
                 return;
             }
-            const query = structuredClone(route.query);
+            let query = structuredClone(route.query);
             if (value) {
                 query[config.pronouns.comprehensive] = null;
             } else {
-                delete query[config.pronouns.comprehensive];
+                query = Object.fromEntries(
+                    Object.entries(query).filter(([key]) => key !== config.pronouns.comprehensive),
+                );
             }
             router.replace({ query });
         },

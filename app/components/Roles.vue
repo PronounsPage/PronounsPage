@@ -15,7 +15,9 @@ const props = defineProps<{
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
-const roleItems = ref((props.user.roles ? props.user.roles.split('|') : []).map((r) => {
+const localUserRoles = ref(props.user.roles);
+
+const roleItems = ref((localUserRoles.value ? localUserRoles.value.split('|') : []).map((r) => {
     if (r === '*') {
         r = '*-*';
     }
@@ -38,7 +40,7 @@ const save = async () => {
 
     await dialogue.postWithAlertOnError(`/api/user/${props.user.id}/set-roles`, { roles });
 
-    props.user.roles = roles;
+    localUserRoles.value = roles;
 };
 </script>
 
@@ -65,7 +67,7 @@ const save = async () => {
         </button>
     </form>
     <ul v-else class="list-unstyled">
-        <li v-for="role in user.roles.split('|')" :key="role">
+        <li v-for="role in localUserRoles.split('|')" :key="role">
             <span class="badge bg-primary text-white">{{ role }}</span>
         </li>
     </ul>

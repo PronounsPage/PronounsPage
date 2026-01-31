@@ -1,6 +1,6 @@
-import type { MaybeRefOrGetter } from '@vueuse/core';
 import { MessageFormat } from 'messageformat';
 import type { MessagePart } from 'messageformat';
+import type { MaybeRefOrGetter } from 'vue';
 
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';

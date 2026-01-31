@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
 
     const term = `%${getRouterParam(event, 'term')}%`;
-    const db = useDatabase();
+    const db = useDatabase(event);
     return await linkOtherVersions(
         db,
         isGranted,

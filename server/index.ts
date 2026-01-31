@@ -1,5 +1,3 @@
-import * as Sentry from '@sentry/node';
-import type { StartSpanOptions } from '@sentry/types';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import session from 'express-session';
@@ -9,8 +7,7 @@ import { defineExpressHandler, getH3Event } from 'h3-express';
 
 import './dotenv.ts';
 
-import dbConnection from './db.ts';
-import type { Database, SQLQuery } from './db.ts';
+import { LazyDatabase } from './db.ts';
 import adminRoute from './express/admin.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
@@ -19,12 +16,12 @@ import grantOverridesRoute from './express/grantOverrides.ts';
 import imagesRoute from './express/images.ts';
 import mfaRoute from './express/mfa.ts';
 import profileRoute from './express/profile.ts';
-import sentryRoute from './express/sentry.ts';
 import subscriptionRoute from './express/subscription.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { logBreadcrumb } from '#shared/debug.ts';
 import formatError from '#shared/error.ts';
 import { closeAuditLogConnection } from '~~/server/audit.ts';
 
@@ -59,71 +56,15 @@ router.use(session({
     store: new StorageStore(),
 }));
 
-export class LazyDatabase implements Database {
-    db: Database | null;
-
-    constructor() {
-        this.db = null;
-    }
-
-    async init(): Promise<void> {
-        if (this.db === null) {
-            this.db = await dbConnection();
-            // https://kerkour.com/sqlite-for-servers
-            await this.db.get('PRAGMA journal_mode = WAL;');
-            await this.db.get('PRAGMA busy_timeout = 5000;');
-            await this.db.get('PRAGMA synchronous = NORMAL;');
-            await this.db.get('PRAGMA cache_size = 1000000000;');
-            await this.db.get('PRAGMA foreign_keys = true;');
-            await this.db.get('PRAGMA temp_store = memory;');
-        }
-    }
-
-    buildSpanOptions(sql: SQLQuery): StartSpanOptions {
-        return {
-            name: typeof sql === 'string' ? sql : sql.sql,
-            op: 'db',
-            attributes: {
-                'db.system': 'sqlite',
-            },
-        };
-    }
-
-    async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
-        await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
-    }
-
-    async each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
-        await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.each(sql, callback));
-    }
-
-    async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
-        await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));
-    }
-
-    async close(): Promise<void> {
-        if (this.db !== null) {
-            try {
-                await this.db.close();
-                this.db = null;
-            } catch (error) {
-                Sentry.captureException(error);
-            }
-        }
-    }
-}
-
 router.use(async function (req, res, next) {
     try {
         const authentication = await useAuthentication(getH3Event(req));
         req.rawUser = authentication.rawUser;
         req.user = authentication.user;
         req.isGranted = authentication.isGranted;
-        req.db = new LazyDatabase();
+        req.db = new LazyDatabase(true);
         res.on('finish', async () => {
+            logBreadcrumb('db', 'main & audit db closing: express on response finish');
             await req.db.close();
             await closeAuditLogConnection();
         });
@@ -140,8 +81,6 @@ router.use(async function (req, res, next) {
 router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
-router.use(sentryRoute);
-
 router.use(userRoute);
 router.use(profileRoute);
 router.use(adminRoute);
@@ -154,8 +93,9 @@ router.use(discord);
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
-    res.status(500).send('Unexpected server error');
+    logBreadcrumb('db', 'main db closing: 500 handler');
     req.db.close();
+    res.status(500).send('Unexpected server error');
     closeAuditLogConnection();
 });
 

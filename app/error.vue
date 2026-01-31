@@ -39,6 +39,7 @@ useHead({
             <summary class="bg-light p-3">
                 Additional Information
             </summary>
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <pre class="p-2" v-html="error.stack"></pre>
             {{ error.cause }}
         </details>

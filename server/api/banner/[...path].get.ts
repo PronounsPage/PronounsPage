@@ -163,7 +163,7 @@ export default defineEventHandler(async (event) => {
     const path = (getRouterParam(event, 'path', { decode: true }) ?? '')
         .replace(/(&amp)+$/, '')
         .replace(/\.png$/, '');
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     const key = await getBannerKey(path, db, config, translator, pronounLibrary);
     const banner = await useStorage('data').getItemRaw<Buffer>(`banner:${config.locale}:${key}`);

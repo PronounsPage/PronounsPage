@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import * as Sentry from '@sentry/vue';
+import * as Sentry from '@sentry/nuxt';
 
 import { useMainStore } from '~/store/index.ts';
 
@@ -56,6 +56,7 @@ const validateAccounts = async () => {
             <div class="card-body d-flex flex-column flex-lg-row">
                 <button
                     v-for="account in accounts"
+                    :key="account.account.username"
                     type="button"
                     class="m-1 btn btn-outline-primary border-0"
                     :disabled="!!user && account.account.username === user.username"

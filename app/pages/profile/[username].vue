@@ -2,7 +2,7 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import type { TermsEntryRaw } from '#shared/classes.ts';
+import type { TermsEntryBasics } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { sleep, PermissionAreas } from '#shared/helpers.ts';
@@ -37,18 +37,21 @@ const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 const usernameFromRoute = route.params.username as string;
 const userAsyncData = useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(usernameFromRoute)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
-const profile = computed(() => {
+const profile = ref<Partial<Profile> | null>(null);
+watchEffect(() => {
     if (!userAsyncData.data.value) {
-        return null;
+        profile.value = null;
+        return;
     }
 
     for (const locale in userAsyncData.data.value.profiles) {
         if (locale === config.locale) {
-            return applyProfileVisibilityRules(visitor(), userAsyncData.data.value.profiles[locale], false);
+            profile.value = applyProfileVisibilityRules(visitor(), userAsyncData.data.value.profiles[locale], false);
+            return;
         }
     }
 
-    return null;
+    profile.value = null;
 });
 const username = computed(() => {
     if (!userAsyncData.data.value) {
@@ -82,7 +85,7 @@ await userAsyncData;
 
 const user = userAsyncData.data;
 
-const terms = ref<TermsEntryRaw[]>([]);
+const terms = ref<TermsEntryBasics[]>([]);
 const cardMenuVisible = ref(false);
 const embedMenuVisible = ref(false);
 const icsMenuVisible = ref(false);
@@ -114,7 +117,7 @@ onMounted(async () => {
         if (isSafari()) {
             await sleep(500); // spread out less important requests, it seems to cause issues on safari
         }
-        terms.value = await $fetch('/api/terms');
+        terms.value = await $fetch('/api/terms/basics');
     }
     if (user.value && multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])) {
         authenticators.value = await $fetch(`/api/admin/authenticators/${user.value.id}`);
@@ -336,7 +339,7 @@ const embedCode = computed(() => {
                                     <Spinner />
                                     <T>profile.card.generating</T>
                                 </small>
-                                <span v-else>
+                                <template v-else>
                                     <a
                                         v-if="profile.card"
                                         :href="profile.card"
@@ -378,7 +381,7 @@ const embedCode = computed(() => {
                                             <T>mode.dark</T>
                                         </button>
                                     </small>
-                                </span>
+                                </template>
                             </div>
                         </template>
                         <a v-if="!embedMenuVisible" href="#" class="list-group-item list-group-item-action list-group-item-hoverable" @click.prevent="embedMenuVisible = true">
@@ -452,7 +455,7 @@ const embedCode = computed(() => {
                                     </a>
                                 </p>
                                 <ul>
-                                    <template v-for="authenticator in authenticators">
+                                    <template v-for="authenticator in authenticators" :key="authenticator.id">
                                         <li
                                             v-if="showExpiredAuthenticators || authenticator.validUntil === null"
                                             :class="authenticator.validUntil === null ? '' : 'small text-muted'"
@@ -546,7 +549,7 @@ const embedCode = computed(() => {
                 </p>
             </div>
 
-            <a v-for="link in verifiedLinks" :href="link" rel="me">&nbsp;</a>
+            <a v-for="link in verifiedLinks" :key="link" :href="link" rel="me">&nbsp;</a>
 
             <Ban :user="user" />
         </div>

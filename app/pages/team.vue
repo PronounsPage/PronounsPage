@@ -28,7 +28,7 @@ useSimpleHead({
 }, translator);
 const { convertName } = useSpellingStore();
 
-const teamAsyncData = useAsyncData(async () => {
+const teamAsyncData = useAsyncData('team', async () => {
     const membersByLocaleRaw = await $fetch('/api/admin/list');
     const membersByLocale: Partial<Record<LocaleCode | '', Admin[]>> = Object.fromEntries(Object.entries(membersByLocaleRaw)
         .filter(([_, members]) => {
@@ -130,7 +130,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
             <p><T>contact.team.join.encouragement</T></p>
             <p><T>contact.team.join.areasIntro</T></p>
             <ul>
-                <li v-for="item in $t('contact.team.join.areas')">
+                <li v-for="item in $t('contact.team.join.areas')" :key="item">
                     <Spelling :text="item" />
                 </li>
             </ul>
@@ -143,7 +143,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
             </div>
             <p><T>contact.team.join.how</T></p>
             <ul>
-                <li v-for="item in $t('contact.team.join.application')">
+                <li v-for="item in $t('contact.team.join.application')" :key="item">
                     <Spelling :text="item" />
                 </li>
             </ul>
@@ -159,7 +159,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                 </h3>
             </template>
 
-            <template v-for="(members, locale) in membersByLocale">
+            <template v-for="(members, locale) in membersByLocale" :key="locale">
                 <h4 class="mt-4">
                     <template v-if="locale === ''">
                         <T>contact.team.upcoming</T>
@@ -172,7 +172,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                     </a>
                 </h4>
                 <ul class="list-unstyled member-list">
-                    <li v-for="member in members" class="mb-3 d-flex">
+                    <li v-for="member in members" :key="member.username" class="mb-3 d-flex">
                         <a :href="`${getUrlForLocale('_')}/@${member.username}`">
                             <Avatar :user="member" dsize="4rem" />
                         </a>

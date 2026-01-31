@@ -129,7 +129,7 @@ const counterFast = () => {
                     <strong><Spelling escape :text="pronoun.name(glue)" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm] ?? ''" /></small>
                 </template>
                 <template v-else>
-                    <template v-for="(nameOption, i) in nameOptions">
+                    <template v-for="(nameOption, i) in nameOptions" :key="i">
                         <nuxt-link :to="`/${addSlash(nameOption)}`">
                             <strong>
                                 <Spelling :text="nameOption" escape />
@@ -160,7 +160,7 @@ const counterFast = () => {
         </h2>
 
         <ul>
-            <template v-for="exampleCategory in exampleCategories">
+            <template v-for="exampleCategory in exampleCategories" :key="exampleCategory.name">
                 <ExampleCategoryListItem
                     v-if="!exampleCategory.comprehensive || comprehensive"
                     :example-category="exampleCategory"
@@ -172,10 +172,10 @@ const counterFast = () => {
         </ul>
     </section>
 
-    <CensusStat type="pronouns" :item="pronoun.name(glue)" colour="info" />
+    <CensusStat :types="['pronouns']" :items="[pronoun.name(glue)]" colour="info" />
 
     <section v-if="pronoun.history">
-        <template v-for="part in pronoun.history.replace(/\\@/g, '###').split('@')">
+        <template v-for="(part, index) in pronoun.history.replace(/\\@/g, '###').split('@')" :key="index">
             <template v-if="part === '__generator__'">
                 <div v-if="config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
                     <Icon v="exclamation-triangle" />

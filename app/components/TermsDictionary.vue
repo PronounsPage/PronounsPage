@@ -11,7 +11,6 @@ const props = defineProps<{
     load?: boolean;
 }>();
 
-const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const filter = useFilterWithCategory();
 
@@ -22,9 +21,8 @@ watch(filter, () => {
         dictionarytable.value.focus();
     }
 });
-const form = useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form');
 
-const entriesAsyncData = useAsyncData(async () => {
+const entriesAsyncData = useAsyncData('terms', async () => {
     const entriesRaw = await $fetch('/api/terms');
 
     return buildDict(function* () {
@@ -46,22 +44,15 @@ const entriesAsyncData = useAsyncData(async () => {
     deep: true,
 });
 
-onMounted(async () => {
-    if (props.load) {
-        await entriesAsyncData.execute();
-    }
-});
-const reloadEntries = async (): Promise<void> => {
-    await entriesAsyncData.execute();
-    form.value?.focus(false);
-};
+const form = useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form');
 
-const entries = computed((): Record<string, TermsEntry> => {
-    if (entriesAsyncData.status.value !== 'success') {
-        return {};
-    }
-    return entriesAsyncData.data.value!;
-});
+const { reloadEntries, entries, edit, approve, hide, remove } = useDictionary<TermsEntry>(
+    'terms',
+    entriesAsyncData,
+    props.load,
+    form,
+);
+
 const visibleEntries = computed((): TermsEntry[] => {
     const values = Object.values(entries.value).filter((n) => n.matches(filter.value));
     if (filter.value.text) {
@@ -83,29 +74,6 @@ const visibleEntries = computed((): TermsEntry[] => {
     }
     return values;
 });
-
-const dialogue = useDialogue();
-const edit = (entry: TermsEntry): void => {
-    form.value?.edit(entry);
-};
-const approve = async (entry: TermsEntry): Promise<void> => {
-    await dialogue.postWithAlertOnError(`/api/terms/approve/${entry.id}`);
-    if (entry.base) {
-        delete entries.value[entry.base];
-    }
-    entry.approved = true;
-    entry.base = null;
-};
-const hide = async (entry: TermsEntry): Promise<void> => {
-    await dialogue.postWithAlertOnError(`/api/terms/hide/${entry.id}`);
-    entry.approved = false;
-};
-const remove = async (entry: TermsEntry): Promise<void> => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
-
-    await dialogue.postWithAlertOnError(`/api/terms/remove/${entry.id}`);
-    delete entries.value[entry.id];
-};
 
 const year = (await loadCalendar()).getCurrentYear()!;
 </script>

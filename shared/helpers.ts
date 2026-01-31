@@ -75,6 +75,7 @@ export const buildList = <V, Args extends unknown[]>(fn: GeneratorFunc<V, Args>,
 };
 
 export const deepGet = (obj: object, path: string): unknown => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let value: any = obj;
     for (const part of path.split('.')) {
         value = value[part];
@@ -552,6 +553,7 @@ export const obfuscateEmail = (email: string): string | null => {
 // https://newbedev.com/dynamic-deep-setting-for-a-javascript-object
 export const deepSet = (obj: object, path: string, value: unknown): void => {
     const a = path.split('.');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let o: any = obj;
     while (a.length - 1) {
         const n = a.shift()!;
@@ -575,13 +577,24 @@ export const findAdmins = async (db: Database, locale: LocaleCode, area: Permiss
 };
 
 export const isValidLink = (url: string | URL): boolean => {
-    return URL.canParse(url) ? /^(http(s)?)|mailto:/.test(new URL(url).protocol) : false;
+    if (typeof URL.canParse === 'function') {
+        return URL.canParse(url) ? /^(https?:|mailto:)/.test(new URL(url).protocol) : false;
+    }
+
+    // Fallback for older browsers
+    try {
+        const parsedUrl = new URL(url instanceof URL ? url.toString() : url);
+        return /^(https?:|mailto:)/.test(parsedUrl.protocol);
+    } catch (e) {
+        return false;
+    }
 };
 
 export const addSlash = (link: string): string => {
     return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const filterObjectKeys = <T extends Record<string, any>, K extends keyof T>(
     obj: T,
     keysToKeep: K[],
@@ -610,6 +623,7 @@ export const formatSize = (number: number): string => {
 
 export const executeUnlessPrerendering = (fn: () => void): (() => void) => {
     return () => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         if ((document as any).prerendering) {
             return void document.addEventListener('prerenderingchange', fn, { once: true });
         }

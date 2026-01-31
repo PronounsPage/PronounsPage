@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
 import { clearKey, PermissionAreas, sortClearedLinkedText } from '#shared/helpers.ts';
@@ -6,7 +5,7 @@ import type { User } from '#shared/user.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
 
-interface TermRow {
+export interface TermRow {
     id: string;
     term: string;
     original: string | null;
@@ -20,6 +19,13 @@ interface TermRow {
     category: string | null;
     images: string;
     key: string | null;
+}
+
+export interface TermRowBasics {
+    id: string;
+    key: string | null;
+    term: string;
+    original: string | null;
 }
 
 export type TermRowWithAuthor = TermRow & { author: User['username'] };
@@ -76,6 +82,27 @@ export const getTermsEntries = defineCachedFunction(async (
     name: 'terms',
     getKey: (db, isGranted, locale) => locale,
     shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Terms),
+    maxAge: 24 * 60 * 60,
+});
+
+export const getTermsEntriesBasics = defineCachedFunction(async (
+    db: Database,
+    locale: string,
+): Promise<TermRowBasics[]> => {
+    return sortClearedLinkedText(
+        await db.all<TermRowBasics>(
+            SQL`
+            SELECT id, key, term, original FROM terms
+            WHERE locale = ${locale}
+            AND approved = 1
+            AND deleted = 0
+        `,
+        ),
+        'term',
+    );
+}, {
+    name: 'terms-basics',
+    getKey: (db, locale) => locale,
     maxAge: 24 * 60 * 60,
 });
 

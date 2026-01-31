@@ -2,19 +2,22 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
-import dbConnection from './db.ts';
+import { LazyDatabase } from './db.ts';
 import copyImage from './imageCopy.ts';
+import { printMemoryUsage } from './memory.ts';
 
 import { newDate, random } from '#shared/helpers.ts';
 import { LinkAnalyser } from '#shared/links.ts';
+import type { LinkRow } from '~~/server/express/profile.ts';
 
 const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 (async () => {
     const analyser = new LinkAnalyser();
-    const db = await dbConnection();
+    const db = new LazyDatabase();
     while (true) {
-        const chunk = await db.all(
+        printMemoryUsage();
+        const chunk = await db.all<Pick<LinkRow, 'url'>>(
             SQL`SELECT url
             FROM links
             WHERE (expiresAt IS NULL OR expiresAt <= ${newDate().getTime() / 1000})
@@ -28,7 +31,7 @@ const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
         }
         const results = await Promise.all(
             chunk.map(({ url }) => Promise.race([
-                analyser.analyse(url).then(async (result) => ({
+                analyser.analyse(url!).then(async (result) => ({
                     ...result,
                     faviconCache: result.favicon ? await copyImage('favicon-cache', result.favicon!, 30) : null,
                 })),

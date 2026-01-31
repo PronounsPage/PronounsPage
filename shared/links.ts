@@ -64,6 +64,7 @@ export class LinkAnalyser {
             return new URL(link, url);
         }
 
+        /* eslint-disable no-empty */
         try {
             const fallback = new URL('/favicon.ico', url);
             const controller = new AbortController();

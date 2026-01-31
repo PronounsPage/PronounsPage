@@ -77,6 +77,11 @@ export default {
             error: '',
         };
     },
+    computed: {
+        ...mapState(useMainStore, [
+            'preToken',
+        ]),
+    },
     mounted() {
         this.focus();
     },
@@ -123,11 +128,6 @@ export default {
         focus() {
             this.$nextTick(() => this.$el.querySelector('input').focus());
         },
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'preToken',
-        ]),
     },
 };
 </script>

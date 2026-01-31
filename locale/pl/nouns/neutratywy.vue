@@ -315,7 +315,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
         <div class="d-flex flex-column flex-md-row">
             <div>
                 <T>nouns.neuterNouns.info</T>
-                <CensusStat type="nouns" item="neutratywy" colour="info" />
+                <CensusStat :types="['nouns']" :items="['neutratywy']" colour="info" />
                 <Share :title="$t('nouns.neuterNouns.header')" />
             </div>
             <figure>
@@ -373,9 +373,9 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                     <table class="table table-striped table-hover table-fixed-3">
                         <thead>
                             <tr>
-                                <th v-for="templates in neuterAltDeclensionTemplates" class="text-nowrap">
+                                <th v-for="templates in neuterAltDeclensionTemplates" :key="templates.join('-')" class="text-nowrap">
                                     <ul class="list-inline mb-0">
-                                        <li v-for="template in templates" class="list-inline-item">
+                                        <li v-for="template in templates" :key="template" class="list-inline-item">
                                             <nuxt-link :to="`/${template}`">
                                                 {{ template }}
                                             </nuxt-link>
@@ -386,7 +386,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                         </thead>
                         <tbody>
                             <tr v-for="(declensions, spelling) in neuterAltDeclension" :key="spelling">
-                                <td v-for="declension in declensions">
+                                <td v-for="declension in declensions" :key="JSON.stringify(declension)">
                                     <NounsDeclension :word="{ spelling: removeSuffix(spelling, declension.singular!.m[0]), declension }" condense />
                                 </td>
                             </tr>

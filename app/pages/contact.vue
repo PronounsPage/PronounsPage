@@ -36,6 +36,11 @@ const links = groupBy(
                 <T>contact.faq</T>
             </p>
 
+            <p v-if="$te('contact.support')">
+                <Icon v="user-headset" />
+                <T>contact.support</T>
+            </p>
+
             <p v-if="$te('contact.technical')">
                 <Icon v="cogs" />
                 <T>contact.technical</T>
@@ -65,7 +70,7 @@ const links = groupBy(
             </p>
         </section>
 
-        <section v-for="(groupLinks, group) in links">
+        <section v-for="(groupLinks, group) in links" :key="group">
             <h3 v-if="$t(`contact.groups.${group}`)">
                 <T>contact.groups.{{ group }}</T><T>quotation.colon</T>
             </h3>

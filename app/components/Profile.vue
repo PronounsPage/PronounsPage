@@ -2,7 +2,7 @@
 import { useNuxtApp } from 'nuxt/app';
 import { computed } from 'vue';
 
-import type { TermsEntryRaw } from '#shared/classes.ts';
+import type { TermsEntryBasics } from '#shared/classes.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { buildImageUrl } from '#shared/helpers.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
@@ -15,7 +15,7 @@ import { useSpellingStore } from '~/store/spelling.ts';
 const props = withDefaults(defineProps<{
     user: UserWithProfiles;
     profile: Partial<Profile>;
-    terms?: TermsEntryRaw[] | null;
+    terms?: TermsEntryBasics[] | null;
     isStatic?: boolean;
     expandLinks?: boolean;
 }>(), {
@@ -95,7 +95,7 @@ const usedOpinions = computed(() => {
                             <nuxt-link
                                 v-if="user.team || profile.teamName || profile.footerName"
                                 :to="{ name: 'team' }"
-                                class="badge bg-primary text-white"
+                                class="badge bg-primary text-white badge-lg"
                             >
                                 <Icon v="collective-logo.svg" class="inverted" />
                                 <T>contact.team.member</T>
@@ -124,7 +124,7 @@ const usedOpinions = computed(() => {
             <section class="row">
                 <div v-if="hasDescriptionColumn" :class="['col-12', manyFlagsLayout ? '' : 'col-lg-6']">
                     <div v-if="profile.description" class="mb-3">
-                        <p v-for="line in profile.description.split('\n')" class="mb-1" style="word-break: break-word;">
+                        <p v-for="(line, index) in profile.description.split('\n')" :key="index" class="mb-1" style="word-break: break-word;">
                             <Spelling escape :text="line" :markdown="profile.markdown" />
                         </p>
                     </div>
@@ -247,7 +247,7 @@ const usedOpinions = computed(() => {
                 </h3>
 
                 <div class="row">
-                    <template v-for="column in profile.words">
+                    <template v-for="(column, index) in profile.words" :key="index">
                         <div v-if="column.values.length" class="col-6 col-lg-3">
                             <h4 v-if="column.header" class="h6">
                                 <Spelling :text="column.header" :markdown="profile.markdown" />
@@ -289,7 +289,7 @@ const usedOpinions = computed(() => {
                     <T>profile.circles.header</T>
                 </h3>
                 <div class="row">
-                    <div v-for="connection in profile.circle" class="col-12 col-lg-4 pt-2 pb-2">
+                    <div v-for="connection in profile.circle" :key="connection.username" class="col-12 col-lg-4 pt-2 pb-2">
                         <Avatar :user="connection" :src="connection.avatar" class="float-start me-2" dsize="4rem" />
                         <h4>
                             <LocaleLink :link="`/@${connection.username}`" :locale="connection.locale">

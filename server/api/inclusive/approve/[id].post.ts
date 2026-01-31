@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, PermissionAreas.Inclusive);
 
     const id = getRouterParam(event, 'id')!;
-    const db = useDatabase();
+    const db = useDatabase(event);
     await approveInclusiveEntry(db, id, locale);
 
     await auditLog({ user }, 'inclusive/approved', { id });

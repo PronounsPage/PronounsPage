@@ -70,7 +70,7 @@ const calendarYear = (await loadCalendar()).getYear(year);
                     {{ d.day }}
                 </p>
                 <ul class="list-unstyled mb-0">
-                    <template v-for="event in calendarYear!.eventsByDate[d.toString()] || []">
+                    <template v-for="event in calendarYear!.eventsByDate[d.toString()] || []" :key="event.name">
                         <li v-if="event.length() === 1 || event.isFirstDay(d)" class="mb-2 day-event">
                             <Logo v-if="event.display.name === '_zaimki'" style="position: relative; top: -0.2em; font-size: 1.5em" />
                             <Flag
@@ -81,6 +81,7 @@ const calendarYear = (await loadCalendar()).getYear(year);
                             />
                             <Icon v-else :v="event.display.name" />
 
+                            <!-- eslint-disable-next-line no-irregular-whitespace -->
                             {{ translator.translate(`calendar.events.${(event.name)}`, {}, event.name).replaceAll('/', '/​') }}
 
                             <span

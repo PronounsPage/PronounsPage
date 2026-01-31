@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, PermissionAreas.Names);
 
     const id = getRouterParam(event, 'id')!;
-    const db = useDatabase();
+    const db = useDatabase(event);
     await approveNameEntry(db, id, locale);
 
     await auditLog({ user }, 'names/approved', { id });

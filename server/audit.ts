@@ -10,6 +10,7 @@ import { ulid } from 'ulid';
 import { env } from './env.ts';
 import type { UserRow } from './express/user.ts';
 
+import { logBreadcrumb } from '#shared/debug.ts';
 import { rootDir } from '~~/server/paths.ts';
 
 interface Payload {
@@ -20,6 +21,7 @@ interface Payload {
 let connection: sqlite.Database | null = null;
 export const connect = async (): Promise<sqlite.Database> => {
     if (!connection) {
+        logBreadcrumb('db', 'audit db – opening');
         connection = await sqlite.open({
             filename: `${rootDir}/audit.sqlite`,
             driver: sqlite3.Database,
@@ -43,6 +45,10 @@ export const connect = async (): Promise<sqlite.Database> => {
                 CREATE INDEX IF NOT EXISTS "audit_log_aboutUserId" ON "audit_log" ("aboutUserId");
             `);
         }
+
+        connection.on('close', () => {
+            connection = null;
+        });
     }
 
     return connection;
@@ -50,8 +56,10 @@ export const connect = async (): Promise<sqlite.Database> => {
 
 export const closeAuditLogConnection = async () => {
     if (connection) {
-        await connection.close();
+        logBreadcrumb('db', 'audit db – closing');
+        const _conn = connection;
         connection = null;
+        await _conn.close();
     }
 };
 
@@ -66,6 +74,8 @@ export const auditLog = async (
     const db = await connect();
 
     try {
+        logBreadcrumb('db', `audit db – insert: ${event}`);
+
         const compressedPayload = payload
             ? await gzip(Buffer.from(JSON.stringify(payload)) as Uint8Array)
             : null;

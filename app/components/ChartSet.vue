@@ -19,6 +19,7 @@ const mode = ref(props.init);
             </p>
             <div
                 v-for="(desc, m) in { '': 'Hide chart', 'daily': 'Daily change chart', 'cumulative': 'Cumulative chart' }"
+                :key="m"
                 class="form-check form-check-inline"
             >
                 <label class="form-check-label">

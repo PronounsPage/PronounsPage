@@ -25,6 +25,7 @@ export default defineNuxtPlugin({
 
         const translator = new Translator(translations, baseTranslations, config);
         const t = (key: string, params?: Record<string, string | number>): string => translator.translate(key, params);
+        const tl = (key: string, params?: Record<string, string | number>): string[] => translator.translateList(key, params);
         const te = (key: string, fallback = false): boolean => {
             if (translator.has(key)) {
                 return true;
@@ -57,6 +58,7 @@ export default defineNuxtPlugin({
                 localeConfig: config,
                 translator,
                 t,
+                tl,
                 te,
                 locales,
             },

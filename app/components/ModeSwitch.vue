@@ -2,6 +2,7 @@
     <div class="btn-group" role="group">
         <button
             v-for="(buttonIcon, buttonMode) in modes"
+            :key="buttonMode"
             type="button"
             :class="['btn', 'btn-sm', mode === buttonMode ? 'btn-primary' : 'btn-outline-primary']"
             @click="mode = buttonMode"

@@ -43,7 +43,7 @@ export default defineEventHandler(async (event) => {
     checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const { user, isGranted } = await useAuthentication(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({

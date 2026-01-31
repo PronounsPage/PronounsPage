@@ -104,18 +104,19 @@ const groups = computed((): Group[] => {
             <T>api.header</T>
         </h2>
 
-        <section v-for="group in groups.filter((group) => group.enabled)" class="py-2">
+        <section v-for="group in groups.filter((group) => group.enabled)" :key="group.header" class="py-2">
             <h3>
                 <Icon :v="group.icon" />
                 <T>{{ group.header }}</T>
             </h3>
             <ul>
-                <li v-for="([method, path, queryString, notes], endpoint) in group.endpoints" class="my-3">
+                <li v-for="([method, path, queryString, notes], endpoint) in group.endpoints" :key="endpoint" class="my-3">
                     <p>
                         <span class="badge bg-primary text-white">{{ method }}</span>
                         <code>{{ path }}</code>
                         <a
                             v-for="example in config.api.examples[endpoint]"
+                            :key="example"
                             :href="getUrlForLocale(config.locale) + example"
                             class="badge bg-light text-dark border mx-1"
                             target="_blank"
@@ -126,7 +127,8 @@ const groups = computed((): Group[] => {
                         </a>
                     </p>
                     <ul v-if="notes" class="small">
-                        <li v-for="note in notes">
+                        <li v-for="note in notes" :key="note">
+                            <!-- eslint-disable-next-line vue/no-v-html -->
                             <span v-html="note"></span>
                         </li>
                     </ul>
@@ -134,7 +136,8 @@ const groups = computed((): Group[] => {
                         <T>api.query</T><T>quotation.colon</T>
                     </p>
                     <ul v-if="queryString" class="small">
-                        <li v-for="(description, param) in queryString">
+                        <li v-for="(description, param) in queryString" :key="param">
+                            <!-- eslint-disable-next-line vue/no-v-html -->
                             <code>{{ param }}</code> – <span v-html="description"></span>
                         </li>
                     </ul>

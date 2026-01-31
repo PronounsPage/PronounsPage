@@ -123,3 +123,6 @@ sw.*
 *.swp
 
 .editorconfig
+
+# Sentry Config File
+.env.sentry-build-plugin

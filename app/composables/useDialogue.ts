@@ -116,7 +116,9 @@ export default (to: string = 'body') => {
                     }
                 }
                 await alert(errorMessage, 'danger');
-                throw new Error(`POST to ${url} failed: ${error.data?.error || 'unknown error'}`);
+                throw new Error(error.data?.error
+                    ? `POST to ${url} failed with error code: ${error.data?.error}`
+                    : `POST to ${url} failed with unknown error: ${JSON.stringify(error)}`);
             });
     };
 

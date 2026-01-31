@@ -157,11 +157,12 @@ export const findAuthenticatorsByUser = async (
     let query = SQL`
         SELECT * FROM authenticators
         WHERE userId = ${user.id}
-        AND (validUntil IS NULL OR validUntil > ${now()})
     `;
     if (type) {
         query = query.append(SQL`AND type = ${type}`);
     }
+    query = query.append(SQL`AND (validUntil IS NULL OR validUntil > ${now()})`);
+
     const authenticators = await db.all<AuthenticatorRow>(query);
 
     return authenticators.map((a) => ({
@@ -307,7 +308,7 @@ const validateHasMxRecords = async (domain: string): Promise<boolean> => {
 
 export const validateEmail = async (email: string): Promise<boolean> => {
     email = normalise(String(email));
-    // eslint-disable-next-line @stylistic/max-len, no-useless-escape
+    // eslint-disable-next-line no-useless-escape
     const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     if (email.endsWith('.oauth') || !re.test(email)) {
         return false;

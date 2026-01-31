@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
     }
 
     const id = getRouterParam(event, 'id')!.replace(/\.png$/, '');
-    const db = useDatabase();
+    const db = useDatabase(event);
     const nounRow = await db.get<NounRow>(SQL`
         SELECT * FROM nouns
         WHERE locale = ${locale}

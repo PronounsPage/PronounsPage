@@ -1676,7 +1676,7 @@ profile:
             missingIcon: 'Ikona jest wymagana'
             missingDescription: 'Opis jest wymagany'
             duplicateIcon: 'Ikony muszą być unikalne'
-            duplicateDescription: 'Opishy muszą być unikalne'
+            duplicateDescription: 'Opisy muszą być unikalne'
             invalidOpinion: 'Wybrana ikona nie jest dostępna w legendzie powyżej'
         custom: 'dodane ręcznie:'
     expendableList:
