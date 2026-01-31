@@ -45,15 +45,15 @@ check:
         - end_section
 
         - start_section "Type checking"
-        - bunx --bun nuxt typecheck || record_failure
+        - bun run typecheck || record_failure
         - end_section
 
         - start_section "Unit Tests"
-        - bun --bun run test --silent --run || record_failure
+        - bun run test --silent --run || record_failure
         - end_section
 
         - start_section "Check linting rules"
-        - bun --bun run lint || record_failure
+        - bun run lint || record_failure
         - end_section
 
         - start_section "Check for fixable problems"
