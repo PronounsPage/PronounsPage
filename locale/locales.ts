@@ -67,7 +67,39 @@ const locales = [
     new LocaleDescription('tok', null, 'toki pona', 'Toki Pona', 'https://tok.pronouns.page', false, '⊡', 'constructed'),
 ];
 
-export type LocaleCode = typeof locales[number]['code'];
+export type LocaleCode =
+    | '_'
+    | 'de'
+    | 'es'
+    | 'eo'
+    | 'en'
+    | 'et'
+    | 'fo'
+    | 'fr'
+    | 'gl'
+    | 'he'
+    | 'hu'
+    | 'it'
+    | 'lad'
+    | 'hbs'
+    | 'nl'
+    | 'nb'
+    | 'nn'
+    | 'no'
+    | 'pl'
+    | 'pt'
+    | 'ro'
+    | 'sv'
+    | 'tr'
+    | 'vi'
+    | 'ar'
+    | 'ru'
+    | 'ua'
+    | 'ja'
+    | 'ko'
+    | 'yi'
+    | 'zh'
+    | 'tok';
 
 export default locales;
 
