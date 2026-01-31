@@ -958,6 +958,8 @@ profile:
             - 'some ^superscript^'
             - 'some ~subscript~'
             - 'use backslash to \\_escape\\_ this syntax'
+        examplesLinks:
+            - '[link](https://example.com)'
     calendar:
         header: 'Calendar'
         info:

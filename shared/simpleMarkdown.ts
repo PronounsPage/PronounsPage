@@ -29,5 +29,4 @@ const mdWithLinks = markdownit('zero')
     .use(sup)
     .use(mark);
 
-export const safeInlineMarkdown = (text: string, allowLinks: boolean = false): string =>
-    (allowLinks ? mdWithLinks : md).renderInline(text);
+export const safeInlineMarkdown = (text: string, allowLinks: boolean = false): string => (allowLinks ? mdWithLinks : md).renderInline(text);

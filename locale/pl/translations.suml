@@ -1786,7 +1786,7 @@ profile:
             signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
     markdown:
         enable: 'Włącz składnię Markdown w swojej wizytówce.'
-        features: 'Kliknij, aby pokazać listę wspieranych elementów.'
+        features: 'Kliknij, aby pokazać listę wspieranych elementów Markdown.'
         examples:
             - '**pogrubiony** tekst'
             - 'tekst _kursywą_'
@@ -1796,6 +1796,8 @@ profile:
             - 'tekst z indeksem ^górnym^'
             - 'tekst z indeksem ~dolnym~'
             - 'użyj wstecznego ukośnika żeby \\_wyłączyć\\_ tę składnię'
+        examplesLinks:
+            - '[link](https://example.com)'
     calendar:
         header: 'Kalendarz'
         info:
