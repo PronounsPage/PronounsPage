@@ -69,7 +69,7 @@ const locales = [
     new LocaleDescription('tok', null, 'toki pona', 'Toki Pona', 'https://tok.pronouns.page', false, '⊡', 'constructed'),
 ];
 
-export type LocaleCode = typeof locales[number]['code'] | string;
+export type LocaleCode = typeof locales[number]['code'];
 
 export default locales;
 

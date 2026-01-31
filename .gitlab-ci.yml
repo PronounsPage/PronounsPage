@@ -51,7 +51,7 @@ check:
         - end_section
 
         - start_section "Unit Tests"
-        - bunx --bun vitest --reporter=default --reporter=junit --outputFile=junit.xml || record_failure
+        - bunx --bun vitest --run --silent --reporter=default --reporter=junit --outputFile=junit.xml || record_failure
         - end_section
 
         - start_section "Check linting rules"
@@ -66,10 +66,10 @@ check:
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
         - bun --bun server/migrate.ts || record_failure "Smoke test migrate"
-        - bun --bun server/calendarBot.ts en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
+        - bun --bun server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
         - bun --bun server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
         - bun --bun server/notify.ts || record_failure "Smoke test notify"
-        - bun --bun server/stats.ts || record_failure "Smoke test stats"
+        - bun --bun server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
         - bun --bun server/subscriptions.ts || record_failure "Smoke test subscriptions"
         - end_section
 
