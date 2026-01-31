@@ -111,7 +111,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                     <ul>
                         <li v-for="item in credential.credentials" :key="item">
                             <ProfileLink v-if="item.startsWith('https://') || item.startsWith('http://')" :link="item" />
-                            <LinkedText v-else :text="item" />
+                            <Spelling v-else :text="item" escape markdown links />
                         </li>
                     </ul>
                 </li>

@@ -2,7 +2,7 @@ import '../server/setup.ts';
 import { readFile, writeFile } from 'fs/promises';
 import { resolve, parse, format } from 'path';
 
-import { linkedTextTranslator } from './ltt.ts';
+import { linkedTextToMF2 } from './ltt.ts';
 
 async function main() {
     const args = process.argv.slice(2);
@@ -39,9 +39,9 @@ async function main() {
             const clipped = clipStart + clippedOvertrimmed + clipEnd;
             const after = afterRest.join(clipEnd);
 
-            result = before + linkedTextTranslator(clipped) + after;
+            result = before + linkedTextToMF2(clipped) + after;
         } else {
-            result = linkedTextTranslator(content);
+            result = linkedTextToMF2(content);
         }
 
         await writeFile(outputPath, result, 'utf-8');

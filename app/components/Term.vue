@@ -36,11 +36,11 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
                     <T>sources.submit.key</T><T>quotation.colon</T>
                     {{ term.key }}
                 </span>
-                <strong><LinkedTextMultiple :texts="term.term" noicons /></strong>
-                <span v-if="term.original.length">(<LinkedTextMultiple :texts="term.original" glue="; " noicons />)</span>
+                <strong><template v-for="(text, j) in term.term" :key="j"><Spelling :text="text.trim()" escape markdown links /><span v-if="j !== term.term.length - 1">, </span></template></strong>
+                <span v-if="term.original.length">(<template v-for="(text, j) in term.original" :key="j"><Spelling :text="text.trim()" escape markdown links /><span v-if="j !== term.original.length - 1">; </span></template>)</span>
                 –
             </template>
-            <LinkedText :text="p" noicons />
+            <Spelling :text="p" escape markdown links />
         </p>
 
         <ul class="list-inline mb-2">
