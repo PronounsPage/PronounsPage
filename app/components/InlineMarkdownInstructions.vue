@@ -3,18 +3,18 @@ defineProps<{
     links?: boolean;
 }>();
 
-const examples = ref(false);
+const isOpen = ref(false);
 </script>
 
 <template>
-    <div class="small text-muted mb-2">
-        <p>
-            <a href="#" @click.prevent="examples = !examples">
-                <Icon v="info-circle" />
+    <details class="small text-muted mb-2" @toggle="isOpen = $event.newState === 'open'">
+        <summary>
+            <span class="text-primary">
+                <Icon v="markdown" set="b" />
                 <T>profile.markdown.features</T>
-            </a>
-        </p>
-        <table v-if="examples" class="table table-sm table-striped">
+            </span>
+        </summary>
+        <table v-if="isOpen" class="table table-sm table-striped">
             <tbody>
                 <tr v-for="example in $tl('profile.markdown.examples')" :key="example">
                     <th class="fw-normal">
@@ -32,5 +32,5 @@ const examples = ref(false);
                 </template>
             </tbody>
         </table>
-    </div>
+    </details>
 </template>
