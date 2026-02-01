@@ -15,7 +15,7 @@ type AdminInfoRow = Pick<UserRow, 'username' | 'id' | 'email' | 'avatarSource'>
     & Pick<AuthenticatorRow, 'payload'>;
 
 const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
-    const adminRows = await db.all<AdminInfoRow>(SQL`
+    const admins = await db.all<AdminInfoRow>(SQL`
         SELECT u.username,
                u.id,
                u.email,
@@ -32,11 +32,15 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
         ORDER BY RANDOM();
     `);
 
-    const admins: Record<string, AdminInfoRow> = {};
     const avatarRequests: Record<string, string[]> = {};
+    const adminsLookup: Record<string, number[]> = {};
 
-    for (const row of adminRows) {
-        admins[row.id] = row;
+    for (let i = 0; i < admins.length; i++) {
+        const row = admins[i];
+        if (!Object.hasOwn(adminsLookup, row.id)) {
+            adminsLookup[row.id] = [];
+        }
+        adminsLookup[row.id].push(i);
 
         if (!row.avatarSource || row.avatarSource.startsWith('https://')) {
             continue;
@@ -56,8 +60,9 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
               AND (validUntil IS NULL OR validUntil > ${now()})
         `;
         for (const { userId, payload } of await db.all<{ userId: string; payload: string }>(query)) {
-            admins[userId].payload = payload;
-            console.log(userId, payload);
+            for (const index of adminsLookup[userId]) {
+                admins[index].payload = payload;
+            }
         }
     }
 
@@ -69,7 +74,7 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
         ],
     );
 
-    for (const adminRow of Object.values(admins)) {
+    for (const adminRow of admins) {
         const admin: Admin = {
             username: adminRow.username,
             teamName: adminRow.teamName!,
@@ -91,7 +96,7 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
 }, {
     name: 'admin-list',
     getKey: (db, locale) => locale,
-    maxAge: 24 * 60 * 60,
+    maxAge: 60 * 60,
 });
 
 export default defineEventHandler(async (event) => {
