@@ -1,12 +1,12 @@
 import type { NextFunction, Request, Response } from 'express';
 import { Base64 } from 'js-base64';
 
+import { safeInlineMarkdown } from './simpleMarkdown.ts';
 import type { User } from './user.ts';
 
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import type { Database } from '~~/server/db.ts';
-import {safeInlineMarkdown} from "./simpleMarkdown";
 
 const runningSnapshotTests = (() => {
     // Server or Node-like environment
@@ -331,17 +331,17 @@ export const clearHtml = (text: string): string => {
 
 export const clearMF2 = (text: string): string => {
     return clearWhitespaces(
-        text.replace(/{#.*?}|{\/.*?}/g, '')
+        text.replace(/{#.*?}|{\/.*?}/g, ''),
     );
 };
 
 export const clearMD = (text: string): string => {
     return clearWhitespaces(
         clearHtml(
-            safeInlineMarkdown(text, true)
-        )
+            safeInlineMarkdown(text, true),
+        ),
     );
-}
+};
 
 export const clearQuotes = (text: string): string => {
     return text.replace(/[„”"']/g, '');

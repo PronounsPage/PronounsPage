@@ -41,7 +41,7 @@ export function linkedTextToMarkdown(text: string): string {
         [new RegExp('\\{(http[^\\n{}]+)=([^}\\n]+)}', 'g'), linkReplacement],
         [new RegExp('\\{(mailto:[^\\n{}]+)=([^}\\n]+)}', 'g'), linkReplacement],
         [new RegExp('\\{(#[^\\n{}|]+)=([^}\\n|]+)}', 'g'), linkReplacement],
-        [new RegExp('\\{([^\\n{}.|]+)}', 'g'), (_, target) => linkReplacement(_, '#' + target, target)],
+        [new RegExp('\\{([^\\n{}.|]+)}', 'g'), (_, target) => linkReplacement(_, `#${target}`, target)],
 
         // html tags
         [/<strong>/g, '**'],
