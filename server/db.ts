@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/bun';
-import type { StartSpanOptions } from '@sentry/types';
+import type { StartSpanOptions } from '@sentry/core';
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 
@@ -42,22 +42,22 @@ class LazyDatabase implements Database {
 
     async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
         await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql) as never, () => this.db!.get(sql, ...args));
+        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
     }
 
     async each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
         await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql) as never, () => this.db!.each(sql, callback));
+        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.each(sql, callback));
     }
 
     async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
         await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql) as never, () => this.db!.all(sql, ...args));
+        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));
     }
 
     async exec(sql: SQLQuery, ...args: unknown[]): Promise<void> {
         await this.init();
-        return Sentry.startSpan(this.buildSpanOptions(sql) as never, () => this.db!.exec(sql, ...args));
+        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.exec(sql, ...args));
     }
 
     async migrate(config?: MigrationParams): Promise<void> {
