@@ -2,19 +2,17 @@
 defineProps<{
     links?: boolean;
 }>();
-
-const isOpen = ref(false);
 </script>
 
 <template>
-    <details class="small text-muted mb-2" @toggle="isOpen = $event.newState === 'open'">
+    <details class="small text-muted mb-2">
         <summary>
             <span class="text-primary">
                 <Icon v="markdown" set="b" />
                 <T>profile.markdown.features</T>
             </span>
         </summary>
-        <table v-if="isOpen" class="table table-sm table-striped">
+        <table class="table table-sm table-striped">
             <tbody>
                 <tr v-for="example in $tl('profile.markdown.examples')" :key="example">
                     <th class="fw-normal">
