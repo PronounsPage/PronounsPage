@@ -326,7 +326,7 @@ export const clearWhitespaces = (text: string): string => {
 };
 
 export const clearHtml = (text: string): string => {
-    return text.replace(/<[^>]*>/g, '');
+    return text.replace(/<\/?[^>]+(>|$)/g, '');
 };
 
 export const clearMF2 = (text: string): string => {
