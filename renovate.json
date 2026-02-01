@@ -9,7 +9,6 @@
     "dependencyDashboardOSVVulnerabilitySummary": "all",
     "ignorePaths": [
         "census/**",
-        "new/**"
     ],
     "labels": [
         "Updates/Upgrades"
