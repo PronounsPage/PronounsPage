@@ -480,7 +480,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 />
                             </template>
                         </OpinionListInput>
-                        <InlineMarkdownInstructions v-model="formData.markdown" />
+                        <InlineMarkdownSwitch v-model="formData.markdown" />
                         <PropagateCheckbox v-if="otherProfiles > 0" field="names" :before="beforeChanges.names" :after="formData.names" @change="propagateChanged" />
                     </template>
 
@@ -505,7 +505,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                     </template>
                     <template #description>
                         <textarea v-model="formData.description" class="form-control form-control-sm" maxlength="1024" rows="8"></textarea>
-                        <InlineMarkdownInstructions v-model="formData.markdown" />
+                        <InlineMarkdownSwitch v-model="formData.markdown" />
                     </template>
 
                     <template #flags-header>
@@ -637,7 +637,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <button type="button" class="btn btn-outline-warning btn-sm" @click.prevent="resetWords">
                             <T>profile.editor.defaults</T>
                         </button>
-                        <InlineMarkdownInstructions v-model="formData.markdown" />
+                        <InlineMarkdownSwitch v-model="formData.markdown" />
                     </template>
 
                     <template #circle-header>

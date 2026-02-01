@@ -1,6 +1,6 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
-import { buildDict, buildList, escapeControlSymbols, removeSuffix } from './helpers.ts';
+import { buildDict, buildList, clearHtml, escapeControlSymbols, removeSuffix } from './helpers.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '#shared/language/morphemes.ts';
@@ -326,7 +326,7 @@ export class SourceLibrary {
             source.sortString = `${source.sortString.substring(index + 1)} ${source.sortString.substring(0, index)}`;
         }
 
-        source.index = [
+        source.index = clearHtml([
             (source.author || '').replace('^', ''),
             source.title,
             source.extra,
@@ -334,8 +334,7 @@ export class SourceLibrary {
             ...source.fragments,
             source.comment,
             source.link,
-        ].join(' ').toLowerCase()
-            .replace(/<\/?[^>]+(>|$)/g, '');
+        ].join(' ').toLowerCase());
 
         return source;
     }

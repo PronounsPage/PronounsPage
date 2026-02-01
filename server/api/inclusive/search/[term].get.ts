@@ -1,6 +1,6 @@
 import SQL from 'sql-template-strings';
 
-import { sortClearedLinkedText, PermissionAreas } from '#shared/helpers.ts';
+import { sortClearedEntryKeys, PermissionAreas } from '#shared/helpers.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 import type { InclusiveRowWithAuthor } from '~~/server/inclusive.ts';
 
@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
 
     const term = `%${getRouterParam(event, 'term')}%`;
     const db = useDatabase(event);
-    return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
+    return sortClearedEntryKeys(await db.all<InclusiveRowWithAuthor>(SQL`
         SELECT i.*, u.username AS author FROM inclusive i
         LEFT JOIN users u ON i.author_id = u.id
         WHERE i.locale = ${locale}

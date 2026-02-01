@@ -9,6 +9,7 @@ const props = defineProps<{
     text: string | undefined;
     escape?: boolean;
     markdown?: boolean;
+    links?: boolean;
 }>();
 
 const { handleSpelling } = useSpellingStore();
@@ -23,7 +24,7 @@ const render = () => {
         text = escapeHtml(text);
     }
     if (props.markdown) {
-        text = safeInlineMarkdown(text);
+        text = safeInlineMarkdown(text, props.links);
     }
 
     return h('span', mergeProps(attrs, { innerHTML: handleSpelling(text), class: wrapperClass.value }));
