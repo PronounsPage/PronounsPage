@@ -28,7 +28,10 @@ async function main() {
             console.log(`Processing ${table}.${column}`);
             values[table][column] = {};
             stats[table][column] = { count: 0, examples: [] };
-            const query = `SELECT id, ${column} as value FROM ${table} WHERE ${column} IS NOT NULL;`;
+            let query = `SELECT id, ${column} as value FROM ${table} WHERE ${column} IS NOT NULL`;
+            if (table !== 'profiles') {
+                query += ' AND deleted = 0'
+            }
             for (const { id, value } of await db.all<{ id: string; value: string }>(query)) {
                 if (!value) {
                     continue;
