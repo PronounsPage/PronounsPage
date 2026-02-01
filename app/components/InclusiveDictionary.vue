@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { InclusiveEntry } from '#shared/classes.ts';
-import { buildDict, clearUrl, clearLinkedText, PermissionAreas } from '#shared/helpers.ts';
+import { buildDict, clearUrl, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
 
@@ -32,7 +32,8 @@ const entriesAsyncData = useAsyncData('inclusive', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return clearLinkedText(a.insteadOf.toLowerCase()).localeCompare(clearLinkedText(b.insteadOf.toLowerCase()));
+            return clearQuotes(clearMD(a.insteadOf.toLowerCase()))
+                .localeCompare(clearQuotes(clearMD(b.insteadOf.toLowerCase())));
         });
         for (const w of sorted) {
             yield [w.id, new InclusiveEntry(w)];

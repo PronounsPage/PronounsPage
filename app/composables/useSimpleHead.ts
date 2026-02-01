@@ -3,7 +3,7 @@ import { unref } from 'vue';
 import type { MaybeRef } from 'vue';
 
 import { useSeoMeta } from '#imports';
-import { clearLinkedText } from '#shared/helpers.ts';
+import { clearMF2, clearQuotes } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';
@@ -40,7 +40,7 @@ export default (
         }
         titleUnwrapped = titleUnwrapped.replace(/&#39;/g, '\'');
         titleUnwrapped = titleUnwrapped.replace(/<\/?[^>]+(>|$)/g, ''); // html tags
-        titleUnwrapped = clearLinkedText(titleUnwrapped, false);
+        titleUnwrapped = clearMF2(titleUnwrapped);
         titleUnwrapped += ` • ${translator.translate('title')}`;
         return titleUnwrapped;
     };
@@ -53,7 +53,7 @@ export default (
         if (!descriptionUnwrapped) {
             return defaultSeo.description;
         }
-        descriptionUnwrapped = clearLinkedText(descriptionUnwrapped);
+        descriptionUnwrapped = clearQuotes(clearMF2(descriptionUnwrapped));
         const words = descriptionUnwrapped.split(' ');
         if (words.length > DESCRIPTION_MAX_WORDCOUNT) {
             descriptionUnwrapped = `${words.slice(0, DESCRIPTION_MAX_WORDCOUNT)

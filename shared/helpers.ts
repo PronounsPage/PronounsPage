@@ -6,6 +6,7 @@ import type { User } from './user.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import type { Database } from '~~/server/db.ts';
+import {safeInlineMarkdown} from "./simpleMarkdown";
 
 const runningSnapshotTests = (() => {
     // Server or Node-like environment
@@ -320,30 +321,38 @@ export const handleErrorAsync = (func: ErrorAsyncFunction) => {
     };
 };
 
-export const clearLinkedText = (text: string, quotes: boolean = true): string => {
-    // MessageFormat2
-    text = text.replace(/{#.*?}|{\/.*?}/g, '');
-
-    // legacy translation formatting
-    text = text
-        .replace(/{[^}]+=([^}=]+)}/g, '$1')
-        .replace(/{([^}]+)}/g, '$1');
-
-    if (quotes) {
-        text = text.replace(/[„”"']/g, '');
-    }
-
-    text = text.replace(/\s+/g, ' ');
-
-    return text;
+export const clearWhitespaces = (text: string): string => {
+    return text.replace(/\s+/g, ' ');
 };
 
-export const sortClearedLinkedText = <T extends Record<K, string>, K extends string>(
+export const clearHtml = (text: string): string => {
+    return text.replace(/<[^>]*>/g, '');
+};
+
+export const clearMF2 = (text: string): string => {
+    return clearWhitespaces(
+        text.replace(/{#.*?}|{\/.*?}/g, '')
+    );
+};
+
+export const clearMD = (text: string): string => {
+    return clearWhitespaces(
+        clearHtml(
+            safeInlineMarkdown(text, true)
+        )
+    );
+}
+
+export const clearQuotes = (text: string): string => {
+    return text.replace(/[„”"']/g, '');
+};
+
+export const sortClearedEntryKeys = <T extends Record<K, string>, K extends string>(
     items: T[],
     key: K,
 ): T[] => items.sort(
-    (a, b) => clearLinkedText(a[key].toLowerCase())
-        .localeCompare(clearLinkedText(b[key].toLowerCase())),
+    (a, b) => clearQuotes(clearMD(a[key].toLowerCase()))
+        .localeCompare(clearQuotes(clearMD(b[key].toLowerCase()))),
 );
 
 export const clearKey = (key: string | null): string | null => key

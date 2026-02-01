@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { TermsEntry } from '#shared/classes.ts';
-import { buildDict, clearLinkedText, PermissionAreas } from '#shared/helpers.ts';
+import {buildDict, clearMD, clearQuotes, PermissionAreas} from '#shared/helpers.ts';
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
 import { loadCalendar } from '~/src/data.ts';
@@ -33,7 +33,8 @@ const entriesAsyncData = useAsyncData('terms', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return clearLinkedText(a.term.toLowerCase()).localeCompare(clearLinkedText(b.term.toLowerCase()));
+            return clearQuotes(clearMD(a.term.toLowerCase()))
+                .localeCompare(clearQuotes(clearMD(b.term.toLowerCase())));
         });
         for (const w of sorted) {
             yield [w.id, new TermsEntry(w)];
