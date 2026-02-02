@@ -1,7 +1,7 @@
 import './setup.ts';
 
 import fs from 'fs';
-import type { ReadStream } from 'node:fs';
+import type { ReadStream } from 'fs';
 
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/bun';

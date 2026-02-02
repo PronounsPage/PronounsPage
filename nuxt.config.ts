@@ -123,7 +123,6 @@ export default defineNuxtConfig({
                 'canvas',
                 'sharp',
             ],
-            // @ts-expect-error nitropack types missing rollupConfig
             plugins: [yamlPlugin()],
         },
         esbuild: {

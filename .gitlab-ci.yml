@@ -1,4 +1,5 @@
 stages:
+    - installer
     - 'test'
     - 'build'
     - 'deploy'
@@ -63,12 +64,12 @@ check:
         # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
-        - bun --bun server/migrate.ts || record_failure "Smoke test migrate"
-        - bun --bun server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
-        - bun --bun server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
-        - bun --bun server/notify.ts || record_failure "Smoke test notify"
-        - bun --bun server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
-        - bun --bun server/subscriptions.ts || record_failure "Smoke test subscriptions"
+        - bun run server/migrate.ts || record_failure "Smoke test migrate"
+        - bun run server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
+        - bun run server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
+        - bun run server/notify.ts || record_failure "Smoke test notify"
+        - bun run server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
+        - bun run server/subscriptions.ts || record_failure "Smoke test subscriptions"
         - end_section
 
         - >
