@@ -815,7 +815,8 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         profile.links.length > 128 ||
         profile.customFlags.length > 128 ||
         profile.circle.length > 16 ||
-        profile.words.filter((c) => c.values.length > 64).length > 0 ||
+        profile.words.length > 4 ||
+        profile.words.some((c) => c.values.length > 64) ||
         profile.sensitive.length > 16 ||
         profile.events.length > 100 ||
         profile.customEvents.length > 100 ||

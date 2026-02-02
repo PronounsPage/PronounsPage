@@ -23,6 +23,8 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     // browser and curl accepts the certificate, but node seems more picky
     process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
     const html = await (await fetch('https://miastamaszerujace.pl/')).text();
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED = '1';
+
     const dom = new JSDOM(html
         // manual fixes for irregular HTML
         .replace(new RegExp('ref=newsfeed</a><br /><b>', 'g'), '</a></p><p><b>')
