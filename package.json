@@ -88,7 +88,7 @@
         "@types/twitter": "^1.7.4",
         "@types/yargs": "^17.0.33",
         "@vite-pwa/nuxt": "^1.1.0",
-        "@vitest/coverage-v8": "^4.0.17",
+        "@vitest/coverage-istanbul": "4.0.18",
         "@vue/test-utils": "^2.4.6",
         "@vuepic/vue-datepicker": "^11.0.3",
         "@vueuse/core": "^14.1.0",
