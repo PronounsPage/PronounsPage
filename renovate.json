@@ -8,8 +8,7 @@
     "dependencyDashboardApproval": true,
     "dependencyDashboardOSVVulnerabilitySummary": "all",
     "ignorePaths": [
-        "census/**",
-        "new/**"
+        "census/**"
     ],
     "labels": [
         "Updates/Upgrades"

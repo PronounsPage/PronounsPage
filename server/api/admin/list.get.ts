@@ -10,31 +10,70 @@ import type { Database } from '~~/server/db.ts';
 import type { ProfileRow } from '~~/server/express/profile.ts';
 import type { AuthenticatorRow, UserRow } from '~~/server/express/user.ts';
 
-const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
-    const admins = await db.all<Pick<
-        UserRow, 'username' | 'id' | 'email' | 'avatarSource'>
-        & Pick<ProfileRow, 'teamName' | 'locale' | 'credentials' | 'credentialsLevel' | 'credentialsName'>
-        & Pick<AuthenticatorRow, 'payload'>>(SQL`
-            SELECT u.username, u.id, u.email, u.avatarSource,
-                p.teamName, p.locale, p.credentials, p.credentialsLevel, p.credentialsName,
-                a.payload
-            FROM users u
-                LEFT JOIN profiles p ON p.userId = u.id
-                LEFT JOIN authenticators a ON u.id = a.userId AND a.type = u.avatarSource
-            WHERE p.teamName IS NOT NULL
-                AND p.teamName != ''
-                AND (a.validUntil IS NULL OR a.validUntil > ${now()})
-            GROUP BY u.username, p.locale
-            ORDER BY RANDOM()
-        `);
+type AdminInfoRow = Pick<UserRow, 'username' | 'id' | 'email' | 'avatarSource'>
+    & Pick<ProfileRow, 'teamName' | 'locale' | 'credentials' | 'credentialsLevel' | 'credentialsName'>
+    & Pick<AuthenticatorRow, 'payload'>;
 
-    const adminsGroupped: Record<LocaleCode | '', Admin[]> = Object.fromEntries(
+const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
+    const admins = await db.all<AdminInfoRow>(SQL`
+        SELECT u.username,
+               u.id,
+               u.email,
+               u.avatarSource,
+               p.teamName,
+               p.locale,
+               p.credentials,
+               p.credentialsLevel,
+               p.credentialsName,
+               null AS payload
+        FROM users u
+            INNER JOIN profiles p ON p.teamName IS NOT NULL AND p.userId = u.id
+        GROUP BY u.username, p.locale
+        ORDER BY RANDOM();
+    `);
+
+    const avatarRequests: Record<string, string[]> = {};
+    const adminsLookup: Record<string, number[]> = {};
+
+    for (let i = 0; i < admins.length; i++) {
+        const row = admins[i];
+        if (!Object.hasOwn(adminsLookup, row.id)) {
+            adminsLookup[row.id] = [];
+        }
+        adminsLookup[row.id].push(i);
+
+        if (!row.avatarSource || row.avatarSource.startsWith('https://')) {
+            continue;
+        }
+
+        if (!Object.hasOwn(avatarRequests, row.avatarSource)) {
+            avatarRequests[row.avatarSource] = [];
+        }
+        avatarRequests[row.avatarSource].push(row.id);
+    }
+
+    for (const [source, userIds] of Object.entries(avatarRequests)) {
+        const query = SQL`
+            SELECT userId, payload
+            FROM authenticators
+            WHERE type = ${source} AND userId IN (SELECT value FROM json_each(${JSON.stringify(userIds)}))
+              AND (validUntil IS NULL OR validUntil > ${now()})
+        `;
+        for (const { userId, payload } of await db.all<{ userId: string; payload: string }>(query)) {
+            for (const index of adminsLookup[userId]) {
+                admins[index].payload = payload;
+            }
+        }
+    }
+
+    const adminsGrouped: Record<LocaleCode | '', Admin[]> = Object.fromEntries(
         [
             [locale, []],
             ...locales.filter(({ code, published }) => code !== locale && published).map(({ code }) => [code, []]),
             ['', []],
         ],
     );
+
     for (const adminRow of admins) {
         const admin: Admin = {
             username: adminRow.username,
@@ -46,18 +85,18 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
             credentialsName: adminRow.credentialsName,
         };
 
-        if (adminsGroupped[admin.locale] !== undefined) {
-            adminsGroupped[admin.locale].push(admin);
+        if (adminsGrouped[admin.locale] !== undefined) {
+            adminsGrouped[admin.locale].push(admin);
         } else {
-            adminsGroupped[''].push(admin);
+            adminsGrouped[''].push(admin);
         }
     }
 
-    return adminsGroupped;
+    return adminsGrouped;
 }, {
     name: 'admin-list',
     getKey: (db, locale) => locale,
-    maxAge: 24 * 60 * 60,
+    maxAge: 60 * 60,
 });
 
 export default defineEventHandler(async (event) => {

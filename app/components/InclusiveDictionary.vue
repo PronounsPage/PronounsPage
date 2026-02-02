@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { InclusiveEntry } from '#shared/classes.ts';
-import { buildDict, clearUrl, clearLinkedText, PermissionAreas } from '#shared/helpers.ts';
+import { buildDict, clearUrl, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
 
@@ -32,7 +32,8 @@ const entriesAsyncData = useAsyncData('inclusive', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return clearLinkedText(a.insteadOf.toLowerCase()).localeCompare(clearLinkedText(b.insteadOf.toLowerCase()));
+            return clearQuotes(clearMD(a.insteadOf.toLowerCase()))
+                .localeCompare(clearQuotes(clearMD(b.insteadOf.toLowerCase())));
         });
         for (const w of sorted) {
             yield [w.id, new InclusiveEntry(w)];
@@ -99,7 +100,7 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                     <div style="grid-area: insteadOf">
                         <ul class="mb-0 ps-4">
                             <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
-                                <LinkedText :text="w" noicons />
+                                <Spelling :text="w" escape markdown links />
                             </li>
                         </ul>
 
@@ -110,14 +111,14 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                                 <template #before>
                                     <ul class="mb-0 ps-4">
                                         <li v-for="w in entries[s.el.base].insteadOf" :key="w" class="text-strike">
-                                            <LinkedText :text="w" noicons />
+                                            <Spelling :text="w" escape markdown links />
                                         </li>
                                     </ul>
                                 </template>
                                 <template #after>
                                     <ul class="mb-0 ps-4">
                                         <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
-                                            <LinkedText :text="w" noicons />
+                                            <Spelling :text="w" escape markdown links />
                                         </li>
                                     </ul>
                                 </template>
@@ -127,7 +128,7 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                     <div style="grid-area: say">
                         <ul class="mb-0 ps-4">
                             <li v-for="(w, i) in s.el.say" :key="i">
-                                <LinkedText :text="w" noicons />
+                                <Spelling :text="w" escape markdown links />
                             </li>
                         </ul>
 
@@ -138,14 +139,14 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                                 <template #before>
                                     <ul class="mb-0 ps-4">
                                         <li v-for="(w, i) in entries[s.el.base].say" :key="i">
-                                            <LinkedText :text="w" noicons />
+                                            <Spelling :text="w" escape markdown links />
                                         </li>
                                     </ul>
                                 </template>
                                 <template #after>
                                     <ul class="mb-0 ps-4">
                                         <li v-for="(w, i) in s.el.say" :key="i">
-                                            <LinkedText :text="w" noicons />
+                                            <Spelling :text="w" escape markdown links />
                                         </li>
                                     </ul>
                                 </template>
@@ -154,7 +155,7 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                     </div>
                     <div style="grid-area: because">
                         <p v-for="(p, i) in s.el.because.split('\n\n')" :key="i">
-                            <LinkedText :text="p" noicons />
+                            <Spelling :text="p" escape markdown links />
                         </p>
 
                         <ul class="list-unstyled small">
@@ -172,7 +173,7 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                             <Diff switchable>
                                 <template #before>
                                     <p v-for="(p, i) in entries[s.el.base].because.split('\n\n')" :key="i">
-                                        <LinkedText :text="p" noicons />
+                                        <Spelling :text="p" escape markdown links />
                                     </p>
 
                                     <ul class="list-unstyled small">
@@ -186,7 +187,7 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                                 </template>
                                 <template #after>
                                     <p v-for="(p, i) in s.el.because.split('\n\n')" :key="i">
-                                        <LinkedText :text="p" noicons />
+                                        <Spelling :text="p" escape markdown links />
                                     </p>
 
                                     <ul class="list-unstyled small">
@@ -206,7 +207,7 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                         class="alert alert-warning mb-0 px-2 py-1 small"
                         style="grid-area: clarification"
                     >
-                        <LinkedText :text="s.el.clarification" />
+                        <Spelling :text="s.el.clarification" escape markdown links />
                     </div>
                     <div style="grid-area: categories">
                         <ul class="list-inline mb-0" style="grid-area: categories">
