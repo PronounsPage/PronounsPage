@@ -44,7 +44,7 @@ const profile = computed(() => {
     <Profile v-if="user && profile" :user="user" :profile="profile" is-static>
         <nuxt-link to="/">
             <h1 class="text-nowrap h5">
-                <Logo style="font-size: 1.3em;" />
+                <span style="font-size: 1.3em;"><Logo /></span>
                 <T>domain</T><span v-if="profile">/@{{ user.username }}</span>
             </h1>
         </nuxt-link>
