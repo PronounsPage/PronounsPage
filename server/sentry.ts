@@ -1,5 +1,6 @@
-import SentryCli from '@sentry/cli';
 import { $ } from 'bun';
+
+import SentryCli from '@sentry/cli';
 
 import './setup.ts';
 
