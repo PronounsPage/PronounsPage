@@ -144,8 +144,5 @@
         "sqlite3",
         "unrs-resolver",
         "vue-demi"
-    ],
-    "overrides": {
-        "@types/node": ""
-    }
+    ]
 }
