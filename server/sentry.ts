@@ -1,10 +1,9 @@
-import { $ } from 'bun';
-
 import SentryCli from '@sentry/cli';
+import { $ } from 'bun';
 
 import './setup.ts';
 
-const version = (await $`git log -n 1 --pretty=format:"%H"`).text();
+const version = (await $`git log -n 1 --pretty=format:"%H"`.quiet()).text();
 
 const notifyRelease = async () => {
     if (!process.env.SENTRY_DSN) {
