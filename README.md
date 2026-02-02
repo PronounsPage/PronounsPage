@@ -106,7 +106,7 @@ See [LICENSE](./LICENSE.md).
 
 ### User profiles
 
-In order to test the login system, you can type in an email followed by a + (<user@example.com>+). This way, you won't need a mailer, as the code will always be 999999. This feature is exclusive to development builds.
+In order to test the login system, you can type in an email followed by a + (`example@pronouns.page+`). This way, you won't need a mailer, as the code will always be 999999. This feature is exclusive to development builds.
 
 If you need an admin user in the development server, you can manually open the `db.sqlite` database
 and give a user the `*` role in the `roles` column.
