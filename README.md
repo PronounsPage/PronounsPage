@@ -1,14 +1,51 @@
 # Zaimki.pl / Pronouns.page
 
-## Dependencies
+## Project Dependencies
 
-- [Bun](https://bun.sh) version 1.3.8 or later
+We utilize [Bun](https://bun.sh) version 1.3.8 or later for our runtime and package management.
+To install Bun, follow the instructions on the [Bun installation page](https://bun.sh/docs/installation).
 
-## Installation
+## FontAwesome Pro setup
+
+Our repository uses FontAwesome Pro, which is hosted in a private GitLab repository.
+To allow users to have access to some version of the dependency, we provide a "fake" repository
+that contains empty files with the same names as the real package.
+
+### Authentication
+
+To start out with, make sure you have authenticated with GitLab via HTTPS, as that is what we use
+for the FontAwesome Pro repository.
+
+Using [Gitlab's CLI tool](https://gitlab.com/gitlab-org/cli) is the easiest way. Follow the steps marked in the
+[Authentication documentation](https://gitlab.com/gitlab-org/cli/-/tree/main#authentication) for the GitLab CLI tool.
+
+First, install the GitLab CLI tool:
+
+```sh
+# On macOS via Homebrew
+brew install gitlab-cli
+
+# On other systems, follow the instructions in the documentation
+```
+
+Then, authenticate with GitLab:
+
+```sh
+glab auth login
+```
+
+### Installation
+
+Clone the repository using the following command:
 
 ```bash
-git clone git@gitlab.com:PronounsPage/PronounsPage.git
+git clone https://gitlab.com/PronounsPage/PronounsPage.git
 ```
+
+For users who have access to the real FontAwesome Pro repository, you shouldn't need to do anything else.
+Bun should be able to access the repository automatically using the credentials you set up with the GitLab CLI tool.
+
+For users who do not have access to the real FontAwesome Pro repository, please follow the steps below to set up access to the fake repository.
 
 We're using FontAwesome Pro, so to set up a local copy without having a FA license,
 open `package.json` and replace
@@ -20,13 +57,7 @@ open `package.json` and replace
 with
 
 ```json
-"@fortawesome/fontawesome-pro": "git+ssh://git@gitlab.com:Avris/FakeFontAwesomePro.git",
-```
-
-or, for Git via HTTPS:
-
-```json
-"@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FakeFontAwesomePro",
+"@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FakeFontAwesomePro.git",
 ```
 
 Do not commit that change!
