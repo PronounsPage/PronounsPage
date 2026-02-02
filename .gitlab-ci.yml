@@ -1,5 +1,4 @@
 stages:
-    - installer
     - 'test'
     - 'build'
     - 'deploy'
@@ -113,6 +112,8 @@ build:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
         - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
         - chmod 644 ~/.ssh/known_hosts
+        - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
+        - git config --global credential.helper store
         - make build
     artifacts:
         access: developer
