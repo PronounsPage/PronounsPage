@@ -227,83 +227,86 @@ const embedCode = computed(() => {
 
 <template>
     <Page v-if="user && profile">
-        <section
-            v-if="$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community]) &&
-                user.bannedReason"
-        >
-            <div class="alert alert-warning">
-                <p class="h4">
-                    <Icon v="ban" />
-                    {{ $t('ban.banned') }}
-                </p>
-                <p>{{ user.bannedReason }}</p>
-                <p class="mb-0 small">
-                    <T>ban.appeal</T>
-                </p>
-            </div>
-        </section>
-
-        <AdPlaceholder :phkey="['header', null]" />
-
-        <div class="position-relative">
-            <div
-                v-if="profile.sensitive && profile.sensitive.length && !contentWarningDismissed"
-                class="content-warning text-center"
+        <template #default>
+            <section
+                v-if="$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community]) &&
+                    user.bannedReason"
             >
-                <ContentWarning
-                    :warnings="profile.sensitive"
-                    @dismiss="contentWarningDismissed = true"
-                />
-            </div>
-            <!--
-            <MarkSus @hasSus="hasSus = true">
-                <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
-            </MarkSus>
-            -->
+                <div class="alert alert-warning">
+                    <p class="h4">
+                        <Icon v="ban" />
+                        {{ $t('ban.banned') }}
+                    </p>
+                    <p>{{ user.bannedReason }}</p>
+                    <p class="mb-0 small">
+                        <T>ban.appeal</T>
+                    </p>
+                </div>
+            </section>
 
-            <!-- <ClientOnly> -->
-            <Profile :user="user" :profile="profile" :terms="terms" />
-            <!-- <template #placeholder>
-                    <div class="text-center" style="min-height: 400px">
-                        <Spinner size="5rem" />
-                    </div>
-                </template>
-            </ClientOnly> -->
+            <AdPlaceholder :phkey="['header', null]" />
 
-            <div v-if="profile.sensitive && profile.sensitive.length && contentWarningDismissed" class="text-center">
-                <ContentWarning
-                    :warnings="profile.sensitive"
-                    dismissed
-                    class="small d-inline-block"
-                    @blur="contentWarningDismissed = false"
-                />
-            </div>
-        </div>
+            <div class="position-relative">
+                <div
+                    v-if="profile.sensitive && profile.sensitive.length && !contentWarningDismissed"
+                    class="content-warning text-center"
+                >
+                    <ContentWarning
+                        :warnings="profile.sensitive"
+                        @dismiss="contentWarningDismissed = true"
+                    />
+                </div>
 
-        <Separator icon="heart" />
-        <section v-if="config.blog" class="row">
-            <div class="col-12 col-lg-6">
-                <ShopifyEmbed :col="6" />
-            </div>
-            <div class="col-12 col-lg-6">
-                <Loading :value="latestPosts">
-                    <template #header>
-                        <h2 class="mb-3">
-                            <Icon v="pen-nib" />
-                            <T>links.blogLatest</T>
-                        </h2>
+                <!--
+                <MarkSus @hasSus="hasSus = true">
+                    <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
+                </MarkSus>
+                -->
+
+                <!-- <ClientOnly> -->
+                <Profile :user="user" :profile="profile" :terms="terms" />
+                <!-- <template #placeholder>
+                        <div class="d-flex align-items-center justify-content-center" style="min-height: 400px">
+                            <Spinner size="5rem" />
+                        </div>
                     </template>
-                    <BlogEntriesList :posts="latestPosts!" :col="6" />
-                </Loading>
+                </ClientOnly> -->
+
+                <div v-if="profile.sensitive && profile.sensitive.length && contentWarningDismissed" class="text-center">
+                    <ContentWarning
+                        :warnings="profile.sensitive"
+                        dismissed
+                        class="small d-inline-block"
+                        @blur="contentWarningDismissed = false"
+                    />
+                </div>
             </div>
-        </section>
-        <section v-else>
-            <ShopifyEmbed />
-        </section>
 
-        <CardsBanner />
+            <Separator icon="heart" />
+            <section v-if="config.blog" class="row">
+                <div class="col-12 col-lg-6">
+                    <ShopifyEmbed :col="6" />
+                </div>
+                <div class="col-12 col-lg-6">
+                    <Loading :value="latestPosts">
+                        <template #header>
+                            <h2 class="mb-3">
+                                <Icon v="pen-nib" />
+                                <T>links.blogLatest</T>
+                            </h2>
+                        </template>
+                        <BlogEntriesList :posts="latestPosts!" :col="6" />
+                    </Loading>
+                </div>
+            </section>
+            <section v-else>
+                <ShopifyEmbed />
+            </section>
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+            <CardsBanner />
+
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+        </template>
 
         <template #aside-left>
             <ProfileShare :user="user" class="d-none d-xxl-block" :main-pronoun="mainPronoun" />
