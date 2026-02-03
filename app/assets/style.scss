@@ -416,3 +416,16 @@ textarea.form-control-sm {
     field-sizing: content;
     min-height: 5rem;
 }
+
+// safari overrides (performance experiment)
+@supports (font: -apple-system-body) {
+    html {
+        scroll-behavior: initial !important;
+    }
+    body {
+        background-image: none !important;
+        &[data-theme="dark"] {
+            background-image: none !important;
+        }
+    }
+}
