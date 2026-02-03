@@ -9,7 +9,7 @@
     "scripts": {
         "prepare-dev": "nuxt prepare && bun run run-file locale/generate.ts",
         "dev": "nuxt dev",
-        "build": "BUN_JSC_forceRAMSize=6442450944 nuxt build",
+        "build": "BUN_JSC_forceRAMSize=4294967296 nuxt build",
         "run-file": "bun run -r ./sentry.scripts.config.ts",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
