@@ -110,7 +110,7 @@ export default defineNuxtConfig({
     sourcemap: {
         client: 'hidden',
     },
-    compatibilityDate: '2024-07-06',
+    compatibilityDate: 'latest',
     nitro: {
         typescript: {
             tsConfig: {
@@ -140,6 +140,10 @@ export default defineNuxtConfig({
                 driver: 'fs',
                 base: './.data/session',
             },
+        },
+        minify: true,
+        compressPublicAssets: {
+            gzip: true,
         },
     },
     serverHandlers: [
