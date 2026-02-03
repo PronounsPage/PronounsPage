@@ -264,8 +264,8 @@ const embedCode = computed(() => {
                 -->
 
                 <!-- <ClientOnly> -->
-                    <Profile :user="user" :profile="profile" :terms="terms" />
-                    <!-- <template #placeholder>
+                <Profile :user="user" :profile="profile" :terms="terms" />
+                <!-- <template #placeholder>
                         <div class="d-flex align-items-center justify-content-center" style="min-height: 400px">
                             <Spinner size="5rem" />
                         </div>
