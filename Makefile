@@ -12,7 +12,7 @@ install:
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
 	[ -f moderation/adsInternal.js ] || echo "export default [];" > moderation/adsInternal.js
-	bun install --no-summary
+	bun install
 	bun run prepare-dev
 	bun run server/migrate.ts
 
@@ -31,7 +31,7 @@ test:
 	bun run test
 
 build: install
-	bun run build
+	bun run --smol build
 	bun run server/sentry.ts release
 
 deploy:

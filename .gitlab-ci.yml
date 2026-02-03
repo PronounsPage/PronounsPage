@@ -41,7 +41,7 @@ check:
         - start_section "Install Dependencies & Setup Environment"
         - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
         - git config --global credential.helper store
-        - make install || record_failure
+        - ( make install > /dev/null ) || record_failure
         - end_section
 
         - start_section "Type checking"
@@ -111,7 +111,9 @@ build:
         - chmod 644 ~/.ssh/known_hosts
         - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
         - git config --global credential.helper store
-        - make build
+        - make install
+        - bun --smol run build
+        - bun run server/sentry.ts release
     artifacts:
         access: developer
         paths:
@@ -123,8 +125,6 @@ build:
             - 'public/bg.png'
             - 'server'
             - 'shared'
-            - '.npmrc'
-            - '.nvmrc'
             - 'LICENSE.md'
             - 'Makefile'
             - 'package.json'
