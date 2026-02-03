@@ -265,7 +265,7 @@ To run it locally, start the container in `docker/docker-compose.yml':
 ```bash
 # Load Docker containers
 $ cd docker
-$ docker compose up
+$ docker compose up -d
 ```
 
 If you need to inspect redis via `redis-cli` you can use:

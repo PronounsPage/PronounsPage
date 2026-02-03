@@ -96,8 +96,10 @@ build:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
     image: oven/bun:1.3.8
     variables:
-        # calendar and .env can be mounted to supply its containing build-time sources
-        GIT_CLEAN_FLAGS: '-fx -e calendar -e .env'
+        # those files are mounted in /etc/gitlab-runner/config.toml
+        # to supply their resources during build time
+        # don't clean them up
+        GIT_CLEAN_FLAGS: '-fx -e calendar -e .env -e moderation'
     before_script:
         - apt-get update -y && apt-get install git build-essential -q -y > /dev/null
         - set -o pipefail
