@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import { parseMarkdown } from '@nuxtjs/mdc/runtime';
 import { useNuxtApp, useRoute } from 'nuxt/app';
 
-import parseMarkdown from '#shared/parseMarkdown.ts';
-import type { MarkdownInfo } from '#shared/parseMarkdown.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 

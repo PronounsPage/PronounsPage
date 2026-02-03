@@ -8,7 +8,6 @@ import { describe, expect, test } from 'vitest';
 import { extractMetadata } from '#shared/blog/metadata.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
-import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
 
 const validator = new HtmlValidate({
