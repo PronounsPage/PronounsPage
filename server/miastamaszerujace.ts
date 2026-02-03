@@ -6,12 +6,11 @@ import * as Sentry from '@sentry/node';
 import { createEvents } from 'ics';
 import { JSDOM } from 'jsdom';
 
-import { Day } from '../src/calendar/helpers.ts';
-import type { MiastamaszerujaceEvent } from '../src/calendar/helpers.ts';
-
 import mailer from './mailer.ts';
 
-import { loadTranslator } from '~/server/data.ts';
+import { Day } from '#shared/calendar/helpers.ts';
+import type { MiastamaszerujaceEvent } from '#shared/calendar/helpers.ts';
+import { loadTranslator } from '~~/server/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -24,11 +23,13 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     // browser and curl accepts the certificate, but node seems more picky
     process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
     const html = await (await fetch('https://miastamaszerujace.pl/')).text();
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED = '1';
+
     const dom = new JSDOM(html
         // manual fixes for irregular HTML
         .replace(new RegExp('ref=newsfeed</a><br /><b>', 'g'), '</a></p><p><b>')
         .replace(new RegExp('<span style="font-weight: 400;">(.*?)</span>', 'g'), '$1'));
-    const eventNodes = dom.window.document.querySelectorAll('[data-id="d4c3075"] p');
+    const eventNodes = dom.window.document.querySelectorAll('[data-id="d4c3075"] p, [data-id="9cc25f4"] p');
     for (const p of eventNodes) {
         if (p.textContent!.includes('Daty kolejnych') ||
             p.textContent!.includes('Marsz organizowany przez grupę współpracującą') ||
@@ -53,7 +54,7 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
             link = new URL(p.querySelector('a')!.getAttribute('href')!);
             link.hash = '';
             link.search = '';
-        } catch (e) {}
+        } catch (e) { void 0; }
 
         events.push({
             name,

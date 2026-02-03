@@ -15,6 +15,7 @@
 /keys
 
 /locale/*.schema.json
+/locale/calendar.ts
 /locale/fonts.ts
 
 /cache
@@ -29,6 +30,8 @@ dedup-*
 /locale/*/docs/*/write_ins/
 
 /tmp
+
+/merge.suml
 
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
@@ -73,6 +76,9 @@ jspm_packages/
 
 # TypeScript v1 declaration files
 typings/
+
+# TypeScript buildinfo
+tsconfig.tsbuildinfo
 
 # Optional npm cache directory
 .npm
@@ -127,3 +133,6 @@ sw.*
 *.swp
 
 .editorconfig
+
+# Sentry Config File
+.env.sentry-build-plugin

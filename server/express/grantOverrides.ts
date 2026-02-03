@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */ // Needed due to snake-cased responses
 // grant doesn't care about the specifics of some services,
 // so for some services we don't care about grant :))))
 
@@ -5,10 +6,10 @@ import assert from 'assert';
 
 import { Router } from 'express';
 
-import { handleErrorAsync } from '../../src/helpers.ts';
 import type { Database } from '../db.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
+import { handleErrorAsync } from '#shared/helpers.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
 
 const normalizeDomainName = (domain: string): string => {
     const url = new URL(`https://${domain.replace(/^https?:\/\//, '')}`);
@@ -58,7 +59,7 @@ const mastodonGetOAuthKeys = async (db: Database, instance: string) => {
     }).then((res) => res.json());
     assert(keys.client_id && keys.client_secret && !keys.error);
     // TODO figure out why it doesn't work
-    // db.get(SQL`
+    // await db.get(SQL`
     //     INSERT INTO oauth_keys (instance, provider, client_id, client_secret)
     //     VALUES (${instance}, 'mastodon', ${keys.client_id}, ${keys.client_secret})
     // `);

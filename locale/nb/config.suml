@@ -13,6 +13,23 @@ pronouns:
         - 'pronoun_subject'
         - 'pronoun_object'
         - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subjekt'
+                -
+                    name: 'Objekt'
+                -
+                    name: 'Possessiv'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'possessive'
     any: 'hvilke som helst'
     plurals: false
     honorifics: false
@@ -48,11 +65,11 @@ pronouns:
                 header: 'Bruk navn eller initialer i stedet for pronomen'
                 normative: true
                 examples:
-                    - ['Jeg snakka med ham i går', 'Jeg snakka med {/:Sky=Sky} i går']
-                    - ['Hun er verkelig vakker', '{/:Soph=Soph} er verkelig vakker']
+                    - ['Jeg snakka med ham i går', 'Jeg snakka med {#link to=|/:Sky|}Sky{/link} i går']
+                    - ['Hun er verkelig vakker', '{#link to=|/:Soph|}Soph{/link} er verkelig vakker']
                     -
                         - 'Eksamen hennes starter snart'
-                        - '{/:J=J}'' sin eksamen starter snart'
+                        - '{#link to=|/:J|}J{/link}'' sin eksamen starter snart'
             -
                 header: 'Passiv form'
                 normative: true
@@ -81,33 +98,21 @@ pronouns:
                     - ['Ja, jeg kjøpte den til han. Jeg gir den til han i morgen.', 'Ja, jeg kjøpte den. Jeg gir den i morgen.']
     emoji:
         description: 'Emojiself-pronomen'
-        history: '{https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns=Emojiself} pronomen er mente for nettkommunikasjon og er ikke tenkt å bli uttalt.'
+        history: '{#link to=|https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns|}Emojiself{/link} pronomen er mente for nettkommunikasjon og er ikke tenkt å bli uttalt.'
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
             possessive: '#s'
         examples: ['💫', '💙']
     mirror:
-        route: 'speil'
-        name: 'Speilpronomen / Speilpronominal'
-        description: >
-            En person som bruker speilpronomen, ønsker å bli omtalt med de samme pronomena
-            som personen som snakker om hen.
-        example:
-            - 'Person A bruker speilpronomen.'
-            - 'Person B bruker {/hun=hun/henne}, så når hun snakker om person A, bruker hun «hun/henne» om henne.'
-            - 'Person C bruker {/hin=hin/hins} om hverandre med {/hen=hen/hens}, så når hin snakker om person A, bruker hen enten hin/hins eller hen/hens om hen.'
+        routes: ['speil', 'speilpronominal']
     ask:
         routes: ['spoer', 'spoer-meg']
     others: 'Andre pronomen'
 
 pronunciation:
     enabled: true
-    voices:
-        NO:
-            language: 'nb-NO'
-            voice: 'Liv'
-            engine: 'standard'
+    voices: ['nb']
 
 sources:
     enabled: true
@@ -123,7 +128,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false

@@ -1,6 +1,7 @@
-import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
-
-import type { Category } from '~/src/classes.ts';
+import type { Category } from '#shared/classes.ts';
+import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
+import type { VoiceKey } from '#shared/pronunciation/voices.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
 
@@ -8,7 +9,7 @@ export interface Config {
     /**
      * language code
      */
-    locale: string;
+    locale: LocaleCode;
     /**
      * language code used for formatting
      * @default locale
@@ -90,7 +91,7 @@ export interface IndividualLanguageConfig {
     /**
      * The language code of the individual language.
      */
-    code: string;
+    code: LocaleCode;
 
     /**
      * The language codes that should be used for the individual language. This
@@ -145,6 +146,11 @@ interface StyleConfig {
     fontText: string[];
 }
 
+/**
+ * just a workaround for a bug in ts-json-schema-generator v2 causing `string | false` to be handled incorrectly
+ */
+export type FakeString = string & { __brand: 'FakeString' };
+
 export interface PronounsConfig {
     /**
      * route path for the pronouns list page (translated)
@@ -160,10 +166,14 @@ export interface PronounsConfig {
      */
     morphemes: string[];
     /**
+     * grammar table definitions to show morphemes in a compact way
+     */
+    grammarTables?: GrammarTablesDefinition;
+    /**
      * route path for any pronoun usage (translated)
      * `false` means that it is disabled
      */
-    any: string | false;
+    any: string | FakeString | false;
     /**
      * when present, enables a switch between a simple view for a pronoun (reduced count of morphemes)
      * and a comprehensive one (nearly all morphemes).
@@ -354,21 +364,9 @@ interface EmojiPronounsConfig {
 
 interface MirrorPronounsConfig {
     /**
-     * route path for mirror pronoun usage (translated)
+     * route paths for mirror pronoun usage (translated)
      */
-    route: string;
-    /**
-     * short description in the header (translated)
-     */
-    name: string;
-    /**
-     * longer description as text (translated)
-     */
-    description: string;
-    /**
-     * example for mirror pronoun usage, typically a short story with several persons
-     */
-    example: string[];
+    routes: string[];
 }
 
 interface AskPronounsConfig {
@@ -398,45 +396,7 @@ interface PronunciationConfig {
      * whether to treat letter graphemes as phonemes. useful when the configured locale has no matching voice
      */
     ipa?: boolean;
-    voices: Record<string, PronunciationVoiceConfig>;
-}
-
-export type PronunciationVoiceConfig = AwsPollyPronunciationVoiceConfig | NarakeetPronunciationVoiceConfig;
-
-/**
- * @see https://docs.aws.amazon.com/polly/latest/dg/voicelist.html
- */
-export interface AwsPollyPronunciationVoiceConfig {
-    /**
-     * text-to-speech provider (aws_polly is the default, if not specified)
-     */
-    provider?: 'aws_polly';
-    /**
-     * language code
-     */
-    language: LanguageCode;
-    /**
-     * voice name
-     */
-    voice: VoiceId;
-    /**
-     * voice engine (default: 'standard')
-     */
-    engine?: Engine;
-}
-export interface NarakeetPronunciationVoiceConfig {
-    /**
-     * text-to-speech provider
-     */
-    provider: 'narakeet';
-    /**
-     * language code
-     */
-    language: string;
-    /**
-     * voice name
-     */
-    voice: string;
+    voices: VoiceKey[];
 }
 
 interface SourcesConfig {
@@ -494,7 +454,7 @@ interface NounsConfig {
     /**
      * whether nouns have different declension depending on case
      */
-    declension: boolean;
+    declension?: Toggable<NounsDeclensionConfig>;
     /**
      * whether it is possible that users submit nouns entries
      */
@@ -507,6 +467,14 @@ interface NounsConfig {
      * whether the configured locale uses noun conventions in `nouns/nounConventions.suml`
      */
     conventions?: { enabled: boolean };
+}
+
+interface NounsDeclensionConfig {
+    /**
+     * whether to automatically detect used declension
+     * @default false
+     */
+    detect?: boolean;
 }
 
 interface NounTemplatesConfig {

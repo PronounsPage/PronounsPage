@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
-import type { Database } from '~/server/db.ts';
-import { sortClearedLinkedText } from '~/src/helpers.ts';
-import type { User } from '~/src/user.ts';
+import { PermissionAreas, sortClearedEntryKeys } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
+import type { Database } from '~~/server/db.ts';
 
 interface InclusiveRow {
     id: string;
@@ -26,22 +26,24 @@ export const getInclusiveEntries = defineCachedFunction(async (
     isGranted: IsGrantedFn,
     locale: string,
 ) => {
-    return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
+    return sortClearedEntryKeys(await db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
             LEFT JOIN users u ON i.author_id = u.id
             WHERE i.locale = ${locale}
-            AND i.approved >= ${isGranted('inclusive') ? 0 : 1}
+            AND i.approved >= ${isGranted(PermissionAreas.Inclusive) ? 0 : 1}
             AND i.deleted = 0
         `), 'insteadOf');
 }, {
     name: 'inclusive',
     getKey: (db, isGranted, locale) => locale,
-    shouldBypassCache: (db, isGranted) => isGranted('inclusive'),
+    shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Inclusive),
     maxAge: 24 * 60 * 60,
 });
 
 export const approveInclusiveEntry = async (db: Database, id: string, locale: string) => {
-    const { base_id } = await db.get(SQL`SELECT base_id FROM inclusive WHERE id=${id}`) as Pick<InclusiveRow, 'base_id'>;
+    const { base_id } = await db.get(SQL`
+        SELECT base_id FROM inclusive WHERE id=${id}
+    `) as Pick<InclusiveRow, 'base_id'>;
     if (base_id) {
         await db.get(SQL`
             UPDATE inclusive

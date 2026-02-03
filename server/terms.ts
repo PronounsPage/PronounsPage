@@ -1,15 +1,16 @@
 import SQL from 'sql-template-strings';
 
-import type { Database } from '~/server/db.ts';
-import { clearKey, sortClearedLinkedText } from '~/src/helpers.ts';
-import type { User } from '~/src/user.ts';
+import { clearKey, PermissionAreas, sortClearedEntryKeys } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
+import type { Database } from '~~/server/db.ts';
 
-interface TermRow {
+export interface TermRow {
     id: string;
     term: string;
     original: string | null;
     definition: string;
-    locale: string;
+    locale: LocaleCode;
     approved: boolean;
     base_id: string;
     author_id: string | null;
@@ -18,6 +19,13 @@ interface TermRow {
     category: string | null;
     images: string;
     key: string | null;
+}
+
+export interface TermRowBasics {
+    id: string;
+    key: string | null;
+    term: string;
+    original: string | null;
 }
 
 export type TermRowWithAuthor = TermRow & { author: User['username'] };
@@ -35,7 +43,7 @@ export const linkOtherVersions = async (
         LEFT JOIN users u ON t.author_id = u.id
         WHERE t.locale != ${locale}
         AND t.deleted = 0
-        AND t.approved >= ${isGranted('terms') ? 0 : 1}
+        AND t.approved >= ${isGranted(PermissionAreas.Terms) ? 0 : 1}
         AND t.key IN (`.append([...keys].join(',')).append(SQL`)
     `));
 
@@ -62,18 +70,39 @@ export const getTermsEntries = defineCachedFunction(async (
         db,
         isGranted,
         locale,
-        sortClearedLinkedText(await db.all<TermRowWithAuthor>(SQL`
+        sortClearedEntryKeys(await db.all<TermRowWithAuthor>(SQL`
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
                 WHERE i.locale = ${locale}
-                AND i.approved >= ${isGranted('terms') ? 0 : 1}
+                AND i.approved >= ${isGranted(PermissionAreas.Terms) ? 0 : 1}
                 AND i.deleted = 0
             `), 'term'),
     );
 }, {
     name: 'terms',
     getKey: (db, isGranted, locale) => locale,
-    shouldBypassCache: (db, isGranted) => isGranted('terms'),
+    shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Terms),
+    maxAge: 24 * 60 * 60,
+});
+
+export const getTermsEntriesBasics = defineCachedFunction(async (
+    db: Database,
+    locale: string,
+): Promise<TermRowBasics[]> => {
+    return sortClearedEntryKeys(
+        await db.all<TermRowBasics>(
+            SQL`
+            SELECT id, key, term, original FROM terms
+            WHERE locale = ${locale}
+            AND approved = 1
+            AND deleted = 0
+        `,
+        ),
+        'term',
+    );
+}, {
+    name: 'terms-basics',
+    getKey: (db, locale) => locale,
     maxAge: 24 * 60 * 60,
 });
 

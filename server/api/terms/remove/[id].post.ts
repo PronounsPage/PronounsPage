@@ -1,22 +1,18 @@
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '~/server/audit.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import { auditLog } from '~~/server/audit.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'terminology');
+    checkIsConfigEnabled(await loadConfig(locale), 'terminology');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('terms')) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Terms);
 
     const id = getRouterParam(event, 'id');
-    const db = useDatabase();
+    const db = useDatabase(event);
     await db.get(SQL`
         UPDATE terms
         SET deleted=1
@@ -25,5 +21,5 @@ export default defineEventHandler(async (event) => {
 
     await invalidateCacheKind('terms', locale);
 
-    await auditLog({ user }, 'terms/removed', { id });
+    await auditLog(event.context.auditDb, { user }, 'terms/removed', { id });
 });

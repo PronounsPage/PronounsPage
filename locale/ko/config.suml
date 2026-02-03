@@ -32,7 +32,7 @@ pronouns:
         examples: [':안드레아', ':S']
     emoji:
         description: '이모티콘 자체 대명사'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=이모티콘 자체 대명사}는 온라인 커뮤니케이션을 위한 것이며 발음해서는 안 됩니다.'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}이모티콘 자체 대명사{/link}는 온라인 커뮤니케이션을 위한 것이며 발음해서는 안 됩니다.'
         morphemes:
             pronoun: '#'
         examples: ['💫', '💙']
@@ -40,11 +40,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        KO:
-            language: 'ko-KR'
-            voice: 'Seoyeon'
-            engine: 'neural'
+    voices: ['ko']
 
 sources:
     enabled: true
@@ -59,7 +55,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -112,7 +107,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: true
     route: 'english'

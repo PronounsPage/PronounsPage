@@ -13,7 +13,7 @@ check:
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
-    image: node:22.14.0
+    image: node:22.16.0
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
@@ -31,35 +31,29 @@ check:
                 name=${1:-$current_section};
                 echo -e "\033[0;31m$name failed with exit code $exit_code\033[0m"; failures+=("$name");
             };
+        - >
+            if [ $INSTALL_BUILD_DEPENDENCIES ]; then
+                apt-get update -y
+                apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
+            fi
     script:
-        - start_section "Install Dependencies"
-        # temporarily replace FontAwesomePro dependency with its fake version as the CI can’t access it
-        # the name needs to be changed in both package.json and pnpm-lock.yaml
-        - 'sed -i "s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/gitlab.com\/Avris\/FakeFontAwesomePro.git/" package.json pnpm-lock.yaml'
-        # the referenced SHA needs to be additionally changed in pnpm-lock.yaml
-        - 'sed -i "s/git@gitlab.com+Avris\/FontAwesomePro\/f00db606f659dca78b143b7bcab5671b2cb459a8/gitlab.com\/Avris\/FakeFontAwesomePro\/0d322c775cbe9bf99da261700be30251291b51a8/" pnpm-lock.yaml'
-        - 'sed -i "s/resolution: {commit: f00db606f659dca78b143b7bcab5671b2cb459a8, repo: git@gitlab.com:Avris\/FontAwesomePro.git, type: git}/resolution: { tarball: https:\/\/gitlab.com\/api\/v4\/projects\/Avris%2FFakeFontAwesomePro\/repository\/archive.tar.gz?sha=0d322c775cbe9bf99da261700be30251291b51a8 }/" pnpm-lock.yaml'
+        - start_section "Install Dependencies & Setup Environment"
+        - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
+        - git config --global credential.helper store
         - corepack enable pnpm
-        - pnpm install || record_failure
-        - end_section
-
-        - start_section "Setup environment"
         - make install || record_failure
-        # revert the changes for the FontAwesomePro dependency only now because `make install` calls `pnpm install`
-        - git restore package.json pnpm-lock.yaml
         - end_section
 
         - start_section "Type checking"
-        - pnpm nuxi typecheck || record_failure
+        - pnpm nuxt typecheck || record_failure
         - end_section
 
         - start_section "Unit Tests"
-        - >
-            pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
+        - pnpm vitest --run --coverage --silent || record_failure
         - end_section
 
         - start_section "Check linting rules"
-        - pnpm lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
+        - pnpm lint || record_failure
         - end_section
 
         - start_section "Check for fixable problems"
@@ -70,11 +64,11 @@ check:
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
         - pnpm run-file server/migrate.ts || record_failure "Smoke test migrate"
-        - pnpm run-file server/calendarBot.js en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
-        - pnpm run-file server/cleanupAccounts.js || record_failure "Smoke test cleanupAccounts"
-        - pnpm run-file server/notify.js || record_failure "Smoke test notify"
-        - pnpm run-file server/stats.ts || record_failure "Smoke test stats"
-        - pnpm run-file server/subscriptions.js || record_failure "Smoke test subscriptions"
+        - pnpm run-file server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
+        - pnpm run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
+        - pnpm run-file server/notify.ts || record_failure "Smoke test notify"
+        - pnpm run-file server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
+        - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
         - end_section
 
         - >
@@ -100,10 +94,12 @@ build:
     tags: ['build']
     rules:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
-    image: node:22.14.0
+    image: node:22.16.0
     variables:
-        # calendar can be mounted to supply its containing build-time sources
-        GIT_CLEAN_FLAGS: '-fx -e calendar'
+        # those files are mounted in /etc/gitlab-runner/config.toml
+        # to supply their resources during build time
+        # don't clean them up
+        GIT_CLEAN_FLAGS: '-fx -e calendar -e .env -e moderation'
     script:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
         - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
@@ -118,16 +114,14 @@ build:
     artifacts:
         access: developer
         paths:
-            - '.nuxt/tsconfig.json'
             - '.output'
             - 'locale'
             - 'migrations'
             - 'public/fonts'
-            - 'public/logo/logo.svg'
-            - 'public/logo/logo-primary.svg'
+            - 'public/logo'
             - 'public/bg.png'
             - 'server'
-            - 'src'
+            - 'shared'
             - '.npmrc'
             - '.nvmrc'
             - 'LICENSE.md'
@@ -135,7 +129,7 @@ build:
             - 'package.json'
             - 'pnpm-lock.yaml'
             - 'run-wrapper.sh'
-            - 'tsconfig.json'
+            - 'sentry.scripts.config.ts'
         exclude:
             - 'locale/*/docs/*'
             - 'locale/*/img/*'
@@ -148,7 +142,7 @@ build:
         -
             job: 'build'
             artifacts: false
-    image: node:22.14.0
+    image: node:22.16.0
     before_script:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
         - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
@@ -209,7 +203,15 @@ deploy test/purple:
         ENVIRONMENT_INSTANCE: 'purple'
         ENVIRONMENT_DOMAIN: 'test-purple.pronouns.page'
 
-# include:
-#     - template: Security/Dependency-Scanning.gitlab-ci.yml
-#
-# Pending resolution of: https://gitlab.com/PronounsPage/PronounsPage/-/merge_requests/453#note_1911466136
+include:
+    - template: Jobs/Secret-Detection.gitlab-ci.yml
+    # - template: Jobs/Container-Scanning.gitlab-ci.yml --- TODO: Configure Images
+    - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+    - template: Jobs/SAST.gitlab-ci.yml
+    - template: Jobs/SAST-IaC.gitlab-ci.yml
+
+variables:
+    AST_ENABLE_MR_PIPELINES: true
+    DS_EXCLUDED_ANALYZERS: gemnasium-python
+    DS_MAX_DEPTH: 4
+    CS_QUIET: true

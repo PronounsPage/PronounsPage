@@ -3,62 +3,111 @@ import { useNuxtApp } from 'nuxt/app';
 
 import NounsNav from './NounsNav.vue';
 
+import { Noun, SourceLibrary } from '#shared/classes.ts';
+import type { Source } from '#shared/classes.ts';
+import { neutralGenderNameInjectionKey } from '#shared/injectionKeys.ts';
+import { availableGenders } from '#shared/nouns.ts';
 import useConfig from '~/composables/useConfig.ts';
-import { Noun, type Source, SourceLibrary } from '~/src/classes.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'osobatywy'),
+});
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
     title: translator.translate('nouns.personNouns.header'),
-    description: translator.translate('nouns.personNouns.info')[0],
+    description: translator.translateList('nouns.personNouns.info')[0],
 }, translator);
 
 const config = useConfig();
 
+provide(neutralGenderNameInjectionKey, translator.translate('nouns.personNouns.label'));
+
 const personNouns = [
     new Noun(config, {
         id: 'kandydat',
-        masc: 'kandydat',
-        fem: 'kandydatka',
-        neutr: 'osoba kandydująca',
-        mascPl: 'kandydaci',
-        femPl: 'kandydatki',
-        neutrPl: 'osoby kandydujące',
+        words: {
+            masc: {
+                singular: [{ spelling: 'kandydat' }],
+                plural: [{ spelling: 'kandydaci' }],
+            },
+            fem: {
+                singular: [{ spelling: 'kandydatka' }],
+                plural: [{ spelling: 'kandydatki' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'osoba kandydująca' }],
+                plural: [{ spelling: 'osoby kandydujące' }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'kucharz',
-        masc: 'kucharz',
-        fem: 'kucharka',
-        neutr: 'osoba gotująca|osoba kucharska',
-        mascPl: 'kucharze',
-        femPl: 'kucharki',
-        neutrPl: 'osoby gotujące|osoby kucharskie',
+        words: {
+            masc: {
+                singular: [{ spelling: 'kucharz' }],
+                plural: [{ spelling: 'kucharze' }],
+            },
+            fem: {
+                singular: [{ spelling: 'kucharka' }],
+                plural: [{ spelling: 'kucharki' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'osoba gotująca' }, { spelling: 'osoba kucharska' }],
+                plural: [{ spelling: 'osoby gotujące' }, { spelling: 'osoby kucharskie' }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'mężczyzna',
-        masc: 'mężczyzna',
-        fem: 'kobieta',
-        neutr: 'osoba|osoba niebinarna',
-        mascPl: 'mężczyźni',
-        femPl: 'kobiety',
-        neutrPl: 'osoby|osoby niebinarne',
+        words: {
+            masc: {
+                singular: [{ spelling: 'mężczyzna' }],
+                plural: [{ spelling: 'mężczyźni' }],
+            },
+            fem: {
+                singular: [{ spelling: 'kobieta' }],
+                plural: [{ spelling: 'kobiety' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'osoba' }, { spelling: 'osoba niebinarna' }],
+                plural: [{ spelling: 'osoby' }, { spelling: 'osoby niebinarne' }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'partner',
-        masc: 'partner',
-        fem: 'partnerka',
-        neutr: 'osoba partnerska',
-        mascPl: 'partnerzy',
-        femPl: 'partnerki',
-        neutrPl: 'osoby partnerskie',
+        words: {
+            masc: {
+                singular: [{ spelling: 'partner' }],
+                plural: [{ spelling: 'partnerzy' }],
+            },
+            fem: {
+                singular: [{ spelling: 'partnerka' }],
+                plural: [{ spelling: 'partnerki' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'osoba partnerska' }],
+                plural: [{ spelling: 'osoby partnerskie' }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'prezes',
-        masc: 'prezes',
-        fem: 'prezeska',
-        neutr: 'osoba prezesująca',
-        mascPl: 'prezesi',
-        femPl: 'prezeski',
-        neutrPl: 'osoby prezesujące',
+        words: {
+            masc: {
+                singular: [{ spelling: 'prezes' }],
+                plural: [{ spelling: 'prezesi' }],
+            },
+            fem: {
+                singular: [{ spelling: 'prezeska' }],
+                plural: [{ spelling: 'prezeski' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'osoba prezesująca' }],
+                plural: [{ spelling: 'osoby prezesujące' }],
+            },
+        },
     }),
 ];
 
@@ -83,7 +132,7 @@ onMounted(async () => {
 
         <div>
             <T>nouns.personNouns.info</T>
-            <CensusStat type="nouns" item="osobatywy" colour="info" />
+            <CensusStat :types="['nouns']" :items="['osobatywy']" colour="info" />
             <Share :title="$t('nouns.personNouns.header')" />
         </div>
 
@@ -97,65 +146,22 @@ onMounted(async () => {
                     <T>nouns.examples</T>
                 </h4>
             </summary>
-            <div class="border-top table-responsive">
-                <table class="table table-striped table-hover table-fixed-3">
-                    <thead>
-                        <tr>
-                            <th class="text-nowrap">
-                                <Icon v="mars" />
-                                <T>nouns.masculine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="venus" />
-                                <T>nouns.feminine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="neuter" />
-                                <T>nouns.personNouns.label</T>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="noun in personNouns" :key="noun.id">
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.masc">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.mascPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.fem">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.femPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.neutr">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.neutrPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="border-top table-responsive nouns-table">
+                <div class="container">
+                    <div class="row-header p-2 d-grid gap-2 border-top">
+                        <div v-for="gender of availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                            <NounsGenderLabel :gender />
+                        </div>
+                    </div>
+                    <div></div>
+                    <div
+                        v-for="noun of personNouns"
+                        :key="noun.id"
+                        class="row-content p-2 d-grid gap-2 border-top"
+                    >
+                        <NounsTableEntry :noun />
+                    </div>
+                </div>
             </div>
         </details>
 

@@ -1,22 +1,18 @@
-import { auditLog } from '~/server/audit.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { approveNounEntry } from '~/server/nouns.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import { auditLog } from '~~/server/audit.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { approveNounEntry } from '~~/server/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
+    checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('nouns')) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Nouns);
 
     const id = getRouterParam(event, 'id')!;
-    const db = useDatabase();
+    const db = useDatabase(event);
     await approveNounEntry(db, id, locale);
 
-    await auditLog({ user }, 'nouns/approved', { id });
+    await auditLog(event.context.auditDb, { user }, 'nouns/approved', { id });
 });

@@ -1,31 +1,31 @@
 import SQL from 'sql-template-strings';
 
-import { getLocale } from '~/server/data.ts';
-import type { UserRow } from '~/server/express/user.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
+import { getLocale } from '~~/server/data.ts';
+import type { UserRow } from '~~/server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const query = getQuery(event);
-    const checkLocale = query.localeFilter ? locale : '*';
-
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted('users', checkLocale) && !isGranted('community', checkLocale)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community], query.localeFilter ? locale : '*');
 
     const conditions = [];
 
     let sql = SQL`
-        SELECT u.id, u.username, u.email, u.roles, u.avatarSource, group_concat(p.locale) AS profiles
+        SELECT u.id, u.username, u.email, u.roles, u.avatarSource, u.personally, group_concat(p.locale) AS profiles
         FROM users u
         LEFT JOIN profiles p ON p.userId = u.id
     `;
 
     if (typeof query.filter === 'string') {
-        conditions.push(SQL`(lower(u.username) LIKE ${`%${query.filter.toLowerCase()}%`} OR lower(u.email) LIKE ${`%${query.filter.toLowerCase()}%`})`);
+        conditions.push(SQL`
+            (
+                lower(u.username) LIKE ${`%${query.filter.toLowerCase()}%`}
+                OR lower(u.email) LIKE ${`%${query.filter.toLowerCase()}%`}
+            )
+        `);
     }
     if (query.localeFilter) {
         conditions.push(SQL`p.locale=${locale}`);
@@ -49,15 +49,25 @@ export default defineEventHandler(async (event) => {
         OFFSET ${query.offset ? parseInt(query.offset as string) : 0}
     `);
 
-    const countSql = SQL`SELECT COUNT(*) AS c FROM (SELECT u.id FROM users u LEFT JOIN profiles p ON p.userId = u.id`.append(conditionsSql).append(' GROUP BY u.id)');
+    const countSql = SQL`
+        SELECT COUNT(*) AS c
+        FROM (
+            SELECT u.id
+            FROM users u
+            LEFT JOIN profiles p ON p.userId = u.id`
+        .append(conditionsSql)
+        .append(' GROUP BY u.id)');
 
-    const db = useDatabase();
+    const db = useDatabase(event);
     return {
         count: (await db.get<{ c: number }>(countSql))!.c,
-        data: (await db.all<Pick<UserRow, 'id' | 'username' | 'email' | 'roles' | 'avatarSource'> & { profiles: string }>(sql)).map((u) => {
+        data: (await db.all<Pick<
+            UserRow,
+            'id' | 'username' | 'email' | 'roles' | 'avatarSource' | 'personally'
+        > & { profiles: string }>(sql)).map((u) => {
             return {
                 ...u,
-                profiles: u.profiles ? u.profiles.split(',') : [],
+                profiles: u.profiles ? u.profiles.split(',') as LocaleCode[] : [],
             };
         }),
     };

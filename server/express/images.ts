@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 
-import { S3 } from '@aws-sdk/client-s3';
 import { loadImage, createCanvas } from 'canvas';
 import type { Canvas } from 'canvas';
 import { Router } from 'express';
@@ -10,12 +9,12 @@ import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
-import { awsConfig, awsParams } from '../aws.ts';
+import { s3, s3BucketParams } from '../cloudServices.ts';
 import { rootDir } from '../paths.ts';
 
-import { getLocale } from '~/server/data.ts';
+import { handleErrorAsync, PermissionAreas } from '#shared/helpers.ts';
+import { getLocale } from '~~/server/data.ts';
 
 const sizes = {
     big: [1200, false],
@@ -67,8 +66,6 @@ router.post('/images/upload', handleErrorAsync(async (req, res) => {
         return res.status(400);
     }
 
-    const s3 = new S3(awsConfig);
-
     const requestedSizes = req.query.sizes === undefined || req.query.sizes === 'all'
         ? null
         : (req.query.sizes as string).split(',');
@@ -103,14 +100,14 @@ router.post('/images/upload', handleErrorAsync(async (req, res) => {
                 Body: canvas.toBuffer('image/png'),
                 ContentType: 'image/png',
                 ACL: 'public-read',
-                ...awsParams,
+                ...s3BucketParams,
             });
         }
 
         ids.push(id);
     }
 
-    await auditLog(req, 'images/uploaded', { ids });
+    await auditLog(req.auditDb, req, 'images/uploaded', { ids });
 
     return res.json(ids);
 }));
@@ -132,7 +129,7 @@ router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/downloads', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users') && !req.isGranted('community')) {
+    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

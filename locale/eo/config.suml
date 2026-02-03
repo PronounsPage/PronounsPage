@@ -40,11 +40,11 @@ pronouns:
                 header: 'Uzo de nomoj aŭ inicialoj anstataŭ pronomoj'
                 normative: true
                 examples:
-                    - ['Mi parolis kun ŝi hieraŭ', 'Mi parolis kun {/:Skajo=Skajo} hieraŭ']
-                    - ['Ŝi estas belega', '{/:Sofjo=Sofjo} estas belega']
+                    - ['Mi parolis kun ŝi hieraŭ', 'Mi parolis kun {#link to=|/:Skajo|}Skajo{/link} hieraŭ']
+                    - ['Ŝi estas belega', '{#link to=|/:Sofjo|}Sofjo{/link} estas belega']
                     -
                         - 'Ŝia prelego pri Esperanto estis tre interesa.'
-                        - 'Prelego pri Esperanto de {/:J=J} estis tre interesa'
+                        - 'Prelego pri Esperanto de {#link to=|/:J|}J{/link} estis tre interesa'
             -
                 header: 'Pasiva voĉo'
                 normative: true
@@ -74,7 +74,7 @@ pronouns:
                     - ['Jes, mi aĉetis ĝin por ŝi, mi donos ĝin al ŝi morgaŭ.', 'Jes, mi aĉetis ĝin, mi donos ĝin morgaŭ.']
     emoji:
         description: 'Emoĝipronomoj'
-        history: 'Emoĝipronomoj (angle {https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself pronouns}) estas por interreta komunikado kaj ne estas elparoleblaj.'
+        history: 'Emoĝipronomoj (angle {#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojiself pronouns{/link}) estas por interreta komunikado kaj ne estas elparoleblaj.'
         morphemes:
             pronoun_n: '#'
             pronoun_a: '#n'
@@ -84,20 +84,12 @@ pronouns:
             possessive_pl_a: '#ajn'
         examples: ['💫', '💙', '✳️']
     mirror:
-        route: 'spegul-pronomoj'
-        name: 'Spegul-pronomoj'
-        description: >
-            Havanto de spegul-pronomoj volas, ke oni uzu siajn pronomoj parolante pri ri.
-        example:
-            - 'Persono A uzas spegul-pronomojn.'
-            - 'Persono B uzas «{/ŝi=ŝi}», do kiam ŝi parolas pri la persono A, ankaŭ ŝi uzas «ŝi».'
-            - 'Persono C uzas «{/ŝli=ŝli}» interŝanĝeble kun «{/ri=ri}», do kiam ri parolas pri la persono A, ri uzas aŭ «{ŝli}» aŭ «{ri}».'
+        routes: ['spegul-pronomoj']
     others: 'Other pronouns'
     shortMorphemes: 1
 
 pronunciation:
     enabled: false
-    voices: {}
 
 sources:
     enabled: true
@@ -114,7 +106,6 @@ nouns:
     plurals: false
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: true
@@ -167,7 +158,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: true
     route: 'english'
@@ -185,6 +175,7 @@ links:
     links:
         -
             icon: 'globe-europe'
+            lang: ['en']
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– inspiro por ĉi tiu retejo.'
@@ -195,16 +186,24 @@ links:
             headline: 'Gender reform in Esperanto'
         -
             icon: 'globe-europe'
-            lang: ['eo']
             url: 'https://tersiso.net/'
             headline: 'Terminaro pri Seksa Identeco kaj Seksa Orientiĝo'
             extra: '(atentu: la paĝo preferas uzi la radikon «seks» celante ankaŭ genron)'
         -
             icon: 'globe-europe'
-            lang: ['eo']
             url: 'https://eo.wikipedia.org/wiki/Seksne%C5%ADtrala_homa_triapersona_pronomo'
             headline: 'Seksneŭtrala homa triapersona pronomo'
             extra: '(kiel supre)'
+        -
+            icon: 'play-circle'
+            url: 'https://www.youtube.com/watch?v=TCgmsZm7jRc'
+            headline: 'Esperanta GLAT-a retejo: Pronomejo.net'
+            extra: ' – Amadeo Sendiulo'
+        -
+            icon: 'play-circle'
+            url: 'https://www.youtube.com/@mibabilaspripluramemo-r9o'
+            headline: 'mibabilaspripluramemo'
+            extra: 'YouTube-kanalo pri pluramemo'
 
     academic: {}
     mediaGuests: []

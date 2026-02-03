@@ -19,6 +19,47 @@ pronouns:
         - 'plural_direct_object_pronoun'
         - 'inflection'
         - 'inflection_c'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Pronombre'
+                -
+                    name: 'Pr. de objeto directo'
+                -
+                    name: 'Artículo determinado'
+                -
+                    name: 'Artículo indeterminado'
+                -
+                    name: 'Flexión'
+            sections:
+                -
+                    header:
+                        name: 'Singular'
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun'
+                                - 'direct_object_pronoun'
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            cells:
+                                - 'plural_pronoun'
+                                - 'plural_direct_object_pronoun'
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
     route: 'pronombres'
     any: 'cualquiera'
     plurals: false
@@ -68,14 +109,7 @@ pronouns:
                     - ['Si, le compré un regalo a ella', 'Si, lo le compré un regalo']
     emoji: false
     mirror:
-        route: 'espejo'
-        name: 'Pronombres Espejo'
-        description: >
-            Una persona que use pronombres espejo quiere que se le trate con los pronombres de la persona con quien está hablando.
-        example:
-            - 'La Persona A usa pronombres espejo.'
-            - 'La Persona B usa {/ella=ella/la}, así que cuando ella hable sobre la Persona A, ella usará “ella/la”.'
-            - 'La Persona C usa {/elli=elli/li} junto con {/ellæ=ellæ/læ} indistintamente, así que cuando elli hable sobre la Persona A, ellæ usará elli/li o ellæ/læ.'
+        routes: ['espejo']
     others: 'Otros pronombres'
     sentence:
         subdomains: ['mis', 'nuestros']
@@ -87,15 +121,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        ES:
-            language: 'es-ES'
-            voice: 'Lucia'
-            engine: 'standard'
-        MX:
-            language: 'es-MX'
-            voice: 'Mia'
-            engine: 'standard'
+    voices: ['es', 'mx']
 
 sources:
     enabled: true
@@ -110,7 +136,6 @@ nouns:
     plurals: false
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -179,7 +204,7 @@ links:
             icon: 'comment-alt-edit'
             url: 'https://www.aacademica.org/1.congreso.internacional.de.ciencias.humanas/1500'
             headline: 'Fenómenos de convergencia y divergencia en el uso del lenguaje no binario'
-            extra: ' – Descripción lingüística del uso de formas no binarias, en especial {/elle=elle/le}'
+            extra: ' – Descripción lingüística del uso de formas no binarias, en especial {#link to=|/elle|}elle/le{/link}'
         -
             icon: 'comment-alt-edit'
             url: 'https://accedacris.ulpgc.es/handle/10553/73757'
@@ -212,16 +237,16 @@ links:
                     extra: 'Kraków.'
                     quote: >
                         Es conveniente indicar también que elle no es la única propuesta.
-                        En la página <em>pronouns.page</em>, creada por un colectivo multinacional de personas LGBT
+                        En la página {#italics}pronouns.page{/italics}, creada por un colectivo multinacional de personas LGBT
                         con el fin de promover el lenguaje no binario, en cuanto a la lengua española,
-                        salvo el pronombre <em>elle</em> se proponen también otros neopronombres, como:
-                        <em>ellu, elli, elloa, il, ól, xelle</em> \[CLN, 2021].
+                        salvo el pronombre {#italics}elle{/italics} se proponen también otros neopronombres, como:
+                        {#italics}ellu, elli, elloa, il, ól, xelle{/italics} [CLN, 2021].
                         Con todo, el conocimiento de estas formas no es tan difundido.
                 -
                     icon: 'comment-alt-edit'
                     url: '/docs/es/Michał Koźmiński – Los neutrativos en estadística.pdf'
                     headline: 'Koźmiński, M. (2022) Los neutrativos en estadística: ¿cómo se habla de las personas no binarias?'
-                    extra: 'Kraków. {https://www.umcs.pl/pl/nowy-numer,20408.htm=Reflections. Students'' Scientific Papers UMCS}'
+                    extra: 'Kraków. {#link to=|https://www.umcs.pl/pl/nowy-numer,20408.htm|}Reflections. Students'' Scientific Papers UMCS{/link}'
                     quote: >
                         El estudio presentado revela dos conclusiones principales. La primera, quizás un tanto
                         sorprendente, es la prevalencia del nuevo paradigma morfológico con x, cuyo uso supera la
@@ -237,7 +262,7 @@ links:
         -
             icon: 'play-circle'
             url: 'https://open.spotify.com/episode/286zTXBHA0ChWNaWSwgFa0'
-            headline: 'El lenguaje inclusivo de lxs polacxs – Ausir y Dante en un podcast <strong>Proyecto Polonia</strong>'
+            headline: 'El lenguaje inclusivo de lxs polacxs – Ausir y Dante en un podcast {#bold}Proyecto Polonia{/bold}'
     mediaMentions: []
     recommended: []
     blog: true

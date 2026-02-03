@@ -1,11 +1,11 @@
 import type { H3Event } from 'h3';
 
-import type { PronounExamplesData } from '~/locale/data.ts';
-import { getLocale, loadPronounExamples } from '~/server/data.ts';
-import { PronounExample } from '~/src/classes.ts';
-import type { Pronoun } from '~/src/classes.ts';
-import { buildList } from '~/src/helpers.ts';
-import { Example } from '~/src/language/examples.ts';
+import { PronounExample } from '#shared/classes.ts';
+import type { Pronoun } from '#shared/classes.ts';
+import { buildList } from '#shared/helpers.ts';
+import { Example } from '#shared/language/examples.ts';
+import type { PronounExamplesData } from '~~/locale/data.ts';
+import { getLocale, loadPronounExamples } from '~~/server/data.ts';
 
 export interface PublicPronoun extends Omit<Pronoun, 'config' | 'hidden' | 'name'> {
     examples: string[];
@@ -41,11 +41,13 @@ export const addExamples = (pronoun: Pronoun, examples: PronounExamplesData[]): 
     });
 };
 
+type IntermediatePronoun = Partial<Omit<Pronoun, 'name'>> & { examples?: string[]; name: string };
+
 export const makePublicPronoun = (pronoun: Pronoun, examples: PronounExamplesData[]): PublicPronoun => {
-    const publicPronoun: any = pronoun.clone();
+    const publicPronoun = pronoun.clone() as unknown as IntermediatePronoun;
     publicPronoun.examples = addExamples(pronoun, examples);
     publicPronoun.name = pronoun.name();
     delete publicPronoun.config;
     delete publicPronoun.hidden;
-    return publicPronoun;
+    return publicPronoun as PublicPronoun;
 };

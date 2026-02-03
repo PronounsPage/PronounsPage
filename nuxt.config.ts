@@ -4,48 +4,25 @@ import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
-import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
-import type { RouteMeta } from 'vue-router';
 
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
+import adsInternal from './moderation/adsInternal.js';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-import type { Pronoun } from '~/src/classes.ts';
-import type { NounConvention } from '~/src/nouns.ts';
-
 const exec = promisify(childProcess.exec);
 const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
-
-interface TranslatedRoute {
-    paths: string[];
-    meta?: RouteMeta;
-}
-
-declare module 'nuxt/app' {
-    interface PageMeta {
-        translatedPaths?: (config: Config) => string[] | Record<string, TranslatedRoute>;
-    }
-}
-
-declare module 'vue-router' {
-    interface RouteMeta {
-        headerCategory?: string;
-        pronoun?: Pronoun;
-        nounConvention?: WithKey<NounConvention>;
-    }
-}
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
 
 const locale = config.locale;
-const title = translations.title;
-const description = translations.description;
+const title = translations.title as string;
+const description = translations.description as string;
 const colour = '#C71585';
 
 const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
@@ -60,14 +37,17 @@ if (process.platform === 'win32') {
     __dirname = __dirname.slice(1);
 }
 
+const compilerOptions = {
+    allowImportingTsExtensions: true,
+    noUncheckedIndexedAccess: false,
+};
+
 const esBuildOptions = {
     supported: {
         'top-level-await': true,
     },
 };
 
-const hostname = process.env.HOST ?? '0.0.0.0';
-const port = parseInt(process.env.PORT ?? '3000');
 export default defineNuxtConfig({
     modules: [
         '@pinia/nuxt',
@@ -76,6 +56,7 @@ export default defineNuxtConfig({
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
         '@nuxt/eslint',
+        '@sentry/nuxt/module',
     ],
     devtools: {
         enabled: true,
@@ -111,25 +92,28 @@ export default defineNuxtConfig({
             sentry: {
                 dsn: '',
             },
+            adsInternal,
         },
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
-    sourcemap: true,
-    devServer: {
-        host: hostname, // listen on any host name
-        port,
-    },
-    features: {
-        inlineStyles: false,
+    sourcemap: {
+        client: 'hidden',
     },
     compatibilityDate: '2024-07-06',
     nitro: {
+        typescript: {
+            tsConfig: {
+                compilerOptions,
+                include: ['../sentry.server.config.ts'],
+            },
+        },
         rollupConfig: {
             external: [
                 'canvas',
                 'sharp',
             ],
+            plugins: [yamlPlugin()],
         },
         esbuild: {
             options: esBuildOptions,
@@ -151,7 +135,7 @@ export default defineNuxtConfig({
     serverHandlers: [
         {
             route: '/api/**',
-            handler: '~/server/index.ts',
+            handler: '~~/server/index.ts',
         },
     ],
     vite: {
@@ -159,18 +143,12 @@ export default defineNuxtConfig({
             sumlPlugin(),
             tsvPlugin(),
             yamlPlugin(),
-            sentryVitePlugin({
-                disable: !process.env.SENTRY_AUTH_TOKEN,
-                telemetry: false,
-                org: process.env.SENTRY_ORG,
-                project: process.env.SENTRY_PROJECT,
-                authToken: process.env.SENTRY_AUTH_TOKEN,
-            }),
         ],
         css: {
             preprocessorOptions: {
                 scss: {
-                    api: 'legacy',
+                    silenceDeprecations: ['import'],
+                    quietDeps: true,
                 },
             },
         },
@@ -224,10 +202,28 @@ export default defineNuxtConfig({
         typeCheck: !process.env.RUN_SNAPSHOT_TESTS &&
             (process.env.APP_ENV || process.env.NODE_ENV) !== 'production',
         tsConfig: {
+            compilerOptions,
+            include: ['../locale/**/*.vue', '../test/**/*'],
+        },
+        nodeTsConfig: {
             compilerOptions: {
-                baseUrl: './',
-                allowImportingTsExtensions: true,
+                ...compilerOptions,
+                paths: {
+                    '~~/*': ['../*'],
+                },
             },
+            include: [
+                '../eslint.config.ts',
+                '../sentry.scripts.config.ts',
+                '../vitest.config.ts',
+                '../shared/types/*.d.ts',
+                '../helpers/**/*',
+            ],
+        },
+        sharedTsConfig: {
+            compilerOptions,
+            include: ['../locale/**/*'],
+            exclude: ['../locale/**/*.vue'],
         },
     },
     postcss: {
@@ -244,31 +240,20 @@ export default defineNuxtConfig({
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
                         name: `nouns-${code}-${subroute}`,
-                        file: await resolvePath(`~/locale/${code}/nouns/${subroute}.vue`),
+                        file: await resolvePath(`~~/locale/${code}/nouns/${subroute}.vue`),
                     });
                 }
             }
         },
         async 'nitro:config'(nitroConfig) {
-            nitroConfig.virtual ??= {};
-            // workaround to have a dynamic import with variables which currently does not work in Rollup
-            // https://github.com/rollup/rollup/issues/2097
-            nitroConfig.virtual['#virtual/calendar/events.ts'] = () => {
-                const imports = localeDescriptions.map((locale) => {
-                    return `${locale.code}: async () =>
-                            (await import('~/locale/${locale.code}/calendar/events.ts')).default`;
-                });
-                return `export default {${imports.join(', ')}};`;
-            };
-
             nitroConfig.publicAssets ??= [];
             nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
                 baseURL: `/docs/${code}`,
-                dir: await resolvePath(`~/locale/${code}/docs`),
+                dir: await resolvePath(`~~/locale/${code}/docs`),
                 maxAge: 0,
             }, {
                 baseURL: `/img/${code}`,
-                dir: await resolvePath(`~/locale/${code}/img`),
+                dir: await resolvePath(`~~/locale/${code}/img`),
                 maxAge: 0,
             }]))).flat());
         },
@@ -325,6 +310,15 @@ export default defineNuxtConfig({
                     handler: 'NetworkFirst',
                 },
             ],
+        },
+    },
+    sentry: {
+        telemetry: false,
+        org: process.env.SENTRY_ORG,
+        project: process.env.SENTRY_PROJECT,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        unstable_sentryBundlerPluginOptions: {
+            applicationKey: 'pronounspageapp',
         },
     },
 });

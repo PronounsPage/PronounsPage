@@ -10,7 +10,7 @@ home:
     about:
         - >
             Todos, todas i todes tenemos pronombres. Son los biervos ke uzamos en lugar del nombre para azer referensia a alguno a kien ya mensionimos.
-            La majorita de las personas uza {/el=“el”} i {/eya=“eya”}, ansi ke asumimos otomatikamente kualo uzar kon baza en sus apariensya.
+            La majorita de las personas uza {#link to=|/el|}“el”{/link} i {#link to=|/eya|}“eya”{/link}, ansi ke asumimos otomatikamente kualo uzar kon baza en sus apariensya.
             Ma en realidad no es tan simple…
         - >
             El djenero es komplikado. Algunas personas no “se ven” komo sus djenero.
@@ -23,7 +23,7 @@ home:
             Por ke emporta? Por simple bondad umana.
             No yamarias “Rashel” a Miriam solo porke a ti te plaze mas akel nombre
             o porke “tiene mas kara de Rashel para ti”.
-            O inkluzo si eya <em>si</em> se yama “Rashel” en el nufus
+            O inkluzo si eya {#italics}si{/italics} se yama “Rashel” en el nufus
             ama aborese akel nombre i prefera uzar “Miriam”.
             Es egzaktamente lo mismo kon los pronombres –
             si no keres ser kaba kon alguno, avla de akeya persona korektamente.
@@ -38,22 +38,22 @@ home:
         button: 'Amostrar el jenerador'
         header2: 'Jenerar un atadijo'
         base: 'Kon baza en'
-        alt: 'Tambien puedes introduzir formas interkambiavles por separado en kada kampo, por enshemplo <code>el&eya</code> = „el” o eya”.'
-        pronunciation: 'Tambien puedes espesifikar la pronunsiasion de una entrada uzando el AFI, por enshemplo <code>eyx|ˈe.ʝe</code> = „eyx”, se pronunsia /ˈe.ʝe/.'
+        alt: 'Tambien puedes introduzir formas interkambiavles por separado en kada kampo, por enshemplo {#code}el&eya{/code} = „el” o eya”.'
+        pronunciation: 'Tambien puedes espesifikar la pronunsiasion de una entrada uzando el AFI, por enshemplo {#code}eyx|ˈe.ʝe{/code} = „eyx”, se pronunsia /ˈe.ʝe/.'
     whatisit: 'Por ke emportan los pronombres?'
 
     mission:
         header: 'Muestra misyon'
         summary: 'Peleamos por la libertad, el respekto i la inkluzividad en la lingua.'
         freedom: >
-            <strong>Libertad</strong>
-            – para ke todes puedan uzar <em>para si mismes</em>
+            {#bold}Libertad{/bold}
+            – para ke todes puedan uzar {#italics}para si mismes{/italics}
             los pronombres ke sientan ke mijor les deskriven
         respect: >
-            <strong>Respekto</strong>
-            – para ke los pronombres de <em>otras personas</em> sean respektados
+            {#bold}Respekto{/bold}
+            – para ke los pronombres de {#italics}otras personas{/italics} sean respektados
         inclusivity: >
-            <strong>Inkluzividad</strong>
+            {#bold}Inkluzividad{/bold}
             – para ke kuando mensionamos a una persona ke no konosemos o a un grupo de djente
             no presupozamos su djenero i no les ekskluyamos por ninguna razon
 
@@ -73,10 +73,12 @@ pronouns:
     any:
         header: 'Kualkier pronombre'
         short: 'kualkier'
+        group:
+            short: 'kualkier {$group}'
         description: >
             Aunke para muncha djente sea muy emportante ke se uzen pronombres espesifikos para avlar de eyes,
             a otres no les molesta ke les llamen de kualkier manera - mientres ke en el konteksto sea klaro a ken se esta avlando.
-        options: 'Mira las opsiones [share]{/pronombres=aki}.'
+        options: 'Mira las opsiones {#icon name=share/}{#link to=|/pronombres|}aki{/link}.'
     others: 'Otras formas'
     othersRaw: 'Otras'
     or: 'o'
@@ -194,40 +196,40 @@ faq:
     headerLong: 'Demandas frekuentes'
     questions:
         nonbinary:
-            question: 'Ke es ser <em>no binarie</em>?'
+            question: 'Ke es ser {#italics}no binarie{/italics}?'
             answer:
                 - >
                     El djenero es muncho mas komplikado ke una simple distinksyon entre maskulino i feminino.
                     Inkluzo desde un punto de vista puramente biolojiko distingimos sekso kromosomiko,
                     sekso djenetiko, sekso ormonal, sekso fenotipiko…
                     No son nesesariamente kongruentes uno kon otruno, no tienen ke ser binarios.
-                    {https://codigopublico.com/rompiendo-codigos/el-genero-no-es-binario/=(mas enformasion aki)}.
+                    {#link to=|https://codigopublico.com/rompiendo-codigos/el-genero-no-es-binario/|}(mas enformasion aki){/link}.
                     I kuando ayegamos al aspekto kultural, el “djenero” es una konstruksion sosyala.
                     Dependiendo del lugar i el momento “una mujer” o “un ombre” puede sinyifikar tener
                     derechos, obligaciones, reglas a segir, ets. radikalmente diferentes. En Europa en el pasado los ombres vestian takos altos i fustas,
                     munchos puevlos originarios de Norteamerika tienen rekonosido un treser djenero por syekolos, komo
-                    {https://es.wikipedia.org/wiki/Dos_esp%C3%ADritus=dos espiritus}, {https://es.wikipedia.org/wiki/Muxe=mushe}, ets. ets.
+                    {#link to=|https://es.wikipedia.org/wiki/Dos_esp%C3%ADritus|}dos espiritus{/link}, {#link to=|https://es.wikipedia.org/wiki/Muxe|}mushe{/link}, ets. ets.
                 - >
                     “No binarie” es un termo ke deskrive la identidad de personas ke
                     no se meten en la distinsyon binaria de ombre/mujer.
                     Inkluye personas
-                    {https://gsrdi.fandom.com/es/wiki/Ag%C3%A9nero=adjenero},
-                    {https://es.wikipedia.org/wiki/G%C3%A9nero_fluido=djenero fluido},
-                    {https://gender.wikia.org/wiki/Demigirl=demichicas},
-                    {https://gender.wikia.org/wiki/Demiboy=demichicos},
-                    i {https://es.wikipedia.org/wiki/G%C3%A9nero_no_binario=munches, munches mas}.
+                    {#link to=|https://gsrdi.fandom.com/es/wiki/Ag%C3%A9nero|}adjenero{/link},
+                    {#link to=|https://es.wikipedia.org/wiki/G%C3%A9nero_fluido|}djenero fluido{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demichicas{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demichicos{/link},
+                    i {#link to=|https://es.wikipedia.org/wiki/G%C3%A9nero_no_binario|}munches, munches mas{/link}.
                 - >
                     No binario no es nesesariamente algo “intermedio” entre maskulino i feminino. Mas bien esta “mas aya”.
                     Las personas no binarias no tienen ke ser androdjinas, o uzar avla neutrala, ets.
                     Kale ke liberarse de los roles de djenero, no de krear muevos.
         why-respect:
-            question: 'Por ke deveria respektar los pronombres <em>raros</em> de otruna persona?'
+            question: 'Por ke deveria respektar los pronombres {#italics}raros{/italics} de otruna persona?'
             answer:
                 - >
                     Porke referirse a las personas en la manera ke lo preferan es la baza de las relasiones sosyalas.
                     No yamarias “Rashel” a Miriam, no le avlarias “de tu” a tu patronx, ets.
-                    I hay personas ke no keren ser yamadas “{/el=el}” o “{/eya=eya}”.
-                    Si no puedes akseptarlo, eso solo avla mal <em>de ti</em>.
+                    I hay personas ke no keren ser yamadas “{#link to=|/el|}el{/link}” o “{#link to=|/eya|}eya{/link}”.
+                    Si no puedes akseptarlo, eso solo avla mal {#italics}de ti{/italics}.
         solo-pronombres:
             question: 'Ansina basta kon dezirle “eya” a mi amigo?'
             answer:
@@ -237,7 +239,7 @@ faq:
                     Respektar la identidad de djenero de una persona sinyifika respektarla no solo en sus pronombres, sino
                     en todo lo relasionado a la avla al referirnos a eye.
                 - >
-                    Ansi, dizimos ke <em>eye</em> es muestre amige, ke puede ser profesore, eleve, ets., i le keremos muncho.
+                    Ansi, dizimos ke {#italics}eye{/italics} es muestre amige, ke puede ser profesore, eleve, ets., i le keremos muncho.
         how-to-know:
             question: 'Komo se komo referirme a alguno?'
             answer:
@@ -251,14 +253,14 @@ faq:
                     En su lugar, puedes demandar “kualos son tus pronombres?” o “Komo me deveria referir a ti?”)
                 - >
                     Tambien es emportante normalizar el dezir tus pronombres kuando te presentas kon alguno.
-                    “Shalom, so David, {/el=el/lo}”. No es zor – ma sinyifika muncho para las personas trans i no binarias!
-                    Es inkluzo mas kolay en el internet: Solo mete tus pronombres (o un atadijo a enshemplos de muestro sitio internetiko) en tu <em>biografia</em>.
+                    “Shalom, so David, {#link to=|/el|}el/lo{/link}”. No es zor – ma sinyifika muncho para las personas trans i no binarias!
+                    Es inkluzo mas kolay en el internet: Solo mete tus pronombres (o un atadijo a enshemplos de muestro sitio internetiko) en tu {#italics}biografia{/italics}.
                 - >
                     Tambien kale ke tener en mente ke munchas personas uzan un nombre i pronombres distintos en diferentes kontekstos.
                     Puede ke ainda no aygan salido del almario kon algunes kolegos de lavoro, ama se sientan komodes biviendo sus vedra kon amiges.
                     Se konsente. Puedes, por enshemplo, demandar “ke pronombres deveria uzar en frente de tu patronx?”, ets.
                 - >
-                    Algunas personas ofren varios pronombres, komo “{/el&eya=el o eya}” o “{/eye&el=eye o el}”.
+                    Algunas personas ofren varios pronombres, komo “{#link to=|/el&eya|}el o eya{/link}” o “{#link to=|/eye&el|}eye o el{/link}”.
                     Eso sinyifika ke les plazen todas esas formas. Normalmente, la prima opsion es la ke preferan.
         who-uses-it:
             question: 'I si se uza?'
@@ -274,22 +276,22 @@ faq:
                     Es una feramenta ke uzamos para komunikarnos.
                     Kuando trokamos komo sosiedad, i troka el mundo a muestro al dorredor,
                     adjustamos la avla ke uzamos para pueder deskrivirlo mijor.
-                    Mozotres semos les utilizadores, ansi ke <em>mozotres semos la otoridad</em> ke dize komo se uza.
+                    Mozotres semos les utilizadores, ansi ke {#italics}mozotres semos la otoridad{/italics} ke dize komo se uza.
                 - >
                     Los diksionaryos se toman sus tiempo para rejistrar esas formas,
                     lo kual no aze el trokamiento ilejitimo de ninguna manera.
                     Eventualmente esas formas, de ser uzadas kon muncha frekuensia, son inkluidas en los diksionaryos.
-                    El diksionaryo amerikano {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, por enshemplo,
-                    aksepta el uzo del {/they=“they” singolar} komo un pronombre no binario del inglez.
+                    El diksionaryo amerikano {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, por enshemplo,
+                    aksepta el uzo del {#link to=|https://en.pronouns.page/they|}“they” singolar{/link} komo un pronombre no binario del inglez.
                 - >
-                    Tambien puedes meldar  {https://scholar.google.com/scholar?hl=en&q=pronombres+no+binarios=lavoros akademikos}
+                    Tambien puedes meldar  {#link to=|https://scholar.google.com/scholar?hl=en&q=pronombres+no+binarios|}lavoros akademikos{/link}
                     sovre los pronombres no binarios.
         bio:
             question: 'Por ke deveria incluir mis pronombres en mis redes sosyalas?'
             answer:
                 - >
-                    Si sos sisdjenero (= no sos trans) i uzas „{/el=el}” o „{/eya=eya}” de akodro kon tu djenero,
-                    puedes pensar ke tus pronombres son <em>obvios</em>.
+                    Si sos sisdjenero (= no sos trans) i uzas „{#link to=|/el|}el{/link}” o „{#link to=|/eya|}eya{/link}” de akodro kon tu djenero,
+                    puedes pensar ke tus pronombres son {#italics}obvios{/italics}.
                     I si, kisas lo sean – siempre i kuando menciones tu nombre en tu profil (y este sea tradisionalmente maskulino o feminino)
                     o si tu foto de profil es una foto de ti.
                     Munchas personas no komplen kon esas karakteristikas – ansi ke no siempre es kolay endevinar kon ke pronombre preferan ser yamades.
@@ -304,7 +306,7 @@ faq:
                     Nos ekspone.
                     Ama si las personas sis azen lo mismo, azen el mundo mijor para mozos.
                     Mos aze sentir mas komodes, segures, i bienvenides
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(mas razones (en inglez) aki).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(mas razones (en inglez) aki).{/link}
         change:
             question: 'Puedo trokar mis pronombres?'
             answer:
@@ -313,7 +315,7 @@ faq:
                     Ansi ke por ke seria ajeno ke ese alguno deskuvriera una parte de su identidad,
                     o ke le deshara de plazer su nombre, deskuvriera una etiketa ke es buena para eye, ets.?
         get-used-to:
-            question: 'Es estranyo ke no me akostumbre a <em>mis</em> muevos pronombres?'
+            question: 'Es estranyo ke no me akostumbre a {#italics}mis{/italics} muevos pronombres?'
             answer:
                 - >
                     Para nada! Dospues de munchos anyos de uzar los pronombres ke mijor se adaptan al djenero asignado al nacer
@@ -327,7 +329,7 @@ faq:
             answer:
                 - >
                     Porke dezirlo ansi sugjera ke los pronombres son un kapricho.
-                    Si alguno simplemente “prefera” ke le digan “eya”, no se sentira mal <em>realmente</em> si la yamo “el”, no?
+                    Si alguno simplemente “prefera” ke le digan “eya”, no se sentira mal {#italics}realmente{/italics} si la yamo “el”, no?
                     Parese chico, dospues de todo, ansi ke sera mas kolay para mi!
                 - >
                     No! Son muestros pronombres. No muestros “pronombres preferidos”. Son muestros nombres, no muestros “nombres preferidos”.
@@ -337,7 +339,7 @@ faq:
             answer:
                 - >
                     Porke djenero ≠ pronombres. Los pronombres son solo gramer.
-                    Las personas no binarias pueden uzar pronombres binarios, algunas lezbianas uzan {/el=el/lo} por razones kulturalas, ets.
+                    Las personas no binarias pueden uzar pronombres binarios, algunas lezbianas uzan {#link to=|/el|}el/lo{/link} por razones kulturalas, ets.
                 - >
                     Simplemente di “pronombres”.
 
@@ -354,10 +356,6 @@ links:
     social: 'Redes sosyalas'
 
     languageVersions: 'Versiones en otras linguas'
-
-people: ~
-
-english: ~
 
 contact:
     header: 'Kontakto'
@@ -388,24 +386,20 @@ user:
         help: 'Para konektarte o krear un kuento puedes uzar los botones de redes sosyalas o eskrivir tu adreso de posta elektronika en el kampo abasho i estonses konfirmar el kodiche ke vas resibir en tu posta.'
         placeholder: 'Posta elektronika (o nombre de utilizadore, si ya estas rejistrade)'
         action: 'Konektarte / rejistrarte'
-        emailSent: 'Te tenemos embiado una posta elektronika <strong>%email%</strong> kon un kodiche de 6 dijitos. Introduzelo aki. El kodiche es de un solo uzo i es balido por 15 minutos.'
+        emailSent: 'Te tenemos embiado una posta elektronika {#bold}{$email}{/bold} kon un kodiche de 6 dijitos. Introduzelo aki. El kodiche es de un solo uzo i es balido por 15 minutos.'
         userNotFound: 'Utilizadore no topade.'
         email:
-            subject: 'Tu kodiche de koneksion kon tu kuento es %code%'
+            subject: 'Tu kodiche de koneksion kon tu kuento es {$code}'
             content: |
-                Para konfirmar tu adreso de posta elektronika, introduze este kodiche en el sitio internetiko: %code%.
+                Para konfirmar tu adreso de posta elektronika, introduze este kodiche en el sitio internetiko: {$code}.
 
                 Si no demandates este kodiche, simplemente inyora este mesaje.
         why: >
-            Rejistrarte te permete kontentarte tus kartas ({/@example=komo esta}).
-        passwordless: 'Este sitio internetiko no guadra los kodes. {https://avris.it/blog/passwords-are-passé=Mas enformasion.}'
+            Rejistrarte te permete kontentarte tus kartas ({#link to=|/@example|}komo esta{/link}).
+        passwordless: 'Este sitio internetiko no guadra los kodes. {#link to=|https://avris.it/blog/passwords-are-passé|}Mas enformasion.{/link}'
         instancePlaceholder: 'Instansia'
         domainPlaceholder: 'Dominio'
         deprecated: 'Despresyado'
-        depreciationNotice: >
-            Este no es un mantenedor de autentifikasyon kreivle.
-            <a href="%link%" target="_blank" rel="noopener">Ve este atadijo para mas detalyos</a>.
-            Rekomendamos fuertemente ke te asegures de tener un metodo diferente de koneksyon desponible.
     code:
         action: 'Balidar'
         invalid: 'Kodiche enfirmo.'
@@ -420,23 +414,23 @@ user:
             action: 'Trokar adreso de posta'
             invalid: 'Adreso de posta enfirmo.'
             taken: 'Este adreso ya esta en uzo.'
-    logout: 'Salir @%username%'
+    logout: 'Salir @{$username}'
     avatar:
         header: 'Avatar'
         change: 'Trokar'
-    deleteAccount: 'Kitar kuento @%username%'
+    deleteAccount: 'Kitar kuento @{$username}'
     deleteAccountConfirm: 'Konfirmas ke keres kitar tu kuento? Esto va ser irreversible!'
     socialConnection:
         list: 'Koneksiones de redes sosyalas'
         connect: 'Konektar'
         refresh: 'Aktualizar'
         disconnect: 'Deskonektar'
-        disconnectConfirm: 'Konfirmas ke keres kitar esta koneksion? (Siempre puedes konektarte uzando la posta elektronika %email%)'
+        disconnectConfirm: 'Konfirmas ke keres kitar esta koneksion? (Siempre puedes konektarte uzando la posta elektronika {$email})'
     mfa:
         header: 'Autentifikasion en dos pasos'
         init: >
             Eskanea este kodiche QR (o introduze el teksto de abasho) en tu aplikasion de autentifikasion TOTP
-            (p.e. {https://authy.com/=Authy}) i luego introduze el primo token jenerado.
+            (p.e. {#link to=|https://authy.com/|}Authy{/link}) i luego introduze el primo token jenerado.
         recovery:
             header: 'Kodiche de rekuperasion'
             save: >
@@ -455,9 +449,9 @@ profile:
     names: 'Nombres'
     pronouns: 'Pronombres'
     pronounsInfo: >
-        Puedes introduzir un <strong>pronombre</strong> (p. ej. “eye” o “eya”)
-        o un <strong>atadijo</strong> (“http://es.pronouns.page/eyx”).
-        Puedes tambien uzar el {/pronombres#generator=<strong>jenerador</strong>} para inchir las frazas kon formas personalizadas.
+        Puedes introduzir un {#bold}pronombre{/bold} (p. ej. “eye” o “eya”)
+        o un {#bold}atadijo{/bold} (“http://es.pronouns.page/eyx”).
+        Puedes tambien uzar el {#link to=|/pronombres#generator|}{#bold}jenerador{/bold}{/link} para inchir las frazas kon formas personalizadas.
     pronounsNotFound: 'Formato no rekonosido. Por favor melda las instruksiones de arriba.'
     words: 'Biervos'
     birthday: 'Edad'
@@ -474,8 +468,8 @@ profile:
         info: >
             Los atadijos que une poza publikamente en su profil estaran markados kon el ikono de eskudo,
             si se verifikan konektandose kon el mantenedor de autentifikasyon desponible,
-            o por una etiketa <code>rel="yo"</code> que apunte de vuelta a la karta.
-            Muestros atadijos tambeyn inkluyen una etiketa <code>rel="yo"</code>, para que sitios internetikos externos puedan tambyen verifikar tu karta por su lado.
+            o por una etiketa {#code}rel="yo"{/code} que apunte de vuelta a la karta.
+            Muestros atadijos tambeyn inkluyen una etiketa {#code}rel="yo"{/code}, para que sitios internetikos externos puedan tambyen verifikar tu karta por su lado.
     column: 'Kolona'
 
     header: 'Kartas'
@@ -498,10 +492,10 @@ profile:
         no: 'No'
 
     banner: >
-        Puedes tambien uzar muestro sitio internetiko para krear una karta {/@example=komo esta},
+        Puedes tambien uzar muestro sitio internetiko para krear una karta {#link to=|/@example|}komo esta{/link},
         ke kontenga tus nombres, pronombres, bandieras de orgolyo, biervos preferidos ets.
         Dospues podras meter un atadijo a la karta en tu biografia o  tu sinyatura de posta elektronika.
-        Simplemente krea un kuento {/kuento=aki}.
+        Simplemente krea un kuento {#link to=|/kuento|}aki{/link}.
     bannerButton: 'Krear una karta'
     card:
         link: 'Imaje de la karta'
@@ -514,7 +508,7 @@ profile:
         description: 'Solo tu puedes ver esta seksyon'
     language:
         header: 'Lingua'
-        description: 'La karta de @%username% es tambien disponivle en las sigientes linguas'
+        description: 'La karta de @{$username} es tambien disponivle en las sigientes linguas'
 
 share: 'Partajar'
 
@@ -531,13 +525,14 @@ crud:
     all: 'Todo'
     author: 'Adisyonado por'
     saved: 'Los trokamientos se guadraron kon sukseso!'
-    loginRequired: '{/kuento=Konektarte} para embiar una propozision'
-    copy: 'Kopiar atadijo'
-    download: 'Abashar'
+    loginRequired: '{#link to=|/kuento|}Konektarte{/link} para embiar una propozision'
+    copyLink: 'Kopiar atadijo'
+    copy: 'Kopiar'
+    download: 'Abashar {$name}'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=El kodiche fuente} i el kontenido estan publikados debasho de la lisensia {/license=OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}El kodiche fuente{/link} i el kontenido estan publikados debasho de la lisensia {#link to=|/license|}OQL{/link}.
     links: 'Kontakto, redes sosyalas, apoyo'
     legal: 'Kozas legalas'
     financial: 'Transparensia pekunaria'
@@ -561,7 +556,7 @@ confirm:
 terms:
     header: 'Terminos de Servisio'
     lastUpdate: 'Aktualizados por ultima vez'
-    consent: 'Al rejistrarte, akseptas los {/terminos=Terminos de Servisio}.'
+    consent: 'Al rejistrarte, akseptas los {#link to=|/terminos|}Terminos de Servisio{/link}.'
 
 privacy:
     header: 'Politika de privasidad'
@@ -573,7 +568,7 @@ admin:
         email: 'Posta elektronika'
         roles: 'Rol'
         profiles: 'Profiles'
-        confirmRole: 'Konfirmas ke keres trokar el rol de @%username% a "%role%"?'
+        confirmRole: 'Konfirmas ke keres trokar el rol de @{$username} a "{$role}"?'
 
 table:
     empty: 'Vaziyo…'
@@ -618,54 +613,54 @@ ban:
     visible: '(esto sera visivle para le utilizadore)'
     terms: 'Reglas de Terminos de Servisio rotas (nesesario)'
     action: 'Banear esta persona'
-    confirm: 'Estas segure ke keres banear a @%username%?'
+    confirm: 'Estas segure ke keres banear a @{$username}?'
     header: 'Tu profil no se amostrara a dinguno.'
     banned: 'Tu profil no se amostrara a dinguno.'
-    termsIntro: 'De akodro kon muestros {/terminos=Terminos de Servisio}:'
+    termsIntro: 'De akodro kon muestros {#link to=|/terminos|}Terminos de Servisio{/link}:'
 
 report:
     action: 'Denusyar abuzo'
     comment: 'Por favor explika brevamente ke esta mal kon este profil'
-    confirm: 'Estas segure ke keres denusyar a @%username%?'
+    confirm: 'Estas segure ke keres denusyar a @{$username}?'
     sent: 'Tu denusyo tiene sido embiado. Mersi por ayudarnos!'
-    terms: 'Akodra lo ke esta proibido en muestros {/terminos=Terminos de Servisio}'
+    terms: 'Akodra lo ke esta proibido en muestros {#link to=|/terminos|}Terminos de Servisio{/link}'
     hoarding: 'Por favor no denusye por "akumulasion de nombres de utilizadore”. Mozotros kitamos todos los kuentos ke no tienen kartas dempues de un periodo de tyempo.'
 
 flags:
-    Abroromantic: 'Abroromantik{inflection}'
-    Abrosexual: 'Abroseksua{inflection_l}'
-    Achillean: 'Akilean{inflection}'
-    Alloromantic_Asexual: 'Aloromantik{inflection} aseksua{inflection_l}'
+    Abroromantic: 'Abroromantik{#morpheme name=inflection/}'
+    Abrosexual: 'Abroseksua{#morpheme name=inflection_l/}'
+    Achillean: 'Akilean{#morpheme name=inflection/}'
+    Alloromantic_Asexual: 'Aloromantik{#morpheme name=inflection/} aseksua{#morpheme name=inflection_l/}'
     Agender: 'Adjenero'
-    Ambiamorous: 'Ambiamoroz{inflection}'
+    Ambiamorous: 'Ambiamoroz{#morpheme name=inflection/}'
     Anarcha-Queer: 'Anarshist kuir'
     Androgyne: 'Androdjine'
-    Androsexual: 'Androseksua{inflection_l}'
+    Androsexual: 'Androseksua{#morpheme name=inflection_l/}'
     Aporagender: 'Aporadjenero'
     Archaeopronouns: 'Arkeopronombres'
     Aroace: 'Aro-as'
-    Aromantic: 'Aromantik{inflection}'
-    Aromantic_Allosexual: 'Aromantik{inflection} aloseksua{inflection_l}'
-    Asexual: 'Aseksua{inflection_l}'
+    Aromantic: 'Aromantik{#morpheme name=inflection/}'
+    Aromantic_Allosexual: 'Aromantik{#morpheme name=inflection/} aloseksua{#morpheme name=inflection_l/}'
+    Asexual: 'Aseksua{#morpheme name=inflection_l/}'
     Autigender: 'Autidjenero'
     Bear: 'Lonso'
-    Bicurious: 'Bikuryoz{inflection}'
+    Bicurious: 'Bikuryoz{#morpheme name=inflection/}'
     Bigender: 'Bidjenero'
-    Biromantic: 'Biromantik{inflection}'
-    Bisexual: 'Biseksua{inflection_l}'
+    Biromantic: 'Biromantik{#morpheme name=inflection/}'
+    Bisexual: 'Biseksua{#morpheme name=inflection_l/}'
     Butch: 'Butch'
-    Ceteroromantic: 'Seteroromantik{inflection}'
-    Ceterosexual: 'Seteroseksua{inflection_l}'
-    Cis_Ally: 'Aliad{inflection} sisdjenero'
+    Ceteroromantic: 'Seteroromantik{#morpheme name=inflection/}'
+    Ceterosexual: 'Seteroseksua{#morpheme name=inflection_l/}'
+    Cis_Ally: 'Aliad{#morpheme name=inflection/} sisdjenero'
     Demiboy: 'Demichiko'
     Demigender: 'Demidjenero'
     Demigirl: 'Demichika'
-    Demiromantic: 'Demiromantik{inflection}'
-    Demisexual: 'Demiseksua{inflection_l}'
-    Diamoric: 'Diamorik{inflection}'
-    Enbian: 'Nobian{inflection}'
+    Demiromantic: 'Demiromantik{#morpheme name=inflection/}'
+    Demisexual: 'Demiseksua{#morpheme name=inflection_l/}'
+    Diamoric: 'Diamorik{#morpheme name=inflection/}'
+    Enbian: 'Nobian{#morpheme name=inflection/}'
     Fa*afafine: 'Fa''afafine'
-    Femme: 'Feminin{inflection}'
+    Femme: 'Feminin{#morpheme name=inflection/}'
     Gay: 'Alegre'
     Gender_Questioning: 'Kestionandose el djenero'
     Genderfae: 'Fadadjenero'
@@ -673,61 +668,61 @@ flags:
     Genderfluid: 'Djenero-fluido'
     Genderflux: 'Djenero-flujo'
     Genderqueer: 'Djenero kuir'
-    Greyasexual: 'Grizo-aseksua{inflection_l}'
-    Greyaromantic: 'Grizo-aromantik{inflection}'
-    Gynesexual: 'Jineseksua{inflection_l}'
+    Greyasexual: 'Grizo-aseksua{#morpheme name=inflection_l/}'
+    Greyaromantic: 'Grizo-aromantik{#morpheme name=inflection/}'
+    Gynesexual: 'Jineseksua{#morpheme name=inflection_l/}'
     Heteroflexible: 'Eterofleksivle'
-    Heteroromantic: 'Eteroromantik{inflection}'
-    Heterosexual: 'Eteroseksua{inflection_l}'
+    Heteroromantic: 'Eteroromantik{#morpheme name=inflection/}'
+    Heterosexual: 'Eteroseksua{#morpheme name=inflection_l/}'
     Hijra: 'Hidjra'
     Homoflexible: 'Omofleksivle'
-    Homoromantic: 'Omoromantik{inflection}'
-    Intersex: 'Interseksua{inflection_l}'
+    Homoromantic: 'Omoromantik{#morpheme name=inflection/}'
+    Intersex: 'Interseksua{#morpheme name=inflection_l/}'
     LGBTQ: 'LGBTQ'
     Leather_Pride: 'Orgolyo de kuero'
     Lesbian: 'Lezbiana'
-    Lesbiromantic: 'Lezbiromantik{inflection}'
+    Lesbiromantic: 'Lezbiromantik{#morpheme name=inflection/}'
     Maverique: 'Maverike'
-    Monoamorous: 'Monoamoroz{inflection}'
+    Monoamorous: 'Monoamoroz{#morpheme name=inflection/}'
     Monogamous: 'Monogama'
     Muxe: 'Mushe'
-    Nebularomantic: 'Nebularomantik{inflection}'
+    Nebularomantic: 'Nebularomantik{#morpheme name=inflection/}'
     Neopronouns: 'Neopronombres'
     Neutrois: 'Neutres'
-    Nonbinary: 'No binari{inflection}'
-    Omnisexual: 'Omniseksua{inflection_l}'
-    Omniromantic: 'Omniromantik{inflection}'
-    Oriented_Aroace: 'Aro-as orientad{inflection}'
+    Nonbinary: 'No binari{#morpheme name=inflection/}'
+    Omnisexual: 'Omniseksua{#morpheme name=inflection_l/}'
+    Omniromantic: 'Omniromantik{#morpheme name=inflection/}'
+    Oriented_Aroace: 'Aro-as orientad{#morpheme name=inflection/}'
     Pangender: 'Pandjenero'
-    Panromantic: 'Panromantik{inflection}'
-    Pansexual: 'Panseksua{inflection_l}'
-    Polyamorous: 'Poliamoroz{inflection}'
-    Polyromantic: 'Panromantik{inflection}'
-    Polysexual: 'Poliseksua{inflection_l}'
-    Pomoromantic: 'Pomoromantik{inflection}'
-    Pomosexual: 'Pomoseksua{inflection_l}'
+    Panromantic: 'Panromantik{#morpheme name=inflection/}'
+    Pansexual: 'Panseksua{#morpheme name=inflection_l/}'
+    Polyamorous: 'Poliamoroz{#morpheme name=inflection/}'
+    Polyromantic: 'Panromantik{#morpheme name=inflection/}'
+    Polysexual: 'Poliseksua{#morpheme name=inflection_l/}'
+    Pomoromantic: 'Pomoromantik{#morpheme name=inflection/}'
+    Pomosexual: 'Pomoseksua{#morpheme name=inflection_l/}'
     Progress_Pride: 'Orgolyo progresivo'
     Queer: 'Kuir'
-    Queerian: 'Kuirian{inflection}'
-    Queerplatonic: 'Kuirplatonik{inflection}'
-    Quoiromantic: 'Keromantik{inflection}'
-    Sapphic: 'Safik{inflection}'
+    Queerian: 'Kuirian{#morpheme name=inflection/}'
+    Queerplatonic: 'Kuirplatonik{#morpheme name=inflection/}'
+    Quoiromantic: 'Keromantik{#morpheme name=inflection/}'
+    Sapphic: 'Safik{#morpheme name=inflection/}'
     Sexuality_Questioning: 'Kestionandose la seksualidad'
-    Straight_Ally: 'Aliad{inflection} etero'
-    Toric: 'Torik{inflection}'
-    Transfeminine: 'Transfeminin{inflection}'
+    Straight_Ally: 'Aliad{#morpheme name=inflection/} etero'
+    Toric: 'Torik{#morpheme name=inflection/}'
+    Transfeminine: 'Transfeminin{#morpheme name=inflection/}'
     Transgender: 'Transdjenero'
-    Transmasculine: 'Transmaskulin{inflection}'
-    Transneutral: 'Transneutra{inflection_l}'
+    Transmasculine: 'Transmaskulin{#morpheme name=inflection/}'
+    Transneutral: 'Transneutra{#morpheme name=inflection_l/}'
     Trigender: 'Tridjenero'
-    Trixic: 'Trizik{inflection}'
+    Trixic: 'Trizik{#morpheme name=inflection/}'
     Two_Spirit: 'Dos espiritos'
     Xenogender: 'Ksenodjenero'
 
 calendar:
     header: 'Kalendario'
     headerLong: 'Kalendario kuir'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Djenayo'
         2: 'Febrayo'
@@ -742,18 +737,18 @@ calendar:
         11: 'Novembre'
         12: 'Desembre'
     dates:
-        1: '%day% de djenayo'
-        2: '%day% de febrayo'
-        3: '%day% de marso'
-        4: '%day% de avril'
-        5: '%day% de mayo'
-        6: '%day% de djunio'
-        7: '%day% de djulio'
-        8: '%day% de agosto'
-        9: '%day% de septembre'
-        10: '%day% de oktobre'
-        11: '%day% de novembre'
-        12: '%day% de desembre'
+        1: '{$day} de djenayo'
+        2: '{$day} de febrayo'
+        3: '{$day} de marso'
+        4: '{$day} de avril'
+        5: '{$day} de mayo'
+        6: '{$day} de djunio'
+        7: '{$day} de djulio'
+        8: '{$day} de agosto'
+        9: '{$day} de septembre'
+        10: '{$day} de oktobre'
+        11: '{$day} de novembre'
+        12: '{$day} de desembre'
     months_abl:
         1: 'djenayo'
         2: 'febrayo'
@@ -769,42 +764,42 @@ calendar:
         12: 'desembre'
     events:
         pride_month: 'Mez del Orgolyo'
-        trans_month: 'Mez de la Konsensya {/terminolojia#transgender=Transdjenero}'
+        trans_month: 'Mez de la Konsensya {#link to=|/terminolojia#transgender|}Transdjenero{/link}'
         zaimki_birthday: 'Aniversario de Pronouns.page'
-        agender_day: 'Dia del Ogrolyo {/terminolojia#agender=Adjenero}'
-        asexuality_day: 'Dia de la Vizibilidad {/terminolojia#asexual=Aseksuala}'
-        bisexuality_day: 'Dia de la Vizibilidad {/terminolojia#bisexual=Biseksuala}'
+        agender_day: 'Dia del Ogrolyo {#link to=|/terminolojia#agender|}Adjenero{/link}'
+        asexuality_day: 'Dia de la Vizibilidad {#link to=|/terminolojia#asexual|}Aseksuala{/link}'
+        bisexuality_day: 'Dia de la Vizibilidad {#link to=|/terminolojia#bisexual|}Biseksuala{/link}'
         drag_day: 'Dia del Drag'
-        idahobit: 'Dia Internasional kontra la {/terminolojia#homophobia=Omofobia}, la {/terminolojia#transphobia=Transfobia} i la {/terminolojia#biphobia=Bifobia}'
-        intersex_day: 'Dia de la Vizibilidad {/terminolojia#intersex=Interseksuala}'
-        intersex_remembrance_day: 'Dia de la Memoria {/terminolojia#intersex=Interseksuala}'
-        lesbian_day: 'Dia Internasional de las {/terminolojia#lesbian=Lezbianas}'
-        lesbian_visibility_day: 'Dia Internasional de la Vizibilidad {/terminolojia#lesbian=Lezbiana}'
+        idahobit: 'Dia Internasional kontra la {#link to=|/terminolojia#homophobia|}Omofobia{/link}, la {#link to=|/terminolojia#transphobia|}Transfobia{/link} i la {#link to=|/terminolojia#biphobia|}Bifobia{/link}'
+        intersex_day: 'Dia de la Vizibilidad {#link to=|/terminolojia#intersex|}Interseksuala{/link}'
+        intersex_remembrance_day: 'Dia de la Memoria {#link to=|/terminolojia#intersex|}Interseksuala{/link}'
+        lesbian_day: 'Dia Internasional de las {#link to=|/terminolojia#lesbian|}Lezbianas{/link}'
+        lesbian_visibility_day: 'Dia Internasional de la Vizibilidad {#link to=|/terminolojia#lesbian|}Lezbiana{/link}'
         coming_out_day: 'Dia para Salir del Almario'
         nonbinary_day: 'Dia de la Vizibilidad No Binaria'
-        pan_day: 'Dia de la Konsensya {/terminolojia#pansexual=Panseksuala} i {/terminolojia#panromantic=Panromantika}'
-        trans_remembrance_day: 'Dia de la Memoria {/terminolojia#transgender=Trans}'
-        trans_visibility_day: 'Dia de la Vizibilidad {/terminolojia#transgender=Trans}'
+        pan_day: 'Dia de la Konsensya {#link to=|/terminolojia#pansexual|}Panseksuala{/link} i {#link to=|/terminolojia#panromantic|}Panromantika{/link}'
+        trans_remembrance_day: 'Dia de la Memoria {#link to=|/terminolojia#transgender|}Trans{/link}'
+        trans_visibility_day: 'Dia de la Vizibilidad {#link to=|/terminolojia#transgender|}Trans{/link}'
         zero_discrimination_day: 'Dia de la Zero Diskriminasyon'
-        arospec_week: 'Semana de la Konsensya del Espektro {/terminolojia#aromantic=Aromantiko}'
-        asexual_week: 'Semana de la Vizibilidad {/terminolojia#asexual=Aseksuala}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
-        bisexual_week: 'Semana de la Konsensya {/terminolojia#bisexual=Biseksuala}'
+        arospec_week: 'Semana de la Konsensya del Espektro {#link to=|/terminolojia#aromantic|}Aromantiko{/link}'
+        asexual_week: 'Semana de la Vizibilidad {#link to=|/terminolojia#asexual|}Aseksuala{/link}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        bisexual_week: 'Semana de la Konsensya {#link to=|/terminolojia#bisexual|}Biseksuala{/link}'
         pronouns_day: 'Dia de los Pronombres'
-        trans_week: 'Semana de la Konsensya {/terminolojia#transgender=Transdjenero}'
-        trans_parent_day: 'Dia de los Djenitores {/terminolojia#transgender=Trans}'
+        trans_week: 'Semana de la Konsensya {#link to=|/terminolojia#transgender|}Transdjenero{/link}'
+        trans_parent_day: 'Dia de los Djenitores {#link to=|/terminolojia#transgender|}Trans{/link}'
         nonbinary_week: 'Semana de la Konsensya No Binaria'
-        polyamory_day: 'Dia del {/terminolojia#polyamory=Poliamor}'
-        homophobia_sport: 'Dia Internasional kontra la {/terminolojia#homophobia=Omofobia} en el Espor'
-        gay_uncles_day: 'Dia de los Tiyos {/terminolojia#gay=Alegres}'
-        lgbtq_stem: 'Dia de las Personas {/terminolojia#lgbtq=LGBTK+} en Sensia'
-        trans_depathologization: 'Dia por la Despatolojizasyon de {/terminolojia#transgender=Transdjenero}'
-        lgbti_book_day: 'Dia del Livro de Tema {/terminolojia#lgbtq=LGBTK+}'
+        polyamory_day: 'Dia del {#link to=|/terminolojia#polyamory|}Poliamor{/link}'
+        homophobia_sport: 'Dia Internasional kontra la {#link to=|/terminolojia#homophobia|}Omofobia{/link} en el Espor'
+        gay_uncles_day: 'Dia de los Tiyos {#link to=|/terminolojia#gay|}Alegres{/link}'
+        lgbtq_stem: 'Dia de las Personas {#link to=|/terminolojia#lgbtq|}LGBTK+{/link} en Sensia'
+        trans_depathologization: 'Dia por la Despatolojizasyon de {#link to=|/terminolojia#transgender|}Transdjenero{/link}'
+        lgbti_book_day: 'Dia del Livro de Tema {#link to=|/terminolojia#lgbtq|}LGBTK+{/link}'
         human_rights_day: 'Dia de los Diritos Umanos'
         nonbinary_parents_day: 'Dia de los Djenitores No Binaries'
-        trans_prisoner: 'Dia de Solidaridad kon Personas {/terminolojia#transgender=Trans} Enkarseladas'
-        xenogender_day: 'Dia de la Vizibilidad {/terminolojia#xenogender=Ksenodjenero}'
-        genderqueer_day: 'Dia de la Vizibilidad de {/terminolojia#genderqueer=Djenero Kuir}'
-        genderfluid_day: 'Dia de la Vizibilidad de {/terminolojia#genderfluid=Djenero Fluido}'
+        trans_prisoner: 'Dia de Solidaridad kon Personas {#link to=|/terminolojia#transgender|}Trans{/link} Enkarseladas'
+        xenogender_day: 'Dia de la Vizibilidad {#link to=|/terminolojia#xenogender|}Ksenodjenero{/link}'
+        genderqueer_day: 'Dia de la Vizibilidad de {#link to=|/terminolojia#genderqueer|}Djenero Kuir{/link}'
+        genderfluid_day: 'Dia de la Vizibilidad de {#link to=|/terminolojia#genderfluid|}Djenero Fluido{/link}'
         aids_day: 'Dia Mundial de la Pelea kontra AIDS'
         tolerance_day: 'Dia Internasional para la Toleransya'
         social_justice_day: 'Dia Mundial de la Justedad Sosyala'
@@ -814,15 +809,15 @@ calendar:
         polysexual_day: 'Dia de la Vizibilidad Poliseksuala i Poliromantika'
         aids_memorial: 'Dia Internasional de Komemorasyon kontra AIDS'
         health_week: 'Semana de la Konsensya de la Salud LGBT'
-        lesbian_visibility_week: 'Semana de la Vizibilidad {/terminolojia#lesbian=Lezbiana}'
+        lesbian_visibility_week: 'Semana de la Vizibilidad {#link to=|/terminolojia#lesbian|}Lezbiana{/link}'
         demigender_day: 'Dia de la Konsensya Demidjenero'
         pan_pride_day: 'Dia del Orgolyo Panseksual'
         transmasculine_day: 'Dia de la Pelea i Rezistensya de Personas Transmaskulinas'
         asexual_visibility_day: 'Dia de la Vizibilidad Aseksuala'
-        bi_health_month: 'Mez de la Konsensya de la Salud de Personas {/terminolojia#bisexual=Biseksualas}'
+        bi_health_month: 'Mez de la Konsensya de la Salud de Personas {#link to=|/terminolojia#bisexual|}Biseksualas{/link}'
         holocaust_remembrance_day: 'Dia Internasional de Komemorasyon en Memoria de las Viktimas del Olokosto'
         family_equality_day: 'Dia Internasional de la Egualdad en la Familia'
-        aro_month: 'Mez de la Konsensya del Espektro {/terminolojia#aromantic=Aromantiko}'
+        aro_month: 'Mez de la Konsensya del Espektro {#link to=|/terminolojia#aromantic|}Aromantiko{/link}'
         black_ribbon_day: 'Dia Europeo de Komemorasion de las Viktimas del Stalinismo i el Nazismo'
         black_queer_week: 'Semana de la Estoria de las Personas Kuir Pretas'
         mena_lesbian_day: 'Dia del Orgolyo de las Lezbianas i Mujeres Kuir del Medio Oriente i Norte de Afrika'

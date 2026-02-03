@@ -2,18 +2,14 @@ import fs from 'node:fs/promises';
 
 import markdownit from 'markdown-it';
 
-import { rootDir } from '~/server/paths.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import { rootDir } from '~~/server/paths.ts';
 
 const md = markdownit({ html: true });
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted('panel')) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Panel);
 
     const dir = `${rootDir}/moderation`;
 

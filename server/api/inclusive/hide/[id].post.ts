@@ -1,29 +1,25 @@
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '~/server/audit.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import { auditLog } from '~~/server/audit.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'inclusive');
+    checkIsConfigEnabled(await loadConfig(locale), 'inclusive');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('inclusive')) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Inclusive);
 
     const id = getRouterParam(event, 'id');
-    const db = useDatabase();
+    const db = useDatabase(event);
     await db.get(SQL`
         UPDATE inclusive
         SET approved = 0
         WHERE id = ${id}
     `);
 
-    await auditLog({ user }, 'inclusive/hidden', { id });
+    await auditLog(event.context.auditDb, { user }, 'inclusive/hidden', { id });
 
     await invalidateCacheKind('inclusive', locale);
 });

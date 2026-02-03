@@ -13,7 +13,7 @@ home:
     about:
         - >
             Danh xưng là những đại từ dùng để chỉ mỗi khi ta không muốn đề cập trực tiếp hoặc đề cập liên tục về người đó.
-            Đa số mọi người dùng {/anh=“anh ấy”} và {/cô=“cô ấy”}, vậy nên chúng ta tự quyết định dùng từ nào để gọi người khác dựa vào ngoại hình của người ấy.
+            Đa số mọi người dùng {#link to=|/anh|}“anh ấy”{/link} và {#link to=|/cô|}“cô ấy”{/link}, vậy nên chúng ta tự quyết định dùng từ nào để gọi người khác dựa vào ngoại hình của người ấy.
             Nhưng thực ra chuyện này không đơn giản vậy đâu…
         - >
             Giới tính rất phức tạp, một vài người “trông không giống” giới tính của họ.
@@ -26,7 +26,7 @@ home:
             Tại sao nó lại quan trọng? Đơn giản vì đây là phép lịch sự, và tôn trọng lẫn nhau.
             Chắc hẳn bạn không muốn gọi Nam là “Lan” chỉ vì bạn thích cái tên đó hơn đâu,
             hoặc vì “cô ấy có ngoại hình hợp tên Lan hơn”.
-            Hoặc cho dù cô ấy <em>có</em> tên “Lan” trông giấy khai sinh
+            Hoặc cho dù cô ấy {#italics}có{/italics} tên “Lan” trông giấy khai sinh
             nhưng cô ấy cực kì ghét nó và chỉ muốn dùng tên “Nam”.
             Và danh xưng cũng vậy đó –
             nếu bạn không muốn thô lỗ với ai đó, làm ơn gọi họ đúng cách họ muốn.
@@ -42,21 +42,21 @@ home:
         header2: 'Tạo đường link'
         base: 'Dựa trên'
         alt:
-            - 'Bạn cũng có thể nhập danh xưng hoán đổi ở trong mỗi ô tách biệt nhau, ví dụ <code>anh ấy&cô ấy</code> = “anh ấy” hoặc “cô ấy”.'
-            - 'Bản tùy biến này không hoàn hảo vì nó không thể bao trùm được đầy đủ các chi tiết cụ thể của một số danh xưng, nhưng nó đã được đơn giản hóa để thuận tiện khi làm việc. Tuy nhiên, nếu chức năng hiện tại không đủ để hiển thị danh xưng của bạn, hãy liên hệ với {/@jerryv=admin tiếng Việt} của chúng tôi về vấn đề này.'
+            - 'Bạn cũng có thể nhập danh xưng hoán đổi ở trong mỗi ô tách biệt nhau, ví dụ {#code}anh ấy&cô ấy{/code} = “anh ấy” hoặc “cô ấy”.'
+            - 'Bản tùy biến này không hoàn hảo vì nó không thể bao trùm được đầy đủ các chi tiết cụ thể của một số danh xưng, nhưng nó đã được đơn giản hóa để thuận tiện khi làm việc. Tuy nhiên, nếu chức năng hiện tại không đủ để hiển thị danh xưng của bạn, hãy liên hệ với {#link to=|/@jerryv|}admin tiếng Việt{/link} của chúng tôi về vấn đề này.'
     whatisit: 'Danh xưng thì có gì vậy?'
     mission:
         header: 'Sứ mệnh của chúng tôi'
         summary: 'Chúng tôi chiến đấu cho tính tự do, tính tôn trọng và tính toàn diện của ngôn ngữ.'
         freedom: >
-            <strong>Tự do</strong>
-            – để <em>mọi người</em> có thể sử dụng
+            {#bold}Tự do{/bold}
+            – để {#italics}mọi người{/italics} có thể sử dụng
             danh xưng họ cảm thấy miêu tả họ tốt nhất.
         respect: >
-            <strong>Tôn trọng</strong>
-            – để danh xưng của <em>người khác</em> được tôn trọng.
+            {#bold}Tôn trọng{/bold}
+            – để danh xưng của {#italics}người khác{/italics} được tôn trọng.
         inclusivity: >
-            <strong>Toàn diện</strong>
+            {#bold}Toàn diện{/bold}
             – để khi ta nói tới một người ta không quen biết hoặc một nhóm người,
             ta không tự phỏng đoán giới tính của họ và không cô lập họ vì bất kì lý do gì.
     million: 'Chúng tôi rất vui mừng vì đã đạt được 1 triệu thành viên trên trang! Cảm ơn tất cả mọi người rất nhiều!'
@@ -75,25 +75,50 @@ pronouns:
         header: 'Danh xưng hoán đổi'
         raw: 'hoán đổi'
     null:
-        header:
-            tránh: 'Tránh các từ chỉ giới tính'
-            bỏ-danh-xưng: 'không dùng danh xưng'
-            tên: 'danh xưng là tên'
-        short:
-            bỏ-danh-xưng: 'bỏ danh xưng'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                tránh {{Tránh các từ chỉ giới tính}}
+                bỏ-danh-xưng {{không dùng danh xưng}}
+                tên {{danh xưng là tên}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                bỏ-danh-xưng {{bỏ danh xưng}}
+                * {{{$variant}}}
         description: >
             Có người không muốn dùng bất cứ danh xưng nào, thay vào đó là tên, tên viết tắt/kí hiệu,
             việc lược bỏ danh xưng bằng cấu trúc câu bị động, hoặc thay đổi cấu trúc câu nói.
         button: 'Tạo đường link với tên hoặc tên viết tắt'
         base: 'Tên hoặc tên viết tắt'
     generated: 'Những danh xưng này đã được tạo bằng trình tạo danh xưng. Tập thể pronouns.page không chịu bất kì trách nhiệm gì về những danh xưng này.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                nhất-dạng {{Xưng hô giống người đang đối thoại (dùng danh xưng nhất dạng)}}
+                * {{{$variant}}}
+        short: |
+            .input {$variant :string}
+            .match $variant
+                nhất-dạng {{nhất dạng}}
+                * {{{$variant}}}
+        description: >
+            Một người dùng danh xưng nhất dạng muốn được dùng cùng danh xưng với người nói.
+        example:
+            - 'Bạn A dùng danh xưng nhất dạng.'
+            - 'Bạn B dùng {#link to=|/cô ấy|}cô ấy{/link}, khi B nhắc đến A, B cũng dùng “cô ấy” để nhắc tới cô ấy (A).'
+            - 'Bạn C dùng {#link to=|/anh ấy|}anh ấy{/link} song song với {#link to=|/họ|}họ{/link}, vì vậy, khi C nhắc đến A, C dùng “anh ấy” hoặc “họ” để nói tới họ (A).'
     any:
         header: 'Bất kì danh xưng nào'
         short: 'bất kì'
+        group:
+            short: 'bất kì {$group}'
         description: >
             Mặc dù đối với nhiều người, việc mọi người sử dụng danh xưng cụ thể để nói về họ là rất quan trọng,
             có những người không phiền khi được xưng bằng bất cứ cách nào – miễn là người nói nói rõ mình đang đề cập đến ai.
-        options: 'Xem tùy chọn [share]{/danh-xưng=tại đây}.'
+        options: 'Xem tùy chọn {#icon name=share/}{#link to=|/danh-xưng|}tại đây{/link}.'
     others: 'Các từ khác'
     othersRaw: 'khác'
     or: 'hoặc'
@@ -129,7 +154,7 @@ sources:
         extra: 'Thông tin thêm (người dịch, tên tạp chí,…)'
         year: 'Năm xuất bản (bản tiếng Việt)'
         fragments: 'Đánh dấu'
-        fragmentsInfo: 'Bạn có thể đánh dấu các danh xưng được nhắc tới bằng dấu ngoặc vuông: “Và sau đó \[\[họ]] thấy cái cách \[\[họ]] tự gây ra điều đó cho chính bản thân \[\[họ]].”'
+        fragmentsInfo: 'Bạn có thể đánh dấu các danh xưng được nhắc tới bằng dấu ngoặc vuông: “Và sau đó [[họ]] thấy cái cách [[họ]] tự gây ra điều đó cho chính bản thân [[họ]].”'
         comment: 'Bình luận'
         link: 'Đường liên kết đến nội dung'
         thanks: 'Cảm ơn bạn đã đóng góp!'
@@ -162,8 +187,8 @@ nouns:
             Dưới đây là một từ điển các từ cần chú ý.
             Bạn có thể đóng góp cho từ điển và thêm đề xuất của bạn.
         - >
-            Hãy nhớ rằng đây là một từ điển các <em>ý tưởng và đề xuất</em>.
-            Không phải tất cả các từ được trích dẫn đều có nghĩa trong mọi ngữ cảnh, không phải tất cả đều <em>hoàn toàn</em> trung tính.
+            Hãy nhớ rằng đây là một từ điển các {#italics}ý tưởng và đề xuất{/italics}.
+            Không phải tất cả các từ được trích dẫn đều có nghĩa trong mọi ngữ cảnh, không phải tất cả đều {#italics}hoàn toàn{/italics} trung tính.
             (nhưng chúng được một số người phi nhị giới sử dụng để thể hiện bản thân bên ngoài giới tính nam nữ),
             và không phải mọi từ ở đây đều có thể được sử dụng cho bất kì người phi nhị giới nào – nên hãy hỏi họ cách họ muốn được gọi.
 
@@ -238,23 +263,23 @@ faq:
                 - >
                     Phi nhị giới là một thuật ngữ chung mô tả danh tính của những người không phù hợp với sự phân biệt nam/nữ đơn thuần.
                     Ví dụ, nó bao gồm những người
-                    {https://vi.wikipedia.org/wiki/V%C3%B4_t%C3%ADnh_luy%E1%BA%BFn_%C3%A1i=vô tính},
-                    {https://gender.wikia.org/wiki/Gender_Fluid=genderfluid (linh hoạt giới)},
-                    {https://gender.wikia.org/wiki/Demigirl=á nữ},
-                    {https://gender.wikia.org/wiki/Demiboy=á nam},
-                    và {https://vi.wikipedia.org/wiki/Phi_nh%E1%BB%8B_nguy%C3%AAn_gi%E1%BB%9Bi=rất nhiều người khác}.
+                    {#link to=|https://vi.wikipedia.org/wiki/V%C3%B4_t%C3%ADnh_luy%E1%BA%BFn_%C3%A1i|}vô tính{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}genderfluid (linh hoạt giới){/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}á nữ{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}á nam{/link},
+                    và {#link to=|https://vi.wikipedia.org/wiki/Phi_nh%E1%BB%8B_nguy%C3%AAn_gi%E1%BB%9Bi|}rất nhiều người khác{/link}.
                 - >
                     Phi nhị giới không nhất thiết phải là thứ gì đó “giữa” nam tính và nữ tính, mà nó “vượt ra ngoài”.
                     Những người phi nhị giới không cần phải ái nam ái nữ, không phải sử dụng danh xưng trung tính, v.v.
                     Đó là việc thoát khỏi các vai trò về giới tính, không phải tạo ra những giới tính mới.
         why-respect:
-            question: 'Tại sao tôi phải tôn trọng một số danh xưng <em>lạ</em>?'
+            question: 'Tại sao tôi phải tôn trọng một số danh xưng {#italics}lạ{/italics}?'
             answer:
                 - >
                     Bởi vì xưng hô với mọi người theo cách mà họ muốn được xưng hô là cơ sở của các mối quan hệ xã hội.
                     Bạn không gọi Nam là “Lan”, bạn không bỏ “ông”/“bà” khi giao tiếp với bề trên, v.v.
-                    Và có những người không muốn bị gọi là “{/anh=anh ấy}” or “{/cô=cô ấy}”.
-                    Nếu bạn không chấp nhận điều đó, điều đó chỉ cho thấy <em>bạn</em> không tôn trọng người khác.
+                    Và có những người không muốn bị gọi là “{#link to=|/anh|}anh ấy{/link}” or “{#link to=|/cô|}cô ấy{/link}”.
+                    Nếu bạn không chấp nhận điều đó, điều đó chỉ cho thấy {#italics}bạn{/italics} không tôn trọng người khác.
                 - >
                     “Danh xưng lạ” chỉ là vấn đề làm quen mà thôi.
         made-up:
@@ -276,14 +301,14 @@ faq:
                     Thay vào đó, bạn chỉ cần hỏi “mình nên xưng hô với bạn như thế nào?” hoặc “danh xưng của bạn là gì?”)
                 - >
                     Điều quan trọng hơn là hãy bình thường hóa việc nói cho mọi người biết danh xưng của bạn khi bạn giới thiệu bản thân.
-                    “Xin chào, tôi là Việt Anh, hãy gọi tôi là {/anh=anh ấy}, {/bạn=bạn ấy} hoặc {/họ=họ}”. Việc này không khó đâu – nhưng đối với những người chuyển giới và phi nhị giới, điều đó có ý nghĩa rất lớn đó!
+                    “Xin chào, tôi là Việt Anh, hãy gọi tôi là {#link to=|/anh|}anh ấy{/link}, {#link to=|/bạn|}bạn ấy{/link} hoặc {#link to=|/họ|}họ{/link}”. Việc này không khó đâu – nhưng đối với những người chuyển giới và phi nhị giới, điều đó có ý nghĩa rất lớn đó!
                     Việc này thậm chí còn dễ dàng hơn khi làm online: chỉ cần ghi danh xưng của bạn (hoặc đường link đến các ví dụ từ trang web của chúng tôi) vào phần mô tả của bạn thôi.
                 - >
                     Bạn cũng nên nhớ rằng nhiều người có thể sử dụng một tên khác và một bộ danh xưng khác tùy thuộc vào tình huống.
                     Họ có thể chưa công khai giới tính (come out) với bạn bè hoặc đồng nghiệp, nhưng đã công khai với những người mà họ thấy thoải mái.
                     Hãy để ý chút nhé. Ví dụ, bạn có thể hỏi họ “tôi nên sử dụng danh xưng nào trước mặt sếp của bạn vậy?”, v.v.
                 - >
-                    Một số người dùng nhiều danh xưng, eg. “{/anh&cô=anh ấy/cô ấy}” or “{/họ&anh=họ/anh ấy}”.
+                    Một số người dùng nhiều danh xưng, eg. “{#link to=|/anh&cô|}anh ấy/cô ấy{/link}” or “{#link to=|/họ&anh|}họ/anh ấy{/link}”.
                     Điều đó có nghĩa là họ thích tất cả các danh xưng đó. Thông thường, từ đầu tiên là từ được ưu tiên của họ.
         who-uses-it:
             question: 'Có ai dùng những từ này không vậy?'
@@ -299,20 +324,20 @@ faq:
                     Nó chỉ là một công cụ mà chúng ta sử dụng để giao tiếp.
                     Khi xã hội chúng ta thay đổi, và khi thế giới xung quanh chúng ta thay đổi,
                     chúng ta điều chỉnh ngôn ngữ ta sử dụng để có thể mô tả sự vật, sự việc tốt hơn.
-                    Chúng ta là người dùng của nó, vì vậy <em>chúng ta</em> có quyền quyết định về cách sử dụng nó.
+                    Chúng ta là người dùng của nó, vì vậy {#italics}chúng ta{/italics} có quyền quyết định về cách sử dụng nó.
                 - >
                     Từ điển mất thời gian để bắt đầu ghi chép những thay đổi đó,
                     tuy nhiên điều đó không làm sự thay đổi trở nên vô nghĩa.
                     Nhưng cuối cùng, các từ mới nếu được sử dụng đủ thường xuyên thì sẽ được đưa vào từ điển mà thôi.
                 - >
-                    Bạn cũng có thể tham khảo các {https://scholar.google.com/scholar?hl=vi&q=neopronoun=bài báo học thuật}
+                    Bạn cũng có thể tham khảo các {#link to=|https://scholar.google.com/scholar?hl=vi&q=neopronoun|}bài báo học thuật{/link}
                     về neopronoun.
         bio:
             question: 'Tại sao tôi nên đặt danh xưng của mình trong tiểu sử trên mạng xã hội?'
             answer:
                 - >
-                    Nếu bạn là người hợp giới (không phải người chuyển giới) và bạn dùng “{/anh=anh ấy}” hoặc “{/cô=cô ấy}” hợp với giới tính của bạn,
-                    bạn có thể nghĩ rằng danh xưng của bạn là một thứ <em>hiển nhiên</em>.
+                    Nếu bạn là người hợp giới (không phải người chuyển giới) và bạn dùng “{#link to=|/anh|}anh ấy{/link}” hoặc “{#link to=|/cô|}cô ấy{/link}” hợp với giới tính của bạn,
+                    bạn có thể nghĩ rằng danh xưng của bạn là một thứ {#italics}hiển nhiên{/italics}.
                     Và đúng, có thể điều đó là hiển nhiên – miễn là tên của bạn được đề cập trong hồ sơ (và là tên gốc nam hoặc nữ)
                     hoặc nếu bạn có hình ảnh của bạn làm hình đại diện.
                     Nhiều người thì không – vì vậy rất khó đoán họ muốn được gọi như thế nào.
@@ -327,7 +352,7 @@ faq:
                     Hơn thế, nó cũng vạch trần và cô lập chúng tôi nữa.
                     Nhưng nếu mọi người, dù hợp giới hay chuyển giới, đều làm như vậy, điều đó sẽ có ý nghĩa rất lớn đối với chúng tôi.
                     Điều đó khiến chúng tôi cảm thấy thoải mái, an toàn và được chào đón hơn.
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(nhiều lý do hơn ở đây - bài viết bằng tiếng Anh).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(nhiều lý do hơn ở đây - bài viết bằng tiếng Anh).{/link}
         change:
             question: 'Tôi có thể thay đổi danh xưng của mình không?'
             answer:
@@ -336,7 +361,7 @@ faq:
                     Vậy tại sao ta lại thấy lạ khi họ phát hiện ra một phần danh tính của mình,
                     không thích tên của họ, phát hiện ra một nhãn khác phù hợp với họ, v.v.?
         get-used-to:
-            question: 'Có lạ gì không khi tôi không thể quen với các danh xưng mới <em>của tôi</em>?'
+            question: 'Có lạ gì không khi tôi không thể quen với các danh xưng mới {#italics}của tôi{/italics}?'
             answer:
                 - >
                     Không hề! Sau nhiều năm sử dụng danh xưng phù hợp với giới tính được chỉ định khi sinh của mình,
@@ -350,7 +375,7 @@ faq:
             answer:
                 - >
                     Bởi vì cụm từ này gợi ý rằng danh xưng của ai đó chỉ là một ý thích bất chợt.
-                    Nếu ai đó chỉ “thích” được gọi là cô ấy, anh ấy sẽ không <em>thực sự</em> cảm thấy tồi tệ,
+                    Nếu ai đó chỉ “thích” được gọi là cô ấy, anh ấy sẽ không {#italics}thực sự{/italics} cảm thấy tồi tệ,
                     nếu tôi gọi anh ấy là “anh ấy”, phải không nhỉ?
                     Đằng nào thì họ trông giống như một chàng trai mà, vì vậy sẽ dễ dàng hơn đấy chứ!
                 - >
@@ -361,7 +386,7 @@ faq:
             answer:
                 - >
                     Bởi vì giới tính ≠ danh xưng. Danh xưng chỉ là ngữ pháp.
-                    Những người phi nhị giới có thể sử dụng nam/nữ bình thường, một vài người đồng tính nữ sử dụng {/anh=anh ấy} vì lí do văn hóa, v.v.
+                    Những người phi nhị giới có thể sử dụng nam/nữ bình thường, một vài người đồng tính nữ sử dụng {#link to=|/anh|}anh ấy{/link} vì lí do văn hóa, v.v.
                 - >
                     Chỉ cần nói “danh xưng” hoặc “đại từ nhân xưng” là đủ.
         bigger-problems:
@@ -373,7 +398,7 @@ faq:
                     Ngay cả những cuộc trò chuyện đơn giản cũng khiến bạn trở nên khó chịu, bất kể chúng nói về điều gì…
                 - >
                     Có rất nhiều loại vấn đề khác nhau trên thế giới này,
-                    nhưng chúng ta không nên dùng chúng làm cái cớ để loại bỏ những vấn đề mà chúng ta <em>không thực sự muốn</em> giải quyết.
+                    nhưng chúng ta không nên dùng chúng làm cái cớ để loại bỏ những vấn đề mà chúng ta {#italics}không thực sự muốn{/italics} giải quyết.
                     Trên Trái Đất có những tám tỷ người – chúng ta có thể giải quyết nhiều vấn đề cùng một lúc cơ mà!
                     Mọi người đều có nhu cầu riêng và nguồn lực của mỗi người thì khác nhau.
                 - >
@@ -432,8 +457,6 @@ links:
 
     languageVersions: 'Những ngôn ngữ khác'
 
-people: ~
-
 english:
     header: 'English'
     headerLong: 'An overview in English'
@@ -452,24 +475,23 @@ contact:
     header: 'Liên hệ'
     authors: 'Những tác giả của trang web này'
     groups:
-        all: ''
         calendar: 'Bot Lịch Đồng tính'
     faq: >
-        Trước khi bạn gửi tin nhắn, hãy <strong>xem</strong> mục {/faq=<strong>Câu hỏi thường gặp</strong>} của chúng tôi – có thể câu trả lời cho câu hỏi của bạn đã có sẵn ở đó rồi.
+        Trước khi bạn gửi tin nhắn, hãy {#bold}xem{/bold} mục {#link to=|/faq|}{#bold}Câu hỏi thường gặp{/bold}{/link} của chúng tôi – có thể câu trả lời cho câu hỏi của bạn đã có sẵn ở đó rồi.
     technical: >
-        Bạn có gặp <strong>lỗi</strong> hoặc có câu hỏi kỹ thuật nào không?
-        Vui lòng bao gồm tên người dùng (username) của bạn và <strong>càng nhiều chi tiết càng tốt</strong> trong tin nhắn của bạn
+        Bạn có gặp {#bold}lỗi{/bold} hoặc có câu hỏi kỹ thuật nào không?
+        Vui lòng bao gồm tên người dùng (username) của bạn và {#bold}càng nhiều chi tiết càng tốt{/bold} trong tin nhắn của bạn
         (thông báo lỗi như thế nào? bạn đang sử dụng điện thoại hay máy tính? bạn sử dụng trình duyệt nào?
         những bước cần thực hiện để tái hiện sự cố là gì? bạn có thể đính kèm ảnh chụp màn hình hoặc bản ghi màn hình không? v.v.)
-        Ngoài ra, vui lòng <strong>thử vô hiệu hóa những tiện ích mở rộng</strong> có thể làm lỗi trang (ví dụ: trình chặn quảng cáo chặn nhầm thứ không phải là quảng cáo) và xem nó có giúp gì không.
+        Ngoài ra, vui lòng {#bold}thử vô hiệu hóa những tiện ích mở rộng{/bold} có thể làm lỗi trang (ví dụ: trình chặn quảng cáo chặn nhầm thứ không phải là quảng cáo) và xem nó có giúp gì không.
     hate: >
         Bạn muốn gửi cho chúng tôi tin nhắn kì thị ư?
         Hãy bỏ ý định đó đi, vì chúng tôi không nói chuyện với những người phá đám đâu.
         Chúng tôi mất ít thời gian hơn để đưa email của bạn vào thư rác so với thời gian bạn viết nó đấy.
     language: >
         Chúng tôi là một tập thể hoạt động quốc tế, vậy nên những người đã tạo một phiên bản ngôn ngữ cụ thể có thể không phải là những người sẽ đọc tin nhắn của bạn.
-        Vì vậy, nếu có thể, hãy liên hệ với chúng tôi bằng <strong>tiếng Anh</strong>.
-        Nếu bạn chỉ có thể giao tiếp bằng tiếng Việt, hãy chuyển lời qua {/@jerryv=admin tiếng Việt} của chúng tôi để chúng tôi có thể hỗ trợ bạn một cách nhanh nhất.
+        Vì vậy, nếu có thể, hãy liên hệ với chúng tôi bằng {#bold}tiếng Anh{/bold}.
+        Nếu bạn chỉ có thể giao tiếp bằng tiếng Việt, hãy chuyển lời qua {#link to=|/@jerryv|}admin tiếng Việt{/link} của chúng tôi để chúng tôi có thể hỗ trợ bạn một cách nhanh nhất.
     team:
         name: 'Tập thể “Hội đồng Ngôn ngữ Trung tính”'
         nameShort: 'Tập thể'
@@ -503,7 +525,7 @@ contact:
             allies: >
                 Có một số thứ đòi hỏi quan điểm của một người phi nhị giới, có những thứ khác thì lại không nhất thiết.
                 Đó là lý do chúng tôi cũng mời các đồng minh “thẳng”.
-            how: 'Làm thế nào để tham gia? Gửi email cho chúng tôi tới {mailto:contact@pronouns.page=contact@pronouns.page}, trong đó bạn:'
+            how: 'Làm thế nào để tham gia? Gửi email cho chúng tôi tới {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, trong đó bạn:'
             application:
                 - 'giới thiệu bản thân,'
                 - 'liên kết đến trang pronouns.page của bạn,'
@@ -529,12 +551,12 @@ contact:
         version:
             header: 'Tạo phiên bản ngôn ngữ mới'
             description: >
-                Hướng dẫn tạo phiên bản ngôn ngữ mới có thể được tìm thấy {https://en.pronouns.page/new-version=ở đây}.
-                Trước khi bắt đầu, vui lòng {/liên-hệ=liên hệ} với chúng tôi để phối hợp với những người khác cũng có thể đang làm việc này.
+                Hướng dẫn tạo phiên bản ngôn ngữ mới có thể được tìm thấy {#link to=|https://en.pronouns.page/new-version|}ở đây{/link}.
+                Trước khi bắt đầu, vui lòng {#link to=|/liên-hệ|}liên hệ{/link} với chúng tôi để phối hợp với những người khác cũng có thể đang làm việc này.
         technical:
             header: 'Gửi pull request'
             description: >
-                Các nhiệm vụ kỹ thuật được quản lý trên {https://gitlab.com/PronounsPage/PronounsPage/-/boards=bảng kanban này}.
+                Các nhiệm vụ kỹ thuật được quản lý trên {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}bảng kanban này{/link}.
                 Bạn chỉ cần chọn một nhiệm vụ chưa được giao từ cột “Việc cần làm”, giao nhiệm vụ đó cho chính bạn và bắt đầu làm.
                 Đừng ngần ngại đặt câu hỏi nhé.
             footer: 'Nhiệm vụ kỹ thuật'
@@ -557,21 +579,17 @@ user:
         help: 'Để đăng nhập hoặc tạo tài khoản, bạn có thể sử dụng các nút mạng xã hội hoặc nhập email của mình vào trường bên dưới, sau đó xác nhận mã bạn sẽ nhận được trong email.'
         placeholder: 'Email (hoặc tên người dùng, nếu bạn đã có tài khoản)'
         action: 'Đăng nhập / đăng kí'
-        emailSent: 'Chúng tôi đã gửi cho bạn một email <strong>%email%</strong> có mã OTP gồm 6 chữ số. Hãy nhập mã vào đây. Mã này chỉ sử dụng một lần và có hiệu lực trong 15 phút.'
+        emailSent: 'Chúng tôi đã gửi cho bạn một email {#bold}{$email}{/bold} có mã OTP gồm 6 chữ số. Hãy nhập mã vào đây. Mã này chỉ sử dụng một lần và có hiệu lực trong 15 phút.'
         userNotFound: 'Không tìm thấy tài khoản.'
         email:
-            subject: 'Mã đăng nhập của bạn là {{code}}'
+            subject: 'Mã đăng nhập của bạn là \{\{code\}\}'
             instruction: 'Để xác nhận địa chỉ email của bạn, hãy nhập mã OTP sau trên trang web:'
             extra: 'Nếu bạn không đăng nhập vào trang web này, bạn có thể bỏ qua thông báo.'
         why: >
-            Việc đăng ký cho phép bạn quản lý thẻ của mình, ({/@example=ví dụ như thẻ này}).
-        passwordless: 'Trang web này không lưu trữ bất kì mật khẩu nào. {https://avris.it/blog/passwords-are-passé=Tìm hiểu thêm tại đây - bài viết bằng tiếng Anh.}'
+            Việc đăng ký cho phép bạn quản lý thẻ của mình, ({#link to=|/@example|}ví dụ như thẻ này{/link}).
+        passwordless: 'Trang web này không lưu trữ bất kì mật khẩu nào. {#link to=|https://avris.it/blog/passwords-are-passé|}Tìm hiểu thêm tại đây - bài viết bằng tiếng Anh.{/link}'
         domainPlaceholder: 'Tên miền'
         deprecated: 'Đã xóa bỏ'
-        depreciationNotice: >
-            Đây không phải là nhà cung cấp xác thực đáng tin cậy.
-            <a href="%link%" target="_blank" rel="noopener">Hãy đọc ở đây để biết thêm chi tiết</a>.
-            Chúng tôi khuyên bạn dùng một phương thức đăng nhập khác.
         broken: 'Lỗi đăng nhập 😢'
         brokenNotice: >
             Chúng tôi đang gặp phải một số vấn đề kỹ thuật với phương thức đăng nhập này. Nếu bạn không đăng nhập được,
@@ -587,13 +605,13 @@ user:
             invalid: 'Tên người dùng phải có độ dài từ 4 đến 16 ký tự và chỉ được chứa số, chữ cái, dấu chấm, dấu gạch nối và dấu gạch dưới.'
             taken: 'Tên người dùng này được sử dụng.'
             nonascii: >
-                Lưu ý: nếu bạn chọn tên người dùng chứa các ký tự không phải ASCII, hãy nhớ rằng trong một số trường hợp, liên kết tới hồ sơ của bạn sẽ được mã hóa thành một chuỗi ký tự kém ưa nhìn hơn: “@%encoded%”.
+                Lưu ý: nếu bạn chọn tên người dùng chứa các ký tự không phải ASCII, hãy nhớ rằng trong một số trường hợp, liên kết tới hồ sơ của bạn sẽ được mã hóa thành một chuỗi ký tự kém ưa nhìn hơn: “@{$encoded}”.
         changeEmail:
             header: 'Địa chỉ email'
             action: 'Thay đổi email'
             invalid: 'Email không hợp lệ.'
             taken: 'Địa chỉ này đã được sử dụng.'
-    logout: 'Đăng xuất @%username%'
+    logout: 'Đăng xuất @{$username}'
     logoutAll: 'Đăng xuất khỏi tất cả tài khoản'
     avatar:
         header: 'Ảnh đại diện'
@@ -601,7 +619,7 @@ user:
         failed: 'Vui lòng kết nối lại với mạng xã hội của bạn để sửa lại hình đại diện bị mất.'
         social: >
             Bạn cũng có thể lấy ảnh đại diện từ các trang mạng xã hội của bạn bằng cách chọn nó từ danh sách ở dưới đây.
-    deleteAccount: 'Xóa tài khoản @%username%'
+    deleteAccount: 'Xóa tài khoản @{$username}'
     deleteAccountConfirm: 'Bạn có chắc chắn muốn xóa tài khoản của mình không? Thao tác này sẽ không thể được hủy.'
     socialConnection:
         header: 'Phương thức đăng nhập'
@@ -609,11 +627,11 @@ user:
         connect: 'Kết nối'
         refresh: 'Làm mới'
         disconnect: 'Hủy kết nối'
-        disconnectConfirm: 'Bạn có chắc chắn muốn xóa kết nối này không? (Bạn luôn có thể đăng nhập bằng email %email%)'
+        disconnectConfirm: 'Bạn có chắc chắn muốn xóa kết nối này không? (Bạn luôn có thể đăng nhập bằng email {$email})'
     mfa:
         header: 'Xác minh hai bước'
         init: >
-            Quét mã QR sau (hoặc nhập đoạn mã phía dưới) vào ứng dụng xác thực TOTP của bạn (ví dụ như {https://authy.com/=Authy})
+            Quét mã QR sau (hoặc nhập đoạn mã phía dưới) vào ứng dụng xác thực TOTP của bạn (ví dụ như {#link to=|https://authy.com/|}Authy{/link})
             và sau đó nhập mã được tạo.
         recovery:
             header: 'Mã khôi phục'
@@ -651,10 +669,10 @@ profile:
     pronunciation:
         ipa: 'Cách phát âm trong hệ IPA'
     pronounsInfo: >
-        Bạn có thể nhập một <strong>danh xưng</strong> (ví dụ “anh ấy” hoặc “cô ấy”)
-        hoặc một <strong>đường link</strong> (ví dụ “https://vi.pronouns.page/:Vanh”).
-        Bạn cũng có thể dùng {/danh-xưng#generator=<strong>trình tạo danh xưng</strong>} để điền vào câu với các danh xưng tùy ý.
-        Nếu danh xưng của bạn là {/tránh=<strong>tên</strong>},
+        Bạn có thể nhập một {#bold}danh xưng{/bold} (ví dụ “anh ấy” hoặc “cô ấy”)
+        hoặc một {#bold}đường link{/bold} (ví dụ “https://vi.pronouns.page/:Vanh”).
+        Bạn cũng có thể dùng {#link to=|/danh-xưng#generator|}{#bold}trình tạo danh xưng{/bold}{/link} để điền vào câu với các danh xưng tùy ý.
+        Nếu danh xưng của bạn là {#link to=|/tránh|}{#bold}tên{/bold}{/link},
         bạn cũng có thể sử dụng dấu hai chấm (ví dụ “:Vanh”).
     pronounsNotFound: 'Định dạng không được chấp nhận. Vui lòng xem hướng dẫn ở trên.'
     words: 'Đại từ'
@@ -665,12 +683,12 @@ profile:
         header: 'Múi giờ'
         placeholder: 'Chọn múi giờ của bạn'
         info: >
-            Nếu bạn điền vào trường này, thẻ của bạn sẽ cho mọi người biết <strong>thời gian ở nơi bạn sống</strong>.
+            Nếu bạn điền vào trường này, thẻ của bạn sẽ cho mọi người biết {#bold}thời gian ở nơi bạn sống{/bold}.
             Bạn cũng có thể chọn công khai vị trí gần đúng của mình. (Với những bạn ở Việt Nam, vị trí có thể sẽ hiện là Bangkok (Thái Lan).)
         detect: 'Phát hiện'
         publishArea: 'Công khai châu lục trong thẻ của bạn'
         publishLocation: 'Công khai vị trí trong thẻ của bạn'
-        time: 'Bây giờ là %time% vào ngày %weekday% ở giờ của mình'
+        time: 'Bây giờ là {$time} vào ngày {$weekday} ở giờ của mình'
         approximate: 'Đây chỉ là vị trí gần đúng'
         areas:
             Africa: 'Châu Phi'
@@ -700,8 +718,8 @@ profile:
         header: 'Liên kết đã được xác minh'
         info: >
             Các liên kết mà một người đặt công khai trong hồ sơ sẽ được đánh dấu bằng biểu tượng khiên có dấu tích,
-            nếu chúng được xác minh bằng cách đăng nhập bằng cách sử dụng mạng xã hội nhất định hoặc bằng mã <code>rel="me"</code> trỏ lại thẻ này.
-            Các liên kết của chúng tôi cũng bao gồm thẻ <code>rel="me"</code> để các trang web khác cũng có thể xác minh thẻ của bạn.
+            nếu chúng được xác minh bằng cách đăng nhập bằng cách sử dụng mạng xã hội nhất định hoặc bằng mã {#code}rel="me"{/code} trỏ lại thẻ này.
+            Các liên kết của chúng tôi cũng bao gồm thẻ {#code}rel="me"{/code} để các trang web khác cũng có thể xác minh thẻ của bạn.
     column: 'Cột'
     opinions:
         header: 'Chú thích/ý kiến'
@@ -732,7 +750,7 @@ profile:
             invalidOpinion: 'Không tìm thấy biểu tượng đã chọn trong phần chú thích ở trên'
         custom: 'chú thích được người dùng tự thêm:'
     expendableList:
-        more: '… và %count% mục khác'
+        more: '… và {$count} mục khác'
         show: '(nhấn để mở rộng)'
     header: 'Thẻ'
     list: 'Thẻ của bạn'
@@ -763,33 +781,33 @@ profile:
         description: 'Chỉ bạn mới có thể xem phần này'
     language:
         header: 'Ngôn ngữ'
-        description: 'Thẻ của @%username% cũng có ở các ngôn ngữ sau'
+        description: 'Thẻ của @{$username} cũng có ở các ngôn ngữ sau'
     circles:
         header: 'Vòng bạn bè của tôi'
         info: >
-            Trong trường này, bạn có thể gắn thẻ <strong>những người thân với bạn nhất</strong> cùng với
+            Trong trường này, bạn có thể gắn thẻ {#bold}những người thân với bạn nhất{/bold} cùng với
             những từ (phi) giới tính mà bạn dùng để chỉ họ (ví dụ: “bạn đời” hoặc “vợ” hoặc “chồng”).
-            Trang này không phải là mạng xã hội, đây <strong>không phải danh sách bạn bè hay người theo dõi</strong>, vậy nên trường này được để khá ngắn.
-            Hãy nhớ rằng những người mà bạn gắn thẻ ở đây <strong>sẽ thấy nội dung bạn viết</strong>
+            Trang này không phải là mạng xã hội, đây {#bold}không phải danh sách bạn bè hay người theo dõi{/bold}, vậy nên trường này được để khá ngắn.
+            Hãy nhớ rằng những người mà bạn gắn thẻ ở đây {#bold}sẽ thấy nội dung bạn viết{/bold}
             – và có thể báo cáo bạn về hành vi quấy rối, nếu bạn viết những điều tiêu cực về họ.
-            Nếu một người trong vòng bạn bè của bạn cũng thêm bạn vào vòng của họ, mối quan hệ này sẽ được đánh dấu bằng [s:shield-check].
+            Nếu một người trong vòng bạn bè của bạn cũng thêm bạn vào vòng của họ, mối quan hệ này sẽ được đánh dấu bằng {#icon name=|s:shield-check|/}.
         relationship: 'Mối quan hệ (ví dụ “bạn đời”, “bạn thân“)'
         mutual: 'Mối quan hệ này có qua lại'
         yourMentions:
             header: 'Vòng bạn bè của người khác'
             description: >
                 Đây là danh sách những người đã thêm bạn vào vòng bạn bè của họ.
-                Nếu bạn cũng thêm họ, dấu tích [s:shield-check] sẽ xuất hiện trong thẻ của cả hai bạn.
+                Nếu bạn cũng thêm họ, dấu tích {#icon name=|s:shield-check|/} sẽ xuất hiện trong thẻ của cả hai bạn.
         validation:
             userNotFound: 'Người dùng không tồn tại'
             required: 'Mối quan hệ là trường bắt buộc'
         removeSelf:
             action: 'Xóa hồ sơ của bạn'
-            confirm: 'Bạn có chắc chắn muốn xóa hồ sơ của bạn khỏi vòng bạn bè của @%username% không?'
+            confirm: 'Bạn có chắc chắn muốn xóa hồ sơ của bạn khỏi vòng bạn bè của @{$username} không?'
     sensitive:
         header: 'Cảnh báo nội dung'
         info: >
-            Một số nội dung có thể được cho phép theo như {/điều-khoản=Điều khoản Dịch vụ} của chúng tôi,
+            Một số nội dung có thể được cho phép theo như {#link to=|/điều-khoản|}Điều khoản Dịch vụ{/link} của chúng tôi,
             nhưng vẫn không phù hợp với trẻ vị thành niên, hoặc có khả năng gợi tổn thương, v.v.
             Hãy tôn trọng những người đến xem thẻ của bạn và cảnh báo họ trước.
             Ví dụ về CW có thể là “có đề cập đến rượu”, “gợi dục”, “đề cập đến sự kì thị người đồng tính”,…
@@ -830,7 +848,7 @@ profile:
             - 'chữ được ==làm nổi bật=='
             - 'chữ ^in nhỏ viết trên^'
             - 'chữ ~in nhỏ viết dưới~'
-            - 'dùng dấu gạch chéo ngược để \_không áp dụng\_ Markdown'
+            - 'dùng dấu gạch chéo ngược để \\_không áp dụng\\_ Markdown'
     calendar:
         header: 'Lịch'
         customEvents:
@@ -861,19 +879,19 @@ crud:
     all: 'Tất cả'
     author: 'Đã được thêm bởi'
     saved: 'Đã lưu thay đổi thành công!'
-    loginRequired: '{/tài-khoản=Đăng nhập} để gửi mục'
-    copy: 'Sao chép đường link'
-    download: 'Tải xuống'
+    loginRequired: '{#link to=|/tài-khoản|}Đăng nhập{/link} để gửi mục'
+    copyLink: 'Sao chép đường link'
+    download: 'Tải xuống {$name}'
     loadAll: 'Hiện tất cả…'
     validation:
         genericForm: 'Biểu mẫu không hợp lệ. Vui lòng khắc phục sự cố và gửi lại.'
-        listMaxLength: 'Số phần tử tối đa trong danh sách này là %maxlength%.'
+        listMaxLength: 'Số phần tử tối đa trong danh sách này là {$maxlength}.'
         invalidLink: 'Định dạng URL không hợp lệ'
     alt: 'Văn bản thay thế'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Mã nguồn} và nội dung trên trang web này được cấp phép theo {/license=OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Mã nguồn{/link} và nội dung trên trang web này được cấp phép theo {#link to=|/license|}OQL{/link}.
     links: 'Liên hệ'
     legal: 'Tài liệu Pháp lý'
     financial: 'Minh bạch tài chính'
@@ -896,8 +914,8 @@ footer:
     source: 'Mã nguồn'
     version: 'Phiên bản:'
     using: >
-        Trang web có dùng {https://www.gradientmagic.com/=gradientmagic.com} và
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+        Trang web có dùng {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} và
+        {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}
 
 notFound:
     message: 'Không tìm thấy trang'
@@ -918,22 +936,22 @@ confirm:
 terms:
     header: 'Điều khoản Dịch vụ'
     lastUpdate: 'Cập nhật lần cuối vào'
-    consent: 'Bằng cách đăng ký, bạn chấp nhận {/điều-khoản=Điều khoản Dịch vụ} của chúng tôi.'
+    consent: 'Bằng cách đăng ký, bạn chấp nhận {#link to=|/điều-khoản|}Điều khoản Dịch vụ{/link} của chúng tôi.'
     # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
     translationDisclaimer: >
         Văn bản sau đây chỉ là một bản dịch phụ trợ.
         Phiên bản có tính ràng buộc pháp lý duy nhất của Điều khoản Dịch vụ là phiên bản tiếng Anh ở
-        {https://en.pronouns.page/terms=đây}.
+        {#link to=|https://en.pronouns.page/terms|}đây{/link}.
     content:
         intro: >
             Các Điều khoản Dịch vụ này chi phối việc bạn truy cập và sử dụng Dịch vụ được cung cấp trên trang web
-            <strong>pronouns.page</strong> và các tên miền phụ và tên miền liên quan,
+            {#bold}pronouns.page{/bold} và các tên miền phụ và tên miền liên quan,
             vận hành bởi tập thể “Hội đồng Ngôn ngữ Trung tính”
             và Nero Network (Hà Lan, số Đăng ký Thương mại KVK 88409120)
             và có thể liên hệ qua email:
         consent: >
             Bằng cách sử dụng Dịch vụ, bạn đồng ý với các Điều khoản Dịch vụ này và bạn đồng ý
-            để chúng tôi thu thập và xử lý dữ liệu của bạn như được mô tả trong {/chính-sách-bảo-mật=Chính sách Bảo mật của chúng tôi}.
+            để chúng tôi thu thập và xử lý dữ liệu của bạn như được mô tả trong {#link to=|/chính-sách-bảo-mật|}Chính sách Bảo mật của chúng tôi{/link}.
         accounts:
             header: 'Người dùng và tài khoản'
             age: >
@@ -1011,14 +1029,14 @@ privacy:
             description: >
                 Chúng tôi sử dụng cookie và bộ nhớ cục bộ để lưu các tùy chọn của bạn (ví dụ: chế độ tối)
                 và chúng tôi sử dụng các công cụ của bên thứ ba tôn trọng quyền riêng tư (Cloudflare Turnstile, Plausible) mà có thể lưu trữ cookie của riêng họ.
-            details: 'Bạn có thể đọc thêm trong {/chính-sách-bảo-mật=Chính sách bảo mật} của chúng tôi.'
+            details: 'Bạn có thể đọc thêm trong {#link to=|/chính-sách-bảo-mật|}Chính sách bảo mật{/link} của chúng tôi.'
         optional:
             header: 'Cookie không bắt buộc'
             description: >
                 Chúng tôi hiển thị quảng cáo để tạo thu nhập cho dự án.
                 Bạn có thể đồng ý cho các bên thứ ba có liên quan lưu trữ thông tin về bạn
                 cho mục đích thu thập số liệu thống kê và cá nhân hóa quảng cáo.
-            details: 'Bạn có thể đọc thêm trong {https://g.ezoic.net/privacy/pronouns.page=Chính sách bảo mật} của Ezoic.'
+            details: 'Bạn có thể đọc thêm trong {#link to=|https://g.ezoic.net/privacy/pronouns.page|}Chính sách bảo mật{/link} của Ezoic.'
         accept: 'Chấp nhận'
         reject: 'Từ chối'
         revoke: 'Thu hồi sự đồng ý với quảng cáo cá nhân hóa'
@@ -1031,7 +1049,7 @@ admin:
         email: 'Email'
         roles: 'Quyền'
         profiles: 'Thẻ'
-        confirmRole: 'Bạn có chắc chắn muốn thay đổi vai trò của @%username% sang "%role%" không?'
+        confirmRole: 'Bạn có chắc chắn muốn thay đổi vai trò của @{$username} sang "{$role}" không?'
 
 table:
     empty: 'Trống…'
@@ -1082,15 +1100,15 @@ ban:
     visible: '(sẽ được hiển thị cho người dùng)'
     terms: 'Quy tắc điều khoản bị phá vỡ (bắt buộc)'
     action: 'Cấm người này'
-    confirm: 'Bạn có chắc chắn muốn cấm @%username% không?'
-    confirmUnban: 'Bạn có chắc chắn muốn xóa lệnh cấm (đề xuất) của @%username% không? Hãy nhớ rằng những trường hợp như vậy nên được thảo luận trên nhóm Discord'
+    confirm: 'Bạn có chắc chắn muốn cấm @{$username} không?'
+    confirmUnban: 'Bạn có chắc chắn muốn xóa lệnh cấm (đề xuất) của @{$username} không? Hãy nhớ rằng những trường hợp như vậy nên được thảo luận trên nhóm Discord'
     header: 'Hồ sơ của bạn không còn công khai.'
     banned: 'Hồ sơ không được công khai.'
-    termsIntro: 'Theo {/điều-khoản=Điều khoản dịch vụ} của chúng tôi'
+    termsIntro: 'Theo {#link to=|/điều-khoản|}Điều khoản dịch vụ{/link} của chúng tôi'
     appeal: >
         Việc điều hành (mod) là một chủ đề khá phức tạp và tế nhị. Nó được thực hiện bởi các tình nguyện viên, và họ có thể không phải lúc nào cũng đồng ý với nhau
-        hoặc nhận thức được một số vấn đề. Nếu bạn cho rằng tài khoản của mình không vi phạm {/điều-khoản=Điều khoản dịch vụ} của chúng tôi,
-        vui lòng liên hệ với chúng tôi tại {mailto:moderation@pronouns.page=moderation@pronouns.page} và chúng tôi sẽ xem xét trường hợp của bạn trong một nhóm lớn hơn.
+        hoặc nhận thức được một số vấn đề. Nếu bạn cho rằng tài khoản của mình không vi phạm {#link to=|/điều-khoản|}Điều khoản dịch vụ{/link} của chúng tôi,
+        vui lòng liên hệ với chúng tôi tại {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link} và chúng tôi sẽ xem xét trường hợp của bạn trong một nhóm lớn hơn.
     appealEmail: >
         Việc điều hành (mod) là một chủ đề khá phức tạp và tế nhị. Nó được thực hiện bởi các tình nguyện viên, và họ có thể không phải lúc nào cũng đồng ý với nhau
         hoặc nhận thức được một số vấn đề. Nếu bạn cho rằng tài khoản của mình không vi phạm Điều khoản dịch vụ của chúng tôi,
@@ -1099,9 +1117,9 @@ ban:
 report:
     action: 'Báo cáo lạm dụng'
     comment: 'Vui lòng giải thích ngắn gọn về vấn đề của hồ sơ này'
-    confirm: 'Bạn có chắc chắn muốn báo cáo @%username% không?'
+    confirm: 'Bạn có chắc chắn muốn báo cáo @{$username} không?'
     sent: 'Báo cáo của bạn đã được gửi đi. Cảm ơn bạn đã giúp đỡ!'
-    terms: 'Hãy lưu ý những khoản bị cấm theo {/điều-khoản=Điều khoản dịch vụ} của chúng tôi'
+    terms: 'Hãy lưu ý những khoản bị cấm theo {#link to=|/điều-khoản|}Điều khoản dịch vụ{/link} của chúng tôi'
     hoarding: 'Vui lòng không báo cáo về việc “tích trữ tên người dùng”. Chúng tôi tự động xóa các tài khoản không có thẻ sau một thời gian không hoạt động. Báo cáo của bạn sẽ không đẩy nhanh tiến độ việc này.'
 
 translationMode:
@@ -1334,7 +1352,7 @@ flags_alt:
 calendar:
     header: 'Lịch'
     headerLong: 'Lịch đồng tính'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Tháng Một'
         2: 'Tháng Hai'
@@ -1349,24 +1367,24 @@ calendar:
         11: 'Tháng Mười một'
         12: 'Tháng Mười hai'
     dates:
-        1: '%day% tháng 1'
-        2: '%day% tháng 2'
-        3: '%day% tháng 3'
-        4: '%day% tháng 4'
-        5: '%day% tháng 5'
-        6: '%day% tháng 6'
-        7: '%day% tháng 7'
-        8: '%day% tháng 8'
-        9: '%day% tháng 9'
-        10: '%day% tháng 10'
-        11: '%day% tháng 11'
-        12: '%day% tháng 12'
+        1: '{$day} tháng 1'
+        2: '{$day} tháng 2'
+        3: '{$day} tháng 3'
+        4: '{$day} tháng 4'
+        5: '{$day} tháng 5'
+        6: '{$day} tháng 6'
+        7: '{$day} tháng 7'
+        8: '{$day} tháng 8'
+        9: '{$day} tháng 9'
+        10: '{$day} tháng 10'
+        11: '{$day} tháng 11'
+        12: '{$day} tháng 12'
     events:
         pride_month: 'Tháng tự hào LGBT'
         trans_month: 'Tháng Nhận thức về người Chuyển giới'
         zaimki_birthday: 'Ngày sinh của Dự án Pronouns.page'
         agender_day: 'Ngày Quốc tế Vô giới'
-        asexuality_day: '{https://internationalasexualityday.org/vi/=Ngày Quốc tế Vô tính}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/vi/|}Ngày Quốc tế Vô tính{/link}'
         bisexuality_day: 'Ngày Kỉ niệm Song tính'
         drag_day: 'Ngày Thời trang Hoán giới'
         idahobit: 'Ngày Quốc tế chống kì thị đồng tính, song tính, lưỡng tính và chuyển giới'
@@ -1469,8 +1487,8 @@ calendar:
         bi_creators_day: 'Ngày Người Sáng tạo Nội dung Song tinh'
         wrath_month: 'Tháng Thịnh nộ của Người Đồng tính'
         lesbian_aunts_day: 'Ngày Các dì Đồng tính'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Ngày Hiện diện Người Phi ái}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ngày Hiện diện người phi đơn ái}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Ngày Hiện diện Người Phi ái{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Ngày Hiện diện người phi đơn ái{/link}'
         aplatonic_visibility_day: 'Ngày Hiện diện Người Phi ái'
     banner: 'Chúng tôi đang kỉ niệm hoặc tưởng nhớ'
     celebrating_custom: 'được kỉ niệm'

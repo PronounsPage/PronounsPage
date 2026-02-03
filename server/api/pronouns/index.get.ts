@@ -1,6 +1,6 @@
-import { getLocale, loadConfig, loadPronouns } from '~/server/data.ts';
-import { getPronounExamples, makePublicPronoun } from '~/server/pronouns.ts';
-import type { PublicPronoun } from '~/server/pronouns.ts';
+import { getLocale, loadConfig, loadPronouns } from '~~/server/data.ts';
+import { getPronounExamples, makePublicPronoun } from '~~/server/pronouns.ts';
+import type { PublicPronoun } from '~~/server/pronouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
         loadPronouns(locale),
         getPronounExamples(event),
     ]);
-    checkIsConfigEnabledOr404(config, 'pronouns');
+    checkIsConfigEnabled(config, 'pronouns');
 
     const publicPronouns: Record<string, PublicPronoun> = {};
     for (const [name, pronoun] of Object.entries(pronouns)) {

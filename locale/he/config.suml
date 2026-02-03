@@ -32,24 +32,11 @@ pronouns:
         examples: ['he&she', 'he&they', 'she&they']
     null: false
     emoji: false
-    mirror:
-        route: 'mirror'
-        name: 'Mirror pronouns / Mirrorpronominal'
-        description: >
-            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
-        example:
-            - 'Person A uses mirror pronouns.'
-            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
-            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
+    mirror: false
     others: 'Other pronouns'
 
 pronunciation:
-    enabled: true
-    voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
-            engine: 'neural'
+    enabled: false
 
 sources:
     enabled: true
@@ -65,7 +52,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -118,20 +104,8 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
-    enabled: true
-    route: 'english'
-    pronounGroups:
-        -
-            name: 'Normative forms'
-            description:
-                - >
-                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
-                    – either the same as their gender assigned at birth or the opposite.
-                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: { on: 'Masculine', ona: 'Feminine' }
+    enabled: false
 
 faq:
     enabled: true

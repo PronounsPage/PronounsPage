@@ -1,20 +1,72 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["config:recommended", "npm:unpublishSafe"],
+    "extends": [
+        "config:recommended",
+        "security:minimumReleaseAgeNpm"
+    ],
     "configMigration": true,
     "dependencyDashboardApproval": true,
     "dependencyDashboardOSVVulnerabilitySummary": "all",
-    "ignorePaths": ["census/**", "new/**"],
-    "labels": ["Updates/Upgrades"],
+    "ignorePaths": [
+        "census/**"
+    ],
+    "labels": [
+        "Updates/Upgrades"
+    ],
     "osvVulnerabilityAlerts": true,
-    "packageRules": [{
-        "groupName": "eslint",
-        "matchPackageNames": ["eslint**", "@nuxt/eslint"]
-    }, {
-        "groupName": "sentry",
-        "matchPackageNames": ["@sentry/**"]
-    }],
-    "postUpdateOptions": ["pnpmDedupe"],
+    "packageRules": [
+        {
+            "groupName": "eslint",
+            "matchPackageNames": [
+                "eslint**",
+                "@nuxt/eslint"
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
+        },
+        {
+            "groupName": "test",
+            "matchPackageNames": [
+                "vitest",
+                "@nuxt/test-utils",
+                "@playwright/test",
+                "@vitest/coverage-v8"
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
+        },
+        {
+            "groupName": "typescript",
+            "matchPackageNames": [
+                "typescript",
+                "vue-tsc"
+            ],
+            "automerge": true,
+            "automergeType": "branch",
+            "dependencyDashboardApproval": false
+        },
+        {
+            "groupName": "nuxt",
+            "matchPackageNames": [
+                "nuxt",
+                "@nuxtjs/**",
+                "@pinia/nuxt",
+                "@vite-pwa/nuxt"
+            ],
+            "dependencyDashboardApproval": false
+        },
+        {
+            "groupName": "sentry",
+            "matchPackageNames": [
+                "@sentry/**"
+            ]
+        }
+    ],
+    "postUpdateOptions": [
+        "pnpmDedupe"
+    ],
     "rangeStrategy": "bump",
     "vulnerabilityAlerts": {
         "dependencyDashboardApproval": false

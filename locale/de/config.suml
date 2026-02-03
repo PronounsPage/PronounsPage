@@ -67,6 +67,168 @@ pronouns:
         - 'adverb_back_then'
         - 'adverb_by'
         - 'adjective_back_then'
+    grammarTables:
+        simple:
+            -
+                columnHeader:
+                    -
+                        name: 'Nominativ'
+                        short: 'N'
+                    -
+                        name: 'Possessiv'
+                        short: 'P'
+                    -
+                        name: 'Dativ'
+                        short: 'D'
+                    -
+                        name: 'Akkusativ'
+                        short: 'A'
+                sections:
+                    -
+                        variants:
+                            -
+                                cells:
+                                    - 'pronoun_n'
+                                    -
+                                        morpheme: 'possessive_determiner_m_n'
+                                        highlightsMorphemes:
+                                            - 'possessive_determiner_f_n'
+                                            - 'possessive_determiner_f_d'
+                                            - 'possessive_determiner_f_a'
+                                            - 'possessive_determiner_f_g'
+                                            - 'possessive_determiner_m_n'
+                                            - 'possessive_determiner_m_d'
+                                            - 'possessive_determiner_m_a'
+                                            - 'possessive_determiner_m_g'
+                                            - 'possessive_determiner_n_n'
+                                            - 'possessive_determiner_n_d'
+                                            - 'possessive_determiner_n_a'
+                                            - 'possessive_determiner_n_g'
+                                            - 'possessive_determiner_x_n'
+                                            - 'possessive_determiner_x_d'
+                                            - 'possessive_determiner_x_a'
+                                            - 'possessive_determiner_x_g'
+                                            - 'possessive_determiner_pl_n'
+                                            - 'possessive_determiner_pl_d'
+                                            - 'possessive_determiner_pl_a'
+                                            - 'possessive_determiner_pl_g'
+                                            - 'possessive_pronoun_f_n'
+                                            - 'possessive_pronoun_f_d'
+                                            - 'possessive_pronoun_f_a'
+                                            - 'possessive_pronoun_f_g'
+                                            - 'possessive_pronoun_m_n'
+                                            - 'possessive_pronoun_m_d'
+                                            - 'possessive_pronoun_m_a'
+                                            - 'possessive_pronoun_m_g'
+                                            - 'possessive_pronoun_n_n'
+                                            - 'possessive_pronoun_n_d'
+                                            - 'possessive_pronoun_n_a'
+                                            - 'possessive_pronoun_n_g'
+                                            - 'possessive_pronoun_x_n'
+                                            - 'possessive_pronoun_x_d'
+                                            - 'possessive_pronoun_x_a'
+                                            - 'possessive_pronoun_x_g'
+                                            - 'possessive_pronoun_pl_n'
+                                            - 'possessive_pronoun_pl_d'
+                                            - 'possessive_pronoun_pl_a'
+                                            - 'possessive_pronoun_pl_g'
+                                    - 'pronoun_d'
+                                    - 'pronoun_a'
+        comprehensive:
+            -
+                columnHeader:
+                    -
+                        name: 'Nominativ'
+                        short: 'N'
+                    -
+                        name: 'Genitiv'
+                        short: 'G'
+                    -
+                        name: 'Dativ'
+                        short: 'D'
+                    -
+                        name: 'Akkusativ'
+                        short: 'A'
+                sections:
+                    -
+                        header:
+                            name: 'Personalpronomen'
+                            short: 'Personalp.'
+                        variants:
+                            base: 'pronoun'
+                            type: 'case'
+                    -
+                        header:
+                            name: 'Possessivartikel'
+                            short: 'Possessivart.'
+                        variants:
+                            base: 'possessive_determiner'
+                            type: 'declension-with-case'
+                    -
+                        header:
+                            name: 'Possessivpronomen'
+                            short: 'Possessivp.'
+                        variants:
+                            base: 'possessive_pronoun'
+                            type: 'declension-with-case'
+                    -
+                        header:
+                            name: 'Relativpronomen'
+                            short: 'Relativp.'
+                        variants:
+                            base: 'relative'
+                            type: 'case'
+                    -
+                        header:
+                            name: 'Demonstrativpronomen'
+                            short: 'Demonstrativp.'
+                        variants:
+                            base: 'demonstrative'
+                            type: 'case'
+            -
+                columnHeader:
+                    -
+                        name: ''
+                        short: ''
+                sections:
+                    -
+                        header:
+                            name: 'weitere Pronomen'
+                            short: 'weitere P.'
+                        variants:
+                            -
+                                name: 'gleicher Art'
+                                cells:
+                                    - 'pronoun_equal'
+                            -
+                                name: 'zugehörig'
+                                cells:
+                                    - 'possessive_pronoun_substantivized'
+                    -
+                        header:
+                            name: 'Adverbien'
+                            short: 'Adverb.'
+                        variants:
+                            -
+                                name: 'wegen'
+                                cells:
+                                    - 'adverb_because'
+                            -
+                                name: 'damals'
+                                cells:
+                                    - 'adverb_back_then'
+                            -
+                                name: 'von'
+                                cells:
+                                    - 'adverb_by'
+                    -
+                        header:
+                            name: 'spezifische Adjektive'
+                            short: 'spez. Adj.'
+                        variants:
+                            -
+                                cells:
+                                    - 'adjective_back_then'
     route: 'pronomen'
     any: 'beliebige'
     comprehensive: 'erweitert'
@@ -207,9 +369,9 @@ pronouns:
                 header: 'Name oder Initialen anstelle von Pronomen'
                 normative: true
                 examples:
-                    - ['Ich habe gestern mit ihm gesprochen', 'Ich habe gestern mit {/:Sky=Sky} gesprochen']
-                    - ['Sie ist sehr hübsch', '{/:Soph=Soph} ist sehr hübsch']
-                    - ['Ihre Abschlussfeier beginnt bald', '{/:K=K}s Abschlussfeier beginnt bald']
+                    - ['Ich habe gestern mit ihm gesprochen', 'Ich habe gestern mit {#link to=|/:Sky|}Sky{/link} gesprochen']
+                    - ['Sie ist sehr hübsch', '{#link to=|/:Soph|}Soph{/link} ist sehr hübsch']
+                    - ['Ihre Abschlussfeier beginnt bald', '{#link to=|/:K|}K{/link}s Abschlussfeier beginnt bald']
             -
                 header: 'Passive Formulierung'
                 normative: true
@@ -294,25 +456,7 @@ pronouns:
             adverb_by: '#seits'
         examples: ['💫', '🧡', '🦄']
     mirror:
-        route: 'spiegelpronomen'
-        name: 'Spiegelpronomen / Mirror Pronouns'
-        description: >
-            Eine Person, die Spiegelpronomen verwendet, möchte mit den gleichen Pronomen angesprochen werden,
-            wie die Person, die gerade spricht.
-            Siehe {https://queer-lexikon.net/2023/03/14/kummerkastenantwort-3-378-wie-funktionieren-mirror-pronouns/=
-            <em>Wie funktionieren mirror pronouns?</em> im Queer Lexikon}
-        example:
-            - 'Person A benutzt Spiegelpronomen.'
-            - >
-                Person B benutzt {/er=er/ihm}, wenn er über Person A spricht,
-                benutzt er „er/ihm“ um über ihn zu sprechen.
-            - >
-                Person C benutzt {/dey=dey/denen} und {/en/em=en/em}, wenn dey über Person A spricht,
-                benutzt en entweder „dey/denen“ oder „en/em“.
-            - >
-                Person D benutzt keine Pronomen, wenn Person D über Person A spricht,
-                wird der Name von Person A verwendet oder die Sätze so umformuliert,
-                dass keine geschlechtsspezifischen Pronomen auftreten.
+        routes: ['spiegelpronomen', 'mirror-pronouns']
     ask:
         routes: ['nachfragen', 'frage-mich']
     others: 'Andere Pronomen'
@@ -326,11 +470,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        DE:
-            language: 'de-DE'
-            voice: 'Vicki'
-            engine: 'standard'
+    voices: ['de']
 
 sources:
     enabled: true
@@ -372,7 +512,8 @@ nouns:
             key: 'grammatik'
             text: 'Grammatik'
             icon: 'spell-check'
-    declension: false
+    declension:
+        enabled: true
     submit: true
     templates:
         enabled: true
@@ -429,7 +570,140 @@ people:
     enabled: false
 
 english:
-    enabled: false
+    enabled: true
+    route: 'english'
+    pronounGroups:
+        -
+            name: 'Normative forms'
+            description:
+                - >
+                    Because of the limitations of Polish grammar, or simply because they just prefer it that way,
+                    many nonbinary people decide to simply use “he” ({#link to=|/er|}„er”{/link}) or “she” ({#link to=|/sie|}„sie”{/link})
+                    – either the same as their gender assigned at birth or the opposite.
+                    That doesn’t make them any less nonbinary! Pronouns ≠ gender.
+            table:
+                - { pronoun: 'er', description: 'Masculine' }
+                - { pronoun: 'sie', description: 'Feminine' }
+        -
+            name: 'Neutrative forms'
+            description:
+                - >
+                    German has three grammatical genders: masculine, feminine and neuter.
+                    Why don’t enbies simply use neuter then?
+                - >
+                    The thing is, historically this grammatical gender has only been applied
+                    to inanimate objects, pets and kids (in a very limited way).
+                    To apply it for adults sounds dehumanizing for most cis listeners.
+                - >
+                    In a way, a parallel could be drawn between the Polish neuter forms and the English “it” pronoun.
+                    To call someone an “it” is offensive
+                    – unless it itself wants us to use “it/its” {#link to=|https://twitter.com/search?q=it%2Fits&f=user|}(and many do){/link}.
+                    The main difference is that English has singular “they”,
+                    while German doesn’t yet have any normative form that would fit better.
+                - >
+                    There’s one more issue with neuter, though: it is neutral in nominative (the “who?”),
+                    but in other cases (the “whose?”, “whom?”, etc.) if falls back to being identical to masculine forms.
+                    That’s why some enbies mix multiple forms, for instance using feminine or plural forms in other cases.
+            table:
+                - { pronoun: 'es', description: 'Neutrative' }
+                - { pronoun: 'es/ihr', description: 'Neutrative with female declension' }
+        -
+            name: 'Plural forms'
+            description:
+                - >
+                    There is technically no genus in the German plural.
+                    Bad news is that there’s two gendered forms in plural when constructing nouns.
+                    By a very patriarchal logic in a binary world, a group which just one man receives the masculine plural,
+                    while a women-only group gets a suffix to make it a feminine plural.
+                    However, this problem does not show when just looking at pronouns.
+                - >
+                    There is still one small problem with using plural pronouns,
+                    as they are quite similar to the feminine ones.
+                    Some enbies avoid this by using the plural article.
+                    While also being the article of the feminine singular,
+                    this has not the heavy connotation of being a feminine pronoun.
+            table:
+                - { pronoun: 'sie/:plural', description: 'Normative plural' }
+                - { pronoun: 'die/:plural', description: 'Adjusted plural' }
+                - { pronoun: 'die', description: 'Adjusted plural as singular' }
+        -
+            name: 'No pronouns'
+            description:
+                - >
+                    As in English, it is possible to ditch gendered language in case of pronouns and possessives
+                    by just using the name.
+                - >
+                    There are some forms that are not expressible that way, but most of the time
+                    it can be easily circumvented.
+                - >
+                    As German has its specials in grammar, names ending with s, x, z or ß
+                    will not follow the rule to have a s for their possessives appended apostrophe,
+                    but instead an apostrophe.
+            table:
+                - { pronoun: ':Toni' }
+                - { pronoun: ':Alex' }
+        -
+            name: 'Neopronouns similar to “they/them”'
+            description:
+                - >
+                    “they/them” is quite popular in English, so a very popular idea is to apply it in German too.
+                    By combining a Germanized version of “they” and “them” for the respective cases
+                    and adding neutral plural forms, a neutral pronoun set can be constructed.
+                - >
+                    However, it has some shortcomings with some lesser used forms which might need to be replaced
+                    with our syntax constructs or resorting to a different pronoun set.
+            table:
+                - { pronoun: 'they', description: 'English version' }
+                - { pronoun: 'dey', description: 'Germanized version (A)' }
+                - { pronoun: 'dey/denen/demm', description: 'Germanized version (B)' }
+        -
+            name: 'Neopronouns with new stem'
+            description:
+                - >
+                    There are many ideas with entirely new word stems functioning as neopronouns.
+                - >
+                    They differ in how many forms they cover, but all of them are suitable for basic conversations.
+                    Some of them are even related to a neutral noun convention,
+                    covering nearly every aspect of gendering in German.
+            table:
+                - { pronoun: 'en/em' }
+                - { pronoun: 'nin' }
+                - { pronoun: 'mensch' }
+        -
+            name: 'Neopronouns by fusion'
+            description:
+                - >
+                    One can also take the two binary forms and fuse them together
+                    to build the different forms.
+                    They are pronounced differently to just chaining both normative forms.
+            table:
+                - { pronoun: 'sier' }
+                - { pronoun: 'xier' }
+        -
+            name: 'Placeholder forms'
+            description:
+                - >
+                    Another approach is to take the part of the word that differs between the male and female form,
+                    and to either replace it with a placeholder, or use the placeholder to merge those parts together.
+                    For instance “dear reader” can be translated as „liebe:r Leser:in”, „liebe*r Leser*in”,
+                    „lieb* Les*erin”,  etc.
+                - >
+                    The main usage of such forms is to address a group of people or an unspecified person
+                    (“dear reader”), however there are nonbinary people who use it as a specific pronoun.
+                    It's very easy to understand the intent behind using those forms,
+                    even to listeners unfamiliar with the concept of nonbinary.
+                    The main disadvantage is that in most cases they are only usable in writing,
+                    while some forms are hard or impossible to pronounce.
+            table:
+                - { pronoun: 'er:sie' }
+                - { pronoun: 'er*sie' }
+                - { pronoun: 'er_sie' }
+        -
+            name: 'Interchangeable forms'
+            description:
+                - >
+                    Many nonbinary people use more than one form interchangeably
+                    and are fine with being called either of them.
 
 faq:
     enabled: true
@@ -437,6 +711,7 @@ faq:
 
 links:
     enabled: true
+    split: true
     route: 'links'
     blogRoute: 'blog'
     links:

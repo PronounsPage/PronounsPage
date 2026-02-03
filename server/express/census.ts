@@ -6,13 +6,13 @@ import sha1 from 'sha1';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
-import { intersection, difference } from '../../src/sets.ts';
-import { buildChart } from '../../src/stats.ts';
 import { auditLog } from '../audit.ts';
 
-import type { Aggregate, Config } from '~/locale/config.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
+import { groupBy, handleErrorAsync, PermissionAreas } from '#shared/helpers.ts';
+import { intersection, difference } from '#shared/sets.ts';
+import type { Aggregate, Config } from '~~/locale/config.ts';
+import { buildChart } from '~~/server/buildStats.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 
 interface CensusRow {
     id: string;
@@ -113,16 +113,19 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
     const writins = JSON.parse(req.body.writins);
 
     const id = ulid();
-    await req.db.get(SQL`INSERT INTO census (id, locale, edition, answers, writins, suspicious, relevant, troll) VALUES (
-        ${id},
-        ${config.locale},
-        ${config.census.edition},
-        ${req.body.answers},
-        ${req.body.writins},
-        ${await hasFinished(req, config)},
-        ${boolToInt(isRelevant(config, answers))},
-        ${boolToInt(isTroll(config, answers, writins))}
-    )`);
+    await req.db.get(SQL`
+        INSERT INTO census (id, locale, edition, answers, writins, suspicious, relevant, troll)
+        VALUES (
+            ${id},
+            ${config.locale},
+            ${config.census.edition},
+            ${req.body.answers},
+            ${req.body.writins},
+            ${await hasFinished(req, config)},
+            ${boolToInt(isRelevant(config, answers))},
+            ${boolToInt(isTroll(config, answers, writins))}
+        )
+    `);
 
     await req.db.get(SQL`INSERT INTO census_deduplication (locale, edition, userId, fingerprint) VALUES (
         ${config.locale},
@@ -131,7 +134,7 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
         ${buildFingerprint(req)}
     )`);
 
-    await auditLog(req, 'census/submitted_answer');
+    await auditLog(req.auditDb, req, 'census/submitted_answer');
 
     return res.json(id);
 }));
@@ -140,7 +143,8 @@ const normaliseCensusGraph = (graph: Record<string, number>): Record<string, num
     const newGraph: Record<string, number> = {};
     Object.entries(graph).forEach(([date, count]) => {
         date = date.substring(5); // remove year
-        if (date.startsWith('02')) { // only accept February (other months might appear because of a timezone bug, dismiss them)
+        // only accept February (other months might appear because of a timezone bug, dismiss them)
+        if (date.startsWith('02')) {
             newGraph[date] = count;
         }
     });
@@ -152,7 +156,7 @@ interface Count {
 }
 
 router.get('/census/count', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.json({
             all: 0,
             nonbinary: 0,
@@ -171,34 +175,34 @@ router.get('/census/count', handleErrorAsync(async (req, res) => {
         all: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
+                AND edition = ${config.census.edition}
         `))!.c,
         nonbinary: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
-              AND relevant = 1
+                AND edition = ${config.census.edition}
+                AND relevant = 1
         `))!.c,
         usable: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
-              AND relevant = 1
-              AND troll = 0
+                AND edition = ${config.census.edition}
+                AND relevant = 1
+                AND troll = 0
         `))!.c,
         awaiting: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
-              AND troll IS NULL
+                AND edition = ${config.census.edition}
+                AND troll IS NULL
         `))!.c,
         graphs: Object.fromEntries(Object.entries(groupBy(
             await req.db.all<Pick<CensusRow, 'edition' | 'id'>>(SQL`
                         SELECT edition, id
                         FROM census
                         WHERE locale = ${config.locale}
-                              AND relevant = 1
-                              AND troll = 0
+                                AND relevant = 1
+                                AND troll = 0
                     `),
             (r) => r.edition,
         )).map(([edition, rows]) => {
@@ -222,19 +226,22 @@ const calculateAggregate = (config: Aggregate, answer: Set<number | string>): bo
     }
 };
 
-router.get('/census/export', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const locale = getLocale(getH3Event(req));
     const config = await loadConfig(locale);
 
+    const edition = req.params.edition || config.census.edition;
+
     const report = [];
-    for (const { answers: answersRaw, writins: writinsRaw } of await req.db.all<Pick<CensusRow, 'answers' | 'writins'>>(SQL`
+    for (const { answers: answersRaw, writins: writinsRaw } of await req.db
+        .all<Pick<CensusRow, 'answers' | 'writins'>>(SQL`
         SELECT answers, writins FROM census
         WHERE locale = ${config.locale}
-          AND edition = ${config.census.edition}
+          AND edition = ${edition}
           AND suspicious = 0
           AND troll = 0
           AND relevant = 1
@@ -247,7 +254,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
         for (const question of config.census.questions!) {
             if (question.type === 'checkbox') {
                 const answerForAggregate: Set<string> = new Set();
-                for (const [option, _comment] of [...question.options, ...(question.optionsLast || [])]) {
+                for (const [option, _comment] of [...(question.optionsFirst || []), ...question.options, ...(question.optionsLast || [])]) {
                     const checked = (answers[i.toString()] || [] as string[]).includes(option);
                     answer[`${i}_${option}`] = checked ? 1 : '';
                     if (checked) {
@@ -276,7 +283,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -298,7 +305,7 @@ router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/census/moderation/decide', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -306,7 +313,7 @@ router.post('/census/moderation/decide', handleErrorAsync(async (req, res) => {
         UPDATE census SET troll = ${parseInt(req.body.decision)} WHERE id = ${req.body.id} 
     `);
 
-    await auditLog(req, 'census/moderated_answer', {
+    await auditLog(req.auditDb, req, 'census/moderated_answer', {
         id: req.body.id,
         decision: req.body.decision,
     });

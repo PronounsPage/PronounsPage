@@ -75,7 +75,7 @@ To podstawa spójnego systemu myślowego, który, przynajmniej w mojej głowie, 
 
 Na przykład… Kojarzycie osoby krzyczące w internetach, że „LGB powinno oddzielić się od T, ponieważ jedno dotyczy orientacji seksualnej, a drugie płci”?
 Albo że „poliamoria nie jest queerowa, ponieważ niektóre osoby poli mogą być cis i hetero”?
-Nigdy zgadzałom się z takimi twierdzeniami i listowałom argumenty przeciwko nim –
+Nigdy nie zgadzałom się z takimi twierdzeniami i listowałom argumenty przeciwko nim –
 ale jeśli po prostu spojrzymy na gender jako sposób wymuszania podziału pracy reprodukcyjnej, to nie musimy nawet szukać dalej:
 patriarchat to system, który narzuca _bardzo_ specyficzny model rodziny, związków i życia seksualnego –
 a jeśli odrzucasz ten model i żyjesz poza tym systemem – jesteś queer.

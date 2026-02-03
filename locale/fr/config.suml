@@ -17,6 +17,26 @@ pronouns:
         - 'inflection_x'
         - 'inflection_e'
         - 'inflection_n'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Sujet'
+                -
+                    name: 'Objet direct'
+                -
+                    name: 'Objet indirect'
+                -
+                    name: 'Possessif'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'pronoun_disjunctive'
+                                - 'pronoun_possessive'
     route: 'pronoms'
     any: 'n-importe'
     plurals: true
@@ -45,15 +65,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        FR:
-            language: 'fr-FR'
-            voice: 'Lea'
-            engine: 'standard'
-        CA:
-            language: 'fr-CA'
-            voice: 'Gabrielle'
-            engine: 'neural'
+    voices: ['fr', 'ca']
 
 sources:
     enabled: true
@@ -69,7 +81,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false

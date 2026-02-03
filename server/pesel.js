@@ -1,4 +1,4 @@
-import { loadTsv } from '~/server/loader.js';
+import { loadTsv } from '~~/server/loader.js';
 
 const _each = (obj, callable) => {
     const ret = [];

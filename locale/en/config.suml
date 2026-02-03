@@ -6,7 +6,8 @@ style:
 
 header: true
 
-disableTranslationProposals: true
+# even though English is our base locale, we can still use this interface to allow correcting typos
+disableTranslationProposals: false
 
 pronouns:
     enabled: true
@@ -16,6 +17,29 @@ pronouns:
         - 'possessive_determiner'
         - 'possessive_pronoun'
         - 'reflexive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subject'
+                -
+                    name: 'Object'
+                -
+                    name: 'Possessive determiner'
+                -
+                    name: 'Possessive pronoun'
+                -
+                    name: 'Reflexive'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'possessive_determiner'
+                                - 'possessive_pronoun'
+                                - 'reflexive'
     route: 'pronouns'
     any: 'any'
     plurals: true
@@ -61,11 +85,11 @@ pronouns:
                 header: 'Use names or initials instead of pronouns'
                 normative: true
                 examples:
-                    - ['I talked to him yesterday', 'I talked to {/:Sky=Sky} yesterday']
-                    - ['She is really beautiful', '{/:Soph=Soph} is really beautiful']
+                    - ['I talked to him yesterday', 'I talked to {#link to=|/:Sky|}Sky{/link} yesterday']
+                    - ['She is really beautiful', '{#link to=|/:Soph|}Soph{/link} is really beautiful']
                     -
                         - 'Her graduation starts soon'
-                        - '{/:J=J}''s graduation starts soon'
+                        - '{#link to=|/:J|}J{/link}''s graduation starts soon'
             -
                 header: 'Passive voice'
                 normative: true
@@ -95,7 +119,7 @@ pronouns:
                     - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
     emoji:
         description: 'Emojiself pronouns'
-        history: '{https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
+        history: '{#link to=|https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns|}Emojiself{/link} pronouns are intended for online communication and not supposed to be pronounced.'
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
@@ -104,14 +128,7 @@ pronouns:
             reflexive: '#self'
         examples: ['💫', '💙']
     mirror:
-        route: 'mirror'
-        name: 'Mirror pronouns / Mirrorpronominal'
-        description: >
-            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
-        example:
-            - 'Person A uses mirror pronouns.'
-            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
-            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fæ uses either ze/hir or fæ/fær to refer to fær.'
+        routes: ['mirror', 'mirrorpronominal']
     ask:
         routes: ['ask', 'ask-me']
     others: 'Other pronouns'
@@ -125,11 +142,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
-            engine: 'neural'
+    voices: ['gb']
 
 sources:
     enabled: true
@@ -162,7 +175,6 @@ nouns:
             key: 'adjective'
             text: 'Adjective'
             icon: 'stream'
-    declension: false
     submit: true
     templates:
         enabled: true
@@ -395,7 +407,7 @@ links:
             icon: 'podcast'
             url: 'https://gender.libsyn.com/episode-13-kirby-conrod'
             headline: 'Gender Reveal – Episode 13: Kirby Conrod'
-            extra: ' – Episode about the usage of {/they=they/them} pronouns with a PhD candidate in linguistics'
+            extra: ' – Episode about the usage of {#link to=|/they|}they/them{/link} pronouns with a PhD candidate in linguistics'
         - # TODO might be moved to academic whenever we have more of those
             icon: 'link'
             url: 'https://www.nyu.edu/life/global-inclusion-and-diversity/learning-and-development/toolkits/pronouns.html#resources'
@@ -409,6 +421,18 @@ links:
             icon: 'play-circle'
             url: 'https://youtu.be/8eIm8lUsdUY'
             headline: 'Gendersternchen – This Asterisk Is Shaping German Politics'
+        -
+            icon: 'cut'
+            url: 'https://my.pronou.nz/'
+            headline: 'my.pronou.nz – a link shortener for pronouns.page, by @AuroraLilly'
+        -
+            icon: 'book-open'
+            url: 'https://genderdysphoria.fyi/'
+            headline: 'genderdysphoria.fyi'
+        -
+            icon: 'tools'
+            url: 'https://simpleicons.org/?q=pronounspage'
+            headline: 'simpleicons – a brand icon library that includes our logo'
     academic: {}
     mediaGuests:
         -
@@ -497,16 +521,55 @@ profile:
     defaultWords:
         -
             header: 'Honorifics'
-            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+            values:
+                - '[no honorific]'
+                - 'Mx.'
+                - 'Mg.'
+                - 'Mrs.'
+                - 'Mr.'
+                - 'Ms.'
+                - 'Sir'
+                - 'Ma’am'
+                - 'Madam'
+                - 'Sai'
+                - 'Mir'
+                - 'Shazam'
+                - 'Zam'
+                - 'Comrade'
         -
             header: 'Person and family descriptions'
-            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+            values:
+                - 'person'
+                - 'man'
+                - 'woman'
+                - 'lady'
+                - 'dude'
+                - 'enby'
+                - 'boy'
+                - 'girl'
+                - 'buddy'
+                - 'pal'
+                - 'bro'
+                - 'sis'
+                - 'sib'
         -
             header: 'Compliments'
             values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
         -
             header: 'Relationship descriptions'
-            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+            values:
+                - 'friend'
+                - 'partner'
+                - 'boyfriend'
+                - 'girlfriend'
+                - 'enbyfriend'
+                - 'joyfriend'
+                - 'husband'
+                - 'wife'
+                - 'kissmate'
+                - 'darling'
+                - 'beloved'
+                - 'boo'
     flags:
         defaultPronoun: 'they'
 
@@ -545,7 +608,7 @@ api:
         sources_all: ['/api/sources']
         sources_one: ['/api/sources/01ERQRCV0V4QVMNKCENF724A08']
 
-        nouns_all: ['/api/nouns']
+        nouns_all: ['/api/nouns?version=2']
         nouns_search: ['/api/nouns/search/person']
 
         inclusive_all: ['/api/inclusive']
@@ -555,7 +618,7 @@ api:
         terms_search: ['/api/terms/search/agender']
 
         profile_get: ['/api/profile/get/andrea?version=2']
-        user_socialLookup: ['/api/user/social-lookup/twitter/AvrisIT']
+        user_socialLookup: ['/api/user/social-lookup/twitter/neutratywy']
 
         calendar_today: ['/api/calendar/today']
         calendar_day: ['/api/calendar/2022-11-23']

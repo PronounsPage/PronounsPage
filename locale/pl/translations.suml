@@ -13,38 +13,38 @@ home:
     about:
         - >
             Polska gramatyka jest skomplikowana i silnie zgenderyzowana.
-            Nie oznacza to jednak, że niemożliwe jest używanie innych form niż „{/on=on}” i „{/ona=ona}”.
+            Nie oznacza to jednak, że niemożliwe jest używanie innych form niż „{#link to=|/on|}on{/link}” i „{#link to=|/ona|}ona{/link}”.
         - >
             Udostępniamy tutaj linki do przykładów użycia
             (w prostych zdaniach oraz w tekstach kultury: literaturze, prasie, filmach, serialach, muzyce)
-            zaimków i innych form płciowych – nie tylko normatywnych „{/on=on}” i „{/ona=ona}”,
-            lecz także form niebinarnych, takich jak {/ono=rodzaj neutralny} czy {/onu=postpłciowy}.
+            zaimków i innych form płciowych – nie tylko normatywnych „{#link to=|/on|}on{/link}” i „{#link to=|/ona|}ona{/link}”,
+            lecz także form niebinarnych, takich jak {#link to=|/ono|}rodzaj neutralny{/link} czy {#link to=|/onu|}postpłciowy{/link}.
         - >
             Dlaczego należy je respektować?
             Bo zwracanie się do kogoś tak, jak sobie życzy, jest podstawą relacji społecznych.
             Nie powiesz do Ani „Franku”, nie powiesz „na ty” do osoby, z którą jesteś „na pan”, itp.
-            A są osoby, które nie chcą, by im mówić „{/on=on}” ani „{/ona=ona}”.
+            A są osoby, które nie chcą, by im mówić „{#link to=|/on|}on{/link}” ani „{#link to=|/ona|}ona{/link}”.
             Czy to uszanujesz, świadczy wyłącznie o Tobie.
         - >
             Warto wrzucić link do swoich zaimków na swoje profile na portalach społecznościowych
             – nawet jeśli jesteś cis (= nie trans) i używasz
-            „{/on=on}” lub „{/ona=ona}”.
+            „{#link to=|/on|}on{/link}” lub „{#link to=|/ona|}ona{/link}”.
             – ponieważ dzięki temu pokazujesz wsparcie dla społeczności trans
             i normalizujesz podawanie zaimków przez osoby, których zaimki nie są oczywiste
-            {https://avris.it/blog/czemu-każdy-powinien-mieć-zaimki-w-bio=(więcej powodów tutaj).}
+            {#link to=|https://avris.it/blog/czemu-każdy-powinien-mieć-zaimki-w-bio|}(więcej powodów tutaj).{/link}
         - >
-            Formy neutralne płciowo – jak np. „{/on/a=moi drodzy/drogie}”,
-            „drogie osoby”, „{/on*=wszys* chętn*}”, „{/onx=jesteś wspaniałx}”, itp. –
+            Formy neutralne płciowo – jak np. „{#link to=|/on/a|}moi drodzy/drogie{/link}”,
+            „drogie osoby”, „{#link to=|/on*|}wszys* chętn*{/link}”, „{#link to=|/onx|}jesteś wspaniałx{/link}”, itp. –
             są też przydatne, gdy zwracasz się do grupy ludzi lub do osoby, której płci nie znasz.
         - >
-            Już teraz w codziennej polszczyźnie używamy {/unikanie=wielu form neutralnych płciowo}:
-            „moje {/neutratywy#kochanie=kochanie} {/ono=zrobiło} mi niespodziankę”,
-            „proszę przyjść do szkoły z {/neutratywy#rodzic=rodzic}em”,
+            Już teraz w codziennej polszczyźnie używamy {#link to=|/unikanie|}wielu form neutralnych płciowo{/link}:
+            „moje {#link to=|/neutratywy#kochanie|}kochanie{/link} {#link to=|/ono|}zrobiło{/link} mi niespodziankę”,
+            „proszę przyjść do szkoły z {#link to=|/neutratywy#rodzic|}rodzic{/link}em”,
             „w urzędzie powiedziano mi, że...”,
-            „{/oni=dzwonili} z gazowni”,
+            „{#link to=|/oni|}dzwonili{/link} z gazowni”,
             „będę robić”, itp.
             Tutaj idziemy po prostu o krok dalej.
-    pronouns: 'Propozycje form'
+    pronouns: 'Inne propozycje form'
     generator:
         header: 'Generator form'
         description: >
@@ -53,29 +53,30 @@ home:
         button: 'Pokaż generator'
         header2: 'Wygeneruj link'
         base: 'Na podstawie'
-        alt: 'Możesz tu również wpisać formy wymienne w każdym polu z osobna, np. <code>jego&jej</code> = „jego” lub „jej”.'
-        pronunciation: 'Możesz tu również podać wymowę używając pionowej kreski i IPA, np. <code>onø|ˈɔ̃nø</code> = „onø” z wymową /ˈɔ̃nø/.'
+        alt: 'Możesz tu również wpisać formy wymienne w każdym polu z osobna, np. {#code}jego&jej{/code} = „jego” lub „jej”.'
+        pronunciation: 'Możesz tu również podać wymowę używając pionowej kreski i IPA, np. {#code}onø|ˈɔ̃nø{/code} = „onø” z wymową /ˈɔ̃nø/.'
         compressedAlternative: 'Użyj alternatywnego, skondensowanego formatowania'
     whatisit: 'O co chodzi w tej stronie?'
     mission:
         header: 'Nasza misja'
         summary: 'Walczymy o wolność, szacunek i inkluzywność w języku.'
         freedom: >
-            <strong>Wolność</strong>
-            – by każde mogło używać <em>wobec siebie</em> takich zaimków i innych form,
+            {#bold}Wolność{/bold}
+            – by każde mogło używać {#italics}wobec siebie{/italics} takich zaimków i innych form,
             jakie uważa, że najlepiej je opisują.
         respect: >
-            <strong>Szacunek</strong>
-            – by formy używane <em>przez inne osoby</em> były respektowane.
+            {#bold}Szacunek{/bold}
+            – by formy używane {#italics}przez inne osoby{/italics} były respektowane.
         inclusivity: >
-            <strong>Inkluzywność</strong>
+            {#bold}Inkluzywność{/bold}
             – by mówiąc o osobie nieznanej lub o grupie osób,
-            nie zakładać ich płci i {/inkluzywny=nie wykluczać}.
+            nie zakładać ich płci i {#link to=|/inkluzywny|}nie wykluczać{/link}.
     million: 'Świętujemy milion zarejestrowanych kont! Dziękujemy!'
+    skipToContent: 'Przejdź do treści'
 
 pronouns:
     header: 'Zaimki'
-    headerLong: 'Niebinarne zaimki<br> i inne formy'
+    headerLong: 'Niebinarne zaimki{#break/} i inne formy'
     examples:
         header: 'Przykłady użycia w zdaniu'
         shuffle: 'Pokaż inny przykład'
@@ -87,13 +88,28 @@ pronouns:
         header: 'Formy wymienne'
         raw: 'wymienne'
     generated: 'Ta forma została stworzona za pomocą generatora. Ekipa zaimki.pl nie jest za nią odpowiedzialna.'
+    mirror:
+        header: |
+            .input {$variant :string}
+            .match $variant
+                lustrzane {{Zaimki lustrzane}}
+                * {{{$variant}}}
+        short: '{$variant}'
+        description: >
+            Osoba używająca zaimków lustrzanych chce, by zwracano się do niej / mówiono o niej takimi formami, jakich samx się używa.
+        example:
+            - 'Osoba A używa zaimków lustrzanych.'
+            - 'Osoba B używa {#link to=|/ona|}rodzaju żeńskiego{/link}, więc zwracając się do osoby A lub mówiąc o niej będzie używała form żeńskich.'
+            - 'Osoba C używa {#link to=|/onu|}dukaizmów{/link} wymiennie z {#link to=|/ono|}rodzajem neutralnym{/link}, więc zwracając się do osoby A lub mówiąc o num będzie używała form postpłciowych bądź neutralnych.'
     any:
         header: 'Dowolne zaimki'
         short: 'dowolne'
+        group:
+            short: 'dowolne {$group}'
         description: >
             Choć dla wielu osób niezmiernie ważne jest, by używać wobec nich konkretnych zaimków,
             innym nie przeszkadza zwracanie się w dowolny sposób – o ile wiadomo z kontekstu, że to o nich mowa.
-        options: 'przejrzyj listę możliwości [share]{/zaimki=tutaj}.'
+        options: 'przejrzyj listę możliwości {#icon name=share/}{#link to=|/zaimki|}tutaj{/link}.'
     others: 'Inne formy'
     othersRaw: 'inne'
     or: 'lub'
@@ -102,8 +118,12 @@ pronouns:
         Oprócz domyślnych linków możesz też podlinkować do swoich zaimków tak,
         aby URL czytało się niemal jak zdanie; na przykład:
     null:
-        header:
-            unikanie: 'Unikanie form nacechowanych płciowo'
+        header: |
+            .input {$variant :string}
+            .match $variant
+                unikanie {{Unikanie form nacechowanych płciowo}}
+                * {{{$variant}}}
+        short: '{$variant}'
         description: >
             Niektóre osoby niebinarne preferują używanie form unikających precyzowania płci
             zamiast tych nacechowanych czy to binarnie czy niebinarnie.
@@ -146,7 +166,7 @@ sources:
         extra: 'Dodatkowe dane (tłumaczenie, czasopismo, …)'
         year: 'Rok wydania (polskiej wersji)'
         fragments: 'Fragmenty'
-        fragmentsInfo: 'Możesz zaznaczyć istotne słowa w następujący sposób: „Wtedy \[\[malarzu]] \[\[zauważyłu]], że wcale nie chce \[\[nu]] się pić.”'
+        fragmentsInfo: 'Możesz zaznaczyć istotne słowa w następujący sposób: „Wtedy [[malarzu]] [[zauważyłu]], że wcale nie chce [[nu]] się pić.”'
         comment: 'Komentarz'
         link: 'Link do treści'
         thanks: 'Dziękujemy za zgłoszenie!'
@@ -167,32 +187,32 @@ nouns:
     description: 'Feminatywy feminatywami, ale prawdziwe wyzwanie to tworzenie neutratywów! Przedstawiamy tworzony przez społeczność słownik rzeczowników z wyszczególnieniem ich formy męskiej, żeńskiej i neutralnej.'
     intro:
         - >
-            Rodzaj męski {https://pl.wikipedia.org/wiki/Męska_dominacja_językowa=jest wyraźnie uprzywilejowany}
+            Rodzaj męski {#link to=|https://pl.wikipedia.org/wiki/Męska_dominacja_językowa|}jest wyraźnie uprzywilejowany{/link}
             w polskim słownictwie, słowotwórstwie, gramatyce oraz frazeologii.
             W większości przypadków nazwy zawodów, relacji rodzinnych, itp. są domyślnie męskie,
             co wpływa negatywnie na reprezentację osób innych płci
-            oraz {https://journals.sagepub.com/doi/10.1177/0261927X12463008=zniekształca nasze postrzeganie świata}.
+            oraz {#link to=|https://journals.sagepub.com/doi/10.1177/0261927X12463008|}zniekształca nasze postrzeganie świata{/link}.
 
         - >
-            Wszystkie chyba wiemy, czym są {https://pl.wikipedia.org/wiki/Feminatywum=feminatywy}.
+            Wszystkie chyba wiemy, czym są {#link to=|https://pl.wikipedia.org/wiki/Feminatywum|}feminatywy{/link}.
             Mimo oporów niektórych środowisk, powoli przyjmują się one w codziennej polszczyźnie.
             „Reżyserka”, „prawniczka”, „psycholożka” czy nawet „gościni” już coraz mniej nas dziwią.
             I bardzo dobrze!
 
         - >
             Płeć człowieka wymyka się jednak prostemu podziałowi kobieta/mężczyzna.
-            Jakimi rzeczownikami mogą się opisywać {/pytania#niebinarnosc=osoby niebinarne}?
-            Jeśli używają {/ono=rodzaju neutralnego}, {/onu=postpłciowego} czy {/zaimki=innych nienormatywnych form},
+            Jakimi rzeczownikami mogą się opisywać {#link to=|/pytania#niebinarnosc|}osoby niebinarne{/link}?
+            Jeśli używają {#link to=|/ono|}rodzaju neutralnego{/link}, {#link to=|/onu|}postpłciowego{/link} czy {#link to=|/zaimki|}innych nienormatywnych form{/link},
             to które formy rzeczowników pasują do nich gramatycznie?
-            Jak przetłumaczyć z angielskiego zawód osoby używającej zaimków <em>they/them</em>?
+            Jak przetłumaczyć z angielskiego zawód osoby używającej zaimków {#italics}they/them{/italics}?
             Jak opisywać grupy mieszane?
 
         - >
-            Dla rozwiązania tych problemów proponujemy cztery opcje, które {/ona/ich=nazwałośmy} analogicznie do feminatywów:
-            {/neutratywy=<strong>neutratywami</strong>} (formy zgodne z rodzajem neutralnym),
-            {/dukatywy=<strong>dukatywami</strong>} (formy zgodne z dukaizmami)
-            {/osobatywy=<strong>osobatywami</strong>} (formy neutralne, niewskazujące na płeć)
-            i {/iksatywy=<strong>iksatywami</strong>} (formy neutralne, używające znaków zastępujacych).
+            Dla rozwiązania tych problemów proponujemy cztery opcje, które {#link to=|/ona/ich|}nazwałośmy{/link} analogicznie do feminatywów:
+            {#link to=|/neutratywy|}{#bold}neutratywami{/bold}{/link} (formy zgodne z rodzajem neutralnym),
+            {#link to=|/dukatywy|}{#bold}dukatywami{/bold}{/link} (formy zgodne z dukaizmami)
+            {#link to=|/osobatywy|}{#bold}osobatywami{/bold}{/link} (formy neutralne, niewskazujące na płeć)
+            i {#link to=|/iksatywy|}{#bold}iksatywami{/bold}{/link} (formy neutralne, używające znaków zastępujacych).
 
     personNouns:
         header: 'Osobatywy'
@@ -213,7 +233,7 @@ nouns:
                 Już teraz używamy wielu osobatywów i nie widzimy w nich nic złego:
                 np. „zaproszenie z osobą towarzyszącą” albo „osoba niebinarna”.
             - >
-                Osobatywy są normatywne i łatwe do tworzenia i odmiany. Można je łączyć z formami {/ta=ta/tej}.
+                Osobatywy są normatywne i łatwe do tworzenia i odmiany. Można je łączyć z formami {#link to=|/ta|}ta/tej{/link}.
             - >
                 Zwróćmy uwagę, że rodzaj gramatyczny to niekoniecznie to samo co nacechowanie płciowe.
                 Na przykład słowo „rodzic”, choć gramatycznie rodzaju męskiego, jest neutralne płciowo
@@ -227,16 +247,16 @@ nouns:
             caption: 'Ze względu na końcówki „-łum”, „-łuś” i „-łu”, flaga dukazimów i dukatywów przedstawia duszka krzyczącego „łu!”.'
         info:
             - >
-                Analogicznie do {/onu=rodzaju postpłciowego (dukaizmów)} („zrobiłum”, „poszłuś”)
+                Analogicznie do {#link to=|/onu|}rodzaju postpłciowego (dukaizmów){/link} („zrobiłum”, „poszłuś”)
                 można też tworzyć postpłciowe rzeczowniki.
             - >
-                Sam Dukaj w {https://pl.wikipedia.org/wiki/Perfekcyjna_niedoskonałość=„Perfekcyjnej niedoskonałości”}
+                Sam Dukaj w {#link to=|https://pl.wikipedia.org/wiki/Perfekcyjna_niedoskonałość|}„Perfekcyjnej niedoskonałości”{/link}
                 nie tworzył rzeczownikowych odpowiedników rodzaju postpłciowego,
                 lecz używał słów męskich („ambasador”) i męsko brzmiących imion („Maximillian”, „Michał”, „Słowiński”),
                 które odmieniał postpłciowymi lub męskoosobowymi końcówkami.
                 Nie powstrzymuje nas to jednak przed wymyśleniem brakujących form, by system był spójny i kompletny.
             - >
-                Dukatywy pasują gramatycznie do {/onu=dukaizmów}, np. „moju pięknu partneru przyszłu do domu”.
+                Dukatywy pasują gramatycznie do {#link to=|/onu|}dukaizmów{/link}, np. „moju pięknu partneru przyszłu do domu”.
                 Odmiana jest prosta, wg podanego niżej schematu.
         extended:
             header: 'Przykład odmiany'
@@ -248,7 +268,7 @@ nouns:
             alt: 'Flaga osób niebinarnych z naniesioną literą „x”.'
         info:
             - >
-                Formy graficzne, takie jak {/onx=onx}, {/on*/=on*} czy {/on_=on_} używają placeholderów / znaków zastępujących
+                Formy graficzne, takie jak {#link to=|/onx|}onx{/link}, {#link to=|/on*|}on*{/link} czy {#link to=|/on_|}on_{/link} używają placeholderów / znaków zastępujących
                 w miejscu różnic między wersją męską a żeńską.
                 Są przydatne w piśmie, ale ciężkie lub niemożliwe do wymówienia (mogą też sprawiać problemy czytnikom ekranowym).
                 Intencja jest łatwa do zrozumienia. Często są też używane w zwrotach do grupy osób lub osoby o nieznanej płci.
@@ -260,9 +280,18 @@ nouns:
                 Daje to ciekawe możliwości stylizacji, np.
                 „z zapatyst☆ami”, „z komunist☭ami”, „z anarchistⒶami”, „z kapitalist💲ami”…
             - >
-                Iksatywy pasują gramatycznie do {/onx=form z iksem}, np. „mojx pięknx partnerx przyszłx do domu”.
+                Iksatywy pasują gramatycznie do {#link to=|/onx|}form z iksem{/link}, np. „mojx pięknx partnerx przyszłx do domu”.
                 Są nieodmienne.
                 Liczbę mnogą proponujemy zaznaczać za pomocą podwójnego iksa, np. „partnerx” → „partnerxx”.
+            - >
+                Pamiętajmy, że {#bold}inkluzywność to też dostępność{/bold}.
+                Choć formy graficzne są świetne np. na plakat, to już w przypadku dłuższych tekstów zaczynają sprawiać problemy:
+                słabo sobie z nimi radzą czytniki głosowe dla osób niewidomych i niedowidzących,
+                mogą też być trudniejsze dla osób z dysleksją lub słabiej mówiących po polsku.
+            - >
+                Polska morfologia jest skomplikowana. Nie da się {#italics}obiektywnie{/italics} wybrać, na przykład, czy lepszym
+                iksatywem jest „pracownix” (bardziej neutralnie) czy „pracownikx” (bardziej czytelnie).
+                Proponowane przez nas formy są tylko propozycjami.
         extended:
             header: 'Przykład odmiany'
 
@@ -278,29 +307,29 @@ nouns:
                 Używają obecnych w normatywnej polszczyźnie końcówek neutralnych,
                 takich jak „-rze”, „-cze”, „-o”, czy zapożyczonej z łaciny „-um”.
             - >
-                Formy te pasują gramatycznie do {/ono=form rodzaju neutralnego}, np. „moje piękne partnerze przyszło do domu”.
+                Formy te pasują gramatycznie do {#link to=|/ono|}form rodzaju neutralnego{/link}, np. „moje piękne partnerze przyszło do domu”.
             - >
                 Poniżej przedstawiamy tworzony przez społeczność słownik rzeczowników
                 z wyszczególnieniem ich formy męskiej, żeńskiej i neutralnej.
                 Podane wzory odmiany są normatywne, na podstawie słów z tymi samymi końcówkami.
             - >
-                Jest to <em>słownik form potencjalnych</em>.
+                Jest to {#italics}słownik form potencjalnych{/italics}.
                 Niektóre są używane względnie często w społeczności osób niebinarnych
                 (przy paru podajemy nawet przykłady użycia w tekstach kultury),
                 podczas gdy inne – rzadko, o ile wcale.
                 Poniższy słownik nie jest źródłem preskryptywnym ani nawet deskryptywnym –
-                prosimy traktować go raczej jako zbiór propozycji (źródło <em>prospektywne</em>).
-                {/blog/etymologia-odmiana-neutratywów=Tworzymy je poprzez analogię do normatywnych słów w rodzaju nijakim.}
+                prosimy traktować go raczej jako zbiór propozycji (źródło {#italics}prospektywne{/italics}).
+                {#link to=|/blog/etymologia-odmiana-neutratywów|}Tworzymy je poprzez analogię do normatywnych słów w rodzaju nijakim.{/link}
         extended:
             header: 'Przykład odmiany'
         alt:
             header: 'Alternatywne wzory odmiany'
             info:
                 - >
-                    Choć zaimek {/ono=„ono”} jest neutralny, to poza mianownikiem przybiera formy identyczne z męskimi.
+                    Choć zaimek {#link to=|/ono|}„ono”{/link} jest neutralny, to poza mianownikiem przybiera formy identyczne z męskimi.
                     Dlatego też wiele osób niebinarnych używa „ono” z alternatywną odmianą.
                 - >
-                    Słownik Neutratywów podaje odmianę pasującą do {/ono=„ono/jego”}, lecz możliwa jest też odmiana
+                    Słownik Neutratywów podaje odmianę pasującą do {#link to=|/ono|}„ono/jego”{/link}, lecz możliwa jest też odmiana
                     zgodna z pozostałymi opcjami:
 
     examples: 'Przykłady'
@@ -339,6 +368,10 @@ nouns:
     pluralShort: 'l. mn.'
 
     image: 'Obrazek'
+
+    declension:
+        edit: 'edytuj odmianę'
+        none: '(bez odmiany)'
 
 community:
     header: 'Społeczność'
@@ -417,31 +450,31 @@ faq:
                     Płeć jest zdecydowanie bardziej skomplikowaną sprawą niż prosty podział kobieta/mężczyzna.
                     Nawet pod względem czysto biologicznym wyróżniamy płeć chromosomalną, genetyczną, hormonalną, fenotypową…
                     Nie zawsze jedna się z drugą zgadza, nie zawsze są one zero-jedynkowe
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(więcej info tutaj)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(więcej info tutaj){/link}.
                     Natomiast pod względem kulturowym „płeć” jest konceptem społecznym.
                     W zależności od miejsca i czasu bycie „kobietą” i „mężczyzną” może oznaczać radykalnie różne
                     prawa, obowiązki, zasady… W Europie mężczyźni nosili buty na obcasie i rajtuzy,
                     rdzenne mieszkanki i mieszkańcy Ameryki Północnej od wieków rozróżniają trzecią płeć
-                    {/terminologia#Two Spirit=(two-spirit)}, itd. itd.
+                    {#link to=|/terminologia#Two Spirit|}(two-spirit){/link}, itd. itd.
                 - >
                     Niebinarność to zbiorczy termin („umbrella term”) opisujący doświaczenie osób,
                     które nie wpisują się w binarny podział kobieta/mężczyzna.
-                    Obejmuje na przykład osoby {/terminologia#Apłciowość=agender},
-                    {/terminologia#genderfluid=genderfluid},
-                    {/terminologia#demidziewczę=demidziewczęta},
-                    {/terminologia#demichłopię=demichłopców},
-                    i {/terminologia#non-binary=wiele innych tożsamości}.
+                    Obejmuje na przykład osoby {#link to=|/terminologia#Apłciowość|}agender{/link},
+                    {#link to=|/terminologia#genderfluid|}genderfluid{/link},
+                    {#link to=|/terminologia#demidziewczę|}demidziewczęta{/link},
+                    {#link to=|/terminologia#demichłopię|}demichłopców{/link},
+                    i {#link to=|/terminologia#non-binary|}wiele innych tożsamości{/link}.
                 - >
                     Niebinarność to niekoniecznie coś „pomiędzy” męskością a kobiecością. Raczej „poza”.
                     Osoby niebinarne wcale nie muszą być androgyniczne, nie muszą używać neutralnych zaimków, itp.
                     Chodzi o to, by być wolnymi od ról płciowych, a nie tworzyć nowe.
         czemu-respektowac:
-            question: 'Czemu mam respektować jakieś <em>dziwne</em> formy?'
+            question: 'Czemu mam respektować jakieś {#italics}dziwne{/italics} formy?'
             answer:
                 - >
                     Bo zwracanie się do kogoś tak, jak sobie życzy, jest podstawą relacji społecznych.
                     Nie powiesz do Ani „Franku”, nie powiesz „na ty” do osoby, z którą jesteś „na pan”, itp.
-                    A są osoby, które nie chcą, by im mówić „{/on=on}” ani „{/ona=ona}”.
+                    A są osoby, które nie chcą, by im mówić „{#link to=|/on|}on{/link}” ani „{#link to=|/ona|}ona{/link}”.
                     Czy to uszanujesz, świadczy wyłącznie o Tobie.
                 - >
                     Wiele niepolskich imion też brzmi dla polskiego ucha „dziwnie”
@@ -465,12 +498,12 @@ faq:
                     i sugeruje niezdrową ciekawość genitaliami danej osoby. Wystarczy spytać po prostu „jak mam się do ciebie zwracać?”)
                 - >
                     Warto też normalizować samodzielne podawanie zaimków poprzez przedstawianie się nie tylko imieniem, lecz również zaimkami.
-                    „Hej, jestem Michał, {/on=on/jego}”. To nic trudnego – a dla osób trans i niebinarnych znaczy bardzo wiele.
+                    „Hej, jestem Michał, {#link to=|/on|}on/jego{/link}”. To nic trudnego – a dla osób trans i niebinarnych znaczy bardzo wiele.
                     Jeszcze łatwiej zrobić to online: po prostu wrzucić zaimki (lub link do przykładów z naszej strony) do bio.
                 - >
                     Język polski, choć przeważnie bardzo problematyczny dla osób niebinarnych, tutaj paradoksalnie ułatwia nam sprawę.
-                    W przeciwieństwie do np. angielskiego, gdzie zgenderyzowanych zaimków używa się mówiąc <em>o kimś</em>,
-                    język polski wymaga określenia się przy mówieniu <em>o sobie</em> lub <em>do kogoś</em>.
+                    W przeciwieństwie do np. angielskiego, gdzie zgenderyzowanych zaimków używa się mówiąc {#italics}o kimś{/italics},
+                    język polski wymaga określenia się przy mówieniu {#italics}o sobie{/italics} lub {#italics}do kogoś{/italics}.
                     Jeśli więc ktoś mówi „zrobiłom”, wiesz i bez pytania, by mówić do niego „zrobiłoś”.
                 - >
                     Pamiętaj też, że wiele osób może używać innych zaimków i innego imienia w zależności od sytuacji.
@@ -478,20 +511,20 @@ faq:
                     ale wśród przyjaciół czuć się komfortowo używając nieortodoksyjnych form.
                     Bądź uważnx, obserwuj, spytaj „jak się mam do ciebie zwracać przy szefie?”, itp.
                 - >
-                    Niektóre osoby podają wiele zestawów zaimków, na przykład „{/on&ona=on/ona}” czy „{/onu&on=onu/on}”.
+                    Niektóre osoby podają wiele zestawów zaimków, na przykład „{#link to=|/on&ona|}on/ona{/link}” czy „{#link to=|/onu&on|}onu/on{/link}”.
                     Oznacza to, że pasują im wszystkie te formy. Najczęściej są one podawane w kolejności od najbardziej lubianej.
         kto-uzywa:
             question: 'Czy ktoś tego w ogóle używa?'
             answer:
                 - >
-                    Tak! Niemal wszystkie formy, które {/zaimki=tu prezentujemy},
+                    Tak! Niemal wszystkie formy, które {#link to=|/zaimki|}tu prezentujemy{/link},
                     zostały nam podesłane przez osoby rzeczywiście ich używające,
                     albo wzięte z tekstów literatury.
-                    Ewentualnie {/ona/ich=uzupełniłośmy} je jedynie w miejscach, gdzie którejś części brakowało,
+                    Ewentualnie {#link to=|/ona/ich|}uzupełniłośmy{/link} je jedynie w miejscach, gdzie którejś części brakowało,
                     próbując zachować spójność całości – na przykład wymyślając formę grzecznościową „szanowne pań”
-                    dla {/ono=formy neutralnej} albo zaimek {/ony=„ony”} dla liczby mnogiej dukaizmów, którego u Dukaja brakowało.
+                    dla {#link to=|/ono|}formy neutralnej{/link} albo zaimek {#link to=|/ony|}„ony”{/link} dla liczby mnogiej dukaizmów, którego u Dukaja brakowało.
                 - >
-                    Dwie formy liczby mnogiej {/ona/ich=stowrzyłośmy} same,
+                    Dwie formy liczby mnogiej {#link to=|/ona/ich|}stowrzyłośmy{/link} same,
                     próbując zaradzić brakowi takowych – i by móc jakoś pisać o sobie jako grupie,
                     bez zdawania się na zgenderyzowane rodzaje: męsko- i niemęskoosobowy.
         zaimki:
@@ -505,17 +538,17 @@ faq:
                 - >
                     Naszym zdaniem, ze względu na to, że
                     zaimki tak czy siak narzucają użycie pasującej do nich odmiany pozostałych części mowy
-                    („{/on=on} zrobił”, „{/ona=ona} jest bystra”, „{/onu=onu} byłu pilotum”...),
+                    („{#link to=|/on|}on{/link} zrobił”, „{#link to=|/ona|}ona{/link} jest bystra”, „{#link to=|/onu|}onu{/link} byłu pilotum”...),
                     oraz to, że ludzie znający angielski są przyzwyczajeni do mówienia o „zaimkach”,
                     to używanie ich jako skrótu myślowego jest uzasadnione. A i domena bardziej chwytliwa.
         najlepsza-forma:
-            question: 'Ale dużo tego… Po co to całe mnożenie form? Która jest <em>najlepsza</em>?'
+            question: 'Ale dużo tego… Po co to całe mnożenie form? Która jest {#italics}najlepsza{/italics}?'
             answer:
                 - >
-                    Celem projektu nie jest {https://pl.wikipedia.org/wiki/Preskryptywizm_(j%C4%99zykoznawstwo)=preskryptywizm}.
+                    Celem projektu nie jest {#link to=|https://pl.wikipedia.org/wiki/Preskryptywizm_(j%C4%99zykoznawstwo)|}preskryptywizm{/link}.
                     Nie chcemy narzucać żadnej formy, ani twierdzić, że któraś jest lepsza od innych.
                 - >
-                    Preferujemy podejście {https://pl.wikipedia.org/wiki/Deskryptywizm_(j%C4%99zykoznawstwo)=deskryptywistyczne} –
+                    Preferujemy podejście {#link to=|https://pl.wikipedia.org/wiki/Deskryptywizm_(j%C4%99zykoznawstwo)|}deskryptywistyczne{/link} –
                     opisujemy jedynie istniejące już w żywej polszczyźnie (jakkolwiek niszowo) formy,
                     próbujemy je ustrukturyzować, opisać, uzupełnić, zebrać w jedno miejsce przykłady użycia…
                 - >
@@ -530,12 +563,12 @@ faq:
                     nie jest łatwo „narzucić” konkrente formy, nawet gdybyśmy chciały.
                     Zanim wytworzą się uniwersalne, niebinarne rozwiązania - musimy sobie jakoś z tym poradzić.
                 - >
-                    Kolektyw Rada Języka Neutralnego co roku organizuje {/spis=Niebinarny Spis Powszechny},
+                    Kolektyw Rada Języka Neutralnego co roku organizuje {#link to=|/spis|}Niebinarny Spis Powszechny{/link},
                     by zbadać trendy niebinarnego języka i zidentyfikować, które formy zyskują z czasem na popularności.
                 - >
                     Aktualizacja: zdecydowałośmy się na wydanie rekomendacji form,
                     które z różnych powodów zdają się być na najlepszej drodze ku normalizacji.
-                    Szczegóły tutaj: {/manifest=Manifest Niebinarnej Polszczyzny}
+                    Szczegóły tutaj: {#link to=|/manifest|}Manifest Niebinarnej Polszczyzny{/link}
         to-sie-nie-uda:
             question: 'Ale to się nie przyjmie! Ale to zamach na tradycję!'
             answer:
@@ -566,15 +599,15 @@ faq:
             answer:
                 - >
                     I tak, i nie... Większość prezentowanych tutaj form
-                    nie należy do {https://pl.wikipedia.org/wiki/Norma_językowa=normy językowej},
-                    lecz do {https://pl.wikipedia.org/wiki/Uzus_językowy=uzusu językowego}
+                    nie należy do {#link to=|https://pl.wikipedia.org/wiki/Norma_językowa|}normy językowej{/link},
+                    lecz do {#link to=|https://pl.wikipedia.org/wiki/Uzus_językowy|}uzusu językowego{/link}
                     – czyli rzeczywistego stanu funkcjonowania polszczyzny w danej wspólnocie językowej,
                     niezależnie od tego, co językoznawczynie i językoznawcy zdążyli już (o ile w ogóle zamierzają)
                     umieścić w gramatykach i słownikach.
                     A i samą normę możemy podzielić na wzorcową i użytkowa –
                     bo poprawność językowa nie jest zero-jedynkowa, ma różne odcienie.
                 - >
-                    Tak jak {https://pl.wikipedia.org/wiki/Neologizm=neologizmy} same w sobie nie są błędami językowymi,
+                    Tak jak {#link to=|https://pl.wikipedia.org/wiki/Neologizm|}neologizmy{/link} same w sobie nie są błędami językowymi,
                     nawet jeśli jeszcze nie pojawiły się w słownikach,
                     albo jak nie jest wymagana zgoda Rady Języka Polskiego,
                     by używać emojis czy akronimów kultury internetowej,
@@ -582,7 +615,7 @@ faq:
                 - >
                     Rozumiemy jednak potrzebę znalezienia jakiejś oficjalnej legitymizacji
                     dla używania „kontrowersyjnych” form językowych.
-                    Dlatego w sekcji [vial] {/nauka=Nauka}
+                    Dlatego w sekcji {#icon name=vial/} {#link to=|/nauka|}Nauka{/link}
                     linkujemy między innymi do opinii RJP,
                     która potwierdza poprawność gramatyczną pierwszo- i drugoosobowych neutralnych czasowników („byłom”, „zrobiłoś”),
                     do seminariów naukowych i prac akademickich na temat niebinarności w języku, etc.
@@ -591,7 +624,7 @@ faq:
             answer:
                 - >
                     Słowniki opisują, jaki język jest (a raczej jaki był w momencie ich tworzenia),
-                    a nie narzucają, jaki <em>powinien</em> być.
+                    a nie narzucają, jaki {#italics}powinien{/italics} być.
                 - >
                     Słowniki nie są nienaruszalnym sacrum ani ostatecznym wyznacznikiem tego,
                     jakich słów wolno nam używać, jaki dokładnie mają zakres znaczeniowy,
@@ -608,11 +641,11 @@ faq:
                     Oskarżenia o próby „cenzury” są zupełnie oderwane od rzeczywistości.
                 - >
                     Co zatem robimy? Edukujemy społeczeństwo, pokazując, w jaki sposób język może krzywdzić i wykluczać.
-                    Jeśli wiesz na przykład, że {/inkluzywny#murzyn=słowo na „m”} jest obraźliwe dla osób czarnoskórych,
-                    że określanie orientacji seksualnych {/inkluzywny#homoseksualizm=rzeczownikami zakończonymi na „-izm”}
+                    Jeśli wiesz na przykład, że {#link to=|/inkluzywny#murzyn|}słowo na „m”{/link} jest obraźliwe dla osób czarnoskórych,
+                    że określanie orientacji seksualnych {#link to=|/inkluzywny#homoseksualizm|}rzeczownikami zakończonymi na „-izm”{/link}
                     przyczynia się do homofobii,
-                    albo że {/terminologia#misgendering=misgenderyzowanie} osób transpłciowych i niebinarnych
-                    wzmaga {/terminologia#dysforia=dysforię płciową} i powoduje cierpienie,
+                    albo że {#link to=|/terminologia#misgendering|}misgenderyzowanie{/link} osób transpłciowych i niebinarnych
+                    wzmaga {#link to=|/terminologia#dysforia|}dysforię płciową{/link} i powoduje cierpienie,
                     a mimo to wciąż używasz takiego języka bez próby poprawy czy okazania empatii,
                     świadczy to źle wyłącznie o tobie – a nie o tym, że jakaś grupka queerów z internetu cię „cenzuruje”.
         przesada:
@@ -620,13 +653,13 @@ faq:
             answer:
                 - >
                     Każda grupa marginalizowana słyszy to pytanie na okrągło.
-                    Osoby homoseksualne <em>przesadzają</em>, domagając się równości małżeńskiej, jakby im umowa u notariusza nie wystarczyła!
-                    Osoby transpłciowe <em>przesadzają</em>, chcąc procedury uzgodnienia płci metrykalnej, która nie byłaby trudna, droga i traumatyzująca.
-                    Osoby mogące zajść w ciążę <em>przesadzają</em> chcąc praw reprodukcyjnych niebędących kompromisem między prawicą a skrajną prawicą.
-                    Osoby czarnoskóre <em>przesadzają</em> z tą walką z rasizmem, nie wystarczy im zniesienie niewolnictwa?
+                    Osoby homoseksualne {#italics}przesadzają{/italics}, domagając się równości małżeńskiej, jakby im umowa u notariusza nie wystarczyła!
+                    Osoby transpłciowe {#italics}przesadzają{/italics}, chcąc procedury uzgodnienia płci metrykalnej, która nie byłaby trudna, droga i traumatyzująca.
+                    Osoby mogące zajść w ciążę {#italics}przesadzają{/italics} chcąc praw reprodukcyjnych niebędących kompromisem między prawicą a skrajną prawicą.
+                    Osoby czarnoskóre {#italics}przesadzają{/italics} z tą walką z rasizmem, nie wystarczy im zniesienie niewolnictwa?
                 - >
                     Opresorzy lubią zrzucać winę na ofiary. Zgrywać dobrotliwych stróżów praw człowieka
-                    pilnujących, by <em>nieodpowiednim</em> ludziom się ich za dużo nie dostało.
+                    pilnujących, by {#italics}nieodpowiednim{/italics} ludziom się ich za dużo nie dostało.
                     Ale prawa człowieka nie powinny być negocjowalne ani warunkowe.
                 - >
                     Nie przesadzamy. Żaden z naszych postulatów nie jest wygórowanym żądaniem.
@@ -643,8 +676,8 @@ faq:
                     To są rzeczy, o które nawet nie powinnośmy „walczyć” –
                     a po prostu oczekiwać, że będą wynikały ze zwykłego ludzkiego szacunku i życzliwości.
                     To nie są też sprawy abstrakcyjne czy symboliczne, lecz kwestie mające
-                    {https://pts-seksuologia.pl/sites/strona/83/stanowisko-pts-ws-sytuacji-spolecznej-zdrowotnej-i-prawnej-osob-transplciowych=realny wpływ na zdrowie psychiczne i fizyczne osób transpłciowych i niebinarnych}.
-                    Czy to <em>przesada</em> prosić o szacunek?
+                    {#link to=|https://pts-seksuologia.pl/sites/strona/83/stanowisko-pts-ws-sytuacji-spolecznej-zdrowotnej-i-prawnej-osob-transplciowych|}realny wpływ na zdrowie psychiczne i fizyczne osób transpłciowych i niebinarnych{/link}.
+                    Czy to {#italics}przesada{/italics} prosić o szacunek?
         błahostki:
             question: 'Czemu zajmujecie się tak błahymi problemami?'
             answer:
@@ -668,7 +701,7 @@ faq:
                 - >
                     Odwróćmy pytanie: czy nie byłoby prościej, gdyby istniał tylko jeden rodzaj gramatyczny?
                     Nie trzeba byłoby się kłócić o feminatywy, jeśli opisywałobyśmy nimi każdego człowieka bez względu na płeć.
-                    Tabelki {http://grzegorz.jagodzinski.prv.pl/gram/pl/odmiana1.html=deklinacji} i {http://grzegorz.jagodzinski.prv.pl/gram/pl/odmiana2.html=koniugacji}
+                    Tabelki {#link to=|http://grzegorz.jagodzinski.prv.pl/gram/pl/odmiana1.html|}deklinacji{/link} i {#link to=|http://grzegorz.jagodzinski.prv.pl/gram/pl/odmiana2.html|}koniugacji{/link}
                     byłby zdecydowanie prostsze, gdyby zawierały wyłącznie na przykład rodzaj neutralny. 🙃
                 - >
                     Owszem, język polski nie jest łatwy. Ale mimo to jest efektywnym narzędziem komunikacji –
@@ -680,11 +713,11 @@ faq:
                 - >
                     Owszem, ze względu na to, że temat wciąż jest nowy i musi się jeszcze wyklarować,
                     przedstawianych przez nas form niebinarnych jest sporo, i mogą one przytłaczać.
-                    Dlatego w naszym {/manifest=Manifeście} proponujemy
+                    Dlatego w naszym {#link to=|/manifest|}Manifeście{/link} proponujemy
                     (choć nie narzucamy, ani też nie deprecjonujemy pozostałych form!),
-                    by skupić się na normalizacji używania {/ono=rodzaju neutralnego} jako form dla osób niebinarnych.
+                    by skupić się na normalizacji używania {#link to=|/ono|}rodzaju neutralnego{/link} jako form dla osób niebinarnych.
                     On bowiem jest już w polszczyźnie zakorzeniony,
-                    a już wieki temu {/korpus#Maksymilian%20Jakubowicz=gramatyki przedstawiały go} na równi z rodzajem męskim i żeńskim,
+                    a już wieki temu {#link to=|/korpus#Maksymilian%20Jakubowicz|}gramatyki przedstawiały go{/link} na równi z rodzajem męskim i żeńskim,
                     również w formach pierwszo- i drugoosobowych („byłom”, „zrobiłoś”), bez żadnych zastrzeżeń.
                     Te formy już od dawna w normatywnej polszczyźnie istnieją!
                     Czy postulat, by nie wyśmiewać osób ich używających, to naprawdę „komplikowanie języka”?
@@ -692,7 +725,7 @@ faq:
             question: 'Czemu warto wrzucić link do swoich zaimków na swoje profile na portalach społecznościowych?'
             answer:
                 - >
-                    Jeśli jesteś cis (= nie trans) i używasz „{/on=on}” lub „{/ona=ona}”, możesz myśleć, że Twoje zaimki są <em>oczywiste</em>.
+                    Jeśli jesteś cis (= nie trans) i używasz „{#link to=|/on|}on{/link}” lub „{#link to=|/ona|}ona{/link}”, możesz myśleć, że Twoje zaimki są {#italics}oczywiste{/italics}.
                     I być może tak jest – o ile wymieniasz w profilu swoje (nacechowane płciowo) imię albo w awatarze masz swoje zdjęcie.
                     Wielu jednak tego nie robi – i ciężko zgadnąć, jak się do nich zwrócić.
                 - >
@@ -708,14 +741,14 @@ faq:
                     Jeśli umieszczasz swoje zaimki w profilu, choć samx nie masz takiej potrzeby,
                     to pokazujesz wsparcie dla społeczności trans
                     i normalizujesz podawanie zaimków przez osoby, których zaimki nie są oczywiste
-                    {https://avris.it/blog/czemu-każdy-powinien-mieć-zaimki-w-bio=(więcej powodów tutaj).}
+                    {#link to=|https://avris.it/blog/czemu-każdy-powinien-mieć-zaimki-w-bio|}(więcej powodów tutaj).{/link}
         tłumaczenie:
             question: 'Czemu to takie ważne, żeby tłumaczyć niebinarne zaimki? Nie można po prostu przerobić niebinarnej postaci na faceta albo babę?'
             answer:
                 - >
                     Zadaniem osoby tłumaczącej jest przełożyć dzieło na inny język – a nie zniekształcać je według swojego widzimisię.
                     Nieważne, jakie masz poglądy, co myślisz o niebinarności, jak dużym wyzwaniem jest
-                    przetłumaczenie na polski np. angielskiego <em>they/them</em> czy hiszpańskiego <em>elle</em>, itp.
+                    przetłumaczenie na polski np. angielskiego {#italics}they/them{/italics} czy hiszpańskiego {#italics}elle{/italics}, itp.
                     – skoro osoby autorskie oryginału stworzyły daną postać jako niebinarną i chciały,
                     by odbiorczynie i odbiorcy o tym wiedzieli,
                     to osoby tłumaczące obdzierające tę postać z niebinarności
@@ -737,10 +770,10 @@ faq:
                     (np. gdy nie znamy czyjejś płci, gdy nie mówimy o nikim konkretnym, lub gdy mówimy o mieszanej grupie osób),
                     nie oznacza jeszcze, że jest jakkolwiek „neutralny”.
                 - >
-                    {https://pl.wikipedia.org/wiki/Męska_dominacja_językowa=Męska dominacja językowa}
+                    {#link to=|https://pl.wikipedia.org/wiki/Męska_dominacja_językowa|}Męska dominacja językowa{/link}
                     nie jest przejawem neutralnego języka, lecz wręcz przeciwnie: patriarchatu.
                     Wpływa negatywnie na reprezentację osób innych płci
-                    oraz {https://journals.sagepub.com/doi/10.1177/0261927X12463008=zniekształca nasze postrzeganie świata}.
+                    oraz {#link to=|https://journals.sagepub.com/doi/10.1177/0261927X12463008|}zniekształca nasze postrzeganie świata{/link}.
         rewolucja:
             question: 'Język musi zmieniać się powoli! Czemu chcecie robić w nim taką rewolucję?'
             answer:
@@ -775,21 +808,21 @@ faq:
                 - >
                     Rozumiemy też jednak, że aby niektóre osoby brały nas na poważnie,
                     chciałyby poznać nasze formalne wykształcenie i doświadczenie zawodowe.
-                    Dlatego przedstawiamy je na podstronie {/kolektyw-rjn=Kolektyw „Rada Języka Neutralnego”}.
+                    Dlatego przedstawiamy je na podstronie {#link to=|/kolektyw-rjn|}Kolektyw „Rada Języka Neutralnego”{/link}.
                 - >
-                    W sekcji [vial] {/nauka=Nauka} przedstawiamy prace akademickie i wypowiedzi osób ze środowisk naukowych
+                    W sekcji {#icon name=vial/} {#link to=|/nauka|}Nauka{/link} przedstawiamy prace akademickie i wypowiedzi osób ze środowisk naukowych
                     na tematy związane z obszarem naszej działalności.
-                    W sekcji [tv] {/media=Media} cytujemy nasze wystąpienia oraz w wspomnienia w mediach ze wszystkich stron sceny politycznej,
+                    W sekcji {#icon name=tv/} {#link to=|/media|}Media{/link} cytujemy nasze wystąpienia oraz w wspomnienia w mediach ze wszystkich stron sceny politycznej,
                     w tym również w mediach queerowych.
                 - >
                     Oczywiście, jako społeczność nie jesteśmy monolitem i w wielu sprawach możemy się ze sobą nawzajem nie zgadzać.
                     Wewnątrz społeczności istnieje różnorodność opinii, a my ją respektujemy – tutaj prezentując własne opinie, badania i wnioski,
-                    w oparciu o {https://pl.wikipedia.org/wiki/Queer_theory=teorię queerową} oraz historię ruchu LGBTQ+.
-                    Nasze podejście wywodzi się z {/terminologia#anarchaqueer=queerowego anarchizmu} i doświadczeń z działania w tego typu grupach.
+                    w oparciu o {#link to=|https://pl.wikipedia.org/wiki/Queer_theory|}teorię queerową{/link} oraz historię ruchu LGBTQ+.
+                    Nasze podejście wywodzi się z {#link to=|/terminologia#anarchaqueer|}queerowego anarchizmu{/link} i doświadczeń z działania w tego typu grupach.
                 - >
                     Społeczność queerowa nie jest przecież ruchem posiadającym zarząd czy osoby liderskie.
-                    Działamy oddolnie, tak samo jak {https://lgbta.wikia.org/wiki/LGBTA_Wiki=LGBTA Wiki},
-                    niezliczone queerowe konta {https://www.tumblr.com/=tumblrowe},
+                    Działamy oddolnie, tak samo jak {#link to=|https://lgbta.wikia.org/wiki/LGBTA_Wiki|}LGBTA Wiki{/link},
+                    niezliczone queerowe konta {#link to=|https://www.tumblr.com/|}tumblrowe{/link},
                     czy cała masa osób aktywistycznych działających w innych miejscach.
                 - >
                     Robimy wszystko co w naszej mocy, by materiały, które tworzymy były profesjonalne i rzetelne.
@@ -800,28 +833,28 @@ faq:
             question: 'Ale tych znaków nie ma na klawiaturze!'
             answer:
                 - >
-                    Znaki {/onæ=„æ”}, {/onø=„ø”} czy „ₐ” mogą być ciekawymi placeholderami dla form neutralnych,
+                    Znaki {#link to=|/onæ|}„æ”{/link}, {#link to=|/onø|}„ø”{/link} czy „ₐ” mogą być ciekawymi placeholderami dla form neutralnych,
                     ale niestety nie są bezpośrednio dostępne z klawiatury.
                     Dla okazjonalnego użycia wystarczy kopiuj-wklej (albo z naszej strony, albo np. z
-                    {https://unicode-table.com/=Unicode Character Table}).
+                    {#link to=|https://unicode-table.com/|}Unicode Character Table{/link}).
                     Co jednak, gdy używasz ich częściej?
                 - >
-                    Pod Windowsem możesz ściągnąć {https://www.microsoft.com/en-us/download/details.aspx?id=102134=MSKLC},
+                    Pod Windowsem możesz ściągnąć {#link to=|https://www.microsoft.com/en-us/download/details.aspx?id=102134|}MSKLC{/link},
                     którym stworzysz spersonalizowany układ klawiatury.
                     Pod MacOS możesz przytrzymać dłużej klawisz „a” by móc wybrać opcję „æ” oraz klawisz „o” dla „ø”.
                     Możesz też wejść w Ustawienia systemu → Klawiatura → Tekst i dodać zasady podmieniania znaków,
-                    lub skorzystać z apliacji {https://folivora.ai/=BetterTouchTool}.
+                    lub skorzystać z apliacji {#link to=|https://folivora.ai/|}BetterTouchTool{/link}.
         nijaki:
             question: 'Dlaczego mówicie „rodzaj neutralny” zamiast „rodzaj nijaki”?'
             answer:
                 - >
                     Bo to słowo jest zwyczajnie paskudne. Jest wykluczające. Odczłowieczające.
-                    {https://www.synonimy.pl/synonim/nijaki/=Kojarzy się} przeciętnością, bezbarwnością, bylejakością, nudą i mdłościami.
-                    Problem ten jest zauważany {https://journals.umcs.pl/et/article/view/6367/pdf=w pracach naukowych} \[str. 117-118]
-                    i {https://youtu.be/HOQazoVKf3c?t=1793=przez współpracowników Rady Języka Polskiego}.
+                    {#link to=|https://www.synonimy.pl/synonim/nijaki/|}Kojarzy się{/link} przeciętnością, bezbarwnością, bylejakością, nudą i mdłościami.
+                    Problem ten jest zauważany {#link to=|https://journals.umcs.pl/et/article/view/6367/pdf|}w pracach naukowych{/link} [str. 117-118]
+                    i {#link to=|https://youtu.be/HOQazoVKf3c?t=1793|}przez współpracowników Rady Języka Polskiego{/link}.
                 - >
                     Dlatego proponujemy alternatywę, pochodzącą od łacińskiej nazwy tego rodzaju gramatycznego:
-                    {https://en.wiktionary.org/wiki/neuter#Latin=neuter}.
+                    {#link to=|https://en.wiktionary.org/wiki/neuter#Latin|}neuter{/link}.
                     Czyż „rodzaj neutralny” nie brzmi zdecydowanie piękniej?
         neutratywy:
             question: 'Czym są neutratywy? Dlaczego warto je tworzyć i ich uzywać?'
@@ -829,7 +862,7 @@ faq:
                 - >
                     Są to słowa ukute na neutralne wersje słów nacechowanych płciowo, analogicznie do feminatywów, czyli wersji żeńskich.
                     Nazwa została ukuta w analogii do feminatywów
-                    przez {https://twitter.com/VaultAusir=Pawła Dembowskiego}, współautora strony.
+                    przez {#link to=|https://twitter.com/VaultAusir|}Pawła Dembowskiego{/link}, współautora strony.
                 - >
                     Dlaczego są potrzebne? Z tych samych powodów co feminatywy!
                     O ile łatwiej było by, gdyby nazwy zawodów zatraciły swoje często męskie nacechowanie.
@@ -838,7 +871,7 @@ faq:
                     Jednak nie każda osoba chce używać zaimków i form męskich czy żeńskich,
                     choćby dlatego, że płeć człowieka wymyka się tym dwóm kategoriom.
                     Coraz więcej osób używa w odniesieniu do siebie
-                    {/ono=rodzaju neutralnego} i {/zaimki=innych form}.
+                    {#link to=|/ono|}rodzaju neutralnego{/link} i {#link to=|/zaimki|}innych form{/link}.
                     Formy te zaczynają być także potrzebne w tłumaczeniach z języków,
                     gdzie używane są formy niebinarne takie jak choćby angielskie zaimki they/them.
                     Z tego powodu proponujemy rozbudowę niebinarnej polszczyzny poprzez wspólne tworzenie form neutralnych.
@@ -850,7 +883,7 @@ faq:
                     powstałe, by określić osobę używającą rodzaju neutralnego.
                     Natomiast termin neutralny płciowo w ogóle nie wskazuje na płeć.
                 - >
-                    Przykładowo: „{studencie}” to neutratyw,
+                    Przykładowo: „{#morpheme name=studencie/}” to neutratyw,
                     natomiast „osoba studencka/studiująca” to termin neutralny płciowo.
         neutratywy-brzmia-dziwnie:
             question: 'Ale nazwy feminatywów i neutratywów brzmią jak…'
@@ -881,13 +914,13 @@ faq:
                     Na przykład: owszem, można pisać „kandydaci/tki”, co jest inkluzywne dla kobiet,
                     wciąż jednak pomija osoby niebinarne.
                     Jednym z popularnieszych normatywnych pomysłów na neutralne rzeczowniki
-                    (alternatywa dla {/neutratywy=neutratywów})
+                    (alternatywa dla {#link to=|/neutratywy|}neutratywów{/link})
                     są konstrukcje „osoba” + imiesłów lub „osoba” + przymiotnik.
                     Zamiast „kandydaci” lub „kandydatki” możemy mówić „osoby kandydujące”.
-                    {http://transfuzja.org/=Fundacja Trans-Fuzja} na przykład zamiast „prezesa” lub „prezeski” ma „osobę prezesującą”.
+                    {#link to=|http://transfuzja.org/|}Fundacja Trans-Fuzja{/link} na przykład zamiast „prezesa” lub „prezeski” ma „osobę prezesującą”.
                 - >
                     W kwestii zaimków, czasowników i przymiotników, można używać rodzaju neutralnego,
-                    który {https://web.archive.org/web/20231127162243/https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208=zdaniem Rady Języka Polskiego}
+                    który {#link to=|https://web.archive.org/web/20231127162243/https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208|}zdaniem Rady Języka Polskiego{/link}
                     jest poprawny nawet w formach 1. i 2. osoby („byłom”, „zrobiłoś”).
                     Trzeba jednak zauważyć, że (przynajmniej dopóki nie zostanie znormalizowane inne użycie)
                     formy te brzmią dla wielu infantylnie.
@@ -901,26 +934,26 @@ faq:
                     Niestety wymaga to niezłej dozy językowej gimnastyki…
                 - >
                     Inne przykłady form neutralnych płciowo w codziennej, normatywnej polszczyźnie:
-                    „moje {kochanie} {/ono=zrobiło} mi niespodziankę”,
-                    „proszę przyjść do szkoły z {rodzic}em”,
+                    „moje {#morpheme name=kochanie/} {#link to=|/ono|}zrobiło{/link} mi niespodziankę”,
+                    „proszę przyjść do szkoły z {#morpheme name=rodzic/}em”,
                     „w urzędzie powiedziano mi, że…”,
-                    „{/oni=dzwonili} z gazowni”…
+                    „{#link to=|/oni|}dzwonili{/link} z gazowni”…
         grupy:
             question: 'Jak zwracać się do osoby, której płci nie znamy, lub do mieszanej grupy osób?'
             answer:
                 - >
-                    Wiele form, które {/zaimki=tutaj proponujemy}, można zastosować właśnie w takich sytuacjach, np.:
-                    „{/on/a=moi drodzy/drogie}”, „drogie osoby”, „{/on*=wszys* chętn*}”, „{/onx=jesteś wspaniałx}”, itp.
+                    Wiele form, które {#link to=|/zaimki|}tutaj proponujemy{/link}, można zastosować właśnie w takich sytuacjach, np.:
+                    „{#link to=|/on/a|}moi drodzy/drogie{/link}”, „drogie osoby”, „{#link to=|/on*|}wszys* chętn*{/link}”, „{#link to=|/onx|}jesteś wspaniałx{/link}”, itp.
         ile-płci:
             question: 'Ile jest płci?'
             answer:
                 - >
                     Płeć, zarówno społeczna, jak i biologiczna, jest bardziej skomplikowana niż binarny podział –
                     nie jest czymś, co można zliczyć.
-                    To jak pytanie, <em>ile jest kolorów</em>? – wprawdzie granica między zielonym a niebieskim jest umowna,
-                    ale mówienie, że są dwa: <em>jasny</em> i <em>ciemny</em>, to niedopowiedzenie.
+                    To jak pytanie, {#italics}ile jest kolorów{/italics}? – wprawdzie granica między zielonym a niebieskim jest umowna,
+                    ale mówienie, że są dwa: {#italics}jasny{/italics} i {#italics}ciemny{/italics}, to niedopowiedzenie.
                 - >
-                    Więcej na ten temat piszemy w poście: {/blog/ile-jest-płci=Ile jest płci?}
+                    Więcej na ten temat piszemy w poście: {#link to=|/blog/ile-jest-płci|}Ile jest płci?{/link}
         zmiana:
             question: 'Czy mogę zmienić swoje zaimki?'
             answer:
@@ -929,12 +962,12 @@ faq:
                     Czemu miało by być dziwne, że ktosio odkryło część swojej tożsamości, że przestało mu się podobać jego imię,
                     że odkryło etykietkę, która świetnie opisuje to, jak od dawna się czuło, itp. itd.?
         wlasne:
-            question: 'Czy to dziwne, że nie mogę się przyzwyczaić do <em>swoich własnych</em> zaimków?'
+            question: 'Czy to dziwne, że nie mogę się przyzwyczaić do {#italics}swoich własnych{/italics} zaimków?'
             answer:
                 - >
                     Ani trochę! Znamy wiele osób, które po latach używania form zgodnych z ich płcią nadaną przy urodzeniu,
                     zapominają się, gdy używają nowych form. Siła przyzwyczajenia jest silna, zwłaszcza dla osób,
-                    które nie doświadczają mocnej {https://gender.wikia.org/wiki/Dysphoria=dysforii płciowej}.
+                    które nie doświadczają mocnej {#link to=|https://gender.wikia.org/wiki/Dysphoria|}dysforii płciowej{/link}.
                 - >
                     Zaimki ≠ płeć.
                     Płeć nie zmieni ci się nagle, jeśli czasem powiesz „zrobiłem”, gdy chciałuś powiedzieć „zrobiłum”.
@@ -965,22 +998,22 @@ faq:
                     Jak najbardziej! Język jest dla nas, nie my dla języka.
                     Jeśli jesteś osobą cis, ale czujesz, że lepiej wyrażasz siebie innymi zaimkami niż „domyślne”, to rób to.
                     Wolność do ekspresji płciowej i własnej tożsamości jest dla wszystkich.
-                    Opresja {/terminologia#binaryzm=binaryzmu} i stereotypów płciowych dotyka też osób cis.
+                    Opresja {#link to=|/terminologia#binaryzm|}binaryzmu{/link} i stereotypów płciowych dotyka też osób cis.
                 - >
-                    Osoby cispłciowe używające {/terminologia#nonkonformizm=nonkonformistycznych} zaimków
+                    Osoby cispłciowe używające {#link to=|/terminologia#nonkonformizm|}nonkonformistycznych{/link} zaimków
                     są ważną częścią historii i kultury queerowej; wśród nich są chociażby
-                    {https://en.pronouns.page/terminology#he/him%20lesbian=lesbijki używające he/him}
-                    czy {/terminologia#drag%20queen=drag queens używające she/her}.
+                    {#link to=|https://en.pronouns.page/terminology#he/him%20lesbian|}lesbijki używające he/him{/link}
+                    czy {#link to=|/terminologia#drag%20queen|}drag queens używające she/her{/link}.
                 - >
                     Tak jak podawanie swoich zaimków w bio czy stopkach mailowych normalizuje tę praktykę
                     i sprawia, że osoby transpłciowe są dzięki temu bezpieczniejsze,
-                    tak samo korzystanie przez przez osoby cispłciowe ze swojego {https://en.wikipedia.org/wiki/Social_privilege=przywileju},
+                    tak samo korzystanie przez przez osoby cispłciowe ze swojego {#link to=|https://en.wikipedia.org/wiki/Social_privilege|}przywileju{/link},
                     by znormalizować używanie zaimków innych niż te powiązane z czyjąś płcią przypisaną przy urodzeniu,
                     pomaga społecznościom marginalizowanym.
                 - >
                     Misja naszego kolektywu to walka o wolność, szacunek i inkluzywność w języku.
                     Ta wolność obejmuje wszystkie osoby: cis- i transpłciowe, binarne i niebinarne.
-                    Stanowczo sprzeciwiamy się {/terminologia#gatekeeping=gatekeepingowi}.
+                    Stanowczo sprzeciwiamy się {#link to=|/terminologia#gatekeeping|}gatekeepingowi{/link}.
                     Jest to zjawisko negatywne i tworzące podziały wewnątrz grup marginalizowanych,
                     na czym zyskują wyłącznie opresorzy.
         a-moj-dziadek:
@@ -1006,21 +1039,21 @@ links:
         intro:
             - >
                 Wszystkie osoby zainteresowane akademickimi badaniami nad transpłciowością w języku zapraszamy do
-                {/trans-lingwistyka=naszej bazy tekstów polskiej trans lingwistyki} oraz
-                {https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit=bazy tekstów anglojęzycznych}
-                przygotowanej przez zespół <em>Trans Research in Language Lab</em> z Uniwersytetu Kalifornijskiego w Santa Barbara.
+                {#link to=|/trans-lingwistyka|}naszej bazy tekstów polskiej trans lingwistyki{/link} oraz
+                {#link to=|https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit|}bazy tekstów anglojęzycznych{/link}
+                przygotowanej przez zespół {#italics}Trans Research in Language Lab{/italics} z Uniwersytetu Kalifornijskiego w Santa Barbara.
             - >
                 Poniżej natomiast prezentujemy ciekawe materiały, które nie mieszczą się w bazie:
                 badania nad płcią w języku nieodnoszące się do kwestii transpłciowości, godne uwagi nie-językoznawcze teksty na temat transpłciowości,
                 a także wypowiedzi osób akademickich i instytucji naukowych dla mediów oraz materiały popularnonaukowe dotyczące płci i języka.
 
         discord: >
-            Tworzymy <strong>hub trans studies</strong> na Discordzie, serdecznie zapraszamy osoby akademickie do dołączenia!
+            Tworzymy {#bold}hub trans studies{/bold} na Discordzie, serdecznie zapraszamy osoby akademickie do dołączenia!
             Osoby zainteresowane badaniem transpłciowości i niebinarności mogą tam nawiązywać współpracę, wymieniać się pomysłami etc.
-            Aby otrzymać zaproszenie do hubu, wyślij nam wiadomość z maila uczelnianego na {mailto:nauka@zaimki.pl=<strong>nauka@zaimki.pl</strong>}.
+            Aby otrzymać zaproszenie do hubu, wyślij nam wiadomość z maila uczelnianego na {#link to=|mailto:nauka@zaimki.pl|}{#bold}nauka@zaimki.pl{/bold}{/link}.
 
     links: 'Materiały'
-    endorsements: 'Publikacje, {/blog/mecenat=mecenaty} i współpraca'
+    endorsements: 'Publikacje, {#link to=|/blog/mecenat|}mecenaty{/link} i współpraca'
     review: 'Nasza recenzja'
 
     mediaShort: 'Media'
@@ -1044,7 +1077,7 @@ links:
                 W ostatnich latach, przy naszym skromnym współudziale, powoli się to zmienia.
             - >
                 Chcemy, by naszym następnym krokiem było wspólne stworzenie w nadchodzących miesiącach
-                {https://pl.wikipedia.org/wiki/Zin_(czasopismo)=zina},
+                {#link to=|https://pl.wikipedia.org/wiki/Zin_(czasopismo)|}zina{/link},
                 w którym osoby niebinarne mogłyby opowiedzieć światu o odkrywaniu swojej tożsamości płciowej,
                 poznawaniu siebie, zmaganiach z enbyfobią, o swoich doświadczeniach w sferze płciowości, itp.
             - >
@@ -1064,27 +1097,22 @@ links:
                 być może również w formie papierowej.
         submissions:
             header: 'Nabór zgłoszeń'
-            closed: 'Obecnie nabór zgłoszeń jest <strong>zamknięty</strong>.'
+            closed: 'Obecnie nabór zgłoszeń jest {#bold}zamknięty{/bold}.'
             rules:
-                -
-                    icon: 'map-marker-question'
-                    label: 'Tematyka'
+                tematyka:
+                    header: '{#icon name=map-marker-question/} Tematyka'
                     content: 'odkrywanie tożsamości płciowej, życie jako osoba niebinarna'
-                -
-                    icon: 'language'
-                    label: 'Język'
+                język:
+                    header: '{#icon name=language/} Język'
                     content: 'polski'
-                -
-                    icon: 'pencil-paintbrush'
-                    label: 'Forma'
+                forma:
+                    header: '{#icon name=pencil-paintbrush/} Forma'
                     content: 'dowolna (felieton, opowiadanie, wiersz, rysunek, komiks, …)'
-                -
-                    icon: 'ruler-triangle'
-                    label: 'Długość'
+                długość:
+                    header: '{#icon name=ruler-triangle/} Długość'
                     content: 'tekst max. ok. 5000 znaków bez spacji (ok. 1000 słów) / rysunek na max. dwie strony'
-                -
-                    icon: 'file-check'
-                    label: 'Format'
+                format:
+                    header: '{#icon name=file-check/} Format'
                     content: >
                         Dowolny popularny format tekstu,
                         grafiki wektorowej lub
@@ -1092,29 +1120,26 @@ links:
                         Pion (jeśli na pełną stronę) lub poziom (na pół).
                         Format strony: najprawdopodobniej A4.
                         Plik max. 10 MB.
-                -
-                    icon: 'info-square'
-                    label: 'Załącz info'
+                załącz:
+                    header: '{#icon name=info-square/} Załącz info'
                     content:
-                        - 'imię i nazwisko lub pseudonim – jakkolwiek chcesz być podpisanx; nie potrzebujemy znać {/terminologia#nekronim=nekronimu}'
+                        - 'imię i nazwisko lub pseudonim – jakkolwiek chcesz być podpisanx; nie potrzebujemy znać {#link to=|/terminologia#nekronim|}nekronimu{/link}'
                         - 'zaimki (plus opcjonalnie: link do wizytówki na zaimki.pl)'
                         - 'krótką notkę autorską w trzeciej osobie (max. 50 słów)'
                         - 'ostrzeżenia o zawartości („content warning” / „trigger warning”), np. o opisach przemocy, transfobii, zażywaniu alkoholu, etc.'
-                -
-                    icon: 'calendar'
-                    label: 'Termin'
+                termin:
+                    header: '{#icon name=calendar/} Termin'
                     content: 'Zgłoszenia otwarte bezterminowo. Jeśli/gdy prac zbierze się wystarczająco na kolejny numer, wtedy zdecydujemy o jego wydaniu.'
-                -
-                    icon: 'mailbox'
-                    label: 'Adres'
-                    content: '{mailto:zin@zaimki.pl=zin@zaimki.pl}'
+                adres:
+                    header: '{#icon name=mailbox/} Adres'
+                    content: '{#link to=|mailto:zin@zaimki.pl|}zin@zaimki.pl{/link}'
             disclaimer: >
                 Zgłaszając swoją pracę, udzielasz nam bezpłatnej licencji do opublikowania jej
                 w formie darmowego PDF-a, ebooka i/lub druku.
                 Kolektyw zastrzega sobie prawo doboru prac do publikacji,
                 biorąc pod uwagę warsztat literacki, długość tekstu, liczbę zgłoszeń,
                 zgodność z wartościami kolektywu oraz z tematyką zina.
-        download: 'Pobierz %format%'
+        download: 'Pobierz {$format}'
         format:
             pdf-wide:
                 name: 'PDF (szeroki ekran)'
@@ -1145,7 +1170,7 @@ links:
         tags: 'Tagi'
         intro:
             - >
-                Od początku naszej działalności jako kolektywu <em>Rada Języka Neutralnego</em> kontaktują się z nami osoby akademickie.
+                Od początku naszej działalności jako kolektywu {#italics}Rada Języka Neutralnego{/italics} kontaktują się z nami osoby akademickie.
                 Część prosi nas o konsultację/wsparcie w projektowaniu badań, część chce podzielić się z nami efektami swojej pracy,
                 część poszukuje rzetelnych źródeł, z których mogłaby skorzystać. Ich znalezienie nie zawsze jest łatwe. Po pierwsze,
                 (około)językoznawcze badania nad transpłciowością to dopiero rozwijająca się dziedzina; po drugie,
@@ -1154,28 +1179,28 @@ links:
             - >
                 Wychodząc naprzeciw potrzebom osób zainteresowanych badaniami nad transpłciowością przedstawiamy
                 bazę polskich tekstów z dziedziny trans lingwistyki. Główną inspiracją była dla nas analogiczna
-                {https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit=baza}
-                stworzona przez zespół <em>Trans Research in Linguistics Lab</em> z Uniwersytetu Kalifornijskiego w Santa Barbara zbierająca przede wszystkim teksty anglojęzyczne.
+                {#link to=|https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit|}baza{/link}
+                stworzona przez zespół {#italics}Trans Research in Linguistics Lab{/italics} z Uniwersytetu Kalifornijskiego w Santa Barbara zbierająca przede wszystkim teksty anglojęzyczne.
             - >
                 Mamy nadzieję, że ten projekt z jednej strony pomoże osobom się zainspirować i osadzić swoje badania w kontekście,
                 a z drugiej – pozwoli powstającym trans lingwistycznycm tekstom dotrzeć do szerszej grupy odbiorczej.
                 Zachęcamy do korzystania z bazy i proponowania kolejnych tekstów.
             - >
-                Uwadze osób odwiedzających polecamy też oddolne inicjatywy badawcze takie jak anglojęzyczny {https://www.gendercensus.com=Gender Census}
-                czy nasz własny {/spis=Niebinarny Spis Powszechny}, a także serwis {https://tranzycja.pl=Tranzycja.pl} zbierający informacje
+                Uwadze osób odwiedzających polecamy też oddolne inicjatywy badawcze takie jak anglojęzyczny {#link to=|https://www.gendercensus.com|}Gender Census{/link}
+                czy nasz własny {#link to=|/spis|}Niebinarny Spis Powszechny{/link}, a także serwis {#link to=|https://tranzycja.pl|}Tranzycja.pl{/link} zbierający informacje
                 na temat tranzycji medycznej.
             - >
-                Zapraszamy również do działu {/nauka=Nauka}, gdzie znaleźć można odnośniki do: tekstów naukowych niezwązanych bezpośrednio
+                Zapraszamy również do działu {#link to=|/nauka|}Nauka{/link}, gdzie znaleźć można odnośniki do: tekstów naukowych niezwązanych bezpośrednio
                 z transpłciowością w języku, wypowiedzi osób akademickich dla mediów i stanowiska instytucji naukowych oraz materiały popularnonaukowe.
             - >
-                Zgłoszenia tekstów i pytania prosimy wysyłać na adres mejlowy redaktora działu, <strong>Szymona Miśka</strong>:
-                {mailto:misiek.sz.93@gmail.com=misiek.sz.93@gmail.com}
+                Zgłoszenia tekstów i pytania prosimy wysyłać na adres mejlowy redaktora działu, {#bold}Szymona Miśka{/bold}:
+                {#link to=|mailto:misiek.sz.93@gmail.com|}misiek.sz.93@gmail.com{/link}
         faq:
             translingwistyka:
-                question: 'Czym jest <em>trans lingwistyka</em>?'
+                question: 'Czym jest {#italics}trans lingwistyka{/italics}?'
                 answer:
                     - >
-                        To {http://lalzimman.org/PDFs/Zimman2020TransLanguageTransMoment.pdf=zaproponowane} przez badacza
+                        To {#link to=|http://lalzimman.org/PDFs/Zimman2020TransLanguageTransMoment.pdf|}zaproponowane{/link} przez badacza
                         Lala Zimmana pojęcie oznacza językoznawcze badania nad transpłciowością cechujące się podmiotowym
                         i niepatologizującym podejściem do osób trans. Przy takim rozumieniu tego terminu, zakres prezentowanych
                         poniżej tekstów jest szerszy: nie wszystkie bezpośrednio odnoszą się do zjawiska transpłciowości
@@ -1219,7 +1244,7 @@ links:
                     - >
                         Nie uwzględniamy tekstów nieporuszających wątków językowych (np. skupiających się na sytuacji społecznej osób trans),
                         a także tekstów językoznawczych pomijających perspektywą transpłciową (np. dotyczących feminatywów,
-                        językowej niewidzialności kobiet, nieheteroseksualności etc.). Niektóre tego typu prace linkujemy w dziale {https://zaimki.pl/nauka=Nauka}.
+                        językowej niewidzialności kobiet, nieheteroseksualności etc.). Niektóre tego typu prace linkujemy w dziale {#link to=|https://zaimki.pl/nauka|}Nauka{/link}.
                     - >
                         Generalnie – jeśli masz wątpliwości czy to, co chcesz zaproponować pasuje, napisz wiadomość :)
             dodawanie:
@@ -1227,13 +1252,13 @@ links:
                 answer:
                     - >
                         Prześlij propozycję z opisem bibliograficznym i (w miarę możliwości) linkiem/​kopią tekstu na adres
-                        {mailto:misiek.sz.93@gmail.com=misiek.sz.93@gmail.com}. Jeśli zgłaszasz własną niepublikowaną
+                        {#link to=|mailto:misiek.sz.93@gmail.com|}misiek.sz.93@gmail.com{/link}. Jeśli zgłaszasz własną niepublikowaną
                         pracę dyplomową, daj znać, czy zgadasz się na jej udostępnienie w serwisie, czy np. wolisz tylko podanie kontaktu do Ciebie.
             rodzaj-neutralny:
                 question: 'Co to jest „rodzaj neutralny”? Czemu nie „nijaki”?'
                 answer:
                     - >
-                        Ze względu na to, że dla {https://zaimki.pl/blog/spis-2023#rodzaj-nijaki-czy-rodzaj-neutralny=wielu osób korzystających z tej formy w mówieniu o sobie}
+                        Ze względu na to, że dla {#link to=|https://zaimki.pl/blog/spis-2023#rodzaj-nijaki-czy-rodzaj-neutralny|}wielu osób korzystających z tej formy w mówieniu o sobie{/link}
                         określenie „rodzaj nijaki” jest przykre i deprecjonujące, proponujemy użycie nazwy „rodzaj neutralny” (por. „neuter”, „neutrum”).
                         Z tego terminu korzystamy, tagując teksty, choć oczywiście wiele z nich używa nazwy „rodzaj nijaki”.
             pobieranie:
@@ -1256,28 +1281,28 @@ people:
     intro:
         - >
             Wiele osób dziennikarskich, stojąc przed wyzwaniem stworzenia materiału o osobie z zagranicy,
-            która w innym języku używa form neutralnych (jak np. angielskie <em>they/them</em>),
+            która w innym języku używa form neutralnych (jak np. angielskie {#italics}they/them{/italics}),
             poddaje się i idzie na łatwiznę – zwyczajnie używając normatywnych form męskich lub żeńskich.
             Niestety, wymazuje to niebinarną część tożsamości tej osoby
             i przyczynia się do utrwalania szkodliwego błędnego mniemania,
             jakoby osoby niebinarne były tylko „kobietami-light” czy „mężczyznami-light”.
         - >
             Śpieszymy zatem z pomocą!
-            {/ona/ich=Przygotowałośmy} [globe-americas] {/english=anglojęzyczny przegląd polskich form neutralnych},
+            {#link to=|/ona/ich|}Przygotowałośmy{/link} {#icon name=globe-americas/} {#link to=|/english|}anglojęzyczny przegląd polskich form neutralnych{/link},
             w którym tłumaczymy różne opcje osobom nieznającym polskiego.
-            {/ona/ich=Rozesłałośmy} go do paru znanych osób z pytaniem, czy mają preferencje,
+            {#link to=|/ona/ich|}Rozesłałośmy{/link} go do paru znanych osób z pytaniem, czy mają preferencje,
             jak chciałyby być opisywane przez polskie media i polskie fandomy.
             Liczymy, że lista będzie się z czasem wydłużała.
         - >
-            Póki co, {/ona/ich=zebrałośmy} tu raptem parę znanych osób niebinarnych.
+            Póki co, {#link to=|/ona/ich|}zebrałośmy{/link} tu raptem parę znanych osób niebinarnych.
             Co więc robić, jeśli danej osoby tutaj nie ma?
-            Przede wszystkim, nie idź na łatwiznę i nie opisuj jej zaimkami, które <em>wydaje ci się</em>,
-            że <em>„powinna”</em> używać ze względu na „męskie” czy „żeńskie” ciało.
+            Przede wszystkim, nie idź na łatwiznę i nie opisuj jej zaimkami, które {#italics}wydaje ci się{/italics},
+            że {#italics}„powinna”{/italics} używać ze względu na „męskie” czy „żeńskie” ciało.
             Niektórzy używają zamiennie na przykład „they” i „she”, wtedy żeńskie zaimki w polszczyźnie są na miejscu.
-            W przciwnym wypadku zajrzyj do sekcji [tags] {/zaimki=Zaimki},
+            W przciwnym wypadku zajrzyj do sekcji {#icon name=tags/} {#link to=|/zaimki|}Zaimki{/link},
             gdzie opisujemy neutralne możliwości. Zapoznaj się z nimi i na tej podstawie dokonaj wyboru.
             Możesz też spróbować spytać bezpośrednio osobę zainteresowaną o jej preferencje
-            – posiłkując się naszymi [globe-americas] {/english=anglojęzycznymi materiałami}.
+            – posiłkując się naszymi {#icon name=globe-americas/} {#link to=|/english|}anglojęzycznymi materiałami{/link}.
     languages:
         pl: 'Polskie zaimki'
         en: 'Angielskie zaimki'
@@ -1286,36 +1311,38 @@ english:
     header: 'English'
     headerLong: 'An overview in English'
     headerLonger: 'An overview of Polish nonbinary pronouns'
-    description: 'If you don''t speak Polish, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
+    description: >
+        If you don’t speak Polish,
+        yet still are interested in how this language tries to cope with the omnipresent binaries,
+        we’ve prepared a short overview of those ideas in English.
     intro:
         - >
             Polish is a strongly gendered language:
-            even saying something as simple as “I did” or “I'm hungry” requires specifying which gender you are.
+            even saying something as simple as “I did” or “I’m hungry” requires specifying which gender you are.
         - >
-            It's problematic for nonbinary people,
+            It’s problematic for nonbinary people,
             because we cannot simply switch one set of pronouns for another to express our identity.
             We need to come up with a system that also includes
             neutral forms for adjectives, conjugated forms of verbs and declined forms of pronouns.
             (also: nouns like “painter”, “politician”, “journalist” etc. are gendered as well,
-            but that's [book] {/rzeczowniki=a story for another time}).
+            but that’s {#icon name=book/} {#link to=|/rzeczowniki|}a story for another time{/link}).
         - >
             This website is an effort to put together in a structured and accessible way
             the existing ideas for less gendered pronouns and other forms.
-            We create it in Polish (see: [tags] {/zaimki=Zaimki}),
-            but if you don't speak it, yet still are interested in
+            We create it in Polish (see: {#icon name=tags/} {#link to=|/zaimki|}Zaimki{/link}),
+            but if you don’t speak it, yet still are interested in
             how this language tries to cope with the omnipresent binaries,
-            we've prepared a short overview of those ideas in English.
+            we’ve prepared a short overview of those ideas in English.
 
 contact:
     header: 'Kontakt'
-    authors: '{/neutratywy#autor=Autorza} strony'
+    authors: '{#link to=|/neutratywy#autor|}Autorza{/link} strony'
     groups:
-        all: ''
         polish: 'Polskojęzyczne'
         calendar: 'Bot kalendarza'
         shop: 'Mercz'
     faq: >
-        Zanim napiszesz, zajrzyj do naszego {/pytania=FAQ} – być może odpowiedź na Twoje pytanie już się tam znajduje.
+        Zanim napiszesz, zajrzyj do naszego {#link to=|/pytania|}FAQ{/link} – być może odpowiedź na Twoje pytanie już się tam znajduje.
     quote: >
         Tworzysz jakiś materiał o języku neutralnym? Piszesz lub tłumaczysz na polski postać niebinarną?
         Cudownie! Prosimy, daj nam znać. Chętnie doradzimy i chętnie udostępnimy u siebie linka.
@@ -1325,7 +1352,7 @@ contact:
     language: >
         Jesteśmy międzynarodowym zespołem – osoby, które stworzyły daną wersję językową,
         niekoniecznie będą tymi samymi osobami, które zobaczą Twoją wiadomość.
-        W miarę możliwości prosimy o kontakt w języku <strong>polskim lub angielskim.</strong>
+        W miarę możliwości prosimy o kontakt w języku {#bold}polskim lub angielskim.{/bold}
     team:
         name: 'Kolektyw „Rada Języka Neutralnego”'
         nameShort: 'Kolektyw'
@@ -1334,8 +1361,8 @@ contact:
             zbieraniem, badaniem, kształtowaniem i promowaniem języka niebinarnego i języka neutralnego płciowo.
             Wspieramy również działania na rzecz równości i sprawiedliwości społecznej.
         extra:
-            - '{/blog/skąd-nazwa-kolektywu=Skąd nazwa kolektywu?}'
-            - 'Formy używane przez nas jako grupę: {/ona/ich=ona/ich/-łośmy}<br>(np. „zrobiłośmy”, „ogłosiłoście”)'
+            - '{#link to=|/blog/skąd-nazwa-kolektywu|}Skąd nazwa kolektywu?{/link}'
+            - 'Formy używane przez nas jako grupę: {#link to=|/ona/ich|}ona/ich/-łośmy{/link}{#break/}(np. „zrobiłośmy”, „ogłosiłoście”)'
         logo: 'Logo kolektywu to połączenie symbolu transpłciowości z chmurką dialogową symbolizującą język.'
         members: 'Obecny skład'
         member: 'Osoba członkowska kolektywu'
@@ -1374,7 +1401,7 @@ contact:
             allies: >
                 Niektóre z tych rzeczy wymagają perspektywy osoby niebinarnej, ale inne niekoniecznie,
                 dlatego zapraszamy do współpracy również binarne osoby sojusznicze.
-            how: 'Jak dołączyć? Przyślij nam maila na {mailto:kontakt@zaimki.pl=kontakt@zaimki.pl}, a w nim:'
+            how: 'Jak dołączyć? Przyślij nam maila na {#link to=|mailto:kontakt@zaimki.pl|}kontakt@zaimki.pl{/link}, a w nim:'
             application:
                 - 'przedstaw się,'
                 - 'podlinkuj do swojego profilu na portalu zaimki.pl,'
@@ -1400,12 +1427,12 @@ contact:
         version:
             header: 'Stwórz nową wersję językową'
             description: >
-                Instrukcje tworzenia nowej wersji językowej strony dostępne są {https://en.pronouns.page/new-version=tutaj}.
-                Zanim zaczniesz pracę, {/kontakt=skontaktuj się z nami}, by skoordynować z innymi osobami.
+                Instrukcje tworzenia nowej wersji językowej strony dostępne są {#link to=|https://en.pronouns.page/new-version|}tutaj{/link}.
+                Zanim zaczniesz pracę, {#link to=|/kontakt|}skontaktuj się z nami{/link}, by skoordynować z innymi osobami.
         technical:
             header: 'Zgłoś pull requesta'
             description: >
-                Technicznymi zadaniami zarządzamy poprzez {https://gitlab.com/PronounsPage/PronounsPage/-/boards=ten kanban board}.
+                Technicznymi zadaniami zarządzamy poprzez {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ten kanban board{/link}.
                 Wybierz nieprzypisanego do nikogo taska z kolumny „To Do”, przypisz go do siebie i zacznij pracę.
                 Nie bój się zadawać pytań.
             footer: 'Zadania techniczne'
@@ -1421,15 +1448,15 @@ workshops:
             i chcesz je krzewić w swojej firmie, instytucji bądź organizacji?
             Chcesz pomóc osobom w swoim gronie dokształcić się w kwestiach inkluzywności?
         - >
-            Osoby członkowskie {/kolektyw-rjn=naszego kolektywu} prowadzą
-            <strong>szkolenia i warsztaty w zakresie języka inkluzywnego, niebinarnego i neutralnego płciowo</strong>.
+            Osoby członkowskie {#link to=|/kolektyw-rjn|}naszego kolektywu{/link} prowadzą
+            {#bold}szkolenia i warsztaty w zakresie języka inkluzywnego, niebinarnego i neutralnego płciowo{/bold}.
             Jesteśmy jednak otwarte na współpracę w szerszym zakresie, możemy przygotować wykład dostosowany do konkretnych potrzeb,
             np. uwzględniając tematykę transpłciowości, feminizmu czy – patrząc szerzej – praw i potrzeb społeczności LGBTQIAP+.
         - >
-            Oferujemy szkolenia i warsztaty <strong>na terenie Polski</strong> (za zwrotem ewentualnych kosztów dojazdu),
-            a także <strong>online</strong>; w języku polskim i angielskim.
+            Oferujemy szkolenia i warsztaty {#bold}na terenie Polski{/bold} (za zwrotem ewentualnych kosztów dojazdu),
+            a także {#bold}online{/bold}; w języku polskim i angielskim.
         - >
-            Jeśli jesteś zainteresowanx, podeślij nam maila na adres {mailto:szkolenia@zaimki.pl=szkolenia@zaimki.pl},
+            Jeśli jesteś zainteresowanx, podeślij nam maila na adres {#link to=|mailto:szkolenia@zaimki.pl|}szkolenia@zaimki.pl{/link},
             pamiętając o podaniu informacji takich jak: rodzaj organizacji, lokalizacja, preferowany termin i forma,
             oczekiwana liczba osób mających wziąć udział, na których zagadnieniach chciałxbyś się skupić, itp.
         - >
@@ -1452,22 +1479,27 @@ user:
         help: 'Aby zalogować się lub założyć konto, użyj opcji logowania za pomocą mediów społecznościowych lub wpisz swój email w polu poniżej, a następnie potwierdź kod, który otrzymasz na swoją skrzynkę.'
         placeholder: 'Email (lub nazwa użytkownicza, jeśli już posiadasz konto)'
         action: 'Zaloguj / załóż konto'
-        emailSent: 'Na Twój adres <strong>%email%</strong> wysłałośmy email z sześciocyfrowym kodem. Wpisz go poniżej. Kod jest jednorazowy i ważny przez 15 minut.'
+        emailSent: 'Na Twój adres {#bold}{$email}{/bold} wysłałośmy email z sześciocyfrowym kodem. Wpisz go poniżej. Kod jest jednorazowy i ważny przez 15 minut.'
         userNotFound: 'Konto nie zostało znalezione.'
         email:
-            subject: 'Twój kod logowania to {{code}}'
+            subject: 'Twój kod logowania to \{\{code\}\}'
             instruction: 'Aby potwierdzić swój adres email, wpisz na stronie następujący jednorazowy kod:'
             extra: 'Jeśli nie zamawiałxś tego kodu, po prostu zignoruj tę wiadomość.'
         why: >
-            Założenie konta pozwala na zarządzanie swoimi wizytówkami ({/@example=takimi jak ta}).
-        passwordless: 'Strona nie zapisuje żadnych haseł. {https://avris.it/blog/passwords-are-passé=Więcej info.}'
+            Założenie konta pozwala na zarządzanie swoimi wizytówkami ({#link to=|/@example|}takimi jak ta{/link}).
+        passwordless: 'Strona nie zapisuje żadnych haseł. {#link to=|https://avris.it/blog/passwords-are-passé|}Więcej info.{/link}'
         instancePlaceholder: 'Instancja'
         domainPlaceholder: 'Domena'
         deprecated: 'Odradzane'
         depreciationNotice: >
             Ten dostawca uwierzytelniania nie jest godny zaufania.
-            <a href="%link%" target="_blank" rel="noopener">Więcej szczegółów pod tym linkiem</a>.
+            {#link to=$link}Więcej szczegółów pod tym linkiem{/link}.
             Mocno polecamy włączenie innej metody uwierzytelniania.
+
+        deprecationNotice: >
+            Nie wspieramy już tego dostawcy uwierzytelniania, w przyszłości może zostać usunięty.
+            Upewnij się, że masz inną metodę logowania ustawioną na swoim koncie.
+            Więcej informacji znajdziesz pod tym linkiem:
         broken: 'Popsute 😢'
         brokenNotice: >
             Mamy problemy techniczne z tym sposobem uwierzytelniania… Jeśli w Twoim przypadku ona nie działa, spróbuj
@@ -1484,21 +1516,21 @@ user:
             taken: 'Ta nazwa użytkownicza jest zajęta.'
             nonascii: >
                 Uwaga: jeśli zdecydujesz się na nazwę użytkownicza zawierającą znaki spoza standardu ASCII, pamiętaj że
-                Twój link może być wyświetlany w mniej przyjazny sposób: “@%encoded%”.
+                Twój link może być wyświetlany w mniej przyjazny sposób: “@{$encoded}”.
         changeEmail:
             header: 'Adres email'
             action: 'Zmień email'
             invalid: 'Nieprawidłowy adres email.'
             taken: 'Ten adres jest zajęty.'
             confirm: 'Potwierdź swój adres'
-    logout: 'Wyloguj @%username%'
+    logout: 'Wyloguj @{$username}'
     logoutAll: 'Wyloguj ze wszystkich kont'
     avatar:
         header: 'Avatar'
         change: 'Zmień avatar'
         failed: 'Odśwież połączenie z social media, by naprawić brakujący avatar.'
         social: 'Możesz też przekopiować avatar z połączonego konta – po prostu kliknij na niego na liście socialek poniżej.'
-    deleteAccount: 'Usuń konto @%username%'
+    deleteAccount: 'Usuń konto @{$username}'
     deleteAccountConfirm: 'Czy na pewno chcesz usunąć swoje konto? Ta operacja jest nieodwracalna!'
     socialConnection:
         header: 'Metody logowania'
@@ -1506,11 +1538,11 @@ user:
         connect: 'Połącz'
         refresh: 'Odśwież'
         disconnect: 'Rozłącz'
-        disconnectConfirm: 'Czy na pewno chcesz usunąć to połączenie? (Zawsze możesz logować się przez maila %email%)'
+        disconnectConfirm: 'Czy na pewno chcesz usunąć to połączenie? (Zawsze możesz logować się przez maila {$email})'
     mfa:
         header: 'Uwierzytelnianie wieloskładnikowe (MFA)'
         init: >
-            Zeskanuj poniższy kod QR (lub wklej kod tekstowy pod spodem) do swojej apki TOTP (np. {https://authy.com/=Authy}),
+            Zeskanuj poniższy kod QR (lub wklej kod tekstowy pod spodem) do swojej apki TOTP (np. {#link to=|https://authy.com/|}Authy{/link}),
             a następnie wpisz wstępny token, jaki zostanie wygenerowany.
         recovery:
             header: 'Kod odzyskiwania'
@@ -1545,16 +1577,29 @@ user:
         Twoje konto zostało utworzone z użyciem metody logowania, która nie udostępniła nam zweryfikowanego adresu email.
         Aby mieć dostępny zapasowy sposób logowania, gdybyś straciłx dostęp do obecnego,
         wpisz swój adres email poniżej i potwierdź go kodem.
+    personally:
+        badge: 'Widziałośmy się'
+        description: >
+            Jeśli jako ekipa zaimki.pl widziałośmy się z Tobą na wydarzeniu pridowym albo warsztatach,
+            i chcesz taki znaczek na profil, to daj nam znać przez maila, fb albo discorda,
+            podając nazwę użytkowicza i nazwę eventu 😉
 
 profile:
     description: 'Opis'
     names: 'Imiona'
+    namesInfo: >
+        Możesz wpisać tu swoje {#bold} imiona {/bold} lub {#bold} inicjały {/bold} oraz opcjonalnie ich wymowę. Pamiętaj,
+        że wymowa powinna być zapisana w MAF (międzynarodowym alfabecie fonetycznym), który jest uniwersalnie
+        rozpoznawanym formatem. Jeśli syntezator mowy nie odzwierciedla właściwej wymowy, można spróbować użyć innego
+        głosu lub, jeśli to nie pomaga, całkowicie wyłączyć syntezę mowy.
     pronunciation:
         ipa: 'Wymowa w IPA'
+        voice:
+            without: '(bez głosu)'
     pronouns: 'Zaimki'
     pronounsInfo: >
-        Możesz tu wpisać <strong>zaimek</strong> (np. „onu”, „on/jego”) lub wkleić <strong>linka</strong> do niego (np. „https://zaimki.pl/ona/ich”).
-        Użyj {/zaimki#generator=<strong>generatora</strong>} by wypełnić luki w zdaniach niestandardowymi formami.
+        Możesz tu wpisać {#bold}zaimek{/bold} (np. „onu”, „on/jego”) lub wkleić {#bold}linka{/bold} do niego (np. „https://zaimki.pl/ona/ich”).
+        Użyj {#link to=|/zaimki#generator|}{#bold}generatora{/bold}{/link} by wypełnić luki w zdaniach niestandardowymi formami.
     pronounsNotFound: 'Niepoprawny format. Szczegóły w instrukcji powyżej'
     words: 'Słowa'
     wordsColumnHeader: 'Nagłówek kolumny'
@@ -1564,12 +1609,12 @@ profile:
         header: 'Strefa czasowa'
         placeholder: 'Wybierz swoją strefę czasową'
         info: >
-            Jeśli wypełnisz to pole, to Twoja wizytówka będzie pokazywać <strong>która jest u Ciebie godzina</strong>.
+            Jeśli wypełnisz to pole, to Twoja wizytówka będzie pokazywać {#bold}która jest u Ciebie godzina{/bold}.
             Opcjonalnie możesz też wprost wyświetlić swoją przybliżoną lokalizację.
         detect: 'Automatycznie'
         publishArea: 'Opublikuj kontynent w wizytówce'
         publishLocation: 'Opublikuj obszar w wizytówce'
-        time: 'W mojej strefie czasowej jest teraz %time% (%weekday%)'
+        time: 'W mojej strefie czasowej jest teraz {$time} ({$weekday})'
         approximate: 'Przybliżona lokalizacja'
         areas:
             Africa: 'Afryka'
@@ -1585,7 +1630,7 @@ profile:
     flags: 'Flagi'
     flagsInfo: >
         Przeciągnij swoje pride'owe flagi do poniższej ramki.
-        Więcej informacji o etykietkach znajdziesz w naszym <a href="/terminologia" target="_blank">Słowniku Terminologii Queerowej</a>.
+        Więcej informacji o etykietkach znajdziesz w naszym {#link to=|/terminologia|}Słowniku Terminologii Queerowej{/link}.
     flagsCustom: 'Dodaj inne flagi'
     flagsCustomWarning: 'Ta flaga została wgrana przez osobę użytkującą. Ekipa zaimki.pl nie jest za nią odpowiedzialna.'
     flagsAsterisk: 'To nie jest queerowa tożsamość, ale uwględniamy ją tutaj przez wzgląd na osoby, które są queerowe na inne sposoby (np. hetero osoby trans).'
@@ -1602,8 +1647,8 @@ profile:
         info: >
             Linki umieszczone publicznie w profilu otrzymują znaczek tarczy,
             jeśli zostały zweryfikowane za pomocą logowania przez danego dostawcę uwierzytelniania,
-            albo poprzez umieszczenie tagu <code>rel="me"</code> wskazującego z powrotem na wizytówkę.
-            Nasze linki również umieszczają <code>rel="me"</code>, aby zewnętrzne strony mogły potwierdzić wizytówkę również w odwrotną stronę.
+            albo poprzez umieszczenie tagu {#code}rel="me"{/code} wskazującego z powrotem na wizytówkę.
+            Nasze linki również umieszczają {#code}rel="me"{/code}, aby zewnętrzne strony mogły potwierdzić wizytówkę również w odwrotną stronę.
     column: 'Kolumna'
     opinions:
         header: 'Legenda/opinie'
@@ -1626,15 +1671,16 @@ profile:
             bold: 'Pogrubiony'
             italics: 'Kursywa'
             small: 'Mały'
+            spoiler: 'Schowany (spoiler, ostrzeżenie)'
         validation:
             missingIcon: 'Ikona jest wymagana'
             missingDescription: 'Opis jest wymagany'
             duplicateIcon: 'Ikony muszą być unikalne'
-            duplicateDescription: 'Opishy muszą być unikalne'
+            duplicateDescription: 'Opisy muszą być unikalne'
             invalidOpinion: 'Wybrana ikona nie jest dostępna w legendzie powyżej'
         custom: 'dodane ręcznie:'
     expendableList:
-        more: '… i %count% więcej'
+        more: '… i {$count} więcej'
         show: '(klijnij, by rozwinąć)'
     header: 'Wizytówki'
     list: 'Twoje wizytówki'
@@ -1669,45 +1715,45 @@ profile:
     circles:
         header: 'Mój krąg'
         info: >
-            W tym polu możesz oznaczyć <strong>najbliższe osoby</strong> wraz z informacją,
+            W tym polu możesz oznaczyć {#bold}najbliższe osoby{/bold} wraz z informacją,
             jakich słów używasz, by opisać Waszą relację (np. „partnerze”, „dziewczyna”, „mąż”).
-            Nie jesteśmy medium społecznościowym, <strong>to nie jest lista znajomych/followersów</strong>,
+            Nie jesteśmy medium społecznościowym, {#bold}to nie jest lista znajomych/followersów{/bold},
             dlatego maksymalna długość tego pola jest dość ograniczona.
-            Pamiętaj, że osoby, które oznaczysz <strong>będą to widziały</strong>
+            Pamiętaj, że osoby, które oznaczysz {#bold}będą to widziały{/bold}
             – i mogą zgłosić Cię za nękanie jeśli umieścisz tu negatywne rzeczy na ich temat.
-            Jeśli macie siebie nawzajem w swoich kręgach, zostanie to oznaczone symbolem [s:shield-check].
+            Jeśli macie siebie nawzajem w swoich kręgach, zostanie to oznaczone symbolem {#icon name=|s:shield-check|/}.
         relationship: 'Relacja (np. „partnerze”, „najlepsza przyjaciółka”)'
         mutual: 'Połączenie wzajemne'
         yourMentions:
             header: 'Oznaczono Cię w następujących kręgach'
             description: >
                 Oto lista osób, które dodały Cię do swoich kręgów.
-                Jeśli dodasz je do swojego, to symbol [s:shield-check] pojawi się na obu Waszych wizytówkach.
+                Jeśli dodasz je do swojego, to symbol {#icon name=|s:shield-check|/} pojawi się na obu Waszych wizytówkach.
         validation:
             userNotFound: 'Konto nie istnieje'
             required: 'Relacja jest polem wymaganym'
         removeSelf:
             action: 'Usuń się'
-            confirm: 'Czy na pewno chcesz usunąć link do swojej wizytówki z kręgów osoby @%username%?'
+            confirm: 'Czy na pewno chcesz usunąć link do swojej wizytówki z kręgów osoby @{$username}?'
         add: 'Dodaj osoby do swojego kręgu'
     blocks:
         header: 'Zablokowane konta'
         action: 'Zablokuj tę osobę'
         confirm: >
-            Czy na pewno chcesz zablokować @%username%?
+            Czy na pewno chcesz zablokować @{$username}?
             Nie będziecie mogły widzieć swoich wizytówek ani dodawać się nawzajem do kręgów.
             Możesz cofnąć blokadę na stronie „Twoje konto”.
         unblock:
             action: 'Unblock this person'
             confirm: >
-                Czy na pewno chcesz odblokować @%username%?
+                Czy na pewno chcesz odblokować @{$username}?
                 Będziecie mogły znowu widzieć swoje wizytówki oraz dodawać się nawzajem do kręgów.
         empty: 'You currently do not have any accounts blocked.'
         instruction: 'You can block a person by visiting their profile.'
     sensitive:
         header: 'Ostrzeżenie o zawartości'
         info: >
-            Niektóre treści, choć zgodne z {/regulamin=naszym Regulaminem},
+            Niektóre treści, choć zgodne z {#link to=|/regulamin|}naszym Regulaminem{/link},
             mogą być nieodpowiednie dla nieletnich, potencjalnie triggerujące dla osób z traumami, itp.
             Okaż szacunek osobom odwiedzającym Twoją wizytówkę, ostrzegając je zawczasu.
             Przykładowe ostrzeżenia o zawartości: “wspomnienie o alkoholu”, “podteksty seksualne”, “wspomnienie o queerfobicznej sytuacji”…
@@ -1740,7 +1786,7 @@ profile:
             signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
     markdown:
         enable: 'Włącz składnię Markdown w swojej wizytówce.'
-        features: 'Kliknij, aby pokazać listę wspieranych elementów.'
+        features: 'Kliknij, aby pokazać listę wspieranych elementów Markdown.'
         examples:
             - '**pogrubiony** tekst'
             - 'tekst _kursywą_'
@@ -1749,7 +1795,9 @@ profile:
             - 'tekst ==wyróżniony=='
             - 'tekst z indeksem ^górnym^'
             - 'tekst z indeksem ~dolnym~'
-            - 'użyj wstecznego ukośnika żeby \_wyłączyć\_ tę składnię'
+            - 'użyj wstecznego ukośnika żeby \\_wyłączyć\\_ tę składnię'
+        examplesLinks:
+            - '[link](https://example.com)'
     calendar:
         header: 'Kalendarz'
         info:
@@ -1787,6 +1835,8 @@ profile:
                 description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę.'
         always: 'Twoja nazwa użytkownicza, awatar i zaimki pozostaną widoczne niezależnie od ustawień widoczności.'
         accessDenied: 'Ta wizytówka jest widoczna wyłącznie dla zalogowanych osób.'
+    embed:
+        header: 'Kod osadzania'
 
 pronunciation:
     play: 'Odtwórz dźwięk'
@@ -1797,7 +1847,7 @@ census:
     banner: >
         Trwa Niebinarny Spis Powszechny!
         Jeśli jesteś osobą niebinarną i chcesz nam pomóc zbadać, jakiego języka używamy by się wyrażać,
-        {/spis=kliknij tutaj, by wypełnić naszą ankietę}.
+        {#link to=|/spis|}kliknij tutaj, by wypełnić naszą ankietę{/link}.
     description:
         - >
             Ciekawi Cię, jakiego języka używają polskie osoby niebinarne?
@@ -1806,26 +1856,26 @@ census:
             Jak te trendy zmieniają się w czasie?
         - >
             To super, bo nas też! Dlatego chcemy co roku przeprowadzać Niebinarny Spis Powszechny, w którym to zbadamy.
-            Serdecznie zapraszamy do udziału <strong>wszystkie osoby niebinarne posługujące się językiem polskim</strong>.
+            Serdecznie zapraszamy do udziału {#bold}wszystkie osoby niebinarne posługujące się językiem polskim{/bold}.
         - >
             Jeśli swoją płeć opisujesz jako „kobieta – zawsze i wyłącznie” albo „mężczyzna – zawsze i wyłącznie”,
             to badanie nie jest skierowane do Ciebie (ale docenimy jeśli podzielisz się linkiem ze znajomymi!).
             Natomiast jeśli opisujesz swoją płeć jako „gdzieś pomiędzy”, „ani mężczyzna, ani kobieta”, „zależy kiedy”,
             „więcej niż jedna”, „poza binarnym podziałem”, „nie wiem”, itp., to bardzo prosimy o wzięcie udziału.
         - >
-            Inspiracją do przeprowadzenia spisu był anglojęzyczny {https://gendercensus.com/=<strong>Gender Census</strong>}.
+            Inspiracją do przeprowadzenia spisu był anglojęzyczny {#link to=|https://gendercensus.com/|}{#bold}Gender Census{/bold}{/link}.
             Jeśli posługujesz się językiem angielskim, zapraszamy do wypełnienia również i tej ankiety.
     descriptionOpen:
         - >
-            Ankieta jest <strong>anonimowa</strong>, składa się z <strong>%questions% pytań</strong>
-            i jest otwarta <strong>od %start% do %end%</strong>.
-            W pytaniach wielokrotnego wyboru <strong>można zaznaczyć wiele odpowiedzi</strong>, jak również <strong>dopisać własne</strong>.
-            By uniknąć tendencyjności, <strong>kolejność propozycji jest losowa</strong>.
+            Ankieta jest {#bold}anonimowa{/bold}, składa się z {#bold}{$questions} pytań{/bold}
+            i jest otwarta {#bold}od {$start} do {$end}{/bold}.
+            W pytaniach wielokrotnego wyboru {#bold}można zaznaczyć wiele odpowiedzi{/bold}, jak również {#bold}dopisać własne{/bold}.
+            By uniknąć tendencyjności, {#bold}kolejność propozycji jest losowa{/bold}.
     descriptionClosed: >
-        Następny Spis odbędzie się w <strong>lutym</strong>.
+        Następny Spis odbędzie się w {#bold}lutym 2028{/bold}.
     agree: >
         Wyrażam zgodę na przetwarzanie moich odpowiedzi
-        oraz na użycie mojego identyfikatora i <em>zanonimizowanej</em> wersji mojego adresu IP oraz fingerprintu przeglądarki
+        oraz na użycie mojego identyfikatora i {#italics}zanonimizowanej{/italics} wersji mojego adresu IP oraz fingerprintu przeglądarki
         do przeciwdziałania wandalizmom i spamowi.
         Dane te nie są w stanie zidentyfikować żadnej osoby, są trzymane osobno od odpowiedzi,
         zostaną użyte wyłącznie w celu zapewnienia unikalności odpowiedzi
@@ -1833,7 +1883,7 @@ census:
     start: 'Rozpocznij ankietę'
     finished: >
         Dziękujemy za wzięcie udziału w spisie powszechnym!
-        Wyniki i wnioski ogłosimy wkrótce {/kontakt=w naszych mediach społecznościowych}.
+        Wyniki i wnioski ogłosimy wkrótce {#link to=|/kontakt|}w naszych mediach społecznościowych{/link}.
     share: >
         Zależy nam, by zebrać odpowiedzi od możliwie największej grupy osób niebinarnych.
         Możesz pomóc nam do nich dotrzeć, podając dalej info o Spisie.
@@ -1867,12 +1917,12 @@ census:
         switch: 'Pokaż opcje zawierające odzyskane wyzwiska'
         label: 'CW: odzyskane wyzwisko'
     stats:
-        source: 'Dane na podstawie {/blog/%edition%=Niebinarnego Spisu Powszechnego %year%}.'
-        pronouns: 'Form %item% używa <strong>%percentage%</strong> osób niebinarnych.'
-        nouns: 'Form tych używa <strong>%percentage%</strong> osób niebinarnych.'
-        labelsGender: 'Etykietki „%item%” jako opisu płci używa <strong>%percentage%</strong> osób niebinarnych.'
-        labelsSexuality: 'Etykietki „%item%” jako opisu orientacji seksualnej używa <strong>%percentage%</strong> osób niebinarnych.'
-        labelsRomantic: 'Etykietki „%item%” jako opisu orientacji romantycznej używa <strong>%percentage%</strong> osób niebinarnych.'
+        source: 'Dane na podstawie {#link to=$link}Niebinarnego Spisu Powszechnego {$year}{/link}.'
+        pronouns: 'Form {$item} używa {#bold}{$percentage}{/bold} osób niebinarnych.'
+        nouns: 'Form tych używa {#bold}{$percentage}{/bold} osób niebinarnych.'
+        labelsGender: 'Etykietki „{$item}” jako opisu płci używa {#bold}{$percentage}{/bold} osób niebinarnych.'
+        labelsSexuality: 'Etykietki „{$item}” jako opisu orientacji seksualnej używa {#bold}{$percentage}{/bold} osób niebinarnych.'
+        labelsRomantic: 'Etykietki „{$item}” jako opisu orientacji romantycznej używa {#bold}{$percentage}{/bold} osób niebinarnych.'
 
 share: 'Udostępnij'
 
@@ -1889,25 +1939,27 @@ crud:
     all: 'Wszystkie'
     author: 'Dodane przez'
     saved: 'Zmiany zapisane!'
-    loginRequired: '{/konto=Zaloguj się}, aby zgłosić wpis'
-    copy: 'Skopiuj link'
-    download: 'Ściągnij'
+    loginRequired: '{#link to=|/konto|}Zaloguj się{/link}, aby zgłosić wpis'
+    copyLink: 'Skopiuj link'
+    copy: 'Skopiuj'
+    download: 'Ściągnij {$name}'
     loadAll: 'Załaduj wszystko…'
     validation:
         genericForm: 'Wysłany formularz jest niepoprawny. Napraw błędy i spróbuj ponownie.'
-        listMaxLength: 'Maksymalna liczba elementów na tej liście to %maxlength%.'
+        listMaxLength: 'Maksymalna liczba elementów na tej liście to {$maxlength}.'
         invalidLink: 'Niepoprawny format URL'
     alt: 'Opis obrazka'
+    resetFilter: 'Zresetuj filtr'
 
 search:
     header: 'Szukaj'
     tooShort: 'Wpisz co najmniej trzy znaki, by zacząć wyszukiwanie'
     tooLong: 'Wyszukiwana fraza nie może być dłuższa niż 256 znaków'
-    noResults: 'Brak wyników dla “%query%”'
+    noResults: 'Brak wyników dla “{$query}”'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Kod źródłowy} oraz treści są udostępnione na licencji {/license=OQL}.
+        {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Kod źródłowy{/link} oraz treści są udostępnione na licencji {#link to=|/license|}OQL{/link}.
     links: 'Kontakt, social media'
     legal: 'Prawne'
     financial: 'Przejrzystość finansowa'
@@ -1927,7 +1979,7 @@ footer:
             uptime: 'Uptime'
             responseTime: 'Średni czas odpowiedzi serwera'
         month: 'miesiąc'
-    using: 'W projekcie użyto {https://www.gradientmagic.com/=gradientmagic.com} i {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}'
+    using: 'W projekcie użyto {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} i {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}'
     version: 'Wersja:'
     source: 'Kod źródłowy'
 
@@ -1950,20 +2002,20 @@ confirm:
 terms:
     header: 'Regulamin'
     lastUpdate: 'Ostatnia aktualizacja'
-    consent: 'Zakładając konto, akceptujesz {/regulamin=Regulamin}.'
+    consent: 'Zakładając konto, akceptujesz {#link to=|/regulamin|}Regulamin{/link}.'
     translationDisclaimer: >
         Poniższy tekst jest wyłącznie pomocniczym tłumaczeniem.
         Jedyną prawnie wiążącą wersją Regulaminu jest wersja anglojęzyczna dostępna
-        {https://en.pronouns.page/terms=tutaj}.
+        {#link to=|https://en.pronouns.page/terms|}tutaj{/link}.
     content:
         intro: >
             Poniższy Regulamin reguluje Twój dostęp do oraz warunki użytkowania Usług dostępnych poprzez stronę
-            <strong>pronouns.page / zaimki.pl</strong> administrowaną przez kolektyw „Rada Języka Neutralnego”
+            {#bold}pronouns.page / zaimki.pl{/bold} administrowaną przez kolektyw „Rada Języka Neutralnego”
             oraz Nero Network (NL, KVK 88409120),
             z którymi możesz skontaktować się drogą mailową:
         consent: >
             Używając Usług wyrażasz zgodę na warunki Regulaminu
-            oraz na to, byśmy zbierały i przetwarzały Twoje dane zgodnie z naszą {/prywatnosc=Polityką Prywatności}.
+            oraz na to, byśmy zbierały i przetwarzały Twoje dane zgodnie z naszą {#link to=|/prywatnosc|}Polityką Prywatności{/link}.
         accounts:
             header: 'Osoby użytkujące oraz konta'
             age: >
@@ -2039,7 +2091,7 @@ privacy:
     content:
         intro: >
             Poniższa Polityka Prywatności opisuje w jaki sposób Usługi dostępne poprzez stronę
-            <strong>pronouns.page / zaimki.pl</strong> zarządzają Twoimi danymi osobistymi.
+            {#bold}pronouns.page / zaimki.pl{/bold} zarządzają Twoimi danymi osobistymi.
             Usługa administrowana jest przez kolektyw „Rada Języka Neutralnego”
             oraz Nero Network (NL, KVK 88409120),
             z którymi możesz skontaktować się drogą mailową:
@@ -2061,15 +2113,15 @@ privacy:
             Używamy Plausible do analizowania ruchu sieciowego na stronie.
             Te dane nie są powiązane z Twoją nazwą użytkownicza, a Twój adres IP jest anonimizowany.
             Możesz przeczytać ich politykę prywatności
-            {https://plausible.io/privacy=tutaj}.
+            {#link to=|https://plausible.io/privacy|}tutaj{/link}.
         arc: >
             Używamy arc.io, by pokryć koszty utrzymania strony bez wprowadzania reklam.
             Ich politykę prywatności możesz przeczytać
-            {https://arc.io/faq=tutaj}.
+            {#link to=|https://arc.io/faq|}tutaj{/link}.
         turnstile: >
-            Używamy <strong>Cloudflare Turnstile</strong> do odfiltrowywania botów oraz zapobiegania atakom DDoS.
+            Używamy {#bold}Cloudflare Turnstile{/bold} do odfiltrowywania botów oraz zapobiegania atakom DDoS.
             Ich politykę prywatności możesz przeczytać
-            {https://www.cloudflare.com/privacypolicy=tutaj}.
+            {#link to=|https://www.cloudflare.com/privacypolicy|}tutaj{/link}.
         logsBackups: >
             Logi serwera oraz kopie bezpieczeństwa są przechowywane nie dłużej niż przez 18 miesięcy.
         gdpr: >
@@ -2083,7 +2135,7 @@ admin:
         email: 'Email'
         roles: 'Uprawnienia'
         profiles: 'Profile'
-        confirmRole: 'Czy na pewno chcesz zmienić rolę osoby @%username% na "%role%"?'
+        confirmRole: 'Czy na pewno chcesz zmienić rolę osoby @{$username} na "{$role}"?'
 
 table:
     empty: 'Pusto…'
@@ -2134,18 +2186,18 @@ ban:
     visible: '(to będzie widoczne dla osoby zbanowanej)'
     terms: 'Złamane punkty regulaminu (wymagane)'
     action: 'Zbanuj tę osobę'
-    confirm: 'Czy na pewno chcesz zbanować @%username%?'
+    confirm: 'Czy na pewno chcesz zbanować @{$username}?'
     header: 'Twoje konto jest zablokowane. Twoje profile nie są widoczne publicznie.'
     banned: 'Konto nieaktywne'
-    termsIntro: 'Zgodnie z naszym {/regulamin=Regulaminem}'
+    termsIntro: 'Zgodnie z naszym {#link to=|/regulamin|}Regulaminem{/link}'
     confirmUnban: >
-        Czy na pewno chcesz usunąć (propozycję) bana dla @%username%? Pamiętaj, że może być warto przedyskutować
+        Czy na pewno chcesz usunąć (propozycję) bana dla @{$username}? Pamiętaj, że może być warto przedyskutować
         przypadek na Discordzie
     appeal: >
         Moderacja to skomplikowany i delikatny temat. Zajmują się nim osoby wolontariackie, które niekoniecznie muszą się
         ze sobą nawzajem zgadzać albo być świadome wszystkich kwestii. Jeśli uważasz, że zawartość Twojego profilu nie
-        łamie naszego {/regulamin=Regulaminu}, prosimy skontaktuj się z nami pod adresem
-        {mailto:moderation@pronouns.page=moderation@pronouns.page}, wtedy możemy się przyjrzeć sprawie w większym gronie.
+        łamie naszego {#link to=|/regulamin|}Regulaminu{/link}, prosimy skontaktuj się z nami pod adresem
+        {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link}, wtedy możemy się przyjrzeć sprawie w większym gronie.
     appealEmail: >
         Moderacja to skomplikowany i delikatny temat. Zajmują się nim osoby wolontariackie, które niekoniecznie muszą się
         ze sobą nawzajem zgadzać albo być świadome wszystkich kwestii. Jeśli uważasz, że zawartość Twojego profilu nie
@@ -2155,9 +2207,9 @@ ban:
 report:
     action: 'Zgłoś profil'
     comment: 'Opisz krótko, w czym problem'
-    confirm: 'Czy na pewno chcesz zgłosić profil @%username%?'
+    confirm: 'Czy na pewno chcesz zgłosić profil @{$username}?'
     sent: 'Twoje zgłoszenie zostało wysłane. Dziękujemy za pomoc!'
-    terms: 'Pamiętaj, czego zabrania nasz {/regulamin=Regulamin}'
+    terms: 'Pamiętaj, czego zabrania nasz {#link to=|/regulamin|}Regulamin{/link}'
     hoarding: 'Prosimy, nie zgłaszaj profilów za „zajmowanie nazwy użytkownicza”. Automatycznie usuwamy konta bez wizytówek po okresie nieaktywności. Twoje zgłoszenie nie przyśpieszy tego procesu.'
 
 translationMode:
@@ -2170,109 +2222,113 @@ translationMode:
         w którym możesz zedytować tłumaczenie i porównać je do tekstu angielskiego.
         Pamiętaj kliknąć „Zapisz zmiany”, gdy skończysz.
     logIn: 'Musisz się zalogować, żeby proponować tłumaczenia'
+    translate: 'Przetłumacz {$key}'
+    base: 'Treść oryginału'
+    translation: 'Tłumaczenie'
+    preview: 'Podgląd'
     changes: 'Zmiany'
     commit: 'Zatwierdź zmiany'
     revert: 'Wycofaj zmiany'
     pause: 'Wyłącz Tryb Tłumaczenia'
 
 flags:
-    Abroromantic: 'Abroromantyczn{adjective_n}'
-    Abrosexual: 'Abroseksualn{adjective_n}'
-    Achillean: 'Achillejs{adjective_n_k}'
-    Alloromantic_Asexual: 'Alloromantyczn{adjective_n} aseksualn{adjective_n}'
-    Agender: 'Apłciow{adjective_n}'
-    Ambiamorous: 'Ambiamoryczn{adjective_n}'
-    Anarcha-Queer: 'Anarchoqueerow{adjective_n}'
-    Androgyne: 'Androgynopłciow{adjective_n}'
-    Androsexual: 'Androseksualn{adjective_n}'
-    Aporagender: 'Aporapłciow{adjective_n}'
+    Abroromantic: 'Abroromantyczn{#morpheme name=adjective_n/}'
+    Abrosexual: 'Abroseksualn{#morpheme name=adjective_n/}'
+    Achillean: 'Achillejs{#morpheme name=adjective_n_k/}'
+    Alloromantic_Asexual: 'Alloromantyczn{#morpheme name=adjective_n/} aseksualn{#morpheme name=adjective_n/}'
+    Agender: 'Apłciow{#morpheme name=adjective_n/}'
+    Ambiamorous: 'Ambiamoryczn{#morpheme name=adjective_n/}'
+    Anarcha-Queer: 'Anarchoqueerow{#morpheme name=adjective_n/}'
+    Androgyne: 'Androgynopłciow{#morpheme name=adjective_n/}'
+    Androsexual: 'Androseksualn{#morpheme name=adjective_n/}'
+    Aporagender: 'Aporapłciow{#morpheme name=adjective_n/}'
     Archaeopronouns: 'Archeozaimki'
     Aroace: 'Aro-as'
-    Aromantic: 'Aromantyczn{adjective_n}'
-    Aromantic_Allosexual: 'Aromantyczn{adjective_n} alloseksualn{adjective_n}'
-    Asexual: 'Aseksualn{adjective_n}'
-    Autigender: 'Autypłciow{adjective_n}' # Autigenderow{adjective_n}
+    Aromantic: 'Aromantyczn{#morpheme name=adjective_n/}'
+    Aromantic_Allosexual: 'Aromantyczn{#morpheme name=adjective_n/} alloseksualn{#morpheme name=adjective_n/}'
+    Asexual: 'Aseksualn{#morpheme name=adjective_n/}'
+    Autigender: 'Autypłciow{#morpheme name=adjective_n/}' # Autigenderow{adjective_n}
     Bear: 'Misiek'
-    Bicurious: 'Bi-ciekaw{adjective_n}'
-    Bigender: 'Bipłciow{adjective_n}' # Dwupłciow{adjective_n}
-    Biromantic: 'Biromantyczn{adjective_n}'
-    Bisexual: 'Biseksualn{adjective_n}'
+    Bicurious: 'Bi-ciekaw{#morpheme name=adjective_n/}'
+    Bigender: 'Bipłciow{#morpheme name=adjective_n/}' # Dwupłciow{adjective_n}
+    Biromantic: 'Biromantyczn{#morpheme name=adjective_n/}'
+    Bisexual: 'Biseksualn{#morpheme name=adjective_n/}'
     Butch: 'Butch'
-    Ceteroromantic: 'Ceteroromantyczn{adjective_n}'
-    Ceterosexual: 'Ceteroseksualn{adjective_n}'
+    Ceteroromantic: 'Ceteroromantyczn{#morpheme name=adjective_n/}'
+    Ceterosexual: 'Ceteroseksualn{#morpheme name=adjective_n/}'
     Cis_Ally: 'Cis osoba sojusznicza'
     Demiboy: 'Demichłopię' # Demichłopak
-    Demigender: 'Demipłciow{adjective_n}'
+    Demigender: 'Demipłciow{#morpheme name=adjective_n/}'
     Demigirl: 'Demidziewczę' # demidziewczyna
-    Demiromantic: 'Demiromantyczn{adjective_n}'
-    Demisexual: 'Demiseksualn{adjective_n}'
-    Diamoric: 'Diamoryczn{adjective_n}'
-    Enbian: 'Enbiańs{adjective_n_k}' # Niebiańsk{adjective_n}
+    Demiromantic: 'Demiromantyczn{#morpheme name=adjective_n/}'
+    Demisexual: 'Demiseksualn{#morpheme name=adjective_n/}'
+    Diamoric: 'Diamoryczn{#morpheme name=adjective_n/}'
+    Enbian: 'Enbiańs{#morpheme name=adjective_n_k/}' # Niebiańsk{adjective_n}
     Fa*afafine: 'Fa''afafine'
     Femme: 'Femme'
     Gay: 'Gej'
-    Gender_Questioning: 'Rozważając{adjective_n_c} swoją płeć' # Zastanawiając{adjective_n_c} się nad swoją płcią
-    Genderfae: 'Nimficzn{adjective_n}'
-    Genderfaun: 'Fauniczn{adjective_n}'
-    Genderfluid: 'Płynnopłciow{adjective_n}'
-    Genderflux: 'Zmiennopłciow{adjective_n}'
-    Genderqueer: 'Nienormatywn{adjective_n} płciowo' # Płeć Queerowa
-    Greyasexual: 'Szaroaseksualn{adjective_n}'
-    Greyaromantic: 'Szaroaromantyczn{adjective_n}'
-    Gynesexual: 'Gyneseksualn{adjective_n}'
-    Heteroflexible: 'Heteroelastyczn{adjective_n}'
-    Heteroromantic: 'Heteroromantyczn{adjective_n}'
-    Heterosexual: 'Heteroseksualn{adjective_n}'
+    Gender_Questioning: 'Rozważając{#morpheme name=adjective_n_c/} swoją płeć' # Zastanawiając{adjective_n_c} się nad swoją płcią
+    Genderfae: 'Nimficzn{#morpheme name=adjective_n/}'
+    Genderfaun: 'Fauniczn{#morpheme name=adjective_n/}'
+    Genderfluid: 'Płynnopłciow{#morpheme name=adjective_n/}'
+    Genderflux: 'Zmiennopłciow{#morpheme name=adjective_n/}'
+    Genderqueer: 'Nienormatywn{#morpheme name=adjective_n/} płciowo' # Płeć Queerowa
+    Greyasexual: 'Szaroaseksualn{#morpheme name=adjective_n/}'
+    Greyaromantic: 'Szaroaromantyczn{#morpheme name=adjective_n/}'
+    Gynesexual: 'Gyneseksualn{#morpheme name=adjective_n/}'
+    Heteroflexible: 'Heteroelastyczn{#morpheme name=adjective_n/}'
+    Heteroromantic: 'Heteroromantyczn{#morpheme name=adjective_n/}'
+    Heterosexual: 'Heteroseksualn{#morpheme name=adjective_n/}'
     Hijra: 'Hidźra'
-    Homoflexible: 'Homoelastyczn{adjective_n}'
-    Homoromantic: 'Homoromantyczn{adjective_n}'
-    Intersex: 'Interpłciow{adjective_n}'
+    Homoflexible: 'Homoelastyczn{#morpheme name=adjective_n/}'
+    Homoromantic: 'Homoromantyczn{#morpheme name=adjective_n/}'
+    Intersex: 'Interpłciow{#morpheme name=adjective_n/}'
     LGBTQ: 'LGBTQ'
     Leather_Pride: 'Skórzak'
     Lesbian: 'Lesbijka'
-    Lesbiromantic: 'Lesbiromantyczn{adjective_n}'
-    Maverique: 'Niezależnopłciow{adjective_n}'
-    Monoamorous: 'Monoamoryczn{adjective_n}'
-    Monogamous: 'Monogamiczn{adjective_n}'
+    Lesbiromantic: 'Lesbiromantyczn{#morpheme name=adjective_n/}'
+    Maverique: 'Niezależnopłciow{#morpheme name=adjective_n/}'
+    Monoamorous: 'Monoamoryczn{#morpheme name=adjective_n/}'
+    Monogamous: 'Monogamiczn{#morpheme name=adjective_n/}'
     Muxe: 'Muxe'
-    Nebularomantic: 'Mgławicoromantyczn{adjective_n}'
+    Nebularomantic: 'Mgławicoromantyczn{#morpheme name=adjective_n/}'
     Neopronouns: 'Neozaimki'
-    Neutrois: 'Neutralnopłciow{adjective_n}'
-    Nonbinary: 'Niebinarn{adjective_n}'
-    Omniromantic: 'Omniromantyczn{adjective_n}'
-    Omnisexual: 'Omniseksualn{adjective_n}'
-    Oriented_Aroace: 'Zorientowan{adjective_n} aro-as'
-    Pangender: 'Panpłciow{adjective_n}' # Pangenderow{adjective_n} Wszechpłciow{adjective_n}
-    Panromantic: 'Panromantyczn{adjective_n}'
-    Pansexual: 'Panseksualn{adjective_n}'
-    Polyamorous: 'Poliamoryczn{adjective_n}'
-    Polyromantic: 'Poliromantyczn{adjective_n}'
-    Polysexual: 'Poliseksualn{adjective_n}'
-    Pomoromantic: 'Pomoromantyczn{adjective_n}'
-    Pomosexual: 'Pomoseksualn{adjective_n}'
-    Progress_Pride: 'Progresywn{adjective_n}'
+    Neutrois: 'Neutralnopłciow{#morpheme name=adjective_n/}'
+    Nonbinary: 'Niebinarn{#morpheme name=adjective_n/}'
+    Omniromantic: 'Omniromantyczn{#morpheme name=adjective_n/}'
+    Omnisexual: 'Omniseksualn{#morpheme name=adjective_n/}'
+    Oriented_Aroace: 'Zorientowan{#morpheme name=adjective_n/} aro-as'
+    Pangender: 'Panpłciow{#morpheme name=adjective_n/}' # Pangenderow{adjective_n} Wszechpłciow{adjective_n}
+    Panromantic: 'Panromantyczn{#morpheme name=adjective_n/}'
+    Pansexual: 'Panseksualn{#morpheme name=adjective_n/}'
+    Polyamorous: 'Poliamoryczn{#morpheme name=adjective_n/}'
+    Polyromantic: 'Poliromantyczn{#morpheme name=adjective_n/}'
+    Polysexual: 'Poliseksualn{#morpheme name=adjective_n/}'
+    Pomoromantic: 'Pomoromantyczn{#morpheme name=adjective_n/}'
+    Pomosexual: 'Pomoseksualn{#morpheme name=adjective_n/}'
+    Progress_Pride: 'Progresywn{#morpheme name=adjective_n/}'
     Queer: 'Queer (kłir)'
-    Queerian: 'Queerejs{adjective_n_k}'
-    Queerplatonic: 'Queerplatoniczn{adjective_n}'
-    Quoiromantic: 'Quoiromantyczn{adjective_n}' # Jakromantyczn{adjective_n}
-    Sapphic: 'Safic{adjective_n_k}' # Safik, Sapphic
-    Sexuality_Questioning: 'Rozważając{adjective_n_c} swoją orientację'
+    Queerian: 'Queerejs{#morpheme name=adjective_n_k/}'
+    Queerplatonic: 'Queerplatoniczn{#morpheme name=adjective_n/}'
+    Quoiromantic: 'Quoiromantyczn{#morpheme name=adjective_n/}' # Jakromantyczn{adjective_n}
+    Sapphic: 'Safic{#morpheme name=adjective_n_k/}' # Safik, Sapphic
+    Sexuality_Questioning: 'Rozważając{#morpheme name=adjective_n_c/} swoją orientację'
     Straight_Ally: 'Hetero osoba sojusznicza'
-    Toric: 'Toryczn{adjective_n}'
-    Transfeminine: 'Transkobiec{adjective_n_c}'
-    Transgender: 'Transpłciow{adjective_n}'
-    Transmasculine: 'Transmęs{adjective_n_k}'
-    Transneutral: 'Transneutraln{adjective_n}'
-    Trigender: 'Tripłciow{adjective_n}' # Trójpłciow{adjective_n}
-    Trixic: 'Triksyjs{adjective_n_k}'
+    Toric: 'Toryczn{#morpheme name=adjective_n/}'
+    Transfeminine: 'Transkobiec{#morpheme name=adjective_n_c/}'
+    Transgender: 'Transpłciow{#morpheme name=adjective_n/}'
+    Transmasculine: 'Transmęs{#morpheme name=adjective_n_k/}'
+    Transneutral: 'Transneutraln{#morpheme name=adjective_n/}'
+    Trigender: 'Tripłciow{#morpheme name=adjective_n/}' # Trójpłciow{adjective_n}
+    Trixic: 'Triksyjs{#morpheme name=adjective_n_k/}'
     Two_Spirit: 'Dwie dusze'
     Unlabeled: 'Bez eytkiety'
-    Xenogender: 'Ksenopłciow{adjective_n}'
+    Xenogender: 'Ksenopłciow{#morpheme name=adjective_n/}'
 
 calendar:
     header: 'Kalendarz'
     headerLong: 'Queerowy Kalendarz'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Styczeń'
         2: 'Luty'
@@ -2287,18 +2343,18 @@ calendar:
         11: 'Listopad'
         12: 'Grudzień'
     dates:
-        1: '%day% stycznia'
-        2: '%day% lutego'
-        3: '%day% marca'
-        4: '%day% kwietnia'
-        5: '%day% maja'
-        6: '%day% czerwca'
-        7: '%day% lipca'
-        8: '%day% sierpnia'
-        9: '%day% września'
-        10: '%day% października'
-        11: '%day% listopada'
-        12: '%day% grudnia'
+        1: '{$day} stycznia'
+        2: '{$day} lutego'
+        3: '{$day} marca'
+        4: '{$day} kwietnia'
+        5: '{$day} maja'
+        6: '{$day} czerwca'
+        7: '{$day} lipca'
+        8: '{$day} sierpnia'
+        9: '{$day} września'
+        10: '{$day} października'
+        11: '{$day} listopada'
+        12: '{$day} grudnia'
     months_abl:
         1: 'w styczniu'
         2: 'w lutym'
@@ -2313,73 +2369,72 @@ calendar:
         11: 'w listopadzie'
         12: 'w grudniu'
     events:
-        nameday: 'Imieniny: {/imiona#%param%=%param%}'
-        pride_month: 'Miesiąc {/terminologia#pride=Dumy}'
-        trans_month: 'Miesiąc Świadomości nt. {/terminologia#transpłciowość=Transpłciowości}'
+        pride_month: 'Miesiąc {#link to=|/terminologia#pride|}Dumy{/link}'
+        trans_month: 'Miesiąc Świadomości nt. {#link to=|/terminologia#transpłciowość|}Transpłciowości{/link}'
         zaimki_birthday: 'Urodziny zaimki.pl'
-        agender_day: 'Dzień Osób {/terminologia#apłciowość=Apłciowych}'
-        asexuality_day: '{https://internationalasexualityday.org/pl/=Międzynarodowy Dzień Aseksualności}'
-        bisexuality_day: 'Dzień Widoczności Osób {/terminologia#biseksualność=Biseksualnych}'
-        drag_day: 'Dzień {/terminologia#drag=Dragu}'
-        idahobit: 'Międzynarodowy Dzień Przeciw {/terminologia#homofobia=Homofobii}, {/terminologia#transfobia=Transfobii} i {/terminologia#bifobia=Bifobii}'
-        intersex_day: 'Dzień Świadomości nt. {/terminologia#homofobia=Interpłciowości}'
-        intersex_remembrance_day: 'Dzień Pamięci Osób {/terminologia#interpłciowość=Interpłciowych}'
-        lesbian_day: 'Międzynarodowy Dzień {/terminologia#lesbijka=Lesbijek}'
-        lesbian_visibility_day: 'Dzień Widoczności {/terminologia#lesbijka=Lesbijek}'
-        coming_out_day: 'Dzień {/terminologia#coming%20out=Wychodzenia z Szafy}'
-        nonbinary_day: 'Międzynarodowy Dzień Osób {/terminologia#niebinarność=Niebinarnych}'
-        pan_day: 'Dzień Świadomości nt. {/terminologia#panseksualność=Panseksualności} i {/terminologia#panromantyczność=Panromantyczności}'
-        trans_remembrance_day: 'Dzień Pamięci Osób {/terminologia#transpłciowość=Transpłciowych}'
-        trans_visibility_day: 'Dzień Widoczności Osób {/terminologia#transpłciowość=Transpłciowych}'
-        zero_discrimination_day: 'Dzień „{https://bip.brpo.gov.pl/pl/content/miedzynarodowy-dzien-bez-dyskryminacji=Zero Dyskryminacji}”'
-        arospec_week: 'Tydzień Świadomości nt. Spektrum {/terminologia#aromantyczność=Aromantyczności}'
-        asexual_week: 'Tydzień Świadomości nt. {/terminologia#aseksualność=Aseksualności}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
-        bisexual_week: 'Tydzień Świadomości nt. {/terminologia#biseksualność=Biseksualności}'
-        pronouns_day: 'Dzień {https://avris.it/blog/czemu-ka%C5%BCdy-powinien-mie%C4%87-zaimki-w-bio=Zaimków}'
-        trans_week: 'Tydzień Świadomości nt. {/terminologia#transpłciowość=Transpłciowości}'
-        trans_parent_day: 'Dzień Rodzicielstwa Osób {/terminologia#transpłciowość=Transpłciowych}'
-        nonbinary_week: 'Tydzień Świadomości nt. {/terminologia#niebinarność=Niebinarności Płciowej}'
+        agender_day: 'Dzień Osób {#link to=|/terminologia#apłciowość|}Apłciowych{/link}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/pl/|}Międzynarodowy Dzień Aseksualności{/link}'
+        bisexuality_day: 'Dzień Widoczności Osób {#link to=|/terminologia#biseksualność|}Biseksualnych{/link}'
+        drag_day: 'Dzień {#link to=|/terminologia#drag|}Dragu{/link}'
+        idahobit: 'Międzynarodowy Dzień Przeciw {#link to=|/terminologia#homofobia|}Homofobii{/link}, {#link to=|/terminologia#transfobia|}Transfobii{/link} i {#link to=|/terminologia#bifobia|}Bifobii{/link}'
+        intersex_day: 'Dzień Świadomości nt. {#link to=|/terminologia#homofobia|}Interpłciowości{/link}'
+        intersex_remembrance_day: 'Dzień Pamięci Osób {#link to=|/terminologia#interpłciowość|}Interpłciowych{/link}'
+        lesbian_day: 'Międzynarodowy Dzień {#link to=|/terminologia#lesbijka|}Lesbijek{/link}'
+        lesbian_visibility_day: 'Dzień Widoczności {#link to=|/terminologia#lesbijka|}Lesbijek{/link}'
+        coming_out_day: 'Dzień {#link to=|/terminologia#coming%20out|}Wychodzenia z Szafy{/link}'
+        nonbinary_day: 'Międzynarodowy Dzień Osób {#link to=|/terminologia#niebinarność|}Niebinarnych{/link}'
+        pan_day: 'Dzień Świadomości nt. {#link to=|/terminologia#panseksualność|}Panseksualności{/link} i {#link to=|/terminologia#panromantyczność|}Panromantyczności{/link}'
+        trans_remembrance_day: 'Dzień Pamięci Osób {#link to=|/terminologia#transpłciowość|}Transpłciowych{/link}'
+        trans_visibility_day: 'Dzień Widoczności Osób {#link to=|/terminologia#transpłciowość|}Transpłciowych{/link}'
+        zero_discrimination_day: 'Dzień „{#link to=|https://bip.brpo.gov.pl/pl/content/miedzynarodowy-dzien-bez-dyskryminacji|}Zero Dyskryminacji{/link}”'
+        arospec_week: 'Tydzień Świadomości nt. Spektrum {#link to=|/terminologia#aromantyczność|}Aromantyczności{/link}'
+        asexual_week: 'Tydzień Świadomości nt. {#link to=|/terminologia#aseksualność|}Aseksualności{/link}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        bisexual_week: 'Tydzień Świadomości nt. {#link to=|/terminologia#biseksualność|}Biseksualności{/link}'
+        pronouns_day: 'Dzień {#link to=|https://avris.it/blog/czemu-ka%C5%BCdy-powinien-mie%C4%87-zaimki-w-bio|}Zaimków{/link}'
+        trans_week: 'Tydzień Świadomości nt. {#link to=|/terminologia#transpłciowość|}Transpłciowości{/link}'
+        trans_parent_day: 'Dzień Rodzicielstwa Osób {#link to=|/terminologia#transpłciowość|}Transpłciowych{/link}'
+        nonbinary_week: 'Tydzień Świadomości nt. {#link to=|/terminologia#niebinarność|}Niebinarności Płciowej{/link}'
         nonbinary_week___timeDescription: 'w tygodniu (pon-nd) zawierającym 14 lipca'
-        polyamory_day: 'Dzień {/terminologia#poliamoria=Poliamorii}'
-        homophobia_sport: 'Dzień Walki z {/terminologia#homofobia=Homofobią} w Sporcie'
-        gay_uncles_day: 'Dzień {/terminologia#gej=Gejowskich} Wujków'
-        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=Dzień Osób LGBT+ w STEM}'
-        trans_depathologization: 'Dzień Działań Na Rzecz Depatologizacji {/terminologia#transpłciowość=Transpłciowości}'
-        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=Dzień Książki o Tematyce LGBTI}'
-        human_rights_day: '{https://pl.wikipedia.org/wiki/Dzie%C5%84_Praw_Cz%C5%82owieka=Dzień Praw Człowieka}'
-        nonbinary_parents_day: '{https://www.familyequality.org/2021/04/16/celebrating-nonbinary-parents-day-with-founder-johnny-blazes/=Dzień Niebinarnego Rodzica}'
-        trans_prisoner: '{https://transprisoners.net/about/=Dzień Solidarności z Uwięzionymi Osobami Trans}'
-        xenogender_day: 'Dzień Widoczności {/terminologia#ksenopłciowość=Osób Ksenopłciowych}'
-        genderqueer_day: 'Dzień Widoczności Osób {/terminologia#nienormatywność=Nienormatywnych Płciowo}'
-        genderfluid_day: 'Dzień Widoczności Osób {/terminologia#płynnopłciowość=Płynnopłciowych}'
+        polyamory_day: 'Dzień {#link to=|/terminologia#poliamoria|}Poliamorii{/link}'
+        homophobia_sport: 'Dzień Walki z {#link to=|/terminologia#homofobia|}Homofobią{/link} w Sporcie'
+        gay_uncles_day: 'Dzień {#link to=|/terminologia#gej|}Gejowskich{/link} Wujków'
+        lgbtq_stem: '{#link to=|https://prideinstem.org/lgbtstemday/|}Dzień Osób LGBT+ w STEM{/link}'
+        trans_depathologization: 'Dzień Działań Na Rzecz Depatologizacji {#link to=|/terminologia#transpłciowość|}Transpłciowości{/link}'
+        lgbti_book_day: '{#link to=|https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/|}Dzień Książki o Tematyce LGBTI{/link}'
+        human_rights_day: '{#link to=|https://pl.wikipedia.org/wiki/Dzie%C5%84_Praw_Cz%C5%82owieka|}Dzień Praw Człowieka{/link}'
+        nonbinary_parents_day: '{#link to=|https://www.familyequality.org/2021/04/16/celebrating-nonbinary-parents-day-with-founder-johnny-blazes/|}Dzień Niebinarnego Rodzica{/link}'
+        trans_prisoner: '{#link to=|https://transprisoners.net/about/|}Dzień Solidarności z Uwięzionymi Osobami Trans{/link}'
+        xenogender_day: 'Dzień Widoczności {#link to=|/terminologia#ksenopłciowość|}Osób Ksenopłciowych{/link}'
+        genderqueer_day: 'Dzień Widoczności Osób {#link to=|/terminologia#nienormatywność|}Nienormatywnych Płciowo{/link}'
+        genderfluid_day: 'Dzień Widoczności Osób {#link to=|/terminologia#płynnopłciowość|}Płynnopłciowych{/link}'
         aids_day: 'Światowy Dzień Walki z AIDS'
         tolerance_day: 'Międzynarodowy Dzień Tolerancji'
         social_justice_day: 'Światowy Dzień Sprawiedliwości Społecznej'
         stonewall_day: 'Rocznica Zamieszek w Stonewall'
         domestic_violence: 'Dzień Świadomości Przemocy Domowej Wobec Osób LGBTQ'
-        polysexual_day: 'Dzień Świadomości nt. {/terminologia#poliseksualnosć=Poliseksualności} i {/terminologia#poliromantyczność=Poliromantyczności}'
+        polysexual_day: 'Dzień Świadomości nt. {#link to=|/terminologia#poliseksualnosć|}Poliseksualności{/link} i {#link to=|/terminologia#poliromantyczność|}Poliromantyczności{/link}'
         orlando_day: 'Noc Pamięci Masakry w Orlando'
         aids_memorial: 'Międzynarodowy Dzień Pamięci o Zmarłych na AIDS'
         health_week: 'Tydzień Świadomości nt. Zdrowia Osób LGBT'
-        lesbian_visibility_week: 'Tydzień Widoczności {/terminologia#lesbijka=Lesbijek}'
-        demigender_day: 'Dzień Świadomości nt. {/terminologia#demipłciowość=Demipłciowości}'
-        pan_pride_day: 'Dzień Dumy Osób {/terminologia#panseksualność=Panseksualnych}'
-        transmasculine_day: 'Dzień Osób {/terminologia#transmęskość=Transmęskich}'
-        asexual_visibility_day: 'Dzień Widoczności Osób {/terminologia#aseksualność=Aseksualnych}'
-        bi_health_month: 'Miesiąc Świadomości nt. Zdrowia Osób {/terminologia#biseksualność=Biseksualnych}'
+        lesbian_visibility_week: 'Tydzień Widoczności {#link to=|/terminologia#lesbijka|}Lesbijek{/link}'
+        demigender_day: 'Dzień Świadomości nt. {#link to=|/terminologia#demipłciowość|}Demipłciowości{/link}'
+        pan_pride_day: 'Dzień Dumy Osób {#link to=|/terminologia#panseksualność|}Panseksualnych{/link}'
+        transmasculine_day: 'Dzień Osób {#link to=|/terminologia#transmęskość|}Transmęskich{/link}'
+        asexual_visibility_day: 'Dzień Widoczności Osób {#link to=|/terminologia#aseksualność|}Aseksualnych{/link}'
+        bi_health_month: 'Miesiąc Świadomości nt. Zdrowia Osób {#link to=|/terminologia#biseksualność|}Biseksualnych{/link}'
         holocaust_remembrance_day: 'Międzynarodowy Dzień Pamięci o Ofiarach Holokaustu'
         family_equality_day: 'Międzynarodowy Dzień Równości Rodzin'
-        aro_month: 'Miesiąc Świadomości nt. {/terminologia#aromantyczność=Aromantyczności}'
+        aro_month: 'Miesiąc Świadomości nt. {#link to=|/terminologia#aromantyczność|}Aromantyczności{/link}'
         black_ribbon_day: 'Europejski Dzień Pamięci Ofiar Stalinizmu i Nazizmu'
-        black_queer_week: 'Tydzień Historii Czarnych Osób {/terminologia#queer=Queer}'
-        mena_lesbian_day: 'Dzień Dumy {/terminologia#lesbijka=Lesbijek} i {/terminologia#queer=Queerowych} Kobiet {https://www.ankhfrance.org/sarahhegazy=z Azji Zachodniej i Afryki Północnej}'
+        black_queer_week: 'Tydzień Historii Czarnych Osób {#link to=|/terminologia#queer|}Queer{/link}'
+        mena_lesbian_day: 'Dzień Dumy {#link to=|/terminologia#lesbijka|}Lesbijek{/link} i {#link to=|/terminologia#queer|}Queerowych{/link} Kobiet {#link to=|https://www.ankhfrance.org/sarahhegazy|}z Azji Zachodniej i Afryki Północnej{/link}'
         hate_crime_awareness_week: 'Tydzień Świadomości nt. Przestępstw z Nienawiści'
         deaf_awareness_week: 'Tydzień Świadomości nt. Głuchych Osób LGBTQ'
         suicide_prevention_day: 'Światowy Dzień Zapobiegania Samobójstwom'
         suicide_prevention_month: 'Miesiąc Zapobiegania Samobójstwom'
         aids_awareness_month: 'Miesiąc Świadomości nt. AIDS'
-        genderfluid_week: 'Tydzień Świadomości nt. {/terminologia#płynnopłciowość=Płynnopłciowości}'
-        pan_week: 'Tydzień {/terminologia#panseksualność=Panseksualności} i {/terminologia#panromantyczność=Panromantyczności}'
+        genderfluid_week: 'Tydzień Świadomości nt. {#link to=|/terminologia#płynnopłciowość|}Płynnopłciowości{/link}'
+        pan_week: 'Tydzień {#link to=|/terminologia#panseksualność|}Panseksualności{/link} i {#link to=|/terminologia#panromantyczność|}Panromantyczności{/link}'
         parents_day: 'Inkluzywny Płciowo Dzień Rodziców'
         hiv_testing_day: 'Międzynarodowy Dzień Testów na HIV'
         freedressing_day: 'Dzień Swobodnego Ubioru'
@@ -2400,7 +2455,7 @@ calendar:
         mspec_lesbian_day: 'Dzień Widoczności Lesbijek na Spektrum Multiseksualności'
         mspec_lesbian_week: 'Tydzień Widoczności Lesbijek na Spektrum Multiseksualności'
         mspec_gay_day: 'Dzień Widoczności Gejów na Spektrum Multiseksualności'
-        mspec_gay_week: 'Dzień Widoczności Gejów na Spektrum Multiseksualności'
+        mspec_gay_week: 'Tydzień Widoczności Gejów na Spektrum Multiseksualności'
         spring_testing_week: 'Wiosenny Europejski Tydzień Testowania w Kierunku HIV'
         autumn_testing_week: 'Jesienny Europejski Tydzień Testowania w kierunku HIV'
         sex_worker_day: 'Międzynarodowy Dzień Osób Pracujących Seksualnie'
@@ -2422,9 +2477,9 @@ calendar:
         wrath_month: 'Miesiąc Gniewu'
         lesbian_aunts_day: 'Dzień Lesbijskich Cioć'
         aplatonic_visibility_day: 'Dzień Widoczności Aplatoniczności'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Dzień Widoczności Aromantyczności}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Dzień Widoczności Spektrum Aromantyczności}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Dzień Widoczności Niemonogamii}'
+        aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Dzień Widoczności Aromantyczności{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Dzień Widoczności Spektrum Aromantyczności{/link}'
+        nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Dzień Widoczności Niemonogamii{/link}'
     banner: 'Dziś w kalendarzu'
     celebrating_custom: 'obchodzimy'
     celebrating_day: 'obchodzimy'
@@ -2443,21 +2498,21 @@ calendar:
 supportBanner:
     statement: 'Potępiamy zbrodnie wojenne.'
     links: >
-        Pod następującymi linkami możesz pomóc niewynnym ofiarom
-        {https://supportukrainenow.org/translate-and-share-this/jak-pomc-ukrainie-znajdujc-si-poza-jej-granicami=w Ukrainie},
-        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=w Gazie}
-        i {https://donate.unhcr.org/int/pl/general=innych obszarach ogarniętych konfliktami zbrojnymi}.
+        Pod następującymi linkami możesz pomóc niewinnym ofiarom
+        {#link to=|https://supportukrainenow.org/translate-and-share-this/jak-pomc-ukrainie-znajdujc-si-poza-jej-granicami|}w Ukrainie{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}w Gazie{/link}
+        i {#link to=|https://donate.unhcr.org/int/pl/general|}innych obszarach ogarniętych konfliktami zbrojnymi{/link}.
 
 isjp:
     header: 'Inkluzywny Słownik Języka Polskiego'
-    homepage: '<strong>isjp.zaimki.pl</strong> – inkluzywny słownik autokorekty'
+    homepage: '{#bold}isjp.zaimki.pl{/bold} – inkluzywny słownik autokorekty'
 
 form:
     persistent:
         present:
             question: >
                 Wygląda na to, że masz niezapisane zmiany.
-                Na twoim urządzeniu znajduje szkic z %time%. Czy chcesz go przywrócić?
+                Na twoim urządzeniu znajduje szkic z {$time}. Czy chcesz go przywrócić?
             load: 'Przywróć szkic'
             abandon: 'Porzuć szkic'
-        saved: 'Szkic zapisany w twojej przeglądarce o %time%'
+        saved: 'Szkic zapisany w twojej przeglądarce o {$time}'

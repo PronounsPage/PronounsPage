@@ -37,11 +37,7 @@ pronouns:
 
 pronunciation:
     enabled: false
-    voices:
-        FI:
-            language: 'fi-FI'
-            voice: 'Suvi'
-            engine: 'neural'
+    voices: ['fi']
 
 sources:
     enabled: true
@@ -57,7 +53,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: true
@@ -110,20 +105,8 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
-    enabled: true
-    route: 'english'
-    pronounGroups:
-        -
-            name: 'Normative forms'
-            description:
-                - >
-                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
-                    – either the same as their gender assigned at birth or the opposite.
-                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: { on: 'Masculine', ona: 'Feminine' }
+    enabled: false
 
 faq:
     enabled: false

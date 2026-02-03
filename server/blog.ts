@@ -3,12 +3,13 @@ import fs from 'node:fs/promises';
 import { defineCachedFunction } from 'nitropack/runtime';
 import SQL from 'sql-template-strings';
 
-import type { Config } from '~/locale/config.ts';
-import type { Database } from '~/server/db.ts';
-import type { UserRow } from '~/server/express/user.ts';
-import { rootDir } from '~/server/paths.ts';
-import { extractMetadata } from '~/src/blog/metadata.ts';
-import type { PostWithContent } from '~/src/blog/metadata.ts';
+import { extractMetadata } from '#shared/blog/metadata.ts';
+import type { PostWithContent } from '#shared/blog/metadata.ts';
+import type { BlogReactions } from '#shared/blog/reactions.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { Database } from '~~/server/db.ts';
+import type { UserRow } from '~~/server/express/user.ts';
+import { rootDir } from '~~/server/paths.ts';
 
 export const fetchPost = async (slug: string): Promise<string> => {
     return $fetch(`/blog/${slug}.html`);
@@ -47,11 +48,6 @@ export const getPosts = defineCachedFunction(async (config: Config): Promise<Pos
     getKey: (config) => config.locale,
     maxAge: Infinity,
 });
-
-export interface BlogReactions {
-    total: Record<string, number>;
-    user?: string[];
-}
 
 export const getPostReactions = async (
     db: Database,

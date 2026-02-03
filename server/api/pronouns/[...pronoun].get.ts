@@ -1,6 +1,6 @@
-import { getLocale, loadConfig, loadPronouns, loadTranslator } from '~/server/data.ts';
-import { getPronounExamples, makePublicPronoun } from '~/server/pronouns.ts';
-import { buildPronoun } from '~/src/buildPronoun.ts';
+import { buildPronoun } from '#shared/buildPronoun.ts';
+import { getLocale, loadConfig, loadPronouns, loadTranslator } from '~~/server/data.ts';
+import { getPronounExamples, makePublicPronoun } from '~~/server/pronouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
         loadTranslator(locale),
         loadPronouns(locale),
     ]);
-    checkIsConfigEnabledOr404(config, 'pronouns');
+    checkIsConfigEnabled(config, 'pronouns');
 
     const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronoun') ?? null, config, translator);
     if (!pronoun) {

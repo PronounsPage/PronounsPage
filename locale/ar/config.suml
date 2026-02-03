@@ -38,28 +38,13 @@ pronouns:
     null: false
     emoji: false
     mirror:
-        route: 'مرآة'
-        name: 'ضمائر المرآة'
-        description: >
-            الشخص الذي يستخدم ضمائر المرآة يريد أن يشار إليه بنفس الضمائر الذي يستخدمها الشخص الذي يتكلم.
-        example:
-            - 'الشخص (أ) يستخدم ضمائر المرآة.'
-            - 'الشخص (ب) تستخدم {/هي=هي/لها}، لذا عندما تتحدث عن الشخص (أ) تستخدم  الضمائر "هي/لها" للإشارة إليها.'
-            - 'الشخص (ج) يستخدم {/هو=هو/له}، لذا عندما يتحدث عن الشخص (أ) يستخدم  الضمائر "هو/له" للإشارة إليه.'
+        routes: ['مرآة']
     others: 'الضمائر الأخرى'
     shortMorphemes: 3
 
 pronunciation:
     enabled: true
-    voices:
-        AR:
-            language: 'arb'
-            voice: 'Zeina'
-            engine: 'standard'
-        AE:
-            language: 'ar-AE'
-            voice: 'Hala'
-            engine: 'neural'
+    voices: ['ar', 'ae']
 
 sources:
     enabled: false
@@ -75,7 +60,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -128,7 +112,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: false
     route: 'english'

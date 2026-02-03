@@ -1,11 +1,11 @@
-import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
-import { buildPronounUsage } from '~/src/buildPronoun.ts';
+import { buildPronounUsage } from '#shared/buildPronoun.ts';
+import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [config, translator, pronounLibrary] =
         await Promise.all([loadConfig(locale), loadTranslator(locale), loadPronounLibrary(locale)]);
-    checkIsConfigEnabledOr404(config, 'pronouns');
+    checkIsConfigEnabled(config, 'pronouns');
 
     const path = getRouterParam(event, 'pronoun')!.split('/')
         .map((p) => decodeURIComponent(p))

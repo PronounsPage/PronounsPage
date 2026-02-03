@@ -14,6 +14,29 @@ pronouns:
         - 'pronominal_poss'
         - 'predicative_poss'
         - 'dative'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Onderwerp'
+                -
+                    name: 'Lijdend voorwerp'
+                -
+                    name: 'Meewerkend voorwerp'
+                -
+                    name: 'Bezittelijk (bijvoeglijk)'
+                -
+                    name: 'Bezittelijk (zelfstandig)'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'nominative'
+                                - 'accusative'
+                                - 'dative'
+                                - 'pronominal_poss'
+                                - 'predicative_poss'
     route: 'voornaamwoorden'
     any: 'elk'
     plurals: false
@@ -36,7 +59,7 @@ pronouns:
         examples: [':Andrea', ':S']
     emoji:
         description: 'Emojizelf voornaamwoorden'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojizelf} voornaamwoorden zijn bedoeld voor online communicatie en niet bedoeld om uitgesproken te worden.'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojizelf{/link} voornaamwoorden zijn bedoeld voor online communicatie en niet bedoeld om uitgesproken te worden.'
         morphemes:
             nominative: '#'
             accusative: '#'
@@ -48,11 +71,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        GB:
-            language: 'nl-NL'
-            voice: 'Ruben'
-            engine: 'standard'
+    voices: ['nl']
 
 sources:
     enabled: true
@@ -68,7 +87,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false

@@ -2,9 +2,9 @@ import { Router } from 'express';
 import type { Request, Response } from 'express';
 import SQL from 'sql-template-strings';
 
-import { handleErrorAsync } from '../../src/helpers.ts';
-
 import type { UserRow } from './user.ts';
+
+import { handleErrorAsync } from '#shared/helpers.ts';
 
 const configs = {
     discordToken: process.env.DISCORD_TOKEN!,

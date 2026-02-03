@@ -1,12 +1,12 @@
 import type { H3Event } from 'h3';
 
-import { getLocale } from '~/server/data.ts';
-import jwt from '~/server/jwt.ts';
-import { isGrantedForUser } from '~/src/helpers.ts';
-import type { PermissionArea } from '~/src/helpers.ts';
-import type { User } from '~/src/user.ts';
+import { isGrantedForUser, PermissionAreas } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
+import { getLocale } from '~~/server/data.ts';
+import jwt from '~~/server/jwt.ts';
 
-export type IsGrantedFn = (area?: PermissionArea, locale?: string) => boolean;
+export type IsGrantedFn = (area?: PermissionAreas | PermissionAreas[], locale?: LocaleCode | '*') => boolean;
 
 export default async (event: H3Event) => {
     let rawUser = undefined;
@@ -23,8 +23,13 @@ export default async (event: H3Event) => {
 
     const user = rawUser?.authenticated ? rawUser : null;
     const requestedLocale = getLocale(event);
-    const isGranted = (area: PermissionArea = '', locale = requestedLocale): boolean => {
-        return !!user && isGrantedForUser(user, locale, area);
+    const isGranted: IsGrantedFn = (area = PermissionAreas.Null, locale = requestedLocale) => {
+        if (!user) {
+            return false;
+        }
+        return Array.isArray(area)
+            ? area.some((area) => isGrantedForUser(user, locale, area))
+            : isGrantedForUser(user, locale, area);
     };
     return { rawUser, user, isGranted };
 };

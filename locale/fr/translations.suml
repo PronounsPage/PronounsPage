@@ -10,7 +10,7 @@ home:
     about:
         - >
             Tout le monde utilise des pronoms personnels. Ce sont les mots qui remplacent le nom d’une personne pour qu'on n'utilise pas son nom chaque fois qu’iel est mentionné·e.
-            La plupart des gens utilise {/il=« il/lui »} et {/elle=« elle/elle »}, donc on détermine automatiquement lequel utiliser en se basant sur l'apparence.
+            La plupart des gens utilise {#link to=|/il|}« il/lui »{/link} et {#link to=|/elle|}« elle/elle »{/link}, donc on détermine automatiquement lequel utiliser en se basant sur l'apparence.
             Mais ce n’est pas si simple...
         - >
             Le genre est compliqué. Il y a des gens qui « ne ressemblent pas » à leur genre.
@@ -23,7 +23,7 @@ home:
             Pourquoi est-ce important ? Par simple décence humaine.
             Vous n’appelleriez pas Louise « Annette » simplement parce que vous préférez ce prénom,
             ou parce qu’elle a « l’air d’une Annette selon vous ».
-            Ou même si le prénom « Annette » est <em>bien</em> inscrit sur son certificat de naissance,
+            Ou même si le prénom « Annette » est {#italics}bien{/italics} inscrit sur son certificat de naissance,
             mais qu’elle le déteste et préfère utiliser « Louise ».
             Et c’est la même chose avec les pronoms -
             si vous ne voulez pas pas être impoli·e envers quelqu’un, adressez-vous à ellui correctement.
@@ -38,20 +38,20 @@ home:
         button: 'Voir le générateur'
         header2: 'Générer un lien'
         base: 'Basé sur'
-        alt: 'Vous pouvez aussi entrer des formes interchangeables dans chaque champ séparément, par exemple <code>lui&elle</code> = « lui » or « elle »'
-        pronunciation: 'Vous pouvez aussi spécifier la prononciation après une barre verticale en utilisant l’alphabet phonétique, par ex. <code>ille|ij</code> = « ille » prononcé /ij/.'
+        alt: 'Vous pouvez aussi entrer des formes interchangeables dans chaque champ séparément, par exemple {#code}lui&elle{/code} = « lui » or « elle »'
+        pronunciation: 'Vous pouvez aussi spécifier la prononciation après une barre verticale en utilisant l’alphabet phonétique, par ex. {#code}ille|ij{/code} = « ille » prononcé /ij/.'
     whatisit: 'C''est quoi, ces histoires de pronoms ?'
     mission:
         header: 'Notre mission'
         summary: 'Nous luttons pour la liberté, le respect et l’inclusion dans notre langage.'
         freedom: >
-            <strong>Liberté</strong>
+            {#bold}Liberté{/bold}
             – pour que tout le monde puisse utiliser le pronom qui leur convient.
         respect: >
-            <strong>Respect</strong>
-            – pour que les pronoms <em>des autres</em> soient respectés.
+            {#bold}Respect{/bold}
+            – pour que les pronoms {#italics}des autres{/italics} soient respectés.
         inclusivity: >
-            <strong>Inclusion</strong>
+            {#bold}Inclusion{/bold}
             – pour qu'en parlant d'une personne ou d'un groupe de personnes,
             nous ne devinions pas et n'excluons pas leurs genres.
 
@@ -71,11 +71,13 @@ pronouns:
     any:
         header: 'N''importe quels pronoms'
         short: 'n’importe'
+        group:
+            short: 'n’importe {$group}'
         description: >
             Même si pour beaucoup de gens, c'est extrêmement important qu'on utilise des pronoms spécifiques pour parler d'eux,
             d'autres ne voient pas de problème à ce qu'on s'adresse à eux de n'importe quelle façon –
             du moment que c'est évident de qui on parle dans le contexte.
-        options: 'voir les options [share]{/pronoms=ici}.'
+        options: 'voir les options {#icon name=share/}{#link to=|/pronoms|}ici{/link}.'
     others: 'Autres formes'
     othersRaw: 'autre'
     or: 'ou'
@@ -83,7 +85,7 @@ pronouns:
     sentence: >
         Vous pouvez modifier le lien par défaut pour que l'URL se lise comme une phrase, par exemple:
     domainThanks: >
-        Un grand merci à {https://social.eutychia.org/@k=@k@social.eutychia.org} pour le domaine !
+        Un grand merci à {#link to=|https://social.eutychia.org/@k|}@k@social.eutychia.org{/link} pour le domaine !
 
 sources:
     header: 'Sources'
@@ -205,34 +207,34 @@ faq:
                     Même d'un point de vue purement biologique on distingue le sexe chromosomique,
                     le sexe génétique, le sexe hormonal, le sexe phénotypique…
                     Ils ne correspondent pas forcément les uns aux autres, ils ne sont pas obligatoirement binaires.
-                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(plus d'infos ici)}.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(plus d'infos ici){/link}.
                     Et quand on arrive à l'aspect culturel, le « genre » est une construction sociale.
                     Selon l'époque et le lieu, être « une femme » ou « un homme » peut vouloir dire avoir des droits,
                     des devoirs, des normes radicalement différentes. En Europe, auparavant, les hommes portaient
                     des talons hauts et des collants, les peuples natifs d'Amérique du Nord reconnaissent
-                    un troisième genre depuis des siècles {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}, etc. etc.
+                    un troisième genre depuis des siècles {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, etc. etc.
                 - >
                     Non-binaire est un terme parapluie pour décrire l'identité des gens
                     qui ne rentrent pas dans la norme binaire homme/femme.
                     Cela inclut par exemple les personnes
-                    {https://lgbtplus.fandom.com/fr/wiki/Agenre=agenres},
-                    {https://lgbtplus.fandom.com/fr/wiki/Genderfluid=gender fluid},
-                    {http://aminoapps.com/p/v5jas2u=demigirls},
-                    {http://aminoapps.com/p/6rxhyd=demiboys},
-                     {https://lgbtplus.fandom.com/fr/wiki/Non-binarité=et beaucoup d’autres}.
+                    {#link to=|https://lgbtplus.fandom.com/fr/wiki/Agenre|}agenres{/link},
+                    {#link to=|https://lgbtplus.fandom.com/fr/wiki/Genderfluid|}gender fluid{/link},
+                    {#link to=|http://aminoapps.com/p/v5jas2u|}demigirls{/link},
+                    {#link to=|http://aminoapps.com/p/6rxhyd|}demiboys{/link},
+                     {#link to=|https://lgbtplus.fandom.com/fr/wiki/Non-binarité|}et beaucoup d’autres{/link}.
                 - >
                     La non-binarité n’est pas forcément « entre » masculin et féminin. Plutôt « au-delà ».
                     Les personnes non-binaires ne sont pas obligées d’être androgynes, ne sont pas obligées
                     d’utiliser des pronoms neutres, etc.
                     C’est se libérer des normes de genres, pas en créer de nouvelles.
         why-respect:
-            question: 'Pourquoi devrais-je respecter des pronoms <em>bizarres</em> ?'
+            question: 'Pourquoi devrais-je respecter des pronoms {#italics}bizarres{/italics} ?'
             answer:
                 - >
                     Parce que s’adresser aux gens de la façon qu’ils souhaitent est la base de toute relation sociale.
                     Vous n’appelleriez pas Louise « Annette », vous ne tutoiriez pas votre supérieur hiérarchique, etc.
-                    Et certaines personnes ne veulent pas être appelées « {/il=il} » ou « {/elle=elle} ».
-                    Si vous ne respectez pas ça, c’est <em>vous</em> que cela montre sous un mauvais jour.
+                    Et certaines personnes ne veulent pas être appelées « {#link to=|/il|}il{/link} » ou « {#link to=|/elle|}elle{/link} ».
+                    Si vous ne respectez pas ça, c’est {#italics}vous{/italics} que cela montre sous un mauvais jour.
                 - >
                     Les « pronoms bizarres » sont juste une question d’habitude.
         how-to-know:
@@ -248,7 +250,7 @@ faq:
                     À la place, vous pouvez simplement demander « quels sont tes pronoms ? » ou « comment voudrais-tu que je te genre ? »)
                 - >
                     C’est aussi important de normaliser le fait de se présenter en donnant ses pronoms.
-                    « Salut, je suis Michel, mes pronoms sont {/il=il/lui}. » Ce n’est pas difficile – mais pour les personnes trans et non-binaires,
+                    « Salut, je suis Michel, mes pronoms sont {#link to=|/il|}il/lui{/link}. » Ce n’est pas difficile – mais pour les personnes trans et non-binaires,
                     c’est tellement important !
                     C’est encore plus facile en ligne: mettez simplement vos pronoms (ou un lien vers des exemples de notre site) dans votre bio.
                 - >
@@ -256,7 +258,7 @@ faq:
                     Peut-être qu’iels ne sont pas out à leur famille ou leurs collègues, mais assez à l’aise avec leurs ami·es pour être elleux-mêmes.
                     Soyez attentif·ve. Par exemple, vous pourriez leur demander « quels pronoms devrais-je utiliser devant ton patron ? », etc.
                 - >
-                    Certaines personnes donnent plusieurs pronoms, par exemple « {/il&elle=il/elle} » or « {/iel&il=iel/il} ».
+                    Certaines personnes donnent plusieurs pronoms, par exemple « {#link to=|/il&elle|}il/elle{/link} » or « {#link to=|/iel&il|}iel/il{/link} ».
                     Ça veut dire qu’ils utilisent tous ces pronoms. Souvent, le premier est celui qu’iels préfèrent.
         who-uses-it:
             question: 'Y-at-il vraiment des gens qui utilisent ça ?'
@@ -272,22 +274,22 @@ faq:
                     C’est juste un outil qu’on utilise pour communiquer.
                     Quand notre société et le monde autour de nous change,
                     nous adaptons le langage pour mieux les décrire.
-                    Nous sommes ses utilisateurs, donc c’est <em>nous</em> l’autorité sur comment il doit être utilisé.
+                    Nous sommes ses utilisateurs, donc c’est {#italics}nous{/italics} l’autorité sur comment il doit être utilisé.
                 - >
                     Les dictionnaires mettent longtemps à inclure ces changements,
                     Mais cela ne les rend aucunement moins légitimes.
                     Au bout d’un moment, si elles sont assez utilisées, les nouvelles formes de langage finissent par être inclues dans le dictionnaire.
-                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, par exemple,
-                    accepte l’usage du {/they=« they » singulier} pour les personnes non-binaires. L'ajout du pronom "iel" dans le dictionnaire {https://dictionnaire.lerobert.com/definition/iel=Le Robert} montre que son utilisation dans la vie de tous les jours permet de promouvoir le mouvement LGBTQIA+ et l'inclusion en général.
+                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, par exemple,
+                    accepte l’usage du {#link to=|https://en.pronouns.page/they|}« they » singulier{/link} pour les personnes non-binaires. L'ajout du pronom "iel" dans le dictionnaire {#link to=|https://dictionnaire.lerobert.com/definition/iel|}Le Robert{/link} montre que son utilisation dans la vie de tous les jours permet de promouvoir le mouvement LGBTQIA+ et l'inclusion en général.
                 - >
-                    Vous pouvez aussi lire des {https://scholar.google.com/scholar?hl=en&q=neopronouns=travaux académiques}
+                    Vous pouvez aussi lire des {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}travaux académiques{/link}
                     sur les néopronoms.
         bio:
             question: 'Pourquoi devrais-je mettre mes pronoms dans ma biographie sur les réseaux sociaux ?'
             answer:
                 - >
-                    Si vous êtes cis (c’est à dire si vous n’êtes pas trans) et que vous utilisez  « {/il=il} » or « {/elle=elle} »
-                    conformément à votre genre assigné, peut-être pensez vous que vos pronoms sont <em>évidents</em>.
+                    Si vous êtes cis (c’est à dire si vous n’êtes pas trans) et que vous utilisez  « {#link to=|/il|}il{/link} » or « {#link to=|/elle|}elle{/link} »
+                    conformément à votre genre assigné, peut-être pensez vous que vos pronoms sont {#italics}évidents{/italics}.
                     Et oui, peut-être que c’est vrai – du moment que votre prénom est dans votre profile (et est traditionnellement masculin
                     ou féminin), ou bien que vous avez une photo de vous en photo de profil.
                     Pour beaucoup de gens, ce n’est pas le cas, donc c’est difficile de savoir comment iels veulent être genré·es.
@@ -302,7 +304,7 @@ faq:
                     Malheureusement, cela nous expose et nous fait sortir du lot.
                     Mais si les personnes cis font la même chose, c’est un énorme pas en avant pour nous.
                     Cela nous permet de se sentir plus à l’aise, en sécurité et bienvenue
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(plus de raisons ici).}
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(plus de raisons ici).{/link}
         change:
             question: 'Est-ce que je peux changer de pronoms ?'
             answer:
@@ -311,7 +313,7 @@ faq:
                     Alors pourquoi ce serait bizarre qu’iels découvrent une nouvelle partie de leur identité,
                     arrêtent d’aimer leur nom, découvrent un label qui leur correspond bien, etc. ?
         get-used-to:
-            question: 'Est-ce étrange que j’ai du mal à m’habituer à mes <em>propres</em> nouveaux pronoms ?'
+            question: 'Est-ce étrange que j’ai du mal à m’habituer à mes {#italics}propres{/italics} nouveaux pronoms ?'
             answer:
                 - >
                     Pas du tout ! Après de nombreuses années passées à utiliser des pronoms correspondant à notre genre assigné,
@@ -325,7 +327,7 @@ faq:
             answer:
                 - >
                     Parce que cette phrase sous-entend que les pronoms d’une personne sont juste un caprice.
-                    Si quelqu’un « préfère » juste qu’on qu’on le genre au féminin, il ne se sentira pas <em>si</em> mal si je dis « lui », pas vrai ?
+                    Si quelqu’un « préfère » juste qu’on qu’on le genre au féminin, il ne se sentira pas {#italics}si{/italics} mal si je dis « lui », pas vrai ?
                     Il ressemble à un mec, après tout, alors ce sera plus facile pour moi !
                 - >
                     Non ! C’est nos pronoms. Pas nos « pronoms préférés ». C’est nos noms, pas nos « noms préférés ».
@@ -335,7 +337,7 @@ faq:
             answer:
                 - >
                     Parce que genre ≠ pronoms. Les pronoms, c’est juste de la grammaire.
-                    Les personnes non-binaires peuvent utiliser des pronoms binaires, certaines lesbiennes utilisent {/il=il/lui} pour des raisons culturelles, etc.
+                    Les personnes non-binaires peuvent utiliser des pronoms binaires, certaines lesbiennes utilisent {#link to=|/il|}il/lui{/link} pour des raisons culturelles, etc.
                 - >
                     Dites simplement « pronoms ».
 
@@ -352,10 +354,6 @@ links:
     social: 'Réseaux sociaux'
 
     languageVersions: 'Versions en d’autres langues'
-
-people: ~
-
-english: ~
 
 contact:
     header: 'Contact'
@@ -395,7 +393,7 @@ contact:
             allies: >
                 Certaines de ces choses requièrent la perspective d'une personne non binaire, mais d'autres, non.
                 C'est pourquoi nous invitons également nos alliés binaires.
-            how: 'Comment nous rejoindre ? Envoyez nous un mail à {mailto:contact@pronouns.page=contact@pronouns.page}, dans lequel vous :'
+            how: 'Comment nous rejoindre ? Envoyez nous un mail à {#link to=|mailto:contact@pronouns.page|}contact@pronouns.page{/link}, dans lequel vous :'
             application:
                 - 'vous présenterez,'
                 - 'indiquerez le lien de votre profil http://pronouns.page,'
@@ -418,7 +416,7 @@ contact:
             header: 'Créer une nouvelle version dans une autre langue'
             description: >
                 Les instructions pour créer une nouvelle version dans une autre langue sont disponibles
-                {https://en.pronouns.page/new-version=ici}. Avant de commencer, veuillez nous contacter pour vous
+                {#link to=|https://en.pronouns.page/new-version|}ici{/link}. Avant de commencer, veuillez nous contacter pour vous
                 coordonner avec d'autres personnes qui pourraient également travailler sur cette version.
         translations:
             header: 'Ajouter ou corriger des traductions'
@@ -428,8 +426,8 @@ contact:
         technical:
             header: 'Soumettre une demande de modification'
             description: >
-                Les tâches techniques sont gérées sur {https://gitlab.com/PronounsPage/PronounsPage/-/boards=ce tableau
-                kanban}. Tout simplement choisissez une tâche non assignée dans la colonne "À faire", assignez-la à
+                Les tâches techniques sont gérées sur {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ce tableau
+                kanban{/link}. Tout simplement choisissez une tâche non assignée dans la colonne "À faire", assignez-la à
                 vous-même et commencez à travailler dessus. N'hésitez pas à poser des questions.
             footer: 'Tâches techniques'
         design:
@@ -437,7 +435,7 @@ contact:
     language: >
         Nous sommes une équipe internationale – Les personnes qui ont créé la version du site dans votre langue ne seront
         peut-être pas les mêmes personnes qui lisent votre message. Donc, si possible, nous vous serions reconnaissants
-        de nous contacter en <strong>Anglais ou en Polonais</strong>.
+        de nous contacter en {#bold}Anglais ou en Polonais{/bold}.
 
 support:
     header: 'Soutien'
@@ -453,22 +451,18 @@ user:
         help: 'Pour vous connecter ou créer un compte vous pouvez soit utiliser les options de connexion de réseaux sociaux, soit utiliser votre adresse mail dans le formulaire ci-dessous, puis confirmer avec le code que vous recevrez dans votre boîte mail.'
         placeholder: 'Adresse mail(ou nom d’utilisateur si vous êtes déjà inscrit)'
         action: 'Se connecter / S''inscrire'
-        emailSent: 'Nous vous <strong>%email%</strong> avons envoyé un mail avec un code à 6 chiffres. Entrez-le ici. Ce code est à usage unique et reste utilisable pendant 15 minutes.'
+        emailSent: 'Nous vous {#bold}{$email}{/bold} avons envoyé un mail avec un code à 6 chiffres. Entrez-le ici. Ce code est à usage unique et reste utilisable pendant 15 minutes.'
         userNotFound: 'Cet utilisateur n’existe pas.'
         email:
-            subject: 'Votre code de connexion est {{code}}'
+            subject: 'Votre code de connexion est \{\{code\}\}'
             instruction: 'Pour confirmer votre adresse mail, saisissez ce code sur le site :'
             extra: 'Si vous n’avez pas demandé ce code, ignorez simplement ce message.'
         why: >
-            S’inscrire vous permet de gérer vos cartes ({/@example=comme celle-ci}).
-        passwordless: 'Ce site ne stocke aucun mot de passe. {https://avris.it/blog/passwords-are-passé=Plus d’infos.}'
+            S’inscrire vous permet de gérer vos cartes ({#link to=|/@example|}comme celle-ci{/link}).
+        passwordless: 'Ce site ne stocke aucun mot de passe. {#link to=|https://avris.it/blog/passwords-are-passé|}Plus d’infos.{/link}'
         instancePlaceholder: 'Instance'
         domainPlaceholder: 'Domaine'
         deprecated: 'Obsolète'
-        depreciationNotice: >
-            Cette source d'authentification n'est pas fiable.
-            <a href="%link%" target="_blank" rel="noopener">Plus d'info</a>.
-            Nous vous suggérons fortement de vérifier si vous avez une seconde méthode d'authentification.
     code:
         action: 'Valider'
         invalid: 'Code invalide.'
@@ -483,23 +477,23 @@ user:
             action: 'Changer d''email'
             invalid: 'Adresse mail invalide.'
             taken: 'Cette adresse est déjà utilisée.'
-    logout: 'Se déconnecter @%username%'
+    logout: 'Se déconnecter @{$username}'
     avatar:
         header: 'Avatar'
         change: 'Changer'
-    deleteAccount: 'Supprimer votre compte @%username%'
+    deleteAccount: 'Supprimer votre compte @{$username}'
     deleteAccountConfirm: 'Êtes-vous sûr·e de vouloir supprimer votre compte ? Cette action est irréversible.'
     socialConnection:
         list: 'Connexions aux réseaux sociaux'
         connect: 'Connecter'
         refresh: 'Rafraîchir'
         disconnect: 'Déconnecter'
-        disconnectConfirm: 'Êtes-vous sûr·e de vouloir retirer cette connexion ? (Vous pouvez toujours vous connecter en utilisant l’adresse mail %email%)'
+        disconnectConfirm: 'Êtes-vous sûr·e de vouloir retirer cette connexion ? (Vous pouvez toujours vous connecter en utilisant l’adresse mail {$email})'
 
     mfa:
         header: 'Authentification multi-facteur'
         init: >
-            Scannez ce QR code (ou entrez le code ci-dessous) dans votre application d'authentification multi-facteur (par exemple {https://authy.com/=Authy})
+            Scannez ce QR code (ou entrez le code ci-dessous) dans votre application d'authentification multi-facteur (par exemple {#link to=|https://authy.com/|}Authy{/link})
             puis entrez le token généré par l'application.
         recovery:
             header: 'Codes de récupération'
@@ -524,9 +518,9 @@ profile:
     names: 'Noms'
     pronouns: 'Pronoms'
     pronounsInfo: >
-        Vous pouvez entrer un <strong>pronom</strong> (ex. « ael » or « il/lui »)
-        ou un <strong>lien</strong> (ex. « https://pronoms.fr/elle »).
-        Vous pouvez également utiliser {/pronoms#generator=<strong>le générateur</strong>} pour compléter nos phrases avec vos pronoms.
+        Vous pouvez entrer un {#bold}pronom{/bold} (ex. « ael » or « il/lui »)
+        ou un {#bold}lien{/bold} (ex. « https://pronoms.fr/elle »).
+        Vous pouvez également utiliser {#link to=|/pronoms#generator|}{#bold}le générateur{/bold}{/link} pour compléter nos phrases avec vos pronoms.
     pronounsNotFound: 'Format inconnu. Veuillez vérifier les instructions ci-dessus.'
     words: 'Mots'
     birthday: 'Âge'
@@ -551,24 +545,24 @@ profile:
     circles:
         header: 'Mon cercle'
         info: >
-            Dans ce champ vous pouvez rajouter <strong>les personnes proches de vous</strong>, ainsi que les termes
+            Dans ce champ vous pouvez rajouter {#bold}les personnes proches de vous{/bold}, ainsi que les termes
             (non-)genrés que vous utilisez pour leur faire référence (par exemple, "conjoint" vs. "épouse" vs. "mari").
-            Nous ne sommes pas un média social, ceci n'est <strong>pas une liste d'amis/abonnés</strong>, voilà pourquoi
+            Nous ne sommes pas un média social, ceci n'est {#bold}pas une liste d'amis/abonnés{/bold}, voilà pourquoi
             la longueur de cette liste est plutôt limitée. Gardez à l'esprit que les personnes que vous rajoutez ici
-            <strong>peuvent le voir</strong> – et peuvent vous signaler pour harcèlement si vous écrivez des choses
+            {#bold}peuvent le voir{/bold} – et peuvent vous signaler pour harcèlement si vous écrivez des choses
             négatives à propos d'eux. Si une connexion dans votre cercle est mutuelle, elle sera marquée par
-            [s:shield-check].
+            {#icon name=|s:shield-check|/}.
         yourMentions:
             header: 'Vos mentions'
             description: >
                 Voici une liste des personnes qui vous ont mentionné/rajouté dans leur cercle. Si vous les rajoutez à
-                votre cercle en retour, un crochet [s:shield-check] apparaîtra sur vos cartes respectives.
+                votre cercle en retour, un crochet {#icon name=|s:shield-check|/} apparaîtra sur vos cartes respectives.
         removeSelf:
             action: 'Retirez-vous'
     sensitive:
         header: 'Avertissement de contenu'
         info: >
-            Certains contenus peuvent être autorisés par nos {/termes=Conditions d'utilisation},
+            Certains contenus peuvent être autorisés par nos {#link to=|/termes|}Conditions d'utilisation{/link},
             mais ne pas convenir aux
             mineurs, être potentiellement déclencheurs pour les personnes souffrant de traumatismes, etc. Veuillez
             respecter les personnes visitant votre carte et les avertir à l'avance. Des exemples de CW pourraient être
@@ -588,8 +582,8 @@ profile:
         info: >
             Les liens affichés sur les profils des utilisateurs.ices seront précédés d'une icône de bouclier,
             s'ils ont utilisés la vérification en passant par l'authentification tierce,
-            ou par le biais d'un tag <code>rel="me"</code> qui redirige sur la carte.
-            Nos liens contiennent également un tag <code>rel="me"</code> pour que les sites tierces puissent vérifier votre carte également.
+            ou par le biais d'un tag {#code}rel="me"{/code} qui redirige sur la carte.
+            Nos liens contiennent également un tag {#code}rel="me"{/code} pour que les sites tierces puissent vérifier votre carte également.
     column: 'Colonne'
 
     list: 'Vos cartes'
@@ -611,10 +605,10 @@ profile:
         no: 'Non'
 
     banner: >
-        Vous pouvez utiliser ce site pour créer votre carte, {/@example=comme celle ci},
+        Vous pouvez utiliser ce site pour créer votre carte, {#link to=|/@example|}comme celle ci{/link},
         avec vos noms, pronoms, drapeaux, mots préférés, etc…
         Vous pourrez ensuite copier le lien dans votre bio ou dans vos signatures de mail.
-        Créez votre compte {/compte=ici}.
+        Créez votre compte {#link to=|/compte|}ici{/link}.
     example: 'Voir un exemple de carte'
 
     bannerButton: 'Créer une carte'
@@ -629,16 +623,16 @@ profile:
         description: 'Seulement vous voyez cette section'
     language:
         header: 'Langage'
-        description: 'La carte de @%username% est aussi disponible dans ces langages'
+        description: 'La carte de @{$username} est aussi disponible dans ces langages'
     timezone:
         approximate: 'C’est juste un emplacement approximatif'
-        time: 'Il est %time% un %weekday% dans mon fuseau horaire'
+        time: 'Il est {$time} un {$weekday} dans mon fuseau horaire'
         header: 'Fuseau horaire'
         detect: 'Détecter'
         publishArea: 'Publier le continent sur votre carte'
         publishLocation: 'Publier la zone sur votre carte'
         info: >
-            Si vous remplissez ce champ, votre carte dira aux autres <strong>quelle heure il est où vous vivez</strong>.
+            Si vous remplissez ce champ, votre carte dira aux autres {#bold}quelle heure il est où vous vivez{/bold}.
             Facultativement, vous pouvez aussi choisir de publier votre localisation approximative.
         areas:
             Africa: 'Afrique'
@@ -670,16 +664,17 @@ crud:
     all: 'Tout'
     author: 'Ajouté par'
     saved: 'Modifications enregistrées !'
-    loginRequired: '{/compte=Connectez-vous} pour proposer un mot'
-    copy: 'Copier le lien'
-    download: 'Télécharger'
+    loginRequired: '{#link to=|/compte|}Connectez-vous{/link} pour proposer un mot'
+    copyLink: 'Copier le lien'
+    copy: 'Copier'
+    download: 'Télécharger {$name}'
     alt: 'Texte alternatif'
 
 footer:
     license: >
-        Le {https://gitlab.com/PronounsPage/PronounsPage=Code source} et le contenu sont sous licence {/license=OQL}.
+        Le {#link to=|https://gitlab.com/PronounsPage/PronounsPage|}Code source{/link} et le contenu sont sous licence {#link to=|/license|}OQL{/link}.
     using: >
-        Nous utilisons {https://www.gradientmagic.com/=gradientmagic.com} et {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}.
+        Nous utilisons {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} et {#link to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}.
     links: 'Contact, réseaux sociaux'
     legal: 'Légal'
     financial: 'Transparence financière'
@@ -715,11 +710,11 @@ confirm:
 terms:
     header: 'Conditions d''utilisation'
     lastUpdate: 'Dernière mise à jour'
-    consent: 'En vous inscrivant, vous acceptez les {/termes=Conditions d''utilisation}.'
+    consent: 'En vous inscrivant, vous acceptez les {#link to=|/termes|}Conditions d''utilisation{/link}.'
     update:
         header: 'Nous avons mis à jour nos conditions d''utilisation.'
         intro: >
-            Salut! Les changements suivants à nos {https://en.pronouns.page/terms=Conditions D'utilisation} entrera en
+            Salut! Les changements suivants à nos {#link to=|https://en.pronouns.page/terms|}Conditions D'utilisation{/link} entrera en
             vigueur le 4 avril 2023 :
 
 privacy:
@@ -733,7 +728,7 @@ admin:
         email: 'Adresse mail'
         roles: 'Permissions'
         profiles: 'Profils'
-        confirmRole: 'Êtes-vous sûr·e de vouloir changer le rôle de @%username% en « %role% » ?'
+        confirmRole: 'Êtes-vous sûr·e de vouloir changer le rôle de @{$username} en « {$role} » ?'
 
 table:
     empty: 'Vide…'
@@ -783,14 +778,14 @@ ban:
     visible: '(visible par l’utilisateur)'
     terms: 'Règles enfreintes (requises)'
     action: 'Bannir l’utilisateur'
-    confirm: 'Voulez-vous bannir @%username% ?'
+    confirm: 'Voulez-vous bannir @{$username} ?'
     header: 'Vous êtes banni. Votre profil n’apparaîtra plus aux autres utilisateurs.'
     banned: 'Banni'
-    termsIntro: 'Selon nos {/termes=Termes de service}'
+    termsIntro: 'Selon nos {#link to=|/termes|}Termes de service{/link}'
     appeal: >
         La modération est un sujet complexe et délicat. Elle est assurée par des bénévoles qui ne sont pas toujours d'accord entre elleux
-        ou ne sont pas toujours au courant de certains problèmes. Si vous pensez que votre compte n'a pas enfreint nos {/termes=Conditions d'utilisation},
-        veuillez nous contacter à {mailto:moderation@pronouns.page=moderation@pronouns.page} et nous pourrons peut-être nous pencher à nouveau sur la question au sein d'un groupe plus important.
+        ou ne sont pas toujours au courant de certains problèmes. Si vous pensez que votre compte n'a pas enfreint nos {#link to=|/termes|}Conditions d'utilisation{/link},
+        veuillez nous contacter à {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link} et nous pourrons peut-être nous pencher à nouveau sur la question au sein d'un groupe plus important.
     appealEmail: >
         La modération est un sujet complexe et délicat. Elle est assurée par des bénévoles qui ne sont pas toujours d'accord entre elleux
         ou ne sont pas toujours au courant de certains problèmes. Si vous pensez que votre compte n'a pas enfreint nos Conditions d'utilisation,
@@ -799,42 +794,42 @@ ban:
 report:
     action: 'Signaler'
     comment: 'Résumer la raison du signalement de ce profil'
-    confirm: 'Voulez-vous signaler @%username% ?'
+    confirm: 'Voulez-vous signaler @{$username} ?'
     sent: 'Votre signalement à bien été envoyé. Merci de votre aide !'
-    terms: 'Rappel sur ce qui est interdit par nos {/termes=Conditions de Service}'
+    terms: 'Rappel sur ce qui est interdit par nos {#link to=|/termes|}Conditions de Service{/link}'
     hoarding: 'Merci de ne pas signaler un profil s''il n''est pas actif. Notre système supprime les comptes inactifs après un certain délai, pour éviter la surcharge de noms d''utilisateurs. Votre signalement n''accélère pas ce processus.'
 
 flags:
     Abroromantic: 'Abroromantique'
-    Abrosexual: 'Abrosexue{inflection_l}'
+    Abrosexual: 'Abrosexue{#morpheme name=inflection_l/}'
     Achillean: 'Achilléen'
-    Alloromantic_Asexual: 'Alloromantique asexue{inflection_l}'
+    Alloromantic_Asexual: 'Alloromantique asexue{#morpheme name=inflection_l/}'
     Agender: 'Agenre'
-    Ambiamorous: 'Ambiamoureu{inflection_x}'
+    Ambiamorous: 'Ambiamoureu{#morpheme name=inflection_x/}'
     Anarcha-Queer: 'Anarcho-queer'
     Androgyne: 'Androgyne'
-    Androsexual: 'Androsexue{inflection_l}'
+    Androsexual: 'Androsexue{#morpheme name=inflection_l/}'
     Aporagender: 'Aporagenre'
     Archaeopronouns: 'Archéo-pronoms'
     Aroace: 'Aroace'
     Aromantic: 'Aromantique'
-    Aromantic_Allosexual: 'Aromantique allosexue{inflection_l}'
-    Asexual: 'Asexue{inflection_l}'
+    Aromantic_Allosexual: 'Aromantique allosexue{#morpheme name=inflection_l/}'
+    Asexual: 'Asexue{#morpheme name=inflection_l/}'
     Autigender: 'Autigenre'
     Bear: 'Bear'
-    Bicurious: 'Bicurieu{inflection_x}'
+    Bicurious: 'Bicurieu{#morpheme name=inflection_x/}'
     Bigender: 'Bigenre'
     Biromantic: 'Biromantique'
-    Bisexual: 'Bisexue{inflection_l}'
+    Bisexual: 'Bisexue{#morpheme name=inflection_l/}'
     Butch: 'Butch'
     Ceteroromantic: 'Ceteroromantique'
-    Ceterosexual: 'Ceterosexue{inflection_l}'
-    Cis_Ally: 'Alli{inflection_e} cis'
+    Ceterosexual: 'Ceterosexue{#morpheme name=inflection_l/}'
+    Cis_Ally: 'Alli{#morpheme name=inflection_e/} cis'
     Demiboy: 'Demiboy'
     Demigender: 'Demigenre'
     Demigirl: 'Demigirl'
     Demiromantic: 'Demiromantique'
-    Demisexual: 'Demisexue{inflection_l}'
+    Demisexual: 'Demisexue{#morpheme name=inflection_l/}'
     Diamoric: 'Diamorique'
     Enbian: 'Enbian'
     Fa*afafine: 'Fa''afafine'
@@ -846,12 +841,12 @@ flags:
     Genderfluid: 'Genderfluid'
     Genderflux: 'Genderflux'
     Genderqueer: 'Genderqueer'
-    Greyasexual: 'Grisexue{inflection_l}'
+    Greyasexual: 'Grisexue{#morpheme name=inflection_l/}'
     Greyaromantic: 'Grisromantique'
-    Gynesexual: 'Gynosexue{inflection_l}'
+    Gynesexual: 'Gynosexue{#morpheme name=inflection_l/}'
     Heteroflexible: 'Hétéroflexible'
     Heteroromantic: 'Hétéroromantique'
-    Heterosexual: 'Hétérosexue{inflection_l}'
+    Heterosexual: 'Hétérosexue{#morpheme name=inflection_l/}'
     Hijra: 'Hijra'
     Homoflexible: 'Homoflexible'
     Homoromantic: 'Homoromantique'
@@ -860,7 +855,7 @@ flags:
     Leather_Pride: 'Pride cuir'
     Lesbian: 'Lesbienne'
     Lesbiromantic: 'Lesbiromantique'
-    Monoamorous: 'Monoamoureu{inflection_x}'
+    Monoamorous: 'Monoamoureu{#morpheme name=inflection_x/}'
     Monogamous: 'Monogame'
     Maverique: 'Maverique'
     Muxe: 'Muxe'
@@ -868,17 +863,17 @@ flags:
     Neopronouns: 'Néopronoms'
     Neutrois: 'Neutrois'
     Nonbinary: 'Non-binaire'
-    Omnisexual: 'Omnisexue{inflection_l}'
+    Omnisexual: 'Omnisexue{#morpheme name=inflection_l/}'
     Omniromantic: 'Omniromantique'
-    Oriented_Aroace: 'Aroace orient{inflection_e}'
+    Oriented_Aroace: 'Aroace orient{#morpheme name=inflection_e/}'
     Pangender: 'Pangenre'
     Panromantic: 'Panromantique'
-    Pansexual: 'Pansexue{inflection_l}'
-    Polyamorous: 'Polyamoureu{inflection_x}'
+    Pansexual: 'Pansexue{#morpheme name=inflection_l/}'
+    Polyamorous: 'Polyamoureu{#morpheme name=inflection_x/}'
     Polyromantic: 'Panromantique'
-    Polysexual: 'Polysexue{inflection_l}'
+    Polysexual: 'Polysexue{#morpheme name=inflection_l/}'
     Pomoromantic: 'Pomoromantique'
-    Pomosexual: 'Pomosexue{inflection_l}'
+    Pomosexual: 'Pomosexue{#morpheme name=inflection_l/}'
     Progress_Pride: 'Progress Pride'
     Queer: 'Queer'
     Queerian: 'Queerian'
@@ -886,11 +881,11 @@ flags:
     Quoiromantic: 'Queeromantique'
     Sapphic: 'Saphique'
     Sexuality_Questioning: 'En questionnement de sexualité'
-    Straight_Ally: 'Alli{inflection_e} hétéro'
+    Straight_Ally: 'Alli{#morpheme name=inflection_e/} hétéro'
     Toric: 'Toric'
-    Transfeminine: 'Transfémini{inflection_n}'
+    Transfeminine: 'Transfémini{#morpheme name=inflection_n/}'
     Transgender: 'Transgenre'
-    Transmasculine: 'Transmasculi{inflection_n}'
+    Transmasculine: 'Transmasculi{#morpheme name=inflection_n/}'
     Transneutral: 'Transneutre'
     Trigender: 'Trigenre'
     Trixic: 'Trixic'
@@ -900,7 +895,7 @@ flags:
 calendar:
     header: 'Calendrier'
     headerLong: 'Calendrier queer'
-    date: '%date% %year%'
+    date: '{$date} {$year}'
     months:
         1: 'Janvier'
         2: 'Février'
@@ -915,18 +910,18 @@ calendar:
         11: 'Novembre'
         12: 'Décembre'
     dates:
-        1: '%day% janvier'
-        2: '%day% février'
-        3: '%day% mars'
-        4: '%day% avril'
-        5: '%day% mai'
-        6: '%day% juin'
-        7: '%day% juillet'
-        8: '%day% août'
-        9: '%day% septembre'
-        10: '%day% octobre'
-        11: '%day% novembre'
-        12: '%day% décembre'
+        1: '{$day} janvier'
+        2: '{$day} février'
+        3: '{$day} mars'
+        4: '{$day} avril'
+        5: '{$day} mai'
+        6: '{$day} juin'
+        7: '{$day} juillet'
+        8: '{$day} août'
+        9: '{$day} septembre'
+        10: '{$day} octobre'
+        11: '{$day} novembre'
+        12: '{$day} décembre'
     months_abl:
         1: 'janvier'
         2: 'février'
@@ -945,7 +940,7 @@ calendar:
         trans_month: 'Mois de sensibilisation trans'
         zaimki_birthday: 'Anniversaire du site pronouns.page'
         agender_day: 'Journée de la visibilité de l''agenrisme'
-        asexuality_day: '{https://internationalasexualityday.org/fr/=Journée internationale de l’Asexualité}'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/fr/|}Journée internationale de l’Asexualité{/link}'
         bisexuality_day: 'Journée de la bisexualité'
         drag_day: 'Journée drag'
         idahobit: 'Journée internationale contre l''homophobie, la transphobie et la biphobie'
@@ -998,7 +993,7 @@ calendar:
         aro_month: 'Mois de sensibilité au spectre aromantique'
         black_ribbon_day: 'Journée européenne de commémoration des victimes du stalinisme et du nazisme'
         black_queer_week: 'Semaine historique des queer noirs'
-        mena_lesbian_day: '{https://www.ankhfrance.org/sarahhegazy=Journée de la fierté des femmes lesbiennes et queer d’Asie de l’Ouest et d’Afrique du Nord}'
+        mena_lesbian_day: '{#link to=|https://www.ankhfrance.org/sarahhegazy|}Journée de la fierté des femmes lesbiennes et queer d’Asie de l’Ouest et d’Afrique du Nord{/link}'
         hate_crime_awareness_week: 'Semaine de sensibilité aux crimes haineux'
         deaf_awareness_week: 'Semaine de sensibilité dédiée à la communauté LGBTQ sourde'
         suicide_prevention_day: 'Journée mondiale de la prévention du suicide'
@@ -1036,8 +1031,8 @@ calendar:
         trans_flag_day: 'Jour du drapeau trans'
         alan_turing_day: 'Journée Alan Turing'
         nonbinary_kids_day: 'Journée des enfants non-binaires'
-        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Week}'
-        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Day}'
+        masc_lesbian_week: '{#link to=|https://twitter.com/MascLesWeek|}Masculine Lesbian Visibility and Awareness Week{/link}'
+        masc_lesbian_day: '{#link to=|https://twitter.com/MascLesWeek|}Masculine Lesbian Visibility and Awareness Day{/link}'
     banner: 'Nous célébrons '
     celebrating_custom: 'est célébrée'
     celebrating_day: 'est fêté le'

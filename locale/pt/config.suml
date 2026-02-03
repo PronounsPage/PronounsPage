@@ -25,6 +25,43 @@ pronouns:
         - 'possessive'
         - 'demonstrative_ss'
         - 'demonstrative_st'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Artigo definido'
+                -
+                    name: 'Artigo indefinido'
+                -
+                    name: 'Pronome pessoal'
+                -
+                    name: 'Flexão'
+            sections:
+                -
+                    header:
+                        name: 'Singular'
+                    variants:
+                        -
+                            cells:
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                - 'pronoun'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            cells:
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                - 'plural_pronoun'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
     route: 'pronomes'
     any: 'qualquer'
     plurals: false
@@ -44,15 +81,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        PT:
-            language: 'pt-PT'
-            voice: 'Cristiano'
-            engine: 'standard'
-        BR:
-            language: 'pt-BR'
-            voice: 'Vitoria'
-            engine: 'standard'
+    voices: ['pt', 'br']
 
 sources:
     enabled: true
@@ -67,7 +96,6 @@ nouns:
     plurals: false
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false

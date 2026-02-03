@@ -1,0 +1,224 @@
+<script setup lang="ts">
+import { useFetch } from 'nuxt/app';
+
+import { getContactLinks, getSocialLinks } from '#shared/contact.ts';
+import { sessionCookieSetting } from '#shared/cookieSettings.ts';
+import { groupBy, PermissionAreas } from '#shared/helpers.ts';
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import { useMainStore } from '~/store/index.ts';
+
+const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+const store = useMainStore();
+
+const links = groupBy(
+    [...getContactLinks(config, translator), ...getSocialLinks(config)],
+    (l) => l.group,
+);
+
+const versionFrontend = import.meta.env.VERSION;
+const versionBackend = useFetch('/api/version', { server: false, lazy: true });
+
+const dialogue = useDialogue();
+const translationMode = async () => {
+    if (!store.user) {
+        await dialogue.alert(translator.translate('translationMode.logIn'));
+        return;
+    }
+    await dialogue.alert(translator.translate('translationMode.welcome'));
+    store.showTranslationMode();
+    translationModeVisibleCookie.value = 'true';
+};
+</script>
+
+<template>
+    <footer v-if="config.header" class="bg-light border-top shadow mt-5">
+        <div class="container-wide py-5">
+            <AdPlaceholder phkey="footer" class="mb-3" />
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 small">
+                    <p class="h6 mb-2">
+                        <T>contact.authors</T><T>quotation.colon</T>
+                    </p>
+                    <Authors />
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 small">
+                    <p class="h6 mb-2">
+                        <T>footer.links</T><T>quotation.colon</T>
+                    </p>
+                    <ul class="list-unstyled mb-4">
+                        <template v-for="(groupLinks, group) in links" :key="group">
+                            <li v-if="$t(`contact.groups.${group}`)">
+                                <strong><T>contact.groups.{{ group }}</T><T>quotation.colon</T></strong>
+                            </li>
+                            <li v-for="link in groupLinks" :key="link.url" class="mb-2">
+                                <a :href="link.url" target="_blank" rel="me">
+                                    <Icon :v="link.icon" :set="link.iconSet || 'l'" />
+                                    <span v-for="lang in link.lang || []" :key="lang" class="badge bg-light text-dark border">
+                                        {{ lang }}
+                                    </span>
+                                    {{ link.headline }}
+                                </a>
+                            </li>
+                        </template>
+                    </ul>
+
+                    <p class="h6 mb-2">
+                        <T>contact.contribute.header</T><T>quotation.colon</T>
+                    </p>
+                    <ul class="list-unstyled mb-4">
+                        <li v-if="!config.disableTranslationProposals" class="mb-2">
+                            <a href="#" @click.prevent="translationMode">
+                                <Icon v="language" />
+                                <T>translationMode.action</T>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="https://en.pronouns.page/new-version">
+                                <Icon v="globe-africa" />
+                                <T>localise.short</T>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="https://gitlab.com/PronounsPage/PronounsPage/-/boards">
+                                <Icon v="code-merge" />
+                                <T>contact.contribute.technical.footer</T>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <nuxt-link to="/design">
+                                <Icon v="palette" />
+                                <T>contact.contribute.design.header</T>
+                            </nuxt-link>
+                        </li>
+                        <li v-if="config.ads && config.ads.enabled && $isGranted(PermissionAreas.Superuser)" class="mb-2">
+                            <a href="#" @click.prevent="store.toggleAdPlaceholdersVisible()">
+                                <Icon v="ad" />
+                                [admins]
+                                Toggle ad placeholder visibility
+                            </a>
+                        </li>
+                        <li v-if="config.ads && config.ads.enabled && $isGranted(PermissionAreas.Null)" class="mb-2">
+                            <AdsProviderSwitch />
+                        </li>
+                    </ul>
+
+                    <!--
+                <p class="h6 mb-2">
+                    <T>support.header</T><T>quotation.colon</T>
+                </p>
+                <ul class="list-unstyled mb-4">
+                    <li v-for="link in supportLinks" :key="link.url" class="mb-2">
+                        <a :href="link.url" target="_blank" rel="me">
+                            <Icon :v="link.icon" :set="link.iconSet || 'l'"/>
+                            <span v-for="lang in link.lang || []" class="badge bg-light text-dark border">{{lang}}</span>
+                            {{link.headline}}
+                        </a>
+                    </li>
+                </ul>
+                -->
+
+                    <div class="mt-2 mb-4 text-center">
+                        <ModeSwitch />
+                    </div>
+
+                    <p class="small text-muted text-center">
+                        <T>footer.version</T>
+                        <VersionCommitLink :hash="versionFrontend" />
+                        /
+                        <Spinner v-if="versionBackend.status.value !== 'success'" />
+                        <VersionCommitLink v-else :hash="versionBackend.data.value" />
+                    </p>
+
+                <!--
+                <p class="h6 mb-2">
+                    <T>share</T><T>quotation.colon</T>
+                </p>
+                <div class="my-2">
+                    <Share/>
+                </div>
+                -->
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 small">
+                    <p class="h6 mb-2">
+                        <T>footer.legal</T><T>quotation.colon</T>
+                    </p>
+                    <p v-if="$te('footer.ageLimit')">
+                        <Icon v="exclamation-triangle" />
+                        <T>footer.ageLimit</T>
+                    </p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2">
+                            <nuxt-link :to="{ name: 'terms' }">
+                                <Icon v="gavel" />
+                                <T>terms.header</T>
+                            </nuxt-link>
+                        </li>
+                        <li class="mb-2">
+                            <nuxt-link :to="{ name: 'privacy' }">
+                                <Icon v="user-secret" />
+                                <T>privacy.header</T>
+                            </nuxt-link>
+                        </li>
+                        <li class="mb-2">
+                            <Icon v="gavel" />
+                            <T>footer.license</T>
+                        </li>
+                        <li class="mb-2">
+                            <Icon v="tools" />
+                            <T>footer.using</T>
+                        </li>
+                    </ul>
+
+                    <p class="h6 mb-2">
+                        <T>footer.technical</T><T>quotation.colon</T>
+                    </p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2">
+                            <nuxt-link v-if="config.api?.enabled" to="/api">
+                                <Icon v="laptop-code" />
+                                <T>api.header</T>
+                            </nuxt-link>
+                            <LocaleLink v-else locale="en" link="/api">
+                                <Icon v="laptop-code" />
+                                <T>api.header</T>
+                            </LocaleLink>
+                        </li>
+                        <li class="mb-2">
+                            <a href="https://gitlab.com/PronounsPage/PronounsPage" target="_blank" rel="noopener">
+                                <Icon v="gitlab" set="b" />
+                                <T>footer.source</T>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="https://avris.it" target="_blank" rel="noopener">
+                                <Icon v="avris.svg" />
+                                avris.it
+                            </a>
+                        </li>
+                    </ul>
+
+                    <p class="h6 mb-2">
+                        <T>footer.sibling</T><T>quotation.colon</T>
+                    </p>
+                    <Siblings />
+
+                    <Stats />
+                </div>
+            </div>
+            <EasterEgg />
+            <SupportBanners class="my-3" />
+            <!-- <SafariWarning /> -->
+        </div>
+    </footer>
+    <div v-else>
+        <template v-for="groupLinks in links" :key="groupLinks[0]?.url">
+            <a v-for="link in groupLinks" :key="link.url" :href="link.url" target="_blank" rel="me">&nbsp;</a>
+        </template>
+    </div>
+</template>

@@ -1,9 +1,9 @@
 import SQL from 'sql-template-strings';
 
-import { fallbackAvatar, gravatar, now } from '../src/helpers.ts';
-
 import type { Database } from './db.ts';
 import type { UserRow } from './express/user.ts';
+
+import { fallbackAvatar, gravatar, now } from '#shared/helpers.ts';
 
 const fromPayload = (payloadJson: string): string => {
     const payload = JSON.parse(payloadJson);
@@ -14,7 +14,11 @@ export default async (
     db: Database,
     user: Pick<UserRow, 'id' | 'username' | 'email' | 'avatarSource'> & { payload?: string },
 ): Promise<string> => {
-    if (user.avatarSource && process.env.NUXT_PUBLIC_CLOUDFRONT && user.avatarSource.startsWith(process.env.NUXT_PUBLIC_CLOUDFRONT!)) {
+    if (
+        user.avatarSource &&
+        process.env.NUXT_PUBLIC_CLOUDFRONT &&
+        user.avatarSource.startsWith(process.env.NUXT_PUBLIC_CLOUDFRONT!)
+    ) {
         return user.avatarSource;
     } else if (user.avatarSource === 'gravatar') {
         return await gravatar(user);

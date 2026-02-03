@@ -29,11 +29,6 @@ pronouns:
 pronunciation:
     enabled: false
     ipa: true
-    voices:
-        TOK:
-            language: 'es-US'
-            voice: 'Lupe'
-            engine: 'standard'
 
 sources:
     enabled: false
@@ -45,7 +40,6 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -65,10 +59,8 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: false
-    route: 'english'
 
 faq:
     enabled: true

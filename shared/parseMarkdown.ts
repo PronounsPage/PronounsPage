@@ -1,0 +1,80 @@
+import type { Translator } from '#shared/translations/translator.ts';
+
+const replaceQuoteEntity = (string: string): string => string.replace(/&quot;/g, '"');
+
+const generateGallery = (_: string, itemsString: string) => {
+    const items: Record<string, string> = JSON.parse(`{${replaceQuoteEntity(itemsString).replace(/,\s*$/, '')}}`);
+
+    const label = (alt: string): string => {
+        if (!alt.startsWith('! ')) {
+            return '';
+        }
+
+        return `<p class="small mt-2">${alt.substring(2)}</p>`;
+    };
+
+    const cells = Object.entries(items).map(([src, alt]) => `
+        <div class="col-6 col-lg-4 columnist-column mb-3">
+            <a href="${src}" target="_blank" rel="noopener">
+                <img src="${src}" alt="${alt.startsWith('! ') ? alt.substring(2) : alt}">
+            </a>
+            ${label(alt)}
+        </div>
+    `);
+
+    return `<div class="row columnist-wall--disabled">${cells.join('')}</div>`;
+};
+
+export interface MarkdownInfo {
+    title: string | null;
+    img: string | null;
+    intro: string | null;
+    content: string | null;
+}
+
+export default async function parseMarkdown(markdown: string, _translator: Translator): Promise<MarkdownInfo> {
+    const content = `<div>${
+        markdown
+            .replace(/align="([^"]+)"/g, 'style="text-align:$1"')
+            .replace(/<a (href="http[^>]+)>/g, (_match, attributes) => {
+                return `<a ${attributes.includes('target=') ? '' : 'target="_blank" '}${attributes.includes('rel=') ? '' : 'rel="noopener" '}${attributes}>`;
+            })
+            .replace(/<p><img (.*?)><\/p>/g, (_, attrs) => {
+                let classNames = 'border';
+                const m = attrs.match(/alt="\{(.*)\}/);
+                if (m) {
+                    classNames = m[1];
+                    attrs = attrs.replace(/alt="{(.*)}/, 'alt="');
+                }
+                return `<div class="mb-3 text-center"><img ${attrs} class="${classNames}" loading="lazy"></div>`;
+            })
+            .replace(/<p>{embed=\/\/(.+?)=(.+?)}<\/p>/g, '<div style="position: relative;height: 0;padding-bottom: 56.25%;"><iframe src="https://$1" title="$2" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups" style="position: absolute;top: 0; left: 0;width: 100%;height: 100%;border:0;"></iframe></div>')
+            .replace(/<p>{graph=([^}]+)}<\/p>/g, '<iframe class="graph" src="$1.html" loading="lazy"></iframe>')
+            .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
+            .replace(/ id=""/g, '')
+            .replace(/<p>{wide_table}<\/p>/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
+            .replace(/<p>{\/wide_table}<\/p>/g, '</div>')
+            .replace(/<p>{gallery={(.*?)}}<\/p>/gms, generateGallery)
+            .replace(/(?<![\w!])!!([^<>]*?)!!(?![\w!])/g, (_: string, spoilerString: string): string => {
+                return `<span class="spoiler">${spoilerString}</span>`;
+            })
+    }</div>`;
+
+    const titleMatch = content.match('<h1[^>]*>(.+?)</h1>');
+    const title = titleMatch ? replaceQuoteEntity(titleMatch[1]) : null;
+    const imgMatch = content.match('<img src="([^"]+)"[^>]*>');
+    const img = imgMatch ? imgMatch[1] : null;
+    let intro: string[] = [];
+
+    for (const introMatch of content.matchAll(/<p[^>]*>(.+?)<\/p>/gms)) {
+        const p = introMatch[1].replace(/(<([^>]+)>)/ig, '').replace(/\s+/g, ' ');
+        intro = [...intro, ...p.split(' ')];
+    }
+
+    return {
+        title,
+        img,
+        intro: intro.length ? intro.slice(0, 24).join(' ') : null,
+        content,
+    };
+}

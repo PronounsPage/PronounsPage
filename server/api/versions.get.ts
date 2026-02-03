@@ -1,6 +1,6 @@
-import { getLocale } from '~/server/data.ts';
-import buildLocaleList from '~/src/buildLocaleList.ts';
+import buildLocaleList from '#shared/buildLocaleList.ts';
+import { getLocale } from '~~/server/data.ts';
 
 export default defineEventHandler((event) => {
-    return buildLocaleList(getLocale(event));
+    return Object.fromEntries(buildLocaleList(getLocale(event)).map((locale) => [locale.code, locale]));
 });

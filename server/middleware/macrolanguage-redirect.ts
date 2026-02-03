@@ -1,10 +1,8 @@
 import { sendRedirect } from 'h3';
 
-import type { LazyDatabase } from '..';
-
-import locales from '~/locale/locales.ts';
-import type { LocaleDescription } from '~/locale/locales.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
+import locales from '~~/locale/locales.ts';
+import type { LocaleDescription } from '~~/locale/locales.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 
 /**
  * When the current locale represents a macrolanguage, redirects the user to the
@@ -32,15 +30,17 @@ export default defineEventHandler(async (event) => {
     // Map individual languages to their locales
     const individualLanguages = config.macrolanguage?.languages || [];
     const subLocales = new Map<string, LocaleDescription>(
+        // @ts-expect-error I don't have a clue why this is bugging out
         individualLanguages
             .map((subLanguage) => {
                 const foundLocale = locales.find(
                     (locale) => locale.code === subLanguage.code,
-                );
+                )!;
                 return foundLocale ? [subLanguage.code, foundLocale] : null;
             })
             .filter(
-                (locale): locale is [string, LocaleDescription] => locale !== null,
+                // @ts-expect-error TypeScript is confused about the type here
+                (locale): locale is [string, LocaleDescription][] => locale !== null,
             ),
     );
 
@@ -65,7 +65,7 @@ export default defineEventHandler(async (event) => {
     // If the requested route is for a user profile, get which individual
     // languages the user has a profile for
     if (path.startsWith('/@') && event.context.db) {
-        const db = event.context.db as LazyDatabase;
+        const db = useDatabase(event);
         const username = /^\/@([^/?#]+)/.exec(path)?.[1];
 
         if (!username) {

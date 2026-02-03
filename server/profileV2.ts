@@ -1,4 +1,4 @@
-import type { Profile, ProfileV1, ValueOpinion, NameOpinion, CustomFlag } from '../src/profile.ts';
+import type { Profile, ProfileV1, ValueOpinion, NameOpinion, CustomFlag } from '#shared/profile.ts';
 
 const opinions: Record<string, number> = {
     yes: 1,
@@ -9,7 +9,7 @@ const opinions: Record<string, number> = {
 };
 
 const upgradeOpinionsListToV2 = (opinionsListV1: Record<string, number> | undefined): ValueOpinion[] | undefined => {
-    if (opinionsListV1 == null) {
+    if (!opinionsListV1) {
         return undefined;
     }
     return Object.entries(opinionsListV1).map(([value, opinion]) => {
@@ -18,7 +18,7 @@ const upgradeOpinionsListToV2 = (opinionsListV1: Record<string, number> | undefi
 };
 
 const downgradeOpinionsListToV1 = (opinionsListV2: ValueOpinion[] | undefined): Record<string, number> | undefined => {
-    if (opinionsListV2 == null) {
+    if (!opinionsListV2) {
         return undefined;
     }
     const opinionsListV1: Record<string, number> = {};
@@ -29,7 +29,7 @@ const downgradeOpinionsListToV1 = (opinionsListV2: ValueOpinion[] | undefined): 
 };
 
 const upgradeCustomFlagsListToV2 = (customFlagListV1: Record<string, string> | undefined): CustomFlag[] | undefined => {
-    if (customFlagListV1 == null) {
+    if (!customFlagListV1) {
         return undefined;
     }
     return Object.entries(customFlagListV1).map(([value, name]) => {
@@ -38,7 +38,7 @@ const upgradeCustomFlagsListToV2 = (customFlagListV1: Record<string, string> | u
 };
 
 const downgradeCustomFlagsToV1 = (customFlagListV2: CustomFlag[] | undefined) => {
-    if (customFlagListV2 == null) {
+    if (!customFlagListV2) {
         return undefined;
     }
     const customFlagListV1: Record<string, string> = {};

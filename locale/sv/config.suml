@@ -12,6 +12,23 @@ pronouns:
         - 'pronoun_nominative'
         - 'pronoun_object'
         - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subjekt'
+                -
+                    name: 'Objekt'
+                -
+                    name: 'Possessiv'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_nominative'
+                                - 'pronoun_object'
+                                - 'possessive'
     route: 'pronomen'
     any: 'alla'
     plurals: false
@@ -33,11 +50,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        SE:
-            language: 'sv-SE'
-            voice: 'Astrid'
-            engine: 'standard'
+    voices: ['se']
 
 sources:
     enabled: true
@@ -53,7 +66,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -107,7 +119,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: true
     route: 'english'
@@ -117,7 +128,7 @@ english:
             description:
                 - >
                     Because of the limitations of <language> grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
+                    many nonbinary people decide to simply use “he” ({#link to=|/on|}„on”{/link}) or “she” ({#link to=|/ona|}„ona”{/link})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
             table: { on: 'Masculine', ona: 'Feminine' }

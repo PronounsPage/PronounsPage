@@ -7,12 +7,12 @@ import Pageres from 'pageres';
 
 import type { Config } from '../locale/config.ts';
 
-import dbConnection from './db.ts';
+import { MainDatabase } from './db.ts';
 
-import localeDescriptions from '~/locale/locales.ts';
-import { loadConfig } from '~/server/data.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import { getLocaleUrls } from '~/src/domain.ts';
+import { buildCalendar } from '#shared/calendar/calendar.ts';
+import { getLocaleUrls } from '#shared/domain.ts';
+import localeDescriptions from '~~/locale/locales.ts';
+import { loadConfig } from '~~/server/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -22,9 +22,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
     const pr = new Pageres({
         delay: 3,
         scale: 2,
-        launchOptions: {
-            headless: 'new',
-        },
+        timeout: 30,
     });
     pr.source(url, ['1500x300']);
     for (const buffer of await pr.run()) {
@@ -38,13 +36,13 @@ const dumpNameDays = async (config: Config): Promise<void> => {
     if (!config.names || !config.names.enabled || !config.names.namedays) {
         return;
     }
-    const db = await dbConnection();
-    const names = await db.all(`
+    const db = new MainDatabase();
+    const names = await db.all<{ name: string; namedays: string }>(`
         SELECT n.name, n.namedays
         FROM names n
         WHERE n.namedays IS NOT NULL
-          AND approved = 1
-          AND deleted = 0
+            AND approved = 1
+            AND deleted = 0
     `);
     const output: Record<string, string[]> = {};
     for (const { name, namedays } of names) {

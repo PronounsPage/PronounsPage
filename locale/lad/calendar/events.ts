@@ -1,4 +1,4 @@
-import { Event, day, month, EventLevel } from '~/src/calendar/helpers.ts';
+import { Event, day, month, EventLevel } from '#shared/calendar/helpers.ts';
 
 export default [
     // --- months ---
@@ -6,11 +6,11 @@ export default [
     new Event('Mez de la Diversidad (Uruguay)', 'LGBTQ', 9, month, EventLevel.Month),
 
     // --- static date ---
-    new Event('Dia de la Vizibilidad {/terminolojia#lesbian=Lezbiana} (Chile)', 'Lesbian', 7, day(9), EventLevel.Day, ['lesbian']),
-    new Event('Dia de la Vizibilidad {/terminolojia#lesbian=Lezbiana} (Arjentina)', 'Lesbian', 3, day(7), EventLevel.Day, ['lesbian']),
-    new Event('Dia de la Vizibilidad {/terminolojia#lesbian=Lezbiana} (Paraguay)', 'Lesbian', 9, day(16), EventLevel.Day, ['lesbian']),
+    new Event('Dia de la Vizibilidad {#link to=|/terminolojia#lesbian|}Lezbiana{/link} (Chile)', 'Lesbian', 7, day(9), EventLevel.Day, ['lesbian']),
+    new Event('Dia de la Vizibilidad {#link to=|/terminolojia#lesbian|}Lezbiana{/link} (Arjentina)', 'Lesbian', 3, day(7), EventLevel.Day, ['lesbian']),
+    new Event('Dia de la Vizibilidad {#link to=|/terminolojia#lesbian|}Lezbiana{/link} (Paraguay)', 'Lesbian', 9, day(16), EventLevel.Day, ['lesbian']),
     new Event('Dia del Aktivizmo por la Diversidad Seksuala (Arjentina)', 'LGBTQ', 8, day(20), EventLevel.Day),
-    new Event('Dia de las Rebelyas {/terminolojia#lesbian=Lezbianas}', 'Lesbian', 10, day(13), EventLevel.Day, ['lesbian']),
+    new Event('Dia de las Rebelyas {#link to=|/terminolojia#lesbian|}Lezbianas{/link}', 'Lesbian', 10, day(13), EventLevel.Day, ['lesbian']),
     new Event('Dia de la Promosion de los Diritos de las Personas Trans (Arjentina)', 'Transgender', 3, day(18), EventLevel.Day, ['transgender']),
     new Event('Dia de la Libertad para Kazarse (Estatos Unitos)', '_hrc', 2, day(12), EventLevel.Day),
     new Event('Dia  Nacional de la Proba del HIV (Espanya)', '_red-ribbon', 10, day(20), EventLevel.Day, ['aids']),

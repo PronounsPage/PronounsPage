@@ -1,10 +1,15 @@
 import './setup.ts';
 
-import { S3 } from '@aws-sdk/client-s3';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
-import { awsConfig, awsParams } from './aws.ts';
-import dbConnection from './db.ts';
+import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
+import { MainDatabase } from './db.ts';
+
+import type { Profile } from '#shared/profile.ts';
+import type { ProfileRow } from '~~/server/express/profile.ts';
+import type { UserRow } from '~~/server/express/user.ts';
+import type { SourceRow } from '~~/server/sources.ts';
+import type { TermRow } from '~~/server/terms.ts';
 
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
 
@@ -36,19 +41,19 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
 
 async function cleanup(): Promise<void> {
     console.log('--- Fetching ids expected to stay ---');
-    const db = await dbConnection();
+    const db = new MainDatabase();
 
     const avatars: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<UserRow, 'avatarSource'>>(`
         SELECT avatarSource
         FROM users
         WHERE avatarSource LIKE 'https://%/images/%'
     `)) {
-        avatars[row.avatarSource.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')[1]] = true;
+        avatars[row.avatarSource!.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')![1]] = true;
     }
 
     const flags: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<ProfileRow, 'customFlags'>>(`
         SELECT customFlags
         FROM profiles
         WHERE customFlags != '[]'
@@ -59,18 +64,18 @@ async function cleanup(): Promise<void> {
     }
 
     const sources: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<SourceRow, 'images'>>(`
         SELECT images
         FROM sources
         WHERE images is not null AND images != '' AND deleted = 0
     `)) {
-        for (const key of row.images.split(',')) {
+        for (const key of row.images!.split(',')) {
             sources[key] = true;
         }
     }
 
     const terms: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<TermRow, 'images'>>(`
         SELECT images
         FROM terms
         WHERE images is not null AND images != ''
@@ -81,19 +86,23 @@ async function cleanup(): Promise<void> {
     }
 
     const cards: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<Profile, 'card'>>(`
         SELECT card
         FROM profiles
         WHERE card is not null AND card != ''
     `)) {
-        cards[row.card.match('https://pronouns-page.s3.eu-west-1.amazonaws.com/card/[^/]+/.+-([^-]+)\.png')[1]] = true;
+        cards[row.card!.match(
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
+        )![1]] = true;
     }
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<Profile, 'cardDark'>>(`
         SELECT cardDark
         FROM profiles
         WHERE cardDark is not null AND cardDark != ''
     `)) {
-        const m = row.cardDark.match('https://pronouns-page.s3.eu-west-1.amazonaws.com/card/[^/]+/.+-([^-]+)-dark\.png');
+        const m = row.cardDark!.match(
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
+        );
         if (!m) {
             console.error(row.cardDark);
             continue;
@@ -108,7 +117,6 @@ async function cleanup(): Promise<void> {
     validateIds('Cards', cards, 50_000);
 
     console.log('--- Cleaning up S3: Images ---');
-    const s3 = new S3(awsConfig);
     let overall = 0;
     let fresh = 0;
     let removed = 0;
@@ -124,7 +132,7 @@ async function cleanup(): Promise<void> {
             Prefix: 'images/',
             MaxKeys: chunkSize,
             ContinuationToken: continuationToken,
-            ...awsParams,
+            ...s3BucketParams,
         });
         if (!objects.Contents) {
             break;
@@ -177,7 +185,7 @@ async function cleanup(): Promise<void> {
                 Delete: {
                     Objects: toRemove,
                 },
-                ...awsParams,
+                ...s3BucketParams,
             });
         }
 
@@ -195,7 +203,7 @@ async function cleanup(): Promise<void> {
             Prefix: 'card/',
             MaxKeys: chunkSize,
             ContinuationToken: continuationToken,
-            ...awsParams,
+            ...s3BucketParams,
         });
         if (!objects.Contents) {
             break;
@@ -213,8 +221,8 @@ async function cleanup(): Promise<void> {
             }
 
             const id = object.Key!.endsWith('-dark.png')
-                ? object.Key!.match('card/[^/]+/.+-([^-]+)-dark\.png')![1]
-                : object.Key!.match('card/[^/]+/.+-([^-]+)\.png')![1];
+                ? object.Key!.match(/card\/[^/]+\/.+-([^-]+)-dark\.png/)![1]
+                : object.Key!.match(/card\/[^/]+\/.+-([^-]+)\.png/)![1];
 
             if (!cards[id]) {
                 console.log(`REMOVING: ${object.Key}`);
@@ -231,7 +239,7 @@ async function cleanup(): Promise<void> {
                 Delete: {
                     Objects: toRemove,
                 },
-                ...awsParams,
+                ...s3BucketParams,
             });
         }
 

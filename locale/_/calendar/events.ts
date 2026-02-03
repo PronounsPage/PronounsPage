@@ -1,4 +1,4 @@
-import { Event, Day, day, week, month, EventLevel, weekStarting, dayYear } from '~/src/calendar/helpers.ts';
+import { Event, Day, day, week, month, EventLevel, weekStarting, dayYear } from '#shared/calendar/helpers.ts';
 
 export default [
     // --- months ---
@@ -303,7 +303,7 @@ export default [
             if (d.dayOfWeek === 6) {
                 saturdays++;
             }
-            if (saturdays === 2 || saturdays === 3 && d.dayOfWeek === 6) {
+            if ((saturdays === 2 || saturdays === 3) && d.dayOfWeek === 6) {
                 yield d;
             }
         }

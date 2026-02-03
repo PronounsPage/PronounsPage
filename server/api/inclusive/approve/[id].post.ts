@@ -1,22 +1,18 @@
-import { auditLog } from '~/server/audit.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { approveInclusiveEntry } from '~/server/inclusive.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import { auditLog } from '~~/server/audit.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { approveInclusiveEntry } from '~~/server/inclusive.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'inclusive');
+    checkIsConfigEnabled(await loadConfig(locale), 'inclusive');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('inclusive')) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Inclusive);
 
     const id = getRouterParam(event, 'id')!;
-    const db = useDatabase();
+    const db = useDatabase(event);
     await approveInclusiveEntry(db, id, locale);
 
-    await auditLog({ user }, 'inclusive/approved', { id });
+    await auditLog(event.context.auditDb, { user }, 'inclusive/approved', { id });
 });

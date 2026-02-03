@@ -1,12 +1,12 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
-import type { Config } from '~/locale/config.ts';
-import type { LocaleDescription } from '~/locale/locales.ts';
-import type { Database } from '~/server/db.ts';
-import type { LocaleStatsData, OverallStatsData } from '~/src/stats.ts';
-
-export type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches' | 'fullName'> & { config: Config };
+import { isGrantedForUser } from '#shared/helpers.ts';
+import type { PermissionAreas } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
+import type { LocaleStatsData, OverallStatsData } from '~~/server/buildStats.ts';
+import type { Database } from '~~/server/db.ts';
 
 export interface StatRow {
     id: string;
@@ -31,7 +31,9 @@ export const fetchStats = async (db: Database): Promise<Stats | null> => {
     let overall: ({ users: number } & OverallStatsData) | null = null;
     const locales: Record<string, { users: number } & LocaleStatsData> = {};
 
-    for (const statsRow of await db.all<Pick<StatRow, 'locale' | 'users' | 'data'>>(SQL`SELECT locale, users, data FROM stats WHERE id = ${maxId}`)) {
+    for (const statsRow of await db.all<Pick<StatRow, 'locale' | 'users' | 'data'>>(SQL`
+        SELECT locale, users, data FROM stats WHERE id = ${maxId}
+    `)) {
         const stats = {
             users: statsRow.users,
             ...JSON.parse(statsRow.data),
@@ -48,4 +50,10 @@ export const fetchStats = async (db: Database): Promise<Stats | null> => {
         overall: overall!,
         locales,
     };
+};
+
+type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications'>;
+export const findAdmins = async (db: Database, locale: LocaleCode, area: PermissionAreas): Promise<AdminUser[]> => {
+    const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE (roles != \'\' AND roles != \'*-external\')');
+    return admins.filter((admin) => isGrantedForUser(admin, locale, area));
 };

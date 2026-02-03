@@ -11,13 +11,37 @@ pronouns:
     enabled: true
     morphemes:
         - 'pronoun_nominative'
-        - 'pronoun_accusative'
         - 'pronoun_genitive'
+        - 'pronoun_accusative'
         - 'pronoun_dative'
-        - 'adjective_ur'
-        - 'adjective_ao'
-        - 'adjective_ur_t'
-        - 'adjective_ur_urt'
+        - 'adjective_ur__'
+        - 'adjective_ur__t'
+        - 'adjective_ur_ur_urt'
+        - 'adjective_a_oe_a'
+        - 'adjective_d_t'
+        - 'adjective_ir_ar_'
+        - 'adjective_a_a_oe'
+        - 'adjective_ir_ar_ur'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Hvørfall'
+                -
+                    name: 'Hvønnfall'
+                -
+                    name: 'Hvørjumfall'
+                -
+                    name: 'Hvørsfall'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_nominative'
+                                - 'pronoun_accusative'
+                                - 'pronoun_dative'
+                                - 'pronoun_genitive'
     route: 'fornøvn'
     any: 'øll'
     plurals: true
@@ -27,25 +51,30 @@ pronouns:
         startPronoun: 'hann'
         slashes: true
     multiple:
-        name: 'Interchangeable forms'
+        name: 'Formar ið kunnu skiftast um'
         description: >
             Fleiri ikki-biner fólk brúka meira enn ein form
-            og hava tað fínt við at vera umrødd við øllum teimum formunum.
+            og hava tað fínt við at vera umrødd við øllum tveimum formunum.
             Summi dáma væl, tá onnur skifta millum teir formarnar, tá tosað verður um tey.
         examples: ['hann&hon', 'hann&tey', 'hon&tey']
     null:
-        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys', 'nullnavn']
-        examples: [':Andrea', ':S']
+        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys']
+        morphemes:
+            pronoun_nominative: '#'
+        #     pronoun_genitive: '#''sa'
+        #     pronoun_accusative: '#'
+        #     pronoun_dative: '#'
+        examples: [':Mikkjal', ':Sigga']
         ideas:
             -
                 header: 'Brúka nøvn ella forbókstavir ístaðin fyri fornøvn'
                 normative: true
                 examples:
-                    - ['Eg tosaði við hann í gjár.', 'Eg tosaði við I talked to {/:Sofía=Sofíu} í gjár']
-                    - ['Hon er øgiliga vøkur', '{/:Sissal=Sissal} er øgiliga vøkur']
+                    - ['Eg tosaði við henni í gjár.', 'Eg tosaði við Sofíu í gjár']
+                    - ['Hann er øgiliga vakur', 'Sissal er øgiliga vakur']
                     -
                         - 'Hennara roynd byrjar skjótt'
-                        - 'Royndin hjá {/:J=J} byrjar skjótt'
+                        - 'Royndin hjá J byrjar skjótt'
             -
                 header: 'Tolsøgn'
                 normative: true
@@ -61,7 +90,7 @@ pronouns:
                     - ['Lávus gjørdi alt einsamallur', 'Lávus gjørdi alt uttan nakrað hjálp']
                     - ['Gunnbjørn tosar meðan hann svevur', 'Gunnbjørn tosar í svøvni']
             -
-                header: 'Útskift fornøvn við lýsandi navnorðum ella orðafellum'
+                header: 'Skift fornøvn út við lýsandi navnorðum ella orðafellum'
                 normative: true
                 examples:
                     - ['Hon lendi flogfarið í øllum góðum', 'Flogskiparin lendi flogfari í øllum góðum']
@@ -72,37 +101,35 @@ pronouns:
                 normative: true
                 examples:
                     - ['Keypti tú Teu hennara gávu?', 'Keypti tú eina gávu til Teu?']
-                    - ['Ja, eg kepti gávuna til hana. Eg gevi henni gávuna í morgin.', 'Ja, eg keypti gávuna. Eg fari at geva gávuna í morgin.']
+                    -
+                        - 'Ja, eg keypti gávuna til hana. Eg gevi henni gávuna í morgin.'
+                        - 'Ja, eg keypti gávuna. Eg fari at geva gávuna í morgin.'
+
     emoji:
-        description: 'Kenslutegn-fornøvn (Emojiself)'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru ætlað til samskifti á netinum og skulu ikki úttalast.'
-        morphemes: {}
+        description: 'Kenslutekn-fornøvn'
+        history: >
+            {#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}"Emojiself"{/link} fornøvn eru
+            ætlað til samskifti á netinum og skulu ikki úttalast.
+        morphemes:
+            pronoun_nominative: '#'
+            pronoun_genitive: '#sa'
+            pronoun_accusative: '#'
+            pronoun_dative: '#'
         examples: ['💫', '💙']
     mirror:
-        route: 'spegl'
-        name: 'Spegilsfornøvn'
-        description: >
-            Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
-        example:
-            - 'Persónur A brúkar spegilsfornøvn.'
-            - 'Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A, brúkar hon "hon/hennara" at umtalað við hana við'
-            - 'Persónur C brúkar {/tey=tey/teirra} skiftandi við {/hin=hin/hinara}, so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.'
+        routes: ['spegl']
     others: 'Onnur fornøvn'
 
 pronunciation:
     enabled: false
-    voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
-            engine: 'neural'
 
 sources:
     enabled: true
     route: 'keldur'
     submit: true
     mergePronouns: {}
-    extraTypes: ['sleppa-undan', 'nounself']
+    # extraTypes: ['sleppa-undan', 'nounself']
+    extraTypes: []
 
 nouns:
     enabled: true
@@ -111,7 +138,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -120,7 +146,33 @@ community:
     route: 'orð'
 
 inclusive:
-    enabled: false
+    enabled: true
+    categories:
+        -
+            key: 'non-heteronormativity'
+            text: 'ikki-heteronormativitetur'
+        -
+            key: 'transgender'
+            text: 'tvørkynd'
+        -
+            key: 'intersex'
+            text: 'interseks'
+        -
+            key: 'feminism'
+            text: 'feminisma'
+        -
+            key: 'disability and neurodiversity'
+            text: 'brek og neurodiversitet'
+        -
+            key: 'race and nationality'
+            text: 'rasur og nationalitet'
+        -
+            key: 'poverty'
+            text: 'fátækdømi'
+        -
+            key: 'mental health'
+            text: 'sálarlig heilsa'
+    route: 'inklusjón'
 
 terminology:
     enabled: true
@@ -134,13 +186,13 @@ terminology:
             text: 'romantisk sannføring'
         -
             key: 'tertiary orientation'
-            text: 'triði sannføring'
+            text: 'triða sannføring'
         -
             key: 'gender'
             text: 'kyn'
         -
             key: 'gender expression'
-            text: 'Kynsúttrykk'
+            text: 'kynsúttrykk'
         -
             key: 'relationship model'
             text: 'sambandsmodell'
@@ -155,7 +207,7 @@ terminology:
             text: 'politikkur'
         -
             key: 'prejudice'
-            text: 'fordómur'
+            text: 'fordómar'
     route: 'orð'
 
 names:
@@ -164,7 +216,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: true
     route: 'english'
@@ -173,11 +224,65 @@ english:
             name: 'Normative forms'
             description:
                 - >
-                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
+                    Because of the limitations of Faroese grammar, or simply because they just prefer it that way,
+                    many non-binary people decide to simply use "he" ({#link to=|/hann|}"hann"{/link}) or "hon" ({#link to=|/hon|}"hon"{/link})
                     – either the same as their gender assigned at birth or the opposite.
-                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: { on: 'Masculine', ona: 'Feminine' }
+                    That doesn't make them any less non-binary! Pronouns ≠ gender.
+            table: { hann: 'Masculine', hon: 'Feminine' }
+        -
+            name: 'Neutrative forms'
+            description:
+                - >
+                    Faroese has three grammatical genders: masculine, feminine and neuther. Why don't enbies simply use neuter then?
+
+                - >
+                    The thing is, historically this grammatical gender has only been applied to some inanimate objects and animals, and also kids (in a very limited way).
+                    To apply it for adults sounds dehumanizing for most cis listeners and using the neuter forms of verbs in the 1st and 2nd person is so rare that
+                    listeners (falsely) think that it's incorrect. Eg. one could say "barnið er sv{#bold}a{/bold}ng{#bold}t{/bold}" (="the kid is hungry"),
+                    but the kid themselves would use the forms corresponding to their assigned gender: "sv{#bold}a{/bold}ng{#bold}ur{/bold}/sv{#bold}o{/bold}ng"
+                    but not "sv{#bold}a{/bold}ng{#bold}t{/bold}".
+
+                - >
+                    In a way, a parallel could be drawn between the Faroese neuter forms and the English "it" pronoun. To call someone an "it" is
+                    offensive – unless it itself wants to use "it/its". However, most non-binary people don't opt for the neuter "it/its".
+            table: { tað: 'Neuter' }
+        -
+            name: 'Plural forms'
+            description:
+                - >
+                    Using plural forms to describe a single person is basically a loan translation of the English
+                    {#link to=|https://www.merriam-webster.com/wordplay/singular-nonbinary-they|}"singular they"{/link}. Keep in mind, though, that Faroese speakers aren't yet too used to
+                    the idea of referring to one person in plural forms, so it might lead to misunderstandings.
+                - >
+                    The bad news is that there's still three grammatical genders in plural (masculine, feminne, and neuter).
+                    Though the plural neutral adjectives often matches the singular feminine adjectives, which is why most enbies who use {#link to=|/tey|}"tey/teirra"{/link} pronouns
+                    decide to use feminine adjectives. But, whichever forms are chosen by a person, the plurality itself already points to them being non-binary.
+            table: { tey: 'Feminine plurals' }
+        -
+            name: 'Neopronouns (nýfornøvn)'
+            description:
+                - >
+                    The pronouns {#link to=|/hinn|}hinn{/link} are a set of pronouns that LGBT+ Faroe Islands and the Language Council collaborated on, in order to make a gender neutral pronoun.
+                    It is inspired by the Swedish "hen".
+                - >
+                    The project unfortunately never crossed the finish line, and seems to be stuck in limbo right now.
+                    It is thus currently a bit unclear exactly how they imagine the pronoun to work.
+            table: { hinn: '' }
+        -
+            name: 'Placeholder forms'
+            description:
+                - >
+                    Another approach is to take the parts of a word that differ between the gendered forms, and to use a placeholder to merge the parts together.
+                    For instance "you are good" can be translated as "tú ert góð{#bold}/{/bold}ur".
+                - >
+                    The main usage of such forms is to address a group of people or an unspecified person, however non-binary people could use a similar approach too.
+                    It's very easy to understand the intent behind using those forms, even to listeners unfamiliar with the concept of non-binary.
+                    The main disadvantage is that in most cases they are only used in writing, while being hard to pronounce.
+        -
+            name: 'Interchangeable forms'
+            description:
+                - >
+                    Non-binary people might use more than one form interchangeably and are fine with being any of them.
 
 faq:
     enabled: true
@@ -185,18 +290,40 @@ faq:
 
 links:
     enabled: true
-    split: false
+    split: true
     route: 'leinkir'
-    blogRoute: 'blog'
+    blogRoute: 'bloggur'
     links:
         -
             icon: 'globe-europe'
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– var íblástri fyri hesa heimasíðuna.'
+        -
+            icon: 'rainbow'
+            url: 'https://www.lgbt.fo/'
+            headline: 'LGBT+ Føroyar'
+            extra: '– felagsskapur sum stríðist fyri manglandi rættindi hjá LGBT''arar.'
+        -
+            icon: 'home-heart'
+            url: 'https://www.foreldurattvorkyndum.fo/'
+            headline: 'Foreldur og avvarðandi at tvørkyndum'
+            extra: >
+                – bólkur til foreldur og avvarðandi at tvørkyndum.
+                Vit hava fyngi íblástur frá nøkur av orðini tey hava smíða saman í teirra faldara um tvørkynd.
     academic: {}
     mediaGuests: []
-    mediaMentions: []
+    mediaMentions:
+        -
+            icon: 'newspaper'
+            url: 'https://www.in.fo/news-detail/lgbt-arar-hava-gjoert-sinar-egnu-malreglur'
+            headline: 'LGBT+arar hava gjørt sínar egnu málreglur'
+            extra: '- In.fo'
+        -
+            icon: 'newspaper'
+            url: 'https://www.vp.fo/news/nyggj-heimasida-fornoevnfo'
+            headline: 'Nýggj heimasíða - Fornøvn.fo'
+            extra: '- Vágaportalurin'
     recommended: []
     blog: false
     zine:
@@ -207,7 +334,7 @@ contact:
     route: 'samband'
     team:
         enabled: true
-        route: 'liðið'
+        route: 'toymið'
 
 workshops:
     enabled: false
@@ -227,18 +354,43 @@ profile:
     enabled: true
     editorEnabled: true
     defaultWords:
+        # -
+        #     header: 'Virðingaorðingar'
+        #     values: ['[eingin virðingaorðing]', 'harri', 'frøkun', 'frú', 'frændur', 'tygum']
         -
-            header: 'Virðingaorðing'
-            values: ['[eingin virðingaorðing]', 'harri', 'frøkun', 'frú', 'frændur', 'tygum']
-        -
-            header: 'Persóns og familju lýsingar'
-            values: ['persónur', 'maður', 'kvinna', 'jassur', 'knassi', 'stavnur', 'drongur', 'genta', 'systir', 'beiggji', 'systkin']
+            header: 'Persóns- og familjulýsingar'
+            values:
+                - 'maður'
+                - 'kvinna'
+                # - 'persónur'
+                # - 'jassur'
+                # - 'knassi'
+                # - 'stavnur'
+                - 'drongur'
+                - 'genta'
+                - 'systir'
+                - 'beiggji'
+                - 'systkin'
         -
             header: 'Fagurorð'
-            values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekkur', 'sexut', 'sexuttur']
+            values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekur', 'sexut', 'sexuttur']
         -
             header: 'Sambandslýsingar'
-            values: ['vinur', 'vinkona', 'vinmaður', 'vinfólk', 'partnari', 'sjeikur', 'dáma', 'maður', 'kona', 'unnusti', 'elskaði']
+            values:
+                - 'vinur'
+                - 'vinkona'
+                - 'vinmaður'
+                - 'vinfólk'
+                - 'partnari'
+                - 'sjeikur'
+                - 'dáma'
+                - 'maður'
+                - 'kona'
+                # - 'unnusti'
+                - 'elskaði'
+        -
+            header: ~
+            values: []
     flags:
         defaultPronoun: 'tey'
 

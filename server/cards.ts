@@ -1,20 +1,18 @@
 import './setup.ts';
 
-import { S3 } from '@aws-sdk/client-s3';
 import * as Sentry from '@sentry/node';
 import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import { awsConfig, awsParams } from './aws.ts';
-import dbConnection from './db.ts';
+import { MainDatabase } from './db.ts';
 import type { Database } from './db.ts';
-import isHighLoadTime from './overload.js';
+import { printMemoryUsage } from './memory.ts';
 
-import jwt from '~/server/jwt.ts';
-import { getLocaleUrls } from '~/src/domain.ts';
-
-const s3 = new S3(awsConfig);
+import { getLocaleUrls } from '#shared/domain.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
+import { s3, s3Config, s3BucketParams } from '~~/server/cloudServices.ts';
+import jwt from '~~/server/jwt.ts';
 
 const urlBases: Record<string, string> = {};
 
@@ -26,15 +24,19 @@ const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res
 
 const modes = ['light', 'dark'] as const;
 
+const BATCH_SIZE = 6;
+
 const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
-    const profiles = (await db.all<{ id: string; locale: string; username: string }>(`
-            SELECT profiles.id, profiles.locale, users.username
-            FROM profiles
-            LEFT JOIN users on profiles.userId = users.id
-            WHERE profiles.${mode === 'dark' ? 'cardDark' : 'card'} = ''
-            ORDER BY RANDOM()
-            LIMIT 6
-        `)).filter(({ locale }) => !isHighLoadTime(locale));
+    console.log(`Starting mode: ${mode}`);
+
+    const profiles = await db.all<{ id: string; locale: LocaleCode; username: string }>(`
+        SELECT profiles.id, profiles.locale, users.username
+        FROM profiles
+        LEFT JOIN users on profiles.userId = users.id
+        WHERE profiles.${mode === 'dark' ? 'cardDark' : 'card'} = ''
+        ORDER BY RANDOM()
+        LIMIT ${BATCH_SIZE}
+    `);
 
     if (profiles.length === 0) {
         console.log('No profiles in the queue');
@@ -48,12 +50,11 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             darkMode: mode === 'dark',
             delay: 3,
             scale: 1.5,
-            launchOptions: {
-                headless: 'new',
-            },
+            timeout: 30,
         });
 
         for (const { locale, username } of profiles) {
+            console.log(`Screenshooting: @${username}, ${locale}, ${mode}`);
             const token = await jwt.sign(
                 locale,
                 {
@@ -85,6 +86,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
         }
     } catch (error) {
         Sentry.captureException(error);
+        console.error('Error in screenshot generation:', error);
         return;
     }
 
@@ -109,23 +111,23 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             Body: buffer,
             ContentType: 'image/png',
             ACL: 'public-read',
-            ...awsParams,
+            ...s3BucketParams,
         });
 
         await db.get(`
             UPDATE profiles
-            SET ${mode === 'dark' ? 'cardDark' : 'card'}='https://${awsParams.Bucket}.s3.${awsConfig.region}.amazonaws.com/${key}'
+            SET ${mode === 'dark' ? 'cardDark' : 'card'}='${s3Config.publicAccess}/${key}'
             WHERE id='${id}'`);
     }
 };
 
 (async (): Promise<void> => {
-    const db = await dbConnection();
+    const db = new MainDatabase();
     while (true) {
         for (const mode of modes) {
             await sleep(3000);
-            console.log(`Starting mode: ${mode}`);
             await shoot(db, mode);
+            printMemoryUsage();
         }
     }
 })();

@@ -14,6 +14,23 @@ pronouns:
         - 'strengthening'
         - 'first_article'
         - 'second_article'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Nominativ/Acuzativ/Vocativ'
+                -
+                    name: 'Dativ/Genitiv'
+                -
+                    name: 'Întărire'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_n'
+                                - 'pronoun_dg'
+                                - 'strengthening'
     route: 'pronume'
     any: 'oricare'
     plurals: true
@@ -43,8 +60,8 @@ pronouns:
                 header: 'Folosește nume sau inițiale în loc de pronume'
                 normative: true
                 examples:
-                    - ['Am vorbit cu el ieri', 'Am vorbit cu {/:Felix=Felix} ieri']
-                    - ['Ea este foarte frumoasă', '{/:Vex=Vex} este foarte frumosix']
+                    - ['Am vorbit cu el ieri', 'Am vorbit cu {#link to=|/:Felix|}Felix{/link} ieri']
+                    - ['Ea este foarte frumoasă', '{#link to=|/:Vex|}Vex{/link} este foarte frumosix']
             -
                 header: 'Voce pasivă'
                 normative: true
@@ -74,7 +91,7 @@ pronouns:
                     - ['Da, i l-am cumpărat pentru ea. I-l voi da ei mâine.', 'Da, i-am cumpărat. I-l voi da mâine.']
     emoji:
         description: 'Pronume Emoji'
-        history: 'Pronumele {https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emoji} sunt destinate pentru comunicarea online și nu ar trebui pronunțate'
+        history: 'Pronumele {#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emoji{/link} sunt destinate pentru comunicarea online și nu ar trebui pronunțate'
         morphemes:
             pronoun_n: '#'
             pronoun_dg: 'lui #'
@@ -83,24 +100,13 @@ pronouns:
             second_article: ''
         examples: ['💫', '💙']
     mirror:
-        route: 'mirror'
-        name: 'Pronume-oglindă / Oglindă-pronominal'
-        description: >
-            O persoană ce folosește pronume-oglindă dorește să fie adresată cu aceleași pronume pe care le folosește persoana ce vorbește.
-        example:
-            - 'Persoana A folosește pronume-oglindă.'
-            - 'Persoana B folosește {/ea=ea/ei}, deci când ea vorbește despre persoana A, ea folosește „ea/ei” să se refere la ea.'
-            - 'Persoana C folosește {/ze/hir/însuși=ze/hir} substituibil cu {/fæ/fær/însăși=fæ/fær}, deci când ze vorbește despre persoana A, fæ folosește ori ze/hir or fæ/fær să se refere la fæ.'
+        routes: ['mirror']
     others: 'Alte pronume'
     shortMorphemes: 3
 
 pronunciation:
     enabled: true
-    voices:
-        RO:
-            language: 'ro-RO'
-            voice: 'Carmen'
-            engine: 'standard'
+    voices: ['ro']
 
 sources:
     enabled: true
@@ -116,7 +122,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: true
@@ -170,7 +175,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: true
     route: 'english'
@@ -180,8 +184,8 @@ english:
     #        description:
     #            - >
     #                Because of the limitations of Romanian’s grammar, or simply ‘cause they prefer it that way,
-    #                many nonbinary people go for either “he” ({/el=„el”}) or “ei” ({/ei=„ei”})
-    #                (and rarely their female equivalents ({/ea=„ea”} and {/ele=„ele”}) because there are no
+    #                many nonbinary people go for either “he” ({#link to=|/el|}„el”{/link}) or “ei” ({#link to=|/ei|}„ei”{/link})
+    #                (and rarely their female equivalents ({#link to=|/ea|}„ea”{/link} and {#link to=|/ele|}„ele”{/link}) because there are no
     #                real neutral pronouns (equivalent of the singular “they”).
     #                That doesn't make them any less nonbinary! Pronouns ≠ gender.
     #        table: {el: 'Masculine', ei: 'Masculine', ea: 'Feminine', ele: 'Feminine'}

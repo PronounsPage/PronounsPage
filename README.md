@@ -15,7 +15,7 @@ We're using FontAwesome Pro, so to set up a local copy without having a FA licen
 open `package.json` and replace
 
 ```
-"@fortawesome/fontawesome-pro": "git+ssh://git@gitlab.com:Avris/FontAwesomePro.git",
+"@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
 ```
 
 with
@@ -26,7 +26,7 @@ with
 or, for Git via HTTPS:
 
 ```
-"@fortawesome/fontawesome-pro": "git+https://git@gitlab.com/Avris/FakeFontAwesomePro.git",
+"@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FakeFontAwesomePro",
 ```
 
 Do not commit that change!
@@ -52,6 +52,8 @@ $ make run
 $ make deploy
 $ ./run-wrapper.sh start
 ```
+
+Particular locales will be available under `http://<locale>.localhost:3000/`, eg. `http://en.localhost:3000/` for English.
 
 ### Building a development server bundle
 
@@ -225,6 +227,8 @@ A non-comprehensive list of things to look out during development and review:
 
 - When using `$fetch` inside `useAsyncData`, remember that the original URL is not passed, 
   which prevents the locale-detection by locale. In such cases you need to manually provide the `locale` via a query.
+- If you're on Apple M-chip, you might encounter `Cannot find module '@oxc-parser/binding-darwin-arm64'`.
+  Making sure your node version is >=22 should resolve the issue.
 
 ### Integrations
 
@@ -235,7 +239,7 @@ To run it locally, start the container in `docker/docker-compose.yml':
 
 ```bash
 $ cd docker
-$ docker compose up
+$ docker compose up -d
 ```
 
 If you need to inspect redis via `redis-cli` you can use:
@@ -316,7 +320,16 @@ new LocaleDescription('xx', 'xx', 'https://xx.pronouns.page', false, 'x', 'xxx')
 new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã', 'romance'),
 ```
 
+### Merging translations
+
+Save approved translations to a local file (e.g. `proposals.suml`). Then run:
+
+```
+pnpm run-file helpers/translations/index.ts merge --locale ‹locale› --file ‹filename›
+```
+
 ### Current translations being worked on
 - Catalan - @peiprjs
 - Hebrew - @ThatTransGirl
+- Faroese - @Sigmundur
 - [Add yours!]

@@ -1,13 +1,15 @@
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
     const { version } = useRuntimeConfig();
 
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     try {
-        const { migrationsCount } = await db.get(SQL`SELECT COUNT(*) as migrationsCount FROM migrations`) as { migrationsCount: number };
+        const { migrationsCount } = await db.get(
+            SQL`SELECT COUNT(*) as migrationsCount FROM migrations`,
+        ) as { migrationsCount: number };
 
         return {
             databaseOnline: migrationsCount > 0,

@@ -1,11 +1,13 @@
 singular	plural
-Eg haldi {pronoun_nominative} er fitt{adjective_ur}.	Eg haldi {pronoun_nominative} er fitt{adjective_ur}.
-Eg møtti {pronoun_accusative} stutt síðani.	Eg møtti {pronoun_accusative} stutt síðani.
+Eg haldi {pronoun_nominative} er fitt{adjective_ur__}.	Eg haldi {pronoun_nominative} eru fitt{adjective_ir_ar_}.
+Eg møtti {pronoun_dative} stutt síðani.	Eg møtti {pronoun_dative} stutt síðani.
 Er hattar {pronoun_genitive} hundur?	Er hattar {pronoun_genitive} hundur?
-{pronoun_nominative} fortaldi mær at húsið er {pronoun_genitive}.	{pronoun_nominative} fortaldu mær at húsið er {pronoun_genitive}.
-{pronoun_nominative} segði at {pronoun_nominative} vil heldur gera tað sjálv{adjective_ur_t}	{pronoun_nominative} søgdu at {pronoun_nominative} vilja heldur gera tað sjálv{adjective_ur_t}
-{pronoun_nominative} er so v{adjective_ao}k{adjective_ur_urt}.	{pronoun_nominative} eru so v{adjective_ao}k{adjective_ur_urt}.
-{pronoun_nominative} svaraði telefonina.	{pronoun_nominative} svaraðu telefonina.
-Eg tosaði við {pronoun_dative} í gjár.	Eg tosaði við {pronoun_dative} í gjár.
+{'pronoun_nominative} fortaldi mær at húsið er {pronoun_genitive}.	{'pronoun_nominative} fortaldu mær at húsið er {pronoun_genitive}.
+{'pronoun_nominative} segði at {pronoun_nominative} vil heldur gera tað sjálv{adjective_ur__t}.	{'pronoun_nominative} søgdu at {pronoun_nominative} vilja heldur gera tað sjálv{adjective_ir_ar_}.
+{'pronoun_nominative} er so v{adjective_a_oe_a}k{adjective_ur_ur_urt}.	{'pronoun_nominative} eru so v{adjective_a_a_oe}k{adjective_ir_ar_ur}.
+{'pronoun_nominative} svaraði telefonini.	{'pronoun_nominative} svaraðu telefonini.
+Eg tosaði við {pronoun_accusative} í gjár.	Eg tosaði við {pronoun_accusative} í gjár.
 Hevur tú hug at fara í biograf saman við {pronoun_dative}?	Hevur tú hug at fara í biograf saman við {pronoun_dative}?
 Mín yndislitur er lilla, {pronoun_genitive} er gult.	Mín yndislitur er lilla, {pronoun_genitive} er gult.
+Eg haldi at {pronoun_nominative} er "slay".	Eg haldi at {pronoun_nominative} eru "slay".
+{'pronoun_nominative} vil sparka fótbólt.	{'pronoun_nominative} vilja sparka fótbólt.

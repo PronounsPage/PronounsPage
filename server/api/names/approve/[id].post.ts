@@ -1,22 +1,18 @@
-import { auditLog } from '~/server/audit.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { approveNameEntry } from '~/server/names.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import { auditLog } from '~~/server/audit.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { approveNameEntry } from '~~/server/names.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    checkIsConfigEnabledOr404(await loadConfig(locale), 'names');
+    checkIsConfigEnabled(await loadConfig(locale), 'names');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('names')) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Names);
 
     const id = getRouterParam(event, 'id')!;
-    const db = useDatabase();
+    const db = useDatabase(event);
     await approveNameEntry(db, id, locale);
 
-    await auditLog({ user }, 'names/approved', { id });
+    await auditLog(event.context.auditDb, { user }, 'names/approved', { id });
 });

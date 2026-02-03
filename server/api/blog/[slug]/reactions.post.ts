@@ -1,10 +1,10 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { getPostReactions } from '~/server/blog.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import useAuthentication from '~/server/utils/useAuthentication.ts';
-import { reactionOptions } from '~/src/blog/reactions.ts';
+import { reactionOptions } from '#shared/blog/reactions.ts';
+import { getPostReactions } from '~~/server/blog.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import useAuthentication from '~~/server/utils/useAuthentication.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
@@ -35,7 +35,7 @@ export default defineEventHandler(async (event) => {
         });
     }
     const slug = getRouterParam(event, 'slug')!;
-    const db = useDatabase();
+    const db = useDatabase(event);
     await db.get(SQL`DELETE FROM blog_reactions
        WHERE locale = ${locale} AND slug = ${slug} AND user_id = ${user.id} AND emoji = ${emoji}`);
     if (body.reaction) {
