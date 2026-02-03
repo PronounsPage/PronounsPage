@@ -112,7 +112,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices: ['no']
+    voices: ['nb']
 
 sources:
     enabled: true
