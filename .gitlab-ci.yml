@@ -41,7 +41,7 @@ check:
         - start_section "Install Dependencies & Setup Environment"
         - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
         - git config --global credential.helper store
-        - ( make install > /dev/null ) || record_failure
+        - make install || record_failure
         - end_section
 
         - start_section "Type checking"
