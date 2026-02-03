@@ -29,7 +29,6 @@ pronouns:
 pronunciation:
     enabled: false
     ipa: true
-    voices: ['es-us']
 
 sources:
     enabled: false
