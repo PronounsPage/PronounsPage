@@ -419,6 +419,9 @@ textarea.form-control-sm {
 
 // safari overrides (performance experiment)
 @supports (font: -apple-system-body) {
+    :root {
+        --emoji-font: "Apple Color Emoji";
+    }
     html {
         scroll-behavior: initial !important;
     }
