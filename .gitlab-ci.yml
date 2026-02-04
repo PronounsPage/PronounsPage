@@ -101,13 +101,8 @@ build:
         # don't clean them up
         GIT_CLEAN_FLAGS: '-fx -e calendar -e .env -e moderation'
     script:
-        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
-        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
-        - eval $(ssh-agent -s)
-        - ssh-add
-        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
-        - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
-        - chmod 644 ~/.ssh/known_hosts
+        - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
+        - git config --global credential.helper store
 
         - corepack enable pnpm
         - make build
