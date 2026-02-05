@@ -1,9 +1,9 @@
 @use "sass:list";
 @use "sass:math";
 
-$font-fallback: sans-serif, "Noto Color Emoji", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-$font-family-sans-serif: list.join(var(--font-text), $font-fallback);
-$headings-font-family: list.join(var(--font-headings), $font-fallback);
+$font-fallback: sans-serif, "Noto Color Emoji", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Segoe UI Emoji", "Segoe UI Symbol";
+$font-family-sans-serif: list.join(var(--font-text), list.join(var(--emoji-font), $font-fallback));
+$headings-font-family: list.join(var(--font-headings), list.join(var(--emoji-font), $font-fallback));
 $btn-font-family: $font-family-sans-serif;
 $font-family-base: $font-family-sans-serif;
 

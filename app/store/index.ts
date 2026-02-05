@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 
+import type { AdsInternal } from '#shared/ads.ts';
 import type { Day } from '#shared/calendar/helpers.ts';
 import { buildDict } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
@@ -20,6 +21,7 @@ export interface RootState {
     adPlaceholdersVisible: boolean;
     reducedItems: boolean;
     accounts: Record<string, Account>;
+    adsInternal: AdsInternal;
 }
 
 export const useMainStore = defineStore('main', {
@@ -35,6 +37,7 @@ export const useMainStore = defineStore('main', {
         translationMode: false,
         translationChanges: {},
         adPlaceholdersVisible: false,
+        adsInternal: {},
         reducedItems: false,
         accounts: {},
     }),
@@ -117,6 +120,9 @@ export const useMainStore = defineStore('main', {
         },
         toggleAdPlaceholdersVisible(this) {
             this.adPlaceholdersVisible = !this.adPlaceholdersVisible;
+        },
+        setAdsInternal(adsInternal: AdsInternal) {
+            this.adsInternal = adsInternal;
         },
         setReducedItems(value: boolean) {
             this.reducedItems = value;

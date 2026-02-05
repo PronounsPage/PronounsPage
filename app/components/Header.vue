@@ -269,7 +269,12 @@ onUnmounted(() => {
     document.removeEventListener('scroll', updateShown);
 });
 
-const documentClicked = (): void => {
+const hamburgerMenu = useTemplateRef<HTMLElement>('hamburgerMenu');
+
+const documentClicked = (e: MouseEvent): void => {
+    if (hamburgerMenu.value?.contains(e.target as Node)) {
+        return;
+    }
     if (hamburgerActive.value) {
         hamburgerActive.value = false;
     }
@@ -352,7 +357,7 @@ const dismissCensus = (): void => {
                     </span>
                 </div>
             </div>
-            <div :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
+            <div ref="hamburgerMenu" :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
                 <button
                     type="button"
                     :class="['btn btn-outline-secondary', hamburgerActive ? 'text-bg-secondary' : 'text-bg-light']"
@@ -538,6 +543,7 @@ const dismissCensus = (): void => {
 </template>
 
 <style lang="scss" scoped>
+    @use "sass:math";
     @import "~/assets/variables";
 
     header {
@@ -568,7 +574,7 @@ const dismissCensus = (): void => {
 
         .hamburger-menu {
             position: fixed;
-            top: 0;
+            top: math.div($spacer, 2);
             left: $spacer;
             z-index: 1030;
             transition: all .5s ease-in-out;

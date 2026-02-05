@@ -1,5 +1,4 @@
 import { capitalise } from '#shared/helpers.ts';
-import type { FakeString } from '~~/locale/config.ts';
 
 export const getBaseMorpheme = (morpheme: string): string => {
     return morpheme.replace(/^'/, '');
@@ -24,7 +23,7 @@ export interface MorphemeValue {
      * `undefined` or absent, meaning that it should be pronounced like `spelling` in the respective language
      * `false`, meaning it is unpronounceable
      */
-    pronunciation?: string | FakeString | false;
+    pronunciation?: string | false;
 }
 
 export class MorphemeValues {

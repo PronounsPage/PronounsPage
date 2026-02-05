@@ -146,11 +146,6 @@ interface StyleConfig {
     fontText: string[];
 }
 
-/**
- * just a workaround for a bug in ts-json-schema-generator v2 causing `string | false` to be handled incorrectly
- */
-export type FakeString = string & { __brand: 'FakeString' };
-
 export interface PronounsConfig {
     /**
      * route path for the pronouns list page (translated)
@@ -173,7 +168,7 @@ export interface PronounsConfig {
      * route path for any pronoun usage (translated)
      * `false` means that it is disabled
      */
-    any: string | FakeString | false;
+    any: string | false;
     /**
      * when present, enables a switch between a simple view for a pronoun (reduced count of morphemes)
      * and a comprehensive one (nearly all morphemes).
