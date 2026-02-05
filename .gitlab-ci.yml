@@ -38,9 +38,7 @@ check:
             fi
     script:
         - start_section "Install Dependencies & Setup Environment"
-        - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
-        - git config --global credential.helper store
-        - git config --global url."https://gitlab.com".insteadOf git+ssh://git@gitlab.com
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com".insteadOf git+ssh://git@gitlab.com
         - corepack enable pnpm
         - make install || record_failure
         - end_section
@@ -102,9 +100,7 @@ build:
         # don't clean them up
         GIT_CLEAN_FLAGS: '-fx -e calendar -e .env -e moderation'
     script:
-        - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
-        - git config --global credential.helper store
-        - git config --global url."https://gitlab.com".insteadOf git+ssh://git@gitlab.com
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com".insteadOf git+ssh://git@gitlab.com
 
         - corepack enable pnpm
         - make build
