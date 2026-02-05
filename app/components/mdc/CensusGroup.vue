@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { blogCensusGroupInjectionKey } from '~/src/injectionKeys.ts';
+import { blogCensusGroupInjectionKey } from '#shared/injectionKeys.ts';
 
 const props = defineProps<{
     group: string;
