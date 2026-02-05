@@ -9,7 +9,6 @@ import { defineNuxtConfig } from 'nuxt/config';
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
-import adsInternal from './moderation/adsInternal.js';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
@@ -87,7 +86,6 @@ export default defineNuxtConfig({
             sentry: {
                 dsn: '',
             },
-            adsInternal,
         },
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix

@@ -17,6 +17,8 @@ interface Ad {
     chance?: number;
 }
 
+export type AdsInternal = Record<string, (Ad & { chance: number })[]>;
+
 export const adPlaceholders = {
     'header': { slotId: '22990353741', name: '71161633/PRNNSPG_pronounspage/header' },
 
@@ -33,7 +35,7 @@ export const adPlaceholders = {
     'footer': { slotId: '22990470037', name: '71161633/PRNNSPG_pronounspage/footer' },
 };
 
-export const prepareAdsInternal = (locale: string, adsInternal: Ad[]): Record<string, (Ad & { chance: number })[]> => {
+export const prepareAdsInternal = (locale: string, adsInternal: Ad[]): AdsInternal => {
     const adsInternalPerPlaceholder: Record<string, (Ad & { chance: number })[]> = {};
     for (const ad of adsInternal) {
         const rightLocale = ad.locale === null || ad.locale === locale;

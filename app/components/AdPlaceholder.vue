@@ -43,7 +43,7 @@ import { mapState } from 'pinia';
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 
-import { adPlaceholders, prepareAdsInternal } from '#shared/ads.ts';
+import { adPlaceholders } from '#shared/ads.ts';
 import { random, randomItemWeighted } from '#shared/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
@@ -60,7 +60,6 @@ export default {
     data() {
         return {
             isMobile: undefined,
-            adsInternal: {},
         };
     },
     computed: {
@@ -115,14 +114,10 @@ export default {
         },
         ...mapState(useMainStore, [
             'adPlaceholdersVisible',
+            'adsInternal',
         ]),
     },
     mounted() {
-        this.adsInternal = prepareAdsInternal(
-            this.config.locale,
-            useRuntimeConfig().public.adsInternal,
-        );
-
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         this.handleResize();
         window.addEventListener('resize', this.handleResize);

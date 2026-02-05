@@ -11,7 +11,6 @@ install:
 	if [ ! -d "${KEYS_DIR}" ]; then mkdir -p ${KEYS_DIR}; openssl genrsa  -out ${KEYS_DIR}/private.pem 2048; openssl rsa -in ${KEYS_DIR}/private.pem -outform PEM -pubout -out ${KEYS_DIR}/public.pem; fi
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
-	[ -f moderation/adsInternal.js ] || echo "export default [];" > moderation/adsInternal.js
 	pnpm install
 	pnpm prepare-dev
 	pnpm run-file server/migrate.ts
