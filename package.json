@@ -118,7 +118,7 @@
         "qr-code-styling": "1.6.0-rc.1",
         "sass-embedded": "^1.97.3",
         "tree-kill": "^1.2.2",
-        "ts-json-schema-generator": "^2.4.0",
+        "ts-json-schema-generator": "^2.5.0",
         "typescript": "^5.9.3",
         "vitest": "^4.0.17",
         "vue-component-type-helpers": "^3.0.3",
