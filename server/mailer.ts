@@ -1,6 +1,6 @@
 import type { Readable } from 'stream';
 
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 import nodemailer from 'nodemailer';
 import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 

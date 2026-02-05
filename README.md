@@ -1,32 +1,63 @@
 # Zaimki.pl / Pronouns.page
 
-## Dependencies
+## Project Dependencies
 
-- [NodeJS](https://nodejs.org/en) version 20.12.2
-- [pnpm](https://pnpm.io/installation) or other package manager
+We utilize [Bun](https://bun.sh) version 1.3.8 or later for our runtime and package management.
+To install Bun, follow the instructions on the [Bun installation page](https://bun.sh/docs/installation).
 
-## Installation
+## FontAwesome Pro setup
 
+Our repository uses FontAwesome Pro, which is hosted in a private GitLab repository.
+To allow users to have access to some version of the dependency, we provide a "fake" repository
+that contains empty files with the same names as the real package.
+
+### Authentication
+
+To start out with, make sure you have authenticated with GitLab via HTTPS, as that is what we use
+for the FontAwesome Pro repository.
+
+Using [Gitlab's CLI tool](https://gitlab.com/gitlab-org/cli) is the easiest way. Follow the steps marked in the
+[Authentication documentation](https://gitlab.com/gitlab-org/cli/-/tree/main#authentication) for the GitLab CLI tool.
+
+First, install the GitLab CLI tool:
+
+```sh
+# On macOS via Homebrew
+brew install gitlab-cli
+
+# On other systems, follow the instructions in the documentation
 ```
-git clone git@gitlab.com:PronounsPage/PronounsPage.git
+
+Then, authenticate with GitLab:
+
+```sh
+glab auth login
 ```
+
+### Installation
+
+Clone the repository using the following command:
+
+```bash
+git clone https://gitlab.com/PronounsPage/PronounsPage.git
+```
+
+For users who have access to the real FontAwesome Pro repository, you shouldn't need to do anything else.
+Bun should be able to access the repository automatically using the credentials you set up with the GitLab CLI tool.
+
+For users who do not have access to the real FontAwesome Pro repository, please follow the steps below to set up access to the fake repository.
 
 We're using FontAwesome Pro, so to set up a local copy without having a FA license,
 open `package.json` and replace
 
-```
+```json
 "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
 ```
 
 with
 
-```
-"@fortawesome/fontawesome-pro": "git+ssh://git@gitlab.com:Avris/FakeFontAwesomePro.git",
-```
-or, for Git via HTTPS:
-
-```
-"@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FakeFontAwesomePro",
+```json
+"@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FakeFontAwesomePro.git",
 ```
 
 Do not commit that change!
@@ -57,11 +88,11 @@ Particular locales will be available under `http://<locale>.localhost:3000/`, eg
 
 ### Building a development server bundle
 
-If you need to build a server bundle you can run without having to use the Nuxt dev server, set `APP_ENV` to `development` when running `pnpm build`. This will keep any development-specific features enabled.
+If you need to build a server bundle you can run without having to use the Nuxt dev server, set `APP_ENV` to `development` when running `bun run build`. This will keep any development-specific features enabled.
 
 ```sh
 # Build a development server bundle.
-APP_ENV=development pnpm build
+APP_ENV=development bun run build
 
 # Start the server.
 APP_ENV=development ./run-wrapper.sh start
@@ -75,19 +106,18 @@ See [LICENSE](./LICENSE.md).
 
 ### User profiles
 
-In order to test the login system, you can type in an email followed by a + (example@pronouns.page+). This way, you won't need a mailer, as the code will always be 999999. This feature is exclusive to development builds.
+In order to test the login system, you can type in an email followed by a + (`example@pronouns.page+`). This way, you won't need a mailer, as the code will always be 999999. This feature is exclusive to development builds.
 
 If you need an admin user in the development server, you can manually open the `db.sqlite` database
 and give a user the `*` role in the `roles` column.
 
-### Package manager
+### Environment Variables
 
-If you're having problems using pnpm, yarn or npm are probably fine,
-but remember to switch any `pnpm [x]` commands for `yarn [x]` or `npm run [x]`.\
 Remember to modify the `.env` file. You don't really need to set up any external APIs, just make up a secret.
-```text
+
+```ini
 // ...
-SECRET=replaceThis
+SECRET="replaceThis"
 // ...
 ```
 
@@ -104,6 +134,7 @@ To work effectively with this project, it is recommended to configure these poin
 ### Git
 
 To exclude large formatting commits, add the ignore file to your config via
+
 ```bash
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
@@ -178,18 +209,11 @@ When running `pnpm test`, the snapshot tests will only run if `RUN_SNAPSHOT_TEST
 
 ```sh
 # Run the snapshot tests for all locales
-RUN_SNAPSHOT_TESTS=true pnpm test -- --no-watch test/snapshot.test.ts
+RUN_SNAPSHOT_TESTS=true bun run test -- --no-watch test/snapshot.test.ts
 
 # Run the snapshot tests for only the Polish and Nynorsk locales
-RUN_SNAPSHOT_TESTS=true TEST_LOCALES="pl nn" pnpm test -- --no-watch test/snapshot.test.ts
+RUN_SNAPSHOT_TESTS=true TEST_LOCALES="pl nn" bun run test -- --no-watch test/snapshot.test.ts
 ```
-
-### Pipelines
-
-While as an Open Source project we don’t practice Continous Integration or Continous Delivery by the book,
-we have a “CI/CD” pipeline to ensure that our tests are passing and the lints don’t produce errors or fixable warnings.
-We use our VPS as a GitLab runner.
-Deployment is done manually.
 
 ### Windows
 
@@ -199,7 +223,8 @@ If you encounter a `ParseError`, make sure the file is in `\n` (_Line Feed_) mod
 
 If you want to automate the change, [try this](https://stackoverflow.com/a/50006730). \
 Make sure that the `.editorconfig` looks like this:
-```text
+
+```ini
 [*.suml]
 end_of_line = lf
 ```
@@ -225,7 +250,7 @@ A non-comprehensive list of things to look out during development and review:
 
 ### Known pitfalls
 
-- When using `$fetch` inside `useAsyncData`, remember that the original URL is not passed, 
+- When using `$fetch` inside `useAsyncData`, remember that the original URL is not passed,
   which prevents the locale-detection by locale. In such cases you need to manually provide the `locale` via a query.
 - If you're on Apple M-chip, you might encounter `Cannot find module '@oxc-parser/binding-darwin-arm64'`.
   Making sure your node version is >=22 should resolve the issue.
@@ -238,6 +263,7 @@ Redis is used to store sessions and caches in production.
 To run it locally, start the container in `docker/docker-compose.yml':
 
 ```bash
+# Load Docker containers
 $ cd docker
 $ docker compose up -d
 ```
@@ -245,6 +271,7 @@ $ docker compose up -d
 If you need to inspect redis via `redis-cli` you can use:
 
 ```bash
+# Access redis-cli
 $ docker compose run --interactive --tty --rm redis redis-cli -h redis
 ```
 
@@ -271,9 +298,11 @@ so to test them, you have to build a production build (`make deploy` and `nuxt s
 ### Troubleshooting
 
 #### Invalid caches after changing code
+
 Due to how [caches in Nitro](https://nitro.build/guide/cache) work, they automatically invalidate during development
 when their function changes. However, this heuristic does not cover other functions the cached function depends on.
 You can manually clear caches:
+
 ```bash
 # when using the filesystem
 $ rm -rf .nuxt/cache
@@ -288,8 +317,11 @@ If you encounter an error `Module did not self-register`, triggered by the `canv
 restart the development server.
 
 #### Out-of-Memory in Nuxt development mode
+
 If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `pnpm vue-ts`):
+
 - add to `nuxt.config.ts`:
+
   ```js
   typescript: {
       typeCheck: false,
@@ -311,6 +343,7 @@ To check for missing translations, you can use the `admin/translations/missing` 
 
 Read [this](https://en.pronouns.page/new-version) first. \
 When you add a new language, remember to modify the file `./locale/locales.ts` to add your language:
+
 ```js
 // Add an object according to the following format:
 new LocaleDescription('xx', 'xx', 'https://xx.pronouns.page', false, 'x', 'xxx'),
@@ -324,11 +357,12 @@ new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã'
 
 Save approved translations to a local file (e.g. `proposals.suml`). Then run:
 
-```
+```bash
 pnpm run-file helpers/translations/index.ts merge --locale ‹locale› --file ‹filename›
 ```
 
 ### Current translations being worked on
+
 - Catalan - @peiprjs
 - Hebrew - @ThatTransGirl
 - Faroese - @Sigmundur

@@ -1,40 +1,6 @@
-export type LocaleCode =
-    | '_'
-    | 'de'
-    | 'es'
-    | 'eo'
-    | 'en'
-    | 'et'
-    | 'fo'
-    | 'fr'
-    | 'gl'
-    | 'he'
-    | 'hu'
-    | 'it'
-    | 'lad'
-    | 'hbs'
-    | 'nl'
-    | 'nb'
-    | 'nn'
-    | 'no'
-    | 'pl'
-    | 'pt'
-    | 'ro'
-    | 'sv'
-    | 'tr'
-    | 'vi'
-    | 'ar'
-    | 'ru'
-    | 'ua'
-    | 'ja'
-    | 'ko'
-    | 'yi'
-    | 'zh'
-    | 'tok';
-
-export class LocaleDescription {
+export class LocaleDescription<Code extends LocaleCode = LocaleCode> {
     constructor(
-        public readonly code: LocaleCode,
+        public readonly code: Code,
         public readonly walsCode: string | null,
         public readonly name: string,
         public readonly nameEnglish: string,
@@ -100,6 +66,40 @@ const locales = [
     new LocaleDescription('zh', 'mnd', '中文', 'Mandarin Chinese', 'https://zh.pronouns.page', true, '人', ''),
     new LocaleDescription('tok', null, 'toki pona', 'Toki Pona', 'https://tok.pronouns.page', false, '⊡', 'constructed'),
 ];
+
+export type LocaleCode =
+    | '_'
+    | 'de'
+    | 'es'
+    | 'eo'
+    | 'en'
+    | 'et'
+    | 'fo'
+    | 'fr'
+    | 'gl'
+    | 'he'
+    | 'hu'
+    | 'it'
+    | 'lad'
+    | 'hbs'
+    | 'nl'
+    | 'nb'
+    | 'nn'
+    | 'no'
+    | 'pl'
+    | 'pt'
+    | 'ro'
+    | 'sv'
+    | 'tr'
+    | 'vi'
+    | 'ar'
+    | 'ru'
+    | 'ua'
+    | 'ja'
+    | 'ko'
+    | 'yi'
+    | 'zh'
+    | 'tok';
 
 export default locales;
 
