@@ -15,7 +15,12 @@ const slug = (route.params.slug) as string;
 
 const { data: ast } = useAsyncData(`blog/${slug}`, async () => {
     const markdown = (await import(`~~/locale/${config.locale}/blog/${slug}.md?raw`)).default;
-    return await parseMarkdown(markdown);
+    // console.log(markdown);
+    try {
+        return await parseMarkdown(markdown);
+    } catch (e) {
+        console.error(e);
+    }
 });
 </script>
 

@@ -22,7 +22,7 @@ a odchylenie standardowe wynosi {json=spis-2025/general/stats.json=ageStats.std}
 {json=spis-2025/general/stats.json=ageStats.under_30}% osób jest przed trzydziestką,
 a {json=spis-2025/general/stats.json=ageStats.adults}% to osoby pełnoletnie.
 
-{graph=/docs/pl/spis-2025/general/age}
+:graph{source='/docs/pl/spis-2025/general/age'}
 
 ## Nazewnictwo
 
@@ -39,7 +39,7 @@ Mniej popularne odpowiedzi: „rodzaj niebinarny” – {json=spis-2025/general/
 i „rodzaj łosiowy” (od końcówki drugiej osoby – *-łoś*) – {json=spis-2025/general/stats.json=neuter.rodzaj łosiowy}%.
 {json=spis-2025/general/stats.json=neuter.nie mam zdania}% osób nie miało w tej kwestii zdania.
 
-{graph=/docs/pl/spis-2025/general/neuter}
+:graph{source='/docs/pl/spis-2025/general/neuter'}
 
 ## Używane formy
 
@@ -52,7 +52,7 @@ W dalszej części formularza pytałośmy też o powody nieużywania niestandard
 
 ### Rodzaj gramatyczny używany w mowie
 
-{graph=/docs/pl/spis-2025/general/pronounGroups}
+:graph{source='/docs/pl/spis-2025/general/pronounGroups'}
 
 Najpopularniejszą formą ze wszystkich jest rodzaj męski - {json=spis-2025/general/stats.json=pronounGroups.rodzaj męski}% odpowiedzi.
 
@@ -85,7 +85,7 @@ Pełen rozkład odpowiedzi wygląda następująco:
     :icon-fa{v='info-circle'}     Przez „zaimki” rozumiemy tutaj <a href="/pytania#zaimki" target="_blank">skrót myślowy</a> obejmujący również korespondujące z nimi inne formy gramatyczne.
 </div>
 
-{graph=/docs/pl/spis-2025/general/pronouns}
+:graph{source='/docs/pl/spis-2025/general/pronouns'}
 
 To pytanie oferowało więcej opcji do wyboru niż poprzednie. Uwzględniono różne warianty zaimków korespondującyh z jednym
 rodzajem gramatycznym - standardowe [ono/jego](/ono/jego), ale też [ono/jej](/ono/jej) czy [ono/jeno](/ono/jeno) dla
@@ -123,7 +123,7 @@ W zaprezentowanym niżej rozkładzie odpowiedzi wartości dla rodzaju neutralneg
 
 ### Formy rzeczownikowe
 
-{graph=/docs/pl/spis-2025/general/nouns}
+:graph{source='/docs/pl/spis-2025/general/nouns'}
 
 Najchętniej wybieraną w tym roku opcją są [osobatywy](/osobatywy). Po raz pierwszy od początku badania wyprzedziły formy męskie.
 Ponadto, w żadnym innym pytaniu nt. form używanych w języku polskim żadna z odpowiedzi nie uzyskała tak wysokiego wyniku
@@ -141,7 +141,7 @@ Pełen rozkład wyników wygląda następująco:
 
 ### Formy grzecznościowe
 
-{graph=/docs/pl/spis-2025/general/honorifics}
+:graph{source='/docs/pl/spis-2025/general/honorifics'}
 
 {json=spis-2025/general/stats.json=honorifics.„per ty”}% wybrało rezygnację z form grzecznościowych, czyli mówienie
 na „ty” także w oficjalnych sytuacjach, co było zdecydowanie najpopularniejszą odpowiedzią. Niemniej, jedynie
@@ -184,13 +184,13 @@ czy też w pojedynczej (np. *nauczyciel*, *pracownica*):
 - {json=spis-2025/general/stats.json=pluralNouns.tak}% – rzeczownikami w liczbie mnogiej.
 - {json=spis-2025/general/stats.json=pluralNouns.wymiennie / bez różnicy / nie mam zdania}% nie ma preferencji.
 
-{graph=/docs/pl/spis-2025/general/pluralNonGendered}
+:graph{source='/docs/pl/spis-2025/general/pluralNonGendered'}
 
-{graph=/docs/pl/spis-2025/general/pluralNouns}
+:graph{source='/docs/pl/spis-2025/general/pluralNouns'}
 
 ### Zaimki w języku angielskim
 
-{graph=/docs/pl/spis-2025/general/english}
+:graph{source='/docs/pl/spis-2025/general/english'}
 
 Pięć najpopularniejszych odpowiedzi:
 
@@ -225,7 +225,7 @@ Wśród powodów nieużywania form niestandardowych najczęściej wybierano:
 „strach przed transfobią/enbyfobią” ({json=spis-2025/general/stats.json=obstacles.strach przed transfobią/enbyfobią}%) oraz
 „nie chcę sprawiać innym problemu, robić zamieszania” ({json=spis-2025/general/stats.json=obstacles.nie chcę innym sprawiać problemów, robić zamieszania}%).
 
-{graph=/docs/pl/spis-2025/general/obstacles}
+:graph{source='/docs/pl/spis-2025/general/obstacles'}
 
 ### Powody wyboru form
 
@@ -239,7 +239,7 @@ Spośród przyczyn „zewnętrznych” najczęściej powoływano się na presję
 inspirację osobą z otoczenia ({json=spis-2025/general/stats.json=reasons.inspiracja osobą z mojego otoczenia}%)
 oraz popularność danej formy ({json=spis-2025/general/stats.json=reasons.popularność danej formy}%).
 
-{graph=/docs/pl/spis-2025/general/reasons}
+:graph{source='/docs/pl/spis-2025/general/reasons'}
 
 ## Imiona
 
@@ -264,7 +264,7 @@ To pytanie dotyczyło związku między imionami, których osoby respondenckie u�
 Pozostałe 4,4% nie zaznaczyło żadnej z odpowiedzi, a jedynie dopisało własną – najczęściej, że używa kilku imion,
 posługuje się nazwiskiem albo, że jeszcze nie jest pewnie jakiego imienia chce używać.
 
-{graph=/docs/pl/spis-2025/general/names}
+:graph{source='/docs/pl/spis-2025/general/names'}
 
 ### Upłciowienie imienia
 
@@ -274,7 +274,7 @@ To pytanie dotyczyło nacechowania rodzajowego używanych przez osoby respondenc
 a {json=spis-2025/general/stats.json=namesGender.męskie}% - męsko, co łącznie daje 54,6% imion nacechowanych rodzajowo. <!-- TODO remove hardcoding -->
 {json=spis-2025/general/stats.json=namesGender.neutralne płciowo}% osób używa imion neutralnych płciowo.
 
-{graph=/docs/pl/spis-2025/general/namesGender}
+:graph{source='/docs/pl/spis-2025/general/namesGender'}
 
 ### Odmiana imienia
 
@@ -310,7 +310,7 @@ Pytanie dotyczyło tego, jak osoby badane [mówią o mieszanych płciowo grupach
 - [Neologicznych mnogich dukaizmów](/ony) (*ony zrobiły*) używa {json=spis-2025/general/stats.json=groups.rodzaj postpłciowy w liczbie mnogiej}%.
 - [Neologicznych form z zaimkiem *onie*](/onie) (*onie zrobiły*) używa {json=spis-2025/general/stats.json=groups.neozaimek „onie”}%.
 
-{graph=/docs/pl/spis-2025/general/groups}
+:graph{source='/docs/pl/spis-2025/general/groups'}
 
 ## Etykietki
 
@@ -337,7 +337,7 @@ badanych osób wybrało „binarnie nacechowane” określenia (*kobieta*, *kobi
 
 Częściej wybierano terminy anglojęzyczne niż ich polskie odpowiedniki.
 
-{graph=/docs/pl/spis-2025/general/labelsGender}
+:graph{source='/docs/pl/spis-2025/general/labelsGender'}
 
 | Angielska etykietka | %                    | Polska etykietka        | %                                                                         | Polska etykietka    | %            |
 | ------------------- | -----                | ----------------------- |---------------------------------------------------------------------------| ------------------- | ----         |
@@ -384,7 +384,7 @@ a jako *heteroseksualne* – {json=spis-2025/general/stats.json=labelsSexuality.
 
 {json=spis-2025/general/stats.json=labelsSexuality.bez etykiety}% osób podało, że nie etykietuje swojej orientacji seksualnej.
 
-{graph=/docs/pl/spis-2025/general/labelsSexuality}
+:graph{source='/docs/pl/spis-2025/general/labelsSexuality'}
 
 ### Etykietki opisujące romantyczność
 
@@ -405,7 +405,7 @@ a jako *heteroromantyczne* – {json=spis-2025/general/stats.json=labelsRomantic
 {json=spis-2025/general/stats.json=labelsRomantic.bez etykiety}% podało, że choć rozdziela orientację seksualną od romantycznej,
 to nie etykietuje tej drugiej.
 
-{graph=/docs/pl/spis-2025/general/labelsRomantic}
+:graph{source='/docs/pl/spis-2025/general/labelsRomantic'}
 
 ## Proces tranzycji
 

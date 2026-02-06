@@ -50,7 +50,7 @@ wśród samych osób niebinarnych zaimki ono/jeno są całkiem popularne!
 
 <div class="wide-escape border">
 
-{graph=/docs/pl/spis-2022/general/pronouns}
+:graph{source='/docs/pl/spis-2022/general/pronouns'}
 
 </div>
 

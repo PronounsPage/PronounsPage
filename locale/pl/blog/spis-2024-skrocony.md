@@ -22,7 +22,7 @@ a odchylenie standardowe wynosi {json=spis-2024/general/stats.json=ageStats.std}
 {json=spis-2024/general/stats.json=ageStats.under_30}% osób jest przed trzydziestką,
 a {json=spis-2024/general/stats.json=ageStats.adults}% to osoby pełnoletnie.
 
-{graph=/docs/pl/spis-2024/general/age}
+:graph{source='/docs/pl/spis-2024/general/age'}
 
 ## Nazewnictwo
 
@@ -39,7 +39,7 @@ i „rodzaj łosiowy” (od końcówki drugiej osoby – *-łoś*) – {json=spi
 {json=spis-2024/general/stats.json=neuter.nie mam zdania}% osób nie miało w tej kwestii zdania.
 Pozostałe 0,5% nie wybrało żadnej z odpowiedzi, a jedynie dodało komentarz.
 
-{graph=/docs/pl/spis-2024/general/neuter}
+:graph{source='/docs/pl/spis-2024/general/neuter'}
 
 ## Używane formy
 
@@ -52,7 +52,7 @@ W dalszej części formularza pytałośmy też o powody nieużywania niestandard
 
 ### Rodzaj gramatyczny używany w mowie
 
-{graph=/docs/pl/spis-2024/general/pronounGroups}
+:graph{source='/docs/pl/spis-2024/general/pronounGroups'}
 
 - Rodzaj męski (*byłem zmęczony*) – {json=spis-2024/general/stats.json=pronounGroups.rodzaj męski}%
 - Rodzaj żeński (*byłam zmęczona*) – {json=spis-2024/general/stats.json=pronounGroups.rodzaj żeński}%
@@ -73,7 +73,7 @@ W dalszej części formularza pytałośmy też o powody nieużywania niestandard
     :icon-fa{v='info-circle'}     Przez „zaimki” rozumiemy tutaj <a href="/pytania#zaimki" target="_blank">skrót myślowy</a> obejmujący również korespondujące z nimi inne formy gramatyczne.
 </div>
 
-{graph=/docs/pl/spis-2024/general/pronouns}
+:graph{source='/docs/pl/spis-2024/general/pronouns'}
 
 To pytanie oferowało więcej opcji do wyboru niż poprzednie: uwzględniono różne warianty zaimków korespondujących z jednym rodzajem
 (np. [ono/jej](/ono/jej) i [ono/jejgo](/ono/jejgo) z rodzajem neutralnym czy różne warianty pojedynczych dukaizmów).
@@ -99,7 +99,7 @@ co najmniej jedną formę z danej kategorii).
 
 ### Formy rzeczownikowe
 
-{graph=/docs/pl/spis-2024/general/nouns}
+:graph{source='/docs/pl/spis-2024/general/nouns'}
 
 - Maskulatywy (np. *autor*) – {json=spis-2024/general/stats.json=nouns.maskulatywy}%
 - Feminatywy (np.*autorka*) – {json=spis-2024/general/stats.json=nouns.feminatywy}%
@@ -111,7 +111,7 @@ co najmniej jedną formę z danej kategorii).
 
 ### Formy grzecznościowe
 
-{graph=/docs/pl/spis-2024/general/honorifics}
+:graph{source='/docs/pl/spis-2024/general/honorifics'}
 
 Zdecydowanie najpopularniejszą odpowiedzią było **na „ty”**, jednak tylko
 {json=spis-2024/general/stats.json=honorifics.łącznie: wyłącznie ty}%
@@ -146,13 +146,13 @@ czy też w pojedynczej (np. *nauczyciel*, *pracownica*).
 {json=spis-2024/general/stats.json=pluralNouns.tak}% – rzeczownikami w liczbie mnogiej.
 {json=spis-2024/general/stats.json=pluralNouns.wymiennie / bez różnicy / nie mam zdania}% nie ma preferencji.
 
-{graph=/docs/pl/spis-2024/general/pluralNonGendered}
+:graph{source='/docs/pl/spis-2024/general/pluralNonGendered'}
 
-{graph=/docs/pl/spis-2024/general/pluralNouns}
+:graph{source='/docs/pl/spis-2024/general/pluralNouns'}
 
 ### Zaimki w języku angielskim
 
-{graph=/docs/pl/spis-2024/general/english}
+:graph{source='/docs/pl/spis-2024/general/english'}
 
 Pięć najpopularniejszych opcji:
 - *they/them* – {json=spis-2024/general/stats.json=english.łącznie: they}%
@@ -177,7 +177,7 @@ Wśród powodów nieużywania form niestandardowych najczęściej wybierano:
 „strach przed transfobią/enbyfobią” ({json=spis-2024/general/stats.json=obstacles.strach przed transfobią/enbyfobią}%) oraz
 „nie chcę sprawiać innym problemu, robić zamieszania” ({json=spis-2024/general/stats.json=obstacles.nie chcę innym sprawiać problemów, robić zamieszania}%).
 
-{graph=/docs/pl/spis-2024/general/obstacles}
+:graph{source='/docs/pl/spis-2024/general/obstacles'}
 
 ### Powody wyboru form
 
@@ -188,7 +188,7 @@ W dalszej kolejności: „używanie tych form daje mi euforię płciową” ({js
 oraz „łatwość użycia” ({json=spis-2024/general/stats.json=reasons.łatwość użycia}%)
 i „przyzwyczajenie” ({json=spis-2024/general/stats.json=reasons.przyzwyczajenie}%).
 
-{graph=/docs/pl/spis-2024/general/reasons}
+:graph{source='/docs/pl/spis-2024/general/reasons'}
 
 ### Wybór imienia
 
@@ -209,7 +209,7 @@ jest to rzeczywnik nieużywany tradycyjnie jako imię
 Pozostałe 4,4% nie zaznaczyło żadnej z odpowiedzi, a jedynie dopisało własną – najczęściej, że używa kilku imion,
 posługuje się nazwiskiem albo, że jeszcze nie jest pewnie jakiego imienia chce używać.
 
-{graph=/docs/pl/spis-2024/general/names}
+:graph{source='/docs/pl/spis-2024/general/names'}
 
 ## Język neutralny płciowo
 
@@ -223,7 +223,7 @@ Pytanie dotyczyło tego, jak osoby badane [mówią o mieszanych płciowo grupach
 - [Neologicznych mnogich dukaizmów](/ony) (*ony zrobiły*) używa {json=spis-2024/general/stats.json=groups.rodzaj postpłciowy w liczbie mnogiej}%.
 - [Neologicznych form z zaimkiem *onie*](/onie) (*onie zrobiły*) używa {json=spis-2024/general/stats.json=groups.neozaimek „onie”}%.
 
-{graph=/docs/pl/spis-2024/general/groups}
+:graph{source='/docs/pl/spis-2024/general/groups'}
 
 ## Etykietki
 
@@ -249,7 +249,7 @@ badanych osób wybrało „binarnie nacechowane” określenia (*kobieta*, *kobi
 
 Częściej wybierano terminy anglojęzyczne niż ich polskie odpowiedniki.
 
-{graph=/docs/pl/spis-2024/general/labelsGender}
+:graph{source='/docs/pl/spis-2024/general/labelsGender'}
 
 | Angielska etykietka | %                    | Polska etykietka        | %                                                                         | Polska etykietka    | %            |
 | ------------------- | -----                | ----------------------- |---------------------------------------------------------------------------| ------------------- | ----         |
@@ -294,7 +294,7 @@ W tej grupie najczęściej wybierano etykietkę *aseksualn_* ({json=spis-2024/ge
 Jako *homoseksualne* określiło się {json=spis-2024/general/stats.json=labelsSexuality.homoseksualn_}% osób,
 a jako *heteroseksualne* – {json=spis-2024/general/stats.json=labelsSexuality.heteroseksualn_}%.
 
-{graph=/docs/pl/spis-2024/general/labelsSexuality}
+:graph{source='/docs/pl/spis-2024/general/labelsSexuality'}
 
 ### Etykietki opisujące romantyczność
 
@@ -312,7 +312,7 @@ W tej grupie najcześćiej wybierano określenie *aromantyczn_* ({json=spis-2024
 Jako *homoromantyczne* określiło się {json=spis-2024/general/stats.json=labelsRomantic.homoromantyczn_}% osób,
 a jako *heteroromantyczne* – {json=spis-2024/general/stats.json=labelsRomantic.heteroromantyczn_}%.
 
-{graph=/docs/pl/spis-2024/general/labelsRomantic}
+:graph{source='/docs/pl/spis-2024/general/labelsRomantic'}
 
 ## Proces tranzycji
 
@@ -515,29 +515,29 @@ ponieważ nie są zainteresowane zmianą znacznika na ten oznaczający inną pł
 > używanie nowych imion i zaimków, a także informowanie rodziny, bliskich czy miejsca nauki/pracy
 > o swojej tożsamości płciowej.
 
-{graph=/docs/pl/spis-2024/general/transitionSocial}
+:graph{source='/docs/pl/spis-2024/general/transitionSocial'}
 
 ### Tranzycja prawna: zmiana imienia
 
-{graph=/docs/pl/spis-2024/general/transitionName}
+:graph{source='/docs/pl/spis-2024/general/transitionName'}
 
 ### Tranzycja prawna: znacznik płci
 
-{graph=/docs/pl/spis-2024/general/transitionMarker}
+:graph{source='/docs/pl/spis-2024/general/transitionMarker'}
 
 ### Tranzycja medyczna: niewymagająca pomocy lekarskiej
 
 > To pytanie obejmuje zmiany takie jak depilacja, ćwiczenie głosu, noszenie binderów, packerów…
 
-{graph=/docs/pl/spis-2024/general/transitionPhysical}
+:graph{source='/docs/pl/spis-2024/general/transitionPhysical'}
 
 ### Tranzycja medyczna: terapia hormonalna
 
-{graph=/docs/pl/spis-2024/general/transitionHormonal}
+:graph{source='/docs/pl/spis-2024/general/transitionHormonal'}
 
 ### Tranzycja medyczna: interwencje chirurgiczne
 
-{graph=/docs/pl/spis-2024/general/transitionSurgical}
+:graph{source='/docs/pl/spis-2024/general/transitionSurgical'}
 
 ## Porównanie z poprzednimi edycjami
 
