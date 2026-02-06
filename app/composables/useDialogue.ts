@@ -1,16 +1,11 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-
 import { useNuxtApp } from 'nuxt/app';
 import type { FetchOptions } from 'ofetch';
 import { getCurrentInstance, h, render } from 'vue';
 
 import type { Color, ModalSize } from '#shared/bootstrap.ts';
 import { random } from '#shared/helpers.ts';
-// @ts-ignore For some reason Vue types are not picking up the correct type here --- IGNORE ---
 import DialogueBox from '~/components/DialogueBox.vue';
-// @ts-ignore For some reason Vue types are not picking up the correct type here --- IGNORE ---
 import type { DialogueMessage } from '~/components/DialogueBox.vue';
-// @ts-ignore For some reason Vue types are not picking up the correct type here --- IGNORE ---
 import TranslationsDialogue from '~/components/translations/TranslationsDialogue.vue';
 
 export default (to: string = 'body') => {

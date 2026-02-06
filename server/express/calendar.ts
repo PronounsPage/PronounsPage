@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/bun';
+import * as Sentry from '@sentry/node';
 import { Router } from 'express';
 import type { Response } from 'express';
 import { getH3Event } from 'h3-express';

@@ -1,5 +1,5 @@
-import * as Sentry from '@sentry/bun';
 import type { StartSpanOptions } from '@sentry/core';
+import * as Sentry from '@sentry/node';
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 

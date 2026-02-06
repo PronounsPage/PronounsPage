@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/bun';
+import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 
 export default defineEventHandler(async (event) => {

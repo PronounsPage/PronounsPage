@@ -13,13 +13,5 @@
         {
             "path": "./.nuxt/tsconfig.node.json"
         }
-    ],
-    "compilerOptions": {
-        // Mappers
-        "paths": {
-            "~~/*": ["./*"],
-            "#shared/*": ["./shared/*"],
-            "#build/*": ["./build/*"]
-        }
-    }
+    ]
 }

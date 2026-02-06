@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/bun';
+import * as Sentry from '@sentry/node';
 
 Sentry.init({
     dsn: process.env.NUXT_PUBLIC_SENTRY_DSN,
