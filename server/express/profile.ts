@@ -3,7 +3,7 @@ import fs from 'fs';
 import zlib from 'node:zlib';
 
 import { NoSuchKey } from '@aws-sdk/client-s3';
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 import { Router } from 'express';
 import type { Request, Response } from 'express';
 import { getH3Event } from 'h3-express';
@@ -192,7 +192,7 @@ export class ProfileOptions {
             for (const locale of locales) {
                 const props = query_obj[`lprops[${locale.code}]`];
                 if (props !== undefined) {
-                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(
+                    this.locale_specific_props[locale.code as LocaleCode] = ProfileOptions._parse_props(
                         props as string | string[] | ParsedQs | ParsedQs[],
                     );
                 }

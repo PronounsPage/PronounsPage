@@ -1,7 +1,7 @@
 import zlib from 'node:zlib';
 import { promisify } from 'util';
 
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 import type { Request } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';

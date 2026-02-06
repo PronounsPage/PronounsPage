@@ -1,8 +1,6 @@
-import type { SyncExpectationResult } from '@vitest/expect';
 import { describe, expect, test } from 'vitest';
 
 import { normaliseKey } from '#shared/buildPronoun.ts';
-import { Example } from '#shared/language/examples.ts';
 import type { VariantsFromBaseConverter } from '#shared/language/grammarTables.ts';
 import { availableGenders, gendersWithNumerus, numeri } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
@@ -10,35 +8,6 @@ import type { Config } from '~~/locale/config.ts';
 import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '~~/locale/data.ts';
 import allLocales from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
-
-function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
-    const containedMorphemes = Example.parse(actual).parts
-        .filter((part) => typeof part !== 'string' && part.type === 'morpheme')
-        .map((part) => part.morpheme);
-    const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
-    if (unknownMorphemes.length > 0) {
-        return {
-            message: () => `expected example '${actual}' to have valid morphemes,` +
-                ` but these are unknown:\n${unknownMorphemes.join(', ')}`,
-            pass: false,
-        };
-    } else {
-        return {
-            message: () => 'expected example to have invalid morphemes',
-            pass: true,
-        };
-    }
-}
-
-interface CustomMatchers<R> {
-    toHaveValidMorphemes(morphemes: string[]): R;
-}
-
-declare module 'vitest' {
-    interface Assertion<T> extends CustomMatchers<T> {}
-}
-
-expect.extend({ toHaveValidMorphemes });
 
 describe.each(allLocales)('data files of $code', async ({ code }) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);

@@ -2,7 +2,7 @@ import './setup.ts';
 
 import fs from 'fs';
 
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/bun';
 import { createEvents } from 'ics';
 import { JSDOM } from 'jsdom';
 

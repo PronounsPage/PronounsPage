@@ -12,7 +12,7 @@ const routerOptions: RouterOptions = {
         // must use loadConfig() instead of useConfig() because routes are resolved
         // before user plugins with enforce: pre are run
         const config = await loadConfig();
-        return routes.flatMap((route) => {
+        return (routes || []).flatMap((route) => {
             if (route.meta?.translatedPaths) {
                 const translatedPaths = route.meta.translatedPaths(config);
                 if (translatedPaths.length === 0) {

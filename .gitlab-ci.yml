@@ -3,6 +3,13 @@ stages:
     - 'build'
     - 'deploy'
 
+default:
+    interruptible: true
+    artifacts:
+        expire_in: 1 week
+        when: always
+        access: developer
+
 workflow:
     rules:
         - if: $CI_COMMIT_BRANCH
@@ -13,8 +20,10 @@ check:
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
-    image: node:22.16.0
+    image: oven/bun:1.3.8
     before_script:
+        - apt-get update -y > /dev/null
+        - apt-get install -qy git build-essential > /dev/null
         - set -o pipefail
         - export NODE_ENV=development
         - >
@@ -33,26 +42,24 @@ check:
             };
         - >
             if [ $INSTALL_BUILD_DEPENDENCIES ]; then
-                apt-get update -y
-                apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
+                apt-get install libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y > /dev/null
             fi
     script:
         - start_section "Install Dependencies & Setup Environment"
-        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
-        - corepack enable pnpm
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "https://gitlab.com/"
         - make install || record_failure
         - end_section
 
         - start_section "Type checking"
-        - pnpm nuxt typecheck || record_failure
+        - bun run typecheck || record_failure
         - end_section
 
         - start_section "Unit Tests"
-        - pnpm vitest --run --coverage --silent || record_failure
+        - bun run test --coverage --silent --run || record_failure
         - end_section
 
         - start_section "Check linting rules"
-        - pnpm lint || record_failure
+        - bun run lint || record_failure
         - end_section
 
         - start_section "Check for fixable problems"
@@ -62,12 +69,12 @@ check:
         # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
-        - pnpm run-file server/migrate.ts || record_failure "Smoke test migrate"
-        - pnpm run-file server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
-        - pnpm run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
-        - pnpm run-file server/notify.ts || record_failure "Smoke test notify"
-        - pnpm run-file server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
-        - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
+        - bun run server/migrate.ts || record_failure "Smoke test migrate"
+        - bun run server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
+        - bun run server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
+        - bun run server/notify.ts || record_failure "Smoke test notify"
+        - bun run server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
+        - bun run server/subscriptions.ts || record_failure "Smoke test subscriptions"
         - end_section
 
         - >
@@ -93,18 +100,23 @@ build:
     tags: ['build']
     rules:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
-    image: node:22.16.0
+    image: oven/bun:1.3.8
     variables:
         # those files are mounted in /etc/gitlab-runner/config.toml
         # to supply their resources during build time
         # tell the runner not to clean them up
         GIT_CLEAN_FLAGS: '-fx -e .env'
+    before_script:
+        - apt-get update -y > /dev/null
+        - apt-get install -qy git build-essential > /dev/null
     script:
-        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
-
-        - corepack enable pnpm
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "https://gitlab.com/"
         - make build
     artifacts:
+        # Gitlab Defaults dont extend values to child jobs where it is defined again
+        # https://docs.gitlab.com/ci/yaml/#default (Paragraph 2)
+        expire_in: 1 week
+        when: always
         access: developer
         paths:
             - '.output'
@@ -115,12 +127,11 @@ build:
             - 'public/bg.png'
             - 'server'
             - 'shared'
-            - '.npmrc'
-            - '.nvmrc'
+            - 'bun.lock'
+            - 'bunfig.toml'
             - 'LICENSE.md'
             - 'Makefile'
             - 'package.json'
-            - 'pnpm-lock.yaml'
             - 'run-wrapper.sh'
             - 'sentry.scripts.config.ts'
         exclude:
@@ -135,7 +146,7 @@ build:
         -
             job: 'build'
             artifacts: false
-    image: node:22.16.0
+    image: oven/bun:1.3.8
     before_script:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
         - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
