@@ -31,9 +31,5 @@ try {
 </script>
 
 <template>
-    <template v-if="value">
-        {{ before }}
-        {{ value }}
-        {{ after }}
-    </template>
+    <template v-if="value">{{ before }}{{ value }}{{ after }}</template>
 </template>

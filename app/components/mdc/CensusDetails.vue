@@ -17,7 +17,9 @@ const visibleGroups = computed(() => {
 
 <template>
     <div :class="wide ? 'wide-escape' : ''">
-        <MDCSlot unwrap="p" />
+        <CensusGroup group="general">
+            <MDCSlot unwrap="p" />
+        </CensusGroup>
         <details v-for="(description, group) of visibleGroups" :key="group" class="border mb-3">
             <summary class="bg-light px-2 py-1">
                 {{ description }}
