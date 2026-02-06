@@ -5,8 +5,7 @@
 ![Grayscale picture of a person sitting on a ground, with their back to the camera. The only colour that pops out is a rainbow splash behind their back.](/img/en/blog/rainbow-gray.jpeg)
 
 <div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Content warnings:</strong>
+    :icon-fa{v='exclamation-triangle"'}     <strong>Content warnings:</strong>
     minor mentions of homophobia and abuse
 </div>
 

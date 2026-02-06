@@ -6,8 +6,7 @@
 
 <div class="alert alert-info">
     <p>
-        <span class="fal fa-info-circle"></span>
-        To jest wpis gościnny.
+        :icon-fa{v='info-circle'}         To jest wpis gościnny.
     </p>
     <p>
         <strong>Aleksander Hill-Obszyński</strong> <a href="/dowolne" target="_blank" rel="noopener">(any/all)</a> –

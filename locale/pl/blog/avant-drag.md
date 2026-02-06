@@ -5,8 +5,7 @@
 ![Sekwencja tytułowa filmu: tekst „Avant-Drag! – Radykalne performerki reinterpretują Ateny” na lśniącym tle](/img/pl/blog/avant-drag/avant-drag.png)
 
 <div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Ostrzeżenia dotyczące treści filmu:</strong>
+    :icon-fa{v='exclamation-triangle'}     <strong>Ostrzeżenia dotyczące treści filmu:</strong>
     migające światła, krew, samookaleczenia, przemoc, homofobia, ksenofobia,
     nienawiść, morderstwo, policja, problemy medyczne, narkotyki.
 </div>
@@ -127,18 +126,15 @@ Z całego serca polecamy Avant-Drag! Pokazuje prawdziwe emocje splecione z lęki
 Dokument możesz zobaczyć podczas [festiwalu DAG w Warszawie](https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521) oraz podczas Xposed Queer Film Festival Berlin.
 
 ::large-button{link='https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521' variant='outline-primary'}
-<span class="fal fa-ticket-alt"></span>
-Kup bilety tutaj
+:icon-fa{v='ticket-alt'} Kup bilety tutaj
 ::
 
 ::large-button{link='https://www.instagram.com/avant.drag.film/' variant='outline-primary'}
-<span class="fab fa-instagram-square"></span>
-Obserwuj na Instagramie
+:icon-fa{v='instagram-square' set='b'} Obserwuj na Instagramie
 ::
 
 ::large-button{link='https://www.facebook.com/avantdrag' variant='outline-primary'}
-<span class="fab fa-facebook-square"></span>
-Obserwuj na Facebooku
+:icon-fa{v='facebook-square' set='b'} Obserwuj na Facebooku
 ::
 
 {gallery={

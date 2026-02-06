@@ -12,6 +12,5 @@ A presentation prepared by Andrea for workshops with employees of a large tech c
 </p>
 
 ::large-button{link='/docs/en/Inclusive language.pdf'}
-<span class="fal fa-file-pdf"></span>
-Slides
+:icon-fa{v='file-pdf"'} Slides
 ::

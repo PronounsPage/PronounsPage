@@ -33,9 +33,9 @@ Nauczone rozumienia języka przez preskryptywistyczną polską edukację, nie my
 czy powstanie i zapomnienie paru generacji slangu młodzieżowego. A jednak! 
 Nie tylko dane mi jest obserwować kształtowanie się polskiego języka niebinarnego, ale też aktywnie w tym procesie współuczestniczyć!
 
-A dzieje się w tej kwestii dużo. Wystarczy zajrzeć do <span class="fal fa-books"></span> [Korpusu Niebinarnej Polszczyzny](/korpus),
-do sekcji <span class="fal fa-tv"></span> [Media](/media), <span class="fal fa-vial"></span> [Nauka](/nauka),
-czy na nasze <span class="fab fa-twitter"></span> [social media](https://twitter.com/neutratywy).
+A dzieje się w tej kwestii dużo. Wystarczy zajrzeć do :icon-fa{v='books'}  [Korpusu Niebinarnej Polszczyzny](/korpus),
+do sekcji :icon-fa{v='tv'}  [Media](/media), :icon-fa{v='vial'}  [Nauka](/nauka),
+czy na nasze :icon-fa{v='twitter"' set='b'} [social media](https://twitter.com/neutratywy).
 Oczywiście, wciąż jeszcze długa droga przed nami, zanim zarówno sama niebinarność, jak i wyrażający ją język
 staną się powszechnie akceptowane i respektowane – ale po półtora roku działalności [Rady Języka Neutralnego](/kolektyw-rjn)
 chyba można zaryzykować stwierdzenie, że język jak najbardziej _może_ zmieniać się szybciej niż się wielu z nas wydaje –

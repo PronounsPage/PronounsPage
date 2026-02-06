@@ -87,8 +87,7 @@ zapraszamy na [zaimki.pl](https://zaimki.pl) oraz do kontaktu mailowego na adres
 </section>
 
 ::large-button{link='https://chng.it/gFxppJDc'}
-<span class="fal fa-signature"></span>
-Podpisz petycję na change.org
+:icon-fa{v='signature'} Podpisz petycję na change.org
 ::
 
 ## Instrukcje zgłaszania błędów w oprogramowaniu:

@@ -15,8 +15,7 @@ a przede wszystkim, jak się zdaje, porozmawiania na ten temat z osobami, o któ
         Felieton Kingi Dunin doczekał się również nie-polemiki Emilii Wiśniewskiej na łamach Krytyki Politycznej, serdecznie polecamy!
     </p>
     <p class="mb-0">
-        <span class="fal fa-link"></span>
-        <a href="https://krytykapolityczna.pl/kraj/emilia-wisniewska-mow-do-mnie-tak-jak-ci-niewygodnie/" target="_blank" rel="noopener">
+        :icon-fa{v='link'}         <a href="https://krytykapolityczna.pl/kraj/emilia-wisniewska-mow-do-mnie-tak-jak-ci-niewygodnie/" target="_blank" rel="noopener">
             Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz. Nie-polemika z Kingą Dunin
         </a>
     </p>

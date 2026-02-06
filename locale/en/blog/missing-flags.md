@@ -43,7 +43,7 @@ and it's very hard to test and find issues, if they turn out to happen in an asy
  - I'll fix the script itself.
  - I'll add checks to that script so that if an unusual number of files is set to be removed, it will stop and notify me of the anomaly.
  - I wrote this blog post to explain the issue.
- - If a file cannot be loaded on one's card, instead of showing the text twice, it will now show an <span class="fal fa-exclamation-circle text-danger"></span> icon
+ - If a file cannot be loaded on one's card, instead of showing the text twice, it will now show an :icon-fa{v='exclamation-circle' .text-danger} icon
    that links to this blog post – so that users know what happened and how to fix it.
 
 Again, I apologise for the trouble! 😢 Turns out, even trying to _add_ some new cool features

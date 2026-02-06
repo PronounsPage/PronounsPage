@@ -5,8 +5,7 @@
 ![](/img/pl/blog/eurovision-2024.png)
 
 <div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Content warnings:</strong>
+    :icon-fa{v='exclamation-triangle"'}     <strong>Content warnings:</strong>
     This text contains a mention of sexual violence
 </div>
 

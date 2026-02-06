@@ -32,6 +32,5 @@ a flag related to a celebration from the [Queer Calendar](/calendar) on the curr
 Hope y'all like it as much as we do 😉
 
 ::large-button{link='/design'}
-<span class="fal fa-cloud-download"></span>
-Download
+:icon-fa{v='cloud-download"'} Download
 ::

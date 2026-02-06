@@ -15,6 +15,5 @@
 }}
 
 ::large-button{link='https://www.facebook.com/neutratywy/posts/854362353516080' variant='outline-primary'}
-<span class="fab fa-facebook"></span>
-Post na profilu KPH
+:icon-fa{v='facebook' set='b'} Post na profilu KPH
 ::

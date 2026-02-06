@@ -3,8 +3,7 @@
 <small>2021-07-02 | Bartosz Wróbel</small>
 
 <div class="alert alert-info">
-    <span class="fal fa-info-circle"></span>
-    Przedstawiamy poniżej niezmiernie ciekawe maile od czytelnika, twórcy zaimków <a href="/onu/jegie">ony/jegie</a>.
+    :icon-fa{v='info-circle'}     Przedstawiamy poniżej niezmiernie ciekawe maile od czytelnika, twórcy zaimków <a href="/onu/jegie">ony/jegie</a>.
 </div>
 
 Dzień dobry Szanowne Osoby,

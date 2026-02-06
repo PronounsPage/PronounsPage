@@ -5,8 +5,7 @@
 ![Ilustracja trzech modeli. Pierwsza część składa się z dwóch pudełek, różowego z rysunkiem sromu i symbolem ♀ oraz niebieskiego z rysunkiem penisa i symbolem ♂. Druga część składa się z pionowej linii przechodzącej w gradiencie od różowego (oznaczonego ♀) przez fioletowy (oznaczonego ⚧) do niebieskiego (oznaczonego ♂). Trzecia część to fioletowa ikona zaciśniętej pięści.](/img/pl/blog/three-models.png)
 
 <div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Ostrzeżenia dotyczące treści:</strong>
+    :icon-fa{v='exclamation-triangle'}     <strong>Ostrzeżenia dotyczące treści:</strong>
     wspomnienia o genitaliach, patriarchalnej opresji, queerfobicznych obelgach i przemocy
 </div>
 

@@ -90,6 +90,5 @@ To również chyba najobszerniejszy geograficznie opis obecnych zmagań społecz
 To reportaż niewątpliwie warty przeczytania, warty zrozumienia, i warty polecenia.
 
 ::large-button{link='https://wydawnictwopoznanskie.pl/produkt/rozowa-linia/' variant='outline-primary'}
-<span class="fal fa-shopping-basket"></span>
-Zamów na stronie Wydawnictwa Poznańskiego
+:icon-fa{v='shopping-basket'} Zamów na stronie Wydawnictwa Poznańskiego
 ::

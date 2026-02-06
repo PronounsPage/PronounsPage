@@ -3,13 +3,11 @@
 <small>2025-01-02 | [@Its_LilFroggo](/@Its_LilFroggo)</small>
 
 <div class="alert alert-info">
-    <span class="fal fa-info-circle"></span>
-    <strong>This is an opinion piece by a member of the pronouns.page collective.</strong>
+    :icon-fa{v='info-circle"'}     <strong>This is an opinion piece by a member of the pronouns.page collective.</strong>
 </div>
 
 <div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Content warning:</strong>
+    :icon-fa{v='exclamation-triangle"'}     <strong>Content warning:</strong>
     This blog post addresses religious intolerance against the LGBTQ+ community
 </div>
 

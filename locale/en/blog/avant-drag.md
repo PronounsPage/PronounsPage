@@ -5,8 +5,7 @@
 ![Title sequence of the movie: text “Avant-Drag! – Radical performers re-imagine Athens” on a sparkly background](/img/en/blog/avant-drag/avant-drag.png)
 
 <div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Content warnings for the movie:</strong>
+    :icon-fa{v='exclamation-triangle"'}     <strong>Content warnings for the movie:</strong>
     flashing lights, blood, self-harm, abuse, queerphobia, xenophobia,
     hate, murder, cops, medical issues, drugs.
 </div>
@@ -126,18 +125,15 @@ We wholeheartedly recommend Avant-Drag! It shows real emotions entwined with ang
 You can see the documentary during [DAG festival Warsaw](https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521) and during Xposed Queer Film Festival Berlin.
 
 ::large-button{link='https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521' variant='outline-primary'}
-<span class="fal fa-ticket-alt"></span>
-Get tickets here
+:icon-fa{v='ticket-alt"'} Get tickets here
 ::
 
 ::large-button{link='https://www.instagram.com/avant.drag.film/' variant='outline-primary'}
-<span class="fab fa-instagram-square"></span>
-Follow on Instagram
+:icon-fa{v='instagram-square"' set='b'} Follow on Instagram
 ::
 
 ::large-button{link='https://www.facebook.com/avantdrag' variant='outline-primary'}
-<span class="fab fa-facebook-square"></span>
-Follow on Facebook
+:icon-fa{v='facebook-square"' set='b'} Follow on Facebook
 ::
 
 {gallery={

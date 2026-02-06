@@ -6,8 +6,7 @@
 
 <ul class="list-inline">
     <li class="list-inline-item">
-        <span class="fal fa-language"></span>
-    </li>
+        :icon-fa{v='language"'}     </li>
     <li class="list-inline-item">
         <a href="https://en.pronouns.page/blog/can-i-be" target="_blank" rel="noopener" class="badge text-bg-info">English</a>
     </li>

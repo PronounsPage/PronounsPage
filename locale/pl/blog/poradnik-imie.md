@@ -6,8 +6,7 @@
 
 <div class="alert alert-info">
     <p class="mb-0">
-        <span class="fal fa-info-circle"></span>
-        To jest wpis gościnny.
+        :icon-fa{v='info-circle'}         To jest wpis gościnny.
     </p>
 </div>
 
@@ -29,8 +28,7 @@ Ustawa wylicza kilka możliwych ważnych powodów, ale lista jest otwarta — dl
         <p>Zbieram na operację! Poświęciłam na otwarcie tych drzwi i przygotowanie tego poradnika dużo czasu i wysiłku — pomóżcie, proszę, żebym nie została przez to bardzo z tyłu z moją zbiórką.</p>
         <p>Można też wyłapać fajne torby i worko-plecaki z moją grafiką!</p>
         ::large-button{link='https://zrzutka.pl/cz42tk' variant='outline-primary'}
-        <span class="fal fa-donate"></span>
-        A żebym ocipiała! (zrzutka.pl)
+        :icon-fa{v='donate'}         A żebym ocipiała! (zrzutka.pl)
         ::
         <p>Przyda jej się aktualizacja, ale ten tekst był dla mnie priorytetem 🙂</p>
     </div>
@@ -84,8 +82,7 @@ Zachęcam do [**zadawania pytań**](https://www.facebook.com/hezort), możemy st
 Dzięki za lekturę, zostawcie proszę reakcję i komentarz na ołtarzu algorytmu, a jeśli jest to może być temat bliski Waszym znajomym — udostępnijcie, dajcie im szansę się dowiedzieć. I w miarę swoich możliwości, pomóżcie mi, proszę — [A żebym ocipiała!]( https://zrzutka.pl/cz42tk)
 
 <div class="alert alert-info">
-    <span class="fal fa-microphone-alt fa-fw"></span>
-    Wywiad z Hanną Talczewską przeczytacie <a href="/blog/hanna-talczewska"><strong>tutaj</strong></a>.
+    :icon-fa{v='microphone-alt'} Wywiad z Hanną Talczewską przeczytacie <a href="/blog/hanna-talczewska"><strong>tutaj</strong></a>.
 </div>
 
 ---

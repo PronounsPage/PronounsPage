@@ -134,6 +134,5 @@ Niezmiernie cieszy widok naszych pomysłów, projektów i postulatów będących
 i z każdym dniem coraz odważniej przyjmowanych w świecie literackim ❤️
 
 ::large-button{link='https://weneedya.pl/produkt/wszystkiego-co-najlepsze/' variant='outline-primary'}
-<span class="fal fa-shopping-basket"></span>
-Zamów na stronie wydawnictwa We Need YA
+:icon-fa{v='shopping-basket'} Zamów na stronie wydawnictwa We Need YA
 ::

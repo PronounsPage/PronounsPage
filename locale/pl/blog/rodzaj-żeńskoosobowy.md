@@ -3,8 +3,7 @@
 <small>2021-05-12 | [Julia Brodowska](mailto:kontaktjuliabrodowska@gmail.com)</small>
 
 <div class="alert alert-info">
-    <span class="fal fa-info-circle"></span>
-    To jest wpis gościnny.
+    :icon-fa{v='info-circle'}     To jest wpis gościnny.
     <a href="/kolektyw-rjn">Rada Języka Neutralnego</a> go nie stworzyła, ale popiera 😉
 </div>
 

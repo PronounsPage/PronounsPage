@@ -5,8 +5,7 @@
 ![Cover of the book: split into a pink part on top and black on bottom, with a silhouette of a person carrying a machine gun over their head; title “Gender Accelerationist Manifesto” on top, and names of authors, Eme Flores & Vikky Storm, on the bottom](/img/en/blog/gender-accelerationist-manifesto.png)
 
 <div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Content warnings:</strong>
+    :icon-fa{v='exclamation-triangle"'}     <strong>Content warnings:</strong>
     mentions of violence, including sexual
 </div>
 
@@ -25,8 +24,7 @@ In this post I will introduce you to the content of the manifesto, but of course
 (and tbh, I might be misunderstanding some parts of it), so I _highly_ recommend reading the full thing yourself:
 
 ::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto' variant='outline-primary'}
-<span class="fal fa-book-open"></span>
-Read the manifesto on The Anarchist Library website
+:icon-fa{v='book-open"'} Read the manifesto on The Anarchist Library website
 ::
 
 So… What is gender _really_ about? The authors of the Manifesto claim that it's actually no different from our other social systems, like capitalism:
@@ -215,6 +213,5 @@ Because the more people say “no” to gender, the more they empower others to 
 and the sooner the societal fiction of gender collapses.
 
 ::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto' variant='outline-primary'}
-<span class="fal fa-book-open"></span>
-Read the manifesto on The Anarchist Library website
+:icon-fa{v='book-open"'} Read the manifesto on The Anarchist Library website
 ::

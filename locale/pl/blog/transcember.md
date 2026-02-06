@@ -5,6 +5,5 @@
 ![](/img/pl/blog/transcember.png)
 
 ::large-button{link='https://transcember.zaimki.pl'}
-<span class="fal fa-link"></span>
-Strona inicjatywy Transcember
+:icon-fa{v='link'} Strona inicjatywy Transcember
 ::

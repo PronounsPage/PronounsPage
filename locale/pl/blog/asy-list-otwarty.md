@@ -4,8 +4,7 @@
 
 <div class="alert alert-info">
     <p>
-        <span class="fal fa-info-circle"></span>
-        To jest wpis gościnny.
+        :icon-fa{v='info-circle'}         To jest wpis gościnny.
     </p>
     <p>
         Drogie Osoby,<br>

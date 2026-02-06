@@ -47,8 +47,7 @@ Zaznaczamy, że osoby respondenckie były pytanie o to, jak *chcą* mówić i ja
 W dalszej części formularza pytałośmy też o powody nieużywania niestandardowych form w życiu.
 
 <div class="alert alert-info small">
-    <span class="fal fa-info-circle"></span>
-    We wszystkich poniższych pytaniach możliwe było zaznaczenie więcej niż jednej odpowiedzi – dlatego wartości sumują się do <span class="text-nowrap">ponad stu procent</span>.
+    :icon-fa{v='info-circle'}     We wszystkich poniższych pytaniach możliwe było zaznaczenie więcej niż jednej odpowiedzi – dlatego wartości sumują się do <span class="text-nowrap">ponad stu procent</span>.
 </div>
 
 ### Rodzaj gramatyczny używany w mowie
@@ -71,8 +70,7 @@ W dalszej części formularza pytałośmy też o powody nieużywania niestandard
 ### Zaimki używane w piśmie
 
 <div class="alert alert-info small">
-    <span class="fal fa-info-circle"></span>
-    Przez „zaimki” rozumiemy tutaj <a href="/pytania#zaimki" target="_blank">skrót myślowy</a> obejmujący również korespondujące z nimi inne formy gramatyczne.
+    :icon-fa{v='info-circle'}     Przez „zaimki” rozumiemy tutaj <a href="/pytania#zaimki" target="_blank">skrót myślowy</a> obejmujący również korespondujące z nimi inne formy gramatyczne.
 </div>
 
 {graph=/docs/pl/spis-2024/general/pronouns}

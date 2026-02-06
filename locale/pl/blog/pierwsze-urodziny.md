@@ -17,6 +17,5 @@ i jak do niego dołączyć. A także o wieeelu rzeczach nie na temat 😅
 Jeśli chcesz poznać, kim jesteśmy, i zobaczyć zajawkę tego, jak wyglądają narady Rady, możesz obejrzeć nagranie na Facebooku:
 
 ::large-button{link='https://www.facebook.com/neutratywy/videos/413774263292897'}
-<span class="fal fa-video"></span>
-Nagranie live streamu
+:icon-fa{v='video'} Nagranie live streamu
 ::

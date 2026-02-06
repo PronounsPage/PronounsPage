@@ -23,8 +23,7 @@ W tym poście przedstawię wam treść Manifestu, ale oczywiście będę musiał
 (i szczerze mówiąc, mogę źle rozumieć niektóre jego części), więc _bardzo_ polecam przeczytanie całości:
 
 ::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto'}
-<span class="fal fa-book-open"></span>
-Przeczytaj manifest na stronie The Anarchist Library
+:icon-fa{v='book-open'} Przeczytaj manifest na stronie The Anarchist Library
 ::
 
 Więc… O co _naprawdę_ chodzi w płci? Osoby autorskie Manifestu twierdzą, że nie różni się ona tak bardzo
@@ -218,6 +217,5 @@ Ponieważ im więcej ludzi mówi płci „nie”, tym bardziej pomagają innym o
 – tym szybciej społeczne fikcje płci upadną.
 
 ::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto'}
-<span class="fal fa-book-open"></span>
-Przeczytaj manifest na stronie The Anarchist Library
+:icon-fa{v='book-open'} Przeczytaj manifest na stronie The Anarchist Library
 ::
