@@ -1,10 +1,10 @@
 import './setup.ts';
 
 import fs from 'fs';
-import type { ReadStream } from 'fs';
+import type { ReadStream } from 'node:fs';
 
 import { AtpAgent, RichText } from '@atproto/api';
-import * as Sentry from '@sentry/bun';
+import * as Sentry from '@sentry/node';
 import { createRestAPIClient as Mastodon } from 'masto';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';

@@ -1,6 +1,16 @@
-*.sqlite*
+/locale/*/db.sqlite
 
-/daemonise.*
+/db.sqlite
+/db.sqlite-shm
+/db.sqlite-wal
+/db.sqlite-*
+
+/audit.sqlite
+
+/*.sqlite
+
+/daemonise.json
+/daemonise.log
 
 /keys
 
@@ -22,8 +32,6 @@ dedup-*
 /tmp
 
 /merge.suml
-
-junit.xml
 
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template

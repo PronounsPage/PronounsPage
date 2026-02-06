@@ -1,4 +1,5 @@
-import { $ } from 'bun';
+import childProcess from 'node:child_process';
+import { promisify } from 'node:util';
 import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
@@ -13,7 +14,8 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-const version = (await $`git log -n 1 --pretty=format:'%H'`.quiet()).text();
+const exec = promisify(childProcess.exec);
+const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
@@ -38,23 +40,6 @@ if (process.platform === 'win32') {
 const compilerOptions = {
     allowImportingTsExtensions: true,
     noUncheckedIndexedAccess: false,
-    lib: [
-        'ESNext',
-    ],
-    types: ['bun-types', 'bun'],
-    target: 'ESNext',
-    module: 'Preserve',
-    moduleDetection: 'force',
-    allowJs: true,
-    moduleResolution: 'bundler',
-    verbatimModuleSyntax: true,
-    noEmit: true,
-    paths: {
-        '~~/*': ['./*'],
-        '~/*': ['./app/*'],
-        '#shared/*': ['./shared/*'],
-        '#build/*': ['./build/*'],
-    },
 };
 
 const esBuildOptions = {
@@ -108,7 +93,7 @@ export default defineNuxtConfig({
     sourcemap: {
         client: 'hidden',
     },
-    compatibilityDate: 'latest',
+    compatibilityDate: '2024-07-06',
     nitro: {
         typescript: {
             tsConfig: {
@@ -126,7 +111,7 @@ export default defineNuxtConfig({
         esbuild: {
             options: esBuildOptions,
         },
-        preset: 'bun',
+        preset: 'node-cluster',
         storage: {
             calendar: {
                 driver: 'fs-lite',
@@ -139,7 +124,6 @@ export default defineNuxtConfig({
                 base: './.data/session',
             },
         },
-        minify: true,
     },
     serverHandlers: [
         {
@@ -329,13 +313,6 @@ export default defineNuxtConfig({
         authToken: process.env.SENTRY_AUTH_TOKEN,
         unstable_sentryBundlerPluginOptions: {
             applicationKey: 'pronounspageapp',
-        },
-        sourcemaps: {
-            filesToDeleteAfterUpload: [
-                './**/*.map',
-                './**/public/**/*.map',
-                '.output/**/public/**/*.map',
-            ],
         },
     },
 });

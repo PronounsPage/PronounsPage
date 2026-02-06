@@ -1,10 +1,12 @@
-import { $ } from 'bun';
+import childProcess from 'node:child_process';
+import { promisify } from 'node:util';
 
 import SentryCli from '@sentry/cli';
 
 import './setup.ts';
 
-const version = (await $`git log -n 1 --pretty=format:"%H"`.quiet()).text();
+const exec = promisify(childProcess.exec);
+const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
 
 const notifyRelease = async () => {
     if (!process.env.SENTRY_DSN) {

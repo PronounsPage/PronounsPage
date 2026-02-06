@@ -12,7 +12,7 @@ test('flags correspond to static image files', async () => {
             return !flagName.startsWith('.') && !flagName.startsWith('_');
         })
         .map((flagName) => flagName.replace(/\.png$/, ''));
-    expect(Object.keys(flags)).toIncludeSameMembers(expectedFlagNames);
+    expect(Object.keys(flags)).toEqual(expectedFlagNames);
 });
 
 test('building flags removes locale foreign flags', () => {

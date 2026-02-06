@@ -34,7 +34,7 @@ export const getUrlsForAllLocalesBase = (
     const locales = buildLocaleList(locale, includeUnpublished);
     const urls = getLocaleUrls(domainBase);
 
-    const codes: LocaleCode[] = locales.map((locale) => locale.code);
+    const codes: LocaleCode[] = ['_', ...locales.map((locale) => locale.code)];
     return codes.map((code) => urls[code]);
 };
 
