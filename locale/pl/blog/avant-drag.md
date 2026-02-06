@@ -126,20 +126,20 @@ To przypomina mi kolejny cytat, z Willema De Kooninga:
 Z całego serca polecamy Avant-Drag! Pokazuje prawdziwe emocje splecione z lękiem o przyszłość i docenieniem swojej społeczności.
 Dokument możesz zobaczyć podczas [festiwalu DAG w Warszawie](https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521) oraz podczas Xposed Queer Film Festival Berlin.
 
-<a href="https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-5">
-    <span class="fal fa-ticket-alt"></span>
-    Kup bilety tutaj
-</a>
+::large-button{link='https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521' variant='outline-primary'}
+<span class="fal fa-ticket-alt"></span>
+Kup bilety tutaj
+::
 
-<a href="https://www.instagram.com/avant.drag.film/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-instagram-square"></span>
-    Obserwuj na Instagramie
-</a>
+::large-button{link='https://www.instagram.com/avant.drag.film/' variant='outline-primary'}
+<span class="fab fa-instagram-square"></span>
+Obserwuj na Instagramie
+::
 
-<a href="https://www.facebook.com/avantdrag" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-facebook-square"></span>
-    Obserwuj na Facebooku
-</a>
+::large-button{link='https://www.facebook.com/avantdrag' variant='outline-primary'}
+<span class="fab fa-facebook-square"></span>
+Obserwuj na Facebooku
+::
 
 {gallery={
     "/img/pl/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela",

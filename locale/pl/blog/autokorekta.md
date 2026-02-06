@@ -86,12 +86,10 @@ zapraszamy na [zaimki.pl](https://zaimki.pl) oraz do kontaktu mailowego na adres
     </p>
 </section>
 
-<section>
-    <a href="https://chng.it/gFxppJDc" target="_blank" class="btn btn-primary btn-lg d-block-force">
-        <span class="fal fa-signature"></span>
-        Podpisz petycję na change.org
-    </a>
-</section>
+::large-button{link='https://chng.it/gFxppJDc'}
+<span class="fal fa-signature"></span>
+Podpisz petycję na change.org
+::
 
 ## Instrukcje zgłaszania błędów w oprogramowaniu:
 

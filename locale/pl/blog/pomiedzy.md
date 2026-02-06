@@ -63,8 +63,8 @@ Załączam trzy spośród tych udostępnionych nam przez wydawnictwo do celów p
 Dziękujemy serdecznie za podzielenie się treścią książki, ale przede wszystkim:
 dziękujemy za danie głosu osobom niebinarnym!❤️
 
-<a href="https://www.empik.com/pomiedzy-historie-osob-niebinarnych-kim-renata,p1468843855,ksiazka-p" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
-    <span class="fal fa-shopping-basket"></span>
-    Zamów na Empik.pl
-</a>
+::large-button{link='https://www.empik.com/pomiedzy-historie-osob-niebinarnych-kim-renata,p1468843855,ksiazka-p' variant='outline-primary'}
+<span class="fal fa-shopping-basket"></span>
+Zamów na Empik.pl
+::
 

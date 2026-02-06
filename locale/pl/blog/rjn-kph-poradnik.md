@@ -14,7 +14,7 @@
     "/img/pl/blog/rjn-kph-poradnik/rjn-kph-poradnik-8.jpg": "",
 }}
 
-<a href="https://www.facebook.com/neutratywy/posts/854362353516080" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-    <span class="fab fa-facebook"></span>
-    Post na profilu KPH
-</a>
+::large-button{link='https://www.facebook.com/neutratywy/posts/854362353516080' variant='outline-primary'}
+<span class="fab fa-facebook"></span>
+Post na profilu KPH
+::

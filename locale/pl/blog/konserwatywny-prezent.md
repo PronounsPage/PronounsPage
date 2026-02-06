@@ -41,10 +41,10 @@ Kto mógłby przypuścić, że stanie się to tak szybko?” – pyta Teresa Sty
 Och, to wcale nie jest szybko, ogólnopolskie media już wcześniej korzystały z form neutralnych. 
 To „DoRzeczy” odnotowało ten fakt z opóźnieniem, niemniej – doceniamy i pozdrawiamy serdecznie!
 
-<a href="https://www.facebook.com/neutratywy/posts/514041534214832" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-3">
-    <span class="fab fa-facebook"></span>
-    Post na fb
-</a>
+::large-button{link='https://www.facebook.com/neutratywy/posts/514041534214832' variant='outline-primary'}
+<span class="fab fa-facebook"></span>
+Post na fb
+::
 
 Zdjęcia podrzuciła nam Maria Bolek z [O języku](https://o-jezyku.pl),
 a materiał jako pierwszy wypatrzyła Martyna F. Zachorska, czyli [Pani od Feminatywów](https://instagram.com/paniodfeminatywow).

@@ -28,10 +28,10 @@ Ustawa wylicza kilka możliwych ważnych powodów, ale lista jest otwarta — dl
     <div class="card-body">
         <p>Zbieram na operację! Poświęciłam na otwarcie tych drzwi i przygotowanie tego poradnika dużo czasu i wysiłku — pomóżcie, proszę, żebym nie została przez to bardzo z tyłu z moją zbiórką.</p>
         <p>Można też wyłapać fajne torby i worko-plecaki z moją grafiką!</p>
-        <a href="https://zrzutka.pl/cz42tk" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-            <span class="fal fa-donate"></span>
-            A żebym ocipiała! (zrzutka.pl)
-        </a>
+        ::large-button{link='https://zrzutka.pl/cz42tk' variant='outline-primary'}
+        <span class="fal fa-donate"></span>
+        A żebym ocipiała! (zrzutka.pl)
+        ::
         <p>Przyda jej się aktualizacja, ale ten tekst był dla mnie priorytetem 🙂</p>
     </div>
 </aside>

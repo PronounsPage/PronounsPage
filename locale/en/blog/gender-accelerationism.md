@@ -24,10 +24,10 @@ written by Eme Flores & Vikky Storm and published in 2019.
 In this post I will introduce you to the content of the manifesto, but of course I'll have to leave a lot of details out
 (and tbh, I might be misunderstanding some parts of it), so I _highly_ recommend reading the full thing yourself:
 
-<a href="https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-    <span class="fal fa-book-open"></span>
-    Read the manifesto on The Anarchist Library website
-</a>
+::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto' variant='outline-primary'}
+<span class="fal fa-book-open"></span>
+Read the manifesto on The Anarchist Library website
+::
 
 So… What is gender _really_ about? The authors of the Manifesto claim that it's actually no different from our other social systems, like capitalism:
 it's also about… **labour**.
@@ -214,7 +214,7 @@ that your gender is “not supposed to” wear, your pride and your conviction.
 Because the more people say “no” to gender, the more they empower others to do the same,
 and the sooner the societal fiction of gender collapses.
 
-<a href="https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-    <span class="fal fa-book-open"></span>
-    Read the manifesto on The Anarchist Library website
-</a>
+::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto' variant='outline-primary'}
+<span class="fal fa-book-open"></span>
+Read the manifesto on The Anarchist Library website
+::

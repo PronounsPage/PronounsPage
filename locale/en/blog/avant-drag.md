@@ -125,20 +125,20 @@ This reminds me of another quote, from Willem De Kooning, displayed on his acade
 We wholeheartedly recommend Avant-Drag! It shows real emotions entwined with angst for the future and appreciation of the community.
 You can see the documentary during [DAG festival Warsaw](https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521) and during Xposed Queer Film Festival Berlin.
 
-<a href="https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-5">
-    <span class="fal fa-ticket-alt"></span>
-    Get tickets here
-</a>
+::large-button{link='https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521' variant='outline-primary'}
+<span class="fal fa-ticket-alt"></span>
+Get tickets here
+::
 
-<a href="https://www.instagram.com/avant.drag.film/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-instagram-square"></span>
-    Follow on Instagram
-</a>
+::large-button{link='https://www.instagram.com/avant.drag.film/' variant='outline-primary'}
+<span class="fab fa-instagram-square"></span>
+Follow on Instagram
+::
 
-<a href="https://www.facebook.com/avantdrag" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-facebook-square"></span>
-    Follow on Facebook
-</a>
+::large-button{link='https://www.facebook.com/avantdrag' variant='outline-primary'}
+<span class="fab fa-facebook-square"></span>
+Follow on Facebook
+::
 
 {gallery={
     "/img/en/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela",

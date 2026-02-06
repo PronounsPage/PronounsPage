@@ -47,18 +47,18 @@ TrójJednia wymyka się ograniczeniom formy i języka tak jak niebinarność wym
 
 Nie wiedziałom jak zacząć – i szczerze mówiąc, nie wiem też jak zakończyć. Chyba najlepiej najprościej: **polecam** 😉
 
-<a href="https://allegro.pl/oferta/trojjednia-niech-umarli-przewracaja-sie-w-grobach-15243156190" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-5">
-    <span class="fal fa-shopping-basket"></span>
-    Zamów na Allegro
-</a>
+::large-button{link='https://allegro.pl/oferta/trojjednia-niech-umarli-przewracaja-sie-w-grobach-15243156190' variant='outline-primary'}
+<span class="fal fa-shopping-basket"></span>
+Zamów na Allegro
+::
 
-<a href="https://www.instagram.com/nieznanyikropka/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-instagram-square"></span>
-    Śledź autora na Instagramie
-</a>
+::large-button{link='https://www.instagram.com/nieznanyikropka/' variant='outline-primary'}
+<span class="fab fa-instagram-square"></span>
+Śledź autora na Instagramie
+::
 
-<a href="https://www.facebook.com/nieznanyikropka" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-facebook-square"></span>
-    Śledź autora na Facebooku
-</a>
+::large-button{link='https://www.facebook.com/nieznanyikropka' variant='outline-primary'}
+<span class="fab fa-facebook-square"></span>
+Śledź autora na Facebooku
+::
 

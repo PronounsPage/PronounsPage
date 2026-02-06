@@ -12,9 +12,7 @@ Everyone's invited!<sup>*</sup>
 
 <sup>* with an obvious exception for trolls and queerphobes</sup>
 
-<p>
-    <a href="https://discord.pronouns.page" class="btn btn-primary d-block-force">
-        <span class="fab fa-discord"></span>
-        Join the server here!
-    </a>
-</p>
+::large-button{link='https://discord.pronouns.page'}
+<span class="fab fa-discord"></span>
+Join the server here!
+::

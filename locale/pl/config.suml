@@ -4450,6 +4450,7 @@ redirects:
     - { from: '^/cenzus', to: '/spis' }
     - { from: '^/blog/rada-j%C4%99zyka-neutralnego$', to: '/kolektyw-rjn' }
     - { from: '^/blog/rada-języka-neutralnego$', to: '/kolektyw-rjn' }
+    - { from: '^/blog/accelerationizm-genderowy$', to: '/blog/akceleracjonizm-genderowy' }
     - { from: '^/faq', to: '/pytania' }
 
 api:
