@@ -1,8 +1,8 @@
 # Niebinarny Spis Powszechny 2025 – skrócony raport
 
-<small>2025-06-29 | [@andrea](/@andrea), [@szymon](/@szymon), [@tymk](/@tymk)</small>
+:imprint{published='2025-06-29' authors=["@andrea", "@szymon", "@tymk"]}
 
-<img src="/img/pl/census/spis-2025.png" class="hero d-none" alt="">
+![](/img/pl/census/spis-2025.png){.hero.d-none}
 
 Ponieważ raporty z kolejnych edycji *Niebinarnego Spisu Powszechnego* stają się coraz bardziej obszerne,
 postanowiłośmy przygotować także skróconą wersję prezentującą skrót najważniejszych wyników.

@@ -1,6 +1,6 @@
 # Inclusive language (presentation)
 
-<small>2022-04-08 | [@andrea](/@andrea)</small>
+:imprint{published='2022-04-08' authors=["@andrea"]}
 
 A presentation prepared by Andrea for workshops with employees of a large tech company
 (click on the image to open).

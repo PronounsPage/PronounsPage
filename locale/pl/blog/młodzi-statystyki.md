@@ -1,6 +1,6 @@
 # Młodzi otwarcie deklarują płeć inną niż kobieta/mężczyzna – wnioski badaczki
 
-<small>2023-01-23 | [@Tess](/@Tess)</small>
+:imprint{published='2023-01-23' authors=["@Tess"]}
 
 ![Stockowe zdjęcie ilustracyjne przedstawiające osobę pracującą na laptopie](/img/pl/blog/laptop-ręce.jpg)
 

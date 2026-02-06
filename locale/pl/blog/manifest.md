@@ -1,6 +1,6 @@
 # Manifest Niebinarnej Polszczyzny
 
-<small>2021-04-20 | [@andrea](/@andrea)</small>
+:imprint{published='2021-04-20' authors=["@andrea"]}
 
 ![Logo naszego kolektywu z wpisaną uniesioną pięścią, na tle rozmytej flagi osób niebinarnych](/img/pl/blog/manifest-logo.png)
 

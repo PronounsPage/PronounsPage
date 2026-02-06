@@ -1,6 +1,6 @@
 # Odświeżone, wektorowe flagi
 
-<small>2025-01-01 | [@andrea](/@andrea)</small>
+:imprint{published='2025-01-01' authors=["@andrea"]}
 
 ![](/img/pl/blog/odświeżone-flagi.png)
 

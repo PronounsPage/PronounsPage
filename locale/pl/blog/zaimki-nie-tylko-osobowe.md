@@ -1,6 +1,6 @@
 # Zaimki nie tylko osobowe
 
-<small>2021-02-13 | [@andrea](/@andrea)</small>
+:imprint{published='2021-02-13' authors=["@andrea"]}
 
 ![napis „ktosio” na tle rozmytej flagi osób niebinarnych](/img/pl/blog/ktosio.png)
 

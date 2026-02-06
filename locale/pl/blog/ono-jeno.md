@@ -1,6 +1,6 @@
 # W sumie to lubię „ono/jeno”
 
-<small>2022-07-29 | [@andrea](/@andrea)</small>
+:imprint{published='2022-07-29' authors=["@andrea"]}
 
 ![Trzy kopie książki na stole](/img/pl/blog/deaver-kopie.jpg)
 

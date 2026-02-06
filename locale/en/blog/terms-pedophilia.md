@@ -1,6 +1,6 @@
 # Small change to Terms of Service – explicit ban of pedophilia advocacy
 
-<small>2022-12-01 | [@andrea](/@andrea)</small>
+:imprint{published='2022-12-01' authors=["@andrea"]}
 
 We've always been banning profiles that advocate for pedophilia
 (for example with so called “[MAP](https://www.adamhorowitzlaw.com/blog/2022/05/minor-attracted-persons-a-troubling-phrase/)” flags),

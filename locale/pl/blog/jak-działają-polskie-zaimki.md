@@ -1,6 +1,6 @@
 # Co warto wiedzieć o używaniu (i tworzeniu) zaimków?
 
-<small>2023-02-11 | [@Szymon](/@Szymon)</small>
+:imprint{published='2023-02-11' authors=["@Szymon"]}
 
 ![Zdjęcie wyciętych kawałków papieru z podpisami ułożonych w trzy grupy: „je-”, „nie–” i „-nu”; „ni-”, „j–” i „-ą”; „nie-”, „je–” i „-go”](/img/pl/blog/zaimki-wycinanki.jpg)
 

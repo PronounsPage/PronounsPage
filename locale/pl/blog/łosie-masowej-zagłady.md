@@ -1,6 +1,6 @@
 # Łosie o skrajnie lewicowych poglądach terroryzują powiatowe miasteczko
 
-<small>2023-06-29 | [@Tess](/@Tess)</small>
+:imprint{published='2023-06-29' authors=["@Tess"]}
 
 ![Kolaż fragmentów maili cytowanych w artykule na fle flagi neutratywów](/img/pl/blog/łosie-zagłady-kolaż.png)
 

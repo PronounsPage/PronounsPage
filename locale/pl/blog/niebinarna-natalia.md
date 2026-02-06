@@ -1,6 +1,6 @@
 # Niebinarna Natalia czy Niebinarne Nat? – o rysunku Szarosen
 
-<small>2023-01-29 | [@Tess](/@Tess)</small>
+:imprint{published='2023-01-29' authors=["@Tess"]}
 
 ![Rysunek przedstawiający siedzącą uśmiechniętą, zarumienioną osobę w kitkach i z ogonem noszącą koszulkę w kolorach flagi osób niebinarnych, podpisaną „Niebinarna Natalia”; dookoła inne postaci ze zbioru, ale rozmyte](/img/pl/blog/niebinarna-natalia.jpg)
 

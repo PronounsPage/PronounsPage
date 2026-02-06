@@ -1,6 +1,6 @@
 # Release Notes: Public API profiles v2
 
-<small>2022-09-24 | [@andrea](/@andrea)</small>
+:imprint{published='2022-09-24' authors=["@andrea"]}
 
 I gotta admit, I didn't plan the public API too well 😅
 I just never expected this website, let alone the API interface, to get so popular.

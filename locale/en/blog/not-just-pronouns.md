@@ -1,6 +1,6 @@
 # It's not just about pronouns!
 
-<small>2022-08-06 | [@andrea](/@andrea)</small>
+:imprint{published='2022-08-06' authors=["@andrea"]}
 
 ![A closeup of a closed eye with eyeshadow in the colours of trans flag (https://unsplash.com/photos/a0KL1Um0wBA)](/img/en/blog/trans-eyeshadow.png)
 

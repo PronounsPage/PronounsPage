@@ -1,6 +1,6 @@
 # Avant-Drag! – „Grecja musi umrzeć, abyśmy mogły żyć!”
 
-<small>2024-05-11 | [@T_Vos](/@T_Vos), [@andrea](/@andrea)</small>
+:imprint{published='2024-05-11' authors=["@T_Vos", "@andrea"]}
 
 ![Sekwencja tytułowa filmu: tekst „Avant-Drag! – Radykalne performerki reinterpretują Ateny” na lśniącym tle](/img/pl/blog/avant-drag/avant-drag.png)
 

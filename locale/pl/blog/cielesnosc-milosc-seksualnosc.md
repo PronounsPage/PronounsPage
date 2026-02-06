@@ -1,6 +1,6 @@
 # Cielesność, miłość, seksualność – Charline Vermont
 
-<small>2024-03-19 | [@andrea](/@andrea)</small>
+:imprint{published='2024-03-19' authors=["@andrea"]}
 
 ![Okładka recenzowanej książki](/img/pl/blog/cielesnosc-milosc-seksualnosc.png)
 

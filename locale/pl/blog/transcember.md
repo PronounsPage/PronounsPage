@@ -1,6 +1,6 @@
 # Pinktober, Movember… Transcember! Ogłośmy grudzień miesiącem świadomości zdrowia osób transpłciowych
 
-<small>2024-11-30 | [@Tess](/@Tess)</small>
+:imprint{published='2024-11-30' authors=["@Tess"]}
 
 ![](/img/pl/blog/transcember.png)
 

@@ -1,6 +1,6 @@
 # Patronat? Matronat? Mecenat?
 
-<small>2022-05-26 | [@andrea](/@andrea)</small>
+:imprint{published='2022-05-26' authors=["@andrea"]}
 
 W najbliższych miesiącach będą miały miejsce dwie premiery książek, które z tyłu okładki będą miały nadrukowane logo
 [kolektywu Rada Języka Neutralnego](/kolektyw-rjn) ❤️ Szczegóły już wkrótce!

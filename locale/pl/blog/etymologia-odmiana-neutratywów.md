@@ -1,6 +1,6 @@
 # Skąd bierzemy neutratywy i jak je odmieniać?
 
-<small>2022-02-12 | [@andrea](/@andrea)</small>
+:imprint{published='2022-02-12' authors=["@andrea"]}
 
 ![Mockup książki z następującą okładką: flagą osób niebinarnych, łoś, napis „Słownik Neutratywów Języka Polskiego”](/img/pl/blog/słownik-neutratywów.png)
 

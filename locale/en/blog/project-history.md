@@ -1,6 +1,6 @@
 # Short history of the project
 
-<small>2021-11-25 | [@andrea](/@andrea)</small>
+:imprint{published='2021-11-25' authors=["@andrea"]}
 
 ![Logo of zaimki.pl](/img/en/blog/zaimki.png)
 

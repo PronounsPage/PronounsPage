@@ -1,6 +1,6 @@
 # Ile jest płci
 
-<small>2021-10-12 | [@andrea](/@andrea), [@szymon](/@szymon)</small>
+:imprint{published='2021-10-12' authors=["@andrea", "@szymon"]}
 
 ![Zdjęcie ilustracyjne: Formularz, pytanie o płeć](/img/pl/blog/formularz.png)
 

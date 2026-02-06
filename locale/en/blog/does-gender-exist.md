@@ -1,6 +1,6 @@
 # Does Gender Exist? Do We Want to Abolish It?
 
-<small>2024-06-10 | [@andrea](/@andrea)</small>
+:imprint{published='2024-06-10' authors=["@andrea"]}
 
 ![A picture of a person wearing a face mask and sunglasses, participating in a protest, and holding a sign that says: My favourite season is the FALL of the patriarchy](/img/en/blog/fall-of-the-patriarchy.png)
 <p style="margin-top: -.75rem"><small class="text-muted">Photo by <a href="https://unsplash.com/fr/@gmalhotra?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Gayatri Malhotra</a> on

@@ -1,6 +1,6 @@
 # Zaimkowa równia pochyła
 
-<small>2023-12-13 | [@andrea](/@andrea)</small>
+:imprint{published='2023-12-13' authors=["@andrea"]}
 
 Wydawało mi się, że mimo językowego skomplikowania polszczyzny nasze postulaty są względnie proste
 i że udaje nam się je w czytelny sposób przekazać. Okazuje się jednak, że nie wszyscy dają radę zrozumieć

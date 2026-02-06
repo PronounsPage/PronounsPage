@@ -1,6 +1,6 @@
 # (r)ewolucja językowa na naszych oczach
 
-<small>2021-12-26 | [@andrea](/@andrea)</small>
+:imprint{published='2021-12-26' authors=["@andrea"]}
 
 ![Wykres liczby tekstów kultury używających niebinarnego języka w zależności od roku wydania; poniżej dziesięciu tekstów rocznie przed 2019 rokiem, 20 tekstów w 2019, 78 w 2020 i 132 w 2021](/img/pl/blog/korpus-wykres-2021.png)
 

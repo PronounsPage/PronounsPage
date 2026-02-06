@@ -1,6 +1,6 @@
 # Anna Brzezińska wyłuskuje queerowe osoby z kart historii
 
-<small>2024-05-28 | [@Tess](/@Tess)</small>
+:imprint{published='2024-05-28' authors=["@Tess"]}
 
 „Kiedyś tego nie było”, „nowomodne wymysły” – to popularne reakcje na dowolną kwestię związaną z tożsamością, nim ta trafi do mainstreamu. Pytanie brzmi, co my właściwie wiemy o tym „kiedyś”…
 

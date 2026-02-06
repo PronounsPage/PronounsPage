@@ -1,6 +1,6 @@
 # Nasz radykalny projekt polityczny
 
-<small>2022-04-26 | [@andrea](/@andrea)</small>
+:imprint{published='2022-04-26' authors=["@andrea"]}
 
 ![Screenshot strony z omawianą audycją](/img/pl/blog/tokfm-janiszewski.png)
 

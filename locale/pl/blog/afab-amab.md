@@ -1,6 +1,6 @@
 # Czy określenia AFAB i AMAB są transfobiczne?
 
-<small>2022-04-07 | [@andrea](/@andrea)</small>
+:imprint{published='2022-04-07' authors=["@andrea"]}
 
 ![](/img/pl/blog/gs-afab.jpg)
 

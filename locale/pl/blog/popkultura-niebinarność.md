@@ -1,6 +1,6 @@
 # Bella Ramsey, Emma D’Arcy i inni. Popkultura nie pozwoli Wam ignorować niebinarności
 
-<small>2023-01-19 | [@Tess](/@Tess)</small>
+:imprint{published='2023-01-19' authors=["@Tess"]}
 
 ![Opis poniżej](/img/pl/blog/niebinarne-gwiazdy.png)
 

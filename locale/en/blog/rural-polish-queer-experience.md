@@ -1,6 +1,6 @@
 # Surviving the Modern World Starts with Leaning on Each Other. Perspective of a Polish Queers Self-organizing a Better Life.
 
-<small>2025-02-09 | [@T_Vos](/@T_Vos)</small>
+:imprint{published='2025-02-09' authors=["@T_Vos"]}
 
 ![Grayscale picture of a person sitting on a ground, with their back to the camera. The only colour that pops out is a rainbow splash behind their back.](/img/en/blog/rainbow-gray.jpeg)
 

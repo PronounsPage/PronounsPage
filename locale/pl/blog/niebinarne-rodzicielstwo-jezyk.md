@@ -1,6 +1,6 @@
 # Niebinarne rodzicielstwo, część II. Niebinarny rodzic w języku
 
-<small>2023-08-27 | [@Tess](/@Tess)</small>
+:imprint{published='2023-08-27' authors=["@Tess"]}
 
 **Odkąd napisałom na swoim blogu, że jestem w ciąży, zaczęłom otrzymywać pytania: „to kim właściwie będziesz?”. 
 Ich forma i kontekst nie pozostawiały wątpliwości – między wierszami był tam przekaz: póki nie masz dziecka,

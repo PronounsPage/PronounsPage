@@ -1,6 +1,6 @@
 # Those scary pronouns
 
-<small>2021-08-22 | [@andrea](/@andrea)</small>
+:imprint{published='2021-08-22' authors=["@andrea"]}
 
 ![Sylvia Dziuba on Medium: Demanding Pronouns. No, I don’t want to give you mine, and I don’t want to know yours.](/img/en/blog/demanding-pronouns.png)
 

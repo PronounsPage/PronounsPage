@@ -1,6 +1,6 @@
 # Honoryfiki? Z czym to się je?
 
-<small>2025-09-29 | [@tymk](/@tymk)</small>
+:imprint{published='2025-09-29' authors=["@tymk"]}
 
 Honoryfiki, czyli zwroty grzecznościowe, to typowe w polskim „pan(i)”, któreno używa się wobec osób,
 z którymi nie jesteśmy blisko,  np. do os. nieznajomej na chodniku, kiedy pytamy się o drogę.

@@ -1,6 +1,6 @@
 # Tusk likwiduje urząd Ministry ds. Równości. Rząd oficjalnie queerfobiczny, a Nowa Lewica rozczarowuje
 
-<small>2025-07-28 | [@Tess](/@Tess)</small>
+:imprint{published='2025-07-28' authors=["@Tess"]}
 
 **Media i część organizacji piszą o odwołaniu ze stanowiska Katarzyny Kotuli, ale przecież dymisja konkretnej osoby nie jest esencją tego, co zaprezentował Donald Tusk w ramach rekonstrukcji rządu. Zlikwidowane zostało stanowisko – Ministry ds. Równości. Tym samym rząd dał nam jasny komunikat: w Polsce jest przyzwolenie na queerfobię i dyskryminację.**
 

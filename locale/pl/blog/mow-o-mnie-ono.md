@@ -1,6 +1,6 @@
 # Mów o mnie ono — cenny reportaż o młodych osobach trans
 
-<small>2022-11-08 | [@Szymon](/@Szymon)</small>
+:imprint{published='2022-11-08' authors=["@Szymon"]}
 
 ![Okładka recenzowanej książki](/img/pl/blog/mow-o-mnie-ono.jpg)
 

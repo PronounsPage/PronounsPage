@@ -1,6 +1,6 @@
 # On throwing around queerphobia accusations
 
-<small>2021-08-19 | [@andrea](/@andrea)</small>
+:imprint{published='2021-08-19' authors=["@andrea"]}
 
 One day we were having technical issues: the emails with login codes were being sent out as requested,
 but for many people they were ending up in the spam folder.

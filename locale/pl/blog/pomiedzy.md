@@ -1,6 +1,6 @@
 # Renata Kim – „Pomiędzy. Historie osób niebinarnych”
 
-<small>2024-04-01 | [@andrea](/@andrea)</small>
+:imprint{published='2024-04-01' authors=["@andrea"]}
 
 ![Na czerwonym tle okładka książki: przeplatane palce, z lewej strony ze szpiczastymi paznokciami pomalowanymi na czerwono, z prawej ucięte krótko i niepomalowane. U góry napis „Renata Kim”, na dole „Pomiędzy”, poniżej „Historie osób niebinarnych” i logo wydawnictwa Luna](/img/pl/blog/renata-kim-pomiedzy.png)
 

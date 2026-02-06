@@ -1,6 +1,6 @@
 # Pierwsze urodziny projektu!
 
-<small>2021-07-23 | [@andrea](/@andrea)</small>
+:imprint{published='2021-07-23' authors=["@andrea"]}
 
 [Rada Języka Neutralnego](/kolektyw-rjn) już od roku walczy z wszechobecnym androcentryzmem językowym oraz pomaga osobom niebinarnym
 wyrażać swą płeć w języku polskim. A teraz świętuje swoje pierwsze urodziny i czeka na Wasze pytania!

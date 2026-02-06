@@ -1,6 +1,6 @@
 # Automisgendering – gdy robisz sobie, co tobie niemiłe (a także o skutkach ubocznych)
 
-<small>2023-08-26 | [@Tess](/@Tess)</small>
+:imprint{published='2023-08-26' authors=["@Tess"]}
 
 ![Zdjęcie główne jest połączeniem fragmentu zdjęcia Red Neon Signage autorstwa Marah Bashir (Unsplash.com) oraz flagi osób niebinarnych. Przedstawia neon będący wizualizacją złamanego serca na tle barw żółtej, białej, fioletowej i czarnej.](/img/pl/blog/broken-heart.jpg)
 

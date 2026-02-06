@@ -1,6 +1,6 @@
 # Trzy modele płci
 
-<small>2024-06-16 | [@andrea](/@andrea)</small>
+:imprint{published='2024-06-16' authors=["@andrea"]}
 
 ![Ilustracja trzech modeli. Pierwsza część składa się z dwóch pudełek, różowego z rysunkiem sromu i symbolem ♀ oraz niebieskiego z rysunkiem penisa i symbolem ♂. Druga część składa się z pionowej linii przechodzącej w gradiencie od różowego (oznaczonego ♀) przez fioletowy (oznaczonego ⚧) do niebieskiego (oznaczonego ♂). Trzecia część to fioletowa ikona zaciśniętej pięści.](/img/pl/blog/three-models.png)
 

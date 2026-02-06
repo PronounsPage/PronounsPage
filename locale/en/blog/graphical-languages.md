@@ -1,6 +1,6 @@
 # Graphical representation of languages?
 
-<small>2024-08-18 | [@andrea](/@andrea)</small>
+:imprint{published='2024-08-18' authors=["@andrea"]}
 
 ![A collage of a bunch of methods mentioned later in the article (list of languages with graphemes, a map, Duolingo's flags, combined flags…)](/img/en/blog/graphical-languages/graphical-languages.png)
 

@@ -1,6 +1,6 @@
 # Poradnik języka neutralnego płciowo
 
-<small>2021-08-28 | [@Sybil](/@Sybil)</small>
+:imprint{published='2021-08-28' authors=["@Sybil"]}
 
 Prezentacja Sybila stworzona na V Kongres Anarchistyczny Kongresono (kliknij na obrazek, aby otworzyć).
 

@@ -1,6 +1,6 @@
 # We could use a better word for “grammatical gender”
 
-<small>2024-10-26 | [@andrea](/@andrea)</small>
+:imprint{published='2024-10-26' authors=["@andrea"]}
 
 Many languages have “genders” – a system of separating nouns into classes. Those classes then follow different declension rules
 or are used with different articles. Sometimes it has nothing to do with human genders,

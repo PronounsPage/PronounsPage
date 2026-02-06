@@ -1,6 +1,6 @@
 # We're consulting on a civil partnerships bill in Poland!
 
-<small>2024-03-21 | [@Tess](/@Tess), [@andrea](/@andrea)</small>
+:imprint{published='2024-03-21' authors=["@Tess", "@andrea"]}
 
 ![](/img/pl/blog/kprm-konsultacja.png)
 

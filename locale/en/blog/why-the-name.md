@@ -1,6 +1,6 @@
 # Why the name “Neutral Language Council”?
 
-<small>2021-11-25 | [@andrea](/@andrea)</small>
+:imprint{published='2021-11-25' authors=["@andrea"]}
 
 <img src="/img/en/logo/logo-full.png" class="hero invertible my-4" alt="Logo of the collective">
 

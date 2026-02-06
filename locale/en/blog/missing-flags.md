@@ -1,6 +1,6 @@
 # Missing custom flags
 
-<small>2022-10-01 | [@andrea](/@andrea)</small>
+:imprint{published='2022-10-01' authors=["@andrea"]}
 
 I've recently done a big restructuring of database schema in order to be able to start adding new features to the cards.
 More info in the blog post: [Release Notes: Public API profiles v2](/blog/release-notes-profile-v2).

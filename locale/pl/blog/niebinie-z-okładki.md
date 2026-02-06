@@ -1,6 +1,6 @@
 # Niebinie z okładki. Alin Szewczyk w lipcowym numerze „Elle”
 
-<small>2023-09-16 | [@Tess](/@Tess)</small>
+:imprint{published='2023-09-16' authors=["@Tess"]}
 
 ![Alin Szewczyk na okładce „Elle”; fotografia: Lola Banet, make-up: Anna Kobalczyk, strój: Valentino.](/img/pl/blog/elle-alin.jpg)
 

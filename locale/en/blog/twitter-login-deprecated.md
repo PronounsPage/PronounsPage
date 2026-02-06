@@ -1,6 +1,6 @@
 # We don't recommend using Twitter login
 
-<small>2022-11-13 | [@andrea](/@andrea)</small>
+:imprint{published='2022-11-13' authors=["@andrea"]}
 
 We've always been [delegating user authentication](https://avris.it/blog/passwords-are-passé)
 to companies and open-source communities that have better resources than us to handle security concerns,

@@ -1,6 +1,6 @@
 # Kobiece dane mimo „M” w dowodzie – wywiad z Hanną Talczewską o odważnych wyborach tranzycyjnych
 
-<small>2024-04-29 | [@Tess](/@Tess)</small>
+:imprint{published='2024-04-29' authors=["@Tess"]}
 
 ![Zdjęcie profilowe Hanny](/img/pl/blog/hanna-talczewska.png)
 

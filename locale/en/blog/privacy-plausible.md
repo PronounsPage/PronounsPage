@@ -1,6 +1,6 @@
 # Privacy issue disclosure (mitigated)
 
-<small>2022-09-28 | [@andrea](/@andrea)</small>
+:imprint{published='2022-09-28' authors=["@andrea"]}
 
 Users' cards are public – that's the whole point of them. But it's its owner's choice not only what exactly to put in their card,
 but also whom and how to send a link to it. Links to the cards are _not secret_, and they're obviously meant to be _shared_ –

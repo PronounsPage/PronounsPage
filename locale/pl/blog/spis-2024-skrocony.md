@@ -1,8 +1,8 @@
 # Niebinarny Spis Powszechny 2024 – skrócony raport
 
-<small>2024-04-15 | [@szymon](/@szymon), [@andrea](/@andrea), [@tess](/@tess)</small>
+:imprint{published='2024-04-15' authors=["@szymon", "@andrea", "@tess"]}
 
-<img src="/img/pl/census/spis-2024.png" class="hero d-none" alt="">
+![](/img/pl/census/spis-2024.png){.hero.d-none}
 
 Ponieważ raporty z kolejnych edycji Niebinarnego Spisu Powszechnego stają się coraz bardziej obszerne,
 w tym roku postanowiłośmy przygotować także skróconą wersję prezentującą skrót najważniejszych wyników.
