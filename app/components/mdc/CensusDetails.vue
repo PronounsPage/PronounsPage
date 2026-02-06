@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import _ from 'lodash';
+
 const props = defineProps<{
     groups: Record<string, string>;
     keys?: string[];
@@ -9,7 +11,7 @@ const visibleGroups = computed(() => {
     if (props.keys === undefined) {
         return props.groups;
     }
-    return Object.fromEntries(Object.entries(props.groups).filter(([key]) => props.keys!.includes(key)));
+    return _.pick(props.groups, props.keys);
 });
 </script>
 
