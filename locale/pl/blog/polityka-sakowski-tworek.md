@@ -1,6 +1,6 @@
 # Sprzeciwiamy się dezinformacji na łamach tygodnika „Polityka”
 
-<small>2024-06-22 | [Kolektyw „Rada Języka Neutralnego”](/kolektyw-rjn), [Tess](/@tess)</small>
+:imprint{published='2024-06-22' :authors='["Kolektyw „Rada Języka Neutralnego”": "/kolektyw-rjn", "@tess"]'}
 
 ![](/img/pl/blog/polityka-sakowski-tworek.png)
 

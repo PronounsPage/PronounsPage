@@ -1,6 +1,12 @@
 # Announcing Pronouns.page Community Discord server!
 
-<small>2024-07-25 | Collective</small>
+::imprint
+---
+published: '2024-07-25'
+authors:
+  - "Collective „Neutral Language Council”": "/team"
+---
+::
 
 ![Logo of the Community server (PP logo on a pastel rainbow background) next to Discord's logo. Below text: discord.pronouns.page](/img/en/blog/community-discord.png)
 

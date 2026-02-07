@@ -1,6 +1,12 @@
 # Our new logo
 
-<small>2022-01-28 | Collective</small>
+::imprint
+---
+published: '2022-01-28'
+authors:
+- "Collective „Neutral Language Council”": "/team"
+---
+::
 
 Pronouns.page started as a simple, tiny project – and its logo reflected that fact:
 it was just a generic icon of tags (representing pronouns and labels).

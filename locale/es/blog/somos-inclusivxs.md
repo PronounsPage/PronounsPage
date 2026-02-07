@@ -1,6 +1,13 @@
 # Sip, somos inclusivxs
 
-<small>2021-08-31 | Colectivo</small>
+::imprint
+---
+published: '2021-08-31'
+authors:
+ - "Cooperativa “Consejo de Lenguaje Neutro”": "/team"
+---
+::
+
 
 Somos un colectivo queer. Todes nosotres sabemos perfectamente bien cómo se siente que se cuestionen, ridiculicen,
 e invaliden nuestras identidades. Y definitivamente no queremos hacer a nuestres hermanes queer pasar por lo mismo.
