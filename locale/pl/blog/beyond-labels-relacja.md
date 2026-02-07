@@ -10,7 +10,7 @@ Słowem wstępu: Beyond Labels to pierwsze w Polsce Inkluzywne Targi Pracy, któ
 
 Targi trwały dwa dni, ale niestety udało mi się pojawić tylko w sobotę – szczerze żałuję, ponieważ ominęło mnie wiele interesujących rzeczy. Atmosfera wydarzenia była niesamowita – z jednej strony niezwykły profesjonalizm, z drugiej przytulność i poczucie przynależności.
 
-{embed=//youtube.com/embed/dTZbXWaM2Tg=Beyond Labels WSPÓLNOŚĆ - trzecia edycja włączających targów pracy już 11 i 12/10 w Krakowie!}
+:video-embed{source='https://youtube.com/embed/dTZbXWaM2Tg' title='Beyond Labels WSPÓLNOŚĆ - trzecia edycja włączających targów pracy już 11 i 12/10 w Krakowie!'}
 
 Wydarzenie zostało podzielone na trzy bloki: strefę rozmów, w której odbywały się panele dyskusyjne oraz wykłady, strefę wystawową, na której w piątek prezentowały się inkluzywne firmy, a w sobotę – queerowe i sojusznicze organizacje, oraz strefę wytchnieniową, na której można było złapać oddech czy odprężyć się po przebodźcowaniu. Ponadto wszystkie osoby obecne na targach mogły zgłosić się na anonimowe, bezpłatne badania. Przy wejściu każda osoba otrzymywała wklepkę z miejscem na wpisanie imienia i zaimków; ponadto znajdował się tam plakat zachęcający do przedstawiania się z ich użyciem.
 

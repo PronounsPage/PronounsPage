@@ -4,8 +4,8 @@
 
 ![](/img/pl/blog/eurovision-2024.png)
 
-:prose-alert
-:prose-icon{v='exclamation-triangle"'} **Content warnings:**
+::prose-alert
+:prose-icon{v='exclamation-triangle'} **Content warnings:**
 This text contains a mention of sexual violence
 ::
 
@@ -34,7 +34,7 @@ Olly wrote his Eurovision song together with Danny L. Harle, a well-known UK pro
 “Dizzy” is a song about losing oneself in love. It will be heard both during the first semi-final of Eurovision
 and during the Saturday final.
 
-{embed=//youtube.com/embed/mvs92WfR8lM=Olly Alexander – Dizzy}
+:video-embed{source='https://youtube.com/embed/mvs92WfR8lM' title='Olly Alexander – Dizzy'}
 
 ## 🇮🇪 Bambie Thug – Doomsday Blue
 
@@ -49,7 +49,7 @@ They describe it as an “electric-metal breakdown”. The song contains numerou
 including the famous Avada Kedavra. The lyrics are about an unnamed close person who raped Bambie in May 2023;
 writing the song and performing it at Eurovision in May is meant to “curse” those memories and the perpetrator.
 
-{embed=//youtube.com/embed/eA2fKlT8Khw=Bambie Thug – Doomsday Blue}
+:video-embed{source='https://youtube.com/embed/eA2fKlT8Khw' title='Bambie Thug – Doomsday Blue'}
 
 ## 🇨🇭Nemo – The Code
 
@@ -64,7 +64,7 @@ Nemo sings how coming out gave Nemo a sense of freedom to break the "code" of so
 We'll hear Nemo's song during the Thursday semi-final and probably during the Saturday final.
 At the time of writing this article, Nemo is among the favorites to win the contest.
 
-{embed=//youtube.com/embed/kiGDvM14Kwg=Nemo – The Code}
+:video-embed{source='https://youtube.com/embed/kiGDvM14Kwg' title='Nemo – The Code'}
 
 ## 🇦🇺 Electric Fields - One Milkali (One Blood)
 
@@ -85,4 +85,4 @@ One Mikali is a song promoting interpersonal dialogue and resolving conflicts th
 praising the culture of Australian Aboriginal People (from which Zaachariaha comes).
 The lyrics are in English and in the Yankunytjatjara language.
 
-{embed=//youtube.com/embed/tJ2IaHxCvdw=Electric Fields - One Milkali}
+:video-embed{source='https://youtube.com/embed/tJ2IaHxCvdw' title='Electric Fields - One Milkali'}

@@ -27,7 +27,7 @@ so that we can consciously vote on them. We heard that we were at home in the Ch
 I realize that politics is politics and I may be wrong, but at this point I sincerely believe that Katarzyna Kotula
 wants to fight for our rights and is outraged that they are not yet obvious to everyone.
 
-{embed=//youtube.com/embed/Dpaj1DBG3ek=Polish news station TVN24 on the meeting}
+:video-embed{source='https://youtube.com/embed/Dpaj1DBG3ek' title='Polish news station TVN24 on the meeting'}
 
 The meeting consisted of two parts: presentation and discussion. First, people from our community, i.e. Mirosława Makuchowska
 ([“Campaign Against Homophobia”](https://kph.org.pl/en/)) and Hubert Sobecki ([“Love Does Not Exclude”](https://mnw.org.pl/en/)), briefly recalled the history of the Polish LGBTQIAP+ movement,

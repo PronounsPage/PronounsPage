@@ -29,7 +29,7 @@ It was designed by [詩央 / Shio](/@shio_o). In a simple yet distinctive shape 
 
 Thanks to [Daniel / Kris](/@CtrlAltGr) we can also present the new logo and the idea behind it using a cool video: 
 
-{embed=//player.vimeo.com/video/672093735?h=2f5f7fe10c=Pronouns.page – logo reveal}
+:video-embed{source='https://player.vimeo.com/video/672093735?h' title='2f5f7fe10c=Pronouns.page – logo reveal'}
 
 The new logo comes with an extra little feature:
 [Andrea](/@andrea) made sure that hovering your mouse over the logo in the header will reveal

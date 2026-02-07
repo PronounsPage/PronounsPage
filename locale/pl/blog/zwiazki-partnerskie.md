@@ -12,7 +12,7 @@ Ministra ds. Równości Katarzyna Kotula zaprosiła osoby aktywistyczne z całej
 
 **Zacznę może od podsumowania, bo to przecież jest dla większości osób najistotniejsze: uważam, że spotkanie było nie tylko ważne, ale i owocne. Ministra ds. Równości pokazała, że głos queerowej społeczności jest dla niej ważny, nasze potrzeby są jej znane, a ustawę o związkach partnerskich traktuje poważnie i nie zamierza podpisać się pod wydmuszką. Spotkanie queerowej społeczności z rządem na szczeblu ministerialnym to nowość, ale bynajmniej nie coś jednorazowego – już zostały zapowiedziane kolejne prekonsultacje; do ich czasu mamy jako organizacje przemyśleć konkretne kwestie, by móc nad nimi świadomie zagłosować. Usłyszałośmy, że w Kancelarii Prezesa Rady Ministrów jesteśmy u siebie. Zdaję sobie sprawę, że polityka jest polityką i mogę się pomylić, ale w tym momencie szczerze wierzę, że Katarzyna Kotula chce walczyć o nasze prawa i jest oburzona, że nie są one jeszcze oczywistością dla wszystkich.**
 
-{embed=//youtube.com/embed/Dpaj1DBG3ek=TVN24 o spotkaniu}
+:video-embed{source='https://youtube.com/embed/Dpaj1DBG3ek' title='TVN24 o spotkaniu'}
 
 Spotkanie składało się z dwóch części: prezentacji oraz dyskusji. Osoby z naszej społeczności, czyli Mirosława Makuchowska (Kampania Przeciw Homofobii) i Hubert Sobecki (Miłość Nie Wyklucza), przypomniały w telegraficznym skrócie historię polskiego ruchu LGBTQIAP+, ze szczególnym uwzględnieniem postulatów związków partnerskich i równości małżeńskiej oraz poprzednich projektów ustaw, wraz z ich wadami i zaletami. Ministra Joanna Knapińska z Rządowego Centrum Legislacji przedstawiła z kolei, jak dokładnie wygląda praca nad każdą ustawą, ze szczególnym uwzględnieniem procesów konsultacji i prekonsultacji.
 

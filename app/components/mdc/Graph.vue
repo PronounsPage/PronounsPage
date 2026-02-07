@@ -6,9 +6,6 @@ const props = defineProps<{
 }>();
 
 const src = computed(() => {
-    if (!props.source) {
-        return 'fooo';
-    }
     if (!props.source.includes('%group%')) {
         return props.source;
     }

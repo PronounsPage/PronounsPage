@@ -25,8 +25,6 @@ export default async function parseMarkdown(markdown: string, _translator: Trans
                 }
                 return `<div class="mb-3 text-center"><img ${attrs} class="${classNames}" loading="lazy"></div>`;
             })
-            .replace(/<p>{embed=\/\/(.+?)=(.+?)}<\/p>/g, '<div style="position: relative;height: 0;padding-bottom: 56.25%;"><iframe src="https://$1" title="$2" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups" style="position: absolute;top: 0; left: 0;width: 100%;height: 100%;border:0;"></iframe></div>')
-            .replace(/<p>{graph=([^}]+)}<\/p>/g, '<iframe class="graph" src="$1.html" loading="lazy"></iframe>')
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
             .replace(/ id=""/g, '')
             .replace(/<p>{wide_table}<\/p>/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')

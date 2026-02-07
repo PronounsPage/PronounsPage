@@ -4,7 +4,7 @@
 
 <img src="/img/en/blog/alpha-males.png" class="d-none" alt="Screenshot of a tweet quoted below. A meme with a muscular doge labeled “Trans Guys – I am a man, in spite of a society that insisted otherwise from birth” and a sad doge labeled “Alpha Males – To be a man, I have to do arbitrary performative nonsense perfectly or my card will be revoked!”">
 
-:prose-alert
+::prose-alert
 :prose-icon{v='exclamation-triangle"'} **Content warning**: homophobic slur
 ::
 

@@ -10,7 +10,7 @@
     </li>
 </ul>
 
-:prose-alert
+::prose-alert
 :prose-icon{v='exclamation-triangle"'} **Content warning:**
 This blog post addresses intolerance against the LGBTQ+ community
 ::
