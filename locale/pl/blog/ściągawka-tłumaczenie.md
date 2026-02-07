@@ -9,7 +9,7 @@ authors:
     - "@Lunis"
     - "@andrea"
 links:
-    - "mykofanes·blogspot·com": "https://mykofanes.blogspot.com/2021/05/tumaczenie-zaimkow-sciagawka.html"
+    - "mykofanes.blogspot.com": "https://mykofanes.blogspot.com/2021/05/tumaczenie-zaimkow-sciagawka.html"
 ---
 ::
 

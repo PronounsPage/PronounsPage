@@ -50,11 +50,14 @@ Stworzenie pojęcia związków partnerskich okazało się wymagać nowelizacji p
 
 — Anna Tess Gołębiowska
 
-{gallery={
-    "/img/pl/blog/kprm-2-1.jpg": "",
-    "/img/pl/blog/kprm-2-2.jpg": "",
-    "/img/pl/blog/kprm-2-3.jpg": "",
-    "/img/pl/blog/kprm-2-4.jpg": "",
-    "/img/pl/blog/kprm-2-5.jpg": "",
-    "/img/pl/blog/kprm-2-6.jpg": "",
-}}
+::gallery
+---
+images:
+    "/img/pl/blog/kprm-2-1.jpg": ""
+    "/img/pl/blog/kprm-2-2.jpg": ""
+    "/img/pl/blog/kprm-2-3.jpg": ""
+    "/img/pl/blog/kprm-2-4.jpg": ""
+    "/img/pl/blog/kprm-2-5.jpg": ""
+    "/img/pl/blog/kprm-2-6.jpg": ""
+---
+::

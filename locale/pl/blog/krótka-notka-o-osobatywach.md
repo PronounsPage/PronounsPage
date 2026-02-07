@@ -6,7 +6,7 @@ published: '2021-03-27'
 authors:
     - "@Sybil"
 links:
-    - "mykofanes·blogspot·com": "https://mykofanes.blogspot.com/2021/03/krotka-notka-o-osobatywach.html"
+    - "mykofanes.blogspot.com": "https://mykofanes.blogspot.com/2021/03/krotka-notka-o-osobatywach.html"
 ---
 ::
 

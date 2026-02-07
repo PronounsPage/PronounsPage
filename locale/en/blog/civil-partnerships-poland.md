@@ -95,9 +95,13 @@ so those organizations must speak with _your_ voice.**
 
 — Anna Tess Gołębiowska (ono/jego, they/them)
 
-{gallery={
-    "/img/pl/blog/kprm-konsultacje-1.jpg": "! Tess and Ali Kopacz (on/jego) from the collective Równoważni_k",
-    "/img/pl/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) from niebinarnosc.pl, Katarzyna Kotula and Tess",
-    "/img/pl/blog/kprm-konsultacje-3.jpg": "! Minister Joanna Knapińska from the Government Legislation Center",
-    "/img/pl/blog/kprm-konsultacje-4.jpg": "! In front of the Chancellery of the Prime Minister",
-}}
+::gallery
+---
+labels: true
+images:
+    "/img/pl/blog/kprm-konsultacje-1.jpg": "Tess and Ali Kopacz (on/jego) from the collective Równoważni_k"
+    "/img/pl/blog/kprm-konsultacje-2.jpg": "Lu Olszewski (ona/jej) from niebinarnosc.pl, Katarzyna Kotula and Tess"
+    "/img/pl/blog/kprm-konsultacje-3.jpg": "Minister Joanna Knapińska from the Government Legislation Center",
+    "/img/pl/blog/kprm-konsultacje-4.jpg": "In front of the Chancellery of the Prime Minister"
+---
+::

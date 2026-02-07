@@ -2,29 +2,6 @@ import type { Translator } from '#shared/translations/translator.ts';
 
 const replaceQuoteEntity = (string: string): string => string.replace(/&quot;/g, '"');
 
-const generateGallery = (_: string, itemsString: string) => {
-    const items: Record<string, string> = JSON.parse(`{${replaceQuoteEntity(itemsString).replace(/,\s*$/, '')}}`);
-
-    const label = (alt: string): string => {
-        if (!alt.startsWith('! ')) {
-            return '';
-        }
-
-        return `<p class="small mt-2">${alt.substring(2)}</p>`;
-    };
-
-    const cells = Object.entries(items).map(([src, alt]) => `
-        <div class="col-6 col-lg-4 columnist-column mb-3">
-            <a href="${src}" target="_blank" rel="noopener">
-                <img src="${src}" alt="${alt.startsWith('! ') ? alt.substring(2) : alt}">
-            </a>
-            ${label(alt)}
-        </div>
-    `);
-
-    return `<div class="row columnist-wall--disabled">${cells.join('')}</div>`;
-};
-
 export interface MarkdownInfo {
     title: string | null;
     img: string | null;
@@ -54,7 +31,6 @@ export default async function parseMarkdown(markdown: string, _translator: Trans
             .replace(/ id=""/g, '')
             .replace(/<p>{wide_table}<\/p>/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
             .replace(/<p>{\/wide_table}<\/p>/g, '</div>')
-            .replace(/<p>{gallery={(.*?)}}<\/p>/gms, generateGallery)
             .replace(/(?<![\w!])!!([^<>]*?)!!(?![\w!])/g, (_: string, spoilerString: string): string => {
                 return `<span class="spoiler">${spoilerString}</span>`;
             })

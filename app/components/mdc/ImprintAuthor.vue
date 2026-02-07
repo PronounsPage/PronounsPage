@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Author } from './Imprint.vue';
+import { flattenYamlDict } from "#shared/mdc.ts";
 
 defineProps<{
     author: Author;
@@ -12,7 +13,7 @@ defineProps<{
         <span v-else>{{ author }}</span>
     </template>
     <template v-else>
-        <template v-for="(url, display) in author" :key="url">
+        <template v-for="(url, display) in flattenYamlDict(author)" :key="url">
             <a :href="url" target="_blank" rel="noopener">{{ display }}</a>
         </template>
     </template>

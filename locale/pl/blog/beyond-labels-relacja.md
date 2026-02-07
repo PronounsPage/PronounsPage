@@ -40,14 +40,17 @@ Wspomnę też jeszcze o lokalizacji. Klaster Innowacji Społeczno-Gospodarczych 
 
 — Anna Tess Gołębiowska
 
-{gallery={
-    "/img/pl/blog/beyond-labels/beyond-labels-1.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-2.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-3.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-4.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-5.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-6.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-7.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-8.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-9.jpg": "",
-}}
+::gallery
+---
+images:
+    "/img/pl/blog/beyond-labels/beyond-labels-1.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-2.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-3.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-4.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-5.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-6.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-7.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-8.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-9.jpg": ""
+---
+::

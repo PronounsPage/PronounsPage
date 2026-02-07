@@ -53,11 +53,14 @@ przygotowaną przez [Szymona Miśka](/@szymon) z naszego Kolektywu.
 Koniecznie muszę też wspomnieć o cudownych ilustracjach autorstwa Dawida Grzelaka!
 Załączam trzy spośród tych udostępnionych nam przez wydawnictwo do celów promocyjnych:
 
-{gallery={
-    "/img/pl/blog/pomiedzy-ilustracja-1.png": "",
-    "/img/pl/blog/pomiedzy-ilustracja-2.png": "",
-    "/img/pl/blog/pomiedzy-ilustracja-3.png": "",
-}}
+::gallery
+---
+images:
+    "/img/pl/blog/pomiedzy-ilustracja-1.png": ""
+    "/img/pl/blog/pomiedzy-ilustracja-2.png": ""
+    "/img/pl/blog/pomiedzy-ilustracja-3.png": ""
+---
+::
 
 „Pomiędzy” to zbiór fascynujących rozmów, które nie tylko edukują, ale też w wielu miejscach napawają optymizmem na przyszłość.
 Dziękujemy serdecznie za podzielenie się treścią książki, ale przede wszystkim:

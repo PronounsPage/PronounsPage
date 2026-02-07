@@ -44,13 +44,13 @@ Tutaj mały drobiazg: catering był w całości wegetariański, w większości w
 :prose-icon{v='file'} Nasze wybrane postulaty (PDF)
 ::
 
-{gallery={
-    "/img/pl/blog/kprm-konsultacje-1.jpg": "! Tess i Ali Kopacz (on/jego) z kolektywu Równoważni_k",
-    "/img/pl/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) z niebinarnosc.pl, Katarzyna Kotula i Tess",
-    "/img/pl/blog/kprm-konsultacje-3.jpg": "! Ministra Joanna Knapińska z Rządowego Centrum Legislacji",
-    "/img/pl/blog/kprm-konsultacje-4.jpg": "! Przed Kancelarią Prezesa Rady Ministrów",
-}}
-
-<!--
-TODO https://allmylinks.com/queer-ali
--->
+::gallery
+---
+labels: true
+images:
+    "/img/pl/blog/kprm-konsultacje-1.jpg": "Tess i Ali Kopacz (on/jego) z kolektywu Równoważni_k"
+    "/img/pl/blog/kprm-konsultacje-2.jpg": "Lu Olszewski (ona/jej) z niebinarnosc.pl, Katarzyna Kotula i Tess"
+    "/img/pl/blog/kprm-konsultacje-3.jpg": "Ministra Joanna Knapińska z Rządowego Centrum Legislacji"
+    "/img/pl/blog/kprm-konsultacje-4.jpg": "Przed Kancelarią Prezesa Rady Ministrów"
+---
+::

@@ -137,22 +137,24 @@ Dokument możesz zobaczyć podczas [festiwalu DAG w Warszawie](https://mdag.pl/2
 :prose-icon{v='facebook-square' set='b'} Obserwuj na Facebooku
 ::
 
-{gallery={
-    "/img/pl/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela",
-    "/img/pl/blog/avant-drag/avant-drag-1-kangela-art.png":           "Kangela",
-    "/img/pl/blog/avant-drag/avant-drag-2-er-libido.png":             "Er Libido",
-    "/img/pl/blog/avant-drag/avant-drag-2-er-libido-mary.png":        "Er libido",
-    "/img/pl/blog/avant-drag/avant-drag-3-aurora.png":                "Aurora",
-    "/img/pl/blog/avant-drag/avant-drag-3-aurora-flaga.png":          "Aurora",
-    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova.png":         "Parakatyanova",
-    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova-sergay.png":  "Parakatyanova & SerGay", 
-    "/img/pl/blog/avant-drag/avant-drag-4-sergay.png":                "SerGay",
-    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait.png":              "McMorait",
-    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png":  "McMorait",
-    "/img/pl/blog/avant-drag/avant-drag-6-cotsos.png":                "Cotsos",
-    "/img/pl/blog/avant-drag/avant-drag-6-cotsos-konstatntinos.png":  "Cotsos",
-    "/img/pl/blog/avant-drag/avant-drag-7-lala-kolopi.png":           "Lala Kolopi",
-    "/img/pl/blog/avant-drag/avant-drag-8-veronique.png":             "Veronique",
-    "/img/pl/blog/avant-drag/avant-drag-interview.png":               "",
-}}
-
+::gallery
+---
+images:
+    "/img/pl/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela"
+    "/img/pl/blog/avant-drag/avant-drag-1-kangela-art.png":           "Kangela"
+    "/img/pl/blog/avant-drag/avant-drag-2-er-libido.png":             "Er Libido"
+    "/img/pl/blog/avant-drag/avant-drag-2-er-libido-mary.png":        "Er libido"
+    "/img/pl/blog/avant-drag/avant-drag-3-aurora.png":                "Aurora"
+    "/img/pl/blog/avant-drag/avant-drag-3-aurora-flaga.png":          "Aurora"
+    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova.png":         "Parakatyanova"
+    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova-sergay.png":  "Parakatyanova & SerGay"
+    "/img/pl/blog/avant-drag/avant-drag-4-sergay.png":                "SerGay"
+    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait.png":              "McMorait"
+    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png":  "McMorait"
+    "/img/pl/blog/avant-drag/avant-drag-6-cotsos.png":                "Cotsos"
+    "/img/pl/blog/avant-drag/avant-drag-6-cotsos-konstatntinos.png":  "Cotsos"
+    "/img/pl/blog/avant-drag/avant-drag-7-lala-kolopi.png":           "Lala Kolopi"
+    "/img/pl/blog/avant-drag/avant-drag-8-veronique.png":             "Veronique"
+    "/img/pl/blog/avant-drag/avant-drag-interview.png":               ""
+---
+::

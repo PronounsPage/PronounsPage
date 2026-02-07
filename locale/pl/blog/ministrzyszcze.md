@@ -34,7 +34,10 @@ Wojciech Orliński, odnajdując ten przykład, sprawił nam niezwykły prezent. 
 
 – Anna Tess Gołębiowska ([@tess](/@tess))
 
-{gallery={
+::gallery
+---
+images:
     "/img/pl/blog/ministrzyszcze-2.jpg": "",
-    "/img/pl/blog/ministrzyszcze-3.jpg": "",
-}}
+    "/img/pl/blog/ministrzyszcze-3.jpg": ""
+---
+::

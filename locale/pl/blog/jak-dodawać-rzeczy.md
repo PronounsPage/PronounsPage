@@ -6,7 +6,7 @@ published: '2022-02-01'
 authors:
     - "@Rony"
 links:
-    - "auxener·tumblr·com": "https://auxener.tumblr.com/post/674452764738355200/zaimki-pronounspage-dodawanie-tresci"
+    - "auxener.tumblr.com": "https://auxener.tumblr.com/post/674452764738355200/zaimki-pronounspage-dodawanie-tresci"
 ---
 ::
 
