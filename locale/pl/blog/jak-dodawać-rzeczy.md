@@ -1,6 +1,14 @@
 # Jak dodawać rzeczy?
 
-<small>2022-02-01 | [@Rony](/@Rony) | [auxener.tumblr.com](https://auxener.tumblr.com/post/674452764738355200/zaimki-pronounspage-dodawanie-tresci)</small>
+::imprint
+---
+published: '2022-02-01'
+authors:
+    - "@Rony"
+links:
+    - "auxener·tumblr·com": "https://auxener.tumblr.com/post/674452764738355200/zaimki-pronounspage-dodawanie-tresci"
+---
+::
 
 Możliwe, że jakaś część osób byłaby zainteresowana dodawaniem nowych słów czy innych treści na stronę Zaimki i/lub PronounsPage. Ważnym jest, by pamiętać, że my, osoby tworzące kolektyw, nadal jesteśmy tylko ludźmi i przy niektórych językach pracuje jedna, góra dwie osoby, przez co proces akceptowania wpisów jest wolniejszy i nie wszystkie mamy dostęp do sekcji administracyjnej na wszystkich wersjach językowych. I z racji, że jestem adminem na polskiej wersji, w części wpisu posłużę się angielską, bo osoby admińskie w niektórych zakładkach mają dostęp do opcji, które nie są widoczne dla przeciętnych użytkowniczów.
 

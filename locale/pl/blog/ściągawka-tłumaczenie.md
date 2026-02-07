@@ -1,6 +1,17 @@
 # Tłumaczenie niebinarnych zaimków – ściągawka
 
-<small>2022-01-08 | [@Sybil](/@Sybil), [@tymk](/@tymk), [@Lunis](/@Lunis), [@andrea](/@andrea) | [mykofanes.blogspot.com](https://mykofanes.blogspot.com/2021/05/tumaczenie-zaimkow-sciagawka.html)</small>
+::imprint
+---
+published: '2022-01-08'
+authors:
+    - "@Sybil"
+    - "@tymk"
+    - "@Lunis"
+    - "@andrea"
+links:
+    - "mykofanes·blogspot·com": "https://mykofanes.blogspot.com/2021/05/tumaczenie-zaimkow-sciagawka.html"
+---
+::
 
 ![Zdjęcie ilustracyjne: otwarta książka i notatnik; Photo by Aaron Burden on Unsplash](/img/pl/blog/books-open.jpg)
 

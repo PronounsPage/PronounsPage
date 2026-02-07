@@ -1,6 +1,14 @@
 # Krótka notka o osobatywach
 
-<small>2021-03-27 | [@Sybil](/@Sybil) | [mykofanes.blogspot.com](https://mykofanes.blogspot.com/2021/03/krotka-notka-o-osobatywach.html)</small>
+::imprint
+---
+published: '2021-03-27'
+authors:
+    - "@Sybil"
+links:
+    - "mykofanes·blogspot·com": "https://mykofanes.blogspot.com/2021/03/krotka-notka-o-osobatywach.html"
+---
+::
 
 ![Rysunek czterech humanoidalnych postaci: psiej, boskiej, elfiej i ludzkiej; wygenerowany przez AI Dall-e](/img/pl/blog/dall-e-fantasy-humanoids.png)
 

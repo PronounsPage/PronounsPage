@@ -1,6 +1,13 @@
 # Rodzaj żeńskoosobowy
 
-<small>2021-05-12 | [Julia Brodowska](mailto:kontaktjuliabrodowska@gmail.com)</small>
+::imprint
+---
+published: '2021-05-12'
+authors:
+ - "Julia Brodowska": "mailto:kontaktjuliabrodowska@gmail.com"
+note: To jest wpis gościnny
+---
+::
 
 <div class="alert alert-info">
     :icon-fa{v='info-circle'}     To jest wpis gościnny.
