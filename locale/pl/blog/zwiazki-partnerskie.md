@@ -41,7 +41,7 @@ Tutaj mały drobiazg: catering był w całości wegetariański, w większości w
 — Anna Tess Gołębiowska (ono/jego)
 
 ::large-button{link='/docs/pl/Związki-partnerskie-postulaty-RJN.pdf' variant='outline-primary'}
-:icon-fa{v='file'} Nasze wybrane postulaty (PDF)
+:prose-icon{v='file'} Nasze wybrane postulaty (PDF)
 ::
 
 {gallery={

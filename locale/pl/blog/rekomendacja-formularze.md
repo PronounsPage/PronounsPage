@@ -167,8 +167,6 @@ może to pomóc osobom respondenckim zapoznać się z tematem.
     </figure>
 </div>
 
-<div class="alert alert-info">
-    :icon-fa{v='info-circle'}     Polecamy również
-    <a href="/docs/pl/Praca Magisterska Magdalena Daniec.pdf" target="_blank" rel="noopener">pracę dyplomową Magdaleny Daniec</a>
-    na ten temat.
-</div>
+::prose-alert{variant='info'}
+:prose-icon{v='info-circle'} Polecamy również [pracę dyplomową Magdaleny Daniec](/docs/pl/Praca Magisterska Magdalena Daniec.pdf) na ten temat.
+::

@@ -88,5 +88,5 @@ ich już w dużej części nie bedzie dotykało. A książka Charline Vermont je
 tej pożytecznej zmiany społecznej.
 
 ::large-button{link='https://purana.com.pl/ebook-cielesnosc-milosc-seksualnosc-120-pytan-ktore-zada-ci-twoje-dziecko-charline-vermont-kopia/' variant='outline-primary'}
-:icon-fa{v='shopping-basket'} Zamów na stronie Wydawnictwa Purana
+:prose-icon{v='shopping-basket'} Zamów na stronie Wydawnictwa Purana
 ::

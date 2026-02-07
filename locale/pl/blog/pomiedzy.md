@@ -64,6 +64,6 @@ Dziękujemy serdecznie za podzielenie się treścią książki, ale przede wszys
 dziękujemy za danie głosu osobom niebinarnym!❤️
 
 ::large-button{link='https://www.empik.com/pomiedzy-historie-osob-niebinarnych-kim-renata,p1468843855,ksiazka-p' variant='outline-primary'}
-:icon-fa{v='shopping-basket'} Zamów na Empik.pl
+:prose-icon{v='shopping-basket'} Zamów na Empik.pl
 ::
 

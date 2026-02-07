@@ -48,14 +48,14 @@ TrójJednia wymyka się ograniczeniom formy i języka tak jak niebinarność wym
 Nie wiedziałom jak zacząć – i szczerze mówiąc, nie wiem też jak zakończyć. Chyba najlepiej najprościej: **polecam** 😉
 
 ::large-button{link='https://allegro.pl/oferta/trojjednia-niech-umarli-przewracaja-sie-w-grobach-15243156190' variant='outline-primary'}
-:icon-fa{v='shopping-basket'} Zamów na Allegro
+:prose-icon{v='shopping-basket'} Zamów na Allegro
 ::
 
 ::large-button{link='https://www.instagram.com/nieznanyikropka/' variant='outline-primary'}
-:icon-fa{v='instagram-square' set='b'} Śledź autora na Instagramie
+:prose-icon{v='instagram-square' set='b'} Śledź autora na Instagramie
 ::
 
 ::large-button{link='https://www.facebook.com/nieznanyikropka' variant='outline-primary'}
-:icon-fa{v='facebook-square' set='b'} Śledź autora na Facebooku
+:prose-icon{v='facebook-square' set='b'} Śledź autora na Facebooku
 ::
 

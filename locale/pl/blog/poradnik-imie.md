@@ -1,14 +1,18 @@
 # Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci
 
-:imprint{published='2024-04-30' :authors='["Hanna Talczewska"]'}
+::imprint
+---
+published: '2024-04-30'
+authors: ["Hanna Talczewska"]
+note: "To jest wpis gościnny."
+---
+::
 
 ![Zdjęcie decyzji o zmianie imienia, skupione na słowie „Decyzja”, reszta rozmyta](/img/pl/blog/decyzja-zmiana-imienia.png)
 
-<div class="alert alert-info">
-    <p class="mb-0">
-        :icon-fa{v='info-circle'}         To jest wpis gościnny.
-    </p>
-</div>
+::prose-alert{variant='info'}
+:prose-icon{v='info-circle'} To jest wpis gościnny.
+::
 
 Jak to zrobić?
 
@@ -28,7 +32,7 @@ Ustawa wylicza kilka możliwych ważnych powodów, ale lista jest otwarta — dl
         <p>Zbieram na operację! Poświęciłam na otwarcie tych drzwi i przygotowanie tego poradnika dużo czasu i wysiłku — pomóżcie, proszę, żebym nie została przez to bardzo z tyłu z moją zbiórką.</p>
         <p>Można też wyłapać fajne torby i worko-plecaki z moją grafiką!</p>
         ::large-button{link='https://zrzutka.pl/cz42tk' variant='outline-primary'}
-        :icon-fa{v='donate'}         A żebym ocipiała! (zrzutka.pl)
+        :prose-icon{v='donate'}         A żebym ocipiała! (zrzutka.pl)
         ::
         <p>Przyda jej się aktualizacja, ale ten tekst był dla mnie priorytetem 🙂</p>
     </div>
@@ -82,7 +86,7 @@ Zachęcam do [**zadawania pytań**](https://www.facebook.com/hezort), możemy st
 Dzięki za lekturę, zostawcie proszę reakcję i komentarz na ołtarzu algorytmu, a jeśli jest to może być temat bliski Waszym znajomym — udostępnijcie, dajcie im szansę się dowiedzieć. I w miarę swoich możliwości, pomóżcie mi, proszę — [A żebym ocipiała!]( https://zrzutka.pl/cz42tk)
 
 <div class="alert alert-info">
-    :icon-fa{v='microphone-alt'} Wywiad z Hanną Talczewską przeczytacie <a href="/blog/hanna-talczewska"><strong>tutaj</strong></a>.
+    :prose-icon{v='microphone-alt'} Wywiad z Hanną Talczewską przeczytacie <a href="/blog/hanna-talczewska"><strong>tutaj</strong></a>.
 </div>
 
 ---

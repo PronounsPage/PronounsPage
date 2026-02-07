@@ -1,10 +1,16 @@
 # Neozaimki neutralne z metodą fuzji morfologicznej
 
-:imprint{published='2021-07-02' :authors='["Bartosz Wróbel"]'}
+::imprint
+---
+published: '2021-07-02'
+authors: ["Bartosz Wróbel"]
+note: "To jest wpis gościnny."
+---
+::
 
-<div class="alert alert-info">
-    :icon-fa{v='info-circle'}     Przedstawiamy poniżej niezmiernie ciekawe maile od czytelnika, twórcy zaimków <a href="/onu/jegie">ony/jegie</a>.
-</div>
+::prose-alert{variant='info'}
+:prose-icon{v='info-circle'} Przedstawiamy poniżej niezmiernie ciekawe maile od czytelnika, twórcy zaimków <a href="/onu/jegie">ony/jegie</a>.
+::
 
 Dzień dobry Szanowne Osoby,
 

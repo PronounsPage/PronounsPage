@@ -46,9 +46,9 @@ i „rodzaj łosiowy” (od końcówki drugiej osoby – *-łoś*) – {json=spi
 Zaznaczamy, że osoby respondenckie były pytanie o to, jak *chcą* mówić i jak *chcą* by się do nich zwracać – nawet jeśli nie jest to (obecnie) możliwe.
 W dalszej części formularza pytałośmy też o powody nieużywania niestandardowych form w życiu.
 
-<div class="alert alert-info small">
-    :icon-fa{v='info-circle'}     We wszystkich poniższych pytaniach możliwe było zaznaczenie więcej niż jednej odpowiedzi – dlatego wartości sumują się do <span class="text-nowrap">ponad stu procent</span>.
-</div>
+::prose-alert{variant='info' .small}
+:prose-icon{v='info-circle'} We wszystkich poniższych pytaniach możliwe było zaznaczenie więcej niż jednej odpowiedzi – dlatego wartości sumują się do <span class="text-nowrap">ponad stu procent</span>.
+::
 
 ### Rodzaj gramatyczny używany w mowie
 
@@ -81,9 +81,9 @@ Pełen rozkład odpowiedzi wygląda następująco:
 
 ### Zaimki używane w piśmie
 
-<div class="alert alert-info small">
-    :icon-fa{v='info-circle'}     Przez „zaimki” rozumiemy tutaj <a href="/pytania#zaimki" target="_blank">skrót myślowy</a> obejmujący również korespondujące z nimi inne formy gramatyczne.
-</div>
+::prose-alert{variant='info' .small}
+:prose-icon{v='info-circle'} Przez „zaimki” rozumiemy tutaj <a href="/pytania#zaimki" target="_blank">skrót myślowy</a> obejmujący również korespondujące z nimi inne formy gramatyczne.
+::
 
 :graph{source='/docs/pl/spis-2025/general/pronouns'}
 

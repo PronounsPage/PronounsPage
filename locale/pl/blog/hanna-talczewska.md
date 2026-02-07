@@ -86,7 +86,7 @@ Z bardzo pozytywnym odbiorem! Wiadomości częściej wskazywały chęć, żeby m
 Hanna Talczewska przygotowała poradnik, w jaki sposób można zmienić imię i nazwisko na używane, w załącznikach do niego znajdziecie zarówno jej wniosek do USC, jak i uzasadnienie wniosku wskazujące, które elementy okazały się kluczowe.
 
 ::large-button{link='/blog/poradnik-imie' variant='outline-primary'}
-:icon-fa{v='file-signature'} Poradnik: Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci
+:prose-icon{v='file-signature'} Poradnik: Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci
 ::
 
 ---
@@ -94,5 +94,5 @@ Hanna Talczewska przygotowała poradnik, w jaki sposób można zmienić imię i 
 Tranzycję Hanny Talczewskiej możecie wesprzeć, wpłacając środki na jej zbiórkę [„A żebym ocipiała!”](https://www.facebook.com/hezort/posts/pfbid0UaPiKQkf4GzYcaXYihWeWpNXjroojp3PrYFrqk33fXSuScK2C4u84wd8nWaDhCfal).
 
 ::large-button{link='https://zrzutka.pl/cz42tk' variant='outline-primary'}
-:icon-fa{v='donate'} Wesprzyj na Zrzutka.pl
+:prose-icon{v='donate'} Wesprzyj na Zrzutka.pl
 ::

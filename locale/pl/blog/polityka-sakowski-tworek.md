@@ -7,11 +7,11 @@
 Wraz z 43 organizacjami LGBT+ podpisałośmy przygotowane przez zespół Tranzycja.pl oświadczenie skierowane do redakcji „Polityki” będące odpowiedzią na publikację pełnego przekłamań artykułu Łukasza Sakowskiego i Dominiki Tworek.
 
 ::large-button{link='https://tranzycja.pl/publikacje/oswiadczenie-organizacji-lgbt-tygodnik-polityka/'}
-:icon-fa{v='file-alt'} Treść oświadczenia
+:prose-icon{v='file-alt'} Treść oświadczenia
 ::
 
 ::large-button{link='https://tranzycja.pl/publikacje/polityka-dezinformacji-sakowski-tworek/' variant='outline-primary'}
-:icon-fa{v='pencil'} Szczegółowa odpowiedź Tranzycja.pl na artykuł Sakowskiego i Tworek
+:prose-icon{v='pencil'} Szczegółowa odpowiedź Tranzycja.pl na artykuł Sakowskiego i Tworek
 ::
 
 Fakt, że tekst „Tranzycja: nie tak prędko? Może ostrożniej z decyzją o korekcie płci” w ogóle ukazał się na łamach „Polityki”, już jest skandalem. Łukasz Sakowski to chyba najbardziej skompromitowana osoba w kraju zajmująca się tematyką transpłciowości (choć bardziej precyzyjne byłoby stwierdzenie, że zajmuje się on głoszeniem transfobicznej agendy), krytykowana przez Polską Akademię Nauk [sic!], z kolei Dominika Tworek zasłynęła współpracą z portalem Holistic, na którym publikuje teksty takie jak „Edukacja seksualna w szkołach. Fundacje celebrytów wspierają seksbiznes kosztem dzieci”, „Kultura psychiatrycznych diagnoz patologizuje ludzkie doświadczenie”, „Świat koncentruje się na urazach, a kultura ofiar kwitnie. Wszyscy możemy czuć się obrażani”, „Aktywiści zmuszają nas do przyjęcia nowej wersji języka polskiego. Usprawiedliwia ona to, co dawniej było niedopuszczalne” czy „Poliamoria, swingowanie, otwarte związki. Jakie niebezpieczeństwa płyną z normalizacji dewiacyjnych relacji?”.
@@ -19,7 +19,7 @@ Fakt, że tekst „Tranzycja: nie tak prędko? Może ostrożniej z decyzją o ko
 Na portalu Polityka.pl pojawiła się odpowiedź Karola Jałochowskiego „Tranzycja: trzy razy »tak«. »Polityka« odpowiada na listy po publikacji tekstu”.
 
 ::large-button{link='https://www.polityka.pl/tygodnikpolityka/nauka/2260821,1,tranzycja-trzy-razy-tak-polityka-odpowiada-na-listy-po-publikacji-tekstu.read/' variant='outline-primary'}
-:icon-fa{v='pencil'} Odpowiedź „Polityki”
+:prose-icon{v='pencil'} Odpowiedź „Polityki”
 ::
 
 Już sam tytuł stanowi kuriozum – bez publikacji listów redakcja publikuje odpowiedź na nie. Jakby… miała coś do ukrycia?

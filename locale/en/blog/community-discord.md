@@ -19,5 +19,5 @@ Everyone's invited!<sup>*</sup>
 <sup>* with an obvious exception for trolls and queerphobes</sup>
 
 ::large-button{link='https://discord.pronouns.page'}
-:icon-fa{v='discord"' set='b'} Join the server here!
+:prose-icon{v='discord"' set='b'} Join the server here!
 ::

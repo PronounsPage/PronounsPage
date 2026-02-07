@@ -11,5 +11,5 @@ Prezentacja Sybila stworzona na V Kongres Anarchistyczny Kongresono (kliknij na 
 </p>
 
 ::large-button{link='/docs/pl/Poradnik języka neutralnego płciowo.pdf'}
-:icon-fa{v='file-pdf'} Prezentacja
+:prose-icon{v='file-pdf'} Prezentacja
 ::

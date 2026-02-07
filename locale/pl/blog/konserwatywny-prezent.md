@@ -42,7 +42,7 @@ Och, to wcale nie jest szybko, ogólnopolskie media już wcześniej korzystały 
 To „DoRzeczy” odnotowało ten fakt z opóźnieniem, niemniej – doceniamy i pozdrawiamy serdecznie!
 
 ::large-button{link='https://www.facebook.com/neutratywy/posts/514041534214832' variant='outline-primary'}
-:icon-fa{v='facebook' set='b'} Post na fb
+:prose-icon{v='facebook' set='b'} Post na fb
 ::
 
 Zdjęcia podrzuciła nam Maria Bolek z [O języku](https://o-jezyku.pl),

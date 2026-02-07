@@ -9,10 +9,10 @@ note: To jest wpis gościnny
 ---
 ::
 
-<div class="alert alert-info">
-    :icon-fa{v='info-circle'}     To jest wpis gościnny.
-    <a href="/kolektyw-rjn">Rada Języka Neutralnego</a> go nie stworzyła, ale popiera 😉
-</div>
+::prose-alert{variant="info"}
+:prose-icon{v='info-circle'} To jest wpis gościnny.
+[Rada Języka Neutralnego](/kolektyw-rjn) go nie stworzyła, ale popiera 😉
+::
 
 Nazywam się Julia Brodowska. Jestem artystką interdyscyplinarną,
 twórczynią prac wideo, fotografii i organizatorką akcji o charakterze społecznym.

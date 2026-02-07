@@ -5,7 +5,7 @@
 ![Logo naszego kolektywu z wpisaną uniesioną pięścią, na tle rozmytej flagi osób niebinarnych](/img/pl/blog/manifest-logo.png)
 
 ::large-button{link='/docs/pl/Manifest Niebinarnej Polszczyzny.pdf' variant='outline-primary'}
-:icon-fa{v='file-pdf'} Wersja do ściągnięcia
+:prose-icon{v='file-pdf'} Wersja do ściągnięcia
 ::
 
 Jako [Rada Języka Neutralnego](/kolektyw-rjn) zawsze stroniłośmy od
@@ -85,7 +85,7 @@ a także osobom tłumaczącym na polski np. angielskie [singular „they”](htt
 rodzaju neutralnego jako dobrej i względnie akceptowanej alternatywy do form binarnych.
 
 ::large-button{link='/ono' variant='outline-primary'}
-:icon-fa{v='book-reader'} Więcej informacji o rodzaju neutralnym
+:prose-icon{v='book-reader'} Więcej informacji o rodzaju neutralnym
 ::
 
 ### 3. Neutratywy jak feminatywy
@@ -100,7 +100,7 @@ analogicznie do feminatywów, czyli wersji żeńskich, na przykład:
 Postulujemy, by były umieszczane w słownikach i używane do opisywania osób niebinarnych, które sobie tego życzą.
 
 ::large-button{link='/neutratywy' variant='outline-primary'}
-:icon-fa{v='book-reader'} Słownik Neutratywów Jezyka Polskiego
+:prose-icon{v='book-reader'} Słownik Neutratywów Jezyka Polskiego
 ::
 
 ### 4. Nazwa „rodzaj neutralny” zamiast „nijaki”
@@ -133,7 +133,7 @@ Przycisk „zapomniałem hasła” na Twojej stronie możesz przemianować na �
 Twój transparent może mówić „nigdy nie będziesz szłx samx” zamiast form nacechowanych płciowo. 
 
 ::large-button{link='/onx' variant='outline-primary'}
-:icon-fa{v='book-reader'} Przykłady użycia form z iksem
+:prose-icon{v='book-reader'} Przykłady użycia form z iksem
 ::
 
 ### 2. Mnogi rodzaj neutralny przy zwrotach do grupy osób, niezależnie od ich płci.
@@ -155,7 +155,7 @@ Wprawdzie nie jest to forma „poprawna systemowo” jak pojedynczy rodzaj nijak
 ale została stworzona w analogii do niego, jest spójna, logiczna, i łatwa do zrozumienia i stworzenia.
 
 ::large-button{link='/ona/ich' variant='outline-primary'}
-:icon-fa{v='book-reader'} Więcej informacji o mnogim rodzaju neutralnym
+:prose-icon{v='book-reader'} Więcej informacji o mnogim rodzaju neutralnym
 ::
 
 ### 3. Neutralne zaimki: nieokreślony, przeczący, pytający, względny, upowszechniający
@@ -174,7 +174,7 @@ miały alternatywną formę – w rodzaju neutralnym. Na przykład:
  - <u>Wszystkie</u> byłośmy pod wrażeniem.
 
 ::large-button{link='/ktosio' variant='outline-primary'}
-:icon-fa{v='book-reader'} Więcej informacji o neutralnych zaimkach
+:prose-icon{v='book-reader'} Więcej informacji o neutralnych zaimkach
 ::
 
 ### 4. Osobatywy na określenie zawodów (itp.) nieznanych osób
@@ -188,7 +188,7 @@ Formy takie, które analogicznie do maskulatywów, feminatyów i neutratywów na
 Są normatywne i proste do stworzenia i zrozumienia.
 
 ::large-button{link='/osobatywy' variant='outline-primary'}
-:icon-fa{v='book-reader'} Więcej informacji o osobatywach
+:prose-icon{v='book-reader'} Więcej informacji o osobatywach
 ::
 
 ### 5. Unikanie form nacechowanych płciowo
@@ -198,7 +198,7 @@ na przykład za pomocą zmiany podmiotu zdania, użycia strony biernej, form bez
 Serdecznie zachęcamy do zapoznania się z nimi i używania ich w codziennej mowie. 
 
 ::large-button{link='/unikanie' variant='outline-primary'}
-:icon-fa{v='book-reader'} Zbiór sposobów na unikanie form nacechowanych płciowo
+:prose-icon{v='book-reader'} Zbiór sposobów na unikanie form nacechowanych płciowo
 ::
 
 ## Podsumowując

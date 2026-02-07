@@ -84,16 +84,16 @@ zapraszamy na [zaimki.pl](https://zaimki.pl) oraz do kontaktu mailowego na adres
 
 — [Rada Języka Neutralnego](/kolektyw-rjn)
 
-<section class="alert alert-success d-flex">
-    <img src="/img/isjp.svg" alt="Logo ISJP: biało-czerwone serce" class="mx-3" style="height: 3em">
-    <p class="mb-0">
-        <strong>Aktualizacja</strong>: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.<br>
-        Zapraszamy na <a href="https://isjp.zaimki.pl" target="_blank" rel="noopener"><strong>isjp.zaimki.pl</strong></a>!
-    </p>
-</section>
+::prose-alert{variant='success' .d-flex}
+![Logo ISJP: biało-czerwone serce](/img/isjp.svg){.mx-3 style="height: 3em"}
+:::p{.mb-0}
+**Aktualizacja**: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.  
+Zapraszamy na [**isjp.zaimki.pl**](https://isjp.zaimki.pl)!
+:::
+::
 
 ::large-button{link='https://chng.it/gFxppJDc'}
-:icon-fa{v='signature'} Podpisz petycję na change.org
+:prose-icon{v='signature'} Podpisz petycję na change.org
 ::
 
 ## Instrukcje zgłaszania błędów w oprogramowaniu:

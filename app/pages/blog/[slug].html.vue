@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { parseMarkdown } from '@nuxtjs/mdc/runtime';
 
-import { useRoute } from '#app';
+import { useNuxtApp, useRoute } from '#app';
 import useConfig from '~/composables/useConfig.ts';
 
 definePageMeta({
@@ -9,6 +9,7 @@ definePageMeta({
 });
 
 const config = useConfig();
+const { $translator: translator } = useNuxtApp();
 
 const route = useRoute();
 const slug = (route.params.slug) as string;
@@ -21,6 +22,13 @@ const { data: ast } = useAsyncData(`blog/${slug}`, async () => {
         console.error(e);
     }
 });
+
+// i suppose this file is just a development helper? adding <title> just for navigating open tabs
+const title = computed(() => ast.value?.data.title ?? null);
+
+useSimpleHead({
+    title,
+}, translator);
 </script>
 
 <template>

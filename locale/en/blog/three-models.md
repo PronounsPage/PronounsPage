@@ -4,10 +4,10 @@
 
 ![Illustration of the three models. The first part consists of two boxes, a pink one with a drawing of a vulva and a ♀ symbol, and a blue one with a drawing of a penis and a ♂ symbol. The second part consists of a vertival line going in gradient from pink (marked with ♀) through purplue (marked with ⚧) to blue (marked with ♂). The third part is a purple icon of a raised fist.](/img/en/blog/three-models.png)
 
-<div class="alert alert-warning">
-    :icon-fa{v='exclamation-triangle"'}     <strong>Content warnings:</strong>
-    mentions of genitals, patriarchal oppression, queerphobic slurs and violence
-</div>
+:prose-alert
+:prose-icon{v='exclamation-triangle"'} **Content warnings:**
+mentions of genitals, patriarchal oppression, queerphobic slurs and violence
+::
 
 Someone has sent us an email recently, asking for a clarification about some definitions from our [dictionary of queer terminology](/terminology).
 And I realised that it's hard to answer their question without addressing the fact that people can't even agree

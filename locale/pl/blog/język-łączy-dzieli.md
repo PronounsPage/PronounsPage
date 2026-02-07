@@ -98,7 +98,7 @@ Jeśli język ma łączyć tylko tych, którym system sprzyja, to ja nie chcę t
 
 <div class="alert alert-info">
     <p class="mb-0">
-        :icon-fa{v='link'}         <a href="https://www.o-jezyku.pl/2022/09/24/czy-mozna-ufac-autorytetom/" target="_blank" rel="noopener">
+        :prose-icon{v='link'}         <a href="https://www.o-jezyku.pl/2022/09/24/czy-mozna-ufac-autorytetom/" target="_blank" rel="noopener">
             Polecamy również artykuł „Czy można ufać autorytetom?” na Portalu o języku.
         </a>
     </p>

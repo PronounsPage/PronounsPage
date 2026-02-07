@@ -58,5 +58,5 @@ Cieszę się, że jako RJN mogłyśmy być częścią powstawania „Mów o mnie
 że kolejne książki poruszające tematy związane z transpłciowością, które z pewnością będą się ukazywać, będą tej samej jakości.
 
 ::large-button{link='https://www.gwfoksal.pl/mow-o-mnie-ono-katarzyna-skrzydlowska-kalukin-sku63780d8e17b99ce879c9.html' variant='outline-primary'}
-:icon-fa{v='shopping-basket'} Zamów na stronie Grupy Wydawniczej Foksal
+:prose-icon{v='shopping-basket'} Zamów na stronie Grupy Wydawniczej Foksal
 ::

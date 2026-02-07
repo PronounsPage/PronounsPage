@@ -5,22 +5,20 @@
 published: '2024-03-03'
 authors:
     - "Aseksualni Polska": "https://www.facebook.com/groups/aseksualni.polska/"
+note: "To jest wpis gościnny."
 ---
 ::
 
-<div class="alert alert-info">
-    <p>
-        :icon-fa{v='info-circle'}         To jest wpis gościnny.
-    </p>
-    <p>
-        Drogie Osoby,<br>
-        w porozumieniu ze społecznością grupy <a href="https://www.facebook.com/groups/aseksualni.polska/" target="_blank" rel="noopener">Aseksualni Polska</a> publikujemy list otwarty
-        do <a href="https://czarne.com.pl/" target="_blank" rel="noopener">Wydawnictwa Czarne</a>, które opublikowało polską edycję książki 
-        <a href="https://czarne.com.pl/katalog/ksiazki/asy" target="_blank" rel="noopener">„Asy. Czego może nauczyć nas aseksualność”</a> Angeli Chen
-        w przekładzie Aleksandry Kamińskiej. List ukazał się także w mediach społecznościowych Stowarzyszenia Asfera
-        (linki: <a href="https://www.instagram.com/p/C4GKZl6obwt/" target="_blank" rel="noopener">instagram</a>, <a href="https://www.facebook.com/aseksualizm/posts/pfbid0Bx9zeSdsyrK2TVq5SnwzECnE9P7QV7VgAoMaQ9uFXfWDbGfh2vzPUqnSkzGiS2Pkl" target="_blank" rel="noopener">facebook</a>). 
-    </p>
-</div>
+::prose-alert{variant='info'}
+:prose-icon{v='info-circle'} To jest wpis gościnny.
+
+Drogie Osoby,  
+w porozumieniu ze społecznością grupy [Aseksualni Polska](https://www.facebook.com/groups/aseksualni.polska/) publikujemy list otwarty
+do [Wydawnictwa Czarne](https://czarne.com.pl), które opublikowało polską edycję książki 
+[„Asy. Czego może nauczyć nas aseksualność”](https://czarne.com.pl/katalog/ksiazki/asy) Angeli Chen
+w przekładzie Aleksandry Kamińskiej. List ukazał się także w mediach społecznościowych Stowarzyszenia Asfera
+(linki: [:prose-icon{set='b' v='instagram'} instagram](https://www.instagram.com/p/C4GKZl6obwt/), [:prose-icon{set='b' v='facebook'} facebook](https://www.facebook.com/aseksualizm/posts/pfbid0Bx9zeSdsyrK2TVq5SnwzECnE9P7QV7VgAoMaQ9uFXfWDbGfh2vzPUqnSkzGiS2Pkl)</a>). 
+::
 
 Szanowne Wydawnictwo Czarne,
 

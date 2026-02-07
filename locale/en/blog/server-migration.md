@@ -11,5 +11,5 @@ So I'm super proud of myself and how well it went when I migrated a big project 
 The downtime was just 15 minutes! Here's the story, if you're interested.
 
 ::large-button{link='https://avris.it/blog/pronouns-page-migration' variant='outline-primary'}
-:icon-fa{v='external-link"'} Full text available on the author's blog
+:prose-icon{v='external-link"'} Full text available on the author's blog
 ::
