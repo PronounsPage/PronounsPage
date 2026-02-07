@@ -1,6 +1,6 @@
 # Our year 2021 in review
 
-:imprint{published='2021-12-29' authors=["@andrea"]}
+:imprint{published='2021-12-29' :authors='["@andrea"]'}
 
 What a busy year it was!
 

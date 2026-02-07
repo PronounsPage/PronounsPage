@@ -1,6 +1,6 @@
 # How many enbies are there?
 
-:imprint{published='2022-04-28' authors=["@andrea"]}
+:imprint{published='2022-04-28' :authors='["@andrea"]'}
 
 ![A pie chart from https://www150.statcan.gc.ca/n1/daily-quotidien/220427/g-b001-eng.htm showing that 48.83% of responders were cis men, 50.83% were cis women, and out of the remaining 0.33%: 27.68% were trans men, 31.30% trans women and 41.02% were nonbinary](/img/en/blog/canadian-census.png)
 

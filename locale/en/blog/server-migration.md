@@ -1,6 +1,6 @@
 # Migrating to a new server – a success story
 
-:imprint{published='2022-08-13' authors=["@andrea"]}
+:imprint{published='2022-08-13' :authors='["@andrea"]'}
 
 ![Terminal with `ls -lah /etc/nginx/sites-enabled/` executed on the new server](/img/en/blog/server-migration.png)
 

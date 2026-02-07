@@ -1,6 +1,6 @@
 # W sumie to lubię „ono/jeno”
 
-:imprint{published='2022-07-29' authors=["@andrea"]}
+:imprint{published='2022-07-29' :authors='["@andrea"]'}
 
 ![Trzy kopie książki na stole](/img/pl/blog/deaver-kopie.jpg)
 

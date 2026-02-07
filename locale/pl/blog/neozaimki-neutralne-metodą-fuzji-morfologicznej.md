@@ -1,6 +1,6 @@
 # Neozaimki neutralne z metodą fuzji morfologicznej
 
-<small>2021-07-02 | Bartosz Wróbel</small>
+:imprint{published='2021-07-02' :authors='["Bartosz Wróbel"]'}
 
 <div class="alert alert-info">
     :icon-fa{v='info-circle'}     Przedstawiamy poniżej niezmiernie ciekawe maile od czytelnika, twórcy zaimków <a href="/onu/jegie">ony/jegie</a>.

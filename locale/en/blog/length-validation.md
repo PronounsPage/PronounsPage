@@ -1,6 +1,6 @@
 # Validating fields in the card editor form
 
-:imprint{published='2022-10-15' authors=["@andrea"]}
+:imprint{published='2022-10-15' :authors='["@andrea"]'}
 
 ![Screenshot of a test account abusing the unlimted length of fields](/img/en/blog/length-validation.png)
 

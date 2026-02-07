@@ -1,6 +1,6 @@
 # Język neutralny płciowo w praktyce: studium przypadku
 
-:imprint{published='2021-10-16' authors=["@andrea"]}
+:imprint{published='2021-10-16' :authors='["@andrea"]'}
 
 ![Screenshot strony głównej konkursu OurSong](/img/pl/blog/oursong-400.png)
 

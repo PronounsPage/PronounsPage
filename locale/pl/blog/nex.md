@@ -1,6 +1,6 @@
 # Nex Benedict. Say their name
 
-:imprint{published='2024-02-22' authors=["@Tess"]}
+:imprint{published='2024-02-22' :authors='["@Tess"]'}
 
 ![](/img/pl/blog/nex-benedict.png)
 

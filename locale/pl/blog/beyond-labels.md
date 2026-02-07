@@ -1,6 +1,6 @@
 # Zapraszamy na Beyond Labels, Inkluzywne Targi Pracy w Krakowie!
 
-:imprint{published='2024-10-10' authors=["@Tess"]}
+:imprint{published='2024-10-10' :authors='["@Tess"]'}
 
 ![](/img/pl/blog/beyond-labels.png)
 

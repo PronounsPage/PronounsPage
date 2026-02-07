@@ -1,6 +1,6 @@
 # Improvements to the moderation process – changes to Terms of Service
 
-:imprint{published='2022-09-13' authors=["@andrea"]}
+:imprint{published='2022-09-13' :authors='["@andrea"]'}
 
 You know what? Moderation is hard. It seems easy, just ban the “bad people” and move on, right?
 But think about it… How do you know, if a person uses queerphobic slurs because they’re queerphobic

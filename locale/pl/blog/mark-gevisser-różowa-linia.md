@@ -1,6 +1,6 @@
 # Mark Gevisser – Różowa linia
 
-:imprint{published='2022-06-08' authors=["@andrea"]}
+:imprint{published='2022-06-08' :authors='["@andrea"]'}
 
 ![Okładka recenzowanej książki](/img/pl/blog/gevisser-różowa-linia.png)
 

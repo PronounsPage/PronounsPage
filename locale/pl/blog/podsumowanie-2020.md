@@ -1,6 +1,6 @@
 # Podsumowanie roku 2020
 
-:imprint{published='2020-12-31' authors=["@andrea"]}
+:imprint{published='2020-12-31' :authors='["@andrea"]'}
 
 Cóż to był za rok!
 

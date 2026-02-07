@@ -1,6 +1,6 @@
 # We don't recommend using Facebook login
 
-:imprint{published='2022-04-23' authors=["@andrea"]}
+:imprint{published='2022-04-23' :authors='["@andrea"]'}
 
 We all know that Meta/Facebook is a company that couldn't give a shit about morality or users' privacy.
 But did you know they're also unfriendly towards developers and try to impose their prudish, conservative views on independent websites?

@@ -1,6 +1,6 @@
 # Thinking Outside The Binary – even in the Arab world
 
-<small>2025-01-15 | Team member</small>
+:imprint{published='2025-01-15' :authors='["Team member"]'}
 
 <ul class="list-inline">
     <li class="list-inline-item">

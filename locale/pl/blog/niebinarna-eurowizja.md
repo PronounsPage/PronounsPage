@@ -1,6 +1,6 @@
 # Niebinarna Eurowizja
 
-:imprint{published='2024-03-06' authors=["@andrea", "@T_Vos"]}
+:imprint{published='2024-03-06' :authors='["@andrea", "@T_Vos"]'}
 
 ![](/img/pl/blog/eurovision-2024.png)
 

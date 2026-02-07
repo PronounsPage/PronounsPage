@@ -1,6 +1,6 @@
 # Język inkluzywny i niebinarny – poradnik dla społeczności lekarskiej (cz. 1)
 
-:imprint{published='2022-09-04' authors=["@andrea"]}
+:imprint{published='2022-09-04' :authors='["@andrea"]'}
 
 ![Stetoskop z nałożonymi kolorami flagi osób niebinarnych. https://unsplash.com/photos/yo01Z-9HQAw](/img/pl/blog/stethoscope.jpg)
 

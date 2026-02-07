@@ -1,6 +1,6 @@
 # Rekomendacja Rady w sprawie pytania o płeć w formularzach
 
-:imprint{published='2020-01-24' authors=["@andrea", "@szymon"]}
+:imprint{published='2020-01-24' :authors='["@andrea", "@szymon"]'}
 
 Formularze, czy to online czy papierowe, najczęściej są bardzo nieprzyjazne osobom niebinarnym.
 Narzucają nam wybór, w którym żadna opcja nie jest prawdą. Mężczyzna czy kobieta? Pan czy Pani?

@@ -1,6 +1,6 @@
 # Inkluzywne liczebniki
 
-:imprint{published='2021-02-13' authors=["@andrea"]}
+:imprint{published='2021-02-13' :authors='["@andrea"]'}
 
 ![napis „obaj? obie? oboje!” na tle rozmytej flagi osób niebinarnych](/img/pl/blog/oboje.png)
 

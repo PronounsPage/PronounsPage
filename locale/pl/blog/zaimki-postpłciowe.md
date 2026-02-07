@@ -1,6 +1,6 @@
 # Zaimki w rodzaju postpłciowym
 
-:imprint{published='2021-02-13' authors=["@andrea"]}
+:imprint{published='2021-02-13' :authors='["@andrea"]'}
 
 ![napis „tenu, tamtenu, oewnu” na tle rozmytej flagi osób niebinarnych](/img/pl/blog/tenu.png)
 

@@ -1,6 +1,6 @@
 # Mój ulubiony osobatyw
 
-:imprint{published='2021-10-28' authors=["@andrea"]}
+:imprint{published='2021-10-28' :authors='["@andrea"]'}
 
 ![Osoby bawiące się na weselu; Photo by Al Elmes on Unsplash](/img/pl/blog/wesele.jpg)
 

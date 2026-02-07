@@ -1,6 +1,6 @@
 # Stanowisko Kolektywu „Rada Języka Neutralnego” w konsultacjach publicznych rządowego projektu ustawy o związkach partnerskich
 
-:imprint{published='2024-11-13' authors=["@Tess"]}
+:imprint{published='2024-11-13' :authors='["@Tess"]'}
 
 ![Zdjęcie slajdu prezentacji z tekstem: Związki partnerskie – założenia ustawy o rejestrowanych związkach partnerskich i ustawy wprowadzającej](/img/pl/blog/kprm-2-5.jpg)
 

@@ -1,6 +1,6 @@
 # Poprawiamy formularze – stan cywilny
 
-:imprint{published='2023-04-19' authors=["@andrea"]}
+:imprint{published='2023-04-19' :authors='["@andrea"]'}
 
 Tworzenie ankiet nie jest proste.
 Co roku dopracowujemy szczegóły [Niebinarnego Spisu Powszechnego](/spis),

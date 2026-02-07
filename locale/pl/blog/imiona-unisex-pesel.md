@@ -1,6 +1,6 @@
 # Imiona „unisex” w rejestrze PESEL
 
-:imprint{published='2021-06-18' authors=["@andrea"]}
+:imprint{published='2021-06-18' :authors='["@andrea"]'}
 
 ![Zdjęcie ilustracyjne: Strona internetowa „Lista imion występujących w rejestrze PESEL”](/img/pl/blog/pesel.png)
 

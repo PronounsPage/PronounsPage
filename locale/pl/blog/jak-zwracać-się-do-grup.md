@@ -1,6 +1,6 @@
 # Jak zwracać się do grup osób?
 
-:imprint{published='2021-10-28' authors=["@andrea"]}
+:imprint{published='2021-10-28' :authors='["@andrea"]'}
 
 ![Grupa osób biorących udział w konferencji; Photo by Samuel Pereira on Unsplash](/img/pl/blog/konferencja.jpg)
 

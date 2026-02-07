@@ -1,6 +1,6 @@
 # How to create a new language version of Pronouns.page
 
-:imprint{published='2020-12-06' authors=["@andrea"]}
+:imprint{published='2020-12-06' :authors='["@andrea", "@pixunil"]'}
 
 ![Screenshot of the language menu on the top of this page, with the "+ Add more" button selected](/img/en/blog/new-version.png)
 

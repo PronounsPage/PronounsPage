@@ -1,6 +1,6 @@
 # The Gender Accelerationist Manifesto
 
-:imprint{published='2024-05-29' authors=["@andrea"]}
+:imprint{published='2024-05-29' :authors='["@andrea"]'}
 
 ![Cover of the book: split into a pink part on top and black on bottom, with a silhouette of a person carrying a machine gun over their head; title “Gender Accelerationist Manifesto” on top, and names of authors, Eme Flores & Vikky Storm, on the bottom](/img/en/blog/gender-accelerationist-manifesto.png)
 

@@ -1,6 +1,6 @@
 # Czytanie ze zrozumieniem
 
-:imprint{published='2021-02-13' authors=["@andrea"]}
+:imprint{published='2021-02-13' :authors='["@andrea"]'}
 
 ![](/img/pl/blog/wpolityce.png)
 

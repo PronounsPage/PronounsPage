@@ -1,6 +1,6 @@
 # Znamy kluczowe założenia ustawy o związkach partnerskich!
 
-:imprint{published='2024-09-25' authors=["@Tess"]}
+:imprint{published='2024-09-25' :authors='["@Tess"]'}
 
 ![Zdjęcie grupowe osób uczestniczących w spotkaniu](/img/pl/blog/kprm-2-0.jpg)
 

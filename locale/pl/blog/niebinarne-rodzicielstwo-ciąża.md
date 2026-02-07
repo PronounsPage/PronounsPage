@@ -1,6 +1,6 @@
 # Niebinarne rodzicielstwo, część I. Niebinarna ciąża
 
-:imprint{published='2023-01-20' authors=["@Tess"]}
+:imprint{published='2023-01-20' :authors='["@Tess"]'}
 
 ![Ja w ciąży, w pozycji półleżącej na łóżku, obejmuję brzuch, mam na sobie czarną koszulkę z nadrukiem ultrasonogramu, na którym dziecko robi rączką gest 🤘](/img/pl/blog/tess-ciąża.png)
 

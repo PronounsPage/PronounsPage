@@ -1,6 +1,6 @@
 # Mnogość a niebinarność
 
-:imprint{published='2024-02-20' authors=["@Tess"]}
+:imprint{published='2024-02-20' :authors='["@Tess"]'}
 
 ![Zdjęcie główne złożone jest z trzech kadrów z serialu  „Doom Patrol” wyprodukowanego przez Jeremy Carver Productions, Berlanti Productions, DC Entertainment oraz Warner Bros. Television, dostępnego na platformie na platformie DC Universe, w Polsce emitowanego na HBO. Przedstawia trzy alterki z systemu Kay Challis: Crazy Jane, Silver Tongue oraz oraz Scarlot Harlot. W rolę wszystkich trzech wcieliła się Diane Guerrero.](/img/pl/blog/kay-challis.png)
 

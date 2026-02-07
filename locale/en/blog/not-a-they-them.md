@@ -1,6 +1,6 @@
 # I am not “a they/them”
 
-:imprint{published='2022-07-29' authors=["@andrea"]}
+:imprint{published='2022-07-29' :authors='["@andrea"]'}
 
 ![A person (https://unsplash.com/photos/xX7sYu7iRZk) with a pronoun pin (https://unsplash.com/photos/NxB2c2hakYI) instead of their head](/img/en/blog/a-they-them.png)
 

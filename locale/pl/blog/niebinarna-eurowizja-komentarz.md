@@ -1,6 +1,6 @@
 # Eurowizja 2024 – komentarz w sprawie artykułu o queerowych osobach artystycznych
 
-<small>2024-03-28 | Kolektyw</small>
+:imprint{published='2024-03-28' :authors='["Kolektyw"]'}
 
 Kolektyw Rada Języka Neutralnego od początku potępia izraelskie zbrodnie wojenne w Strefie Gazy. Przepraszamy za to, że zabrakło u nas większej ostrożności w pisaniu o Eurowizji. Nie zgadzamy się jednak z tym, że artykuł w ogóle nie powinien powstać.
 

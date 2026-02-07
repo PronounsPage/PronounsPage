@@ -1,6 +1,12 @@
 # Naprawmy buga w programach sprawdzających pisownię – rodzaj neutralny jest poprawny!
 
-<small>2021-11-04 | [Kolektyw „Rada Języka Neutralnego”](/kolektyw-rjn)</small>
+::imprint
+---
+published: '2021-11-04'
+authors:
+    - "Kolektyw „Rada Języka Neutralnego”": "/kolektyw-rjn"
+----
+::
 
 ::prose-details
 <span class="badge bg-dark">English version</span> Let’s fix a bug in spellcheckers – Polish has a neutral grammatical gender!

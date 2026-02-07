@@ -1,6 +1,6 @@
 # nieznany i kropka – „TrójJednia”
 
-:imprint{published='2024-04-19' authors=["@andrea"]}
+:imprint{published='2024-04-19' :authors='["@andrea"]'}
 
 ![Na drewnianym biurku książka o srebrnej okładce stylizowanej na laptopa, obrócona o 90°, jak zamknięty laptop, pośrodku zamiast loga firmy produkującej – czarny garnitur/płaszcz z trzema rękawami.](/img/pl/blog/nieznany-trojjednia.png)
 

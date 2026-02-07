@@ -1,6 +1,6 @@
 # Living life as a Christian who is a part of LGBTQ+
 
-:imprint{published='2025-01-02' authors=["@Its_LilFroggo"]}
+:imprint{published='2025-01-02' :authors='["@Its_LilFroggo"]'}
 
 <div class="alert alert-info">
     :icon-fa{v='info-circle"'}     <strong>This is an opinion piece by a member of the pronouns.page collective.</strong>

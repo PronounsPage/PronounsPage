@@ -1,6 +1,6 @@
 # Konsultujemy ustawę o związkach partnerskich!
 
-:imprint{published='2024-03-20' authors=["@Tess"]}
+:imprint{published='2024-03-20' :authors='["@Tess"]'}
 
 ![](/img/pl/blog/kprm-konsultacja.png)
 

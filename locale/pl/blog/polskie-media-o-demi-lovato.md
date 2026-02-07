@@ -1,6 +1,6 @@
 # Polskie media o coming oucie Demi Lovato
 
-:imprint{published='2021-05-03' authors=["@Sybil", "@andrea"]}
+:imprint{published='2021-05-03' :authors='["@Sybil", "@andrea"]'}
 
 ![](/img/pl/blog/Demi-Lovato.jpg)
 

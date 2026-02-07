@@ -1,6 +1,6 @@
 # Zamiast pierdyliarda dyskusji czy wolno używać – zróbmy pierdyliard użyć
 
-:imprint{published='2020-08-07' authors=["@andrea"]}
+:imprint{published='2020-08-07' :authors='["@andrea"]'}
 
 Gdy wpiszecie w wyszukiwarkę słowo „psycholog”, zobaczycie – zgodnie z oczekiwaniami –
 jego definicję, reklamy poradni psychologicznych, wypowiedzi psychologów…

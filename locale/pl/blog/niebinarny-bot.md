@@ -1,6 +1,6 @@
 # Niebinarny bot to nie jest inkluzywność!
 
-:imprint{published='2024-10-22' authors=["@Tess"]}
+:imprint{published='2024-10-22' :authors='["@Tess"]'}
 
 **OFF Radio Kraków wprawdzie zwalnia realnych ludzi, ale udaje, że generatywna AI jest osobą \[sic!] queerową, która działa na rzecz praw człowieka i równości.**
 

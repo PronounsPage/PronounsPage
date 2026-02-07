@@ -1,6 +1,6 @@
 # Rada Języka Neutralnego? Skąd taka nazwa?
 
-:imprint{published='2021-08-15' authors=["@andrea"]}
+:imprint{published='2021-08-15' :authors='["@andrea"]'}
 
 <img src="/img/pl/logo/logo-full.png" class="hero invertible my-4" alt="Logo RJN">
 

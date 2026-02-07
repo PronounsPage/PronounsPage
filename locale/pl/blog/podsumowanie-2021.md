@@ -1,6 +1,6 @@
 # Podsumowanie roku 2021
 
-:imprint{published='2021-12-29' authors=["@andrea"]}
+:imprint{published='2021-12-29' :authors='["@andrea"]'}
 
 Cóż za aktywny rok za nami!
 

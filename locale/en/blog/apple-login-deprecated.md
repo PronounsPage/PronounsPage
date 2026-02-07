@@ -1,6 +1,6 @@
 # We're deprecating Apple login
 
-:imprint{published='2025-11-25' authors=["@andrea"]}
+:imprint{published='2025-11-25' :authors='["@andrea"]'}
 
 Apple is the only authentication provider that makes us pay every year to keep providing a simple OAuth login…
 At the same time it's one of the least popular authentication methods 😅

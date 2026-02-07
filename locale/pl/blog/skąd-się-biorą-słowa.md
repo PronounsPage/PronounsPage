@@ -1,6 +1,6 @@
 # Skąd się biorą słowa?
 
-:imprint{published='2021-10-31' authors=["@andrea"]}
+:imprint{published='2021-10-31' :authors='["@andrea"]'}
 
 ![Zdjęcie ilustracyjne: Słownik](/img/pl/blog/słownik.png)
 

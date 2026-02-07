@@ -1,6 +1,6 @@
 # Jordan Li – bigender postać w serialu „Gen V"
 
-:imprint{published='2023-10-31' authors=["@Tess"]}
+:imprint{published='2023-10-31' :authors='["@Tess"]'}
 
 ![](/img/pl/blog/gen-v-1.png)
 

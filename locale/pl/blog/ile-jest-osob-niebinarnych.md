@@ -1,6 +1,6 @@
 # Ile jest osób niebinarnych?
 
-:imprint{published='2022-04-28' authors=["@andrea"]}
+:imprint{published='2022-04-28' :authors='["@andrea"]'}
 
 ![Wykres kołowy ze strony https://www150.statcan.gc.ca/n1/daily-quotidien/220427/g-b001-eng.htm pokazujących że 48.83% osób respondenckich było cis mężczyznami, 50.83% cis kobietami, a z pozostałych 0.33%: 27.68% to trans mężczyźni, 31.30% trans kobiety, a 41.02% osoby niebinarne](/img/pl/blog/canadian-census.png)
 

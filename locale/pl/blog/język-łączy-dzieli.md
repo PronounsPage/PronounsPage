@@ -1,6 +1,6 @@
 # O języku, który łączy, nie dzieli
 
-:imprint{published='2022-09-14' authors=["@andrea"]}
+:imprint{published='2022-09-14' :authors='["@andrea"]'}
 
 ![Prof. Bralczyk na scenie, w tle slajd tytułowy „Wykład: Harmonia”](/img/pl/blog/bralczyk-harmonia.png)
 

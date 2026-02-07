@@ -1,6 +1,6 @@
 # Niebinarny Spis Powszechny 2024 – skrócony raport
 
-:imprint{published='2024-04-15' authors=["@szymon", "@andrea", "@tess"]}
+:imprint{published='2024-04-15' :authors='["@szymon", "@andrea", "@tess"]'}
 
 ![](/img/pl/census/spis-2024.png){.hero.d-none}
 

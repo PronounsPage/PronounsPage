@@ -1,6 +1,6 @@
 # Warto rozmawiać! (ale…)
 
-:imprint{published='2021-12-20' authors=["@andrea"]}
+:imprint{published='2021-12-20' :authors='["@andrea"]'}
 
 ![Zdjęcie autorstwa Charla Folschera z portalu Unsplash przedstawiające drewniane ludziki, z których jedno dusi drugie. Dodana przez nas chmurka dialogowa z ust duszącego: „Czemu nie chcesz ze mną rozmawiać?”](/img/pl/blog/warto-rozmawiać.png)
 

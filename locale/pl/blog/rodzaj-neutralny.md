@@ -1,6 +1,6 @@
 # Rodzaj neutralny (nie: nijaki)
 
-:imprint{published='2022-01-21' authors=["@andrea"]}
+:imprint{published='2022-01-21' :authors='["@andrea"]'}
 
 ![Screenshot strony synonimy.pl; Synonimy do słowa nijaki: 1. przeciętny, pośledni, średni, bezbarwny, nieciekawy, nieosobliwy, mdły, mdławy, letni, bezkrwisty, bezpłciowy, nietęgi, papierowy, byle jaki, bez polotu/wyrazu; 2. †żaden](/img/pl/blog/synonimy-nijaki.png)
 

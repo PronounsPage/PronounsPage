@@ -1,6 +1,6 @@
 # Is it spelled “nonbinary” or “non-binary”?
 
-:imprint{published='2022-11-28' authors=["@andrea"]}
+:imprint{published='2022-11-28' :authors='["@andrea"]'}
 
 Is it spelled “nonbinary” or “non-binary”? 🤔
 

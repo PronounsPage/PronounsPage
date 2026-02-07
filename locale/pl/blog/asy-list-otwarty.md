@@ -1,6 +1,12 @@
 # List otwarty od polskiej społeczności asów do Wydawnictwa Czarne
 
-<small>2024-03-03 | [Aseksualni Polska](https://www.facebook.com/groups/aseksualni.polska/)</small>
+::imprint
+---
+published: '2024-03-03'
+authors:
+    - "Aseksualni Polska": "https://www.facebook.com/groups/aseksualni.polska/"
+---
+::
 
 <div class="alert alert-info">
     <p>

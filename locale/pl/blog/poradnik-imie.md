@@ -1,6 +1,6 @@
 # Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci
 
-<small>2024-04-30 | Hanna Talczewska</small>
+:imprint{published='2024-04-30' :authors='["Hanna Talczewska"]'}
 
 ![Zdjęcie decyzji o zmianie imienia, skupione na słowie „Decyzja”, reszta rozmyta](/img/pl/blog/decyzja-zmiana-imienia.png)
 

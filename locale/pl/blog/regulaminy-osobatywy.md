@@ -1,6 +1,6 @@
 # Osobatywy w regulaminach?
 
-:imprint{published='2024-08-21' authors=["@andrea"]}
+:imprint{published='2024-08-21' :authors='["@andrea"]'}
 
 ![Zdjęcie ilustracyjne: kartka papieru z napisem "Regulamin"](/img/pl/blog/regulamin.png)
 

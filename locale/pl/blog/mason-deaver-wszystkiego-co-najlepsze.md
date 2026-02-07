@@ -1,6 +1,6 @@
 # Mason Deaver – Wszystkiego, co najlepsze
 
-:imprint{published='2022-07-11' authors=["@andrea"]}
+:imprint{published='2022-07-11' :authors='["@andrea"]'}
 
 ![Okładka recenzowanej książki](/img/pl/blog/deaver-najlepsze.png)
 

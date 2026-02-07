@@ -1,6 +1,6 @@
 # Adding a timezone/location field
 
-:imprint{published='2022-12-17' authors=["@andrea"]}
+:imprint{published='2022-12-17' :authors='["@andrea"]'}
 
 ![Screenshot of the profile editor on pronouns.page, the timezone section. Header: "Timezone". Description: "If you fill out this field, your card will tell people what time it is where you live. Optionally, you can also chose to publish your approximate location.". Then a select box with list of timezones along with a button "Detect". Then two switches: "Publish the continent in your card: Europe" and "Publish the area in your card: Amsterdam"](/img/en/blog/timezone-editor.png)
 

@@ -1,6 +1,6 @@
 # Financial transparency (2020-2021)
 
-:imprint{published='2021-12-28' authors=["@andrea"]}
+:imprint{published='2021-12-28' :authors='["@andrea"]'}
 
 Hi, everyone!
 

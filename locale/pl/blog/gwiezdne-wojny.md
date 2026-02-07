@@ -1,6 +1,6 @@
 # Niebinarność w „Gwiezdnych Wojnach”
 
-:imprint{published='2020-11-11' authors=["@ausir"]}
+:imprint{published='2020-11-11' :authors='["@ausir"]'}
 
 ![](/img/pl/blog/gwiezdne-wojny.jpg)
 

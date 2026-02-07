@@ -1,6 +1,6 @@
 # Beyond Labels – relacja z Inkluzywnych Targów Pracy, Kraków 2024
 
-:imprint{published='2024-10-13' authors=["@Tess"]}
+:imprint{published='2024-10-13' :authors='["@Tess"]'}
 
 ![](/img/pl/blog/beyond-labels/beyond-labels-0.jpg)
 

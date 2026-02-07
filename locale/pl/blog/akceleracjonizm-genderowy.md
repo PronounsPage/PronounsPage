@@ -1,6 +1,6 @@
 # Manifest Akceleracjonizmu Genderowego
 
-:imprint{published='2024-05-29' authors=["@andrea"]}
+:imprint{published='2024-05-29' :authors='["@andrea"]'}
 
 ![Okładka książki: podzielona na różową część na górze i czarną na dole, z sylwetką osoby niosącej karabin maszynowy nad głową; tytuł „Manifest Akceleracjonizmu Genderowego” na górze i nazwiska autorów, Eme Flores & Vikky Storm, na dole](/img/pl/blog/gender-accelerationist-manifesto.png)
 

@@ -1,6 +1,6 @@
 # Kilka uwag do artykułu Małgorzaty Gębki-Wolak i Aleksandry Walkiewicz nt. naszego serwisu.
 
-:imprint{published='2022-09-03' authors=["@Szymon"]}
+:imprint{published='2022-09-03' :authors='["@Szymon"]'}
 
 Jako kolektyw „Rada Języka Neutralnego” bardzo się cieszymy, że temat języka niebinarnego coraz częściej podejmowany
 jest w dyskusji akademickiej (listę polskich publikacji można znaleźć w zakładce [Nauka](/nauka)). Mnie osobiście jako językoznawcę

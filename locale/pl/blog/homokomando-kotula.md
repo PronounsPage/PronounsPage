@@ -1,6 +1,6 @@
 # Po rozmowach z ministrą Kotulą: Homokomando szkodzi pracom nad ustawą, żeby zyskać kliki
 
-:imprint{published='2024-06-18' authors=["@Tess"]}
+:imprint{published='2024-06-18' :authors='["@Tess"]'}
 
 ![Główną część grafiki stanowi zdjęcie przedstawiające spotkanie Ministry ds. Równości Katarzyny Kotuli z queerowymi organizacjami, które odbyło się w marcu w Kancelarii Prezesa Rady Ministrów. Jeden z rogów zdjęcia jest symbolicznie przedarty; w miejscu, gdzie powinien znajdować się brakujący kawałek zdjęcia widać post Homokomando zaczynający się słowami: „Wychodzimy z rozmów z rządem o związkach partnerskich”.](/img/pl/blog/homokomando-kotula.jpg)
 

@@ -1,6 +1,6 @@
 # Niebinarne rodzicielstwo, część III. Imię dla dziecka
 
-:imprint{published='2023-09-27' authors=["@Tess"]}
+:imprint{published='2023-09-27' :authors='["@Tess"]'}
 
 **Kiedy na świecie pojawia się dziecko, pojawia się też konieczność nadania mu imienia. To decyzja, której skutki nowy człowiek będzie odczuwać latami, może nawet przez całe życie. Wśród wielu pytań, które można sobie zadawać w takim momencie, u osób niebinarnych może pojawić się jeszcze jedno: czy nadać dziecku imię neutralne płciowo?**
 

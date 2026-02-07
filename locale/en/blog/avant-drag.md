@@ -1,6 +1,6 @@
 # Avant-Drag! – “Greece shall die so that we can live!”
 
-:imprint{published='2024-05-11' authors=["@T_Vos", "@andrea"]}
+:imprint{published='2024-05-11' :authors='["@T_Vos", "@andrea"]'}
 
 ![Title sequence of the movie: text “Avant-Drag! – Radical performers re-imagine Athens” on a sparkly background](/img/en/blog/avant-drag/avant-drag.png)
 

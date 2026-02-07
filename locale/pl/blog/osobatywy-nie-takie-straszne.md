@@ -1,6 +1,6 @@
 # Osobatywy nie takie straszne
 
-:imprint{published='2022-03-29' authors=["@tymk"]}
+:imprint{published='2022-03-29' :authors='["@tymk"]'}
 
 ![Obraz akwarelowy, przerażona osoba stoi w polu, za nią czai się strach na wróble; wygenerowany przez AI Dall-e](/img/pl/blog/dall-e-scarecrow.png)
 

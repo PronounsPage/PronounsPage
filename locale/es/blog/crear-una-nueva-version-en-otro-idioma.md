@@ -1,6 +1,6 @@
 # Cómo crear una nueva versión de pronombr.es en otro idioma
 
-<small>2020-12-06 | [@andrea](/@andrea) | Traducido el 2024-06-19 por [@Kaix0](/@Kaix0)</small>
+:imprint{published='2020-12-06' :authors='["@andrea"]' :translators='["@Kaix0"]'}
 
 ![Captura de pantalla del menú de idiomas arriba de la página, con el botón "+ Añadir versiones" seleccionado (en inglés)](/img/es/blog/new-version.png)
 

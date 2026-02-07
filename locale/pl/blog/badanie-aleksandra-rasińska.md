@@ -1,6 +1,6 @@
 # Zaproszenie do udziału w badaniu naukowym
 
-<small>2022-03-23 | Aleksandra Rasińska</small>
+:imprint{published='2022-03-23' :authors='["Aleksandra Rasińska"]'}
 
 <div class="alert alert-info">
     <p class="mb-0">

@@ -1,6 +1,6 @@
 # Mów do mnie, jak MI wygodnie
 
-:imprint{published='2021-07-12' authors=["@andrea"]}
+:imprint{published='2021-07-12' :authors='["@andrea"]'}
 
 Felieton Kingi Dunin w Krytyce Politycznej
 pt. „[Mów do mnie, jak ci wygodnie. Nie sprowadzajmy problemów osób niebinarnych do zaimków](https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki/)”

@@ -1,6 +1,6 @@
 # Ministrzyszcze zasrane, zajebane! – czyli Wojciech Orliński zabiera nas w podróż w czasie
 
-:imprint{published='2024-05-20' authors=["@Tess"]}
+:imprint{published='2024-05-20' :authors='["@Tess"]'}
 
 ![](/img/pl/blog/ministrzyszcze-1.jpg)
 

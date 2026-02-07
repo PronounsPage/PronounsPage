@@ -1,6 +1,6 @@
 # Jedna płeć, kilka pytań – dlaczego warto przeczytać „Lewą rękę ciemności”?
 
-<small>2022-01-25 | [Aleksander Hill-Obszyński](/@aleksander.obs)</small>
+:imprint{published='2022-01-25' :authors='["@aleksander.obs"]'}
 
 ![Ursula Le Guin. Photo by Marian Wood Kolisch, CC BY-SA 2.0](/img/pl/blog/ursula-le-guin.jpg)
 

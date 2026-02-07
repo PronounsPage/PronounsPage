@@ -1,6 +1,6 @@
 # Can I be…?
 
-:imprint{published='2022-11-19' authors=["@andrea"]}
+:imprint{published='2022-11-19' :authors='["@andrea"]'}
 
 ![Screenshot of headlines of reddit posts, all are quoted right below](/img/en/blog/can-i-be.png)
 
