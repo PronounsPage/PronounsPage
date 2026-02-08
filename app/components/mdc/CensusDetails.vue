@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import _ from 'lodash';
+import { pick } from 'lodash-es';
 
 const props = defineProps<{
     groups: Record<string, string>;
@@ -11,7 +11,7 @@ const visibleGroups = computed(() => {
     if (props.keys === undefined) {
         return props.groups;
     }
-    return _.pick(props.groups, props.keys);
+    return pick(props.groups, props.keys);
 });
 </script>
 
