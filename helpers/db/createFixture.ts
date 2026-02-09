@@ -1,31 +1,10 @@
-import * as readline from 'node:readline/promises';
-
 import SQL from 'sql-template-strings';
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 
-const main = async () => {
-    if (process.argv.length < 2) {
-        console.error('missing argument database');
-        return;
-    }
-
-    const cli = readline.createInterface({
-        input: process.stdin,
-        output: process.stdout,
-    });
-
-    const expectedAnswer = 'I am sure that this is not production';
-    const answer = await cli.question(
-        `are you sure to anonymize database ${process.argv[2]}?\nType in “${expectedAnswer}”.\n`,
-    );
-    if (answer.toLowerCase() !== expectedAnswer.toLowerCase()) {
-        console.log('abort');
-        return;
-    }
-
+export const createFixture = async (databaseFile: string) => {
     const db = await sqlite.open({
-        filename: process.argv[2],
+        filename: databaseFile,
         driver: sqlite3.Database,
     });
 
@@ -52,7 +31,7 @@ const main = async () => {
     console.log('replacing user information…');
     await db.exec(SQL`DELETE FROM users WHERE bannedReason IS NOT NULL`);
     await db.exec(SQL`UPDATE users SET loginAttempts = NULL`);
-    await db.exec(SQL`UPDATE users SET username = lower(id), usernameNorm = lower(id), email = lower(id) || '@example.org'
+    await db.exec(SQL`UPDATE users SET username = lower(substr(id, 0, 16)), usernameNorm = username, email = username || '@example.org'
              WHERE roles = '' AND username != 'example'`);
     await db.exec(SQL`UPDATE users SET email = usernameNorm || '@pronouns.page'
              WHERE roles != '' AND username != 'example'`);
@@ -61,5 +40,3 @@ const main = async () => {
     console.log('vacuum…');
     await db.exec(SQL`VACUUM`);
 };
-
-await main();
