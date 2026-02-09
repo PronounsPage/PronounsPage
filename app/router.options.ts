@@ -24,7 +24,7 @@ const routerOptions: RouterOptions = {
                     return [{
                         ...route,
                         path: decodeURI(translatedPaths[0]),
-                        alias: translatedPaths.slice(1).map(r => decodeURI(r)),
+                        alias: translatedPaths.slice(1).map((r) => decodeURI(r)),
                     }];
                 }
 
@@ -33,7 +33,7 @@ const routerOptions: RouterOptions = {
                         ...route,
                         name,
                         path: decodeURI(translatedRoute.paths[0]),
-                        alias: translatedRoute.paths.slice(1).map(r => decodeURI(r)),
+                        alias: translatedRoute.paths.slice(1).map((r) => decodeURI(r)),
                         meta: translatedRoute.meta,
                     };
                 });
