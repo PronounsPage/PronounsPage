@@ -13,27 +13,24 @@ home:
     why: 'Céard é an scéal le forainmneacha'
     about:
         - >
-            Is iad forainmneacha na focail a úsáideann muid in áit ainm an duine gach uair a luann muid iad.
-             Úsáideann cuid is mó de dhaoine {#link to=|sé|}“sé/é”{/link} agus {#link to=|/sí|}“sí/í”{/link},
-            mar sin glacann muid le cibé ceann bunaithe ar an gcuma atá orthu gan fhios dúinn féin.
-            Ach níl sé chomh simplí le sin…
+            Is iad forainmneacha na focail a úsáideann muid in áit ainm an duine gach uair a luann muid iad. Úsáideann cuid is mó
+            de dhaoine {#link to=|sé|}“sé/é”{/link} agus {#link to=|/sí|}“sí/í”{/link}, mar sin glacann muid le cibé
+            ceann bunaithe ar an gcuma atá orthu gan fhios dúinn féin. Ach níl sé chomh simplí le sin…
         - >
-            Is rud casta é inscne. Ní bhraithníonn cuid daoine “cosúil lena” n-inscne.
-            B’fhearr le cuid dóibh rudaí difriúla ó na rudaí a ghlacann tú le.
-            Ní théann cuid daoine sna boscaí de “fireannach” agus “baineann” agus taitníonn béarlagair níos neodraí leo.
+            Is rud casta é inscne. Ní bhraithníonn cuid daoine “cosúil lena” n-inscne. B’fhearr le cuid dóibh rudaí
+            difriúla ó na rudaí a ghlacann tú le. Ní théann cuid daoine sna boscaí de “fireannach” agus “baineann” agus
+            taitníonn béarlagair níos neodraí leo.
         - >
-            Ligeann an uirlis seo duit nasc chuig d’fhorainmneacha a roinnt, le habairtí samplacha,
-             ionas go bhfuil tú in ann an bealach go mb’fhearr leat tú féin a léiriú a thaispeáint.
+            Ligeann an uirlis seo duit nasc chuig d’fhorainmneacha a roinnt, le habairtí samplacha, ionas go bhfuil tú in ann
+            an bealach go mb’fhearr leat tú féin a léiriú a thaispeáint.
         - >
-            Cén fáth go mbactar leis? Mar gheall ar ghalántacht daoine.
-            Ní ghlaofá “Gráinne” ar Sinéad mar go mb’fhearr leat an t-ainm sin.
-            nó mar go “mbraithníonn sí cosúil le Samantha duit”.
-            Nó má {#italics}tá{/italics} an t-ainm “Gráinne” ar a teastas breithe aici
-            ach tá gráin aici dó agus b’fhearr lei “Sinéad”.
-            Agus is ionann an scéal le forainmneacha –
-            mura bhfuil tú ag iarraidh a bheith drochbhéasach le duine, úsáid na téarmaí cearta.
-            An t-aon difríocht eatarthu ná go mbíonn ainmneacha ar eolas againn, de ghnáth, ach ní forainmneacha.
-            Cuireann muid muid fhéin in aithne le hainm, ach ní forainmneacha. Athraíodh muid sin!
+            Cén fáth go mbactar leis? Mar gheall ar bhéasaíocht do dhaoine . Ní ghlaofá “Gráinne” ar Sinéad mar go
+            mb’fhearr leat an t-ainm sin. nó mar go “mbraithníonn sí cosúil le Samantha duit”. Nó má
+            {#italics}tá{/italics} an t-ainm “Gráinne” ar a teastas breithe aici ach tá gráin aici dó agus b’fhearr lei
+            “Sinéad”. Agus is ionann an scéal le forainmneacha – mura bhfuil tú ag iarraidh a bheith drochbhéasach le
+            duine, úsáid na téarmaí cearta. An t-aon difríocht eatarthu ná go mbíonn ainmneacha ar eolas againn, de
+            ghnáth, ach ní forainmneacha. Cuireann muid muid fhéin in aithne le hainm, ach ní forainmneacha. Athraimís
+            sin!
     pronouns: 'Liosta de fhorainmneacha coitianta'
     generator:
         header: 'Gineadóir'
@@ -359,11 +356,11 @@ faq:
                     Glacann roinnt daoine le níos mó ná forainm amháin, m.sh. “{#link to=|/sé&sí|}sé/sí{/link}” nó “{#link to=|/siad&sé|}siad/sé{/link}”.
                     Caillíonn sé sin go bhfuil siad sásta leo ar fad. De ghnáth, is ionann an chéad fhorainm agus an ceann is oiriúnaí dóibh.
         who-uses-it:
-            question: 'An úsáideann aon duine é fiú?'
+            question: 'An úsáideann aon duine iad fiú?'
             answer:
                 - >
-                    Cinnte! Tá na milliúin daoine ann a úsáideann é.
-                    Tá ar a laghad duine amháin ann a úsáideann ceann de gach ceann de na forainmneacha seo go laethúil.
+                    Cinnte! Tá na milliúin daoine ann a úsáideann iad. Tá ar a laghad duine amháin ann a úsáideann ceann
+                    de gach ceann de na forainmneacha seo go laethúil.
         authority:
             question: 'An bhfuil na forainmneacha neamh-dhénártha sin faofa ag údarás éigin?'
             answer:
@@ -543,7 +540,72 @@ contact:
         Please also {#bold}try disabling extensions{/bold} that might be breaking the page
         (eg. ad blockers mistakenly removing something that isn't an ad) and see if that helps.
 
+    contribute:
+        header: 'Cuir leis'
+user:
+    headerLong: 'Do chuntas'
+    socialConnection:
+        header: 'Bealaí Logáil Isteach'
+    accountSwitch:
+        add: 'Cuir cuntas leis'
+profile:
+    list: 'Do chártaí'
+    birthday: 'Aois'
+    flags: 'Brait'
+    description: 'Cur síos'
+    words: 'Focail'
+    pronouns: 'Forainmeacha'
+    names: 'Ainmfhocail'
+    opinions:
+        header: 'Eochar/Tuairimí'
+    links: 'Nascanna'
+    calendar:
+        header: 'Féilire'
+share: 'Roinnt'
+search:
+    header: 'Cuardaigh'
+footer:
+    version: 'Leagan:'
+    stats:
+        keys:
+            cards: 'Cartaí'
+        current: 'an leagan seo amháin'
+admin:
+    header: 'Painéal foirne'
+localise:
+    shorter: 'Cuir leo'
+images:
+    upload:
+        instruction: 'Brú air seo nó tarraing d''íomhánna anseo'
 calendar:
+    header: 'Féilire'
+    headerLong: 'An Féilire Aiteach'
+    months:
+        1: 'Eanáir'
+        2: 'Feabhra'
+        3: 'Márta'
+        4: 'Aibreán'
+        5: 'Bealtaine'
+        6: 'Meitheamh'
+        7: 'Iúil'
+        8: 'Lúnasa'
+        9: 'Méan Fómhair'
+        10: 'Deireadh Fómhair'
+        11: 'Samhain'
+        12: 'Nollaig'
+    dates:
+        1: '{$day} Eanáir'
+        2: '{$day} Feabhra'
+        3: '{$day} Márta'
+        4: '{$day} Aibreán'
+        5: '{$day} Bealtaine'
+        6: '{$day} Meitheamh'
+        7: '{$day} Iúil'
+        8: '{$day} Lúnasa'
+        9: '{$day} Meán Fómhair'
+        10: '{$day} Deireadh Fómhair'
+        11: '{$day} Samhain'
+        12: '{$day} Nollaig'
     events:
         pride_month: 'Mí Bróid'
         trans_month: 'Mí Idirnáisiunta Aithne Tras'
