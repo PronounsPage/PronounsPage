@@ -15,7 +15,7 @@ pronouns:
         - 'possessive_pronoun'
         - 'reflexive'
     enabled: true
-    route: 'Forainmeacha'
+    route: 'forainmeacha'
     any: 'any'
     plurals: true
     honorifics: false
@@ -31,7 +31,7 @@ pronouns:
             Uaireanta, is maith le roinnt daoine nuair a athraítear go minic na forainmeacha a úsáidtear dó.
         examples: ['sé&sí', 'sé&siad', 'sí&siad']
     null:
-        routes: ['á seachaint', 'gan forainmeacha','m''ainm']
+        routes: ['á-seachaint', 'gan-forainmeacha','m''ainm']
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
@@ -87,7 +87,7 @@ pronouns:
             reflexive: '#self'
         examples: ['💫', '💙']
     mirror:
-        routes: ['scáthán', 'forainmneach go scáthánach']
+        routes: ['scáthán', 'forainmneach-go-scáthánach']
     others: 'Forainmeacha eile'
 
 pronunciation:
@@ -96,14 +96,14 @@ pronunciation:
 
 sources:
     enabled: true
-    route: 'Foinsí'
+    route: 'foinsí'
     submit: true
     mergePronouns: {}
     extraTypes: ['á seachaint', 'ainmfhocal']
 
 nouns:
     enabled: true
-    route: 'Foclóir'
+    route: 'foclóir'
     collapsable: false
     plurals: true
     pluralsRequired: false
@@ -113,7 +113,7 @@ nouns:
         enabled: false
 
 community:
-    route: 'Pobal'
+    route: 'pobal'
 
 inclusive:
     enabled: false
@@ -152,7 +152,7 @@ terminology:
         -
             key: 'réamhchlaonadh'
             text: 'réamhchlaonadh'
-    route: 'Téarmaíocht'
+    route: 'téarmaíocht'
 
 names:
     enabled: false
@@ -163,7 +163,7 @@ people:
 # optional, but would be nice to have
 english:
     enabled: true
-    route: 'Béarla/English'
+    route: 'béarla/english'
     pronounGroups:
         -
             name: 'Normative forms'
@@ -177,7 +177,7 @@ english:
 
 faq:
     enabled: true
-    route: 'CCanna'
+    route: 'ccanna'
 
 links:
     enabled: true
@@ -227,7 +227,7 @@ profile:
             header: 'Teidil'
             values: ['[gan teideal]', 'fear uasal', 'bean uasal', 'duine uasal', 'comrádaí']
         -
-            header: 'Cur síos pearsanta agus teaghlaigh'
+            header: 'Cur síos pearsanta agus teaghlaigh'
             values: ['duine', 'fear', 'bean', 'mac/mic', 'buachaill', 'cailín', 'cara', 'deartháir', 'deirfiúr', 'siblín', 'stócach']
         -
             header: 'Molta'

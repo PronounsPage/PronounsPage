@@ -1,521 +1,517 @@
 title: 'Pronouns.page'
 domain: 'ga.pronouns.page'
-description: 'Usage examples of personal pronouns and gender neutral language.'
+description: 'Samplaí úsáide de fhorainmneacha pearsanta agus béarlagair inscne neodracha'
 
 home:
-    link: 'Homepage'
-    header: 'Pronouns'
-    headerLong: 'List of pronouns'
-    welcome: 'Welcome to pronouns.page!'
-    skipToContent: 'Skip to content'
+    link: 'Leathanach baile'
+    header: 'Forainmneacha'
+    headerLong: 'Liosta de fhorainmneacha'
+    welcome: 'Fáilte go pronouns.page!'
+    skipToContent: 'Léim go ábhar'
     intro: >
-        We're creating a source of information about nonbinary and gender neutral language.
-    why: 'What''s the deal with pronouns?'
+        Tá muid ag cruthú foinse eolais faoi bhéarlagair neamh-dhéanartha agus inscne neodracha.
+    why: 'Céard é an scéal le forainmneacha'
     about:
         - >
-            Pronouns are those words that we use instead of calling someone by their name every time we mention them.
-            Most people use {#link to=|/he|}“he/him”{/link} and {#link to=|/she|}“she/her”{/link}, so we automatically assume which one to call them based on someone's looks.
-            But it's actually not that simple…
+            Is iad forainmneacha na focail a úsáideann muid in áit ainm an duine gach uair a luann muid iad.
+             Úsáideann cuid is mó de dhaoine {#link to=|sé|}“sé/é”{/link} agus {#link to=|/sí|}“sí/í”{/link},
+            mar sin glacann muid le cibé ceann bunaithe ar an gcuma atá orthu gan fhios dúinn féin.
+            Ach níl sé chomh simplí le sin…
         - >
-            Gender is complicated. Some people “don't look like” their gender.
-            Some prefer being called in a different way from what you'd assume.
-            Some people don't fit into the boxes of “male” or “female” and prefer more neutral language.
+            Is rud casta é inscne. Ní bhraithníonn cuid daoine “cosúil lena” n-inscne.
+            B’fhearr le cuid dóibh rudaí difriúla ó na rudaí a ghlacann tú le.
+            Ní théann cuid daoine sna boscaí de “fireannach” agus “baineann” agus taitníonn béarlagair níos neodraí leo.
         - >
-            This tool lets you share a link to your pronouns, with example sentences,
-            so that you can show people how you like to be called.
+            Ligeann an uirlis seo duit nasc chuig d’fhorainmneacha a roinnt, le habairtí samplacha,
+             ionas go bhfuil tú in ann an bealach go mb’fhearr leat tú féin a léiriú a thaispeáint.
         - >
-            Why does it matter? Because of simple human decency.
-            You wouldn't call Ashley “Samantha” just because you like that name more
-            or because “she looks like a Samantha to you”.
-            Or even if she {#italics}does{/italics} have the name “Samantha” in her birth certificate
-            but she absolutely hates it and prefers to use “Ashley”.
-            And it's the exact same story with pronouns –
-            if you don't want to be rude towards someone, please address them properly.
-            The only difference is that we usually know names, but not pronouns.
-            We introduce ourselves with a name, but not pronouns. Let's change that!
-    pronouns: 'List of popular pronouns'
+            Cén fáth go mbactar leis? Mar gheall ar ghalántacht daoine.
+            Ní ghlaofá “Gráinne” ar Sinéad mar go mb’fhearr leat an t-ainm sin.
+            nó mar go “mbraithníonn sí cosúil le Samantha duit”.
+            Nó má {#italics}tá{/italics} an t-ainm “Gráinne” ar a teastas breithe aici
+            ach tá gráin aici dó agus b’fhearr lei “Sinéad”.
+            Agus is ionann an scéal le forainmneacha –
+            mura bhfuil tú ag iarraidh a bheith drochbhéasach le duine, úsáid na téarmaí cearta.
+            An t-aon difríocht eatarthu ná go mbíonn ainmneacha ar eolas againn, de ghnáth, ach ní forainmneacha.
+            Cuireann muid muid fhéin in aithne le hainm, ach ní forainmneacha. Athraíodh muid sin!
+    pronouns: 'Liosta de fhorainmneacha coitianta'
     generator:
-        header: 'Generator'
+        header: 'Gineadóir'
         description: >
-            You can also use this tool where you fill out the blanks in sentences
-            and generate a link ready to share with others.
-        button: 'Show the generator'
-        header2: 'Generate a link'
-        base: 'Based on'
-        alt: 'You can also enter interchangeable forms in each field separately, eg. {#code}him&her{/code} = “him” or “her”.'
-        pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. {#code}faerself|fɛɹsɛlf{/code} = “faerself” pronounced as /fɛɹsɛlf/.'
-        compressedAlternative: 'Use the compressed formatting alternative'
-    whatisit: 'What''s the deal with pronouns?'
+            D’fhéadfá an uirlis seo a úsáid nuair a líonann tú na spásanna in abairtí
+            agus nasc a ghiniúint, réidh le roinnt le daoine eile.
+        button: 'Taispeáin an gineadóir dom'
+        header2: 'Gin nasc'
+        base: 'Bunaithe ar'
+        alt: 'Is féidir leat foirmeacha inmhalartaithe i ngach spás ceann i ndiaidh ceann, msh. {#code}é&í{/code} = “é” nó “í”.'
+        pronunciation: 'Is féidir leat an fuaimniú a shonrú i ndiaidh carachtar pioba, ag úsáid an AFI, eg. {#code}siú|ˈʃuː{/code} = “siú” pronounced as /ˈʃuː/.'
+        compressedAlternative: 'Úsáid an rogha foirme comhbhrúite'
+    whatisit: 'Céard í an fhadhb le forainmneacha?'
     mission:
-        header: 'Our mission'
-        summary: 'We fight for freedom, respect and inclusivity in language.'
+        header: 'Ár Sprioc'
+        summary: 'Troideann muid ar son na saoirse, meas, agus uileghabháileacht sa teanga.'
         freedom: >
-            {#bold}Freedom{/bold}
-            – so that everyone can use {#italics}for themselves{/italics}
-            whatever pronouns they feel describe them best.
+            {#bold}Saoirse{/bold}
+            – ionas go mbeidh gach duine in ann cibé forainmneacha {#italics}dóibh féin{/italics}
+            a dhéanann an cur síos is fearr orthu.
         respect: >
-            {#bold}Respect{/bold}
-            – so that {#italics}other people's{/italics} pronouns are respected.
+            {#bold}Meas{/bold}
+            – ionas go léirítear meas ar fhorainmneacha {#italics}daoine eile{/italics}
         inclusivity: >
-            {#bold}Inclusivity{/bold}
-            – so that when we're referring to a person we don't know or a group of people,
-            we don't assume their gender and don't exclude them for any reason.
-    million: 'We’re celebrating 1 million registered accounts! Thanks, y’all!'
-
-# Screen for selecting an individual language locale when the locale is a
-# macrolanguage (e.g. "no" [Norwegian], which includes both Bokmål and Nynorsk)
-macrolanguage:
-    title: 'Choose a language'
-    prompt: 'Select a language to view pronouns.page in.'
+            {#bold}Uileghabháileacht{/bold}
+            – ionas nuair a luann muid duine nach bhfuil aithne againn orthu, nó grúpa de dhaoine,
+            nach nglacann muid leis a n-inscne agus nach bhfágtar amach iad ar chús ar bith.
 
 pronouns:
-    header: 'Pronouns'
-    headerLong: 'Pronouns'
+    header: 'Forainmneacha'
+    headerLong: 'Forainmneacha'
     examples:
-        header: 'Example usage in sentences'
-        shuffle: 'Show different example'
-        shuffleNamed: 'Show different example for {$category}'
-    plural: 'Plural'
-    intro: 'My pronouns are'
-    normative: 'Normative'
+        header: 'Sampla den tslí a úsáidtear iad in abairtí'
+        shuffle: 'Taispeáin sampla eile'
+        shuffleNamed: 'Taispeáin sampla eile i gcomhair {$category}'
+    plural: 'Iolra'
+    intro: 'Is iad m’fhorainmneacha ná'
+    normative: 'Gnáthach'
     alt:
-        button: 'Generate a link to interchangeable forms'
-        header: 'Interchangeable forms'
-        raw: 'interchangeable'
+        button: 'Cruthaigh nasc chuig foirmeacha inmhalartaithe'
+        header: 'Foirmeacha inmhalartaithe'
+        raw: 'Inmhalartaithe'
     null:
         header: '{$variant}'
         short: '{$variant}'
         description: >
-            Some people prefer not using any pronouns, instead being referred by name, initial,
-            omitting pronouns with passive voice, or restructuring the sentence.
-            See: {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}lypomania's guide{/link},
+            Is fearr le roinnt daoine gan forainm a úsáid in aon chor, ina ionad sin,
+            úsáideann siad a ainm nó giorrúchán de,
+            uaireanta á seachaint trí úsáid an tsaorbhriathair, an caint indíreach,
+            nó an abairt ar fad a athrú.
+            See: {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}treoir lypomania {/link},
             {#link to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nullpronominal on LGBTA Wiki{/link}
-        button: 'Generate a link with a name or initial'
-        base: 'Name or initial'
+        button: 'Gin nasc le h-ainm nó giorriúchán'
+        base: 'Ainm nó giorriúchán'
     emoji:
-        button: 'Generate a link with an emoji'
-        base: 'Emoji (remember to switch to the emoji keyboard of your device)'
-    generated: 'Those pronouns have been created using a generator. The team of pronouns.page is not responsible for it.'
+        button: 'Gin nasc le h-emoji'
+        base: 'Emoji (ná déan dearmad méarchlár emoji do ghléis a athrú)'
+    generated: 'Gineadóir a rinne na forainmneacha sin. Níl an foireann Pronouns.page freagrach dóibh.'
     mirror:
         header: '{$variant}'
         short: '{$variant}'
         description: >
-            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
+            Is é atá i gceist le h-úsáidóir forainmeacha scáthánacha ná duine ab fearr leo na forainmeacha céanna atá á n-úsáid ag an duine lena bhfuil siad ag caint, a úsáid dóibh féin.
         example:
-            - 'Person A uses mirror pronouns.'
-            - 'Person B uses {#link to=|/she|}she/her{/link}, so when she talks about person A, she uses “she/her” to refer to her.'
-            - 'Person C uses {#link to=|/ze|}ze/hir{/link} interchangeably with {#link to=|/fae|}fæ/fær{/link}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
+            - 'Úsáideann Duine A forainmeacha scáthánacha.'
+            - 'Úsáideann Duine B {#link to=|/sí|}sí/í{/link}, mar sin, agus í ag caint faoi Duine A, úsáidtear "sí/í" chun tagairt a dhéanamh uirthi.'
+            - 'Úsáideann Duine C {#link to=|/siú|}siú/iú{/link} agus {#link to=|/sed|}sed/ed{/link}, mar sin nuair a labhraíonn sed fuithiú, úsáideann siú siú/iú nó sed/ed chun tagairt a dhéanamh oirthiú.'
     any:
-        header: 'Any pronouns'
-        short: 'any'
+        header: 'Forainm ar bith'
+        short: 'Cibé'
         group:
-            short: 'any {$group}'
+            short: 'cibé {$group}'
         description: >
-            Even though for many people it's incredibly important that people use specific pronouns to talk about them,
-            others don't mind being addressed in any way – as long as the context is clear as to who one talks about.
-        options: 'check out the options {#icon name=share/}{#link to=|/Forainmeacha|}here{/link}.'
+            Fiú nuair a bhíonn sé tábhachtach do cuid mhaith de daoine go n-úsáidtear na forainmeacha cearta dóibh,
+            is cuma le roinnt daoine eile cén forainmneacha atá á n-úsáid - chomh fada is atá sé soiléir cé atá i gceist ag an duine atá ag caint.
+        options: 'féach ar na roghanna {#icon name=share/}{#link to=|/forainmeacha|}here{/link}.'
     ask:
         header: '{$variant}'
         short: '{$variant}'
         description: >
-            Some people prefer to be asked after pronouns regularly,
-            as they might change depending on situation, time or fluidity of gender identity.
+            Ba mhaith le roinnt daoine dá n-iarrfaí a n-ainmeacha go minic, 
+            toisc gur féidir leo athrú mar gheall ar an am, áit, nó solúbthacht a n-inscne.
         examples:
             - >
-                Person A wants to be asked about pronouns.
+                Ba mhaith le Duine A dá n-iarrafaí a n-ainmeacha.
             - >
-                Person B meets person A.
-                Before using gendered forms for person A, person B asks “What are your pronouns?”
+                Buaileann Duine B le Duine A.
+                Sula n-úsáidtear foirmeacha a bhaineann leis an inscne i gcomhair Duine A, cuireann Duine B an cheist “Cad iad d'fhorainmeacha?” orthu.
             - >
-                Person A responds “{#link to=|/they|}they/them{/link}, but please ask me again tomorrow.”
+                Freagraíonn Duine A le “{#link to=|/siad|}siad/iad{/link}, ach cuir ceist orm arís amárach le do thoil.”
     comprehensive:
-        simple: 'simple'
-        comprehensive: 'comprehensive'
+        simple: 'simplí'
+        comprehensive: 'mionsonraithe'
     slashes:
-        plural: 'plural'
-        pluralHonorific: 'plural-honorific'
-        description: 'description'
-    others: 'Other forms'
-    othersRaw: 'other'
-    or: 'or'
-    grammarTable: 'Table'
+        plural: 'iolra'
+        pluralHonorific: 'teideal iolra'
+        description: 'cur síos'
+    others: 'Foirmeacha eile'
+    othersRaw: 'eile'
+    or: 'nó'
+    grammarTable: 'Tábla'
 
 pronunciation:
-    play: 'Play audio sample'
+    play: 'Cuir sampla fuaime ar siúl'
 
 sources:
-    header: 'Sources'
-    headerLong: 'Examples from cultural texts'
-    headerLonger: 'Nonbinary and gender neutral language in cultural texts'
-    subheader: 'Text corpus of nonbinary and gender neutral language'
-    toc: 'Show table of contents'
+    header: 'Foinsí'
+    headerLong: 'Samplaí ó foinsí scríofa.'
+    headerLonger: 'Tearmaíocht neamh-dhéanartha agus neodracah i bhfoinsí scríofa'
+    subheader: 'Corpas thearmaíocht neamh-dhéanartha agus neodrach'
+    toc: 'Taispeáin clár ábhair'
     type:
-        Book: 'Books'
-        Article: 'Articles'
-        Movie: 'Movies'
-        Series: 'Series'
-        Song: 'Music'
-        Poetry: 'Poetry'
-        Comics: 'Comics'
-        Game: 'Game'
-        Other: 'Other'
+        Book: 'Leabhair'
+        Article: 'Ailt'
+        Movie: 'Scannáin'
+        Series: 'Cláir'
+        Song: 'Ceol'
+        Poetry: 'Fillíocht'
+        Comics: 'Greannáin'
+        Game: 'Cluichí'
+        Other: 'Cinn eile'
     submit:
-        header: 'Submit an example to be added'
-        action: 'Submit'
-        pronouns: 'Which pronouns have been used?'
-        pronounsInfo: 'Enter the simplest form of the pronoun, the way it''s in the link, np. “they”, “e/em/es”, “he&she”'
-        type: 'Source type'
-        author: 'Author'
-        title: 'Title'
-        extra: 'Additional info (translator, name of journal, …)'
-        year: 'Release year (of the English version)'
-        fragments: 'Fragments'
-        fragmentsInfo: 'You can mark the relevant pronouns using square brackets: “Then [[they]] saw how [[they]] did all of that to [[themselves]].”'
-        comment: 'Comment'
-        link: 'Link to the content'
-        thanks: 'Thanks for contributing!'
-        another: 'Submit another one'
-        moderation: 'Submissions will have to get approved before getting published.'
-        key: 'Key'
-        keyInfo: 'Identifier for linking sources between language versions and linking with the dictionary.'
-        keyInfoConvention: 'Ideally: the simplest form of the term, in English, in lower-case.'
-        images: 'Images'
-        spoiler: 'Spoiler'
-    otherVersions: 'In other languages'
-    referenced: 'Examples of use'
+        header: 'Seol iarratas chun sampla eile a bheith á úsáid'
+        action: 'Seol'
+        pronouns: 'Cén forainmeacha a bhí á n-úsáid?'
+        pronounsInfo: 'Scríobh an leagan is simplí dena forainmneacha, sa tslí ina bhfuil siad sa nasc, “siad”, “sé/é”, “siú/ú”'
+        type: 'Saghas foinse'
+        author: 'Údar'
+        title: 'Teideal'
+        extra: 'Eolas breise (aistritheoir, ainm dialainne, …)'
+        year: 'Bliain a tháinig sé amach (an leagan Gaeilge)'
+        fragments: 'Sleachta'
+        fragmentsInfo: 'Is féidir lúibíní cearnacha a úsáid chun na forainmneacha tábhachtacha a mharcáil: “Agus thug [[siad]] faoi deara go raibh an lucht [[orthu]] féin.”'
+        comment: 'Trácht'
+        link: 'Nasc chuig an t-ábhar'
+        thanks: 'Go raibh maith agat as do chuidiú!'
+        another: 'Cuir ceann eile isteach'
+        moderation: 'Caithfimid glacadh le hiarratais sula bhfoilseofar iad.'
+        key: 'Eochair'
+        keyInfo: 'Sainaithinteoir a úsáidtear chun nascanna a chur idir foinsí i leaganacha teangacha difriúla agus leis an bhfoclóir.'
+        keyInfoConvention: 'Más féidir, bunfhoirm an téarma, sa Ghaeilge, i litreacha beaga.'
+        images: 'Íomhánna'
+        spoiler: 'Milleadh scéil'
+    otherVersions: 'I dteangacha eile'
+    referenced: 'Samplaí dena úsáid'
 
 nouns:
-    header: 'Dictionary'
-    headerLong: 'Dictionary of neutral nouns'
-    headerLonger: 'Dictionary of gender neutral language'
-    description: 'It''s not just pronouns! Check out our dictionary of gender neutral nouns.'
+    header: 'Foclóir'
+    headerLong: 'Foclóir de ainmfhocail ilinscne'
+    headerLonger: 'Foclóir Bhéarlagair Ilinscne'
+    description: 'Ní hea forainmneacha amháin! Breathnaigí ar ár bhfoclóir de ainmfhocail ilinscne.'
     intro:
         - >
-            Inclusive and gender neutral is not just respecting someone's pronouns.
-            It's also describing their job, position, relationship etc.
-            in a way that doesn't assume their gender.
-            Not all firefighters are “firemen”. Not every spouse is a “husband” or a “wife”.
+            Le bheith uileghabháileach agus ilinscneach, bíonn níos mó i gceist ná meas a léiriú ar fhorainmneacha daoine eile.
+            Baineann sé le cur síos a dhéanamh ar a bpost, a bhfeidhmeannas, a gcaidreamh srl.
+            i mbealach nach ndéanann tomhas ar a n-inscne.
+            Ní ionann gach comhraiceoirí dóiteáin le “fir dóiteáin”. Ní ionann gach céile le “fear céile” nó “bean chéile”.
         - >
-            When referring to someone whose gender you don't know,
-            to a group of people of mixed gender,
-            and especially to nonbinary people who explicitly prefer them,
-            use the neutral forms.
+            Nuair a luaitear go duine éigint nach bhfuil a n-inscne ar eolas agat,
+            Go grúpa de dhaoine le hinscneacha meascaithe,
+            agus do dhaoine neamh-dhénártha ab’fhearr leo iad ach go áirithe,
+            úsáid na foirmeacha neodracha.
         - >
-            Below we present a dictionary of the words to watch out for.
-            You can contribute to it and add your suggestions.
+            Anseo léiríonn muid foclóir de na focail tábhachtacha.
+            Is féidir leat níos mó a chur ann le bhur moltaí.
         - >
-            Keep in mind that it's a dictionary of {#italics}ideas, proposals{/italics}.
-            Not all quoted forms will make sense in every context, not all are {#italics}fully{/italics} gender neutral
-            (but they're used by some nonbinary people to express themselves outside of the gender binary),
-            and not every word here can be used for any given nonbinary person – just ask what they prefer to be called.
+            Coinnigh ar d’intinn gur fhoclóir de {#italics}smaointe,moltaí{/italics} é seo.
+            Ní dhéanfaidh gach foirm a leanfaidh ciall i ngach comhthéacs, níl gach ceann ilinscne {#italics}ina n-iomláin{/italics}
+            (ach úsáideann cupla daoine neamh-dhénártha iad leo a léiriú leasmuigh do na roghanna dénártha de inscne),
+            agus ní féidir gach focal anseo a úsáid le haghaidh gach duine neamh-dhénártha – fiafraigh cén téarmaíocht ab’fhearr leo.
 
-    approved: 'approved entries'
-    pending: 'awaiting moderation'
-    edit: 'Propose a change'
-    edited: 'Proposed change of'
-    editing: 'You''re editing an existing entry'
-    empty: 'No words found that match your criteria.'
+    approved: 'glactha'
+    pending: 'ag feitheamh le athbhreithniú air'
+    edit: 'Mol athrú'
+    edited: 'Athrú molta'
+    editing: 'Tá iarratas reatha á athrú agat'
+    empty: 'Ní bhfuarthas aon rud a leanann do slat tomhais.'
 
     submit:
-        action: 'Submit'
-        actionLong: 'Submit a word'
+        action: 'Áitiú'
+        actionLong: 'Focal a Áitiú'
         regular:
-            header: 'Regular forms'
+            header: 'Gnáthfhoirmeacha'
             stems:
-                header: 'Stems'
+                header: 'Fréamhacha'
                 description: >
-                    The common parts of word spellings are referred to as stems.
-                    Most noun conventions can then be derived from a stem.
+                    Cuirtear "fréamhacha" ar na cuideann comhchoiteanna d'fhocail.
+                    Is féidir fórmhór na ngnásanna ainmfhocail a fháil astu.
             class:
-                header: 'Class'
+                header: 'Aicme'
                 description: >
-                    The formation rules from a stem to a word in a noun convention is called a class here.
-                    Select the appropriate class that derive the correct words.
-                apply: 'Select class'
-                change: 'Change class'
+                    Tugtar "aicme" ar na rialacha a úsáidtear chun focal a chruthú as fréamh anseo.
+                    Roghnaigh an aicme a bhaineann leis na focail atá tú ag iarraidh a chruthú.
+                apply: 'Roghnaigh aicme'
+                change: 'Athraigh aicme'
         irregular:
-            header: 'Irregular forms'
-        thanks: 'Thank you for contributing!'
-        another: 'Submit another one'
-        moderation: 'Submissions will have to get approved before getting published.'
+            header: 'Foirmeacha neamhrialta'
+        thanks: 'Go raibh maith agat as ucht an cabhair!'
+        another: 'Áitigh ceann eile'
+        moderation: 'Beidh ar na suimisin a bheith ceadaithe sula bhfoilseofar é.'
 
     template:
-        header: 'Use a template'
-        root: 'Root'
-        apply: 'Apply template'
-        overwrite: 'Are you sure you want to apply this template? This will replace previous inputs'
+        header: 'Úsáid teimpléad'
+        root: 'Fréamh'
+        apply: 'Cuir teimpléad i bhfeidhm'
+        overwrite: 'An bhfuil tú cinnte go bhfuil tú ag iarraidh an teimpléad seo a chur i bhfeidhm? Scriosfar gach ionchur roimhe seo.'
     conventions:
-        header: 'Noun conventions'
-        intro: 'Use for me'
-        none: '(No convention)'
-        expand: 'show all {$count} regular forms'
+        header: 'Gnásanna an ainmfhocail'
+        intro: 'Úsáid dom'
+        none: '(Gan gnás)'
+        expand: 'taispeáin an/na {$count} g(h)náthfhoirm'
     declension:
-        edit: 'edit declensions'
-        none: '(No declension)'
-    masculine: 'masculine'
-    masculineShort: 'masc.'
-    feminine: 'feminine'
-    feminineShort: 'fem.'
-    neuter: 'neutral'
-    neuterShort: 'neutr.'
-    nonbinary: 'nonbinary'
+        edit: 'cuir díochlaontaí in eagar'
+        none: '(Gan díochlaonadh)'
+    masculine: 'firinscneach'
+    masculineShort: 'fir.'
+    feminine: 'baininscneach'
+    feminineShort: 'bain.'
+    neuter: 'neodrach'
+    neuterShort: 'neod.'
+    nonbinary: 'neamh-dhénárthach'
 
-    singular: 'singular'
-    singularShort: 'sing.'
-    plural: 'plural'
-    pluralShort: 'pl.'
+    singular: 'uatha'
+    singularShort: 'u.'
+    plural: 'iolra'
+    pluralShort: 'i.'
 
-    categories: 'Category'
+    categories: 'Catagóir'
 
-    image: 'Picture'
+    image: 'Pictiúr'
 
 community:
-    header: 'Community'
-    headerLong: 'Queer community'
+    header: 'Comhphobal'
+    headerLong: 'Comhphobal Aiteach'
 
 terminology:
-    header: 'Terminology'
-    headerLong: 'Dictionary of queer terminology'
+    header: 'Béarlagair'
+    headerLong: 'Foclóir de bhéarlagair aiteach'
     info:
         - >
-            Many of the terms and phrases related to the LGBTQ+ community
-            are used as English inserts into <your language> texts.
-            We'd like to present a glossary of those terms, describe their meaning,
-            and propose their <your language> translations.
+            Úsáidtear go leor de na téarmaí agus frásaí bainnte leis an gcomhphobal LADTA+
+            mar ionsáiteáin Bhéarla i dtéacsanna Gaeilge.
+            Ba mhaith linn de na téarmaí sin a léiriú, iad a mhíniú,
+            agus a n-aistriúcháin as Gaeilge a mholadh.
         - >
-            Keep in mind that identity labels are inherently subjective and flexible.
-            This dictionary is a community effort to find the most widely accepted definitions of queer terms,
-            but shouldn't be treated as any kind of authority on the subject.
-            The only authority on someone's identity and what words best describe it is… that person themself.
-    term: 'Term'
-    original: 'Etymology'
-    category: 'Category'
-    images: 'Additional images, from outside the flag catalogue'
-    definition: 'Definition'
+            Ná déan dearmad go bhfuil leipéid féiniúlachta suibiachtúil agus solúbtha.
+            Is é an foclóir seo ná iarracht pobail chun na sainmhínithe is coitianta de téarmaí aiteacha a fháil,
+            ach níl údarás ag an bhfoclóir seo ar an t-ábhar.
+            An t-aon rud nó duine a bhfuil údarás acu maidir leis an tslí a cheapann duine éigin gur cheart iad féin a mhíniú, ná iad féin.
+    term: 'Tearma'
+    original: 'Sanasaíocht'
+    category: 'Catagóir'
+    images: 'Íomhánna breise, leasmuigh don chatalóg brat'
+    definition: 'Sainmhíniú'
 
 faq:
-    header: 'FAQ'
-    headerLong: 'Frequently asked questions'
+    header: 'CCanna'
+    headerLong: 'Ceisteanna Coitianta'
     questions:
         nonbinary:
-            question: 'What is nonbinary?'
+            question: 'Cad is brí le “neamh-dhénártha”?'
             answer:
                 - >
-                    Gender is way more complicated than just a simple distinction male/female.
-                    Even from a purely biological standpoint we distinguish chromosomal sex,
-                    genetic sex, hormonal sex, phenotypic sex…
-                    They aren't necessarily congruent with each other, they don't have to be binary.
-                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(more info here){/link}.
-                    And when we get to the cultural aspect, “gender” is a social construct.
-                    Depending on time and location being “a woman” or “a man” can mean having radically different
-                    rights, duties, norms… In Europe men used to wear high heels and stockings,
-                    and native peoples of North America have been recognising a third gender for centuries
-                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, etc. etc.
+                    Tá an t-inscne i bhfad níos casta ná an difríocht idir fir agus mná.
+                    Fiú as dearcadh bitheolach déanann muid idirdhealú idir insnce chrómasómach,
+                    inscne géiniteach, inscne hormónach, inscne féinitíopach, srl…
+                    Ní gá dóibh a bheith in iomchuí dá cheile, is ní gá dóibh a bheith dénártha.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(níos mó eolais anseo){/link}.
+                    Agus nuair a thagann muid ar an ngné cultúrtha, is tógan sóisialta í “inscne”..
+                    Is feidir le a bheith mar “bean” nó “fear” ciallanna an-éagsúil a bheith acu ag braith ar an am agus áit,
+                    cearta, dualgais, normáltacht, srl… Bhíodh fir san Eoraip ag caitheamh sáilí arda is stocaí,
+                    agus tá daoine dúchais de Tuaisceart Mheiriceá tar éis a bheith ag aithint triú inscne le céadta blianta,
+                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(dé-anamúil){/link}, srl.
                 - >
-                    Nonbinary is an umbrella term describing the identity of people
-                    who don't fit the binary man/woman distinction.
-                    It includes for instance people who are
-                    {#link to=|https://gender.wikia.org/wiki/Agender|}agender{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}gender fluid{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demigirls{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demiboys{/link},
-                    and {#link to=|https://gender.wikia.org/wiki/Non-binary|}many many others{/link}.
+                    Is scáth-théarma í neamh-dhénártha a déanann cur síos ar féiniúlachtaí
+                    daoine nach feileann sa idirdhealúchán dénártha de fear/bean.
+                    San aireamh tá mar shampla daoine atá:
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}éi-inscneach{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}solúbtha ó thaobh inscne de{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}leathbhaineannach{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}leathfhireannach{/link},
+                    and {#link to=|https://gender.wikia.org/wiki/Non-binary|}neart daoine eile{/link}.
                 - >
-                    Nonbinary isn't necessarily something “between” masculinity and femininity. More like “beyond”.
-                    Nonbinary people don't have to be androgynous, don't have to use neutral pronouns, etc.
-                    It's about being free from gender roles, not about creating new ones.
+                    Níl neamh-dhénárthas “idir” fireannacht agus baineannacht. Níos mó cosúil le “tharstu”.
+                    Ní gá do daoine neamh-dhénártha a bheith andraigíneach, ní gá dóibh forainmneacha neodreach a úsáid, srl.
+                    Tá sé faoi a bheith saor ó rólanna inscne, ní faoi cinn nua a chruthú.
         why-respect:
-            question: 'Why should I respect some {#italics}strange{/italics} pronouns?'
+            question: 'Cén fáth gur cheart meas a léiriú ar fhorainmeacha {#italics}áisteacha{/italics}?'
             answer:
                 - >
-                    Because addressing people in the way they want to be addressed is the basis of social relations.
-                    You wouldn't call Ashley “Samantha”, you wouldn't drop “sir”/“madam” when addressing your supervisor, etc.
-                    And there's people who don't want to be called either “{#link to=|/he|}he{/link}” or “{#link to=|/she|}she{/link}”.
-                    If you don't accept that, it only shows {#italics}you{/italics} in bad light.
+                    Toisc gurb ionann tagairt a dhéanamh do dhaoine sa tslí gur mhaith leo, agus bunús chaidrimh shósialta.
+                    Ní thabharfá “Grainne” ar Sinéad, agus ní dhéanfá dearúd “máistir” nó “máistreás” a thabhair ar do mhúinteoir, srl is tusa ag caint leo.
+                    Agus tá daoine ann nach bhfuil ag iarraidh go dtugtar “{#link to=|/sé|}sé{/link}” nó “{#link to=|/sí|}sí{/link}” orthu freisin.
+                    Mura nglacann tú leis sin, ní chuirtear droch-cháil ach {#italics}ortsa{/italics} amháin.
                 - >
-                    “Strange pronouns” are just a matter of getting used to.
+                    Níl i gceist le “fhorainmeacha áisteacha” ach ceist taithí.
         made-up:
-            question: 'Those pronouns are made up!'
+            question: 'Ach níl na forainmeacha sin ach ráiméis a rinneadh suas!'
             answer:
                 - >
-                    Yes. Yes they are. And so is every single word in every language.
-                    Some words are just older than others.
+                    Sea. Tá an ceart agat. Ach is amhlaidh an scéal i gcomhair gach focal eile i ngach teanga.
+                    Ní hé ach go bhfuil roinnt focail níos sine ná focail eile.
         how-to-know:
-            question: 'How do I know how to address someone?'
+            question: 'Conas is féidir a bheith ar an eolas conas tagairt a dhéanamh ar dhuine?'
             answer:
                 - >
-                    You can just ask! Yes, it might be a bit awkward, but the more we do it, the less awkward it gets.
-                    If we can ask somebody their name, why not their pronouns?
+                    Is féidir ceist a chur orthu! Mhuise, b’fhéidir go mbeadh sé saghas ait ceist a chur orthu, ach éiríonn sé níos éascaí agus muidne á dhéanamh níos minice.
+                    Más féidir iarraidh ar ainm, cén fáth nach féidir an amhlaidh a dhéanamh do forainmeacha?
                 - >
-                    (Just please don't phrase it as “are you a boy or a girl?”.
-                    This question implies that there's just two correct answers,
-                    and it suggests unhealthy curiosity about someone's genitals.
-                    Instead, you could just ask “what are your pronouns?” or “how should I refer to you?”)
+                    (Ach le do thoil, ná habair é mar “an buachaill nó cailín thú?”.
+                    Glacann an cheist seo leis nach bhfuil ach dhá rogha ann,
+                    agus cuireann sé an cuma ort go bhfuil tú fiosrach, ar bhealach ait, faoi ball giniúna duine éigin.
+                    Ina ionad sin, abair, “Cad é d’fhorainmeacha?” nó “Conas gur cheart dom tagairt a dhéanamh ort?”)
                 - >
-                    It's also important to normalise simply telling people your pronouns when you introduce yourself.
-                    “Hi, I'm Michæl, {#link to=|/he|}he/him{/link}”. It's not hard – but for trans and nonbinary people it means so much!
-                    It's even easier done online: just put your pronouns (or a link to examples from our website) to your bio.
+                    Is tábhachtach an rud é leis é a chur ina ghnáthrud do chuid forainmeacha a insint do dhaoine nuair a bhuaileann tú leo.
+                    “Haigh, is mise Seán, {#link to=|/sé|}sé{/link}”. Ní dheacair an rud é - ach do dhaoine tras agus neamh-dhénártha tá tábhacht ag baint leis.
+                    Is éascaí é a dhéanamh ar líne fiú: cuir d’fhorainmeacha (nó nasc do shamplaí ónár suíomh) i do bhio.
                 - >
-                    Remember also that many people might use a different name and a different set of pronouns depending on situation.
-                    They might not be out among friends or coworkers yet, but among friends be comfortable living their truth.
-                    Be mindful. You might for instance ask them “which pronouns should I use in front of your boss?”, etc.
+                    Ná déan dearúd freisin go mbraitheann na forainmeacha agus an t-ainm a bhíonn á n-úsáid ag duine ar an gcomhthéacs.
+                    Tá seans ann nach bhfuil siad tagtha amach do chairde leo nó a gcomhoibrithe, ach bheidís ina gcompóird agus iad á n-úsáid i measc cúpla daoine.
+                    Bíodh comhbhá agat. Is féidir, m.sh, ceist mar “cad ba cheart dom a úsáid duit um do bhainisteoir?”, srl.
                 - >
-                    Some people give multiple pronouns, eg. “{#link to=|/he&she|}he/she{/link}” or “{#link to=|/they&he|}they/he{/link}”.
-                    That means they like all of those forms. Usually, the first one is the preferred one.
+                    Glacann roinnt daoine le níos mó ná forainm amháin, m.sh. “{#link to=|/sé&sí|}sé/sí{/link}” nó “{#link to=|/siad&sé|}siad/sé{/link}”.
+                    Caillíonn sé sin go bhfuil siad sásta leo ar fad. De ghnáth, is ionann an chéad fhorainm agus an ceann is oiriúnaí dóibh.
         who-uses-it:
-            question: 'Does anyone even use that?'
+            question: 'An úsáideann aon duine é fiú?'
             answer:
                 - >
-                    Yes! Millions of enbies all around the world.
-                    Every pronoun listed here has someone that actually uses it in everyday life.
+                    Cinnte! Tá na milliúin daoine ann a úsáideann é.
+                    Tá ar a laghad duine amháin ann a úsáideann ceann de gach ceann de na forainmneacha seo go laethúil.
         authority:
-            question: 'Are those nonbinary pronouns approved by some kind of authority?'
+            question: 'An bhfuil na forainmneacha neamh-dhénártha sin faofa ag údarás éigin?'
             answer:
                 - >
-                    Language is not some kind of god-given, ancient magic set in stone.
-                    It's just a tool that we use to communicate.
-                    When we change as a society, and when the world around us changes,
-                    we adjust the language we use to be able to better describe it.
-                    We're its users, so {#italics}we're the authority{/italics} on how we want to use it.
+                    Ní sean-dhraíocht atá cuirthe i gcloch í teanga.
+                    Ní ann ach uirlis a úsáidimid chun cumarsáid.
+                    Nuair a athráionn muidine mar phobal, is nuair a athraíonn an domhain thart orainn,
+                    athráionn muid ár dteanga chun míniú níos fearr a thabhairt air.
+                    Is muidne na úsáideoirí, mar sin {#italics}is muidne an t-údarás{/italics} ar conas ar mhaith linn í a úsáid.
                 - >
-                    Dictionaries take their time to start including those changes,
-                    which doesn't make the change illegitimate in any way.
-                    But eventually the new forms, if used often enough, get included in dictionaries.
-                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, for example,
-                    accepts the use of {#link to=|/they|}singular “they”{/link} as a nonbinary pronoun.
+                    Tógann foclóirí am chun na aithruithe sin a chuir san aireamh,
+                    ní dhéanann sin iad mícheart in aon slí.
+                    Ach má úsáidtear iad go leor cuirtear na aithruithe nua sin sna foclóirí.
+                    Mar shampla glacann {#link to=|https://www.focloir.ie/en/dictionary/nid/siad|}Foclóir.ie{/link},
+                    le húsáid {#link to=|/siad|}"siad" uatha{/link} mar fhorainm neamh-dhénártha.
                 - >
-                    You can also read some {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}academic papers{/link}
-                    on neopronouns.
+                    Chomh maith le sin is feidir leat {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}páipéirí acadúil{/link}
+                    ar nua-forainmneacha a léamh.
         bio:
-            question: 'Why should I put my pronouns in bio on social media?'
+            question: 'Cén fáth gur chomhair dom forainmneacha a chuir i m''fhéinaisnéis?'
             answer:
                 - >
-                    If you're cis (= not trans) and you use “{#link to=|/he|}he{/link}” or “{#link to=|/she|}she{/link}” matching your gender,
-                    you might think that your pronouns are {#italics}obvious{/italics}.
-                    And yeah, maybe that's true – as long as your name is mentioned in the profile (and is traditionally male of female)
-                    or if you have your picture as avatar.
-                    Many people don't – so it's hard to guess how they want to be called.
+                    Má tá tú cis (= ní tras) agus úsáideann tú “{#link to=|/sé|}sé{/link}” nó “{#link to=|/sí|}sí{/link}” mar an gcéanna le d’inscne,
+                    seans go gceapainn tú go bhfuil d'fhorainmneacha {#italics}soléir{/italics}.
+                    Agus mhuise, seans go bhfuil sin fíor – chomh fada is go bhfuil d’ainm luaite sa prófíl (agus go bhfuil sé go tradisiúnta firinscneach nó baininscneach)
+                    nó má tá do phictiúr agat mar d’abhatár.
+                    Ní dhéanann a lán daoine – mar gheall ar sin tá sé deacair a bheith a fhios agat cén forainm a úsáideann siad.
                 - >
-                    But it's mostly about something more than that: your pronouns might be “obvious”,
-                    but there are people whose pronouns are not.
-                    They want to be addressed correctly, whether or not they “pass” as their gender,
-                    whether or not they have transitioned (or if they want to transition at all).
-                    Nonbinary people usually “don't look nonbinary”, we don't owe anyone androgyny.
+                    Ach don chuid is mó tá sé faoi rud éigin níos mó ná sin: tá seans ann go bhfuil d'fhorainmneacha “soléir”,
+                    ach tá daoine ann nach bhfuil.
+                    Ba mhaith leo a bheith ainmnithe i gceart, má "glactar leo" mar a inscne nó nach "glactar",
+                    má tá siad tar éis aistriú nó nach bhfuil (nó muna bhfuil siad ag iarraigh aistriú ar chor ar bith).
+                    De ghnáth “ní bhraithníonn daoine neamh-dhénártha neamh-dhénártha”, ní dhlímid andraigíneacht do aon duine.
                 - >
-                    Sharing our pronouns is very important for trans, nonbinary and gender nonconforming people.
-                    Alas, it also exposes and singles us out.
-                    But if cis people do the same, it means the world for us.
-                    It makes us feel more comfortable, safe and welcome
-                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(more reasons here).{/link}
+                    Tá roinnt ár forainmneacha tábhachtach do daoine trasinscneach, daoine neamh-dhénártha agus daoine neamh-chomhréireach ó thaobh inscne de.
+                    Áfach, freisin cuireann sé aird ar leith orainn.
+                    Ach má ndéanann daoine cis an rud céanna, is ollmhór an buíochas a bheadh againn.
+                    Cuireann sé muid ag mothú níos sábháilte, compóirteach, agus fáiltithe,
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(níos mó fáthanna anseo).{/link}
         change:
-            question: 'Can I change my pronouns?'
+            question: 'An féidir liom m’fhorainmeacha a athrú?'
             answer:
                 - >
-                    Of course! Nobody is surprised when someone changes their views, style, hobbies…
-                    So why would it be strange that they discovered a part of their identity,
-                    stopped liking their name, discovered a label that fits them well, etc.?
+                    Ar ndóigh is féidir! Ní chuireann sé iontas ar éinne nuair a athraíonn duine éigin a ndearcadh, a stíl, a gcathimh aimsire…
+                    Mar san, cén fáth go mbeadh sé ait dá bhfoghlaimeoidís cuid nua dena bhfhéiniúlacht,
+                    nár mhaith leo a n-ainm a thuilleadh, dá bhfaighidís amach faoi lipéad eile atá níos oiriúnaí dóibh, srl?
         get-used-to:
-            question: 'Is it strange that I can''t get used to {#italics}my own{/italics} new pronouns?'
+            question: 'An bhfuil sé ait nach bhfuilim in ann dul i dtaithí ar forainmeacha nua de {#italics}mo chuid fhéin{/italics}?'
             answer:
                 - >
-                    Not at all! After many years of using pronouns congruent with one's gender assigned at birth
-                    it's easy to forget oneself when switching to different ones.
+                    Níl in aon chor! Tar éis blianta ag úsáid na forainmeacha a bhí curtha ort nuair a rugadh thú
+                    is éasca an rud é dearúd a dhéanamh ar d’fhorainmeacha fhéin agus tú á n-athrú.
                 - >
-                    Pronouns ≠ gender.
-                    Your gender won't drastically change just because you got confused once when someone called you “them”.
-                    Don't worry. Experiment. See what fits you best.
+                    Forainmeacha ≠ Inscne.
+                    Ní athreofar d’inscne toisc gur chuir mearbhall ort uair amháin nuair a tugadh “siad” ort.
+                    Na bíodh buartha ort. Bain triail as rudaí nua. Faigh amach cad atá ceart duitse.
         preferred-pronouns:
-            question: 'Why shouldn''t I say “preferred pronouns”?'
+            question: 'Cén fáth nár cheart “forainmeacha is fearr liom/le dhuine srl” a rá?'
             answer:
                 - >
-                    Because this phrase suggests that someone's pronouns are just a whim.
-                    If someone just “prefers” to be called she, he won't {#italics}really{/italics} feel bad, if I call him a “he”, right?
-                    They look like a guy, after all, so it's gonna be easier for me!
+                    Toisc go gcuireann sé an cuma ar an scéal nach i bhforainmeacha ach rogha.
+                    Más “fearr” le duine “sí”, ní chuirfeadh isteach orthu {#italics}i ndáiríre{/italics} dá gcuirfí “sé” air, an gcuirfeadh?
+                    Muise, tá cuma an fhir air mar sin bheadh sé níos éascaí dom!
                 - >
-                    No! It's our pronouns. Not our “preferred pronouns”. It's our names, not our “preferred names”.
-                    If you care about your trans and nonbinary friends and loved ones, then call them the right way.
+                    Chuirfeadh! Is iad ár bhforainmeacha. Ní hamháin “na forainmeacha is fearr linn”. Is iad ár n-ainmeacha, ní amháin “na hainmeacha is fearr linn”.
+                    Má tá meas agat ar do chairde tras agus neamh-dhénártha, cuir na focail cearta orthu.
         gender-pronouns:
-            question: 'Why shouldn''t I say “gender pronouns”?'
+            question: 'Cén fáth nár cheart dom “forainmeacha inscne” a rá?'
             answer:
                 - >
-                    Because gender ≠ pronouns. Pronouns are just grammar.
-                    Nonbinary folks can use binary pronouns, some lesbians use {#link to=|/he|}he/him{/link} for cultural reasons, etc.
+                    Mar inscne ≠ forainmeacha. Níl iontu ach cuid den ghramadach.
+                    Is féidir le dhaoine neamh-dhénártha forainmeacha dénártha a úsáid, úsáideann roinnt leispaigh {#link to=|/sé|}sé/é{/link} i gcomhair cúiseanna cultúrtha srl.
                 - >
-                    Simply say “pronouns” or “personal pronouns”.
+                    Níl ort ach “forainmeacha” a rá.
         bigger-problems:
-            question: 'Aren''t there bigger problems to solve? Shouldn''t we focus on world hunger instead of some pronouns?'
+            question: 'ANach bhfuil fadhbanna níos mó ann? Nár chomhair dul in aghaidh ocras domhanda in ionad forainmneacha?'
             answer:
                 - >
-                    The same issue might seem trivial for some while being very important to others.
-                    Imagine that almost every sentence you hear about yourself is grammatically built on a lie about your very identity.
-                    That even simple conversations make you dysphoric, no matter what they're about…
+                    Tá an fadhb ceanna in ann a bheith mionchúiseach do chuid daoine ach tábhachtach do daoine eile.
+                    Sabhlaigh go bhfuil beagnach gach uile abairt faoi do shaol tógtha ar bréag faoi do fhéiniúlacht féin.
+                    Go feidir le fiú comhránna bunúsacha tú a dhéanamh diosfóireach, agus gur cuma cad atá siad faoi…
                 - >
-                    There are different kinds of problems in this world,
-                    but we shouldn't be comparing them as an excuse to dismiss those that we {#italics}don't really want to{/italics} solve.
-                    There's eight billion people on this planet – we can manage to work on multiple issues at once!
-                    Every person has different needs and different resources available.
+                    TTá saghasanna éagsúla de fadhbanna ann sa domhain seo,
+                    ach ní chomhair dúinn a bheith á gcomporáid mar léiscéal chun na cinn {#italics}nach bhfuil muid ag iarraidh a réiteach{/italics}, a réiteach.
+                    Tá 8 billiún duine ar an domhain seo – is feidir linn obair ar níos mó ná ceann amháin ag an am!
+                    Tá riachtanais agus abháir eagsúla ar fáil ag gach duine.
                 - >
-                    Our collective doesn't have the resources to feed the world, to stop wars or global warming.
-                    What we do have, though, are the skills and energy to shape and promote a more inclusive language –
-                    so that's what we're doing, instead of giving up and doing nothing.
+                    Níl go leor ábhair againn chun an domhain a bheathú ná chun cogadh ná athrú aeráide a athrú.
+                    Mar sin féin cad atá againn ná, na scileanna agus an foinneamh chun teanga níos ionchuimsitheach a chruthú –
+                    agus is sin atá muid ag déanamh, in ionad tabhairt suas agus faic a dhéanamh.
                 - >
-                    Respecting other people's pronouns and identity doesn't require much effort.
-                    Even if you're a person that's solving the biggest challenges that humanity is facing,
-                    you can easily manage to not be transphobic in the process.
+                    Ní thógann sé mórán iarracht chun meas a bheith agat ar forainmneacha daoine eile.
+                    Fiú más duine thú atá ag troid in aghaidh na fadhbanna is mó atá an daonra ag dul in aghaidh,
+                    is feidir leat go héasca gan a bheith trasfóibeach sa phróiseas.
         flags:
-            question: 'Can you add this flag? Can you remove that flag?'
+            question: 'An féidir libh an bratach seo a chur leis? An féidir libh fáil réidh leis an mbratach seo?'
             answer:
                 - >
-                    No.
+                    Ní féidir.
                 - >
-                    Maintaining the list of flags and labels is an increasingly time-consuming task for our team.
-                    It's also challenging in terms of filtering out trolls and vandals from valid, good-faith identities.
-                    We don't want to be identity police. And we don't want to spend all our time on managing flags either.
-                    It's a project about language and pronouns, after all, not about flags. They're just a bonus.
+                    Tá sé thar a bheith deacair agus caithtear a lán ama ag coiméad an liosta brataí agus lipéid donár bhfoireann.
+                    Tá deacrachtaí ag baint le fíorfhéiniúlachtaí a scaradh ó turscar a chuirtear isteach le droch-rúin freisin.
+                    Ní haon póilíní féiniúlachta muid. Agus nílimid ag iarraidh ár n-am a thabhairt ag déileáil le bhratacha ach an oiread.
+                    Is tionscadal a bhaineann le fhorainmeacha agus téarmaí inscine é seo, ní bratacha, ní hiontu ach buntáiste sa bhreis don suíomh seo.
                 - >
-                    We did our best to select a list of flags that are the most popular
-                    and, to our best knowledge, generally accepted.
-                    We are not planning to extend or shrink that list.
+                    Tá ár ndícheall déanta againn liosta a chruthú de na bratacha is aitheanta,
+                    agus de réir an eolas atá againn, a nglactar leo don chuid is mó.
+                    Níl sé ar intinn again an liosta sin a mhéadú ná a laghdú.
                 - >
-                    We are aware that a few flags might not be liked by some
-                    (eg. because of a history of TERFs trying to take over a term and make it transphobic,
-                    because of multiple confusing definitions,
-                    or even because of aspects of a life of a mythical character).
-                    We are queer and trans ourselves, we care about our trans siblings.
-                    Unfortunately, it's really hard to make such decisions
-                    when we get messages both from trans people asking to add a flag they honestly identify with,
-                    and also from other trans people asking to remove it because it somehow hurts trans people.
-                    It's not like history of every label is clear or like there's an authoritative source to look it up.
-                    And even if queerphobes try to make some terms hurtful,
-                    we believe in the community's power to reclaim hateful terms.
+                    Tá a fhios againn nach maith le roinnt daoine roinnt brait
+                    (m.sh mar gheall ar iarrachtaí de chuid TERFeanna téarmaí a athrú ina rud trasfhóbach,
+                    mar gheall ar sainmhínithe a bhíonn deacair a thuiscint,
+                    nó fiú mar gheall ar gnéithe shaol carachtair mhiotasaigh).
+                    Táimid féin aiteach agus trasiscneach, ba mhaith linn aire agus grá a thabhairt donár siblíní trasa.
+                    Faraor, tá sé an-dheacair na cinntí sin a dhéanamh,
+                    nuair a fhaighimid teacháireachtaí ó daoine tras ag iarraidh go mbeadh brat a bhaineann i ndáiríre lena bhféiniúlacht,
+                    ach teachtáireachtaí eile ó daoine tras eile ag impí orainn fáil réidh leis an mbrat céanna sin toisc go ngortaíonn sé, mar gheall ar chúis éigin, daoine trasa.
+                    Níl sé ar nós go bhfuil stáir gach uile lipéid so-aimsithe ar líne, ná go bhfuil foinse a bhfuil údarás aici le húsáid ann.
+                    Agus fiú má dhéantar iarrachtaí téarmaí áirithe a athrú ina rud biogóideach,
+                    creidimid go bhfuil an pobal in ann na téarmaí sin a fháil ar ais.
                 - >
-                    If you don't like a flag, just don't use it.
-                    If your flag is missing, just upload it
-                    (it will be marked as user-generated to mitigate vandalism).
+                    Mura maith leat brat, ná úsáid é.
+                    Má tá brat ar iarraidh, uaslódáil é.
+                    (Marcálfar é mar cruithe ag úsáideoir chun baol na loitiméireachta a laghdú).
         custom-pronouns:
-            question: 'My pronouns aren''t listed'
+            question: 'Níl mo forainmneacha liostáilte'
             answer:
                 - >
-                    There's a generator on the homepage, you can use it to create a link to any pronoun set you like.
+                    Tá gineadóir ar an leathanach baile, is feidir leat é a úsáid chun nasc a chur chuig aon forainm gur mhaith leat.
                 - >
-                    You can also just list the five forms using slashes, eg. {#link to=|/ze/zem/zir/zirs/zirself|}ze/zem/zir/zirs/zirself{/link}.
-                    Keep in mind that {#bold}all five forms{/bold} are required in that case, otherwise the app can only guess what exactly you mean.
+                    D’fhéadfá chomh maith díreach na foirmeacha ar fad a líonadh amach ag úsáid slaiseanna.
+                    Cuimhnigh go bhfuil {#bold}gach ceann de na cúig foirm{/bold} de dhith sa chás sin, nó ní feidir leis an aip ach meastúchán a dhéanamh faoi cad a raibh i gceist agat.
 
 links:
-    header: 'Links'
-    headerLong: 'Extra links'
-    recommended: 'We recommend'
-    blog: 'Blog'
-    blogLatest: 'Latest blog entries'
-    blogFeed: 'Feed'
-    blogReact: 'React'
-    blogReactAuthRequired: 'You must log in to leave a reaction'
-    mediaShort: 'Media'
-    media: 'Pronouns.page in the media'
+    header: 'Naisc'
+    headerLong: 'Naisc breise'
+    recommended: 'Mollann muid'
+    blog: 'Blag'
+    blogLatest: 'Ailt blaig is déanaí'
+    blogFeed: 'Fotha'
+    blogReact: 'Freagair'
+    blogReactAuthRequired: 'Caithfidh tú logáil isteach chun freagairt a thabhairt.'
+    mediaShort: 'Meáin'
+    media: 'Pronouns.page sa mheáin'
 
-    social: 'Social media'
+    social: 'Meáin sóisialta'
 
-    languageVersions: 'Other language versions'
+    languageVersions: 'Leaganacha teangaí eile'
 
 # this section is a short English-language explanation of how gendered and gender-neutral forms work in your language
 # see for example: https://zaimki.pl/english
@@ -530,20 +526,20 @@ english:
             A summary in English…
 
 contact:
-    header: 'Contact'
-    authors: 'Authors of the website'
+    header: 'Dul i dteagmháil'
+    authors: 'Cruthaitheoirí an tsuímh'
     groups:
-        calendar: 'Queer Calendar Bot'
-        shop: 'Merch'
+        calendar: 'Róbat Féilire Aiteach'
+        shop: 'Earraí'
     faq: >
-        Before you write, {#bold}check out our {/bold}{#link to=|/CCanna|}{#bold}FAQ{/bold}{/link} – maybe the answer to your question is already there.
+        Sula scríobhfaidh tú, {#bold}déan seic ar na {/bold}{#link to=|/ccanna|}{#bold}CCanna{/bold}{/link} – Tá seans ann go bhfuil an freagairt do do cheist ann cheanna fhéin.
     support: >
-        If you need user support regarding your account, please remember to {#bold}include your username{/bold} in your message.
+        Má tá tacaíocht uait maidir le do chuntas, ná déan dearúd {#bold}d'ainm úsáideora{/bold} a chur i do theachtaireacht.
     technical: >
-        Do you see {#bold}a bug{/bold} or have a technical question?
-        {#bold}Please include your username and as many details as possible{/bold} in your message
-        (what does the error message say? are you on your phone or a desktop? which browser do you use?
-        what steps can we do to reproduce the issue? can you attach a screenshot or a screen recording? etc.)
+        An bhfuil {#bold}fabht{/bold} faighte agat? Nó an bhfuil ceist theicniúil agat?
+        {#bold}Le do thoil, chuir d'aimn úsáideora agus gach mionsonraí is féidir a thabhairt dúinn{/bold} i do theachtaireacht
+        (Cad a deireann an teachtaireacht don earráid? An bhfuil d'fhón nó do ríomhaire á úsáid agat? Cén brabhsálaí a úsáideann tú?
+        Conas is féidir an fadhb seo a athdhéanamh? An bhfuil seat nó taifeadadh scáileáin agat? srl.)
         Please also {#bold}try disabling extensions{/bold} that might be breaking the page
         (eg. ad blockers mistakenly removing something that isn't an ad) and see if that helps.
     hate: >
@@ -759,8 +755,8 @@ profile:
         or the custom five forms (eg. “ze/zem/zir/zirs/zirself”).
         Keep in mind that {#bold}all five forms{/bold} are required in that case,
         otherwise the app can only guess what exactly do you mean.
-        You can also use {#link to=|/Forainmeacha#generator|}{#bold}the generator{/bold}{/link} to fill out sentences with custom forms.
-        If your pronouns follow the {#link to=|/Forainmeacha#nameself|}{#bold}nameself pattern{/bold}{/link},
+        You can also use {#link to=|/forainmeacha#generator|}{#bold}the generator{/bold}{/link} to fill out sentences with custom forms.
+        If your pronouns follow the {#link to=|/forainmeacha#nameself|}{#bold}nameself pattern{/bold}{/link},
         you can also use a colon shorthand (eg. “:star”).
     pronounsNotFound: 'Unrecognised format. Please check out the instruction above.'
     words: 'Words'
@@ -915,7 +911,7 @@ profile:
     sensitive:
         header: 'Content warning'
         info: >
-            Some content might be allowed by our {#link to=|/Téarmaíocht|}Terms of Service{/link},
+            Some content might be allowed by our {#link to=|/téarmaí|}Terms of Service{/link},
             but still not be appropriate for minors, be potentially triggering for people with traumas, etc.
             Please be respectful to people visiting your card and warn them in advance.
             Examples of CW could be “mention of alcohol”, “sexual innuendos”, “mention of a queerphobic situation”…
@@ -1015,7 +1011,7 @@ crud:
     all: 'All'
     author: 'Added by'
     saved: 'Changes saved successfully!'
-    loginRequired: '{#link to=|cuntas|}Log in{/link} to submit an entry'
+    loginRequired: '{#link to=|/cuntas|}Log in{/link} to submit an entry'
     copyLink: 'Copy link'
     copy: 'Copy'
     download: 'Download {$name}'
@@ -1078,7 +1074,7 @@ confirm:
 terms:
     header: 'Terms of Service'
     lastUpdate: 'Last Updated'
-    consent: 'By registering you''re accepting the {#link to=|/Téarmaíocht|}Terms of Service{/link}.'
+    consent: 'By registering you''re accepting the {#link to=|/téarmaí|}Terms of Service{/link}.'
     # you can leave the terms untranslated, or translate it (copy it from the English version)
     # and include the following disclaimer:
     translationDisclaimer: >
@@ -1305,10 +1301,10 @@ ban:
     confirmUnban: 'Are you sure you want to remove ban (proposals) of @{$username}? Keep in mind that it''s probably worth discussing such cases on Discord'
     header: 'Your profile is no longer public.'
     banned: 'Profile not published'
-    termsIntro: 'According to our {#link to=|/Téarmaíocht|}Terms of Service{/link}'
+    termsIntro: 'According to our {#link to=|/téarmaí|}Terms of Service{/link}'
     appeal: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {#link to=|/Téarmaíocht|}Terms of Service{/link},
+        or be aware of some issues. If you think your account didn't breach our {#link to=|/téarmaí|}Terms of Service{/link},
         please contact us at {#link to=|mailto:moderation@pronouns.page|}moderation@pronouns.page{/link} and we might get another look in a bigger group.
     appealEmail: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
@@ -1320,7 +1316,7 @@ report:
     comment: 'Please explain briefly what''s wrong with this profile'
     confirm: 'Are you sure you want to report @{$username}?'
     sent: 'Your report has been sent. Thanks for your help!'
-    terms: 'Keep in mind what''s forbidden according to our {#link to=|/Téarmaíocht|}Terms of Service{/link}'
+    terms: 'Keep in mind what''s forbidden according to our {#link to=|téarmaí|}Terms of Service{/link}'
     hoarding: 'Please don''t report for “username hoarding”. We automatically remove accounts without cards after a period of inactivity. Your report will not make it faster.'
 
 translationMode:
@@ -1772,32 +1768,32 @@ calendar:
         11: 'November {$day}'
         12: 'December {$day}'
     events:
-        pride_month: 'Pride Month'
-        trans_month: 'International Trans Awareness Month'
-        zaimki_birthday: 'Birthday of Pronouns.page'
-        agender_day: 'Agender Pride Day'
-        asexuality_day: '{#link to=|https://internationalasexualityday.org/en/|}International Asexuality Day{/link}'
-        bisexuality_day: 'Celebrate Bisexuality Day'
-        drag_day: 'Drag Day'
-        idahobit: 'International Day Against Homophobia, Transphobia and Biphobia'
-        intersex_day: 'Intersex Awareness Day'
-        intersex_remembrance_day: 'Intersex Day of Remembrance'
-        lesbian_day: 'International Lesbian Day'
-        lesbian_visibility_day: 'International Lesbian Visibility Day'
-        coming_out_day: 'Coming Out Day'
-        nonbinary_day: 'International Nonbinary People''s Day'
-        pan_day: 'Pansexual & Panromantic Awareness Day'
-        trans_remembrance_day: 'Transgender Day of Remembrance'
-        trans_visibility_day: 'International Trans Day of Visibility'
-        zero_discrimination_day: 'Zero Discrimination Day'
-        arospec_week: 'Aromantic Spectrum Awareness Week'
-        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Ace Week{/link}'
-        bisexual_week: 'Bisexual Awareness Week'
-        pronouns_day: 'Pronouns Day'
-        trans_week: 'Trans Awareness Week'
-        trans_parent_day: 'Trans Parent Day'
-        nonbinary_week: 'Nonbinary Awareness Week'
-        nonbinary_week___timeDescription: 'in the week (Mon-Sun) surrounding July 14'
+        pride_month: 'Mí Bróid'
+        trans_month: 'Mí Idirnáisiunta Aithne Tras'
+        zaimki_birthday: 'Lá Breithe Pronouns.page'
+        agender_day: 'Lá Bróid Éi-Inscneachas'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/en/|}Lá Idirnáisiunta Éighnéasachas{/link}'
+        bisexuality_day: 'Ceiliúr Lá Déghnéasachas'
+        drag_day: 'Lá Draig'
+        idahobit: 'Lá Idirnáisiunta In Aghaidh Homafóibe, Trasfóibe agus Défóibe'
+        intersex_day: 'Lá Aithne Idirghnéasachas'
+        intersex_remembrance_day: 'Lá Cuimhne Idirghnéasachas'
+        lesbian_day: 'Lá Idirnáisiunta Leispiachas'
+        lesbian_visibility_day: 'Lá Idirnáisiunta Feicáileachas Leispiachas'
+        coming_out_day: 'Lá Teacht Amach'
+        nonbinary_day: 'Lá Idirnáisiunta Daoine Neamh-Dhénártha'
+        pan_day: 'Lá Aithne Panghnéasachas Agus Panrómansúil'
+        trans_remembrance_day: 'Lá Cuimhne Trasinscne'
+        trans_visibility_day: 'Lá Idirnáisiunta Feiceálachas Tras'
+        zero_discrimination_day: 'Lá Gan Leithcheal'
+        arospec_week: 'Seachtain Speictream Éaromansúlachas'
+        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Seachtain Éighnéasachas{/link}'
+        bisexual_week: 'Seachtain Aithne Déghnéasachas'
+        pronouns_day: 'Lá Forainmneacha'
+        trans_week: 'Seachtain Aithne Tras'
+        trans_parent_day: 'Lá Tuismitheoir Tras'
+        nonbinary_week: 'Seachtain Neamh-Dhénártha'
+        nonbinary_week___timeDescription: 'sa seachtain (Luan-Domh) thart ar Iúil 14'
         polyamory_day: 'Polyamory Day'
         homophobia_sport: 'International Day Against Homophobia in Sports'
         gay_uncles_day: 'Gay Uncles Day'
@@ -1883,35 +1879,35 @@ calendar:
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Aromantic Visibility Day{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantic Spectrum Visibility Day{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Day of Visibility for Non-monogamy{/link}'
-    banner: 'We''re celebrating/commemorating'
+    banner: 'Táimid ag ceilúiradh'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'
     celebrating_week: 'is celebrated on'
     celebrating_month: 'is celebrated in'
     image:
-        header: 'Download an image'
+        header: 'Íoslódáil pictiúr'
     view:
-        grid: 'Grid view'
-        list: 'Events list'
-    link: 'Link'
-    full: 'Full calendar'
-    onlyFirstDays: 'version with only the first days of long events marked'
-    start: 'start'
+        grid: 'Amharc greille'
+        list: 'Liosta ócáidí'
+    link: 'Nasc'
+    full: 'Féilire iomlán'
+    onlyFirstDays: 'Leagan gan ach an chéad lá de ócáidí fada marcáilte'
+    start: 'tosaigh'
 
 supportBanner:
-    statement: 'We condemn war crimes.'
+    statement: 'Cáinimid coireanna cogaidh.'
     links: >
-        Here's how you can help innocent people {#link to=|https://supportukrainenow.org|}in Ukraine{/link},
-        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}in Gaza{/link}
-        and {#link to=|https://donate.unhcr.org/int/en/general|}in other areas of military conflict{/link}.
+        Seo conas gur feidir leatsa cabhrú le daoine neamhchiontach {#link to=|https://supportukrainenow.org|}san Úcráin{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}i Gaza{/link}
+        agus {#link to=|https://donate.unhcr.org/int/en/general|}in áiteanna eile de triod míleata{/link}.
 
 form:
     persistent:
         present:
             question: >
-                It looks like you have unsaved changes.
-                There’s a draft saved on your device on {$time}.
-                Would you like to restore it?
-            load: 'Restore draft'
-            abandon: 'Abandon draft'
-        saved: 'Draft saved in your browser at {$time}'
+                Brathnaíonn sé cosúil le go bhfuil athruithe nach bhfuil sábhailte agat.
+                Tá dréacht sábháilte ar do ghléas {$time}.
+                Ar mhaith leat é a athshlánú?
+            load: 'Athshlánaigh dréacht'
+            abandon: 'Tréig dréacht'
+        saved: 'Dréacht sábháilte i do bhrabhsálaí ag {$time}'
