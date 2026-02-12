@@ -41,7 +41,7 @@
         "jiti": "^2.5.1",
         "jose": "^5.9.6",
         "js-base64": "^3.5.2",
-        "jsdom": "^26.0.0",
+        "jsdom": "^28.1.0",
         "luxon": "^1.28.1",
         "markdown-it": "^14.1.1",
         "markdown-it-mark": "^4.0.0",
