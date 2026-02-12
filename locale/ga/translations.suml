@@ -13,19 +13,19 @@ home:
     why: 'Céard é an scéal le forainmneacha'
     about:
         - >
-            Is iad forainmneacha na focail a úsáideann muid in áit ainm an duine gach uair a luann muid iad. Úsáideann cuid is mó
-            de dhaoine {#link to=|sé|}“sé/é”{/link} agus {#link to=|/sí|}“sí/í”{/link}, mar sin glacann muid le cibé
-            ceann bunaithe ar an gcuma atá orthu gan fhios dúinn féin. Ach níl sé chomh simplí le sin…
+            Is iad forainmneacha na focail a úsáideann muid in áit ainm an duine gach uair a luann muid iad. Úsáideann
+            cuid is mó de dhaoine {#link to=|sé|}“sé/é”{/link} agus {#link to=|/sí|}“sí/í”{/link}, mar sin glacann muid
+            le cibé ceann bunaithe ar an gcuma atá orthu gan fhios dúinn féin. Ach níl sé chomh simplí le sin…
         - >
             Is rud casta é inscne. Ní bhraithníonn cuid daoine “cosúil lena” n-inscne. B’fhearr le cuid dóibh rudaí
             difriúla ó na rudaí a ghlacann tú le. Ní théann cuid daoine sna boscaí de “fireannach” agus “baineann” agus
             taitníonn béarlagair níos neodraí leo.
         - >
-            Ligeann an uirlis seo duit nasc chuig d’fhorainmneacha a roinnt, le habairtí samplacha, ionas go bhfuil tú in ann
-            an bealach go mb’fhearr leat tú féin a léiriú a thaispeáint.
+            Ligeann an uirlis seo duit nasc chuig d’fhorainmneacha a roinnt, le habairtí samplacha, ionas go bhfuil tú in
+            ann an bealach go mb’fhearr leat tú féin a léiriú a thaispeáint.
         - >
             Cén fáth go mbactar leis? Mar gheall ar bhéasaíocht do dhaoine . Ní ghlaofá “Gráinne” ar Sinéad mar go
-            mb’fhearr leat an t-ainm sin. nó mar go “mbraithníonn sí cosúil le Samantha duit”. Nó má
+            mb’fhearr leat an t-ainm sin. nó mar go “mbraithníonn sí cosúil le Gráinne duit”. Nó má
             {#italics}tá{/italics} an t-ainm “Gráinne” ar a teastas breithe aici ach tá gráin aici dó agus b’fhearr lei
             “Sinéad”. Agus is ionann an scéal le forainmneacha – mura bhfuil tú ag iarraidh a bheith drochbhéasach le
             duine, úsáid na téarmaí cearta. An t-aon difríocht eatarthu ná go mbíonn ainmneacha ar eolas againn, de
@@ -59,6 +59,7 @@ home:
             – ionas nuair a luann muid duine nach bhfuil aithne againn orthu, nó grúpa de dhaoine,
             nach nglacann muid leis a n-inscne agus nach bhfágtar amach iad ar chús ar bith.
 
+    million: 'Táimid ag ceiliúradh 1 milliún cúntas clárathaithe! Go raibh maith agaibh!'
 pronouns:
     header: 'Forainmneacha'
     headerLong: 'Forainmneacha'
@@ -256,7 +257,7 @@ nouns:
     singular: 'uatha'
     singularShort: 'u.'
     plural: 'iolra'
-    pluralShort: 'i.'
+    pluralShort: 'iol.'
 
     categories: 'Catagóir'
 
@@ -540,17 +541,78 @@ contact:
         Please also {#bold}try disabling extensions{/bold} that might be breaking the page
         (eg. ad blockers mistakenly removing something that isn't an ad) and see if that helps.
 
+    language: >
+        Is foireann idirnáisiunta muid – tá seans ann nach iad na daoine a chruthaigh leagan ar leith na daoine a
+        léighfidh do theachtareacht. Más feidir, déan teagmháil linn i {#bold}mBéarla nó Polainnis{/bold}
+    team:
+        nameShort: 'Comhchoiste'
+        name: 'Comhchoiste an "Chomhairle Teanga Neodrach"'
+        members: 'Baill reatha'
+        member: 'Ball den chomhchoiste'
     contribute:
         header: 'Cuir leis'
+        technical:
+            footer: 'Tascanna Teicniúla'
+        design:
+            header: 'Treoirlínte & tairbhí dearúcháin'
+support:
+    header: 'Tacaíocht'
+    bankAccount: 'Aistriú Bainc'
 user:
+    header: 'Cuntas'
     headerLong: 'Do chuntas'
+    account:
+        changeUsername:
+            header: 'Ainm úsáideora'
+            action: 'Athraigh d''ainm úsáideora'
+        changeEmail:
+            action: 'Athraigh do ríomhphost'
+            header: 'Seoladh Ríomhphoist'
+    logout: 'Logáil amach as @{$username}'
+    avatar:
+        change: 'Athraigh d''abhatár'
+        social: 'Is féidir leat abhatáir ó cuntais nasctha a úsáid anseo freisin – níl ort ach brú air sa liosta thíos.'
+    deleteAccount: 'Scrios an cuntas @{$username}'
     socialConnection:
         header: 'Bealaí Logáil Isteach'
     accountSwitch:
         add: 'Cuir cuntas leis'
+        helper: >
+            Ní féidir ach cárta amháin i gcomhair gach teanga a bheith ag cuntas. Tá na cartaí sin nasctha ceangailte trí
+            do {#bold}@ainm úsáideora{/bold}. Is féidir áfach, níos mó ná cuntas amháin a chruthú, m.sh ceann i gcomhair
+            do ríomhpost oibre, agus ceann eile i gcomhair do dhlúthchairde. Má chuirtear anseo iad, is féidir athrú go
+            héasca eatarthu anseo.
 profile:
     list: 'Do chártaí'
+    circles:
+        header: 'Mo chiorcal'
+    blocks:
+        header: 'Cuntais bhactha'
+    backup:
+        headerShort: 'Cúltacú cártaí'
     birthday: 'Aois'
+    timezone:
+        approximate: 'Garshuíomh'
+        areas:
+            Africa: 'An Afraic'
+            America: 'Meiriceá'
+            Asia: 'An Áis'
+            Australia: 'An Astráil'
+            Europe: 'An Eoraip'
+            Indian: 'Indiach'
+            Antarctica: 'An tAntartach'
+            Arctic: 'An tArtach'
+            Atlantic: 'An tAtlantach'
+            Pacific: 'An tAigéan Ciúin'
+        header: 'Amchrios'
+        placeholder: 'Roghnaigh d''amchrios'
+        detect: 'Aimsigh'
+        time: 'Is {$time} é ar an {$weekday} i m''amchrios'
+        publishArea: 'Foilsigh do mhór-roinn i do chárta'
+        publishLocation: 'Foilsigh an limistéar i do chárta'
+        info: >
+            Má líonann tú an réimse seo, inseoidh do chárta do dhaoine {#bold}cén t-am é san áit ina gcónaíonn tú{/bold}.
+            Chomh maith le sin, tá an rogha agat do gharshíomh a fhoilsiú.
     flags: 'Brait'
     description: 'Cur síos'
     words: 'Focail'
@@ -562,13 +624,25 @@ profile:
     calendar:
         header: 'Féilire'
 share: 'Roinnt'
+crud:
+    remove: 'Bain'
 search:
     header: 'Cuardaigh'
 footer:
+    links: 'Dul i dteagmháil, meáin shóisialta'
+    legal: 'Dlí'
+    technical: 'Teicniúil'
     version: 'Leagan:'
     stats:
+        header: 'Staitisticí'
+        overall: 'gach leagan teanga'
         keys:
+            users: 'Úsáideoirí chláraithe'
             cards: 'Cartaí'
+            visitors: 'Cuairteoirí uathúil'
+            pageviews: 'Amhairc leathanaigh'
+            realTimeVisitors: 'Ar líne'
+        month: 'mí'
         current: 'an leagan seo amháin'
 admin:
     header: 'Painéal foirne'
@@ -577,9 +651,17 @@ localise:
 images:
     upload:
         instruction: 'Brú air seo nó tarraing d''íomhánna anseo'
+        instructionShort: 'Uaslódáil'
+mode:
+    light: 'Mód geal'
+    dark: 'Mód dorcha'
+    automatic: 'Uathoibríoch'
+translationMode:
+    changes: 'Athruithe'
 calendar:
     header: 'Féilire'
     headerLong: 'An Féilire Aiteach'
+    date: '{$date} {$year}'
     months:
         1: 'Eanáir'
         2: 'Feabhra'
@@ -633,6 +715,21 @@ calendar:
         trans_parent_day: 'Lá Tuismitheoir Tras'
         nonbinary_week: 'Seachtain Neamh-Dhénártha'
         nonbinary_week___timeDescription: 'sa seachtain (Luan-Domh) thart ar Iúil 14'
+        polyamory_day: 'Lá Il-Leannánachtachais'
+        homophobia_sport: 'Lá Idirnáisiunta In Aghaidh Homafóibe sa Spóirt'
+        gay_uncles_day: 'Lá na nUncail Aeracha'
+        lgbtq_stem: 'Lá ETIM LADT+'
+        trans_depathologization: 'Lá Idirnáisiunta de Gníomhaíocht ar son Dí-Phaiteolaíochtú Tras'
+        lgbti_book_day: 'Lá Idirnáisiunta Leabhar LADT+'
+        human_rights_day: 'Lá Cearta Daona'
+        nonbinary_parents_day: 'Lá Tuismitheorí Neamh-Dhénártha'
+        trans_prisoner: 'Lá Príosúnaigh Trasinscneach de Gníomhaíocht agus Dlúthpháirtíocht'
+        xenogender_day: 'Lá Infheictheacht Xéininscneachta'
+        genderqueer_day: 'Lá Infheictheacht Daoine Aiteach ó Thaobh Inscne de'
+        genderfluid_day: 'Lá Infheictheacht Daoine Solúbtha ó Thaobh Inscne de'
+        aids_day: 'Lá Domhanda SEIF'
+        tolerance_day: 'Lá Idirnáisiunta de Caoinfhulaingt'
+        social_justice_day: 'Lá Domhanda de Ceartas Sóisialta'
     banner: 'Táimid ag ceilúiradh'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'
@@ -659,9 +756,8 @@ form:
     persistent:
         present:
             question: >
-                Brathnaíonn sé cosúil le go bhfuil athruithe nach bhfuil sábhailte agat.
-                Tá dréacht sábháilte ar do ghléas {$time}.
-                Ar mhaith leat é a athshlánú?
+                Breathnaíonn sé cosúil le go bhfuil athruithe nach bhfuil sábhailte agat. Tá dréacht sábháilte ar do
+                ghléas {$time}. Ar mhaith leat é a athshlánú?
             load: 'Athshlánaigh dréacht'
             abandon: 'Tréig dréacht'
         saved: 'Dréacht sábháilte i do bhrabhsálaí ag {$time}'

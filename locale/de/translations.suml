@@ -1119,6 +1119,8 @@ profile:
             - >
                 benutze einen umgedrehten Schrägstrich `\\`, um \\_Formatierungszeichen\\_ \\*\\*abzuschalten\\*\\*,
                 insbesondere bei Gendersternen (wie Autor\\*in)
+        examplesLinks:
+            - '[Link](https://example.com)'
     calendar:
         header: 'Kalender'
         info:
