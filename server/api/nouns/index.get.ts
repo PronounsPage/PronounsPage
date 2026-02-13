@@ -22,6 +22,7 @@ const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
 };
 
 export default defineEventHandler(async (event) => {
+    // TODO: tag as public
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 

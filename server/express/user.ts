@@ -1050,6 +1050,7 @@ router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/user/social-lookup/:provider/:identifier', handleErrorAsync(async (req, res) => {
+    // TODO: tag as public
     const identifier = req.params.identifier.trim();
     const fields = socialLookup[req.params.provider];
 
