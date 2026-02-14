@@ -43,7 +43,7 @@
         "js-base64": "^3.5.2",
         "jsdom": "^26.0.0",
         "luxon": "^1.28.1",
-        "markdown-it": "^14.1.0",
+        "markdown-it": "^14.1.1",
         "markdown-it-mark": "^4.0.0",
         "markdown-it-sub": "^2.0.0",
         "markdown-it-sup": "^2.0.0",
@@ -68,7 +68,7 @@
         "zh_cn_zh_tw": "^1.0.7"
     },
     "devDependencies": {
-        "@nuxt/eslint": "^1.14.0",
+        "@nuxt/eslint": "^1.15.1",
         "@nuxt/test-utils": "^3.23.0",
         "@nuxtjs/plausible": "^2.0.1",
         "@pinia/nuxt": "^0.11.3",
