@@ -103,6 +103,10 @@ build:
         - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
 
         - corepack enable pnpm
+        - ls -lisha /cache
+        - pnpm store path
+        - pnpm store status || true
+        - pnpm install --force
         - make build
     artifacts:
         access: developer
