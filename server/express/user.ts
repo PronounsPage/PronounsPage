@@ -25,6 +25,7 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
+import { getLocaleUrls } from '#root/shared/domain.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import {
     buildDict,
@@ -938,21 +939,42 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
     return res.json({ token: await issueAuthentication(req.db, locale, req.user) });
 }));
 
-router.get('/user/init-universal/:token', handleErrorAsync(async (req, res) => {
-    res.header('Access-Control-Allow-Origin', '*');
-    if (req.user) {
-        return res.json('Already logged in');
+const universalLoginHeadersMiddleware = (req: Request, res: Response, next: NextFunction) => {
+    const origin = req.headers.origin;
+    const localeUrls = Object.values(getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE));
+
+    if (origin && localeUrls.includes(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Allow-Methods', 'GET');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     }
 
-    res.cookie('token', req.params.token, longtimeCookieSetting);
-    return res.json('Token saved');
-}));
+    res.removeHeader('X-Frame-Options');
 
-router.get('/user/logout-universal', handleErrorAsync(async (req, res) => {
-    res.header('Access-Control-Allow-Origin', '*');
-    res.clearCookie('token');
-    return res.json('Token removed');
-}));
+    next();
+};
+
+router.get(
+    '/user/init-universal/:token',
+    universalLoginHeadersMiddleware,
+    handleErrorAsync(async (req, res) => {
+        if (req.user) {
+            return res.json('Already logged in');
+        }
+
+        res.cookie('token', req.params.token, longtimeCookieSetting);
+        return res.json('Token saved');
+    }),
+);
+
+router.get(
+    '/user/logout-universal',
+    universalLoginHeadersMiddleware,
+    handleErrorAsync(async (req, res) => {
+        res.clearCookie('token');
+        return res.json('Token removed');
+    }),
+);
 
 const canImpersonate = (req: Request) => {
     return req.isGranted(PermissionAreas.Superuser) || req.isGranted(PermissionAreas.Impersonate) ||
@@ -1028,6 +1050,7 @@ router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/user/social-lookup/:provider/:identifier', handleErrorAsync(async (req, res) => {
+    // TODO: tag as public
     const identifier = req.params.identifier.trim();
     const fields = socialLookup[req.params.provider];
 

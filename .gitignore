@@ -33,6 +33,8 @@ dedup-*
 
 /merge.suml
 
+/public/banners
+
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
 # Logs
@@ -138,3 +140,5 @@ sw.*
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+.claude

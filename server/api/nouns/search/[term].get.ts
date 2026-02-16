@@ -3,6 +3,7 @@ import { getLocale, loadConfig } from '~~/server/data.ts';
 import { getNounEntries } from '~~/server/nouns.ts';
 
 export default defineEventHandler(async (event) => {
+    // TODO: tag as public
     const locale = getLocale(event);
     const config = await loadConfig(locale);
     checkIsConfigEnabled(config, 'nouns');

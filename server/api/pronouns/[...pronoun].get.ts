@@ -3,6 +3,7 @@ import { getLocale, loadConfig, loadPronouns, loadTranslator } from '~~/server/d
 import { getPronounExamples, makePublicPronoun } from '~~/server/pronouns.ts';
 
 export default defineEventHandler(async (event) => {
+    // TODO: tag as public
     const locale = getLocale(event);
     const [config, translator, pronouns] = await Promise.all([
         loadConfig(locale),
