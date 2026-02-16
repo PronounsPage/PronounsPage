@@ -48,11 +48,9 @@ I choć w tekstach kultury nie jest to zbyt często używana opcja,
 to, jak pokazują [wyniki Niebinarnego Spisu Powszechnego 2022](/blog/spis-2022),
 wśród samych osób niebinarnych zaimki ono/jeno są całkiem popularne!
 
-<div class="wide-escape border">
-
+::wide-escape{.border}
 :graph{source='/docs/pl/spis-2022/general/pronouns'}
-
-</div>
+::
 
 Wprawdzie daleko im do popularności tej „domyślnej” wersji rodzaju neutralnego, czyli [ono/jego](/ono) (27.1%),
 a to z nimi przeważnie je porównujemy, ale ich 12.7% to więcej niż chociażby 9.1% dukaizmów!

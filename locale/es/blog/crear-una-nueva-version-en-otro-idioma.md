@@ -129,15 +129,13 @@ y no ser una traducción de la historia del they singular en inglés, etc. etc.
 
 En nuestro ejemplo simplificado en español, la tabla de `pronouns.tsv` debería verse así:
 
-{wide_table}
-
+::wide-table
 | key          | description                | normative | pronoun_nominative | adjective_inflection | plural | pluralHonorific | pronounceable | history | thirdForm | smallForm | sourcesInfo |
 |--------------|----------------------------|-----------|--------------------|----------------------|--------|-----------------|---------------|---------|-----------|--------------|--------------|
 | ella,ella/la | Femenino                   | TRUE      | ella               | a                    | FALSE  | FALSE           | TRUE          |         |           |           |             |
 | él,él/lo     | Masculino                  | TRUE      | él                 | o                    | FALSE  | FALSE           | TRUE          |         |           |           |             |
 | elle,elle/le | Neopronombre neutro “elle“ | FALSE     | elle               | e                    | FALSE  | FALSE           | TRUE          |  Forma neutra, también llamada “lenguaje inclusivo”. Este pronombre es utilizado para referirse a personas no binarias, y también para grupos mixtos en cuanto a género, para no excluir a nadie.  |           |           |             |
-
-{/wide_table}
+::
 
 Para finalizar, en `pronounGroups.tsv` puedes especificar qué pronombres deberán ser mostrados y descritos en conjunto.
 
