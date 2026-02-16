@@ -22,7 +22,17 @@ const loadMiastaMaszerujace = async (year: number): Promise<Event[]> => {
 
 export default [
     // --- months ---
-    new Event('{#link to=|/spis|}Niebinarny Spis Powszechny{/link}', 'Nonbinary', 2, month, EventLevel.Month, ['nonbinary']),
+    new Event(
+        '{#link to=|/spis|}Niebinarny Spis Powszechny{/link}',
+        'Nonbinary',
+        2,
+        month,
+        EventLevel.Month,
+        ['nonbinary'],
+        null,
+        null,
+        (year) => [2021, 2022, 2023, 2024, 2025, 2028].includes(year),
+    ),
     new Event(
         '{#link to=|https://transcember.zaimki.pl|}Transcember – miesiąc świadomości zdrowia osób transpłciowych{/link}',
         '_Transcember',
