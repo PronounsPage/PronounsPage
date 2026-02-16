@@ -22,7 +22,11 @@ const filename = computed(() => {
 
 const value = ref<unknown | undefined>();
 try {
-    value.value = await fetchJson(config.locale, filename.value, props.item);
+    value.value = await fetchJson(
+        config.locale,
+        filename.value,
+        props.item.replaceAll('"""', "'"),  // ugly escaping
+    );
 } catch (error) {
     if (!props.optional) {
         throw error;

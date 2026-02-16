@@ -20,7 +20,7 @@ Admittedly, a little bit as a boast – but most importantly I'm hoping to inspi
 current and future activists in other places by showing what kind of initiatives are possible.
 Enjoy reading!
 
-::table-of-contents{:toc='toc'}
+:table-of-contents{:toc='toc'}
 
 ## Why is it so hard for nonbinary people to express themselves in Polish? 
 

@@ -1,3 +1,6 @@
+---
+current: 'spis-2024/general/stats.json'
+---
 # Niebinarny Spis Powszechny 2024 – skrócony raport
 
 :imprint{published='2024-04-15' :authors='["@szymon", "@andrea", "@tess"]'}
@@ -9,18 +12,18 @@ w tym roku postanowiłośmy przygotować także skróconą wersję prezentując�
 Po szczegółowe omówienie całości, wraz z wykresami porównującymi poszczególne podgrupy i zmiany na przestrzeni lat,
 zapraszamy [**tutaj**](/blog/spis-2024).
 
-::table-of-contents{:toc='toc'}
+:table-of-contents{:toc='toc'}
 
 ---
 
 ## Demografia
 
-Próba: {json=spis-2024/general/stats.json=size} osób.
-Średnia wieku wynosi {json=spis-2024/general/stats.json=ageStats.avg} lat,
-mediana to {json=spis-2024/general/stats.json=ageStats.median} lat,
-a odchylenie standardowe wynosi {json=spis-2024/general/stats.json=ageStats.std}.
-{json=spis-2024/general/stats.json=ageStats.under_30}% osób jest przed trzydziestką,
-a {json=spis-2024/general/stats.json=ageStats.adults}% to osoby pełnoletnie.
+Próba: :json-stat{filename='spis-2024/general/stats.json' item='size'} osób.
+Średnia wieku wynosi :json-stat{filename='spis-2024/general/stats.json' item='ageStats.avg'} lat,
+mediana to :json-stat{filename='spis-2024/general/stats.json' item='ageStats.median'} lat,
+a odchylenie standardowe wynosi :json-stat{filename='spis-2024/general/stats.json' item='ageStats.std'}.
+:json-stat{filename='spis-2024/general/stats.json' item='ageStats.under_30'}% osób jest przed trzydziestką,
+a :json-stat{filename='spis-2024/general/stats.json' item='ageStats.adults'}% to osoby pełnoletnie.
 
 :graph{source='/docs/pl/spis-2024/general/age'}
 
@@ -32,11 +35,11 @@ W naszym materiałach [promujemy](/rodzaj-neutralny) nazwę „rodzaj neutralny�
 konotacje „nijakości”. Zanim osoby badane zetknęły się z tą nazwą w dalszej częśći formularza, były pytane o preferowaną
 przez nie nazwę dla form typu *byłom*, *byłoś*, *(ono) było*.
 
-{json=spis-2024/general/stats.json=neuter.rodzaj neutralny}% osób opowiedziało się za „rodzajem neutralnym”.
-Jedynie {json=spis-2024/general/stats.json=neuter.rodzaj nijaki}% woli „rodzaj nijaki”.
-Dużo mniej popularne były odpowiedzi zaczerpnięte z zeszłorocznych dopisków: „rodzaj niebinarny” – {json=spis-2024/general/stats.json=neuter.rodzaj niebinarny}%
-i „rodzaj łosiowy” (od końcówki drugiej osoby – *-łoś*) – {json=spis-2024/general/stats.json=neuter.rodzaj łosiowy}%.
-{json=spis-2024/general/stats.json=neuter.nie mam zdania}% osób nie miało w tej kwestii zdania.
+:json-stat{filename='spis-2024/general/stats.json' item='neuter.rodzaj neutralny'}% osób opowiedziało się za „rodzajem neutralnym”.
+Jedynie :json-stat{filename='spis-2024/general/stats.json' item='neuter.rodzaj nijaki'}% woli „rodzaj nijaki”.
+Dużo mniej popularne były odpowiedzi zaczerpnięte z zeszłorocznych dopisków: „rodzaj niebinarny” – :json-stat{filename='spis-2024/general/stats.json' item='neuter.rodzaj niebinarny'}%
+i „rodzaj łosiowy” (od końcówki drugiej osoby – *-łoś*) – :json-stat{filename='spis-2024/general/stats.json' item='neuter.rodzaj łosiowy'}%.
+:json-stat{filename='spis-2024/general/stats.json' item='neuter.nie mam zdania'}% osób nie miało w tej kwestii zdania.
 Pozostałe 0,5% nie wybrało żadnej z odpowiedzi, a jedynie dodało komentarz.
 
 :graph{source='/docs/pl/spis-2024/general/neuter'}
@@ -54,18 +57,18 @@ W dalszej części formularza pytałośmy też o powody nieużywania niestandard
 
 :graph{source='/docs/pl/spis-2024/general/pronounGroups'}
 
-- Rodzaj męski (*byłem zmęczony*) – {json=spis-2024/general/stats.json=pronounGroups.rodzaj męski}%
-- Rodzaj żeński (*byłam zmęczona*) – {json=spis-2024/general/stats.json=pronounGroups.rodzaj żeński}%
-- Rodzaj neutralny (*byłom zmęczone*) – {json=spis-2024/general/stats.json=pronounGroups.rodzaj neutralny}%
-- [Rodzaj postpłciowy / dukaizmy](/onu) (*byłum zmęczonu*) – {json=spis-2024/general/stats.json=pronounGroups.rodzaj postpłciowy}%
-- Liczba mnoga, rodzaj męskoosobowy (*byliśmy zmęczeni*) – {json=spis-2024/general/stats.json=pronounGroups.liczba mnoga, rodzaj męskoosobowy}%
-- Liczba mnoga, rodzaj niemęskoosobowy (*byłyśmy zmęczone*) – {json=spis-2024/general/stats.json=pronounGroups.liczba mnoga, rodzaj niemęskoosobowy}%
-- [Liczba mnoga, rodzaj neutralny](/ona/ich) (*byłośmy zmęczone*) – {json=spis-2024/general/stats.json=pronounGroups.liczba mnoga, rodzaj neutralny}%
-- [Liczba mnoga, rodzaj postpłciowy / mnogie dukaizmy](/ony) (*byłuśmy zmęczone*) – {json=spis-2024/general/stats.json=pronounGroups.liczba mnoga, rodzaj postpłciowy}%
-- Unikanie form nacechowanych płciowo (*dopadło mnie zmęcznie*) – {json=spis-2024/general/stats.json=pronounGroups.unikanie form nacechowanych płciowo}%
+- Rodzaj męski (*byłem zmęczony*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.rodzaj męski'}%
+- Rodzaj żeński (*byłam zmęczona*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.rodzaj żeński'}%
+- Rodzaj neutralny (*byłom zmęczone*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.rodzaj neutralny'}%
+- [Rodzaj postpłciowy / dukaizmy](/onu) (*byłum zmęczonu*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.rodzaj postpłciowy'}%
+- Liczba mnoga, rodzaj męskoosobowy (*byliśmy zmęczeni*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.liczba mnoga, rodzaj męskoosobowy'}%
+- Liczba mnoga, rodzaj niemęskoosobowy (*byłyśmy zmęczone*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.liczba mnoga, rodzaj niemęskoosobowy'}%
+- [Liczba mnoga, rodzaj neutralny](/ona/ich) (*byłośmy zmęczone*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.liczba mnoga, rodzaj neutralny'}%
+- [Liczba mnoga, rodzaj postpłciowy / mnogie dukaizmy](/ony) (*byłuśmy zmęczone*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.liczba mnoga, rodzaj postpłciowy'}%
+- Unikanie form nacechowanych płciowo (*dopadło mnie zmęcznie*) – :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.unikanie form nacechowanych płciowo'}%
 
-{json=spis-2024/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie binarne}% osób używa *wyłącznie* standardowych form (męskiej i/lub żeńskiej).
-{json=spis-2024/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% – *wyłącznie* jednej lub kilku niestandardowych form.
+:json-stat{filename='spis-2024/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie binarne'}% osób używa *wyłącznie* standardowych form (męskiej i/lub żeńskiej).
+:json-stat{filename='spis-2024/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie niebinarne'}% – *wyłącznie* jednej lub kilku niestandardowych form.
 
 ### Zaimki używane w piśmie
 
@@ -82,31 +85,31 @@ Zamiast opcji „unikanie form nacechowanych płciowo” dostępne były różne
 wartości dla rodzaju neutralnego, pojedynczych dukaizmów i form graficznych podano zbiorczo (tzn. tyle procent osób wybrało
 co najmniej jedną formę z danej kategorii).
 
-- Rodzaj męski (*on jest fajny, lubię jego zwierzątko*) – {json=spis-2024/general/stats.json=pronouns.on/jego}%
-- Rodzaj żeński (*ona jest fajna, lubię jej zwierzątko*) – {json=spis-2024/general/stats.json=pronouns.ona/jej}%
-- Rodzaj neutralny (np. *ono jest fajne, lubię jego zwierzątko*) (łącznie) – {json=spis-2024/general/stats.json=pronounsAggr.łącznie: neutralne}%
-- [Rodzaj postpłciowy / dukaizmy](/onu) (np. *onu jest fajnu, lubię jenu zwierzątko*) (łącznie) – {json=spis-2024/general/stats.json=pronounsAggr.łącznie: postpłciowe}%
-- Liczba mnoga, rodzaj męskoosobowy (*oni są fajni, lubię ich zwierzątko*) – {json=spis-2024/general/stats.json=pronouns.oni/ich}%
-- Liczba mnoga, rodzaj niemęskoosobowy (*one są fajne, lubię ich zwierzątko*) – {json=spis-2024/general/stats.json=pronouns.one/ich}%
-- [Liczba mnoga, rodzaj neutralny](/ona/ich) (*ona są fajne, lubię ich zwierzątko*) – {json=spis-2024/general/stats.json=pronouns.ona/ich}%
-- [Liczba mnoga, rodzaj postpłciowy / mnogie dukaizmy](/ony) (*ony są fajne, lubię ich zwierzątko*) – {json=spis-2024/general/stats.json=pronouns.ony/ich}%
-- Formy graficzne (np. *onx jest fajnx, lubię jex zwierzątko*) (łącznie) – {json=spis-2024/general/stats.json=pronounsAggr.łącznie: graficzne}%
+- Rodzaj męski (*on jest fajny, lubię jego zwierzątko*) – :json-stat{filename='spis-2024/general/stats.json' item='pronouns.on/jego'}%
+- Rodzaj żeński (*ona jest fajna, lubię jej zwierzątko*) – :json-stat{filename='spis-2024/general/stats.json' item='pronouns.ona/jej'}%
+- Rodzaj neutralny (np. *ono jest fajne, lubię jego zwierzątko*) (łącznie) – :json-stat{filename='spis-2024/general/stats.json' item='pronounsAggr.łącznie: neutralne'}%
+- [Rodzaj postpłciowy / dukaizmy](/onu) (np. *onu jest fajnu, lubię jenu zwierzątko*) (łącznie) – :json-stat{filename='spis-2024/general/stats.json' item='pronounsAggr.łącznie: postpłciowe'}%
+- Liczba mnoga, rodzaj męskoosobowy (*oni są fajni, lubię ich zwierzątko*) – :json-stat{filename='spis-2024/general/stats.json' item='pronouns.oni/ich'}%
+- Liczba mnoga, rodzaj niemęskoosobowy (*one są fajne, lubię ich zwierzątko*) – :json-stat{filename='spis-2024/general/stats.json' item='pronouns.one/ich'}%
+- [Liczba mnoga, rodzaj neutralny](/ona/ich) (*ona są fajne, lubię ich zwierzątko*) – :json-stat{filename='spis-2024/general/stats.json' item='pronouns.ona/ich'}%
+- [Liczba mnoga, rodzaj postpłciowy / mnogie dukaizmy](/ony) (*ony są fajne, lubię ich zwierzątko*) – :json-stat{filename='spis-2024/general/stats.json' item='pronouns.ony/ich'}%
+- Formy graficzne (np. *onx jest fajnx, lubię jex zwierzątko*) (łącznie) – :json-stat{filename='spis-2024/general/stats.json' item='pronounsAggr.łącznie: graficzne'}%
 
 <!--
-{json=spis-2024/general/stats.json=pronounAggr.łącznie: wyłącznie binarne}% osób używa *wyłącznie* standardowych form (męskiej i/lub żeńskiej).
-{json=spis-2024/general/stats.json=pronounAggr.łącznie: wyłącznie niebinarne}% – *wyłącznie* jednej lub kilku niestandardowych form (z wyłączeniem graficznych).
+:json-stat{filename='spis-2024/general/stats.json' item='pronounAggr.łącznie: wyłącznie binarne'}% osób używa *wyłącznie* standardowych form (męskiej i/lub żeńskiej).
+:json-stat{filename='spis-2024/general/stats.json' item='pronounAggr.łącznie: wyłącznie niebinarne'}% – *wyłącznie* jednej lub kilku niestandardowych form (z wyłączeniem graficznych).
 -->
 
 ### Formy rzeczownikowe
 
 :graph{source='/docs/pl/spis-2024/general/nouns'}
 
-- Maskulatywy (np. *autor*) – {json=spis-2024/general/stats.json=nouns.maskulatywy}%
-- Feminatywy (np.*autorka*) – {json=spis-2024/general/stats.json=nouns.feminatywy}%
-- [Neutratywy](/neutratywy) (np. *autorze*) – {json=spis-2024/general/stats.json=nouns.neutratywy}%
-- [Dukatywy](/dukatywy) (np. *autoru*) – {json=spis-2024/general/stats.json=nouns.dukatywy}%
-- [Iksatywy](/iksatywy) (np. *autorx*) – {json=spis-2024/general/stats.json=nouns.iksatywy}%
-- [Osobatywy](/osobatywy) (np. *osoba autorska*) – {json=spis-2024/general/stats.json=nouns.osobatywy}%
+- Maskulatywy (np. *autor*) – :json-stat{filename='spis-2024/general/stats.json' item='nouns.maskulatywy'}%
+- Feminatywy (np.*autorka*) – :json-stat{filename='spis-2024/general/stats.json' item='nouns.feminatywy'}%
+- [Neutratywy](/neutratywy) (np. *autorze*) – :json-stat{filename='spis-2024/general/stats.json' item='nouns.neutratywy'}%
+- [Dukatywy](/dukatywy) (np. *autoru*) – :json-stat{filename='spis-2024/general/stats.json' item='nouns.dukatywy'}%
+- [Iksatywy](/iksatywy) (np. *autorx*) – :json-stat{filename='spis-2024/general/stats.json' item='nouns.iksatywy'}%
+- [Osobatywy](/osobatywy) (np. *osoba autorska*) – :json-stat{filename='spis-2024/general/stats.json' item='nouns.osobatywy'}%
 
 
 ### Formy grzecznościowe
@@ -114,19 +117,19 @@ co najmniej jedną formę z danej kategorii).
 :graph{source='/docs/pl/spis-2024/general/honorifics'}
 
 Zdecydowanie najpopularniejszą odpowiedzią było **na „ty”**, jednak tylko
-{json=spis-2024/general/stats.json=honorifics.łącznie: wyłącznie ty}%
+:json-stat{filename='spis-2024/general/stats.json' item='honorifics.łącznie: wyłącznie ty'}%
 zaznaczyło *wyłącznie* tę odpowiedź.
 
-- „per ty” (*czy chcesz usiąść?*) – {json=spis-2024/general/stats.json=honorifics.„per ty”}%
-- „per wy” (*czy chcecie usiąść?*) – {json=spis-2024/general/stats.json=honorifics.„per wy”}%
-- pan (*czy chce pan usiąść?*) – {json=spis-2024/general/stats.json=honorifics.pan}%
-- pani (*czy chce pani usiąść?*) – {json=spis-2024/general/stats.json=honorifics.pani}%
-- państwo, l.poj. (*czy chce państwo usiąść?*) – {json=spis-2024/general/stats.json=honorifics.państwo (l\\. poj\\.)}%
-- państwo, l.mn. (*czy chcą państwo usiąść?*) – {json=spis-2024/general/stats.json=honorifics.państwo (l\\. mn\\.)}%
-- pań (*czy chce pań usiąść?*) – {json=spis-2024/general/stats.json=honorifics.pań}%
-- panu (*czy chce panu usiąść?*) – {json=spis-2024/general/stats.json=honorifics.panu}%
-- pano (*czy chce pano usiąść?*) – {json=spis-2024/general/stats.json=honorifics.pano}%
-- osoba (*czy chce osoba usiąść?*) – {json=spis-2024/general/stats.json=honorifics.osoba}%
+- „per ty” (*czy chcesz usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.„per ty”'}%
+- „per wy” (*czy chcecie usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.„per wy”'}%
+- pan (*czy chce pan usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.pan'}%
+- pani (*czy chce pani usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.pani'}%
+- państwo, l.poj. (*czy chce państwo usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.państwo (l\. poj\.)'}%
+- państwo, l.mn. (*czy chcą państwo usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.państwo (l\. mn\.)'}%
+- pań (*czy chce pań usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.pań'}%
+- panu (*czy chce panu usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.panu'}%
+- pano (*czy chce pano usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.pano'}%
+- osoba (*czy chce osoba usiąść?*) – :json-stat{filename='spis-2024/general/stats.json' item='honorifics.osoba'}%
 
 ### „Konsekwentność” liczby mnogiej
 
@@ -135,16 +138,16 @@ Osoby, które w pytaniu o mowę zaznaczyły, że użwyają przynajmniej jednej z
 Po pierwsze, czy „konsekwentnie” chcą stosowania form mnogich także w tych wyrażeniach, które nie są nacechowane
 płciowo (np. czasowniki w czasie teraźniejszym – *jesteś*, *mówisz*).
 
-{json=spis-2024/general/stats.json=pluralNonGendered.nie}% woli w tych przypadkach liczbę pojedynczą.
-{json=spis-2024/general/stats.json=pluralNonGendered.tak}% chce użycia form mnogich we wszystkich przypadkach.
-{json=spis-2024/general/stats.json=pluralNonGendered.wymiennie / bez różnicy / nie mam zdania}% nie ma preferencji.
+:json-stat{filename='spis-2024/general/stats.json' item='pluralNonGendered.nie'}% woli w tych przypadkach liczbę pojedynczą.
+:json-stat{filename='spis-2024/general/stats.json' item='pluralNonGendered.tak'}% chce użycia form mnogich we wszystkich przypadkach.
+:json-stat{filename='spis-2024/general/stats.json' item='pluralNonGendered.wymiennie / bez różnicy / nie mam zdania'}% nie ma preferencji.
 
 Po drugie, czy „konsekwentnie” chcą być określane rzeczownikami w liczbnie mnogiej (np. *nauczyciele*, *pracownice*)
 czy też w pojedynczej (np. *nauczyciel*, *pracownica*).
 
-{json=spis-2024/general/stats.json=pluralNouns.nie}% chce być określane rzeczownikami w liczbnie pojedynczej.
-{json=spis-2024/general/stats.json=pluralNouns.tak}% – rzeczownikami w liczbie mnogiej.
-{json=spis-2024/general/stats.json=pluralNouns.wymiennie / bez różnicy / nie mam zdania}% nie ma preferencji.
+:json-stat{filename='spis-2024/general/stats.json' item='pluralNouns.nie'}% chce być określane rzeczownikami w liczbnie pojedynczej.
+:json-stat{filename='spis-2024/general/stats.json' item='pluralNouns.tak'}% – rzeczownikami w liczbie mnogiej.
+:json-stat{filename='spis-2024/general/stats.json' item='pluralNouns.wymiennie / bez różnicy / nie mam zdania'}% nie ma preferencji.
 
 :graph{source='/docs/pl/spis-2024/general/pluralNonGendered'}
 
@@ -155,11 +158,11 @@ czy też w pojedynczej (np. *nauczyciel*, *pracownica*).
 :graph{source='/docs/pl/spis-2024/general/english'}
 
 Pięć najpopularniejszych opcji:
-- *they/them* – {json=spis-2024/general/stats.json=english.łącznie: they}%
-- *he/him* – {json=spis-2024/general/stats.json=english.he/him}%
-- *she/her* – {json=spis-2024/general/stats.json=english.she/her}%
-- *it/its* – {json=spis-2024/general/stats.json=english.it/its}%
-- *xe/xem* – {json=spis-2024/general/stats.json=english.xe/xem}%
+- *they/them* – :json-stat{filename='spis-2024/general/stats.json' item='english.łącznie: they'}%
+- *he/him* – :json-stat{filename='spis-2024/general/stats.json' item='english.he/him'}%
+- *she/her* – :json-stat{filename='spis-2024/general/stats.json' item='english.she/her'}%
+- *it/its* – :json-stat{filename='spis-2024/general/stats.json' item='english.it/its'}%
+- *xe/xem* – :json-stat{filename='spis-2024/general/stats.json' item='english.xe/xem'}%
 
 ## Motywacje
 
@@ -168,14 +171,14 @@ Pięć najpopularniejszych opcji:
 Przypomnijmy, że pytania w Spisie dotyczą tego, jak osoby *chcą* mówić o sobie i być określane, nawet jeśli nie (zawsze) jest to możliwe.
 Zapytałośmy je, co sprawia, że nie mogą używać niestandardowych form.
 
-{json=spis-2024/general/stats.json=obstacles.nie chcę, pasują mi normatywne, binarne formy}% odpowiedziało, że po prostu pasują im
-normatywne binarne formy. {json=spis-2024/general/stats.json=obstacles.nic, używam takich form}% – że używa form niestandardowych
+:json-stat{filename='spis-2024/general/stats.json' item='obstacles.nie chcę, pasują mi normatywne, binarne formy'}% odpowiedziało, że po prostu pasują im
+normatywne binarne formy. :json-stat{filename='spis-2024/general/stats.json' item='obstacles.nic, używam takich form'}% – że używa form niestandardowych
 bez przeszkód.
 
 Wśród powodów nieużywania form niestandardowych najczęściej wybierano:
-„męczy mnie tłumaczenie tematu, nie chcę ściągać uwagi na temat mojej płci” ({json=spis-2024/general/stats.json=obstacles.męczy mnie tłumaczenie tematu, nie chcę ściągać uwagi na temat mojej płci}%),
-„strach przed transfobią/enbyfobią” ({json=spis-2024/general/stats.json=obstacles.strach przed transfobią/enbyfobią}%) oraz
-„nie chcę sprawiać innym problemu, robić zamieszania” ({json=spis-2024/general/stats.json=obstacles.nie chcę innym sprawiać problemów, robić zamieszania}%).
+„męczy mnie tłumaczenie tematu, nie chcę ściągać uwagi na temat mojej płci” (:json-stat{filename='spis-2024/general/stats.json' item='obstacles.męczy mnie tłumaczenie tematu, nie chcę ściągać uwagi na temat mojej płci'}%),
+„strach przed transfobią/enbyfobią” (:json-stat{filename='spis-2024/general/stats.json' item='obstacles.strach przed transfobią/enbyfobią'}%) oraz
+„nie chcę sprawiać innym problemu, robić zamieszania” (:json-stat{filename='spis-2024/general/stats.json' item='obstacles.nie chcę innym sprawiać problemów, robić zamieszania'}%).
 
 :graph{source='/docs/pl/spis-2024/general/obstacles'}
 
@@ -183,27 +186,27 @@ Wśród powodów nieużywania form niestandardowych najczęściej wybierano:
 
 Wśród powodów wyboru konkretnych form dominowały przyczyny „wewnętrzne”.
 
-Najczęściej odpowiadano, że decydował „komfort, poczucie dopasowania, vibe” danej formy ({json=spis-2024/general/stats.json=reasons.komfort, poczucie dopasowania, vibe}%).
-W dalszej kolejności: „używanie tych form daje mi euforię płciową” ({json=spis-2024/general/stats.json=reasons.używanie tych form daje mi euforię płciową}%)
-oraz „łatwość użycia” ({json=spis-2024/general/stats.json=reasons.łatwość użycia}%)
-i „przyzwyczajenie” ({json=spis-2024/general/stats.json=reasons.przyzwyczajenie}%).
+Najczęściej odpowiadano, że decydował „komfort, poczucie dopasowania, vibe” danej formy (:json-stat{filename='spis-2024/general/stats.json' item='reasons.komfort, poczucie dopasowania, vibe'}%).
+W dalszej kolejności: „używanie tych form daje mi euforię płciową” (:json-stat{filename='spis-2024/general/stats.json' item='reasons.używanie tych form daje mi euforię płciową'}%)
+oraz „łatwość użycia” (:json-stat{filename='spis-2024/general/stats.json' item='reasons.łatwość użycia'}%)
+i „przyzwyczajenie” (:json-stat{filename='spis-2024/general/stats.json' item='reasons.przyzwyczajenie'}%).
 
 :graph{source='/docs/pl/spis-2024/general/reasons'}
 
 ### Wybór imienia
 
-{json=spis-2024/general/stats.json=namesAggr.łącznie: nadane}% osób używa w jakiejś formie imienia nadanego przez rodziców.
-Najwięcej – {json=spis-2024/general/stats.json=names.nic, używam imienia nadanego mi przez rodziców}% – bez żadnych zmian;
-{json=spis-2024/general/stats.json=names.jest neutralną/unisex formą imienia nadanego mi przez rodziców}% używa jego wersji neutralnej płciowo,
-a {json=spis-2024/general/stats.json=names.jest formą przeciwnej płci binarnej imienia nadanego mi przez rodziców}% – wersji
+:json-stat{filename='spis-2024/general/stats.json' item='namesAggr.łącznie: nadane'}% osób używa w jakiejś formie imienia nadanego przez rodziców.
+Najwięcej – :json-stat{filename='spis-2024/general/stats.json' item='names.nic, używam imienia nadanego mi przez rodziców'}% – bez żadnych zmian;
+:json-stat{filename='spis-2024/general/stats.json' item='names.jest neutralną/unisex formą imienia nadanego mi przez rodziców'}% używa jego wersji neutralnej płciowo,
+a :json-stat{filename='spis-2024/general/stats.json' item='names.jest formą przeciwnej płci binarnej imienia nadanego mi przez rodziców'}% – wersji
 kojarzonej z płcią „przeciwną” do przypisanej.
 
-{json=spis-2024/general/stats.json=namesAggr.łącznie: wybrane}% wybrało inne imię.
-{json=spis-2024/general/stats.json=names.wybrał_m neutralne/unisex imię niezwiązane z tym nadanym mi przez rodziców}%
+:json-stat{filename='spis-2024/general/stats.json' item='namesAggr.łącznie: wybrane'}% wybrało inne imię.
+:json-stat{filename='spis-2024/general/stats.json' item='names.wybrał_m neutralne/unisex imię niezwiązane z tym nadanym mi przez rodziców'}%
 deklaruje, że jest to imię niewskazujące na płeć; 
-{json=spis-2024/general/stats.json=names.wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców}% – że
+:json-stat{filename='spis-2024/general/stats.json' item='names.wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców'}% – że
 jest to imię nacechowane binarnie, a
-{json=spis-2024/general/stats.json=names.wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię}% – że
+:json-stat{filename='spis-2024/general/stats.json' item='names.wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię'}% – że
 jest to rzeczywnik nieużywany tradycyjnie jako imię
 
 Pozostałe 4,4% nie zaznaczyło żadnej z odpowiedzi, a jedynie dopisało własną – najczęściej, że używa kilku imion,
@@ -217,11 +220,11 @@ posługuje się nazwiskiem albo, że jeszcze nie jest pewnie jakiego imienia chc
 
 Pytanie dotyczyło tego, jak osoby badane [mówią o mieszanych płciowo grupach](/grupy).
 
-- Normatywnych form męskoosobowocyh (*oni zrobili*) używa {json=spis-2024/general/stats.json=groups.rodzaj męskoosobowy}%.
-- Form niemęskooosobowych/żeńskoosobowych (*one zrobiły*) używa {json=spis-2024/general/stats.json=groups.rodzaj niemęskoosobowy / żeńskoosobowy}%.
-- [Neologicznej liczby mnogiej w rodzaju neutralnym](/ona/ich) (*ona zrobiły*) używa {json=spis-2024/general/stats.json=groups.rodzaj neutralny w liczbie mnogiej}%.
-- [Neologicznych mnogich dukaizmów](/ony) (*ony zrobiły*) używa {json=spis-2024/general/stats.json=groups.rodzaj postpłciowy w liczbie mnogiej}%.
-- [Neologicznych form z zaimkiem *onie*](/onie) (*onie zrobiły*) używa {json=spis-2024/general/stats.json=groups.neozaimek „onie”}%.
+- Normatywnych form męskoosobowocyh (*oni zrobili*) używa :json-stat{filename='spis-2024/general/stats.json' item='groups.rodzaj męskoosobowy'}%.
+- Form niemęskooosobowych/żeńskoosobowych (*one zrobiły*) używa :json-stat{filename='spis-2024/general/stats.json' item='groups.rodzaj niemęskoosobowy / żeńskoosobowy'}%.
+- [Neologicznej liczby mnogiej w rodzaju neutralnym](/ona/ich) (*ona zrobiły*) używa :json-stat{filename='spis-2024/general/stats.json' item='groups.rodzaj neutralny w liczbie mnogiej'}%.
+- [Neologicznych mnogich dukaizmów](/ony) (*ony zrobiły*) używa :json-stat{filename='spis-2024/general/stats.json' item='groups.rodzaj postpłciowy w liczbie mnogiej'}%.
+- [Neologicznych form z zaimkiem *onie*](/onie) (*onie zrobiły*) używa :json-stat{filename='spis-2024/general/stats.json' item='groups.neozaimek „onie”'}%.
 
 :graph{source='/docs/pl/spis-2024/general/groups'}
 
@@ -231,20 +234,20 @@ Pytanie dotyczyło tego, jak osoby badane [mówią o mieszanych płciowo grupach
 
 5 najpopularniejszych odpowiedzi to terminy parasolowe:
 
-- *nonbinary* – {json=spis-2024/general/stats.json=labelsGender.nonbinary}%
-- *niebinarn_* – {json=spis-2024/general/stats.json=labelsGender.niebinarn_}%
-- *enby* – {json=spis-2024/general/stats.json=labelsGender.enby}%
-- *queer* – {json=spis-2024/general/stats.json=labelsGender.queer}%
-- *osoba* – {json=spis-2024/general/stats.json=labelsGender.osoba}%
+- *nonbinary* – :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.nonbinary'}%
+- *niebinarn_* – :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.niebinarn_'}%
+- *enby* – :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.enby'}%
+- *queer* – :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.queer'}%
+- *osoba* – :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.osoba'}%
 
 Najpopularniejsze terminy bardziej szczegółowo opisujące doświadczenie płci to
-*agender* ({json=spis-2024/general/stats.json=labelsGender.agender}%)
-i *genderfluid* ({json=spis-2024/general/stats.json=labelsGender.genderfluid}%).
+*agender* (:json-stat{filename='spis-2024/general/stats.json' item='labelsGender.agender'}%)
+i *genderfluid* (:json-stat{filename='spis-2024/general/stats.json' item='labelsGender.genderfluid'}%).
 
-{json=spis-2024/general/stats.json=labelsGender.łącznie: trans\*}% badanych określiło
+:json-stat{filename='spis-2024/general/stats.json' item='labelsGender.łącznie: trans*'}% badanych określiło
 się jako osoby transpłciowe, tj. wybrało przynajmniej jedną etykietkę z cząstką *trans-*.
 
-{json=spis-2024/general/stats.json=labelsGender.łącznie: binarne}%
+:json-stat{filename='spis-2024/general/stats.json' item='labelsGender.łącznie: binarne'}%
 badanych osób wybrało „binarnie nacechowane” określenia (*kobieta*, *kobiec_*, *mężczyzna* i/lub *męsk_*).
 
 Częściej wybierano terminy anglojęzyczne niż ich polskie odpowiedniki.
@@ -253,64 +256,64 @@ Częściej wybierano terminy anglojęzyczne niż ich polskie odpowiedniki.
 
 | Angielska etykietka | %                    | Polska etykietka        | %                                                                         | Polska etykietka    | %            |
 | ------------------- | -----                | ----------------------- |---------------------------------------------------------------------------| ------------------- | ----         |
-| nonbinary           | {json=spis-2024/general/stats.json=labelsGender.nonbinary}%          | niebinarn\_             | {json=spis-2024/general/stats.json=labelsGender.niebinarn\_}%             |                     |                 |
-| enby                | {json=spis-2024/general/stats.json=labelsGender.enby}%               | niebinie                | {json=spis-2024/general/stats.json=labelsGender.niebinie}%                |                     |                 |
-| agender             | {json=spis-2024/general/stats.json=labelsGender.agender}%            | apłciow\_               | {json=spis-2024/general/stats.json=labelsGender.apłciow\_}%               | agenderow\_         | {json=spis-2024/general/stats.json=labelsGender.agenderow\_}%  |
-| bigender            | {json=spis-2024/general/stats.json=labelsGender.bigender}%           | bipłciow\_              | {json=spis-2024/general/stats.json=labelsGender.bipłciow\_}%              |bigenderow\_            | {json=spis-2024/general/stats.json=labelsGender.bigenderow\_}% | 
-| queer               | {json=spis-2024/general/stats.json=labelsGender.queer}%              | kłir                    | {json=spis-2024/general/stats.json=labelsGender.kłir}%                    |                     |                 |
-| androgyne           | {json=spis-2024/general/stats.json=labelsGender.androgyne}%          | androgyniczn\_          | {json=spis-2024/general/stats.json=labelsGender.androgyniczn\_}%          |                     |                 |
-| aporagender         | {json=spis-2024/general/stats.json=labelsGender.aporagender}%        | aporapłciow\_           | {json=spis-2024/general/stats.json=labelsGender.aporapłciow\_}%           | aporagenderow\_     | {json=spis-2024/general/stats.json=labelsGender.aporagenderow\_}%  |
-| autygender          | {json=spis-2024/general/stats.json=labelsGender.autygender}%         | autypłciow\_            | {json=spis-2024/general/stats.json=labelsGender.autypłciow\_}%            | autygenderow\_      | {json=spis-2024/general/stats.json=labelsGender.autygenderow\_}%  |
-| demigender          | {json=spis-2024/general/stats.json=labelsGender.demigender}%         | demipłciow\_            | {json=spis-2024/general/stats.json=labelsGender.demipłciow\_}%            | demigenderow\_      | {json=spis-2024/general/stats.json=labelsGender.demigenderow\_}%  |
-| demigirl            | {json=spis-2024/general/stats.json=labelsGender.demigirl}%           | demidziewczę            | {json=spis-2024/general/stats.json=labelsGender.demidziewczę}%            |                     |                 |
-| demiboy             | {json=spis-2024/general/stats.json=labelsGender.demiboy}%            | demichłopię             | {json=spis-2024/general/stats.json=labelsGender.demichłopię}%             |                     |                 |
-| maverique           | {json=spis-2024/general/stats.json=labelsGender.maverique}%          | maweryczn\_             | {json=spis-2024/general/stats.json=labelsGender.maweryczn\_}%             |                     |                 |
-| xenogender          | {json=spis-2024/general/stats.json=labelsGender.xenogender}%         | ksenopłciow\_           | {json=spis-2024/general/stats.json=labelsGender.ksenopłciow\_}%           | ksenogenderow\_     | {json=spis-2024/general/stats.json=labelsGender.ksenogenderow\_}%  |
-| neutrois            | {json=spis-2024/general/stats.json=labelsGender.neutrois}%           | neutralnopłciow\_       | {json=spis-2024/general/stats.json=labelsGender.neutralnopłciow\_}%       | neutralnogenderow\_ | {json=spis-2024/general/stats.json=labelsGender.neutralnogenderow\_}%  |
-| genderqueer         | {json=spis-2024/general/stats.json=labelsGender.genderqueer}%        | nienormatywn\_ płciowo  | {json=spis-2024/general/stats.json=labelsGender.nienormatywn\_ płciowo}%  |                     |                 |
-| pangender           | {json=spis-2024/general/stats.json=labelsGender.pangender}%          | panpłciow\_             | {json=spis-2024/general/stats.json=labelsGender.panpłciow\_}%             | pangenderow\_       | {json=spis-2024/general/stats.json=labelsGender.pangenderow\_}%  |
-| genderfluid         | {json=spis-2024/general/stats.json=labelsGender.genderfluid}%        | płynnopłciow\_          | {json=spis-2024/general/stats.json=labelsGender.płynnopłciow\_}%          | płynnogenderow\_    | {json=spis-2024/general/stats.json=labelsGender.płynnogenderow\_}%  |
-| genderflux          | {json=spis-2024/general/stats.json=labelsGender.genderflux}%         | zmiennopłciow\_         | {json=spis-2024/general/stats.json=labelsGender.zmiennopłciow\_}%         | zmiennogenderow\_   | {json=spis-2024/general/stats.json=labelsGender.zmiennogenderow\_}%  |
-| gender questioning  | {json=spis-2024/general/stats.json=labelsGender.gender questioning}% | rozważając\_ swoją płeć | {json=spis-2024/general/stats.json=labelsGender.rozważając\_ swoją płeć}% |                     |                 |
-| transfeminine       | {json=spis-2024/general/stats.json=labelsGender.transfeminine}%      | transkobiec\_           | {json=spis-2024/general/stats.json=labelsGender.transkobiec\_}%           | trans kobieta       | {json=spis-2024/general/stats.json=labelsGender.trans kobieta}%  |
-| transmasculine      | {json=spis-2024/general/stats.json=labelsGender.transmasculine}%     | transmęsk\_             | {json=spis-2024/general/stats.json=labelsGender.transmęsk\_}%             | trans mężczyzna     | {json=spis-2024/general/stats.json=labelsGender.trans mężczyzna}%  |
-| transgender         | {json=spis-2024/general/stats.json=labelsGender.transgender}%        | transpłciow\_           | {json=spis-2024/general/stats.json=labelsGender.transpłciow\_}%           | transgenderow\_     | {json=spis-2024/general/stats.json=labelsGender.transgenderow\_}%  |
-| trans               | {json=spis-2024/general/stats.json=labelsGender.trans}%              |                         |                                                                           |                     |                                               |
-| transneutral        | {json=spis-2024/general/stats.json=labelsGender.transneutral}%       | transneutraln\_         | {json=spis-2024/general/stats.json=labelsGender.transneutraln\_}%         |                     |                 |
-| trigender           | {json=spis-2024/general/stats.json=labelsGender.trigender}%          | tripłciow\_             | {json=spis-2024/general/stats.json=labelsGender.tripłciow\_}%             | trigenderow\_       | {json=spis-2024/general/stats.json=labelsGender.trigenderow\_}%  |
-|                     |                                                                      | kobiec\_                | {json=spis-2024/general/stats.json=labelsGender.kobiec\_}%                | kobieta             | {json=spis-2024/general/stats.json=labelsGender.kobieta}%  |
-|                     |                                                                      | męsk\_                  | {json=spis-2024/general/stats.json=labelsGender.męsk\_}%                  | mężczyzna           | {json=spis-2024/general/stats.json=labelsGender.mężczyzna}%  |
+| nonbinary           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.nonbinary'}%          | niebinarn\_             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.niebinarn_'}%             |                     |                 |
+| enby                | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.enby'}%               | niebinie                | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.niebinie'}%                |                     |                 |
+| agender             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.agender'}%            | apłciow\_               | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.apłciow_'}%               | agenderow\_         | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.agenderow_'}%  |
+| bigender            | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.bigender'}%           | bipłciow\_              | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.bipłciow_'}%              |bigenderow\_            | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.bigenderow_'}% | 
+| queer               | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.queer'}%              | kłir                    | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.kłir'}%                    |                     |                 |
+| androgyne           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.androgyne'}%          | androgyniczn\_          | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.androgyniczn_'}%          |                     |                 |
+| aporagender         | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.aporagender'}%        | aporapłciow\_           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.aporapłciow_'}%           | aporagenderow\_     | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.aporagenderow_'}%  |
+| autygender          | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.autygender'}%         | autypłciow\_            | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.autypłciow_'}%            | autygenderow\_      | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.autygenderow_'}%  |
+| demigender          | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.demigender'}%         | demipłciow\_            | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.demipłciow_'}%            | demigenderow\_      | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.demigenderow_'}%  |
+| demigirl            | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.demigirl'}%           | demidziewczę            | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.demidziewczę'}%            |                     |                 |
+| demiboy             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.demiboy'}%            | demichłopię             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.demichłopię'}%             |                     |                 |
+| maverique           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.maverique'}%          | maweryczn\_             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.maweryczn_'}%             |                     |                 |
+| xenogender          | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.xenogender'}%         | ksenopłciow\_           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.ksenopłciow_'}%           | ksenogenderow\_     | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.ksenogenderow_'}%  |
+| neutrois            | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.neutrois'}%           | neutralnopłciow\_       | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.neutralnopłciow_'}%       | neutralnogenderow\_ | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.neutralnogenderow_'}%  |
+| genderqueer         | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.genderqueer'}%        | nienormatywn\_ płciowo  | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.nienormatywn_ płciowo'}%  |                     |                 |
+| pangender           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.pangender'}%          | panpłciow\_             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.panpłciow_'}%             | pangenderow\_       | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.pangenderow_'}%  |
+| genderfluid         | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.genderfluid'}%        | płynnopłciow\_          | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.płynnopłciow_'}%          | płynnogenderow\_    | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.płynnogenderow_'}%  |
+| genderflux          | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.genderflux'}%         | zmiennopłciow\_         | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.zmiennopłciow_'}%         | zmiennogenderow\_   | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.zmiennogenderow_'}%  |
+| gender questioning  | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.gender questioning'}% | rozważając\_ swoją płeć | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.rozważając_ swoją płeć'}% |                     |                 |
+| transfeminine       | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transfeminine'}%      | transkobiec\_           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transkobiec_'}%           | trans kobieta       | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.trans kobieta'}%  |
+| transmasculine      | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transmasculine'}%     | transmęsk\_             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transmęsk_'}%             | trans mężczyzna     | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.trans mężczyzna'}%  |
+| transgender         | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transgender'}%        | transpłciow\_           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transpłciow_'}%           | transgenderow\_     | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transgenderow_'}%  |
+| trans               | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.trans'}%              |                         |                                                                           |                     |                                               |
+| transneutral        | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transneutral'}%       | transneutraln\_         | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.transneutraln_'}%         |                     |                 |
+| trigender           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.trigender'}%          | tripłciow\_             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.tripłciow_'}%             | trigenderow\_       | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.trigenderow_'}%  |
+|                     |                                                                      | kobiec\_                | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.kobiec_'}%                | kobieta             | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.kobieta'}%  |
+|                     |                                                                      | męsk\_                  | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.męsk_'}%                  | mężczyzna           | :json-stat{filename='spis-2024/general/stats.json' item='labelsGender.mężczyzna'}%  |
 
 ### Etykietki opisujące seksualność
 
-Najczęściej wybierano określenie *queer* – {json=spis-2024/general/stats.json=labelsSexuality.queer}%.
+Najczęściej wybierano określenie *queer* – :json-stat{filename='spis-2024/general/stats.json' item='labelsSexuality.queer'}%.
 
-Drugą najliczniejszą grupą były osoby czujące pociąg do więcej niż jednej płci – {json=spis-2024/general/stats.json=labelsSexuality.łącznie: mspec}%
-W tej grupie najczęściej wybierano etykietkę *biseksualn_* ({json=spis-2024/general/stats.json=labelsSexuality.biseksualn_}%).
+Drugą najliczniejszą grupą były osoby czujące pociąg do więcej niż jednej płci – :json-stat{filename='spis-2024/general/stats.json' item='labelsSexuality.łącznie: mspec'}%
+W tej grupie najczęściej wybierano etykietkę *biseksualn_* (:json-stat{filename='spis-2024/general/stats.json' item='labelsSexuality.biseksualn_'}%).
 
-Trzecią najliczniejszą grupą były osoby na spektrum aseksualności – {json=spis-2024/general/stats.json=labelsSexuality.łącznie: aspec}%.
-W tej grupie najczęściej wybierano etykietkę *aseksualn_* ({json=spis-2024/general/stats.json=labelsSexuality.aseksualn_}%).
+Trzecią najliczniejszą grupą były osoby na spektrum aseksualności – :json-stat{filename='spis-2024/general/stats.json' item='labelsSexuality.łącznie: aspec'}%.
+W tej grupie najczęściej wybierano etykietkę *aseksualn_* (:json-stat{filename='spis-2024/general/stats.json' item='labelsSexuality.aseksualn_'}%).
 
-Jako *homoseksualne* określiło się {json=spis-2024/general/stats.json=labelsSexuality.homoseksualn_}% osób,
-a jako *heteroseksualne* – {json=spis-2024/general/stats.json=labelsSexuality.heteroseksualn_}%.
+Jako *homoseksualne* określiło się :json-stat{filename='spis-2024/general/stats.json' item='labelsSexuality.homoseksualn_'}% osób,
+a jako *heteroseksualne* – :json-stat{filename='spis-2024/general/stats.json' item='labelsSexuality.heteroseksualn_'}%.
 
 :graph{source='/docs/pl/spis-2024/general/labelsSexuality'}
 
 ### Etykietki opisujące romantyczność
 
-{json=spis-2024/general/stats.json=labelsAttractionSplit.tak}% badanych osób podało,
+:json-stat{filename='spis-2024/general/stats.json' item='labelsAttractionSplit.tak'}% badanych osób podało,
 że rozdziela orientację seksualną od romantycznej. Spośród nich:
 
-Najwięcej osób określiło swoją orientację romantyczną jako queer – {json=spis-2024/general/stats.json=labelsRomantic.queer}%
+Najwięcej osób określiło swoją orientację romantyczną jako queer – :json-stat{filename='spis-2024/general/stats.json' item='labelsRomantic.queer'}%
 
-Drugą najliczniejszą grupą były osoby czujące pociąg romantyczny do więcej niż jednej płci – {json=spis-2024/general/stats.json=labelsRomantic.łącznie: mspec}%.
-W tej grupie najcześćiej wybierano określenie *panromantyczn_* ({json=spis-2024/general/stats.json=labelsRomantic.panromantyczn_}%).
+Drugą najliczniejszą grupą były osoby czujące pociąg romantyczny do więcej niż jednej płci – :json-stat{filename='spis-2024/general/stats.json' item='labelsRomantic.łącznie: mspec'}%.
+W tej grupie najcześćiej wybierano określenie *panromantyczn_* (:json-stat{filename='spis-2024/general/stats.json' item='labelsRomantic.panromantyczn_'}%).
 
 Trzecią najliczniejszą grupą były osoby na spektrum aromantyczności – 18,90%.
-W tej grupie najcześćiej wybierano określenie *aromantyczn_* ({json=spis-2024/general/stats.json=labelsRomantic.aromantyczn_}%).
+W tej grupie najcześćiej wybierano określenie *aromantyczn_* (:json-stat{filename='spis-2024/general/stats.json' item='labelsRomantic.aromantyczn_'}%).
 
-Jako *homoromantyczne* określiło się {json=spis-2024/general/stats.json=labelsRomantic.homoromantyczn_}% osób,
-a jako *heteroromantyczne* – {json=spis-2024/general/stats.json=labelsRomantic.heteroromantyczn_}%.
+Jako *homoromantyczne* określiło się :json-stat{filename='spis-2024/general/stats.json' item='labelsRomantic.homoromantyczn_'}% osób,
+a jako *heteroromantyczne* – :json-stat{filename='spis-2024/general/stats.json' item='labelsRomantic.heteroromantyczn_'}%.
 
 :graph{source='/docs/pl/spis-2024/general/labelsRomantic'}
 
@@ -318,8 +321,8 @@ a jako *heteroromantyczne* – {json=spis-2024/general/stats.json=labelsRomantic
 
 W tym roku zdecydowałośmy się wyjść naprzeciw licznym prośbom, by rozszerzyć ankietę o kwestie pozajęzykowe – mianowicie
 kilka nieobowiązkowych pytań dotyczących procesu tranzycji. 
-{json=spis-2024/general/stats.json=transtionAnswered.tak}% osób respondenckich zdecydowało się z tej możliwości skorzystać.
-Te {json=spis-2024/general/stats.json=transtionAnswered.tak}% przekłada się na {json=spis-2024/general/stats.json=size_transition} osób –
+:json-stat{filename='spis-2024/general/stats.json' item='transtionAnswered.tak'}% osób respondenckich zdecydowało się z tej możliwości skorzystać.
+Te :json-stat{filename='spis-2024/general/stats.json' item='transtionAnswered.tak'}% przekłada się na :json-stat{filename='spis-2024/general/stats.json' item='size_transition'} osób –
 i właśnie do tej grupa będzie stanowić punkt odniesienia w analizie wszystkich pytań dotyczących tranzycji.
 
 Niestety, pierwszy raz to też okazja do nauki: powinnośmy były poświęcić więcej uwagi konstruowaniu pytań,
@@ -372,113 +375,113 @@ oraz pozytywną („jestem w trakcie”, „już przeszł_m proces”, „zamier
             <tbody>
                 <tr class="accent-success">
                     <th>już przeszł_m proces</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.już przeszł_m proces}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.już przeszł_m proces}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.już przeszł_m proces}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.już przeszł_m proces}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.już przeszł_m proces}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.już przeszł_m proces}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.już przeszł_m proces' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.już przeszł_m proces' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.już przeszł_m proces' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.już przeszł_m proces' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.już przeszł_m proces' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.już przeszł_m proces' optional}%</td>
                 </tr>
                 <tr class="accent-success">
                     <th>jestem w trakcie</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.jestem w trakcie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.jestem w trakcie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.jestem w trakcie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.jestem w trakcie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.jestem w trakcie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.jestem w trakcie}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.jestem w trakcie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.jestem w trakcie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.jestem w trakcie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.jestem w trakcie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.jestem w trakcie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.jestem w trakcie' optional}%</td>
                 </tr>
                 <tr class="accent-success">
                     <th>stosuję microdosing</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.stosuję microdosing}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.stosuję microdosing}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.stosuję microdosing}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.stosuję microdosing}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.stosuję microdosing}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.stosuję microdosing}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.stosuję microdosing' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.stosuję microdosing' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.stosuję microdosing' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.stosuję microdosing' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.stosuję microdosing' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.stosuję microdosing' optional}%</td>
                 </tr>
                 <tr class="accent-success">
                     <th>w części miejsc tak, w części nie</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.w części miejsc tak, w części nie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.w części miejsc tak, w części nie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.w części miejsc tak, w części nie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.w części miejsc tak, w części nie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.w części miejsc tak, w części nie}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.w części miejsc tak, w części nie}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.w części miejsc tak, w części nie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.w części miejsc tak, w części nie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.w części miejsc tak, w części nie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.w części miejsc tak, w części nie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.w części miejsc tak, w części nie' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.w części miejsc tak, w części nie' optional}%</td>
                 </tr>
                 <tr class="accent-success">
                     <th>zamierzam zacząć w przyszłości</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.zamierzam zacząć w przyszłości}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.zamierzam zacząć w przyszłości}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.zamierzam zacząć w przyszłości}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.zamierzam zacząć w przyszłości}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.zamierzam zacząć w przyszłości}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.zamierzam zacząć w przyszłości}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.zamierzam zacząć w przyszłości' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.zamierzam zacząć w przyszłości' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.zamierzam zacząć w przyszłości' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.zamierzam zacząć w przyszłości' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.zamierzam zacząć w przyszłości' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.zamierzam zacząć w przyszłości' optional}%</td>
                 </tr>
                 <tr class="accent-warning">
                     <th>jeszcze nie wiem</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.jeszcze nie wiem}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.jeszcze nie wiem}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.jeszcze nie wiem}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.jeszcze nie wiem}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.jeszcze nie wiem}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.jeszcze nie wiem}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.jeszcze nie wiem' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.jeszcze nie wiem' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.jeszcze nie wiem' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.jeszcze nie wiem' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.jeszcze nie wiem' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.jeszcze nie wiem' optional}%</td>
                 </tr>
                 <tr class="accent-warning">
                     <th>nie chcę odpowiadać</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.nie chcę odpowiadać}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.nie chcę odpowiadać}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.nie chcę odpowiadać}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.nie chcę odpowiadać}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.nie chcę odpowiadać}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.nie chcę odpowiadać}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.nie chcę odpowiadać' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.nie chcę odpowiadać' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.nie chcę odpowiadać' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.nie chcę odpowiadać' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.nie chcę odpowiadać' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.nie chcę odpowiadać' optional}%</td>
                 </tr>
                 <tr class="accent-danger">
                     <th>nie zamierzam</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.nie zamierzam}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.nie zamierzam}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.nie zamierzam}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.nie zamierzam}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.nie zamierzam}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.nie zamierzam}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.nie zamierzam' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.nie zamierzam' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.nie zamierzam' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.nie zamierzam' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.nie zamierzam' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.nie zamierzam' optional}%</td>
                 </tr>
                 <tr class="accent-danger">
                     <th>przechodzę/przeszł_m detranzycję</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocial.przechodzę/przeszł_m detranzycję}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionName.przechodzę/przeszł_m detranzycję}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarker.przechodzę/przeszł_m detranzycję}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysical.przechodzę/przeszł_m detranzycję}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonal.przechodzę/przeszł_m detranzycję}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgical.przechodzę/przeszł_m detranzycję}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocial.przechodzę/przeszł_m detranzycję' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionName.przechodzę/przeszł_m detranzycję' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarker.przechodzę/przeszł_m detranzycję' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysical.przechodzę/przeszł_m detranzycję' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonal.przechodzę/przeszł_m detranzycję' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgical.przechodzę/przeszł_m detranzycję' optional}%</td>
                 </tr>
             </tbody>
             <tfoot>
                 <tr class="table-success">
                     <th>Ogólnie pozytywne</th>
-                    <td><strong>{optional}{json=spis-2024/general/stats.json=transitionSocialSentiment.positive}%{/optional}</strong></td>
-                    <td><strong>{optional}{json=spis-2024/general/stats.json=transitionNameSentiment.positive}%{/optional}</strong></td>
-                    <td><strong>{optional}{json=spis-2024/general/stats.json=transitionMarkerSentiment.positive}%{/optional}</strong></td>
-                    <td><strong>{optional}{json=spis-2024/general/stats.json=transitionPhysicalSentiment.positive}%{/optional}</strong></td>
-                    <td><strong>{optional}{json=spis-2024/general/stats.json=transitionHormonalSentiment.positive}%{/optional}</strong></td>
-                    <td><strong>{optional}{json=spis-2024/general/stats.json=transitionSurgicalSentiment.positive}%{/optional}</strong></td>
+                    <td><strong>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocialSentiment.positive' optional}%</strong></td>
+                    <td><strong>:json-stat{filename='spis-2024/general/stats.json' item='transitionNameSentiment.positive' optional}%</strong></td>
+                    <td><strong>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarkerSentiment.positive' optional}%</strong></td>
+                    <td><strong>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysicalSentiment.positive' optional}%</strong></td>
+                    <td><strong>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonalSentiment.positive' optional}%</strong></td>
+                    <td><strong>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgicalSentiment.positive' optional}%</strong></td>
                 </tr>
                 <tr class="table-warning">
                     <th>Ogólnie neutralne</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocialSentiment.neutral}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionNameSentiment.neutral}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarkerSentiment.neutral}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysicalSentiment.neutral}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonalSentiment.neutral}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgicalSentiment.neutral}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocialSentiment.neutral' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionNameSentiment.neutral' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarkerSentiment.neutral' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysicalSentiment.neutral' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonalSentiment.neutral' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgicalSentiment.neutral' optional}%</td>
                 </tr>
                 <tr class="table-danger">
                     <th>Ogólnie negatywne</th>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSocialSentiment.negative}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionNameSentiment.negative}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionMarkerSentiment.negative}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionPhysicalSentiment.negative}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionHormonalSentiment.negative}%{/optional}</td>
-                    <td>{optional}{json=spis-2024/general/stats.json=transitionSurgicalSentiment.negative}%{/optional}</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSocialSentiment.negative' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionNameSentiment.negative' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionMarkerSentiment.negative' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysicalSentiment.negative' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonalSentiment.negative' optional}%</td>
+                    <td>:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgicalSentiment.negative' optional}%</td>
                 </tr>
             </tfoot>
         </table>
@@ -486,25 +489,25 @@ oraz pozytywną („jestem w trakcie”, „już przeszł_m proces”, „zamier
 </div>
 
 Zdecydowanie najpopularniejsza okazała się tranzycja społeczna – 
-odpowiedzi pozytywne to aż {json=spis-2024/general/stats.json=transitionSocialSentiment.positive}%
-w zestawieniu z zaledwie {json=spis-2024/general/stats.json=transitionSocialSentiment.negative}% negatywnych.
+odpowiedzi pozytywne to aż :json-stat{filename='spis-2024/general/stats.json' item='transitionSocialSentiment.positive'}%
+w zestawieniu z zaledwie :json-stat{filename='spis-2024/general/stats.json' item='transitionSocialSentiment.negative'}% negatywnych.
 Popularnością cieszy się też tranzycja medyczna niewymagająca pomocy lekarskiej:
-{json=spis-2024/general/stats.json=transitionPhysicalSentiment.positive}% odpowiedzi pozytywnych
-w porównaniu z {json=spis-2024/general/stats.json=transitionPhysicalSentiment.negative}% odpowiedzi negatywnych.
+:json-stat{filename='spis-2024/general/stats.json' item='transitionPhysicalSentiment.positive'}% odpowiedzi pozytywnych
+w porównaniu z :json-stat{filename='spis-2024/general/stats.json' item='transitionPhysicalSentiment.negative'}% odpowiedzi negatywnych.
 
-Niemal połowa osób respondenckich ({json=spis-2024/general/stats.json=transitionNameSentiment.positive}%)
+Niemal połowa osób respondenckich (:json-stat{filename='spis-2024/general/stats.json' item='transitionNameSentiment.positive'}%)
 dała pozytywną odpowiedź na pytanie o tranzycję prawną w zakresie zmiany imienia,
-przy {json=spis-2024/general/stats.json=transitionNameSentiment.negative}% odpowiedzi negatywnych.
+przy :json-stat{filename='spis-2024/general/stats.json' item='transitionNameSentiment.negative'}% odpowiedzi negatywnych.
 Podobnie wygląda zainteresowanie tranzycją medyczną w zakresie chirurgii
-({json=spis-2024/general/stats.json=transitionSurgicalSentiment.positive}% odpowiedzi pozytywnych
-i {json=spis-2024/general/stats.json=transitionSurgicalSentiment.negative}% negatywnych)
+(:json-stat{filename='spis-2024/general/stats.json' item='transitionSurgicalSentiment.positive'}% odpowiedzi pozytywnych
+i :json-stat{filename='spis-2024/general/stats.json' item='transitionSurgicalSentiment.negative'}% negatywnych)
 oraz hormonalnej terapii zastępczej
-({json=spis-2024/general/stats.json=transitionHormonalSentiment.positive}% odpowiedzi pozytywnych
-i {json=spis-2024/general/stats.json=transitionHormonalSentiment.negative}% negatywnych)
+(:json-stat{filename='spis-2024/general/stats.json' item='transitionHormonalSentiment.positive'}% odpowiedzi pozytywnych
+i :json-stat{filename='spis-2024/general/stats.json' item='transitionHormonalSentiment.negative'}% negatywnych)
 
 Najmniej popularna okazała się tranzycja prawna polegająca na zmianie znacznika płci:
-{json=spis-2024/general/stats.json=transitionMarkerSentiment.negative}% odpowiedzi pozytywnych
-w porównaniu do {json=spis-2024/general/stats.json=transitionMarkerSentiment.negative}% negatywnych –
+:json-stat{filename='spis-2024/general/stats.json' item='transitionMarkerSentiment.negative'}% odpowiedzi pozytywnych
+w porównaniu do :json-stat{filename='spis-2024/general/stats.json' item='transitionMarkerSentiment.negative'}% negatywnych –
 jednocześnie ten wynik może być zafałszowany ze względu na nieprecyzyjnie sformułowane pytanie.
 Osoby, które wybrały „nie zamierzam” mogły kierować się brakiem prawnej możliwości zmiany znacznika płci na X lub N w Polsce,
 ponieważ nie są zainteresowane zmianą znacznika na ten oznaczający inną płeć binarną.
@@ -543,11 +546,11 @@ ponieważ nie są zainteresowane zmianą znacznika na ten oznaczający inną pł
 
 Forma                        | 2021                                                                  | 2022                                                                                 | 2023                                                                                 | 2024                                                                                 |
 -----------------------------|-----------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-[Rodzaj neutralny](/ono)     | {json=spis-2021/general/stats.json=pronounGroups.rodzaj neutralny}%   | {json=spis-2022/general/stats.json=pronounGroups.rodzaj neutralny}%                  | {json=spis-2023/general/stats.json=pronounGroups.rodzaj neutralny}%                  | {json=spis-2024/general/stats.json=pronounGroups.rodzaj neutralny}%                  |                 
-[Rodzaj postpłciowy](/onu)   | {json=spis-2021/general/stats.json=pronounGroups.rodzaj postpłciowy}% | {json=spis-2022/general/stats.json=pronounGroups.rodzaj postpłciowy}%                | {json=spis-2023/general/stats.json=pronounGroups.rodzaj postpłciowy}%                | {json=spis-2024/general/stats.json=pronounGroups.rodzaj postpłciowy}%                |               
-Wyłącznie formy binarne      | 53.6%                                                                 | {json=spis-2022/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie binarne}%    | {json=spis-2023/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie binarne}%    | {json=spis-2024/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie binarne}%    |   
-Wyłącznie formy niebinarne   | 8.4%                                                                  | {json=spis-2022/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% | {json=spis-2023/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% | {json=spis-2024/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% |
-[Neutratywy](/neutratywy)    | {json=spis-2021/general/stats.json=nouns.neutratywy}%                 | {json=spis-2022/general/stats.json=nouns.neutratywy}%                                | {json=spis-2023/general/stats.json=nouns.neutratywy}%                                | {json=spis-2024/general/stats.json=nouns.neutratywy}%                                |                               
+[Rodzaj neutralny](/ono)     | :json-stat{filename='spis-2021/general/stats.json' item='pronounGroups.rodzaj neutralny'}%   | :json-stat{filename='spis-2022/general/stats.json' item='pronounGroups.rodzaj neutralny'}%                  | :json-stat{filename='spis-2023/general/stats.json' item='pronounGroups.rodzaj neutralny'}%                  | :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.rodzaj neutralny'}%                  |                 
+[Rodzaj postpłciowy](/onu)   | :json-stat{filename='spis-2021/general/stats.json' item='pronounGroups.rodzaj postpłciowy'}% | :json-stat{filename='spis-2022/general/stats.json' item='pronounGroups.rodzaj postpłciowy'}%                | :json-stat{filename='spis-2023/general/stats.json' item='pronounGroups.rodzaj postpłciowy'}%                | :json-stat{filename='spis-2024/general/stats.json' item='pronounGroups.rodzaj postpłciowy'}%                |               
+Wyłącznie formy binarne      | 53.6%                                                                 | :json-stat{filename='spis-2022/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie binarne'}%    | :json-stat{filename='spis-2023/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie binarne'}%    | :json-stat{filename='spis-2024/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie binarne'}%    |   
+Wyłącznie formy niebinarne   | 8.4%                                                                  | :json-stat{filename='spis-2022/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie niebinarne'}% | :json-stat{filename='spis-2023/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie niebinarne'}% | :json-stat{filename='spis-2024/general/stats.json' item='pronounGroupsAggr.łącznie: wyłącznie niebinarne'}% |
+[Neutratywy](/neutratywy)    | :json-stat{filename='spis-2021/general/stats.json' item='nouns.neutratywy'}%                 | :json-stat{filename='spis-2022/general/stats.json' item='nouns.neutratywy'}%                                | :json-stat{filename='spis-2023/general/stats.json' item='nouns.neutratywy'}%                                | :json-stat{filename='spis-2024/general/stats.json' item='nouns.neutratywy'}%                                |                               
 
 ## Ogólne wnioski
 
