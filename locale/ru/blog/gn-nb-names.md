@@ -42,7 +42,7 @@ note: "является оригинальным контентом, содер�
 ### Государство 
 
 ::prose-alert
-:prose-icon{v='exclamation-triangle"'} **Content warnings:**
+:prose-icon{v='exclamation-triangle'} **Content warnings:**
 упоминается трансфобное законодательство
 ::
 

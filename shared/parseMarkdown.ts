@@ -12,18 +12,8 @@ export interface MarkdownInfo {
 export default async function parseMarkdown(markdown: string, _translator: Translator): Promise<MarkdownInfo> {
     const content = `<div>${
         markdown
-            .replace(/align="([^"]+)"/g, 'style="text-align:$1"')
             .replace(/<a (href="http[^>]+)>/g, (_match, attributes) => {
                 return `<a ${attributes.includes('target=') ? '' : 'target="_blank" '}${attributes.includes('rel=') ? '' : 'rel="noopener" '}${attributes}>`;
-            })
-            .replace(/<p><img (.*?)><\/p>/g, (_, attrs) => {
-                let classNames = 'border';
-                const m = attrs.match(/alt="\{(.*)\}/);
-                if (m) {
-                    classNames = m[1];
-                    attrs = attrs.replace(/alt="{(.*)}/, 'alt="');
-                }
-                return `<div class="mb-3 text-center"><img ${attrs} class="${classNames}" loading="lazy"></div>`;
             })
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
             .replace(/ id=""/g, '')
