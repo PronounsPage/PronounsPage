@@ -129,6 +129,7 @@ interface NounStem {
 
 export type NounClassKey = string;
 export interface NounClass {
+    name: string;
     exampleStems: Record<NounStemKey, string>;
 }
 
