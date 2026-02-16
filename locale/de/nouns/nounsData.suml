@@ -348,52 +348,64 @@ stems:
         example: 'Partizip ohne Endung –ende (Studier bei Studierende)'
 classes:
     er,er,erin:
+        name: '–er, –er, –erin'
         exampleStems:
             default: 'Arbeit'
             flucht: 'Arbeits'
             partizip: 'Arbeit'
     ∅,en,in:
+        name: '–∅, –en, –in'
         exampleStems:
             default: 'Student'
             flucht: 'Studiums'
             partizip: 'Studier'
     ∅,en,¨in:
+        name: '–∅, –en, ¨–in'
         exampleStems:
             default: 'Narr'
             umlaut: 'Närr'
     e,en,in:
+        name: '–e, –en, –in'
         exampleStems:
             default: 'Expert'
             flucht: 'Expertise'
     e,en,¨in:
+        name: '–e, –en, ¨–in'
         exampleStems:
             default: 'Franzos'
             umlaut: 'Französ'
     ∅,e,in:
+        name: '–∅, –e, –in'
         exampleStems:
             default: 'Freund'
             flucht: 'Freundes'
     ∅,¨e,¨in:
+        name: '–∅, ¨–e, ¨–in'
         exampleStems:
             default: 'Koch'
             umlaut: 'Köch'
             flucht: 'Koch'
             partizip: 'Koch'
     erer,erer,erin:
+        name: '–erer, –erer, –erin'
         exampleStems:
             default: 'Wand'
             flucht: 'Wander'
             partizip: 'Wander'
     ier,ier,ierin:
+        name: '–ier, –ier, –ierin'
         exampleStems:
             default: 'Span'
     yer,yer,yerin:
+        name: '–yer, –yer, –yerin'
         exampleStems:
             default: 'Ba'
     ∅,s,in:
+        name: '–∅, –s, –in'
         exampleStems:
             default: 'Chef'
     er,ern,¨erin:
+        name: '–er, –ern, ¨–erin'
         exampleStems:
             default: 'Bau'
             umlaut: 'Bäu'

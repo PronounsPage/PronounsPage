@@ -12,6 +12,9 @@ const config = useConfig();
 
 <template>
     <div class="col-6 col-md-3 ">
+        <h4 class="h5">
+            {{ nounClass.name }}
+        </h4>
         <NounsClassExample
             v-for="numerus of availableNumeri(config)"
             :key="numerus"
