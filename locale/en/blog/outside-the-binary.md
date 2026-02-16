@@ -2,13 +2,7 @@
 
 :imprint{published='2025-01-15' :authors='["Team member"]'}
 
-<ul class="list-inline">
-    <li class="list-inline-item">
-        :prose-icon{v='language"'}     </li>
-    <li class="list-inline-item">
-        <a href="https://ar.pronouns.page/%D8%A7%D9%84%D9%85%D8%AF%D9%88%D9%86%D8%A9/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%AB%D8%AA%D8%A7%D8%A6%D9%8A%D8%A9" target="_blank" rel="noopener" class="badge text-bg-info">العربية</a>
-    </li>
-</ul>
+:translations{:v='{"ar": "/المدونة/خارج-الثتائية"}'}
 
 ::prose-alert
 :prose-icon{v='exclamation-triangle"'} **Content warning:**
