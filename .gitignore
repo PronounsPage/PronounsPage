@@ -1,4 +1,4 @@
-*.sqlite*
+/*.sqlite*
 
 /daemonise.*
 
@@ -23,7 +23,7 @@ dedup-*
 
 /merge.suml
 
-junit.xml
+/junit.xml
 /public/banners
 
 # Created by .ignore support plugin (hsz.mobi)
