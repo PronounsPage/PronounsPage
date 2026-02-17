@@ -109,8 +109,7 @@ export function toBeValidPath(
     pronouns: Record<string, Pronoun>,
     key: string,
 ): SyncExpectationResult {
-    const encoded = encodeURI(actual);
-    const location = router.resolve(encoded);
+    const location = router.resolve(actual);
     const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
     if (pass) {
         return {

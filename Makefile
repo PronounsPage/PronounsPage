@@ -30,6 +30,9 @@ type:
 test:
 	bun run test
 
+test-run:
+	bun run test --silent --run
+
 build: install
 	bun run --smol build
 	bun run server/sentry.ts release
