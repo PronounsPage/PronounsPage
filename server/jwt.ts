@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 
 import * as Sentry from '@sentry/bun';
 import { importPKCS8, importSPKI, jwtVerify, SignJWT } from 'jose';
-import type { KeyLike, JWTPayload } from 'jose';
+import type { JWTPayload, KeyObject } from 'jose';
 
 import { rootDir } from './paths.ts';
 
@@ -11,7 +11,7 @@ import type { LocaleCode } from '~~/locale/locales.ts';
 import { getUrlForLocale, getUrlsForAllLocales } from '~~/server/src/domain.ts';
 
 class Jwt {
-    constructor(private privateKey: KeyLike, private publicKey: KeyLike) {}
+    constructor(private privateKey: KeyObject, private publicKey: KeyObject) {}
 
     static async from(privateKeyPath: PathLike, publicKeyPath: PathLike) {
         const privateKeyPromise = fs.readFile(privateKeyPath, 'utf-8')
