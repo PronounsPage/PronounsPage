@@ -89,7 +89,7 @@ export default defineNuxtConfig({
             domainBase: undefined as string | undefined,
             env: 'home',
             publicKey: '',
-            turnstileSitekey: '',
+            turnstileSitekey: process.env.TURNSTILE_SITEKEY || '',
             cloudfront: '',
             heartbeatLink: '',
             shopifyStorefrontToken: '',
@@ -99,7 +99,7 @@ export default defineNuxtConfig({
                 autoPageviews: false,
             },
             sentry: {
-                dsn: '',
+                dsn: process.env.SENTRY_DSN || '',
             },
         },
     },

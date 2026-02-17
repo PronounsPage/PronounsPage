@@ -1,4 +1,3 @@
-const env = process.env.APP_ENV || process.env.NODE_ENV;
-process.env.APP_ENV = env;
+process.env.APP_ENV ||= process.env.NODE_ENV;
 
-export { env };
+export const env = process.env.APP_ENV;
