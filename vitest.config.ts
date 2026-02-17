@@ -45,7 +45,7 @@ export default defineConfig({
                 '**/.DS_Store',
                 '**/*.tsv', // the `./app/assets/locations.tsv` file seems to error with coverage
             ],
-            reporter: ['text', 'cobertura', 'lcov', 'clover'],
+            reporter: ['text-summary', 'cobertura', 'lcov', 'clover'],
             reportsDirectory: './coverage',
         },
     },
