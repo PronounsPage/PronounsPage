@@ -15,8 +15,6 @@ export default async function parseMarkdown(markdown: string, _translator: Trans
             .replace(/<a (href="http[^>]+)>/g, (_match, attributes) => {
                 return `<a ${attributes.includes('target=') ? '' : 'target="_blank" '}${attributes.includes('rel=') ? '' : 'rel="noopener" '}${attributes}>`;
             })
-            .replace(/<p>{wide_table}<\/p>/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
-            .replace(/<p>{\/wide_table}<\/p>/g, '</div>')
             .replace(/(?<![\w!])!!([^<>]*?)!!(?![\w!])/g, (_: string, spoilerString: string): string => {
                 return `<span class="spoiler">${spoilerString}</span>`;
             })

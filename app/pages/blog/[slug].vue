@@ -22,7 +22,10 @@ definePageMeta({
     },
 });
 
-const { $translator: translator, $loadScript: loadScript } = useNuxtApp();
+const {
+    $translator: translator,
+    // $loadScript: loadScript,
+} = useNuxtApp();
 const config = useConfig();
 
 const route = useRoute();
@@ -47,6 +50,7 @@ useSimpleHead({
 const post = useTemplateRef<HTMLDivElement>('post');
 
 onMounted(async () => {
+    // TODO
     /* if (!content.value) {
         return;
     }

@@ -1,11 +1,11 @@
 import fs from 'node:fs/promises';
 
-import { defineCachedFunction } from 'nitropack/runtime';
+// import { defineCachedFunction } from 'nitropack/runtime';
 import SQL from 'sql-template-strings';
 
-import { extractMetadata } from '#shared/blog/metadata.ts';
-import type { PostWithContent } from '#shared/blog/metadata.ts';
 import type { BlogReactions } from '#shared/blog/reactions.ts';
+import { loadParseEnrichMarkdown } from '#shared/mdc';
+import type { MarkdownPost } from '#shared/types/blog.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Database } from '~~/server/db.ts';
 import type { UserRow } from '~~/server/express/user.ts';
@@ -15,39 +15,41 @@ export const fetchPost = async (slug: string): Promise<string> => {
     return $fetch(`/blog/${slug}.html`);
 };
 
-export const getPosts = defineCachedFunction(async (config: Config): Promise<PostWithContent[]> => {
+// TODO re-enable caching
+// export const getPosts = defineCachedFunction(async (config: Config): Promise<MarkdownPost[]> => {
+export const getPosts = async (config: Config): Promise<MarkdownPost[]> => {
     const dir = `${rootDir}/locale/${config.locale}/blog`;
-    const posts: PostWithContent[] = [];
+    const posts: MarkdownPost[] = [];
 
     for (const file of await fs.readdir(dir)) {
         if (!file.endsWith('.md')) {
             continue;
         }
-        const content = await fs.readFile(`${dir}/${file}`, 'utf-8');
 
-        const slug = file.substring(0, file.length - 3);
-        const metadata = extractMetadata(config, content);
-        if (metadata !== undefined) {
-            posts.push({ slug, content, ...metadata });
+        const ast = await loadParseEnrichMarkdown(`${dir}/${file}`);
+
+        if (ast !== null) {
+            posts.push(ast);
         }
     }
 
     posts.sort((a, b) => {
-        if (a.date < b.date) {
+        if (a.data.publishedDate < b.data.publishedDate) {
             return 1;
         }
-        if (a.date > b.date) {
+        if (a.data.publishedDate > b.data.publishedDate) {
             return -1;
         }
         return 0;
     });
 
     return posts;
-}, {
-    name: 'blog',
-    getKey: (config) => config.locale,
-    maxAge: Infinity,
-});
+};
+// }, {
+//     name: 'blog',
+//     getKey: (config) => config.locale,
+//     maxAge: Infinity,
+// });
 
 export const getPostReactions = async (
     db: Database,

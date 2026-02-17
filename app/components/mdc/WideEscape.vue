@@ -1,5 +1,5 @@
 <template>
     <div class="wide-escape">
-        <slot />
+        <slot></slot>
     </div>
 </template>

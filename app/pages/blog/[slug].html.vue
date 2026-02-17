@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { parseMarkdown } from '@nuxtjs/mdc/runtime';
-
 import { useNuxtApp, useRoute } from '#app';
+import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import useConfig from '~/composables/useConfig.ts';
 
 definePageMeta({
@@ -15,12 +14,7 @@ const route = useRoute();
 const slug = (route.params.slug) as string;
 
 const { data: ast } = useAsyncData(`blog/${slug}`, async () => {
-    try {
-        const markdown = (await import(`~~/locale/${config.locale}/blog/${slug}.md?raw`)).default;
-        return await parseMarkdown(markdown);
-    } catch (e) {
-        console.error(e);
-    }
+    return loadParseEnrichMarkdown(`~~/locale/${config.locale}/blog/${slug}.md`);
 });
 
 // i suppose this file is just a development helper? adding <title> just for navigating open tabs

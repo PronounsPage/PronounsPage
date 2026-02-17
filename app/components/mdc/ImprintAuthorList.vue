@@ -7,5 +7,5 @@ defineProps<{
 </script>
 
 <template>
-    <span v-for="(author, i) in authors" :key="i"><ImprintAuthor :author/><span v-if="i !== authors.length - 1">, </span></span>
+    <span v-for="(author, i) in authors" :key="i"><ImprintAuthor :author /><span v-if="i !== authors.length - 1">, </span></span>
 </template>

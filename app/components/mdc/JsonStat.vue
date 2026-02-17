@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { fetchJson } from '~~/src/fetchJson.ts';
 import { blogCensusGroupInjectionKey } from '#shared/injectionKeys.ts';
+import { fetchJson } from '~~/src/fetchJson.ts';
 
 const props = defineProps<{
     filename: string;
@@ -25,7 +25,7 @@ try {
     value.value = await fetchJson(
         config.locale,
         filename.value,
-        props.item.replaceAll('"""', "'"),  // ugly escaping
+        props.item.replaceAll('"""', '\''), // ugly escaping
     );
 } catch (error) {
     if (!props.optional) {
@@ -35,5 +35,7 @@ try {
 </script>
 
 <template>
-    <template v-if="value">{{ before }}{{ value }}{{ after }}</template>
+    <template v-if="value">
+        {{ before }}{{ value }}{{ after }}
+    </template>
 </template>

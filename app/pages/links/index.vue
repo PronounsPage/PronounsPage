@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -19,7 +20,7 @@ const { data: posts } = useAsyncData('blog-posts', async () => {
     if (!blogShown) {
         return [];
     }
-    return await $fetch('/api/blog', { query: { locale: config.locale } });
+    return await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } });
 }, {
     lazy: true,
 });

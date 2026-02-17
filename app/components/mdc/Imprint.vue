@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {DateTime} from "luxon";
+import { DateTime } from 'luxon';
 
 export type Author = string | Record<string, string>;
 
@@ -17,7 +17,6 @@ const props = defineProps<{
 // 'ru': 'Перевод:',
 // 'pl': 'Tłumaczenie:',
 // 'en': 'Translated by',
-
 </script>
 
 <template>

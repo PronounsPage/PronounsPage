@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Author } from './Imprint.vue';
-import { flattenYamlDict } from "#shared/mdc.ts";
+
+import { flattenYamlDict } from '#shared/mdc.ts';
 
 defineProps<{
     author: Author;

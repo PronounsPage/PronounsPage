@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { refDebounced, useLocalStorage } from '@vueuse/core';
-import marked from 'marked';
 
-import { extractMetadata } from '#shared/blog/metadata.ts';
-import type { Post } from '#shared/blog/metadata.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
-import parseMarkdown from '#shared/parseMarkdown.ts';
 import type { MarkdownInfo } from '#shared/parseMarkdown.ts';
+import type { MarkdownPost } from '#shared/types/blog.ts';
 
 const content = useLocalStorage(
     'admin/blog/editor',
@@ -15,17 +12,18 @@ const content = useLocalStorage(
 );
 const debouncedContent = refDebounced<string>(content, 500, { maxWait: 5_000 });
 
-const post = ref<Post | undefined>();
+const post = ref<MarkdownPost | undefined>();
 const parsed = ref<MarkdownInfo | undefined>();
 
-const { $translator: translator } = useNuxtApp();
-const config = useConfig();
+// const { $translator: translator } = useNuxtApp();
+// const config = useConfig();
 
 watch(debouncedContent, async () => {
-    const metadata = extractMetadata(config, debouncedContent.value);
-    post.value = metadata ? { slug: 'slug', ...metadata } : undefined;
-    const markdown = marked(debouncedContent.value);
-    parsed.value = await parseMarkdown(markdown, translator);
+    // TODO MDC
+    // const metadata = extractMetadata(config, debouncedContent.value);
+    // post.value = metadata ? { slug: 'slug', ...metadata } : undefined;
+    // const markdown = marked(debouncedContent.value);
+    // parsed.value = await parseMarkdown(markdown, translator);
 });
 
 const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['blog'] });
@@ -51,7 +49,7 @@ const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['b
             <textarea v-model="content" class="form-control" rows="10"></textarea>
             <template v-if="post">
                 <hr>
-                <BlogEntry class="col-12 col-sm-6 col-md-4" :post details />
+                <BlogEntry class="col-12 col-sm-6 col-md-4" :post="post.data" details />
             </template>
             <hr>
             <div class="blog-post">

@@ -765,17 +765,17 @@ const kinds: SearchKind[] = [
             for (const post of (await getPosts(config))) {
                 /* // exclude title, date and author from searchable content
                 const trimmed = post.content.replace(/^(.+\n+){2}/, ''); */
-                const content = await fetchPost(post.slug);
+                const content = await fetchPost(post.data.slug);
                 const text = JSDOM.fragment(content ?? '').textContent;
                 if (text !== null && config.links.enabled && config.links.blog) {
                     documents.push({
                         id: documents.length,
                         kind: this.kind,
-                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.slug}`,
-                        title: post.title,
-                        date: post.date,
-                        authors: post.authors,
-                        image: post.hero,
+                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.data.slug}`,
+                        title: post.data.title,
+                        date: post.data.publishedDate,
+                        authors: post.data.authors,
+                        image: post.data.heroImg,
                         content: text,
                     });
                 }

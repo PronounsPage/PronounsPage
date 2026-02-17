@@ -1,15 +1,14 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
-    variant?: 'success' | 'warning' | 'danger' | 'info',
+    variant?: 'success' | 'warning' | 'danger' | 'info';
 }>(), {
     variant: 'warning',
 });
-
 </script>
 
 <template>
     <div :class="`alert alert-${variant}`">
-        <slot />
+        <slot></slot>
     </div>
 </template>
 
