@@ -5,6 +5,7 @@ import { getLocale, loadConfig } from '~~/server/data.ts';
 import { linkOtherVersions } from '~~/server/sources.ts';
 
 export default defineEventHandler(async (event) => {
+    // TODO: tag as public
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'sources');
 

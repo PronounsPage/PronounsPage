@@ -573,6 +573,7 @@ const fetchProfilesRoute = async (
 };
 
 router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
+    // TODO: tag as public
     const locale = getLocale(getH3Event(req));
 
     const user = await req.db.get<UserRow>(SQL`
@@ -598,6 +599,7 @@ router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
+    // TODO: tag as public
     const locale = getLocale(getH3Event(req));
 
     const user = await req.db.get(SQL`

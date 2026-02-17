@@ -66,7 +66,6 @@ router.use(async function (req, res, next) {
             await req.db.close();
             await req.auditDb.close();
         });
-        res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');
         // necessary for grant and not added by h3-express
         res.locals ??= {};

@@ -24,6 +24,7 @@ dedup-*
 /merge.suml
 
 junit.xml
+/public/banners
 
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
@@ -130,3 +131,5 @@ sw.*
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+.claude

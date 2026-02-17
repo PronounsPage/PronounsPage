@@ -1,4 +1,4 @@
-export class LocaleDescription<Code extends LocaleCode = LocaleCode> {
+export class LocaleDescription {
     constructor(
         public readonly code: Code,
         public readonly walsCode: string | null,
@@ -42,6 +42,7 @@ const locales = [
     new LocaleDescription('et', 'est', 'Eesti keel', 'Estoanian', 'https://et.pronouns.page', true, 'õ', 'finnish'),
     new LocaleDescription('fo', 'far', 'Føroyskt', 'Faroese', 'https://fornovn.fo', true, 'ð', 'germanic'),
     new LocaleDescription('fr', 'fre', 'Français', 'French', 'https://pronoms.fr', true, 'ç', 'romance'),
+    new LocaleDescription('ga', 'gle', 'Gaeilge', 'Irish', 'https://ga.pronouns.page', false, 'á', 'celtic'),
     new LocaleDescription('gl', 'glc', 'Galego', 'Galician', 'https://gl.pronouns.page', false, 'ñ', 'romance'),
     new LocaleDescription('he', 'heb', 'עברית', 'Hebrew', 'https://he.pronouns.page', false, 'ע', 'semitic'),
     new LocaleDescription('hu', 'hun', 'Magyar', 'Hungarian', 'https://hu.pronouns.page', false, 'ő', 'uralic'),
@@ -76,6 +77,7 @@ export type LocaleCode =
     | 'et'
     | 'fo'
     | 'fr'
+    | 'ga'
     | 'gl'
     | 'he'
     | 'hu'

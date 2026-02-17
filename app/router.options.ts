@@ -15,18 +15,25 @@ const routerOptions: RouterOptions = {
         return (routes || []).flatMap((route) => {
             if (route.meta?.translatedPaths) {
                 const translatedPaths = route.meta.translatedPaths(config);
+
                 if (translatedPaths.length === 0) {
                     return [];
                 }
+
                 if (Array.isArray(translatedPaths)) {
-                    return [{ ...route, path: translatedPaths[0], alias: translatedPaths.slice(1) }];
+                    return [{
+                        ...route,
+                        path: decodeURI(translatedPaths[0]),
+                        alias: translatedPaths.slice(1).map((r) => decodeURI(r)),
+                    }];
                 }
+
                 return Object.entries(translatedPaths).map(([name, translatedRoute]) => {
                     return {
                         ...route,
                         name,
-                        path: translatedRoute.paths[0],
-                        alias: translatedRoute.paths.slice(1),
+                        path: decodeURI(translatedRoute.paths[0]),
+                        alias: translatedRoute.paths.slice(1).map((r) => decodeURI(r)),
                         meta: translatedRoute.meta,
                     };
                 });

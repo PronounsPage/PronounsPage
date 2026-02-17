@@ -129,6 +129,7 @@ interface ProfileRaw {
 const router = Router();
 
 router.get('/calendar/today', handleErrorAsync(async (req, res) => {
+    // TODO: tag as public
     const locale = getLocale(getH3Event(req));
     const config = await loadConfig(locale);
     return res.json(await eventsSummary(
@@ -139,6 +140,7 @@ router.get('/calendar/today', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
+    // TODO: tag as public
     const locale = getLocale(getH3Event(req));
     const config = await loadConfig(locale);
     return res.json(await eventsSummary(
