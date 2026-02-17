@@ -1,0 +1,38 @@
+{
+    "compilerOptions": {
+        // Mappers
+        "paths": {
+            "~~/*": [
+                "../*"
+            ],
+            "#shared/*": [
+                "../shared/*"
+            ],
+            "#build/*": [
+                "../build/*"
+            ],
+            "lib/*": [
+                "./lib/*.ts"
+            ],
+            "src/*": [
+                "./src/*.ts"
+            ]
+        },
+        "allowImportingTsExtensions": true,
+        "noUncheckedIndexedAccess": false,
+        "lib": [
+            "ESNext"
+        ],
+        "types": [
+            "bun-types",
+            "bun"
+        ],
+        "target": "ESNext",
+        "module": "Preserve",
+        "moduleDetection": "force",
+        "allowJs": true,
+        "moduleResolution": "bundler",
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+    }
+}

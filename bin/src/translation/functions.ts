@@ -1,13 +1,14 @@
 import fs from 'node:fs/promises';
 
+import { DictEntry, DictNode, parse } from './sumlAst.ts';
+import type { Node } from './sumlAst.ts';
+
 import { deepListKeys } from '#shared/helpers.ts';
-import { DictEntry, DictNode, parse } from '~~/helpers/translations/sumlAst.ts';
-import type { Node } from '~~/helpers/translations/sumlAst.ts';
+import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
 import { rootDir } from '~~/server/paths.ts';
-import { listMissingTranslations } from '~~/shared/translations/missingTranslations.ts';
 
 export const loadDocument = async (name: string) => {
     return parse(await fs.readFile(`${rootDir}/${name}`, 'utf-8'));

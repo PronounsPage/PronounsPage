@@ -4,15 +4,16 @@ import {
     saveDocument,
     traverseOrCreateDict,
     remove,
-} from '~~/helpers/translations/functions.ts';
+} from './functions.ts';
 import {
     DictEntry,
     DictNode, FoldedStringNode, InlineListNode,
     ListNode,
     SingleLineScalarNode,
     VerbatimStringNode,
-} from '~~/helpers/translations/sumlAst.ts';
-import type { Node } from '~~/helpers/translations/sumlAst.ts';
+} from './sumlAst.ts';
+import type { Node } from './sumlAst.ts';
+
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 type Migration = (translationsDocument: Node) => Promise<string | undefined>;
