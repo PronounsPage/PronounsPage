@@ -16,6 +16,9 @@
             ],
             "src/*": [
                 "./src/*.ts"
+            ],
+            "cmd/*": [
+                "./commands/*/main.ts"
             ]
         },
         "allowImportingTsExtensions": true,
