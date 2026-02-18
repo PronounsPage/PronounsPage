@@ -1621,7 +1621,7 @@ links:
                     zachodnią kategorię będącą pochodną splotu społecznych i politycznych uwarunkowań takich jak kolonializm
                     czy rozwój dwudziestowiecznej seksuologii i endokrynologii. A zatem żeby móc opisać jak transpłciowość
                     funkcjonuje w polskich dyskursach medycznych i aktywistycznych, trzeba najpierw zidentyfikować główne nici tego splotu.
-            tags: ['badania dyskursu', 'język mediów', 'transpłciowość']
+            tags: ['badania dyskursu', 'język mediów', 'transpłciowość', 'tranzycja']
         -
             year: 2017
             reference: >
@@ -2156,7 +2156,7 @@ links:
                     materiałów i publikacji anglojęzycznych (głównie amerykańskich) poświęconych diagnozie
                     i terapii osób transpłciowych oraz dzięki adaptacji metod stosowanych w logopedii artystycznej,
                     a także w przypadkach dysfonii.
-            tags: ['głos', 'transpłciowość']
+            tags: ['głos', 'transpłciowość', 'tranzycja']
         -
             year: 2024
             reference: >
@@ -2179,7 +2179,7 @@ links:
                     materiałów – oryginalnych tekstów oraz fragmentów filmów z kobiecymi postaciami. Feminizacja
                     głosu u osoby niepełnoletniej może dać poczucie dokonującego się postępu, gdy inne, inwazyjne
                     procedury nie są jeszcze dostępne.
-            tags: ['głos', 'transpłciowość']
+            tags: ['głos', 'transpłciowość', 'tranzycja']
         -
             year: 2023
             reference: >
@@ -2197,7 +2197,7 @@ links:
                     pacjentek. Polska wersja TWVQ została zaakceptowana przez współautorkę oryginału i jest
                     za darmo dostępna w internecie. Logopedzi i logopedki w Polsce otrzymali specjalistyczne
                     narzędzie pomocne w terapii transpłciowych pacjentek.
-            tags: ['głos', 'transpłciowość']
+            tags: ['głos', 'transpłciowość', 'tranzycja']
         -
             year: 2024
             reference: >
@@ -2293,6 +2293,94 @@ links:
                     były stosowanej jeszcze przed pojawieniem się w społecznej świadomości możliwości istnienia
                     podmiotu niebinarnego w dzisiejszym rozumieniu tego pojęcia.
             tags: ['badania dyskursu', 'język literatury', 'niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+        -
+            year: 2024
+            reference: >
+                Chojnicka, Joanna. 2024 {#link to=|https://interalia.queerstudies.pl/issues/19_2024/19-2024-chojnicka.pdf|}Globalny język LGBTQ+ w polskich narracjach o tranzycji.{/link} {#italics}InterAlia. Pismo poświęcone studiom queer.{/italics} 19: 50-71. DOI: 10.51897/interalia/KWIH1077
+            abstract:
+                - >
+                    Przedmiotem artykułu jest język narracji o tranzycji w polskich mediach społecznościowych,
+                    rozumiany jako efekt negocjacji między globalnym językiem LGBTQ+ a lokalnymi kulturowo
+                    dyskursami o płci i seksualności. Tekst składa się z dwóch głównych części. Pierwsza część
+                    oferuje krótki przegląd istniejącej literatury przybliżającej historię polskiego dyskursu
+                    o tranzycji od lat sześćdziesiątych i siedemdziesiątych dwudziestego wieku, aż do momentu
+                    pojawienia się mediów społecznościowych. Emblematyczna w tej historii jest zmiana dominującej
+                    terminologii – odejście od form {#italics}transseksualizm/transseksualność{/italics}
+                    i rozpowszechnienie się formy transpłciowość – i towarzyszące jej przeobrażenia w postrzeganiu
+                    tego zjawiska: od jednostki chorobowej po kategorię polityczną i tożsamościową. Druga część
+                    artykułu, oparta na badaniach własnych, skupia się na procesie kształtowania się dyskursów
+                    o transpłciowości i tranzycji w polskich mediach społecznościowych. Proces ten został
+                    podzielony na dwa główne etapy. Etap pierwszy, który można nazwać „Transnet 1.0”, to czas
+                    anonimowych, wykorzystujących głównie medium języka pisanego blogów, a etap
+                    drugi – „Transnet 2.0” – to czas multimedialnych (audiowizualnych) produkcji publikowanych
+                    na takich platformach, jak Facebook, YouTube czy TikTok. Empiryczną część artykułu zamyka
+                    propozycja opisu praktyk wielojęzycznych stosowanych na polskich kanałach YouTube zajmujących
+                    się tematyką transpłciowości, aby pokazać, jak polska społeczność trans buduje język narracji
+                    o tranzycji, czerpiąc z „globalnego socjolektu LGBTQ+” (Bassi, 2017) w strategiczny, świadomy,
+                    i kreatywny sposób. Sugeruję interpretować badane przeze mnie praktyki wielojęzyczne jako
+                    ilustrację umiejętności nawigowania między dyskursem medycznym a tożsamościowym, między
+                    globalnymi trendami i lokalnymi tradycjami, oraz między zwięzłością angielszczyzny
+                    a produktywnością polskiej gramatyki.
+            tags: ['badania dyskursu', 'język mediów', 'przekład', 'transpłciowość', 'tranzycja']
+        -
+            year: 2023
+            reference: >
+                Chojnicka, Joanna. 2024 {#link to=|https://academic.oup.com/ccc/article/17/3/177/7745435|}Trans (on) YouTube: Localizing transnational narratives on two Polish trans YouTube channels{/link} {#italics}Communication, Culture and Critique.{/italics} 17.3: 177-184. DOI: 10.1093/ccc/tcae026
+            abstract:
+                - >
+                    This article explores genres and narratives of gender transition on two Polish YouTube
+                    channels (forming one collective) to illustrate negotiations between transnational and
+                    local understandings, performances, and interpretations of (trans)gender identity.
+                    “Trans YouTube” is a valuable performative and discursive space, allowing (especially young)
+                    trans creators to maintain, present, and communicate the desired sense of self. The article
+                    explores multilingual and multimodal practices on Polish trans YouTube and discusses their
+                    role in localizing the transnational LGBTQ+ discourse within the local socio-cultural context.
+                    Applying the perspective of translation studies and exploring the role of translation (and
+                    non-translation) in localizing the transnational concepts of gender and sexuality makes it
+                    possible to trace the process of trans-creating the new language of the Polish trans community,
+                    a language that emphasizes trans social media users’ agency and is capable of expressing their
+                    individualized and localized gender transition experiences.
+            tags: ['badania dyskursu', 'język mediów', 'przekład', 'transpłciowość', 'tranzycja']
+        -
+            year: 2023
+            reference: >
+                Chojnicka, Joanna. 2023 {#link to=|https://journals.polon.uw.edu.pl/index.php/zl/article/view/1119|}Transition in Poland, Poland in Transition: tracing the history of gender transition discourses in Polish social media.{/link} {#italics}Zeszyty Łużyckie.{/italics} 59.1: 79-103. DOI: 10.32798/zl.1119
+            abstract:
+                - >
+                    The present article explores the history of Polish online gender transition discourses,
+                    conceptualized in terms of two main stages – “Transnet 1.0” of anonymous, text-based blogs
+                    documenting individual experiences and “Transnet 2.0” of YouTube videos, podcasts and tik-toks
+                    created by openly trans activists. It offers an analysis of various kinds of multilingual
+                    practices in these narratives and attempts to track the way they have been changing to reveal
+                    threads of local and global, conservative and liberal, medical and activist discourses. This
+                    is done against the background of Poland’s own transition from a (nominally) socialist state
+                    to a modern democracy, which has not followed a simple, straight-forward path to progress
+                    allegedly exemplified by the “West”. The history of attitudes towards the transgender community
+                    throughout Poland’s democratic transition and its traces in contemporary online discourses
+                    paint a more complex picture.
+            tags: ['badania dyskursu', 'język mediów', 'transpłciowość', 'tranzycja']
+        -
+            year: 2022
+            reference: >
+                Chojnicka, Joanna. 2022 {#link to=|https://www.peterlang.com/document/1057639|}Transition Narratives on Polish Trans Blogs: A Discursive Colonization Approach. .{/link} [w:] Katharina Wiedlack, Saltanat Shoshanova i Masha Godovannaya (red.) {#italics}Queer-Feminist Solidarity and the East/West Divide.{/italics} Oxford: Peter Lang. 201-227.
+            abstract:
+                - >
+                    This chapter examines transition narratives on Polish trans blogs, offering
+                    a critical perspective on the colonizing character of Western – especially
+                    U.S. American – medical discourses. The argument here has been inspired
+                    by, and partially supports, Rodrigo Borba’s analysis of discursive colonization
+                    of the transition in Brazilian gender clinics. Borba (2017) considers
+                    the global circulation of the American Diagnostic and Statistical Manual of
+                    Mental Disorders (DSM) and the way it guides doctors’ clinical gaze – the
+                    act of selective perception that focuses only on biomedical components of
+                    a person’s narrative and/or imposes certain interpretations on it (Foucault
+                    1973) – in Brazilian gender identity clinics. This chapter extends Borba’s
+                    research by examining the influence of the U.S. American DSM in Poland,
+                    a country in Central and Eastern Europe (further CEE) rarely considered
+                    in mainstream postcolonial and trans studies. It suggests that Polish transi
+                    tion discourses could be – at least partially – the result of a similar discursive
+                    colonization process.
+            tags: ['badania dyskursu', 'język mediów', 'transpłciowość', 'tranzycja']
 
     mediaGuests:
         -
