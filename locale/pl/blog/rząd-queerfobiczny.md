@@ -28,7 +28,7 @@ Ministra ds. równości spokojnie oświadczała, że równość musi poczekać n
 
 22 stycznia 2025 roku wybuchł kolejny skandal, tym razem ogólnopolski – [portal Strefa Edukacji ujawnił, że ministra kłamała w sprawie swojego wykształcenia](https://strefaedukacji.pl/minister-katarzyna-kotula-sklamala-w-sprawie-magistra/ar/c5p2-27195041). W swoich biogramach podawała informację, z której wynikało, że w 2016 roku obroniła tytuł magistra na Wydziale Anglistyki Uniwersytetu im. Adama Mickiewicza w Poznaniu. Co więcej już w 2019 roku w rozmowie z „Gazetą Gryfińską” informowała, że pisze doktorat z neurojęzykoznawstwa.
 
-::tweet-quote
+::quote-tweet
 <div class="d-flex justify-content-center"><blockquote class="twitter-tweet"><p lang="pl" dir="ltr">Historia mojego wykształcenia przedstawia się następująco: studia pierwszego stopnia ukończyłam i pracę licencjacką obroniłam na Collegium Balticum w Szczecinie, na kierunku filologia angielska. Studia drugiego stopnia podjęłam na Wydziale Anglistyki UAM w Poznaniu.<br><br>Studiowałam…</p>&mdash; Katarzyna Kotula (@KotulaKat) <a href="https://twitter.com/KotulaKat/status/1882116626897653894?ref_src=twsrc%5Etfw">January 22, 2025</a></blockquote> </div>
 ::
 

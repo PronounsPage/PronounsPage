@@ -12,7 +12,9 @@ Dziś na Facebooku wrzucił posta uchylającego kulisy zwolnień we wspomnianym 
 
 – Niedawno pisałem o tym, że OFF Radio Kraków (w którym prowadziłem audycję przez blisko trzy lata) przestaje nadawać w znanej dotąd formule, że wszyscy, którzy dotąd tworzyli to miejsce wylecieli z pracy. Wczoraj poznaliśmy szczegóły – kilkanaście osób z redakcji (mowa o doświadczonych dziennikarkach i dziennikarzach, artystkach i artystach, osobach twórczych) zastąpi sztuczna inteligencja. Od 22 października na antenie usłyszymy głosy trojga nowych prowadzących. 20-letniej Emilii „Emi” Nowa, studentki dziennikarstwa, ekspertki od popkultury; 22-letniego Jakuba „Kuby” Zielińskiego, specjalisty od technologii i muzyki oraz 23-letniego, zaangażowanego społecznie Alexa – poruszającego tematy związane z tożsamością i kulturą queer. Żadna z tych osób nie istnieje. Wszystkie zostały wygenerowane przez AI – pisze Mateusz Demski.
 
+::quote-facebook
 <div class="text-center my-3"><div class="fb-post" data-href="https://www.facebook.com/matdemski/posts/pfbid0DS1rRgH6PLUBkpmv8rTMGbNZvhtb5bzvs4yiuXAY84tz2ULMDhKG6Qnh7q1vXzkAl" data-width="500" data-show-text="true"><blockquote cite="https://www.facebook.com/matdemski/posts/8467844423296937" class="fb-xfbml-parse-ignore"><p>Kochani, zwracam się do Was z ważną dla mnie (i wierzę, że w pewnym sensie dla Was wszystkich) sprawą. Niedawno pisałem...</p>Posted by <a href="https://www.facebook.com/matdemski">Mateusz Demski</a> on&nbsp;<a href="https://www.facebook.com/matdemski/posts/8467844423296937">Tuesday, October 22, 2024</a></blockquote></div></div>
+::
 
 Zastąpienie realnych osób botami to pomysł Marcina Pulita powołanego na likwidatora Radia Kraków, który obecnie określa się jako redaktor naczelny stacji OFF Radio Kraków. Twierdzi, że to „eksperyment badawczo-medialny” oraz zapewnia, że żadna ze wspomnianych przez Mateusza Demskiego osób pracy nie straciła.
 

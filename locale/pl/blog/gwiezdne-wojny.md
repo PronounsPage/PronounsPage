@@ -37,7 +37,7 @@ postać opisywana jest w rodzaju męskim:
 Autor książki, dowiedziawszy się, że w tłumaczeniach jego książki (także na język francuski, hiszpański i inne)
 usunięto niebinarność Taki, potępił to na twitterze:
 
-::tweet-quote
+::quote-tweet
 <div class="d-flex justify-content-center"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">This is still happening in translations and it&#39;s such a disappointment (See the translation and tweet below in the thread). Taka Jamoreesa is nb. Their pronouns are they/them. That&#39;s it. Find a way, translators, editors, publishers. Any other gendering is incorrect, it&#39;s erasure. <a href="https://t.co/JEC7CG6D61">https://t.co/JEC7CG6D61</a></p>&mdash; Daniel José Older he/him (@djolder) <a href="https://twitter.com/djolder/status/1305540927008788483?ref_src=twsrc%5Etfw">September 14, 2020</a></blockquote></div>
 ::
 

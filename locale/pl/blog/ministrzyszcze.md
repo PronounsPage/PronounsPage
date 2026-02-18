@@ -16,11 +16,15 @@ Wojciech Orliński, długoletni dziennikarz „Gazety Wyborczej”, z którą os
 
 „Ministrzyszcze” to piękny przykład neutratywu. Pojawia się w nim ten sam sufiks, z którego korzystamy i dzisiaj, mówiąc [„aktywiszcze”](https://zaimki.pl/neutratywy#aktywiszcze) czy [„wiedźmiszcze”](https://zaimki.pl/neutratywy#wiedźmiszcze)!
 
+::quote-facebook
 <div class="text-center mb-3"><div class="fb-post" data-href="https://www.facebook.com/wojciech.orlinski.5/posts/pfbid0UAc9VTV2LCoc8nPCPR9eE23bbXegFAC2xvUkd7qmF55i5z4Pt6cWC7YMNsCnBxy1l" data-width="500" data-show-text="true"><blockquote cite="https://www.facebook.com/wojciech.orlinski.5/posts/7498158526968886" class="fb-xfbml-parse-ignore"><p>Jest już w sieci mój pierwszy felieton w najnowszej &quot;Polityce&quot;. Link w komciu, a w obrazku źródło cytatu wykorzystanego...</p>Posted by <a href="#">Wojciech Orlinski</a> on&nbsp;<a href="https://www.facebook.com/wojciech.orlinski.5/posts/7498158526968886">Tuesday, May 14, 2024</a></blockquote></div></div>
+::
 
 Neutratywy to zazwyczaj neologizmy (nie: nowomowa, jak często zarzucają nam osoby o konserwatywnych poglądach, które przeczytały „Rok 1984” bez zrozumienia lub też nie przeczytały go wcale), ale w tym konkretnym przypadku mamy do czynienia z archaizmem – i to jest fascynujące.
 
+::quote-facebook
 <div class="text-center mb-3"><div class="fb-post" data-href="https://www.facebook.com/neutratywy/posts/pfbid02vgB56MrjaMvnyvGdBQNoGKMnfNPvo6eW2NvUYztK43EN4i1AgaUp19qT71ZbpwJYl" data-width="500" data-show-text="true"><blockquote cite="https://www.facebook.com/neutratywy/posts/582654874020164" class="fb-xfbml-parse-ignore"><p>Gdy w sieci pojawiają się inkluzywne formy, zawsze przybywają! Kto? – zapytacie. Niezmiennie: osoby, które myślą, że wiedzą, o czym był „Rok 1984”. Pozdrawiamy Prawicowy Orwell :)</p>Posted by <a href="https://www.facebook.com/neutratywy">Słownik Neutratywów Języka Polskiego • zaimki.pl</a> on&nbsp;<a href="https://www.facebook.com/neutratywy/posts/582654874020164">Saturday, June 24, 2023</a></blockquote></div></div>
+::
 
 Użycie słowa „ministrzyszcze” w tekście z 1614 roku pokazuje coś, co tak naprawdę wiemy – że neutratywy są formą dla języka polskiego naturalną i zrozumiałą. Jeśli ktoś upiera się, że [nie rozumie](https://zaimki.pl/neologizmy) języka używanego przez osoby niebinarne, pokazuje, że polszczyzna jest mu po prostu obca, bo chyba trudno o lepszy przykład na uniwersalność jakiejś formy co spontaniczne tworzenie jej w ten sam sposób w XVI i w XXI wieku.
 

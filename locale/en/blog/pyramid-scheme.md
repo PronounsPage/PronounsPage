@@ -35,7 +35,7 @@ that being a “fag” is not what Real Men™ do, so that's an easy way to go a
 Pop culture promotes unreasonable beauty standards and many cis people spend huge amounts of money
 on gender affirming surgeries trying to reach them (they just don't call it that).
 
-::tweet-quote
+::quote-tweet
 <blockquote class="twitter-tweet tw-align-center"><p lang="en" dir="ltr">Elon Musk has had more gender affirming surgeries than most trans people. <br><br>I’m not trying to upset the fanboys, just simply exercising my freedom of speech. So glad that I can state my opinions without having to worry about triggered snowflakes. <a href="https://t.co/s9PFudjG6T">pic.twitter.com/s9PFudjG6T</a></p>&mdash; kaceytron (@kaceytron) <a href="https://twitter.com/kaceytron/status/1587454693709602816?ref_src=twsrc%5Etfw">November 1, 2022</a></blockquote>
 ::
 
@@ -46,7 +46,7 @@ You don't need a beard to be a man, you don't need a penis, nor a deep voice, no
 You don't need to love sports, or know how to shoot a gun, or whatever else people might expect from men.
 Just say who you are, and we'll believe you. We'll treat you and your identity with respect.
 
-::tweet-quote
+::quote-tweet
 <blockquote class="twitter-tweet tw-align-center"><p lang="zxx" dir="ltr"><a href="https://t.co/cFpQt3YgYY">pic.twitter.com/cFpQt3YgYY</a></p>&mdash; DJ Cthulhuween 🎃🐙🎧 (@RealDJCthulhu) <a href="https://twitter.com/RealDJCthulhu/status/1583439167555768321?ref_src=twsrc%5Etfw">October 21, 2022</a></blockquote>
 ::
 

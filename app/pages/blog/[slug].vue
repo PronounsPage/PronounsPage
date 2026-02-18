@@ -48,17 +48,6 @@ onMounted(async () => {
     if (!ast.value) {
         return;
     }
-    // if (content.value.includes('twitter-tweet')) {
-    //     await loadScript('twitter', 'https://platform.twitter.com/widgets.js');
-    // }
-    //
-    // if (content.value.includes('fb-post')) {
-    //     const divElement = document.createElement('div');
-    //     divElement.id = 'fb-root';
-    //     document.body.appendChild(divElement);
-    //
-    //     await loadScript('facebook', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0', 'xwbrn1J4');
-    // }
 
     // for (const wall of post.value?.querySelectorAll('.columnist-wall') ?? []) {
     //     const columnist = new Columnist(wall);

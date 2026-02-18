@@ -20,7 +20,9 @@ Osoba Wojciesza funkcjonowała naprzemiennie jako kobieta i mężczyzna. A to zo
 
 Dziś mamy już pojęcie genderfluid – a kiedyś? Po relacji możemy domniemywać, że osobie Wojcieszej przy narodzeniu przypisano płeć żeńską, ponieważ po oględzinach położnych nakazano jej noszenie kobiecego stroju. Czy zatem mamy do czynienia z dwupłciowością lub niebinarnością, czy był to transpłciowy mężczyzna zmuszony do życia w szafie? Jednocześnie kolejne śluby pokazywały, że osoba chętnie wchodziła w rolę żony. Czy była to kwestia homo- lub biseksualności? Czy realizacja kobiecej części tożsamości? Więcej pytań niż odpowiedzi. Nigdy nie dowiemy się, kim był, była lub było.
 
+::quote-facebook
 <div class="text-center mb-3"><div class="fb-post" data-href="https://www.facebook.com/AnnaSigridBrzezinska/posts/pfbid0PUKBxobRnAho4uBivMfctonuAjSJn1UYwXYsey5N9b5sz6K7P86mEKzRhCb61amrl" data-width="500" data-show-text="true"><blockquote cite="https://www.facebook.com/AnnaSigridBrzezinska/posts/913945500735840" class="fb-xfbml-parse-ignore"><p>W 1561 r. przed sąd w Kazimierzu rozpatrywał sprawę Wojciecha – lub Wojciechy, choć tu uznano go za mężczyznę, więc...</p>Posted by <a href="https://www.facebook.com/AnnaSigridBrzezinska">Anna Brzezińska</a> on&nbsp;<a href="https://www.facebook.com/AnnaSigridBrzezinska/posts/913945500735840">Tuesday, March 5, 2024</a></blockquote></div></div>
+::
 
 Nie wiemy, jaki los spotkał Eleanor. Eleanor nosiła kobiece stroje oraz używała kobiecego imienia. Jako pracownica seksualna żyła wśród innych kobiet, mogła liczyć na ich wsparcie. Zajmowała się haftem, popełniała typowo kobiece grzechy – pracę seksualną. Jest tylko jeden szczegół: urodziła się jako John Rykener. 
 
@@ -30,7 +32,9 @@ Nie wiemy, jaki los spotkał Eleanor. Eleanor nosiła kobiece stroje oraz używa
 
 Dziś możemy ze sporą dozą prawdopodobieństwa powiedzieć, że Eleanor była transpłciową kobietą. Czy binarną? Tego nie wiemy, bo wątpliwe, by znała pojęcie niebinarności. Niezwykłe jest natomiast, że jej kobiecą stronę uznał nawet sąd, stosując naprzemiennie formy męskie, żeńskie, nieokreślone lub pomijając je całkowicie. Eleanor zeznawała w londyńskim sądzie w 1394 roku. 
 
+::quote-facebook
 <div class="text-center mb-3"><div class="fb-post" data-href="https://www.facebook.com/AnnaSigridBrzezinska/posts/pfbid0qcjSkbpaiP9gS6e4AnT6oNvsey2JREzP7Mck3xJzSXeN7jxZDVEtrgDzGRpPHmEsl" data-width="500" data-show-text="true"><blockquote cite="https://www.facebook.com/AnnaSigridBrzezinska/posts/916482273815496" class="fb-xfbml-parse-ignore"><p>11 listopada 1394 w londyńskim sądzie zeznawali John Britby rodem z hrabstwa York oraz John Rykener, który nazywał...</p>Posted by <a href="https://www.facebook.com/AnnaSigridBrzezinska">Anna Brzezińska</a> on&nbsp;<a href="https://www.facebook.com/AnnaSigridBrzezinska/posts/916482273815496">Friday, March 8, 2024</a></blockquote></div></div>
+::
 
 Jest wreszcie Jan – i zagubienie jego ojca, ponieważ Jan przyszedł na świat jako osoba interpłciowa, mająca dwa zestawy genitaliów. 
 
@@ -46,7 +50,9 @@ Jest wreszcie Jan – i zagubienie jego ojca, ponieważ Jan przyszedł na świat
 >
 > Ale z Jasiem tak nie będzie, widać, że rośnie nam tęgi chłopak. I wypijmy za to”.
 
+::quote-facebook
 <div class="text-center mb-3"><div class="fb-post" data-href="https://www.facebook.com/AnnaSigridBrzezinska/posts/pfbid0dXPJP4uvixXN77cttEvKNR8a4RdkyooNCGu7WDQq81SQZ1bkXbMwFWzjVT4Wce6jl" data-width="500" data-show-text="true"><blockquote cite="https://www.facebook.com/AnnaSigridBrzezinska/posts/972162168247506" class="fb-xfbml-parse-ignore"><p>Żyjesz więc sobie bogobojnie w średniowieczu. Zapewne na jakimś zadupiu, bo metropolii nie ma. W życiu nie słyszałeś o...</p>Posted by <a href="https://www.facebook.com/AnnaSigridBrzezinska">Anna Brzezińska</a> on&nbsp;<a href="https://www.facebook.com/AnnaSigridBrzezinska/posts/972162168247506">Tuesday, May 28, 2024</a></blockquote></div></div>
+::
 
 Interpłciowość oczywiście nie jest oczywiście niebinarnością, natomiast niezwykłe są zapisy z „Summa decretorum” – pokazujące, że ma znaczenie, czy dana osoba żyje jak mężczyzna czy jak kobieta. O ileż to bardziej postępowe niż okaleczanie interpłciowych dzieci po narodzeniu, by na siłę wpasować je w określoną płeć, z którym spotykamy się dziś! (Prawami osób interpłciowych zajmuje się [Fundacja Interakcja](https://www.interakcja.org.pl/o-nas/).)
 
