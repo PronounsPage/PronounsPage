@@ -1,11 +1,19 @@
 <script setup lang="ts">
 defineProps<{
     filename: string,
-    headColumns: string[],
+    headColumns: Record<string, string[]>,
     columns: string[],
-    rows: Record<string, { accent: string }>,
+    rows: Record<string, {
+        accent: string,
+        aliases?: string[],
+        columns: Record<string, string | Record<string, string | null>>,
+    }>,
     footColumns: string[],
-    footRows: Record<string, { label: string, accent: string, emphasise?: boolean }>,
+    footRows: Record<string, {
+        label: string,
+        accent: string,
+        emphasise?: boolean,
+    }>,
 }>();
 </script>
 
@@ -28,69 +36,23 @@ defineProps<{
                 </tr>
                 </thead>
                 <tbody>
-                <!-- TODO -->
-                <tr class="accent-success">
+                <tr v-for="({accent, aliases, columns: rowOverrides}, rowKey) in rows" :key="rowKey" :class="`accent-${accent}`">
                     <th>
-                        już przeszł_m proces
-                        <br><small class="text-muted">/ przechodzę, we wszystkich obszarach życia</small>
-                        <br><small class="text-muted">/ przeszł_m już wszystkie zabiegi, które chcę przejść</small>
+                        {{ rowKey }}
+                        <template v-for="alias in aliases || []" :key="alias">
+                            <br><small class="text-muted">/ {{ alias }}</small>
+                        </template>
                     </th>
-                    <td><JsonStat :filename item="transitionSocial.przechodzę, we wszystkich obszarach życia" optional after="%" /></td>
-                    <td><JsonStat :filename item="transitionName.już przeszł_m proces" optional after="%" /></td>
-                    <td>
-                        <JsonStat :filename item="transitionMarker.już przeszł_m proces zmiany na drugi znacznik binarny" optional after="%" />
-                        <br><small class="text-muted">na znacznik binarny</small><br>
-                        <JsonStat :filename item="transitionMarker.już przeszł_m proces zmiany na opcję neutraną" optional after="%" />
-                        <br><small class="text-muted">na opcję neutralną</small>
-                    </td>
-                    <td><JsonStat :filename item="transitionPhysical.już przeszł_m proces" optional after="%" /></td>
-                    <td><JsonStat :filename item="transitionHormonal.już przeszł_m proces" optional after="%" /></td>
-                    <td><JsonStat :filename item="transitionSurgical.przeszł_m już wszystkie zabiegi, które chcę przejść" optional after="%" /></td>
-                </tr>
-                <tr class="accent-success">
-                    <th>
-                        jestem w trakcie
-                        <br><small class="text-muted">/ w części miejsc tak, w części nie</small>
-                        <br><small class="text-muted">/ przeszł_m część z zabiegów, które chcę przejść</small>
-                    </th>
-                    <td><JsonStat :filename item="transitionSocial.w części miejsc tak, w części nie" optional after="%" /></td>
-                    <td><JsonStat :filename item="transitionName.jestem w trakcie" optional after="%" /></td>
-                    <td>
-                        <JsonStat :filename item="transitionMarker.jestem w trakcie procesu zmiany na drugi znacznik binarny" optional after="%" />
-                        <br><small class="text-muted">na znacznik binarny</small><br>
-                        <JsonStat :filename item="transitionMarker.jestem w trakcie procesu zmiany na opcję neutraną" optional after="%" />
-                        <br><small class="text-muted">na opcję neutralną</small>
-                    </td>
-                    <td><JsonStat :filename item="transitionPhysical.tak" optional after="%" /></td>
-                    <td>
-                        <JsonStat :filename item="transitionHormonal.przyjmuję hormony" optional after="%" />
-                        <br><JsonStat :filename item="transitionHormonal.stosuję microdosing" optional after="%" />
-                        <br><small class="text-muted">microdosing</small>
-                    </td>
-                    <td><JsonStat :filename item="transitionSurgical.przeszł_m część z zabiegów, które chcę przejść" optional after="%" /></td>
-                </tr>
-                <tr class="accent-success">
-                    <th>zamierzam zacząć / przejść w przyszłości</th>
-                    <td><JsonStat :filename item="transitionSocial.zamierzam zacząć w przyszłości" optional after="%" /></td>
-                    <td><JsonStat :filename item="transitionName.zamierzam przejść w przyszłości" optional after="%" /></td>
-                    <td>
-                        <JsonStat :filename item="transitionMarker.zamierzam przejść w przyszłości, na znacznik binarny" optional after="%" />
-                        <br><small class="text-muted">na znacznik binarny</small><br>
-                        <JsonStat :filename item="transitionMarker.zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie dostępna opcja neutralna" optional after="%" />
-                        <br><small class="text-muted">jeśli będzie opcja neutralna</small><br>
-                        <JsonStat :filename item="transitionMarker.zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie możliwe usunięcie znacznika" optional after="%" />
-                        <br><small class="text-muted">jeśli bez znacznika</small>
-                    </td>
-                    <td><JsonStat :filename item="transitionPhysical.zamierzam zacząć w przyszłości" optional after="%" /></td>
-                    <td><JsonStat :filename item="transitionHormonal.zamierzam zacząć w przyszłości" optional after="%" /></td>
-                    <td><JsonStat :filename item="transitionSurgical.zamierzam przejść w przyszłości" optional after="%" /></td>
-                </tr>
-                <!-- /TODO -->
-
-                <tr v-for="({accent}, rowKey) in rows" :key="rowKey" :class="`accent-${accent}`">
-                    <th>{{ rowKey }}</th>
                     <td v-for="column in columns" :key="column">
-                        <JsonStat :filename :item="`${column}.${rowKey}`" optional after="%" />
+                        <template v-if="typeof(rowOverrides?.[column]) === 'object'">
+                            <template v-for="(label, answerKey) in rowOverrides![column]" :key="answerKey">
+                                <JsonStat :filename :item="`${column}.${answerKey}`" optional after="%" />
+                                <br><small class="text-muted">{{ label }}</small><br>
+                            </template>
+                        </template>
+                        <template v-else>
+                            <JsonStat :filename :item="`${column}.${rowOverrides?.[column] || rowKey}`" optional after="%" />
+                        </template>
                     </td>
                 </tr>
                 </tbody>
