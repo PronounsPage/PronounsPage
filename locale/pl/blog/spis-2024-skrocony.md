@@ -375,113 +375,113 @@ oraz pozytywną („jestem w trakcie”, „już przeszł_m proces”, „zamier
             <tbody>
                 <tr class="accent-success">
                     <th>już przeszł_m proces</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.już przeszł_m proces' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.już przeszł_m proces' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.już przeszł_m proces' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.już przeszł_m proces' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.już przeszł_m proces' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.już przeszł_m proces' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.już przeszł_m proces' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.już przeszł_m proces' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.już przeszł_m proces' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.już przeszł_m proces' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.już przeszł_m proces' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.już przeszł_m proces' optional after='%'}</td>
                 </tr>
                 <tr class="accent-success">
                     <th>jestem w trakcie</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.jestem w trakcie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.jestem w trakcie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.jestem w trakcie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.jestem w trakcie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.jestem w trakcie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.jestem w trakcie' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.jestem w trakcie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.jestem w trakcie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.jestem w trakcie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.jestem w trakcie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.jestem w trakcie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.jestem w trakcie' optional after='%'}</td>
                 </tr>
                 <tr class="accent-success">
                     <th>stosuję microdosing</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.stosuję microdosing' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.stosuję microdosing' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.stosuję microdosing' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.stosuję microdosing' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.stosuję microdosing' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.stosuję microdosing' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.stosuję microdosing' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.stosuję microdosing' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.stosuję microdosing' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.stosuję microdosing' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.stosuję microdosing' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.stosuję microdosing' optional after='%'}</td>
                 </tr>
                 <tr class="accent-success">
                     <th>w części miejsc tak, w części nie</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.w części miejsc tak, w części nie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.w części miejsc tak, w części nie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.w części miejsc tak, w części nie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.w części miejsc tak, w części nie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.w części miejsc tak, w części nie' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.w części miejsc tak, w części nie' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.w części miejsc tak, w części nie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.w części miejsc tak, w części nie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.w części miejsc tak, w części nie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.w części miejsc tak, w części nie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.w części miejsc tak, w części nie' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.w części miejsc tak, w części nie' optional after='%'}</td>
                 </tr>
                 <tr class="accent-success">
                     <th>zamierzam zacząć w przyszłości</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.zamierzam zacząć w przyszłości' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.zamierzam zacząć w przyszłości' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.zamierzam zacząć w przyszłości' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.zamierzam zacząć w przyszłości' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.zamierzam zacząć w przyszłości' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.zamierzam zacząć w przyszłości' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.zamierzam zacząć w przyszłości' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.zamierzam zacząć w przyszłości' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.zamierzam zacząć w przyszłości' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.zamierzam zacząć w przyszłości' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.zamierzam zacząć w przyszłości' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.zamierzam zacząć w przyszłości' optional after='%'}</td>
                 </tr>
                 <tr class="accent-warning">
                     <th>jeszcze nie wiem</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.jeszcze nie wiem' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.jeszcze nie wiem' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.jeszcze nie wiem' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.jeszcze nie wiem' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.jeszcze nie wiem' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.jeszcze nie wiem' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.jeszcze nie wiem' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.jeszcze nie wiem' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.jeszcze nie wiem' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.jeszcze nie wiem' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.jeszcze nie wiem' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.jeszcze nie wiem' optional after='%'}</td>
                 </tr>
                 <tr class="accent-warning">
                     <th>nie chcę odpowiadać</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.nie chcę odpowiadać' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.nie chcę odpowiadać' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.nie chcę odpowiadać' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.nie chcę odpowiadać' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.nie chcę odpowiadać' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.nie chcę odpowiadać' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.nie chcę odpowiadać' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.nie chcę odpowiadać' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.nie chcę odpowiadać' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.nie chcę odpowiadać' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.nie chcę odpowiadać' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.nie chcę odpowiadać' optional after='%'}</td>
                 </tr>
                 <tr class="accent-danger">
                     <th>nie zamierzam</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.nie zamierzam' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.nie zamierzam' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.nie zamierzam' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.nie zamierzam' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.nie zamierzam' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.nie zamierzam' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.nie zamierzam' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.nie zamierzam' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.nie zamierzam' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.nie zamierzam' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.nie zamierzam' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.nie zamierzam' optional after='%'}</td>
                 </tr>
                 <tr class="accent-danger">
                     <th>przechodzę/przeszł_m detranzycję</th>
-                    <td>:json-stat{:filename='current' item='transitionSocial.przechodzę/przeszł_m detranzycję' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionName.przechodzę/przeszł_m detranzycję' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarker.przechodzę/przeszł_m detranzycję' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysical.przechodzę/przeszł_m detranzycję' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonal.przechodzę/przeszł_m detranzycję' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgical.przechodzę/przeszł_m detranzycję' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocial.przechodzę/przeszł_m detranzycję' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionName.przechodzę/przeszł_m detranzycję' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarker.przechodzę/przeszł_m detranzycję' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysical.przechodzę/przeszł_m detranzycję' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonal.przechodzę/przeszł_m detranzycję' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgical.przechodzę/przeszł_m detranzycję' optional after='%'}</td>
                 </tr>
             </tbody>
             <tfoot>
                 <tr class="table-success">
                     <th>Ogólnie pozytywne</th>
-                    <td><strong>:json-stat{:filename='current' item='transitionSocialSentiment.positive' optional}%</strong></td>
-                    <td><strong>:json-stat{:filename='current' item='transitionNameSentiment.positive' optional}%</strong></td>
-                    <td><strong>:json-stat{:filename='current' item='transitionMarkerSentiment.positive' optional}%</strong></td>
-                    <td><strong>:json-stat{:filename='current' item='transitionPhysicalSentiment.positive' optional}%</strong></td>
-                    <td><strong>:json-stat{:filename='current' item='transitionHormonalSentiment.positive' optional}%</strong></td>
-                    <td><strong>:json-stat{:filename='current' item='transitionSurgicalSentiment.positive' optional}%</strong></td>
+                    <td><strong>:json-stat{:filename='current' item='transitionSocialSentiment.positive' optional after='%'}</strong></td>
+                    <td><strong>:json-stat{:filename='current' item='transitionNameSentiment.positive' optional after='%'}</strong></td>
+                    <td><strong>:json-stat{:filename='current' item='transitionMarkerSentiment.positive' optional after='%'}</strong></td>
+                    <td><strong>:json-stat{:filename='current' item='transitionPhysicalSentiment.positive' optional after='%'}</strong></td>
+                    <td><strong>:json-stat{:filename='current' item='transitionHormonalSentiment.positive' optional after='%'}</strong></td>
+                    <td><strong>:json-stat{:filename='current' item='transitionSurgicalSentiment.positive' optional after='%'}</strong></td>
                 </tr>
                 <tr class="table-warning">
                     <th>Ogólnie neutralne</th>
-                    <td>:json-stat{:filename='current' item='transitionSocialSentiment.neutral' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionNameSentiment.neutral' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarkerSentiment.neutral' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysicalSentiment.neutral' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonalSentiment.neutral' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgicalSentiment.neutral' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocialSentiment.neutral' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionNameSentiment.neutral' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarkerSentiment.neutral' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysicalSentiment.neutral' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonalSentiment.neutral' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgicalSentiment.neutral' optional after='%'}</td>
                 </tr>
                 <tr class="table-danger">
                     <th>Ogólnie negatywne</th>
-                    <td>:json-stat{:filename='current' item='transitionSocialSentiment.negative' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionNameSentiment.negative' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionMarkerSentiment.negative' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionPhysicalSentiment.negative' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionHormonalSentiment.negative' optional}%</td>
-                    <td>:json-stat{:filename='current' item='transitionSurgicalSentiment.negative' optional}%</td>
+                    <td>:json-stat{:filename='current' item='transitionSocialSentiment.negative' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionNameSentiment.negative' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionMarkerSentiment.negative' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionPhysicalSentiment.negative' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionHormonalSentiment.negative' optional after='%'}</td>
+                    <td>:json-stat{:filename='current' item='transitionSurgicalSentiment.negative' optional after='%'}</td>
                 </tr>
             </tfoot>
         </table>
