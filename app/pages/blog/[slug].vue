@@ -3,6 +3,7 @@ import { useNuxtApp, useRoute } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { loadParseEnrichMarkdown } from "../../../shared/mdc";
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -32,44 +33,37 @@ const route = useRoute();
 const slug = (route.params.slug ?? route.meta.slug) as string;
 
 const { data: ast } = useAsyncData(`blog/${slug}`, async () => {
-    const markdown = (await import(`~~/locale/${config.locale}/blog/${slug}.md?raw`)).default;
-    return await parseMarkdown(markdown);
+    return loadParseEnrichMarkdown(`~~/locale/${config.locale}/blog/${slug}.md`);
 });
 
-const title = computed(() => ast.value?.data.title ?? null);
-
-const banner = computed(() => null); // TODO
-const description = computed(() => ast.value?.data.description ?? null);
-
 useSimpleHead({
-    title,
-    description,
-    banner,
+    title: ast.value?.data.title,
+    description: ast.value?.data.subscription,
+    banner: ast.value?.data.heroImg?.src,
 }, translator);
 
 const post = useTemplateRef<HTMLDivElement>('post');
 
 onMounted(async () => {
-    // TODO
-    /* if (!content.value) {
+    if (!ast.value) {
         return;
     }
-    if (content.value.includes('twitter-tweet')) {
-        await loadScript('twitter', 'https://platform.twitter.com/widgets.js');
-    }
+    // if (content.value.includes('twitter-tweet')) {
+    //     await loadScript('twitter', 'https://platform.twitter.com/widgets.js');
+    // }
+    //
+    // if (content.value.includes('fb-post')) {
+    //     const divElement = document.createElement('div');
+    //     divElement.id = 'fb-root';
+    //     document.body.appendChild(divElement);
+    //
+    //     await loadScript('facebook', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0', 'xwbrn1J4');
+    // }
 
-    if (content.value.includes('fb-post')) {
-        const divElement = document.createElement('div');
-        divElement.id = 'fb-root';
-        document.body.appendChild(divElement);
-
-        await loadScript('facebook', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0', 'xwbrn1J4');
-    }
-
-    for (const wall of post.value?.querySelectorAll('.columnist-wall') ?? []) {
-        const columnist = new Columnist(wall);
-        columnist.start();
-    } */
+    // for (const wall of post.value?.querySelectorAll('.columnist-wall') ?? []) {
+    //     const columnist = new Columnist(wall);
+    //     columnist.start();
+    // }
 });
 </script>
 
@@ -94,7 +88,7 @@ onMounted(async () => {
                 <Separator icon="heart" />
                 <BlogReactionSection :slug="slug" />
                 <section>
-                    <Share :title="title ?? undefined" />
+                    <Share :title="ast?.data.title ?? undefined" />
                 </section>
                 <Support />
             </div>
