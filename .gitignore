@@ -35,6 +35,9 @@ dedup-*
 
 /public/banners
 
+/data-pipelines/data
+/data-pipelines/pipelines/__marimo__
+
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
 # Logs
