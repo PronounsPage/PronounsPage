@@ -3,7 +3,10 @@
 #     "altair==6.0.0",
 #     "icecream==2.1.10",
 #     "marimo",
+#     "pandas==3.0.1",
+#     "plotly[express]==6.5.2",
 #     "polars==1.38.1",
+#     "pyarrow==23.0.1",
 #     "pydantic-ai==1.60.0",
 #     "pyyaml==6.0.3",
 #     "requests==2.32.5",
@@ -29,192 +32,70 @@ def _(mo):
 def _():
     import marimo as mo
     import polars as pl
-    import requests
     import os
     from pathlib import Path
-    from io import BytesIO
-    from zipfile import ZipFile
     from icecream import ic
-    import yaml
     from datetime import datetime
     import re
-    from shutil import rmtree
     import altair as alt
+    import dsdp as ds
+    import plotly.express as plx
 
     # TODO logger
-    return (
-        BytesIO,
-        Path,
-        ZipFile,
-        alt,
-        datetime,
-        mo,
-        pl,
-        re,
-        requests,
-        rmtree,
-        yaml,
-    )
+    return Path, ds, mo, pl, plx, re
 
 
 @app.cell
-def _(Path):
-    class Pipeline:
-        def __init__(self, filepath: str):
-            self.name = Path(filepath).stem
-            self.data_dir = Path(filepath).parent.parent / "data" / self.name
-            self.data_dir.mkdir(parents=True, exist_ok=True)
-
-    pipeline = Pipeline(__file__)
-    return Pipeline, pipeline
-
-
-@app.cell
-def _(Path, Pipeline, yaml):
-    class Dataset:
-        def __init__(self, pipeline: Pipeline, layer: str, dataset: str):
-            self.pipeline = pipeline
-            self.layer = layer
-            self.dataset = dataset
-
-        def get_dir(self) -> Path:
-            dataset_dir = self.pipeline.data_dir / self.layer / self.dataset
-            dataset_dir.mkdir(parents=True, exist_ok=True)
-            return dataset_dir
-
-        def get_metadata_file(self) -> Path:
-            metadata_file = self.pipeline.data_dir / self.layer / f"{self.dataset}.yaml"
-            metadata_file.touch()
-            return metadata_file
-
-        def read_metadata(self) -> dict[str, str]:
-            with open(self.get_metadata_file(), "r") as f:
-                return yaml.safe_load(f) or {}
-
-        def persist_metadata(self, metadata: dict[str, str]) -> dict[str, str]:
-            with open(self.get_metadata_file(), "w") as f:
-                yaml.dump(metadata, f, sort_keys=False)
-
-            return metadata
-
-    return (Dataset,)
+def _(ds):
+    pipeline = ds.Pipeline(__file__)
+    return (pipeline,)
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Fetch the PESEL dataset
+    # PESEL dataset
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Fetch
     """)
     return
 
 
 @app.cell
-def _(BytesIO, Dataset, Path, ZipFile, datetime, mo, requests, rmtree):
-    class HttpSource:
-        def __init__(self, url: str):
-            self.url = url
-            self.metadata = {
-                "url": url,
-            }
-
-        def update(self, dataset: Dataset):
-            target_dir = dataset.get_dir()
-            self.fetch_metadata()
-            if self.needs_update(dataset.read_metadata()):
-                self.fetch(target_dir)
-                dataset.persist_metadata(self.metadata)
-                # TODO generic
-                return mo.md(f"Downloaded and extracted PESEL names dataset to `{target_dir}`")
-            else:
-                # TODO generic
-                return mo.md(f"Latest PESEL dataset already in `{target_dir}`")
-
-
-        def fetch_metadata(self) -> dict[str, str]:
-            headers = requests.head(self.url).headers
-
-            self.metadata["last_modified"] = headers.get("Last-Modified", "")
-            self.metadata["content_length"] = headers.get("Content-Length", "")
-            self.metadata["content_type"] = headers.get("Content-Type", "")
-
-            return self.metadata
-
-        def needs_update(self, previous_metadata: dict[str, str]) -> bool:
-            # if not self.metadata.get("downloaded_at"):
-            #     return True
-
-            if not self.metadata.get("last_modified") and not int(self.metadata.get("content_length") or "0"):
-                return True
-
-            if self.metadata.get("last_modified", "") > previous_metadata.get("last_modified", ""):
-                return True
-            if int(self.metadata.get("content_length") or "0") > int(previous_metadata.get("content_length") or "0"):
-                return True
-            return False
-
-        def fetch(self, target_dir: Path) -> Path:
-            if target_dir.is_dir():
-                rmtree(target_dir)
-            target_dir.mkdir(parents=True, exist_ok=True)
-
-            response = requests.get(self.url)
-            response.raise_for_status()
-
-            self._do_fetch(response, target_dir / "data.json")  # TODO
-
-            self.metadata["downloaded_at"] = datetime.now().isoformat()
-
-            return target_dir
-
-        # TODO type
-        def _do_fetch(self, response, target: Path):
-            with open(target, "w") as f:
-                f.write(response.text)
-
-    class HttpZipSource(HttpSource):
-        # TODO type
-        def _do_fetch(self, response, target: Path):
-            with ZipFile(BytesIO(response.content)) as zip_file:
-                zip_file.extractall(target)
-
-    return HttpSource, HttpZipSource
-
-
-@app.cell
-def _(Dataset, HttpZipSource, pipeline):
-    raw_pesel_names = Dataset(pipeline, "raw", "pesel_names")
-    pesel_source = HttpZipSource("https://api.dane.gov.pl/datasets/1667,lista-imion-wystepujacych-w-rejestrze-pesel-osoby-zyjace/resources/files/download")
+def _(ds, pipeline):
+    raw_pesel_names = ds.Dataset(pipeline, "raw", "pesel_names")
+    pesel_source = ds.HttpZipSource("https://api.dane.gov.pl/datasets/1667,lista-imion-wystepujacych-w-rejestrze-pesel-osoby-zyjace/resources/files/download")
     pesel_source.update(raw_pesel_names)
     return (raw_pesel_names,)
-
-
-@app.cell
-def _(Dataset, HttpSource, pipeline):
-    raw_neutral_names = Dataset(pipeline, "raw", "neutral_names")
-    neutral_names_source = HttpSource("https://zaimki.pl/api/names")
-    neutral_names_source.update(raw_neutral_names)
-    return (raw_neutral_names,)
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Ingest PESEL raw
+    ## Raw layer
     """)
     return
 
 
 @app.cell
 def _(Path, pl, raw_pesel_names, re):
+    # TODO folder class
+
     def parse_folder_name(folder_name: str) -> tuple[str, str, str, str]:
-        # Extract gender
+        # TODO stricter matching
         gender = "M" if "meskich" in folder_name else "F"
 
         # Extract full date
         date_match = re.search(r"stan na (\d{2}\.\d{2}\.\d{4})", folder_name)
         date_str = date_match.group(1) if date_match else "unknown"
 
-        # Extract name type
+        # TODO stricter matching
         name_type = "given" if "pierwsze" in folder_name else "middle"
 
         return gender, name_type, date_str
@@ -250,6 +131,14 @@ def _(Path, pl, raw_pesel_names, re):
 
     pesel_data = ingest_pesel_data(raw_pesel_names.get_dir())
     return (pesel_data,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Normalised layer
+    """)
+    return
 
 
 @app.cell
@@ -289,39 +178,42 @@ def _(pesel_data, pl):
     return (normalised_pesel_names,)
 
 
-@app.cell
-def _(alt, normalised_pesel_names, pl):
-    names_to_plot = ["ELŻBIETA", "ANNA", "KATARZYNA"]
-    filtered_df = normalised_pesel_names.filter(
-        (pl.col("name").is_in(names_to_plot)) &
-        (pl.col("name_type") == "given") &
-        (pl.col("gender") == "F")
-    )
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Neutral names dataset
+    """)
+    return
 
-    chart = (
-        alt.Chart(filtered_df)
-        .mark_line(point=True)
-        .encode(
-            x=alt.X("year:O", title="Year"),
-            y=alt.Y("count:Q", title="Number of occurrences"),
-            color=alt.Color("name:N", title="Name", scale=alt.Scale(scheme="tableau10")),
-            tooltip=["year", "name", "count"]
-        )
-        .properties(
-            title="Popularity of Female Given Names Over Time",
-            width=800,
-            height=500
-        )
-        .interactive()
-    )
-    chart
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Fetch
+    """)
+    return
+
+
+@app.cell
+def _(ds, pipeline):
+    raw_neutral_names = ds.Dataset(pipeline, "raw", "neutral_names")
+    neutral_names_source = ds.HttpSource("https://zaimki.pl/api/names")
+    neutral_names_source.update(raw_neutral_names)
+    return (raw_neutral_names,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Normalised layer
+    """)
     return
 
 
 @app.cell
 def _(pl, raw_neutral_names):
     neutral_names_df = (
-        pl.read_json(raw_neutral_names.get_dir() / 'data.json')
+        pl.read_json(raw_neutral_names.get_dir() / 'names.json')
         .filter(pl.col("locale") == "pl")
         .with_columns(
             pl.col("name").str.split("/").alias("names")
@@ -333,13 +225,100 @@ def _(pl, raw_neutral_names):
         .filter(pl.col("name") != "")
     )
     neutral_names_df
+    return (neutral_names_df,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Enrichment
+    """)
     return
 
 
 @app.cell
-def _():
-    from .dspd import Foo
+def _(neutral_names_df, normalised_pesel_names, pl):
+    enriched_names = (
+        normalised_pesel_names
+        .with_columns(
+            pl.col("name").is_in(neutral_names_df["name"].implode()).alias("is_neutral")
+        )
+        .drop("_source_folder")
+    )
 
+    enriched_names
+    return (enriched_names,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Analysis
+    """)
+    return
+
+
+@app.cell
+def _(enriched_names, pl):
+    aggregated_names_neutral_by_year = (
+        enriched_names
+        .group_by(["year", "name_type"])
+        .agg(
+            pl.col("count").sum().alias("count"),
+            pl.col("count").filter(pl.col("is_neutral")).sum().alias("neutral_count")
+        )
+        .with_columns(
+            (pl.col("neutral_count") / pl.col("count") * 100).round(2).alias("neutral_percentage")
+        )
+        .pivot(
+            values=["count", "neutral_count", "neutral_percentage"],
+            index="year",
+            on="name_type"
+        )
+        .rename({
+            "count_given": "given_count",
+            "count_middle": "middle_count",
+            "neutral_count_given": "given_neutral_count",
+            "neutral_count_middle": "middle_neutral_count",
+            "neutral_percentage_given": "given_neutral_percentage",
+            "neutral_percentage_middle": "middle_neutral_percentage"
+        })
+        .sort("year")
+    )
+
+    aggregated_names_neutral_by_year
+    return (aggregated_names_neutral_by_year,)
+
+
+@app.cell
+def _(aggregated_names_neutral_by_year, plx):
+    (
+        plx.line(
+            aggregated_names_neutral_by_year.to_pandas(),
+            x="year",
+            y=["given_neutral_percentage", "middle_neutral_percentage"],
+            labels={
+                "value": "Neutral Name Percentage (%)",
+                "variable": "Name Type",
+                "year": "Year"
+            },
+            title="Percentage of Neutral Names Over Time by Name Type",
+            color_discrete_map={
+                "given_neutral_percentage": "#1f77b4",
+                "middle_neutral_percentage": "#ff7f0e"
+            }
+        )
+        .update_layout(
+            hovermode="x unified",
+            legend_title_text="Name Type",
+            legend=dict(
+                yanchor="bottom",
+                y=1.02,
+                xanchor="right",
+                x=0.98
+            )
+        )
+    )
     return
 
 
