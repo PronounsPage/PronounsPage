@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp, useRoute } from 'nuxt/app';
 
+import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadParseEnrichMarkdown } from "#shared/mdc.ts";
 
 definePageMeta({
     translatedPaths: (config) => {

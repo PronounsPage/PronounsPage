@@ -3,8 +3,8 @@
 ::imprint
 ---
 published: '2025-02-05'
-links:
-    - "Zoë Ziemskie": "https://bsky.app/profile/zoezed.bsky.social"
+authors:
+   - "Zoë Ziemskie": "https://bsky.app/profile/zoezed.bsky.social"
 ---
 ::
 

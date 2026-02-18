@@ -1,14 +1,18 @@
 import fs from 'node:fs/promises';
 
+// import MDCRenderer from '@nuxtjs/mdc/runtime/components/MDCRenderer.vue';
 import type { AsyncExpectationResult } from '@vitest/expect';
+// import { renderToString } from '@vue/server-renderer';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import { describe, expect, test } from 'vitest';
+// import { createSSRApp, h } from 'vue';
 
-// import { extractMetadata } from '#shared/types/blog.ts';
+import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import { loadSuml } from '~~/server/loader.ts';
+import { rootDir } from '~~/server/paths.ts';
 
 const validator = new HtmlValidate({
     extends: [
@@ -60,8 +64,8 @@ expect.extend({ toBeValidHTML });
 
 describe.each(allLocales)('blog in $code', async ({ code }) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
-    const blogDirectory = `locale/${code}/blog`;
-    // const outputDirectory = `test/output/locale/${code}/blog`;
+    const blogDirectory = `${rootDir}/locale/${code}/blog`;
+    // const outputDirectory = `${rootDir}/test/output/locale/${code}/blog`;
     const slugs = (await fs.readdir(blogDirectory))
         .filter((file) => file.endsWith('.md'))
         .map((file) => file.replace(/\.md$/, ''));
@@ -72,25 +76,30 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
         }
     });
 
-    describe.each(slugs)('post %s', (_slug) => {
+    describe.each(slugs)('post %s', (slug) => {
         test('has valid metadata', async () => {
-            // const content = await fs.readFile(`${blogDirectory}/${slug}.md`, 'utf-8');
-            const metadata = {
-                title: 'title',
-                authors: ['authors'],
-                date: 'date',
-            };// TODO extractMetadata(config, content);
-            expect(metadata?.title).toBeTruthy();
-            expect(metadata?.authors.length).toBeGreaterThan(0);
-            expect(metadata?.date).toMatch(/\d\d\d\d-\d\d-\d\d/);
+            const ast = await loadParseEnrichMarkdown(`${blogDirectory}/${slug}.md`);
+
+            expect(ast?.data?.title).toBeTruthy();
+            expect(ast?.data?.authors.length).toBeGreaterThan(0);
+            expect(ast?.data?.publishedDate).toMatch(/\d\d\d\d-\d\d-\d\d/);
         });
         test('is valid HTML', async () => {
-            /* const content = await parsePost(await fs.readFile(`${blogDirectory}/${slug}.md`, 'utf-8'));
-
-            await fs.mkdir(outputDirectory, { recursive: true });
-            await fs.writeFile(`${outputDirectory}/${slug}.html`, content);
-
-            await expect(content).toBeValidHTML(); */
+            // const ast = await loadParseEnrichMarkdown(`${blogDirectory}/${slug}.md`);
+            //
+            // const app = createSSRApp({
+            //     render: () => h(MDCRenderer, {
+            //         body: ast!.body,
+            //         data: ast!.data,
+            //     }),
+            // });
+            //
+            // const html = await renderToString(app);
+            //
+            // await fs.mkdir(outputDirectory, { recursive: true });
+            // await fs.writeFile(`${outputDirectory}/${slug}.html`, html);
+            //
+            // await expect(html).toBeValidHTML();
         });
     });
 });
