@@ -3,7 +3,7 @@ import { useNuxtApp, useRoute } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadParseEnrichMarkdown } from "../../../shared/mdc";
+import { loadParseEnrichMarkdown } from "#shared/mdc.ts";
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -23,10 +23,7 @@ definePageMeta({
     },
 });
 
-const {
-    $translator: translator,
-    // $loadScript: loadScript,
-} = useNuxtApp();
+const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
 const route = useRoute();
@@ -43,17 +40,6 @@ useSimpleHead({
 }, translator);
 
 const post = useTemplateRef<HTMLDivElement>('post');
-
-onMounted(async () => {
-    if (!ast.value) {
-        return;
-    }
-
-    // for (const wall of post.value?.querySelectorAll('.columnist-wall') ?? []) {
-    //     const columnist = new Columnist(wall);
-    //     columnist.start();
-    // }
-});
 </script>
 
 <template>

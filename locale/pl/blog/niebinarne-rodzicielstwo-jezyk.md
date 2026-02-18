@@ -117,7 +117,7 @@ Jeśli będzie chciało mi złożyć życzenia w Dzień Kobiet – przyjmę je, 
 Nie zmienia to faktu, że moje święta przypadają 18 kwietnia – to Dzień Niebinarnego Rodzica – oraz 9 marca, 
 kiedy obchodzimy Polski Dzień Osób Niebinarnych.
 
-<a href="/kalendarz/2023-03-09"><img src="/calendar/pl/2023-03-09.png" alt="Kalendarz na marzec z zaznaczonymi queerowymi świętami i wylistowanymi tymi z 9-go marca"></a>
+[![Kalendarz na marzec z zaznaczonymi queerowymi świętami i wylistowanymi tymi z 9-go marca](/calendar/pl/2023-03-09.png)](/kalendarz/2023-03-09)
 
 Jestem rodzicem, jestem osobą rodzicielską, jestem mamuś. Jestem sobą. 
 

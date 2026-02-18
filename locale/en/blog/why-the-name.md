@@ -2,7 +2,7 @@
 
 :imprint{published='2021-11-25' :authors='["@andrea"]'}
 
-<img src="/img/en/logo/logo-full.png" class="hero invertible my-4" alt="Logo of the collective">
+![Logo of the collective](/img/en/logo/logo-full.png){.hero .invertible .my-4}
 
 For Polish speakers the name of our collective is a very clear reference – but not necessarily to anyone else.
 So here's a short explanation, if you're interested:

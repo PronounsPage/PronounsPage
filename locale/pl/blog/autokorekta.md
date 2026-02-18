@@ -47,7 +47,7 @@ academic papers about nonbinary language in Polish, and other materials,
 please check out the website [zaimki.pl](https://zaimki.pl) and don’t hesitate to contact us at [kontakt@zaimki.pl](mailto:kontakt@zaimki.pl).
 ::
 
-<p class="text-center"><img src="/img/pl/blog/autokorekta.png" class="hero border" alt="Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”"></p>
+![Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”](/img/pl/blog/autokorekta.png){.hero .border}
 
 Język polski ma w liczbie pojedynczej trzy normatywne rodzaje gramatyczne: męski, żeński i ~~nijaki~~ [neutralny](/pytania#nijaki).
 Niestety, programy sprawdzające i autokorygujące pisownię zdają się ten fakt zupełnie ignorować,
@@ -85,7 +85,7 @@ zapraszamy na [zaimki.pl](https://zaimki.pl) oraz do kontaktu mailowego na adres
 — [Rada Języka Neutralnego](/kolektyw-rjn)
 
 ::prose-alert{variant='success' .d-flex}
-![Logo ISJP: biało-czerwone serce](/img/isjp.svg){.mx-3 style="height: 3em"}
+![Logo ISJP: biało-czerwone serce](/img/isjp.svg){.mx-3 .no-prose style="height: 3em"}
 :::p{.mb-0}
 **Aktualizacja**: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.  
 Zapraszamy na [**isjp.zaimki.pl**](https://isjp.zaimki.pl)!
@@ -107,7 +107,10 @@ powołać się na osoby z autorytetem w dziedzinie językoznawstwa,
 artykuły, wywiady, teksty kultury etc. – lub załączyć link do powyższej petycji.
 
 ::prose-details
-![Favicon](https://sjp.pl/favicon.ico){.favicon} SJP.pl: ![Favicon](https://libreoffice.org/themes/libreofficenew/favicon.ico){.favicon} LibreOffice, ![Favicon](https://mozilla.org/media/img/favicons/firefox/browser/apple-touch-icon.79c2abeb4e35.png){.favicon} Firefox, ![Favicon](https://google.com/chrome/static/images/favicons/favicon-32x32.png){.favicon} Chrome
+![Favicon](https://sjp.pl/favicon.ico){.favicon .no-prose} SJP.pl: 
+![Favicon](https://libreoffice.org/themes/libreofficenew/favicon.ico){.favicon .no-prose} LibreOffice,
+![Favicon](https://mozilla.org/media/img/favicons/firefox/browser/apple-touch-icon.79c2abeb4e35.png){.favicon .no-prose} Firefox,
+![Favicon](https://google.com/chrome/static/images/favicons/favicon-32x32.png){.favicon .no-prose} Chrome
 
 #content
 Wiele programów open source, jak
@@ -132,7 +135,7 @@ Nie planują ich przywrócić. Zmisgenderyzowali też osobę, z którą pisali.
 ::
 
 ::prose-details
-![Favicon](https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico){.favicon} Google Docs
+![Favicon](https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico){.favicon .no-prose} Google Docs
 
 #content
 Po kliknięciu na podkreślone na czerwono słowo wybierz ikonę okienka dialogowego z wykrzyknikiem. Potem wybierz „Podaj więcej informacji”.
@@ -149,7 +152,7 @@ by program nie zaznaczał słów z końcówkami dla rodzaju neutralnego w 1. i 2
 ::
 
 ::prose-details
-![Favicon](https://ssl.gstatic.com/translate/favicon.ico){.favicon} Google Translate
+![Favicon](https://ssl.gstatic.com/translate/favicon.ico){.favicon .no-prose} Google Translate
 
 #content
 W okienku z polskim tłumaczeniem obcego tekstu kliknij na przycisk „Zaproponuj zmianę” i wpisz wersję neutralną.
@@ -160,21 +163,21 @@ Możesz również kliknąć na „Send feedback” w prawym dolnym rogu, by wpis
 ::
 
 ::prose-details
-![Favicon](https://c.s-microsoft.com/favicon.ico?v2){.favicon} Microsoft Office, Microsoft Word
+![Favicon](https://c.s-microsoft.com/favicon.ico?v2){.favicon .no-prose} Microsoft Office, Microsoft Word
 
 #content
 W menu „Pomoc” kliknij na „Feedback”, a następnie „Coś mi się nie podoba”.
 ::
 
 ::prose-details
-![Favicon](https://apple.com/favicon.ico){.favicon} Apple, iPhone keyboard
+![Favicon](https://apple.com/favicon.ico){.favicon .no-prose} Apple, iPhone keyboard
 
 #content
 Wypełnij formularz na stronie [Apple](https://www.apple.com/feedback/iphone/).
 ::
 
 ::prose-details
-![Favicon](https://android.com/favicon.ico){.favicon} Android keyboard (GBoard)
+![Favicon](https://android.com/favicon.ico){.favicon .no-prose} Android keyboard (GBoard)
 
 #content
 Podążaj za [instrukcją ze strony Google](https://support.google.com/gboard/answer/9430776?hl=en&ref_topic=9023899).
