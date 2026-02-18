@@ -14,7 +14,9 @@ Anonimowe źródło (przedstawiło się jako przyjaciółka matki Nex) poinformo
 
 W wiadomościach o śmierci Nex wielokrotnie było ono misgenderowane, podawano też jego deadname. „Ponieważ wielu z nas dowiaduje się o strasznych wieściach z Owasso w Oklahomie, wiele serwisów informacyjnych, a więc też wiele z nas, używa deadname’u. Jego imię to Nex Benedict. Dobrze się uczyło. Lubiło koty. (…) Zasługiwało na życie. Oby teraz odnalazło spokój” – opublikowano 19 lutego na koncie partii demokratycznej z Oklahomy.
 
+::tweet-quote
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">As many are learning of the horrific news out of Owasso, OK, many news outlets, and therefore, many of you, are using their dead name. <br><br>Their name is Nex Benedict. <br><br>They were a 4.0 student. They liked cats. They were Cherokee. They deserved to live.<br><br>May they find peace now.</p>&mdash; OK County Democrats (@OklaCountyDemos) <a href="https://twitter.com/OklaCountyDemos/status/1759647724721287669?ref_src=twsrc%5Etfw">February 19, 2024</a></blockquote>
+::
 
 Queerowe media i organizacje takie jak Freedom Oklahoma, Los Angeles Blade, Daily Kos czy LGBTQ Nation) zwróciły uwagę, że czas napaści na Nex Benedict nie jest przypadkowy.
 
