@@ -7,6 +7,8 @@ import yargs from 'yargs';
 import type { CommandModule } from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
+process.env.IS_CLI = 'true';
+
 yargs(hideBin(process.argv))
     .scriptName('ppage-cli')
     .help()

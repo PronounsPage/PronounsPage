@@ -23,7 +23,7 @@ Stats.handle = async (_argv) => {
         const stats = await calculateStats(db, buildLocaleList(null, true), `${__dirname}/..`);
         await db.close();
 
-        console.log(JSON.stringify(stats));
+        console.log(JSON.stringify(stats, null, 2));
     }
 
     await calculate();
