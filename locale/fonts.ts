@@ -11,6 +11,6 @@ export const getFonts = async () => {
         .map(([localeCode, config]) => [localeCode, config.style.fontHeadings]));
 
     return fontHeadingsByLocale;
-}
+};
 
 export const fontHeadingsByLocale: Record<string, string[]> = await getFonts();
