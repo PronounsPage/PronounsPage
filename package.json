@@ -6,7 +6,7 @@
     "scripts": {
         "prepare-dev": "nuxt prepare && bun bin utils generate",
         "dev": "nuxt dev",
-        "build": "APP_ENV=production nuxt build",
+        "build": "nuxt build",
         "run-file": "bun run -r ./sentry.scripts.config.ts",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
