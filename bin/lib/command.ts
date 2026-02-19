@@ -102,12 +102,13 @@ class Command<
 
     set handle(fn: (args: FormattedArgv<Options>) => Promise<void>) {
         this.handler = async (argv) => {
+            process.env.IS_CLI = 'true';
             const Controller = new AbortController();
 
             Controller.signal.addEventListener('abort', () => {
                 const { reason } = Controller.signal;
                 if (reason.message.toLowerCase().includes('sigint')) {
-                    return process.exit(0);
+                    process.exit(0);
                 }
                 console.error(reason instanceof Error ? reason.message : reason);
                 process.exit(1);

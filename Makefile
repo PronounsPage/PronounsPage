@@ -14,7 +14,7 @@ install:
 	[ -f moderation/adsInternal.js ] || echo "export default [];" > moderation/adsInternal.js
 	bun install
 	bun run prepare-dev
-	bun bin utils migrate
+	bun cli utils migrate
 
 lint:
 	bun run lint
@@ -35,12 +35,12 @@ test-run:
 
 build: install
 	bun run --smol build
-	bun bin sentry release
+	bun cli sentry release
 
 deploy:
 	bun install -P
-	bun bin utils migrate
+	bun cli utils migrate
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
 
 migrate:
-	bun bin utils migrate
+	bun cli utils migrate

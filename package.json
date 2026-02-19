@@ -4,7 +4,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "prepare-dev": "nuxt prepare && bun bin utils generate",
+        "cli": "IS_CLI=true bun bin",
+        "prepare-dev": "nuxt prepare && bun cli utils generate",
         "dev": "nuxt dev",
         "build": "nuxt build",
         "run-file": "bun run -r ./sentry.scripts.config.ts",

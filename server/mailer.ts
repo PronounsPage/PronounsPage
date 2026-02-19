@@ -11,7 +11,7 @@ import type { Translator } from '#shared/translations/translator.ts';
 
 const color = '#C71585';
 
-let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
+let transport: string | StreamTransport.Options | undefined = process.env.MAILER_TRANSPORT;
 if (!transport && env === 'development') {
     transport = { streamTransport: true };
 }
@@ -19,7 +19,7 @@ if (!transport && env === 'development') {
 // fallback on cli to prevent nodemailer from throwing an error
 // as the CLI requires one at all times
 if (process.env.IS_CLI) {
-    transport ||= 'smtp//:localhost'
+    transport ||= 'smtp://localhost'
 }
 
 const transporter = nodemailer.createTransport(transport);
