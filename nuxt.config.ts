@@ -333,8 +333,6 @@ export default defineNuxtConfig({
         sourcemaps: {
             filesToDeleteAfterUpload: [
                 './**/*.map',
-                './**/public/**/*.map',
-                '.output/**/public/**/*.map',
             ],
         },
     },

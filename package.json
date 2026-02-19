@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "prepare-dev": "nuxt prepare && bun bin util generate",
+        "prepare-dev": "nuxt prepare && bun bin utils generate",
         "dev": "nuxt dev",
         "build": "BUN_JSC_forceRAMSize=6G nuxt build",
         "run-file": "bun run -r ./sentry.scripts.config.ts",
