@@ -122,13 +122,15 @@ class Command<
                             .map(([key, value]) => new Promise<[string, any]>((res, rej) => {
                                 const opt = this.opts.find((o) => o.name === key)!;
                                 try {
+                                    // Checking Options (Required ones)
                                     ok(
                                         !opt.options.demandOption,
                                         `Missing required option: ${opt.name}`,
                                     );
+                                    // Type checking specified options
                                     ok(
                                         opt.fmt.safeParse(value).success,
-                                        opt.fmt.safeParse(value).error!.message,
+                                        opt.fmt.safeParse(value).error?.message || `Invalid value for option: ${opt.name}`,
                                     );
                                     res([key, opt.fmt.safeParse(value).data]);
                                 } catch (error) { rej(error); }

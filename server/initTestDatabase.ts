@@ -1,13 +1,14 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import './dotenv.ts';
+import './setup.ts';
 
 import { MainDatabase } from './db.ts';
-import { env } from './env.ts';
 import jwt from './jwt.ts';
 
 import type { UserRow } from '~~/server/express/user.ts';
+
+const env = (process.env.APP_ENV ||= process.env.NODE_ENV);
 
 // This module creates a test user in the database with the username "admin"
 // that has the "*" role. It also creates an authentication token for the user,

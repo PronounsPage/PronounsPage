@@ -1,15 +1,24 @@
-import './setup.ts';
+import '~~/server/setup.ts';
 
+import Command from 'lib/command';
 import SQL from 'sql-template-strings';
-
-import { MainDatabase } from './db.ts';
-import type { UserRow } from './express/user.ts';
-import mailer from './mailer.ts';
 
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadTranslator } from '~~/server/data.ts';
+import { MainDatabase } from '~~/server/db.ts';
+import type { UserRow } from '~~/server/express/user.ts';
+import mailer from '~~/server/mailer.ts';
+
+const Notify = new Command(
+    'notify',
+    {
+        describe: 'Notify admins of pending moderation items',
+    },
+    [],
+    [],
+);
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {
@@ -23,7 +32,7 @@ const shouldNotify = (frequency: number) => {
     return true;
 };
 
-async function notify() {
+Notify.handle = async (_argv) => {
     const db = new MainDatabase();
 
     const awaitingModeration = [
@@ -116,6 +125,6 @@ async function notify() {
     }
 
     await db.close();
-}
+};
 
-notify();
+export default Notify;

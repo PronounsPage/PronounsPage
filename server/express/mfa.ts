@@ -4,7 +4,6 @@ import speakeasy from 'speakeasy';
 
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
-import { env } from '../env.ts';
 
 import {
     saveAuthenticator,
@@ -20,6 +19,8 @@ import type { UserRow } from './user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { handleErrorAsync } from '#shared/helpers.ts';
 import { getLocale, loadTranslator } from '~~/server/data.ts';
+
+const env = (process.env.APP_ENV ||= process.env.NODE_ENV);
 
 export type UserMfa<T> = T & {
     mfa: boolean;

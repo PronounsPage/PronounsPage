@@ -12,7 +12,6 @@ import avatar from '../avatar.ts';
 import { lookupBanArchive } from '../ban.ts';
 import { validateCaptcha } from '../captcha.ts';
 import type { Database } from '../db.ts';
-import { env } from '../env.ts';
 import copyImage from '../imageCopy.ts';
 import jwt from '../jwt.ts';
 import mailer from '../mailer.ts';
@@ -43,6 +42,8 @@ import locales from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
+
+const env = (process.env.APP_ENV ||= process.env.NODE_ENV);
 
 export interface UserRow {
     id: string;

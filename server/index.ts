@@ -5,7 +5,7 @@ import grant from 'grant';
 import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
 
-import './dotenv.ts';
+import './setup.ts';
 
 import { MainDatabase, AuditDatabase } from './db.ts';
 import adminRoute from './express/admin.ts';

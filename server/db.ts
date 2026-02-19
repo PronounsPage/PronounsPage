@@ -3,8 +3,9 @@ import type { StartSpanOptions } from '@sentry/core';
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 
-import { env } from './env.ts';
 import { rootDir } from './paths.ts';
+
+const env = (process.env.APP_ENV ||= process.env.NODE_ENV);
 
 export type SQLQuery = sqlite.ISqlite.SqlType;
 export type MigrationParams = sqlite.IMigrate.MigrationParams;

@@ -1,4 +1,4 @@
-import fs from 'fs/promises';
+import fs from 'node:fs/promises';
 
 import { createGenerator } from 'ts-json-schema-generator';
 
@@ -6,9 +6,9 @@ import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
 import { loadSuml } from '~~/server/loader.ts';
 
-const __dirname = new URL('.', import.meta.url).pathname;
+const __dirname = `${process.cwd()}/locale`;
 
-const generateJsonSchema = async (path: string, typeName: string) => {
+export const generateJsonSchema = async (path: string, typeName: string) => {
     const schema = createGenerator({
         path,
         tsconfig: `${__dirname}/../.nuxt/tsconfig.node.json`,
@@ -23,7 +23,7 @@ const generateJsonSchema = async (path: string, typeName: string) => {
     );
 };
 
-const generateCalendarEventsModule = async () => {
+export const generateCalendarEventsModule = async () => {
     // workaround to have a dynamic import with variables which currently does not work in Rollup
     // https://github.com/rollup/rollup/issues/2097
     const imports = localeDescriptions.map((locale) => {
@@ -36,7 +36,7 @@ const generateCalendarEventsModule = async () => {
     await fs.writeFile(`${__dirname}/calendar.ts`, content);
 };
 
-const generateFontsModule = async () => {
+export const generateFontsModule = async () => {
     const configByLocale = Object.fromEntries(await Promise.all(localeDescriptions.map(async (locale) => {
         return [locale.code, await loadSuml<Config>(`locale/${locale.code}/config.suml`)] as const;
     })));
@@ -49,11 +49,3 @@ const generateFontsModule = async () => {
         `export const fontHeadingsByLocale: Record<string, string[]> = ${JSON.stringify(fontHeadingsByLocale)}`,
     );
 };
-
-await Promise.all([
-    generateJsonSchema(`${__dirname}/config.ts`, 'Config'),
-    generateJsonSchema(`${__dirname}/translations.ts`, 'Translations'),
-    generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounsData'),
-    generateCalendarEventsModule(),
-    generateFontsModule(),
-]);

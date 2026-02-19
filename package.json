@@ -3,11 +3,8 @@
     "version": "1.0.0",
     "private": true,
     "type": "module",
-    "sideEffects": [
-        "./server/dotenv.ts"
-    ],
     "scripts": {
-        "prepare-dev": "nuxt prepare && bun run run-file locale/generate.ts",
+        "prepare-dev": "nuxt prepare && bun bin util generate",
         "dev": "nuxt dev",
         "build": "BUN_JSC_forceRAMSize=6G nuxt build",
         "run-file": "bun run -r ./sentry.scripts.config.ts",
