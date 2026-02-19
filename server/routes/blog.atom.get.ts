@@ -1,6 +1,6 @@
 import { Feed } from 'feed';
 
-import { getPosts } from '~~/server/blog.ts';
+import { getPosts, renderPost } from '~~/server/blog.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 
@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
             id: url,
             link: url,
             description: post.data.description,
-            content: 'TODO', // TODO post.body -> html
+            content: await renderPost(post.data.slug),
             author: post.data.authors.map((author) => ({
                 name: author,
                 link: author.startsWith('@') ? `${baseUrl}/${author}` : undefined,

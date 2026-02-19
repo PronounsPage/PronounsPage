@@ -11,8 +11,24 @@ import type { Database } from '~~/server/db.ts';
 import type { UserRow } from '~~/server/express/user.ts';
 import { rootDir } from '~~/server/paths.ts';
 
-export const fetchPost = async (slug: string): Promise<string> => {
-    return $fetch(`/blog/${slug}.html`);
+export const renderPost = async (ast: any): Promise<string> => {
+    return 'TODO';
+
+    // const MDCRenderer = (await import('@nuxtjs/mdc/runtime/components/MDCRenderer.vue')).default
+    // const { renderToString } = await import('@vue/server-renderer');
+    // const { createSSRApp, h } = await import('vue');
+    //
+    // const app = createSSRApp({
+    //     render: () => h(MDCRenderer, {
+    //         body: ast!.body,
+    //         data: ast!.data,
+    //     }),
+    // });
+    //
+    // return await renderToString(app);
+
+    // TODO
+    // return $fetch(`/blog/render-helper/${slug}.html`);
 };
 
 // TODO re-enable caching

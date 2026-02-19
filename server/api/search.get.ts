@@ -16,7 +16,7 @@ import { normaliseQuery, validateQuery } from '#shared/search.ts';
 import type { SearchDocument } from '#shared/search.ts';
 import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
-import { fetchPost, getPosts } from '~~/server/blog.ts';
+import { renderPost, getPosts } from '~~/server/blog.ts';
 import {
     getLocale,
     loadCalendar,
@@ -763,9 +763,7 @@ const kinds: SearchKind[] = [
 
             const documents: SearchDocument[] = [];
             for (const post of (await getPosts(config))) {
-                /* // exclude title, date and author from searchable content
-                const trimmed = post.content.replace(/^(.+\n+){2}/, ''); */
-                const content = await fetchPost(post.data.slug);
+                const content = await renderPost(post.data.slug);
                 const text = JSDOM.fragment(content ?? '').textContent;
                 if (text !== null && config.links.enabled && config.links.blog) {
                     documents.push({

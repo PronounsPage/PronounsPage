@@ -1,18 +1,16 @@
 import fs from 'node:fs/promises';
 
-// import MDCRenderer from '@nuxtjs/mdc/runtime/components/MDCRenderer.vue';
 import type { AsyncExpectationResult } from '@vitest/expect';
-// import { renderToString } from '@vue/server-renderer';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import { describe, expect, test } from 'vitest';
-// import { createSSRApp, h } from 'vue';
 
 import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import { loadSuml } from '~~/server/loader.ts';
 import { rootDir } from '~~/server/paths.ts';
+import { renderPost } from '~~/server/blog.ts';
 
 const validator = new HtmlValidate({
     extends: [
@@ -65,7 +63,7 @@ expect.extend({ toBeValidHTML });
 describe.each(allLocales)('blog in $code', async ({ code }) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
     const blogDirectory = `${rootDir}/locale/${code}/blog`;
-    // const outputDirectory = `${rootDir}/test/output/locale/${code}/blog`;
+    const outputDirectory = `${rootDir}/test/output/locale/${code}/blog`;
     const slugs = (await fs.readdir(blogDirectory))
         .filter((file) => file.endsWith('.md'))
         .map((file) => file.replace(/\.md$/, ''));
@@ -85,21 +83,14 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
             expect(ast?.data?.publishedDate).toMatch(/\d\d\d\d-\d\d-\d\d/);
         });
         test('is valid HTML', async () => {
-            // const ast = await loadParseEnrichMarkdown(`${blogDirectory}/${slug}.md`);
-            //
-            // const app = createSSRApp({
-            //     render: () => h(MDCRenderer, {
-            //         body: ast!.body,
-            //         data: ast!.data,
-            //     }),
-            // });
-            //
-            // const html = await renderToString(app);
-            //
-            // await fs.mkdir(outputDirectory, { recursive: true });
-            // await fs.writeFile(`${outputDirectory}/${slug}.html`, html);
-            //
-            // await expect(html).toBeValidHTML();
+            const ast = await loadParseEnrichMarkdown(`${blogDirectory}/${slug}.md`);
+
+            const html = await renderPost(ast);
+
+            await fs.mkdir(outputDirectory, { recursive: true });
+            await fs.writeFile(`${outputDirectory}/${slug}.html`, html);
+
+            await expect(html).toBeValidHTML();
         });
     });
 });
