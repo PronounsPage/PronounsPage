@@ -1,6 +1,6 @@
 import Command from 'lib/command';
 
-import CalendarBot from './subcommands/calanderBot.ts';
+import CalendarBot from './subcommands/calendarBot.ts';
 import CleanupAccounts from './subcommands/cleanupAccounts.ts';
 import Generate from './subcommands/generate.ts';
 import Migrate from './subcommands/migrate.ts';
