@@ -12,7 +12,7 @@ import type { Translator } from '#shared/translations/translator.ts';
 const color = '#C71585';
 
 let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
-if (!transport && env === 'development') {
+if (!transport && env !== 'production') {
     transport = { streamTransport: true };
 }
 const transporter = nodemailer.createTransport(transport);
