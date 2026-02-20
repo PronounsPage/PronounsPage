@@ -54,6 +54,8 @@ class Dataset:
 
 class Source:
     metadata = {}
+    timeout_metadata = 60
+    timeout = 60 * 10
 
     def update(self, dataset: Dataset):
         target_dir = dataset.get_dir()
@@ -106,7 +108,7 @@ class HttpSource(Source):
         }
 
     def fetch_metadata(self) -> dict[str, str]:
-        headers = requests.head(self.url).headers
+        headers = requests.head(self.url, timeout=self.timeout_metadata).headers
 
         self.metadata["last_modified"] = headers.get("Last-Modified", "")
         self.metadata["content_length"] = headers.get("Content-Length", "")
@@ -126,7 +128,7 @@ class HttpSource(Source):
         return False
 
     def _do_fetch(self, target_dir: Path) -> Path:
-        response = requests.get(self.url)
+        response = requests.get(self.url, timeout=self.timeout)
         response.raise_for_status()
 
         target = target_dir / self._propose_filename(response)
@@ -177,7 +179,7 @@ class HttpSource(Source):
 
 class HttpZipSource(HttpSource):
     def _do_fetch(self, target_dir: Path) -> Path:
-        response = requests.get(self.url)
+        response = requests.get(self.url, timeout=self.timeout)
         response.raise_for_status()
 
         with ZipFile(BytesIO(response.content)) as zip_file:
