@@ -145,7 +145,8 @@
         ],
         "overrides": {
             "@vercel/nft": "^0.27.4",
-            "minimatch": "^10.2.2"
+            "minimatch": "^10.2.2",
+            "fast-xml-parser": "^5.3.6"
         }
     }
 }
