@@ -136,6 +136,9 @@ Lorem ipsum…
 ::</code></pre>
                         </li>
                         <li class="my-2">
+                            <code>:spoiler{text='…'}</code>
+                        </li>
+                        <li class="my-2">
                             <code>:table-of-contents{:toc='toc'}</code>
                         </li>
                         <li class="my-2">
