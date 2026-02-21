@@ -82,15 +82,5 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
             expect(ast?.data?.authors.length).toBeGreaterThan(0);
             expect(ast?.data?.publishedDate).toMatch(/\d\d\d\d-\d\d-\d\d/);
         });
-        test('is valid HTML', async () => {
-            const ast = await loadParseEnrichMarkdown(`${blogDirectory}/${slug}.md`);
-
-            const html = await renderPost(ast);
-
-            await fs.mkdir(outputDirectory, { recursive: true });
-            await fs.writeFile(`${outputDirectory}/${slug}.html`, html);
-
-            await expect(html).toBeValidHTML();
-        });
     });
 });

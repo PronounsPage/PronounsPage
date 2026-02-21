@@ -33,13 +33,13 @@ export default defineEventHandler(async (event) => {
             id: url,
             link: url,
             description: post.data.description,
-            content: await renderPost(post.data.slug),
+            content: await renderPost(locale, post.data.slug),
             author: post.data.authors.map((author) => ({
                 name: author,
                 link: author.startsWith('@') ? `${baseUrl}/${author}` : undefined,
             })),
             date: new Date(post.data.publishedDate),
-            image: post.data.heroImg ? `${baseUrl}${post.data.heroImg.src}` : undefined,
+            image: post.data.heroImg ? `${baseUrl}${post.data.heroImg?.src}` : undefined,
         });
     }
 

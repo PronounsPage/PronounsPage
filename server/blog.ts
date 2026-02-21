@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 
 // import { defineCachedFunction } from 'nitropack/runtime';
 import SQL from 'sql-template-strings';
+import { JSDOM } from 'jsdom';
 
 import type { BlogReactions } from '#shared/blog/reactions.ts';
 import { loadParseEnrichMarkdown } from '#shared/mdc';
@@ -10,25 +11,27 @@ import type { Config } from '~~/locale/config.ts';
 import type { Database } from '~~/server/db.ts';
 import type { UserRow } from '~~/server/express/user.ts';
 import { rootDir } from '~~/server/paths.ts';
+import type { LocaleCode } from "~~/locale/locales.ts";
+import { getUrlForLocale } from '~~/server/src/domain.ts';
 
-export const renderPost = async (ast: any): Promise<string> => {
-    return 'TODO';
+export const renderPost = async (locale: LocaleCode, slug: string): Promise<string> => {
+    const html = await $fetch(`${getUrlForLocale(locale)}/blog/render-helper/${slug}.html`) as string;
+    const dom = new JSDOM(html);
 
-    // const MDCRenderer = (await import('@nuxtjs/mdc/runtime/components/MDCRenderer.vue')).default
-    // const { renderToString } = await import('@vue/server-renderer');
-    // const { createSSRApp, h } = await import('vue');
-    //
-    // const app = createSSRApp({
-    //     render: () => h(MDCRenderer, {
-    //         body: ast!.body,
-    //         data: ast!.data,
-    //     }),
-    // });
-    //
-    // return await renderToString(app);
+    const postNode = dom.window.document.querySelector('.blog-post')!;
 
-    // TODO
-    // return $fetch(`/blog/render-helper/${slug}.html`);
+    const imprintNode = postNode.querySelector('.blog-post-imprint');
+    if (imprintNode) {
+        let prevSibling = imprintNode.previousSibling;
+        while (prevSibling) {
+            const nextSibling = prevSibling.previousSibling;
+            prevSibling.remove();
+            prevSibling = nextSibling;
+        }
+        imprintNode.remove();
+    }
+
+    return postNode.outerHTML;
 };
 
 // TODO re-enable caching

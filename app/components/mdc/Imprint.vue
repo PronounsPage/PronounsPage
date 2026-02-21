@@ -10,17 +10,10 @@ const props = defineProps<{
     links?: Author[];
     note?: string;
 }>();
-
-// TODO
-// 'es': 'Traducido por',
-// 'ar': 'مُترجَمة من قِبَل',
-// 'ru': 'Перевод:',
-// 'pl': 'Tłumaczenie:',
-// 'en': 'Translated by',
 </script>
 
 <template>
-    <ul class="list-inline small">
+    <ul class="list-inline small blog-post-imprint">
         <li class="list-inline-item">
             <Icon v="calendar" />
             {{ DateTime.fromISO(props.published).toLocaleString(DateTime.DATE_FULL) }}

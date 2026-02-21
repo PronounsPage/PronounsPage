@@ -763,7 +763,7 @@ const kinds: SearchKind[] = [
 
             const documents: SearchDocument[] = [];
             for (const post of (await getPosts(config))) {
-                const content = await renderPost(post.data.slug);
+                const content = await renderPost(config.locale, post.data.slug);
                 const text = JSDOM.fragment(content ?? '').textContent;
                 if (text !== null && config.links.enabled && config.links.blog) {
                     documents.push({
