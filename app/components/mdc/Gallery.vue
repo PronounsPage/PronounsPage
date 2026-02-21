@@ -8,8 +8,8 @@ defineProps<{
 </script>
 
 <template>
-    <Columnist :items="Object.entries(flattenYamlDict(images))" :key="0">
-        <template v-slot="{ item: [src, alt] }">
+    <Columnist :items="Object.entries(flattenYamlDict(images))" :item-key="0">
+        <template #default="{ item: [src, alt] }">
             <a :href="src" target="_blank" rel="noopener" class="d-block">
                 <img :src :alt>
             </a>

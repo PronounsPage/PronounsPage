@@ -12,9 +12,9 @@ export async function loadParseEnrichMarkdown(filepath: string, raw: boolean = f
         const rawMarkdown = raw
             ? filepath
             : (filepath.startsWith('/')
-                ? await fs.readFile(`${filepath}`, 'utf-8') // server context
-                : (await import(`${filepath}?raw`)).default // nuxt context
-            )
+                    ? await fs.readFile(`${filepath}`, 'utf-8') // server context
+                    : (await import(`${filepath}?raw`)).default // nuxt context
+                )
         ;
 
         const ast = await parseMarkdown(rawMarkdown) as MarkdownPost;

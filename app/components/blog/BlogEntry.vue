@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from 'vue-router';
 import { DateTime } from 'luxon';
+import type { RouteLocationRaw } from 'vue-router';
 
 import type { MarkdownPostData } from '#shared/types/blog.ts';
 import useConfig from '~/composables/useConfig.ts';

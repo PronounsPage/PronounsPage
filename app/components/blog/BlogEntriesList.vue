@@ -29,8 +29,8 @@ const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`,
 </script>
 
 <template>
-    <Columnist :items="postsFull!" key="slug" :columnClass="`col-12 col-sm-6 col-md-${col} mb-3`">
-        <template v-slot="{ item: post }">
+    <Columnist :items="postsFull!" item-key="slug" :column-class="`col-12 col-sm-6 col-md-${col} mb-3`">
+        <template #default="{ item: post }">
             <BlogEntry :post :details />
         </template>
     </Columnist>

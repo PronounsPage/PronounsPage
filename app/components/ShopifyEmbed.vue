@@ -1,7 +1,7 @@
 <template>
     <section v-show="products.length > 0">
-        <Columnist :items="products" key="id" :columnClass="`col-6 col-md-${col} pb-3`">
-            <template v-slot="{ item: product }">
+        <Columnist :items="products" item-key="id" :column-class="`col-6 col-md-${col} pb-3`">
+            <template #default="{ item: product }">
                 <a :href="product.onlineStoreUrl" target="_blank" rel="noopener" class="card hover-shadow text-decoration-none">
                     <img :src="product.images[0].src" :alt="product.title" class="card-img-top">
                     <div class="card-footer text-center small">

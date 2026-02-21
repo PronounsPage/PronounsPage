@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { refDebounced, useLocalStorage } from '@vueuse/core';
-import { DateTime } from "luxon";
+import { DateTime } from 'luxon';
 
 import { PermissionAreas } from '#shared/helpers.ts';
+import { loadParseEnrichMarkdown } from '#shared/mdc';
 import type { MarkdownPost } from '#shared/types/blog.ts';
-import { loadParseEnrichMarkdown } from "#shared/mdc";
 
 const templateRaw = `# title
 
@@ -46,7 +46,7 @@ const dialogue = useDialogue();
 const loadTemplate = async (example: string) => {
     await dialogue.confirm('Are you sure you want to load a template? It will remove any changes you might have made.', 'danger');
     content.value = example;
-}
+};
 </script>
 
 <template>
@@ -93,12 +93,12 @@ const loadTemplate = async (example: string) => {
 
                     <ul class="list-inline">
                         <li class="list-inline-item">
-                            <button class="btn btn-outline-primary" @click="loadTemplate(templateRaw)">
+                            <button type="button" class="btn btn-outline-primary" @click="loadTemplate(templateRaw)">
                                 Load basic template
                             </button>
                         </li>
                         <li class="list-inline-item">
-                            <button class="btn btn-outline-primary" @click="loadTemplate(templateTranslation)">
+                            <button type="button" class="btn btn-outline-primary" @click="loadTemplate(templateTranslation)">
                                 Load translation template
                             </button>
                         </li>
@@ -145,9 +145,9 @@ Lorem ipsum…
                             <code>:video-embed{source='https://youtube.com/embed/…' title='…'}</code>
                         </li>
                         <li class="my-2">
-                            <code>::wide-escape
+                            <pre><code>::wide-escape
 Content wider than regular page width.
-::</code>
+::</code></pre>
                         </li>
                     </ul>
                 </div>
@@ -160,7 +160,7 @@ Content wider than regular page width.
                 <div class="col-6 col-lg-6">
                     <div v-if="ast" class="blog-post">
                         <MDCRenderer :body="ast.body" :data="{ ...ast.data, toc: ast.toc }" />
-                        <hr/>
+                        <hr>
                         <BlogEntry class="col-12 col-sm-6 col-md-4" :post="ast.data" details />
                     </div>
                     <div v-else class="alert alert-danger">
