@@ -443,8 +443,6 @@ Termin *microdosing* odnosi się w tym kontekście do przyjmowania niższych ni�
 a *detranzycja* - do zaprzestania z ich przyjmowania (w niektórych przypadkach osoby robią tak po osiągnięciu
 pożądanych efektów - część efektów terapii hormonalnej jest stała i nie cofa się po jej odstawieniu).
 
-[//]: # (TODO doesn't display correctly on CSR)
-
 ::transition-table
 ---
 filename: 'spis-2025/general/stats.json'

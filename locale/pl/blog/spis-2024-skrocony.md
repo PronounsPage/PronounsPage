@@ -377,24 +377,24 @@ columns:
  - 'transitionSurgical'
 
 rows:
-'już przeszł_m proces':
-  accent: 'success'
-'jestem w trakcie':
-  accent: 'success'
-'stosuję microdosing':
-  accent: 'success'
-'w części miejsc tak, w części nie':
-  accent: 'success'
-'zamierzam zacząć w przyszłości':
-  accent: 'success'
-'jeszcze nie wiem':
-  accent: 'warning'
-'nie chcę odpowiadać':
-   accent: 'warning'
-'nie zamierzam':
-   accent: 'danger'
-'przechodzę/przeszł_m detranzycję':
-  accent: 'danger'
+  'już przeszł_m proces':
+    accent: 'success'
+  'jestem w trakcie':
+    accent: 'success'
+  'stosuję microdosing':
+    accent: 'success'
+  'w części miejsc tak, w części nie':
+    accent: 'success'
+  'zamierzam zacząć w przyszłości':
+    accent: 'success'
+  'jeszcze nie wiem':
+    accent: 'warning'
+  'nie chcę odpowiadać':
+     accent: 'warning'
+  'nie zamierzam':
+     accent: 'danger'
+  'przechodzę/przeszł_m detranzycję':
+    accent: 'danger'
 
 footColumns:
  - 'transitionSocialSentiment'
