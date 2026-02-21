@@ -10,7 +10,6 @@ import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import { loadSuml } from '~~/server/loader.ts';
 import { rootDir } from '~~/server/paths.ts';
-import { renderPost } from '~~/server/blog.ts';
 
 const validator = new HtmlValidate({
     extends: [
@@ -63,7 +62,6 @@ expect.extend({ toBeValidHTML });
 describe.each(allLocales)('blog in $code', async ({ code }) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
     const blogDirectory = `${rootDir}/locale/${code}/blog`;
-    const outputDirectory = `${rootDir}/test/output/locale/${code}/blog`;
     const slugs = (await fs.readdir(blogDirectory))
         .filter((file) => file.endsWith('.md'))
         .map((file) => file.replace(/\.md$/, ''));
