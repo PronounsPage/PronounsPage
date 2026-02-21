@@ -7,14 +7,19 @@ import * as Sentry from '@sentry/nuxt';
 
 import type { MarkdownPost } from '#shared/types/blog.ts';
 
-export async function loadParseEnrichMarkdown(filepath: string): Promise<MarkdownPost | null> {
+export async function loadParseEnrichMarkdown(filepath: string, raw: boolean = false): Promise<MarkdownPost | null> {
     try {
-        const rawMarkdown = filepath.startsWith('/')
-            ? await fs.readFile(`${filepath}`, 'utf-8') // server context
-            : (await import(`${filepath}?raw`)).default; // nuxt context
+        const rawMarkdown = raw
+            ? filepath
+            : (filepath.startsWith('/')
+                ? await fs.readFile(`${filepath}`, 'utf-8') // server context
+                : (await import(`${filepath}?raw`)).default // nuxt context
+            )
+        ;
+
         const ast = await parseMarkdown(rawMarkdown) as MarkdownPost;
 
-        ast.data.slug = path.basename(filepath, path.extname(filepath));
+        ast.data.slug = raw ? 'dummy-slug' : path.basename(filepath, path.extname(filepath));
         ast.raw = rawMarkdown;
 
         traverseNodes(ast.body.children, (node) => {

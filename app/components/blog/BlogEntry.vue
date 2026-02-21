@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router';
+import { DateTime } from 'luxon';
 
 import type { MarkdownPostData } from '#shared/types/blog.ts';
 import useConfig from '~/composables/useConfig.ts';
@@ -34,7 +35,7 @@ const link = computed((): RouteLocationRaw => {
             <ul class="list-inline mb-0">
                 <li class="list-inline-item small">
                     <Icon v="calendar" />
-                    {{ post.date }}
+                    {{ DateTime.fromISO(post.publishedDate).toLocaleString(DateTime.DATE_FULL) }}
                 </li>
                 <li v-for="author in post.authors" :key="author" class="list-inline-item">
                     <nuxt-link v-if="author.startsWith('@')" :to="`/${author}`" class="badge bg-light text-dark border">

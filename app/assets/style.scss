@@ -49,13 +49,13 @@ $fa-font-path: "~@fortawesome/fontawesome-pro/webfonts";
 @import "~@fortawesome/fontawesome-pro/scss/solid";
 @import "~@fortawesome/fontawesome-pro/scss/brands";
 
-@import "./dark";
+@import "./nouns";
+@import "./blog";
+@import "./columnist";
 
 @import "./glass";
-
+@import "./dark";
 @import "./print";
-
-@import "./nouns";
 
 html {
     scroll-behavior: smooth;

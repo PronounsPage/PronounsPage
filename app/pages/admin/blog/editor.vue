@@ -1,36 +1,56 @@
 <script setup lang="ts">
 import { refDebounced, useLocalStorage } from '@vueuse/core';
+import { DateTime } from "luxon";
 
 import { PermissionAreas } from '#shared/helpers.ts';
-import type { MarkdownInfo } from '#shared/parseMarkdown.ts';
 import type { MarkdownPost } from '#shared/types/blog.ts';
+import { loadParseEnrichMarkdown } from "#shared/mdc";
+
+const templateRaw = `# title
+
+:imprint{published='${DateTime.local().toISODate()}' :authors='["@example"]'}
+
+![](/img/en/blog/new-logo.png)
+
+Lorem ipsum dolor sit amet…`;
+
+const templateTranslation = `# title
+
+:imprint{published='${DateTime.local().toISODate()}' :authors='["@example"]' :translators='["@translator"]'}
+
+![](/img/en/blog/new-logo.png)
+
+:translations{:v='{"en": "/blog/original-post"}'}
+
+Lorem ipsum dolor sit amet…`;
 
 const content = useLocalStorage(
     'admin/blog/editor',
-    '# title\n<small>YYYY-MM-DD | author</small>\n\n![alt text for image](/img/{locale}/blog/slug.png)\n\ncontent',
+    templateRaw,
     { initOnMounted: true },
 );
+
 const debouncedContent = refDebounced<string>(content, 500, { maxWait: 5_000 });
 
-const post = ref<MarkdownPost | undefined>();
-const parsed = ref<MarkdownInfo | undefined>();
+const ast = ref<MarkdownPost | null>(null);
 
-// const { $translator: translator } = useNuxtApp();
-// const config = useConfig();
+watch(
+    debouncedContent,
+    async () => {
+        ast.value = await loadParseEnrichMarkdown(debouncedContent.value, true);
+    },
+    { immediate: true },
+);
 
-watch(debouncedContent, async () => {
-    // TODO MDC
-    // const metadata = extractMetadata(config, debouncedContent.value);
-    // post.value = metadata ? { slug: 'slug', ...metadata } : undefined;
-    // const markdown = marked(debouncedContent.value);
-    // parsed.value = await parseMarkdown(markdown, translator);
-});
-
-const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['blog'] });
+const dialogue = useDialogue();
+const loadTemplate = async (example: string) => {
+    await dialogue.confirm('Are you sure you want to load a template? It will remove any changes you might have made.', 'danger');
+    content.value = example;
+}
 </script>
 
 <template>
-    <Page>
+    <Page wide>
         <NotFound v-if="!$isGranted(PermissionAreas.Panel)" />
         <template v-else>
             <p>
@@ -43,18 +63,108 @@ const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['b
                 <Icon v="pen-nib" />
                 Blog editor
             </h2>
-            <!-- eslint-disable-next-line vue/no-v-html -->
-            <div v-html="moderation?.blog"></div>
 
-            <textarea v-model="content" class="form-control" rows="10"></textarea>
-            <template v-if="post">
-                <hr>
-                <BlogEntry class="col-12 col-sm-6 col-md-4" :post="post.data" details />
-            </template>
-            <hr>
-            <div class="blog-post">
-                <Spelling v-if="parsed?.content" :text="parsed.content" />
-            </div>
+            <section class="row">
+                <div class="col-6 col-lg-6">
+                    <p>
+                        Our blog uses <a href="https://remark-mdc.nuxt.space" target="_blank" rel="noopener">Remark Markdown Components</a>.
+                        Check out a <a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" rel="noopener"><strong>markdown cheat sheet</strong></a> for a basic syntax reference.
+                        Every post must start with a title and an imprint component.
+                    </p>
+
+                    <p>
+                        Your changes will be saved locally on your device, but please save them regularly to a file on your device.
+                        When you are finished, send the markdown file (along with possible images)
+                        to the #blog channel to get feedback from the collective (or to the relevant language channel, if it's a translation),
+                        ping <code>@Technical Team</code> to have it deployed.
+                    </p>
+
+                    <p>
+                        If you want to translate an existing post, find its source in
+                        <a href="https://gitlab.com/PronounsPage/PronounsPage/-/tree/main/locale/en/blog" target="_blank" rel="noopener">locale/en/blog</a>
+                        (or the folder for the relevant language).
+                        Remember to add credits for both the original authors and yourself as translator.
+                        The “translation template” button below will show you the syntax needed.
+                    </p>
+
+                    <p>
+                        Happy blogging! 🖊️
+                    </p>
+
+                    <ul class="list-inline">
+                        <li class="list-inline-item">
+                            <button class="btn btn-outline-primary" @click="loadTemplate(templateRaw)">
+                                Load basic template
+                            </button>
+                        </li>
+                        <li class="list-inline-item">
+                            <button class="btn btn-outline-primary" @click="loadTemplate(templateTranslation)">
+                                Load translation template
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-6">
+                    <p>(Some of) the extra components you can use:</p>
+                    <ul>
+                        <li class="my-2">
+                            <code>:prose-icon{v='icon-name'}</code>
+                        </li>
+                        <li class="my-2">
+                            <code>:imprint{published='yyyy-mm-dd' :authors='["@example"]' :translators='["@example"]' :links:'[{"display": "https://exmaple.com"}]' }</code>
+                        </li>
+                        <li class="my-2">
+                            <code>:translations{:v='{"en": "/blog/link-to-post"}'}</code>
+                        </li>
+                        <li class="my-2">
+                            <pre><code>::large-button{link='/target'}
+:prose-icon{v='cloud-download'} Download
+::</code></pre>
+                        </li>
+                        <li class="my-2">
+                            <pre><code>::prose-alert
+:prose-icon{v='exclamation-triangle'} **Content warnings:**
+This text contains…
+::</code></pre>
+                        </li>
+                        <li class="my-2">
+                            <pre><code>::prose-details
+Click to expand
+
+#content
+Lorem ipsum…
+::</code></pre>
+                        </li>
+                        <li class="my-2">
+                            <code>:table-of-contents{:toc='toc'}</code>
+                        </li>
+                        <li class="my-2">
+                            <code>:video-embed{source='https://youtube.com/embed/…' title='…'}</code>
+                        </li>
+                        <li class="my-2">
+                            <code>::wide-escape
+Content wider than regular page width.
+::</code>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="row">
+                <div class="col-6 col-lg-6">
+                    <textarea v-model="content" class="form-control" rows="36"></textarea>
+                </div>
+                <div class="col-6 col-lg-6">
+                    <div v-if="ast" class="blog-post">
+                        <MDCRenderer :body="ast.body" :data="{ ...ast.data, toc: ast.toc }" />
+                        <hr/>
+                        <BlogEntry class="col-12 col-sm-6 col-md-4" :post="ast.data" details />
+                    </div>
+                    <div v-else class="alert alert-danger">
+                        <p>There was an error parsing the blog post. Please check the syntax.</p>
+                    </div>
+                </div>
+            </section>
         </template>
     </Page>
 </template>
