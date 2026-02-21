@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Columnist from 'avris-columnist';
-
 import type { MarkdownPostData } from '#shared/types/blog.ts';
 
 const props = withDefaults(defineProps<{
@@ -28,28 +26,17 @@ const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`,
         },
     });
 });
-
-const entries = useTemplateRef<HTMLDivElement>('entries');
-onMounted(async () => {
-    if (entries.value) {
-        const columnist = new Columnist(entries.value);
-        columnist.start();
-    }
-});
 </script>
 
 <template>
-    <div ref="entries" class="columnist-wall row">
-        <div v-for="post in postsFull" :key="post.slug" :class="`columnist-column col-12 col-sm-6 col-md-${col} mb-3`">
+    <Columnist :items="postsFull!" key="slug" :columnClass="`col-12 col-sm-6 col-md-${col} mb-3`">
+        <template v-slot="{ item: post }">
             <BlogEntry :post :details />
-        </div>
-    </div>
+        </template>
+    </Columnist>
 </template>
 
 <style lang="scss" scoped>
-    .columnist-wall > .columnist-column {
-        transition: margin-top .2s ease-in-out;
-    }
     .post-title {
         text-wrap: balance;
     }

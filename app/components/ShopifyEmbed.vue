@@ -1,15 +1,15 @@
 <template>
     <section v-show="products.length > 0">
-        <div ref="columnist" class="row columnist-wall">
-            <div v-for="product in products" :key="product.id" :class="`col-6 col-md-${col} pb-3 columnist-column`">
+        <Columnist :items="products" key="id" :columnClass="`col-6 col-md-${col} pb-3`">
+            <template v-slot="{ item: product }">
                 <a :href="product.onlineStoreUrl" target="_blank" rel="noopener" class="card hover-shadow text-decoration-none">
                     <img :src="product.images[0].src" :alt="product.title" class="card-img-top">
                     <div class="card-footer text-center small">
                         {{ product.title }}
                     </div>
                 </a>
-            </div>
-        </div>
+            </template>
+        </Columnist>
         <div class="text-center">
             <a href="https://shop.pronouns.page" target="_blank" rel="noopener" class="btn btn-primary">
                 <Icon v="shopping-bag" />
@@ -20,7 +20,6 @@
 </template>
 
 <script>
-import Columnist from 'avris-columnist';
 import { shallowRef } from 'vue';
 
 import { random } from '#shared/helpers.ts';
@@ -57,9 +56,6 @@ export default {
                 .filter((product) => product.availableForSale)
                 .sort(() => 0.5 - random())
                 .slice(0, 4);
-
-            const columnist = new Columnist(this.$el.querySelector('.columnist-wall'));
-            columnist.start();
         });
     },
 };
