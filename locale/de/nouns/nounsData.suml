@@ -457,7 +457,7 @@ groups:
             sodass diese keine „vollständigen“ Neogenera bilden.
     sonderzeichen:
         name: 'Formen mit Sonderzeichen'
-        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'binnen-i']
+        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'gendermediopunkt', 'binnen-i']
         description: >
             Diese Formen benutzen Sonderzeichen, die der Trennung der Bestandteile dienen
             und vor einem Vokal als {#link to=|https://de.wikipedia.org/wiki/Glottaler_Plosiv|}Glottisschlag{/link} ausgesprochen werden.
@@ -1504,6 +1504,73 @@ conventions:
             er,ern,¨erin:
                 stem: 'umlaut'
                 suffix: 'er*in'
+                declension: '∅,nen'
+    gendermediopunkt:
+        name: 'Gendermediopunkt'
+        normative: false
+        gender: 'neutr'
+        collapsible: true
+        morphemes:
+            article_n: 'der·die'
+            article_g: 'des·der'
+            article_d: 'dem·der'
+            article_a: 'den·die'
+            indefinite_article_n: 'ein·e'
+            indefinite_article_g: 'einer·s'
+            indefinite_article_d: 'einer·m'
+            indefinite_article_a: 'eine·n'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e·r'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e·n'
+            adjective_strong_n: 'e·r'
+            adjective_strong_g: 'er·n'
+            adjective_strong_d: 'er·m'
+            adjective_strong_a: 'e·n'
+        templates:
+            er,er,erin:
+                suffix: 'er·in'
+                declension: '∅,nen'
+            ∅,en,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: '·in'
+                declension: '∅,nen'
+            e,en,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
+                suffix: '·in'
+                declension: '∅,nen'
+            ∅,e,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: '·in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'erer·in'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ier·in'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yer·in'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'er·in'
                 declension: '∅,nen'
     binnen-i:
         name: 'Binnen-I'
