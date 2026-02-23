@@ -9,17 +9,30 @@ import type { MarkdownPost } from '#shared/types/blog.ts';
 
 export async function loadParseEnrichMarkdown(filepath: string, raw: boolean = false): Promise<MarkdownPost | null> {
     try {
+        let resolvedFilepath = filepath;
+
+        if (!raw && filepath.startsWith('~~/')) {
+            const cleanPath = filepath.replace(/\?raw$/, '');
+            if (import.meta.server) {
+                const rootDir = process.cwd().replace(/\/\.output(?:-\w+)?$/, '');
+                resolvedFilepath = `${rootDir}/${cleanPath.slice(3)}`;
+                // falls through to the resolvedFilepath.startsWith('/') branch below
+            } else {
+                return $fetch('/api/markdown', { query: { path: cleanPath } }) as Promise<MarkdownPost | null>;
+            }
+        }
+
         const rawMarkdown = raw
             ? filepath
-            : (filepath.startsWith('/')
-                    ? await fs.readFile(`${filepath}`, 'utf-8') // server context
-                    : (await import(`${filepath}?raw`)).default // nuxt context
+            : (resolvedFilepath.startsWith('/')
+                    ? await fs.readFile(resolvedFilepath, 'utf-8') // server context
+                    : (await import(`${resolvedFilepath}?raw`)).default // nuxt context
                 )
         ;
 
         const ast = await parseMarkdown(rawMarkdown) as MarkdownPost;
 
-        ast.data.slug = raw ? 'dummy-slug' : path.basename(filepath, path.extname(filepath));
+        ast.data.slug = raw ? 'dummy-slug' : path.basename(resolvedFilepath, path.extname(resolvedFilepath));
         ast.raw = rawMarkdown;
 
         traverseNodes(ast.body.children, (node) => {
