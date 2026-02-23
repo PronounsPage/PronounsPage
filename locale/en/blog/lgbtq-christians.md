@@ -9,7 +9,7 @@ note: This is an opinion piece by a member of the pronouns.page collective.
 ::
 
 ::prose-alert
-:prose-icon{v='exclamation-triangle"'} **Content warning:**
+:prose-icon{v='exclamation-triangle'} **Content warning:**
 This blog post addresses religious intolerance against the LGBTQ+ community
 ::
 

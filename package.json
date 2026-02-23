@@ -57,6 +57,7 @@
         "plausible-api": "https://github.com/avo7/plausible-api.git#main",
         "sha1": "^1.1.1",
         "sharp": "^0.33.5",
+        "simple-icons": "^16.9.0",
         "speakeasy": "^2.0.0",
         "sql-template-strings": "^2.2.2",
         "sqlite": "^4.0.12",

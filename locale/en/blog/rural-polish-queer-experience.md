@@ -5,7 +5,7 @@
 ![Grayscale picture of a person sitting on a ground, with their back to the camera. The only colour that pops out is a rainbow splash behind their back.](/img/en/blog/rainbow-gray.jpeg)
 
 ::prose-alert
-:prose-icon{v='exclamation-triangle"'} **Content warnings:**
+:prose-icon{v='exclamation-triangle'} **Content warnings:**
 minor mentions of homophobia and abuse
 ::
 

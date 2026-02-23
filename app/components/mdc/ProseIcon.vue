@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+withDefaults(defineProps<{
     v: string;
     set?: 'l' | 's' | 'b';
 }>(), {
@@ -8,5 +8,5 @@ const props = withDefaults(defineProps<{
 </script>
 
 <template>
-    <Icon :v="props.v" :set="set" />
+    <Icon :v="v" :set="set" />
 </template>

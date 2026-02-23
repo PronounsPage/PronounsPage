@@ -5,7 +5,7 @@
 :translations{:v='{"ar": "/المدونة/خارج-الثتائية"}'}
 
 ::prose-alert
-:prose-icon{v='exclamation-triangle"'} **Content warning:**
+:prose-icon{v='exclamation-triangle'} **Content warning:**
 This blog post addresses intolerance against the LGBTQ+ community
 ::
 

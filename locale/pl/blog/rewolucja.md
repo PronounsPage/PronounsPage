@@ -35,7 +35,7 @@ Nie tylko dane mi jest obserwować kształtowanie się polskiego języka niebina
 
 A dzieje się w tej kwestii dużo. Wystarczy zajrzeć do :prose-icon{v='books'}  [Korpusu Niebinarnej Polszczyzny](/korpus),
 do sekcji :prose-icon{v='tv'}  [Media](/media), :prose-icon{v='vial'}  [Nauka](/nauka),
-czy na nasze :prose-icon{v='twitter"' set='b'} [social media](https://twitter.com/neutratywy).
+czy na nasze :prose-icon{v='twitter' set='b'} [social media](https://twitter.com/neutratywy).
 Oczywiście, wciąż jeszcze długa droga przed nami, zanim zarówno sama niebinarność, jak i wyrażający ją język
 staną się powszechnie akceptowane i respektowane – ale po półtora roku działalności [Rady Języka Neutralnego](/kolektyw-rjn)
 chyba można zaryzykować stwierdzenie, że język jak najbardziej _może_ zmieniać się szybciej niż się wielu z nas wydaje –
