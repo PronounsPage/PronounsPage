@@ -7,67 +7,66 @@ import * as Sentry from '@sentry/nuxt';
 
 import type { MarkdownPost } from '#shared/types/blog.ts';
 
-export async function loadParseEnrichMarkdown(filepath: string, raw: boolean = false): Promise<MarkdownPost | null> {
+export async function loadParseEnrichMarkdown(filepath: string): Promise<MarkdownPost | null> {
     try {
-        let resolvedFilepath = filepath;
-
-        if (!raw && filepath.startsWith('~~/')) {
-            const cleanPath = filepath.replace(/\?raw$/, '');
+        if (filepath.startsWith('~~/')) {
             if (import.meta.server) {
-                const rootDir = process.cwd().replace(/\/\.output(?:-\w+)?$/, '');
-                resolvedFilepath = `${rootDir}/${cleanPath.slice(3)}`;
-                // falls through to the resolvedFilepath.startsWith('/') branch below
+                const { rootDir } = await import('~~/server/paths.ts');
+                filepath = `${rootDir}/${filepath.slice(3)}`;
             } else {
-                return $fetch('/api/markdown', { query: { path: cleanPath } }) as Promise<MarkdownPost | null>;
+                return $fetch('/api/blog/markdown', { query: { path: filepath } });
             }
         }
 
-        const rawMarkdown = raw
-            ? filepath
-            : (resolvedFilepath.startsWith('/')
-                    ? await fs.readFile(resolvedFilepath, 'utf-8') // server context
-                    : (await import(`${resolvedFilepath}?raw`)).default // nuxt context
-                )
-        ;
+        const rawMarkdown = filepath.startsWith('/')
+            ? await fs.readFile(filepath, 'utf-8') // server context
+            : (await import(`${filepath}?raw`)).default; // vite context
 
-        const ast = await parseMarkdown(rawMarkdown) as MarkdownPost;
-
-        ast.data.slug = raw ? 'dummy-slug' : path.basename(resolvedFilepath, path.extname(resolvedFilepath));
-        ast.raw = rawMarkdown;
-
-        traverseNodes(ast.body.children, (node) => {
-            if (node.type === 'element' && node.tag === 'imprint') {
-                if (ast.data.publishedDate) {
-                    return;
-                }
-                ast.data.publishedDate = node.props!.published;
-                try {
-                    const authors = JSON.parse(node.props![':authors'] || node.props!.authors || '[]');
-                    ast.data.authors = authors.map((author: string | Record<string, string>): string => {
-                        return typeof (author) === 'string' ? author : Object.keys(author)[0];
-                    });
-                } catch {
-                    console.error(node.props);
-                }
-            }
-            if (node.type === 'element' && node.tag === 'img') {
-                if (ast.data.heroImg && !node.props!.className?.includes('hero')) {
-                    return;
-                }
-                ast.data.heroImg = {
-                    src: node.props!.src,
-                    alt: node.props!.alt || '',
-                    className: (node.props!.className || []).filter((c: string) => !['hero', 'd-none'].includes(c)),
-                };
-            }
-        });
-
-        return ast;
+        return parseEnrichMarkdown(
+            rawMarkdown,
+            path.basename(filepath, path.extname(filepath)),
+        );
     } catch (error) {
         Sentry.captureException(error);
         console.error(error);
         return null;
     }
+}
+
+export async function parseEnrichMarkdown(markdown: string, slug: string = ''): Promise<MarkdownPost | null> {
+    const ast = await parseMarkdown(markdown) as MarkdownPost;
+
+    ast.data.slug = slug;
+    ast.raw = markdown;
+
+    traverseNodes(ast.body.children, (node) => {
+        if (node.type === 'element' && node.tag === 'imprint') {
+            if (ast.data.publishedDate) {
+                return;
+            }
+            ast.data.publishedDate = node.props!.published;
+            try {
+                const authors = JSON.parse(node.props![':authors'] || node.props!.authors || '[]');
+                ast.data.authors = authors.map((author: string | Record<string, string>): string => {
+                    return typeof (author) === 'string' ? author : Object.keys(author)[0];
+                });
+            } catch {
+                console.error(node.props);
+            }
+        }
+        if (node.type === 'element' && node.tag === 'img') {
+            if (ast.data.heroImg && !node.props!.className?.includes('hero')) {
+                return;
+            }
+            ast.data.heroImg = {
+                src: node.props!.src,
+                alt: node.props!.alt || '',
+                className: (node.props!.className || []).filter((c: string) => !['hero', 'd-none'].includes(c)),
+            };
+        }
+    });
+
+    return ast;
 }
 
 function traverseNodes(nodes: MDCNode[], callback: (node: MDCNode) => void): void {

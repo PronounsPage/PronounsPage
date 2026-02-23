@@ -8,7 +8,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 const { $translator: translator } = useNuxtApp();
 
 const { data: ast } = useAsyncData('license', async () => {
-    return loadParseEnrichMarkdown('~~/LICENSE.md?raw');
+    return loadParseEnrichMarkdown('~~/LICENSE.md');
 });
 
 const title = computed(() => ast.value?.data.title ?? null);

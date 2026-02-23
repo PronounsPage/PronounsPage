@@ -13,10 +13,9 @@
 </template>
 
 <script lang="ts">
+import { siBluesky } from 'simple-icons';
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
-
-import { siBluesky } from 'simple-icons';
 
 const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ').replaceAll('<path ', '<path fill="currentColor" ');
 

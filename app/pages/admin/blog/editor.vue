@@ -3,7 +3,7 @@ import { refDebounced, useLocalStorage } from '@vueuse/core';
 import { DateTime } from 'luxon';
 
 import { PermissionAreas } from '#shared/helpers.ts';
-import { loadParseEnrichMarkdown } from '#shared/mdc';
+import { parseEnrichMarkdown } from '#shared/mdc';
 import type { MarkdownPost } from '#shared/types/blog.ts';
 
 const templateRaw = `# title
@@ -37,7 +37,7 @@ const ast = ref<MarkdownPost | null>(null);
 watch(
     debouncedContent,
     async () => {
-        ast.value = await loadParseEnrichMarkdown(debouncedContent.value, true);
+        ast.value = await parseEnrichMarkdown(debouncedContent.value);
     },
     { immediate: true },
 );
