@@ -33,11 +33,11 @@ const { data: ast } = useAsyncData(`blog/${slug}`, async () => {
     return loadParseEnrichMarkdown(`~~/locale/${config.locale}/blog/${slug}.md`);
 });
 
-useSimpleHead({
-    title: ast.value?.data.title,
-    description: ast.value?.data.subscription,
-    banner: ast.value?.data.heroImg?.src,
-}, translator);
+const title = computed(() => ast.value?.data.title ?? null);
+const description = computed(() => ast.value?.data.subscription ?? null);
+const banner = computed(() => ast.value?.data.heroImg?.src ?? null);
+
+useSimpleHead({ title, description, banner }, translator);
 </script>
 
 <template>
