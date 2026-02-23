@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 
-// import { defineCachedFunction } from 'nitropack/runtime';
+import { defineCachedFunction } from 'nitropack/runtime';
 import { JSDOM } from 'jsdom';
 import SQL from 'sql-template-strings';
 
@@ -34,9 +34,7 @@ export const renderPost = async (locale: LocaleCode, slug: string): Promise<stri
     return postNode.outerHTML;
 };
 
-// TODO re-enable caching
-// export const getPosts = defineCachedFunction(async (config: Config): Promise<MarkdownPost[]> => {
-export const getPosts = async (config: Config): Promise<MarkdownPost[]> => {
+export const getPosts = defineCachedFunction(async (config: Config): Promise<MarkdownPost[]> => {
     const dir = `${rootDir}/locale/${config.locale}/blog`;
     const posts: MarkdownPost[] = [];
 
@@ -63,12 +61,11 @@ export const getPosts = async (config: Config): Promise<MarkdownPost[]> => {
     });
 
     return posts;
-};
-// }, {
-//     name: 'blog',
-//     getKey: (config) => config.locale,
-//     maxAge: Infinity,
-// });
+}, {
+    name: 'blog',
+    getKey: (config) => config.locale,
+    maxAge: Infinity,
+});
 
 export const getPostReactions = async (
     db: Database,
