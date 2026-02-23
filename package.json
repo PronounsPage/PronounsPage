@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "private": true,
     "type": "module",
+    "license": "LicenseRef-OQL-1.4",
     "sideEffects": [
         "./server/dotenv.ts"
     ],
