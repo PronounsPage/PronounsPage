@@ -105,6 +105,8 @@ const locales = [
 
 export default locales;
 
+export const localeCodes: LocaleCode[] = locales.map((locale) => locale.code);
+
 export const findLocaleDescription = (code: LocaleCode): LocaleDescription => {
     return locales.find((locale) => locale.code === code)!;
 };

@@ -6,10 +6,10 @@ import { availableGenders, gendersWithNumerus, numeri } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '~~/locale/data.ts';
-import allLocales from '~~/locale/locales.ts';
+import { localeCodes } from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 
-describe.each(allLocales)('data files of $code', async ({ code }) => {
+describe.each(localeCodes)('data files of %p', async (code) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
 
     const pronouns = await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`);

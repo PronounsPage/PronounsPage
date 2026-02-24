@@ -7,13 +7,13 @@ import { extractMetadata } from '#shared/blog/metadata.ts';
 import parseMarkdown from '#shared/parseMarkdown.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
-import allLocales from '~~/locale/locales.ts';
+import { localeCodes } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
-describe.each(allLocales)('blog in $code', async ({ code }) => {
+describe.each(localeCodes)('blog in %p', async (code) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
     const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
 
@@ -31,7 +31,7 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
         }
     });
 
-    describe.each(slugs)('post %s', (slug) => {
+    describe.each(slugs)('post %p', (slug) => {
         test('has valid metadata', async () => {
             const content = await fs.readFile(`${blogDirectory}/${slug}.md`, 'utf-8');
             const metadata = extractMetadata(config, content);

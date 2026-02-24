@@ -1,11 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import { calendarEventsByLocale } from '~~/locale/calendar.ts';
-import locales from '~~/locale/locales.ts';
+import { localeCodes } from '~~/locale/locales.ts';
 
-const codes = locales.map((locale) => locale.code);
-
-describe.each(codes)('calendar events for $0', async (code) => {
+describe.each(localeCodes)('calendar events for %p', async (code) => {
     const events = await calendarEventsByLocale[code]?.() ?? [];
 
     test('contain valid MessageFormat 2 syntax', () => {

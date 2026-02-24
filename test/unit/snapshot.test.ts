@@ -163,7 +163,7 @@ function getLocales() {
         console.debug(`Locales specified via TEST_LOCALES: ${localesToTest.join(', ')}`);
     } else {
         // Discover all locales in the locale directory.
-        const localeDir = join(__dirname, '..', 'locale');
+        const localeDir = join(__dirname, '..', '..', 'locale');
         const localeDirs = readdirSync(localeDir, { withFileTypes: true })
             .filter((name) => {
                 return name.isDirectory() && !name.name.startsWith('_');

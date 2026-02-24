@@ -5,10 +5,10 @@ import { parsePronouns } from '#shared/buildPronoun.ts';
 import { loadGrammarTableVariantsConverter } from '~~/app/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
-import allLocales from '~~/locale/locales.ts';
+import { localeCodes } from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 
-describe.each(allLocales)('config for $code', async ({ code }) => {
+describe.each(localeCodes)('config for %p', async (code) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
     const pronounsRaw = await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`);
     const pronouns = parsePronouns(config, pronounsRaw);

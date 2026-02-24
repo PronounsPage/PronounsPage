@@ -1,4 +1,5 @@
 [test]
+smol = true
 root = "test/unit"
 preload = ["./test/setup.ts"]
 coverage = true

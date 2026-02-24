@@ -8,7 +8,6 @@ import 'vitest';
 import type {
     AsymmetricMatchersContaining as VitestAsymmetricMatchersContaining,
     Assertion as VitestAssertion,
-    ExpectStatic as VitestExpectStatic,
 } from 'vitest';
 
 import type { Pronoun } from '#shared/classes.ts';
@@ -34,9 +33,6 @@ interface MyCustomMatchers<R> {
 declare module 'vitest' {
     interface Assertion<T> extends MyCustomMatchers<T>, VitestAssertion<T> { }
     interface AsymmetricMatchersContaining<T> extends MyCustomMatchers<T>, VitestAsymmetricMatchersContaining<T> { }
-    interface ExpectStatic extends MyCustomMatchers, VitestExpectStatic {
-        arrayContaining<T>(sample: readonly T[]): import('@vitest/expect').AsymmetricMatcher<T[]>;
-    }
 }
 
 declare module 'bun:test' {
