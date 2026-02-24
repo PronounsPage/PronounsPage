@@ -1226,6 +1226,93 @@ profile:
         always: 'Títt brúkaranavn, vangamynd, og fornøvn eru almenn líkamikið hvørja sjónliðheitsstilling tú velur.'
         accessDenied: 'Hettar kortið kann bert síggjast av innritaðar brúkarar.'
 
+census:
+    header: 'Spurnakanning'
+    headerLong: 'Ikki-binera spurnakanningin'
+    bannerAlt: 'Ikki-binera spurnakanningin: Stórsta kanningin av ikki-binerum máli! Hvørji fornøvn brúka vit? Hvussu sleppa vit undan kynsbundnum máli? Hvussu mennist og broytist okkara mál? Svara spurnakanningina og hjálp okkum at kanna hettar!'
+    banner: >
+        Ikki-binera spurnakanningin er í gongd!
+        Um tú ert ikki-biner og vil hjálpa okkum at skilja málið vit brúka til at lýsa okkum sjálvi,
+        {#link to=|/spurnakanning|}Trýst her fyri at svara spurnakanningin{/link}.
+    description:
+        - >
+            Forvitin um, hvørji orð føroysk ikki-biner fólk brúka? Hvørji fornøvn? 
+            Hvørji kyn? Hvønn kynssamleika? O.s.fr.
+        - >
+            Fantastiskt, tí tað eru vit eisini! Tí vilja vit gera eina ikki-binera spurnakanning fyri at fáa svar upp á hesar spurningarnar. Vit bjóða {#bold}øllum ikki-binerum fólkum, sum tosa føroyskt, at luttaka{/bold}.
+        - >
+            Um tú lýsir títt kyn sum "kvinna, altíð, einans og fullkomiliga" ella 
+            "maður, altíð, einans og fullkomiliga," so er hendan kanningin ikki ætlað 
+            tær (men vit vilja fegin hava, at tú deilir leinkið við tínar vinir!).
+            Men um tú lýsir títt kyn sum "onkustaðni ímillum," "hvørki maður ella 
+            kvinna," "veldst um tíðspunkt," "fleiri enn eitt," "uttan fyri 
+            kynstvískipanina," "eg veit ikki" o.s.fr., vilja vit ordiliga gjarna hava, 
+            at tú luttekur.
+        - >
+            Pólska útgávan av Fornøvn.fo hevur eisini havt slíkar spurnakanningar í 
+            fleiri ár. Hendan og tann pólska fáa íblástur frá tí ensku {#link to=|https://gendercensus.com/|}{#bold}Gender Census{/bold}{/link}. 
+            Um tú tosar enskt, eggja vit tær eisini til at luttaka í tí 
+            spurnakanningini.
+    descriptionOpen:
+        - >
+            Kanningin er {#bold}dulnevnd{/bold}, inniheldur {#bold}{$questions} spurningar{/bold} og er opin {#bold}frá {$start} til {$end}{/bold}.
+            Í fleirvalaspurningum {#bold}kanst tú velja fleiri enn eitt svar{/bold}, umframt at {#bold}orða títt egna{/bold}.
+            Fyri at sleppa undan skeivleikum er {#bold}raðfylgjan av møguleikunum tilvildarlig{/bold}.
+    # Update to say when the next census will be held. It currently just says later this year.
+    descriptionClosed: >
+        Spurnakanningin letur upp seinni í ár. 
+    agree: >
+        Eg gevi samtykki til, at míni svar verða viðgjørd, og at Fornøvn.fo kann goyma 
+        eitt dulnevnt eyðmerkingarnummar fyri at forða fyri herverki og spamm. 
+        Dulnevnda eyðmerkingarnummarið er gjørt út frá IP-adressuni og fingramerkinum 
+        hjá kaganum. Eyðmerkingarnummarið eyðmerkir ikki nakran einstakling og verður 
+        ikki goymt saman við svarunum. Eyðmerkingarnummarið er bert til at tryggja, at 
+        eingin kann svara fleiri ferðir, tað verður eisini strikað beint eftir, at 
+        spurnakanningin er liðug.
+    start: 'Byrja spurnakanningina'
+    finished: >
+        Takk fyri, at tú tókst lut í spurnakanningini!
+        Vit kunngera úrslitini og niðurstøðurnar í næstum {#link to=|/samband|}á okkara sosialu miðlum{/link}.
+    share: >
+        Vit vilja savna inn svar frá so nógvum ikki-binerum fólkum sum gjørligt.
+        Tú kanst hjálpa okkum at røkka fleiri við at deila spurnakanningina.
+    shareButton: >
+        Vilt tú hoyra um, nær næsta útgávan av spurnakanningin verður?
+        Tú kanst skriva tína teldupostadressu her – vit senda tær tveir teldupostar 
+        fyri hvørja útgávu: nær nýggja útgávan byrjar, og tá vit geva spurnakanningina 
+        út. Tín teldupostadressa verður sjálvandi ikki knýtt at tínum svarum.
+    subscribe:
+        encouragement: >
+            Vilt tú hoyra um nær næsta útgávan av spurnakanningin verður?
+            Tú kanst skriva tína teldupostaddressu her – vit senda tær tveir teldupostar fyri hvørja útgávu: nær nýggja útgávan byrjar, og tá vit geva spurnakanningina út.
+            Tín teldupostaddressa verður sjálvandi ikki knýtt at tínum svarum.
+        action: 'Melda teg til'
+        unsubscribe: 'Melda teg frá'
+        success: 'Vit hava goymt tína teldupostaddressu og fara at minna teg á næstu útgávuna!'
+    prev: 'Fyrra spurning'
+    next: 'Næsta spurning'
+    replies: 'Svar, m.a.'
+    repliesNonbinary: 'frá ikki-binerum/spyrjandi fólki'
+    repliesUsable: 'brúkbar'
+    repliesAwaiting: 'bíða eftir moderatión'
+    writein: 'Um títt svar ikki er omanfyri, kanst tú skriva tað inn her.'
+    leave: 'Ert tú sikkur at tú vilt fara? Tíni svar verða ikki goymd!'
+    moderation:
+        troll: 'Trøll'
+        skip: 'Eg veit ikki, far víðari'
+        ok: 'Ikki eitt trøll'
+        done: 'Øll svar eru nú gjøgnumgingin!'
+    cw:
+        switch: 'Vís valmøguleikar, sum hava innihaldsávaringar'
+        label: 'CW: Endurvunnið niðrandi orðing'
+    stats:
+        source: 'Dáta grundað á {#link to=$link}Ikki-binera spurnakanningin {$year}{/link}.'
+        pronouns: 'Formurin {$item} brúkar {#bold}{$percentage}{/bold} av ikki-biner fólk.'
+        nouns: 'Hesar formarnar eru brúktar av {#bold}{$percentage}{/bold} ikki-biner fólk.'
+        labelsGender: '{#bold}{$percent}{/bold} fólk, sum eru ikki-biner, brúka samleikamerkið "{$item}" fyri at lýsa teirra kyn.'
+        labelsSexuality: '{#bold}{$percent}{/bold} fólk, sum eru ikki-biner, brúka samleikamerkið "{$item}" fyri at lýsa teirra kynsliga sannføring.'
+        labelsRomantic: '{#bold}{$percent}{/bold} fólk, sum eru ikki-biner, brúka samleikamerkið "{$item}" fyri at lýsa teirra romantiska sannføring.'
+
 share: 'Deil'
 
 crud:
