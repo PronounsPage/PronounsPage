@@ -25,6 +25,7 @@ check:
         - apt-get update -y > /dev/null
         - apt-get install -qy git build-essential jq curl > /dev/null
         - curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | bash -s -- -y # Rust installation used for test coverage conversion
+        - . "$HOME/.cargo/env" # source cargo env to use installed tools
         - cargo install lcov2xml # used to convert lcov output to cobertura-xml for gitlab code coverage parsing
         - set -o pipefail
         - export NODE_ENV=development
