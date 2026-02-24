@@ -159,15 +159,15 @@ Pełen rozkład wyników wygląda następująco:
 
 - mówienie na „ty” („czy chcesz usiąść?”) - :json-stat{:filename='current' item='honorifics.„per ty”'}% 
 - standardowe/systemowe formy grzecznościowe:
- - *pan* („czy chce pan usiąść?”) – :json-stat{:filename='current' item='honorifics.pan'}%
- - *pani* („czy chce pani usiąść?”) – :json-stat{:filename='current' item='honorifics.pani'}%
- - *państwo*, l.poj. („czy chce państwo usiąść?”) – :json-stat{:filename='current' item='honorifics.państwo (l\. poj\.)'}%
- - *państwo*, l.mn. („czy chcą państwo usiąść?”) – :json-stat{:filename='current' item='honorifics.państwo (l\. mn\.)'}%
+  - *pan* („czy chce pan usiąść?”) – :json-stat{:filename='current' item='honorifics.pan'}%
+  - *pani* („czy chce pani usiąść?”) – :json-stat{:filename='current' item='honorifics.pani'}%
+  - *państwo*, l.poj. („czy chce państwo usiąść?”) – :json-stat{:filename='current' item='honorifics.państwo (l\. poj\.)'}%
+  - *państwo*, l.mn. („czy chcą państwo usiąść?”) – :json-stat{:filename='current' item='honorifics.państwo (l\. mn\.)'}%
 - mówienie na „wy” („czy chcecie usiąść?”) – :json-stat{:filename='current' item='honorifics.„per wy”'}%
 - neologiczne formy grzecznościowe:
- - *pań* („czy chce pań usiąść?”) – :json-stat{:filename='current' item='honorifics.pań'}%
- - *panu* („czy chce panu usiąść?”) – :json-stat{:filename='current' item='honorifics.panu'}%
- - *pano* („czy chce pano usiąść?”) – :json-stat{:filename='current' item='honorifics.pano'}%
+  - *pań* („czy chce pań usiąść?”) – :json-stat{:filename='current' item='honorifics.pań'}%
+  - *panu* („czy chce panu usiąść?”) – :json-stat{:filename='current' item='honorifics.panu'}%
+  - *pano* („czy chce pano usiąść?”) – :json-stat{:filename='current' item='honorifics.pano'}%
 - *osoba* („czy chce osoba usiąść?”) – :json-stat{:filename='current' item='honorifics.osoba'}%
 - *człowiek* („czy chce człowiek usiąść?”) – :json-stat{:filename='current' item='honorifics.człowiek'}%
 
@@ -308,7 +308,7 @@ a jedynie dodało dopisek. Wśród dopisków najczęściej pojawiała się infor
 
 Pytanie dotyczyło tego, jak osoby badane [mówią o mieszanych płciowo grupach](/grupy).
 
-- Normatywnych form męskoosobowocyh (*oni zrobili*) używa :json-stat{:filename='current' item='groups.rodzaj męskoosobowy'}%.
+- Normatywnych form męskoosobowoych (*oni zrobili*) używa :json-stat{:filename='current' item='groups.rodzaj męskoosobowy'}%.
 - Form niemęskooosobowych/żeńskoosobowych (*one zrobiły*) używa :json-stat{:filename='current' item='groups.rodzaj niemęskoosobowy / żeńskoosobowy'}%.
 - [Neologicznej liczby mnogiej w rodzaju neutralnym](/ona/ich) (*ona zrobiły*) używa :json-stat{:filename='current' item='groups.rodzaj neutralny w liczbie mnogiej'}%.
 - [Neologicznych mnogich dukaizmów](/ony) (*ony zrobiły*) używa :json-stat{:filename='current' item='groups.rodzaj postpłciowy w liczbie mnogiej'}%.
@@ -544,7 +544,7 @@ Wyłącznie formy niebinarne   | 8.4%                                           
 [Neutratywy](/neutratywy)    | :json-stat{filename='spis-2021/general/stats.json' item='nouns.neutratywy'}%                 | :json-stat{filename='spis-2022/general/stats.json' item='nouns.neutratywy'}%                                | :json-stat{filename='spis-2023/general/stats.json' item='nouns.neutratywy'}%                                | :json-stat{filename='spis-2024/general/stats.json' item='nouns.neutratywy'}%                                | :json-stat{:filename='current' item='nouns.neutratywy'}%                                |
 [Osobatywy](/osobatywy)      | :json-stat{filename='spis-2021/general/stats.json' item='nouns.osobatywy'}%                  | :json-stat{filename='spis-2022/general/stats.json' item='nouns.osobatywy'}%                                 | :json-stat{filename='spis-2023/general/stats.json' item='nouns.osobatywy'}%                                 | :json-stat{filename='spis-2024/general/stats.json' item='nouns.osobatywy'}%                                 | :json-stat{:filename='current' item='nouns.osobatywy'}%                                 |
 
-{graph=/docs/pl/spis-2025/year_by_year}
+:graph{source='/docs/pl/spis-2025/year_by_year'}
 
 ## Ogólne wnioski
 
