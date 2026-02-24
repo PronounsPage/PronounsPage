@@ -1,6 +1,8 @@
 # /// script
 # dependencies = [
 #     "altair==6.0.0",
+#     "duckdb==1.4.4",
+#     "duckdb-engine==0.17.0",
 #     "icecream==2.1.10",
 #     "marimo",
 #     "pandas==3.0.1",
@@ -10,13 +12,14 @@
 #     "pydantic-ai==1.60.0",
 #     "pyyaml==6.0.3",
 #     "requests==2.32.5",
+#     "sqlalchemy==2.0.46",
 # ]
 # requires-python = ">=3.12"
 # ///
 
 import marimo
 
-__generated_with = "0.19.11"
+__generated_with = "0.20.2"
 app = marimo.App(width="medium")
 
 
@@ -28,21 +31,20 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import marimo as mo
     import polars as pl
-    import os
     from pathlib import Path
-    from icecream import ic
-    from datetime import datetime
+    from icecream import install
     import re
-    import altair as alt
     import dsdp as ds
-    import plotly.express as plx
+
+    # TODO extract to ds
+    install()
 
     # TODO logger
-    return Path, ds, mo, pl, plx, re
+    return Path, ds, mo, pl, re
 
 
 @app.cell
@@ -250,75 +252,10 @@ def _(neutral_names_df, normalised_pesel_names, pl):
     return (enriched_names,)
 
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    # Analysis
-    """)
-    return
-
-
 @app.cell
-def _(enriched_names, pl):
-    aggregated_names_neutral_by_year = (
-        enriched_names
-        .group_by(["year", "name_type"])
-        .agg(
-            pl.col("count").sum().alias("count"),
-            pl.col("count").filter(pl.col("is_neutral")).sum().alias("neutral_count")
-        )
-        .with_columns(
-            (pl.col("neutral_count") / pl.col("count") * 100).round(2).alias("neutral_percentage")
-        )
-        .pivot(
-            values=["count", "neutral_count", "neutral_percentage"],
-            index="year",
-            on="name_type"
-        )
-        .rename({
-            "count_given": "given_count",
-            "count_middle": "middle_count",
-            "neutral_count_given": "given_neutral_count",
-            "neutral_count_middle": "middle_neutral_count",
-            "neutral_percentage_given": "given_neutral_percentage",
-            "neutral_percentage_middle": "middle_neutral_percentage"
-        })
-        .sort("year")
-    )
-
-    aggregated_names_neutral_by_year
-    return (aggregated_names_neutral_by_year,)
-
-
-@app.cell
-def _(aggregated_names_neutral_by_year, plx):
-    (
-        plx.line(
-            aggregated_names_neutral_by_year.to_pandas(),
-            x="year",
-            y=["given_neutral_percentage", "middle_neutral_percentage"],
-            labels={
-                "value": "Neutral Name Percentage (%)",
-                "variable": "Name Type",
-                "year": "Year"
-            },
-            title="Percentage of Neutral Names Over Time by Name Type",
-            color_discrete_map={
-                "given_neutral_percentage": "#1f77b4",
-                "middle_neutral_percentage": "#ff7f0e"
-            }
-        )
-        .update_layout(
-            hovermode="x unified",
-            legend_title_text="Name Type",
-            legend=dict(
-                yanchor="bottom",
-                y=1.02,
-                xanchor="right",
-                x=0.98
-            )
-        )
-    )
+def _(ds, enriched_names, pipeline):
+    enriched_names_dataset = ds.Dataset(pipeline, "enriched", "names")
+    enriched_names_dataset.persist_table(enriched_names)
     return
 
 

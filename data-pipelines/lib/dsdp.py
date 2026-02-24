@@ -10,16 +10,31 @@ from datetime import datetime
 from shutil import rmtree
 import re
 from urllib.parse import unquote, urlparse
+import duckdb
+import polars as pl
+
+
+def ensure_dir(path: Path) -> Path:
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 class Pipeline:
-    def __init__(self, filepath: str):
-        self.name = Path(filepath).stem
-        self.data_dir = Path(filepath).parent.parent / "data" / self.name
-        self.data_dir.mkdir(parents=True, exist_ok=True)
+    def __init__(self, script_path: Path | str):
+        script_path = Path(script_path)
+
+        project_path = Path(script_path)
+        while not (project_path / 'pyproject.toml').exists():
+            if project_path.parent.stem == 'pipelines':
+                self.name = project_path.stem
+            project_path = project_path.parent
+        self.project_path = project_path
+
+        self.stage = script_path.stem
+        self.data_dir = ensure_dir(self.project_path / "data" / self.name)
 
     def __str__(self):
-        return self.name
+        return f"{self.name}__{self.stage}"
 
 
 class Dataset:
@@ -32,8 +47,7 @@ class Dataset:
         return f"{self.pipeline.name}.{self.layer}.{self.dataset}"
 
     def get_dir(self) -> Path:
-        dataset_dir = self.pipeline.data_dir / self.layer / self.dataset
-        dataset_dir.mkdir(parents=True, exist_ok=True)
+        dataset_dir = ensure_dir(self.pipeline.data_dir / self.layer / self.dataset)
         return dataset_dir
 
     def get_metadata_file(self) -> Path:
@@ -51,6 +65,21 @@ class Dataset:
 
         return metadata
 
+    def get_database_path(self) -> Path:
+        return ensure_dir(self.pipeline.data_dir / self.layer) / f"{self.layer}.duckdb"
+
+    def get_database(self) -> duckdb.DuckDBPyConnection:
+        return duckdb.connect(database=str(self.get_database_path()))
+
+    def persist_table(self, table_df: pl.DataFrame):
+        with self.get_database() as con:
+            con.execute(f"DROP TABLE IF EXISTS {self.dataset}")
+            con.execute(f"CREATE TABLE {self.dataset} AS SELECT * FROM table_df")
+            con.execute("DROP TABLE IF EXISTS enriched_names")
+
+    def read_table(self) -> pl.DataFrame:
+        with self.get_database() as con:
+            return con.sql(f"SELECT * FROM {self.dataset}").pl()
 
 class Source:
     metadata = {}
