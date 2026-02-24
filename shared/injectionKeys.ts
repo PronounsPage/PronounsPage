@@ -13,6 +13,5 @@ export const collapseNounWordsInjectionKey = Symbol() as InjectionKey<boolean>;
 export const neutralGenderNameInjectionKey = Symbol() as InjectionKey<string>;
 
 export const blogCensusGroupInjectionKey = Symbol() as InjectionKey<string>;
-export const blogSortedTableInjectionKey = Symbol() as InjectionKey<(string | boolean)[]>;
 
 export const adminStorageRefreshInjectionKey = Symbol() as InjectionKey<() => Promise<void>>;

@@ -243,8 +243,8 @@ importers:
         specifier: ^0.8.2
         version: 0.8.2
       avris-sorter:
-        specifier: ^0.0.3
-        version: 0.0.3
+        specifier: ^1.0.1
+        version: 1.0.1
       avris-vue-share:
         specifier: ^1.0.1
         version: 1.0.1(typescript@5.9.3)
@@ -4134,8 +4134,8 @@ packages:
   avris-generator@0.8.2:
     resolution: {integrity: sha512-dQA9vTgl/+EYw4Dpj7SxlA3qameeKonyiFSOOTRElgxI4CUy1j7YLmH3LFJUlxcPvUZkKiR7KhDrQbcjcadM4A==}
 
-  avris-sorter@0.0.3:
-    resolution: {integrity: sha512-6WnoYWutNNRKEP5EL5nc+uSwu0keuiM3n6gQqCSEx2CK1KIrBL2r3CGle21pQxI4qtd3cogxvXPKsU/2/lliUw==}
+  avris-sorter@1.0.1:
+    resolution: {integrity: sha512-Mc9T/Sm+nuiazrCqCApp/x7Bv0qYb74aDEkq19ECBYl7s8XImUoG53Rr7ox35h5xV0oerLweE5wnV2gBg9hFGQ==}
 
   avris-vue-share@1.0.1:
     resolution: {integrity: sha512-v1R/xFeAYJcebT1UzWqYbXoPBY/ExWHTVFNfQ2Sv0Ac6spZ1KmpywO7TT3jrXCrZhD+Ebv5iMn0vsp3n4kQruQ==}
@@ -13943,7 +13943,7 @@ snapshots:
 
   avris-generator@0.8.2: {}
 
-  avris-sorter@0.0.3: {}
+  avris-sorter@1.0.1: {}
 
   avris-vue-share@1.0.1(typescript@5.9.3):
     dependencies:

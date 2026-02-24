@@ -99,7 +99,7 @@
         "avris-columnist": "^0.3.4",
         "avris-futurus": "^1.0.2",
         "avris-generator": "^0.8.2",
-        "avris-sorter": "^0.0.3",
+        "avris-sorter": "^1.0.1",
         "avris-vue-share": "^1.0.1",
         "bootstrap": "^5.3.1",
         "chart.js": "4.4.8",
