@@ -407,7 +407,7 @@ census:
     end: '2027-04-28T23:59:59+02:00' # This is just set to far in the future as we don't have an exact date yet.
     # end: '2025-02-28T23:59:59+02:00'
     # latestResults is not relevant yet
-    # latestResults: 'spis-2025'
+    latestResults: ''
     relevant: ['ikki-binerur persónur', 'veit ikki']
     questions:
         -
@@ -917,6 +917,6 @@ census:
             type: 'textarea'
             question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'
             optional: true
-    results:
+    results: {}
 
 redirects: []
