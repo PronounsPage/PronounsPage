@@ -2,7 +2,7 @@ import type { MessagePart } from 'messageformat';
 import { h, mergeProps } from 'vue';
 
 import { Icon, NuxtLink } from '#components';
-import { useSpellingStore } from '~/store/spelling.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 
 interface RenderOptions {
     list?: boolean;

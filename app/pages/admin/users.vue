@@ -3,11 +3,11 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
-import type { Dataset } from '~/components/Chart.vue';
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import type { Dataset } from '~~/app/components/Chart.vue';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();

@@ -2,8 +2,8 @@
 import { Source, SourceLibrary } from '#shared/classes.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
 import { changeSourceInjectionKey } from '#shared/injectionKeys.ts';
-import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
-import { loadPronounLibrary } from '~/src/data.ts';
+import type SourceSubmitForm from '~~/app/components/SourceSubmitForm.vue';
+import { loadPronounLibrary } from '~~/app/src/data.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.sources),

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 interface Group {
     enabled: boolean | undefined;

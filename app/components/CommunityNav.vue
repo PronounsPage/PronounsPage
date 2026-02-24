@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PermissionAreas } from '#shared/helpers.ts';
-import { useMainStore } from '~/store/index.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 
 const config = useConfig();
 

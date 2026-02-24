@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { formatFonts } from '#shared/fonts.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 import { fontHeadingsByLocale } from '~~/locale/fonts.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 

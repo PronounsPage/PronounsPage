@@ -13,9 +13,9 @@ import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 import type { LinkMetadata } from '#shared/profile.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useLinkUtils from '~/composables/useLinkUtils.ts';
-import type { NiceLink } from '~/composables/useLinkUtils.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import useLinkUtils from '~~/app/composables/useLinkUtils.ts';
+import type { NiceLink } from '~~/app/composables/useLinkUtils.ts';
 
 export default defineComponent({
     props: {

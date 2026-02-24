@@ -2,7 +2,7 @@
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
-import { useSpellingStore } from '~/store/spelling.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];

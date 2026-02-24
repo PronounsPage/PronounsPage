@@ -3,10 +3,10 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { Name } from '#shared/classes.ts';
 import { buildDict, PermissionAreas } from '#shared/helpers.ts';
-import type NameSubmitForm from '~/components/NameSubmitForm.vue';
-import useConfig from '~/composables/useConfig.ts';
-import useHash from '~/composables/useHash.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type NameSubmitForm from '~~/app/components/NameSubmitForm.vue';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useHash from '~~/app/composables/useHash.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.names),

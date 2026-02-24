@@ -10,11 +10,11 @@ import opinions from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
 import type { UserWithProfiles, Profile } from '#shared/profile.ts';
 import type { Authenticator } from '#shared/user.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useMainPronoun from '~/composables/useMainPronoun.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadPronounLibrary } from '~/src/data.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useMainPronoun from '~~/app/composables/useMainPronoun.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { loadPronounLibrary } from '~~/app/src/data.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

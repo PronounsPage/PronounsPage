@@ -6,7 +6,7 @@ import NounsNav from './NounsNav.vue';
 import { removeSuffix } from '#shared/helpers.ts';
 import { numeri, symbolsByNumeri } from '#shared/nouns.ts';
 import type { NounDeclension } from '#shared/nouns.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'neutratywy'),

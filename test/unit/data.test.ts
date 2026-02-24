@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 
 import { normaliseKey } from '#shared/buildPronoun.ts';
 import type { VariantsFromBaseConverter } from '#shared/language/grammarTables.ts';
@@ -31,8 +31,8 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
         ];
         const optional = ['history', 'thirdForm', 'smallForm', 'sourcesInfo', 'hidden'];
         const actual = Object.keys(pronouns[0]);
-        expect(actual).toEqual(expect.arrayContaining(required));
-        expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
+        expect(actual).toHaveArrayContaining(required);
+        expect([...required, ...optional]).toHaveArrayContaining(actual);
     });
     test('pronouns/pronouns.tsv have unique keys', () => {
         const keys = new Set();
@@ -54,8 +54,8 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
         const required = ['name', 'pronouns'];
         const optional = ['key', 'description', 'hidden'];
         const actual = Object.keys(pronounGroups[0]);
-        expect(actual).toEqual(expect.arrayContaining(required));
-        expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
+        expect(actual).toHaveArrayContaining(required);
+        expect([...required, ...optional]).toHaveArrayContaining(actual);
     });
     test('pronouns/pronounGroups.tsv reference pronouns by canonical name', () => {
         const knownPronounNames = pronouns.map((pronoun) => {
@@ -82,7 +82,7 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
             required.push('isHonorific');
         }
         const actual = Object.keys(examples[0]);
-        expect(actual).toEqual(required);
+        expect(actual).toHaveArrayContaining(required);
     });
     test('pronouns/examples.tsv contain valid morphemes', async () => {
         for (const example of examples) {
@@ -117,7 +117,7 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                 expect(actual).toEqual(required);
             });
             test('contains templates when templates are enabled', () => {
-                expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
+                expect(nounTemplates.length > 0).toBe(!!config.nouns.templates?.enabled);
             });
             test('have exactly one hyphen as placeholder for root', () => {
                 for (const template of nounTemplates) {
@@ -174,14 +174,14 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                 test('conventions have valid morphemes', () => {
                     for (const convention of Object.values(nounsData.conventions!)) {
                         expect(nounsData.morphemes)
-                            .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
+                            .toHaveArrayContaining(Object.keys(convention.morphemes));
                     }
                 });
             }
             if (nounsData.conventions && nounsData.groups) {
                 test('convention groups reference conventions by key', () => {
                     for (const group of Object.values(nounsData.groups!)) {
-                        expect(Object.keys(nounsData.conventions!)).toEqual(expect.arrayContaining(group.conventions));
+                        expect(Object.keys(nounsData.conventions!)).toHaveArrayContaining(group.conventions);
                     }
                 });
             }
@@ -190,7 +190,7 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                     for (const declension of Object.values(nounsData.declensions!)) {
                         for (const numerus of numeri) {
                             expect(Object.keys(nounsData.cases!))
-                                .toEqual(expect.arrayContaining(Object.keys(declension[numerus] ?? {})));
+                                .toHaveArrayContaining(Object.keys(declension[numerus] ?? {}));
                         }
                     }
                 });

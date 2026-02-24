@@ -1,5 +1,14 @@
 [test]
-root = "test"
+root = "test/unit"
+preload = ["./test/setup.ts"]
+coverage = true
+coveragePathIgnorePatterns = ['**/spa-loading-template.html', '**/.DS_Store', '**/*.tsv']
+coverageReporter = ["text", "lcov"]
+coverageDir = "test/results/bun/coverage"
+onlyFailures = true
+
+[test.reporter]
+junit = "test/results/bun/junit.xml"
 
 [run]
 bun=true

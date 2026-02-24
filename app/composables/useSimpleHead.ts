@@ -5,7 +5,7 @@ import type { MaybeRef } from 'vue';
 import { useSeoMeta } from '#imports';
 import { clearMF2, clearQuotes, clearHtml } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export const getDefaultSeo = (config: Config, translator: Translator) => ({

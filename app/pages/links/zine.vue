@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { useMainStore } from '~/store/index.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 import type { ZineRelease } from '~~/locale/config.ts';
 
 definePageMeta({

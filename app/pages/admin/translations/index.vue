@@ -2,7 +2,7 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import { deepListKeys, PermissionAreas } from '#shared/helpers.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({

@@ -3,7 +3,7 @@ import { onKeyStroke } from '@vueuse/core';
 
 import { useNuxtApp } from '#app';
 import { sessionCookieSetting } from '#shared/cookieSettings.ts';
-import { useMainStore } from '~/store/index.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 
 const props = defineProps<{
     translationKey: string;

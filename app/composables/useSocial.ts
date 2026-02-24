@@ -1,5 +1,5 @@
-import { getUrlForLocale } from '~/src/domain.ts';
-import { useMainStore } from '~/store/index.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export default () => {

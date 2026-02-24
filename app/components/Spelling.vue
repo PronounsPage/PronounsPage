@@ -3,7 +3,7 @@ import { h, mergeProps } from 'vue';
 
 import { escapeHtml } from '#shared/helpers.ts';
 import { safeInlineMarkdown } from '#shared/simpleMarkdown.ts';
-import { useSpellingStore } from '~/store/spelling.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 
 const props = defineProps<{
     text: string | undefined;

@@ -7,10 +7,10 @@ import { ENABLED_ADS_PROVIDERS, prepareAdsInternal } from '#shared/ads.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useDark from '~/composables/useDark.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import { useMainStore } from '~/store/index.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useDark from '~~/app/composables/useDark.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 
 // no need to be super secure, just a sign that the page is not public

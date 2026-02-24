@@ -19,7 +19,7 @@
 import { defineComponent } from 'vue';
 
 import { buildImageUrl } from '#shared/helpers.ts';
-import { useMainStore } from '~/store/index.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 
 export default defineComponent({
     props: {

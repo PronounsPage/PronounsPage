@@ -3,8 +3,8 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { getContactLinks, getSocialLinks } from '#shared/contact.ts';
 import { groupBy } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.contact),

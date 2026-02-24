@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LocaleLink from '~/components/LocaleLink.vue';
+import LocaleLink from '~~/app/components/LocaleLink.vue';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 interface Count {

@@ -4,7 +4,7 @@ import type { FetchOptions } from 'ofetch';
 
 import { socialProviders } from '#shared/socialProviders.ts';
 import type { User } from '#shared/user.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 const { $setToken: setToken } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();

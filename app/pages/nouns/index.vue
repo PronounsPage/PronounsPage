@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import type NounsDictionary from '~/components/nouns/NounsDictionary.vue';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type NounsDictionary from '~~/app/components/nouns/NounsDictionary.vue';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.nouns),

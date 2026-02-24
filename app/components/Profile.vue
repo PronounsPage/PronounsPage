@@ -6,11 +6,11 @@ import type { TermsEntryBasics } from '#shared/classes.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { buildImageUrl } from '#shared/helpers.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useMainPronoun from '~/composables/useMainPronoun.ts';
-import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
-import { useSpellingStore } from '~/store/spelling.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import useMainPronoun from '~~/app/composables/useMainPronoun.ts';
+import { loadCalendar, loadPronounLibrary } from '~~/app/src/data.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 
 const props = withDefaults(defineProps<{
     user: UserWithProfiles;

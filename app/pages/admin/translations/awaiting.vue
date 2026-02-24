@@ -3,8 +3,8 @@ import { useNuxtApp, useFetch } from 'nuxt/app';
 import Suml from 'suml';
 
 import { deepSet, PermissionAreas } from '#shared/helpers.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 interface TranslationProposal {
     id: string;

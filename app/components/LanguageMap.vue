@@ -33,7 +33,7 @@ import locales from '../../locale/locales.ts';
 import walsLanguages from '../assets/languages.tsv';
 
 import { clearUrl } from '#shared/helpers.ts';
-import useDark from '~/composables/useDark.ts';
+import useDark from '~~/app/composables/useDark.ts';
 
 const MOBILE_BREAKPOINT = 992;
 

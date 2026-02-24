@@ -6,23 +6,10 @@ const setupFiles = ['./test/setup.ts'];
 export default defineConfig({
     test: {
         projects: [
-            {
-                test: {
-                    name: 'unit',
-                    include: ['test/**/*.test.ts'],
-                    exclude: ['test/**/*.nuxt.test.ts'],
-                    environment: 'node',
-                    alias: {
-                        '~~': new URL('.', import.meta.url).pathname,
-                        '~': new URL('./app', import.meta.url).pathname,
-                    },
-                    setupFiles,
-                },
-            },
             await defineVitestProject({
                 test: {
                     name: 'nuxt',
-                    include: ['test/**/*.nuxt.test.ts'],
+                    include: ['test/nuxt/*.test.ts'],
                     environment: 'nuxt',
                     environmentOptions: {
                         nuxt: {
@@ -34,8 +21,9 @@ export default defineConfig({
             }),
         ],
         reporters: ['default', 'junit'],
-        outputFile: 'junit.xml',
+        outputFile: 'test/results/nuxt/junit.xml',
         coverage: {
+            enabled: true,
             // This is needed as bun does not support the v8 coverage provider
             // https://vitest.dev/guide/coverage.html#v8-provider
             provider: 'istanbul',
@@ -45,8 +33,8 @@ export default defineConfig({
                 '**/.DS_Store',
                 '**/*.tsv', // the `./app/assets/locations.tsv` file seems to error with coverage
             ],
-            reporter: ['text-summary', 'cobertura', 'lcov', 'clover'],
-            reportsDirectory: './coverage',
+            reporter: ['text-summary', 'lcov'],
+            reportsDirectory: './test/results/nuxt/coverage',
         },
     },
 });

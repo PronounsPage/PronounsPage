@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { reactionOptions } from '#shared/blog/reactions.ts';
 import type { BlogReactions } from '#shared/blog/reactions.ts';
-import Tooltip from '~/components/Tooltip.vue';
-import { useMainStore } from '~/store/index.ts';
+import Tooltip from '~~/app/components/Tooltip.vue';
+import { useMainStore } from '~~/app/store/index.ts';
 
 const props = defineProps<{
     slug: string;

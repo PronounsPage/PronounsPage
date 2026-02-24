@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PermissionAreas } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

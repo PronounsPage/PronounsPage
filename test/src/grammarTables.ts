@@ -1,4 +1,6 @@
-import { expect } from 'vitest';
+import { expect } from 'bun:test';
+
+import { bunMatchers } from '../matchers.ts';
 
 import type { ExampleValues } from '#shared/language/examples.ts';
 import { expandVariantsForSection } from '#shared/language/grammarTables.ts';
@@ -8,6 +10,8 @@ import type {
     GrammarTablesDefinition, VariantsFromBaseConverter,
 } from '#shared/language/grammarTables.ts';
 import { MorphemeValues } from '#shared/language/morphemes.ts';
+
+expect.extend(bunMatchers as never);
 
 const getGrammarTableDefinitions = (grammarTablesDefinition: GrammarTablesDefinition): GrammarTableDefinition[] => {
     let grammarTableDefinitions: (GrammarTableDefinition | string)[];
@@ -43,7 +47,7 @@ export const checkContainsValidMorphemes = (
         const cellParts = getCellParts(grammarTablesDefinition, variantsFromBaseConverter, exampleValues);
         for (const cellPart of cellParts) {
             expect(morphemes).toContain(cellPart.morpheme);
-            expect(morphemes).toEqual(expect.arrayContaining([...cellPart.highlightsMorphemes ?? []]));
+            expect(morphemes).toHaveArrayContaining([...cellPart.highlightsMorphemes ?? []]);
         }
     }
 };

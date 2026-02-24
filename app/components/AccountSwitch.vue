@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import * as Sentry from '@sentry/nuxt';
 
-import { useMainStore } from '~/store/index.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 
 defineProps<{
     minimumCount?: number;

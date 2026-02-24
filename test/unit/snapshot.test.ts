@@ -5,10 +5,10 @@ import { promisify } from 'util';
 
 import { chromium } from '@playwright/test';
 import type { Browser, Page } from '@playwright/test';
+import { describe, it, beforeAll, afterAll, expect } from 'bun:test';
 import { execa } from 'execa';
 import type { ResultPromise } from 'execa';
 import tkKill from 'tree-kill';
-import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import { createRouter, createMemoryHistory } from 'vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 
@@ -205,14 +205,13 @@ if (!shouldRunSnapshotTests) {
     // Instead of passing shouldRunSnapshotTests to skip, we manually skip the
     // test suite here with a fake test. We do this since the describe blocks
     // are generated dynamically.
-    describe(
+    describe.skip(
         'Snapshot tests can only be run with the RUN_SNAPSHOT_TESTS environment variable set to true.',
-        { skip: true },
         () => {
-            it('should skip snapshot tests', () => {
-                // Empty test to avoid "no tests found" error.
+            it('skips snapshot tests', () => {
+                expect(true).toBe(true);
             });
-        },
+        }
     );
 } else {
     locales = getLocales();

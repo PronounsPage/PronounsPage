@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 const config = useConfig();
 

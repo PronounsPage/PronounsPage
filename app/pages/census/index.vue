@@ -2,9 +2,9 @@
 import { DateTime } from 'luxon';
 
 import { buildDict, shuffle, PermissionAreas } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import { useMainStore } from '~/store/index.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 import type { CensusNumberQuestion, CensusOptionsQuestion, CensusTextQuestion } from '~~/locale/config.ts';
 
 definePageMeta({

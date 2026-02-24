@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFetch } from 'nuxt/app';
 
-import { useSpellingStore } from '~/store/spelling.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 import type { ContactAuthor } from '~~/locale/config.ts';
 
 defineProps<{

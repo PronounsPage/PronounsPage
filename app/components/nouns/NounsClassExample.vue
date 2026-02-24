@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveDeclensionByCase, symbolsByNumeri } from '#shared/nouns.ts';
 import type { NounClass, NounConvention, NounWord, Numerus } from '#shared/nouns.ts';
-import { loadNounsData } from '~/src/data.ts';
+import { loadNounsData } from '~~/app/src/data.ts';
 
 const props = withDefaults(defineProps<{
     nounClass: NounClass & { key: string };

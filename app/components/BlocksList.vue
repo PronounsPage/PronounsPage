@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useFetch } from 'nuxt/app';
 
-import useDialogue from '~/composables/useDialogue.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();

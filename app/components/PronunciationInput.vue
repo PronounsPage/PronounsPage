@@ -2,7 +2,7 @@
 import { escapePronunciationString, unescapePronunciationString } from '#shared/helpers.ts';
 import { voices } from '#shared/pronunciation/voices.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
-import useConfig from '~/composables/useConfig.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
 
 const pronounciationModelValue = defineModel<string | null>('pronounciation', { required: true });
 const voiceModelValue = defineModel<VoiceKey | null>('voice', { required: true });

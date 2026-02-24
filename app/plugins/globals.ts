@@ -4,8 +4,8 @@ import type { Pinia } from 'pinia';
 import { decodeTime } from 'ulid';
 
 import { LoadScriptError } from '#shared/errors.ts';
-import { useMainStore } from '~/store/index.ts';
-import { useSpellingStore } from '~/store/spelling.ts';
+import { useMainStore } from '~~/app/store/index.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 
 declare global {
     interface Window {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Profile } from '#shared/profile.ts';
-import useDialogue from '~/composables/useDialogue.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 
 const props = defineProps<{

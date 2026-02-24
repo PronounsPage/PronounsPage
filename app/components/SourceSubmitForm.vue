@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Source } from '#shared/classes.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import { loadPronounLibrary } from '~/src/data.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import { loadPronounLibrary } from '~~/app/src/data.ts';
 
 type FormData = Pick<Source, 'pronouns' | 'type' | 'author' | 'title' | 'extra' | 'year' | 'fragments' | 'comment'
     | 'images' | 'link' | 'spoiler' | 'key'> & { base: string | null };

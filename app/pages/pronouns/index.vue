@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useConfig from '~/composables/useConfig.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.pronouns),

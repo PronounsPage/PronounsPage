@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T">
-import { useMainStore } from '~/store/index.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 
 const props = withDefaults(defineProps<{
     values: T[];

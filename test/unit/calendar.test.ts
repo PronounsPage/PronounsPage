@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 
 import { calendarEventsByLocale } from '~~/locale/calendar.ts';
 import locales from '~~/locale/locales.ts';

@@ -12,7 +12,7 @@
         "run-file": "bun run -r ./sentry.scripts.config.ts",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
-        "test": "vitest"
+        "nuxt-test": "vitest"
     },
     "imports": {
         "#root/*": "./*",
@@ -110,7 +110,6 @@
         "html-validate": "^10.0.0",
         "inquirer": "^13.0.2",
         "ioredis": "^5.6.0",
-        "jest-extended": "^7.0.0",
         "marked": "^0.7.0",
         "nuxt": "^4.3.0",
         "oxc-minify": "0.102.0",

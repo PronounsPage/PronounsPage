@@ -3,8 +3,8 @@ import { storeToRefs } from 'pinia';
 
 import { Day } from '#shared/calendar/helpers.ts';
 import { ImmutableArray } from '#shared/helpers.ts';
-import { loadCalendar } from '~/src/data.ts';
-import { useMainStore } from '~/store/index.ts';
+import { loadCalendar } from '~~/app/src/data.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 import logoSvg from '~~/public/logo/logo.svg?raw';
 
 const props = withDefaults(defineProps<{

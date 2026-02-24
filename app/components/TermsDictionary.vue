@@ -3,9 +3,9 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { TermsEntry } from '#shared/classes.ts';
 import { buildDict, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
-import type Table from '~/components/Table.vue';
-import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
-import { loadCalendar } from '~/src/data.ts';
+import type Table from '~~/app/components/Table.vue';
+import type TermsSubmitForm from '~~/app/components/TermsSubmitForm.vue';
+import { loadCalendar } from '~~/app/src/data.ts';
 
 const props = defineProps<{
     load?: boolean;

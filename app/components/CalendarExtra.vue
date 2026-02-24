@@ -2,8 +2,8 @@
 import type { Day, Year } from '#shared/calendar/helpers.ts';
 import { socialLinks } from '#shared/contact.ts';
 import { clearUrl, newDate } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 const props = defineProps<{
     day?: Day;

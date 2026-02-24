@@ -2,8 +2,8 @@
 import type { Source } from '#shared/classes.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
 import { changeSourceInjectionKey } from '#shared/injectionKeys.ts';
-import { loadPronounLibrary } from '~/src/data.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { loadPronounLibrary } from '~~/app/src/data.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 defineProps<{
     source: Source;

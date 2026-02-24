@@ -11,15 +11,15 @@ import type { Opinion } from '#shared/opinions.ts';
 import { ProfileVisibility } from '#shared/profile.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useDark from '~/composables/useDark.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useLinkUtils from '~/composables/useLinkUtils.ts';
-import useMainPronoun from '~/composables/useMainPronoun.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { useMainStore } from '~/store/index.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useDark from '~~/app/composables/useDark.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import useLinkUtils from '~~/app/composables/useLinkUtils.ts';
+import useMainPronoun from '~~/app/composables/useMainPronoun.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { loadCalendar, loadPronounLibrary } from '~~/app/src/data.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions'

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
-import { useSpellingStore } from '~/store/spelling.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 defineProps<{

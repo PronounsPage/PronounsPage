@@ -11,8 +11,8 @@ import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
 import type { Profile } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
 import { usernameRegex } from '#shared/username.ts';
-import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
-import { useMainStore } from '~/store/index.ts';
+import { getUrlForLocale, getUrlsForAllLocales } from '~~/app/src/domain.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 
 const { $translator: translator, $setToken: setToken, $removeToken: removeToken } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();

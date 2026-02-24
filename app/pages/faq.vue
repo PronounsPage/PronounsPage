@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import type Answer from '~/components/Answer.vue';
-import useConfig from '~/composables/useConfig.ts';
-import useHash from '~/composables/useHash.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type Answer from '~~/app/components/Answer.vue';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useHash from '~~/app/composables/useHash.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 type AnswerInstanceType = InstanceType<typeof Answer>;
 

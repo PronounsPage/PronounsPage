@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 
 import { hbsLatinToCyrillic } from '~~/locale/hbs/script.ts';
 

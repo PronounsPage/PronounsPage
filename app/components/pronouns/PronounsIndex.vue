@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { buildAnyPronounsList } from '#shared/buildPronoun.ts';
-import { loadPronounLibrary } from '~/src/data.ts';
+import { loadPronounLibrary } from '~~/app/src/data.ts';
 
 defineProps<{
     examples?: boolean;

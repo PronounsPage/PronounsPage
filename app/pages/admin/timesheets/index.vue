@@ -13,8 +13,8 @@ import {
     TRANSFER_METHODS as transferMethods,
 } from '#shared/timesheets.ts';
 import type { TimesheetData, Timesheet } from '#shared/timesheets.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();

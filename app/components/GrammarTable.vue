@@ -3,7 +3,7 @@ import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { expandVariantsForSection } from '#shared/language/grammarTables.ts';
 import type { GrammarTableDefinition, Variant, SectionDefinition } from '#shared/language/grammarTables.ts';
 import { symbolsByNumeri } from '#shared/nouns.ts';
-import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
+import { loadGrammarTableVariantsConverter } from '~~/app/src/data.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;

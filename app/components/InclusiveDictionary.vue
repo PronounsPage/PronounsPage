@@ -3,8 +3,8 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { InclusiveEntry } from '#shared/classes.ts';
 import { buildDict, clearUrl, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
-import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
-import type Table from '~/components/Table.vue';
+import type InclusiveSubmitForm from '~~/app/components/InclusiveSubmitForm.vue';
+import type Table from '~~/app/components/Table.vue';
 
 const props = defineProps<{
     load?: boolean;

@@ -7,7 +7,7 @@ import type { Pronoun, PronounLibrary, PronounUsage } from '#shared/classes.ts';
 import opinions from '#shared/opinions.ts';
 import type { Profile } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 export interface PronounOpinion extends PronounUsage {
     link: string;

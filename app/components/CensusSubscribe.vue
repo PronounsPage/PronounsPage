@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useDialogue from '~/composables/useDialogue.ts';
+import useDialogue from '~~/app/composables/useDialogue.ts';
 
 const email = ref('');
 const saving = ref(false);

@@ -3,8 +3,8 @@ import { EventLevel } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 import type { TermsEntry } from '#shared/classes.ts';
 import { buildImageUrl, PermissionAreas } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 const props = defineProps<{
     term: TermsEntry;

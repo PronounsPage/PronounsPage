@@ -2,9 +2,9 @@
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
 import { PermissionAreas } from '#shared/helpers.ts';
-import type { Dataset } from '~/components/Chart.vue';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { Dataset } from '~~/app/components/Chart.vue';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();

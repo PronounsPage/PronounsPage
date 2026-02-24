@@ -24,6 +24,8 @@ check:
     before_script:
         - apt-get update -y > /dev/null
         - apt-get install -qy git build-essential jq > /dev/null
+        - curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh # Rust installation used for test coverage conversion
+        - cargo install lcov2xml # used to convert lcov output to cobertura-xml for gitlab code coverage parsing
         - set -o pipefail
         - export NODE_ENV=development
         - >
@@ -54,8 +56,10 @@ check:
         - bun typecheck || record_failure
         - end_section
 
-        - start_section "Unit Tests"
-        - bun run test --coverage --silent --run || record_failure
+        - start_section "Complete Code Testing"
+        - bun test --coverage --silent --run || record_failure "Unit tests"
+        - bun run nuxt-test --silent --run || record_failure "Nuxt tests"
+        - cat test/bin/handle-results.sh | bash - || record_failure "Test result handling"
         - end_section
 
         - start_section "Check linting rules"

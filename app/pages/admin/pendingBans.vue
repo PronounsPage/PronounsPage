@@ -2,8 +2,8 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import { PermissionAreas } from '#shared/helpers.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 import localeDescriptions from '~~/locale/locales.ts';
 
 definePageMeta({

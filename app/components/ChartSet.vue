@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Dataset } from '~/components/Chart.vue';
+import type { Dataset } from '~~/app/components/Chart.vue';
 
 const props = defineProps<{
     name: string;

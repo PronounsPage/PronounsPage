@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useDark from '~/composables/useDark.ts';
+import useDark from '~~/app/composables/useDark.ts';
 
 useDark();
 </script>

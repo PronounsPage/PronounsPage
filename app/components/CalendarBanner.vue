@@ -2,7 +2,7 @@
 import useConfig from '../composables/useConfig.ts';
 
 import { Day } from '#shared/calendar/helpers.ts';
-import { loadCalendar } from '~/src/data.ts';
+import { loadCalendar } from '~~/app/src/data.ts';
 
 const props = withDefaults(defineProps<{
     day?: Day;

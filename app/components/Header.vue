@@ -7,8 +7,8 @@ import useConfig from '../composables/useConfig.ts';
 import forbidden from '#shared/forbidden.ts';
 import { newDate, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
-import type SearchDialogue from '~/components/search/SearchDialogue.vue';
-import { useMainStore } from '~/store/index.ts';
+import type SearchDialogue from '~~/app/components/search/SearchDialogue.vue';
+import { useMainStore } from '~~/app/store/index.ts';
 
 type HeaderTo = { link: string; name?: never } | { name: string; link?: never };
 

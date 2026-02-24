@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useHash from '~/composables/useHash.ts';
+import useHash from '~~/app/composables/useHash.ts';
 
 const props = defineProps<{
     tabs: (string | undefined)[];

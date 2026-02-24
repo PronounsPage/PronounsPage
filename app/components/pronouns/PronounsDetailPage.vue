@@ -3,9 +3,9 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { ExampleCategory, SourceLibrary } from '#shared/classes.ts';
 import type { Pronoun } from '#shared/classes.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { loadPronounExamples, loadPronounLibrary } from '~~/app/src/data.ts';
 
 const props = defineProps<{
     pronoun: Pronoun;

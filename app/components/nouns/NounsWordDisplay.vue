@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveDeclensionByCase, resolveFirstDeclension } from '#shared/nouns.ts';
 import type { NounWord, Numerus } from '#shared/nouns.ts';
-import { loadNounsData, loadNounAbbreviations } from '~/src/data.ts';
+import { loadNounsData, loadNounAbbreviations } from '~~/app/src/data.ts';
 
 const props = defineProps<{
     word: NounWord;

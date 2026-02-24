@@ -1,4 +1,8 @@
-import type CustomMatchers from 'jest-extended';
+import type {
+    BuiltinMatchers as BunMatchers,
+    BuiltinAsymmetricMatchers as BunAsymmetricMatchers,
+    Expect as BunExpect,
+} from 'bun:test';
 import 'vitest';
 import type {
     AsymmetricMatchersContaining as VitestAsymmetricMatchersContaining,
@@ -23,12 +27,19 @@ interface MyCustomMatchers<R> {
     toBeValidMessageFormat2Syntax(key: string): R;
     toBeValidHTML(): Promise<R>;
     toHaveValidMorphemes(morphemes: string[]): R;
+    toHaveArrayContaining(sample: unknown[]): R;
 }
 
 declare module 'vitest' {
-    interface Assertion<T> extends CustomMatchers<T>, MyCustomMatchers<T>, VitestAssertion<T> { }
-    interface AsymmetricMatchersContaining<T> extends CustomMatchers<T>, MyCustomMatchers<T>, VitestAsymmetricMatchersContaining<T> { }
-    interface ExpectStatic extends CustomMatchers, MyCustomMatchers, VitestExpectStatic {
+    interface Assertion<T> extends MyCustomMatchers<T>, VitestAssertion<T> { }
+    interface AsymmetricMatchersContaining<T> extends MyCustomMatchers<T>, VitestAsymmetricMatchersContaining<T> { }
+    interface ExpectStatic extends MyCustomMatchers, VitestExpectStatic {
         arrayContaining<T>(sample: readonly T[]): import('@vitest/expect').AsymmetricMatcher<T[]>;
     }
+}
+
+declare module 'bun:test' {
+    interface Matchers<T> extends MyCustomMatchers<T>, BunMatchers<T> { }
+    interface AsymmetricMatchers<T> extends MyCustomMatchers<T>, BunAsymmetricMatchers<T> { }
+    interface Expect extends MyCustomMatchers, BunExpect {}
 }

@@ -6,8 +6,8 @@ import useSimpleHead from '../composables/useSimpleHead.ts';
 
 import { random } from '#shared/helpers.ts';
 import type { Admin } from '#shared/user.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { useSpellingStore } from '~/store/spelling.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
+import { useSpellingStore } from '~~/app/store/spelling.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 definePageMeta({

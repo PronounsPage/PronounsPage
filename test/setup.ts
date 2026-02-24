@@ -1,14 +1,8 @@
-import * as matchers from 'jest-extended';
-import { expect } from 'vitest';
+import { expect as bunExpect } from 'bun:test';
+import { expect as vitestExpect } from 'vitest';
 
-import { toBeValidHTML, toBeValidPath, toMatchBaseTranslationSchema, toHaveValidMorphemes, toBeValidMessageFormat2Syntax } from './matchers.ts';
+import { vitestMatchers, bunMatchers } from './matchers.ts';
 
-expect.extend(matchers);
+vitestExpect.extend(vitestMatchers);
 
-expect.extend({
-    toBeValidHTML,
-    toBeValidPath,
-    toMatchBaseTranslationSchema,
-    toHaveValidMorphemes,
-    toBeValidMessageFormat2Syntax,
-});
+bunExpect.extend(bunMatchers as never);

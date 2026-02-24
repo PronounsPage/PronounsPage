@@ -2,7 +2,7 @@
 import { capitalise } from '#shared/helpers.ts';
 import { getFirstDeclension, resolveArticles, resolveDeclensionByCase } from '#shared/nouns.ts';
 import type { Numerus, NounWord } from '#shared/nouns.ts';
-import { loadNounsData } from '~/src/data.ts';
+import { loadNounsData } from '~~/app/src/data.ts';
 
 const props = withDefaults(defineProps<{
     word: NounWord;

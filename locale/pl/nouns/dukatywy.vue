@@ -9,7 +9,7 @@ import type { Source } from '#shared/classes.ts';
 import { neutralGenderNameInjectionKey } from '#shared/injectionKeys.ts';
 import { availableGenders, genders, numeri, symbolsByNumeri } from '#shared/nouns.ts';
 import type { NounDeclension, NounWords } from '#shared/nouns.ts';
-import useConfig from '~/composables/useConfig.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
 
 definePageMeta({

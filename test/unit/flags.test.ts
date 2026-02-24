@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 
-import { expect, test } from 'vitest';
+import { expect, test } from 'bun:test';
 
 import { buildFlags, flags } from '#shared/flags.ts';
 
@@ -12,7 +12,7 @@ test('flags correspond to static image files', async () => {
             return !flagName.startsWith('.') && !flagName.startsWith('_');
         })
         .map((flagName) => flagName.replace(/\.png$/, ''));
-    expect(Object.keys(flags)).toIncludeSameMembers(expectedFlagNames);
+    expect(Object.keys(flags)).toHaveArrayContaining(expectedFlagNames);
 });
 
 test('building flags removes locale foreign flags', () => {

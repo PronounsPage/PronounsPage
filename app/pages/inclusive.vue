@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.inclusive),

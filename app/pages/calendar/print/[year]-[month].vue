@@ -3,8 +3,8 @@ import { Info } from 'luxon';
 import { setPageLayout, useNuxtApp, useRoute } from 'nuxt/app';
 
 import { Day, iterateMonth } from '#shared/calendar/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import { loadCalendar } from '~/src/data.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import { loadCalendar } from '~~/app/src/data.ts';
 
 definePageMeta({
     name: 'calendarPrintMont',

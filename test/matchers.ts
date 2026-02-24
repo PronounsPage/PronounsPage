@@ -1,4 +1,5 @@
 import type { AsyncExpectationResult, SyncExpectationResult, MatcherState } from '@vitest/expect';
+import type { CustomMatcher } from 'bun:test';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import { parseMessage, validate } from 'messageformat';
@@ -33,26 +34,6 @@ const validator = new HtmlValidate({
     },
 });
 
-export async function toBeValidHTML(actual: string): AsyncExpectationResult {
-    const validatorReport = await validator.validateString(actual);
-    const results: Result[] = validatorReport.results;
-    const messages = results
-        .flatMap((result) => result.messages)
-        .map((message) => `${message.ruleId} at ${message.line}:${message.column} (${message.selector})\n\t${message.message}`);
-
-    if (messages.length > 0) {
-        return {
-            message: () => `expected to be valid HTML\n\n${messages.join('\n')}`,
-            pass: false,
-        };
-    } else {
-        return {
-            message: () => 'expected to be invalid HTML',
-            pass: true,
-        };
-    }
-}
-
 function specificTypeOf(value: unknown): string | null {
     if (typeof value === 'object') {
         if (value === null) {
@@ -64,21 +45,6 @@ function specificTypeOf(value: unknown): string | null {
         }
     } else {
         return typeof value;
-    }
-}
-
-export function toMatchBaseTranslationSchema(actual: Translations): SyncExpectationResult {
-    const messages = recursivelyValidateSchema(actual, baseTranslations);
-    if (messages.length > 0) {
-        return {
-            message: () => `expected translations to match schema of base translations\n\n${messages.join('\n')}`,
-            pass: false,
-        };
-    } else {
-        return {
-            message: () => 'expected translations to mismatch schema of base translations',
-            pass: true,
-        };
     }
 }
 
@@ -100,74 +66,247 @@ function recursivelyValidateSchema(actual: Translations, base: Translations, par
     return messages;
 }
 
-export function toBeValidPath(
-    this: MatcherState,
-    actual: string,
-    router: Router,
-    config: Config,
-    translator: Translator,
-    pronouns: Record<string, Pronoun>,
-    key: string,
-): SyncExpectationResult {
-    const location = router.resolve(actual);
-    const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
-    if (pass) {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
-                'to not be a known internal link',
-            pass: true,
-        };
-    } else {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
-                'to be a known internal link',
-            pass: false,
-        };
-    }
-}
+export const vitestMatchers = {
+    async toBeValidHTML(actual: string): AsyncExpectationResult {
+        const validatorReport = await validator.validateString(actual);
+        const results: Result[] = validatorReport.results;
+        const messages = results
+            .flatMap((result) => result.messages)
+            .map((message) => `${message.ruleId} at ${message.line}:${message.column} (${message.selector})\n\t${message.message}`);
 
-export function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
-    const containedMorphemes = Example.parse(actual).parts
-        .filter((part) => typeof part !== 'string' && part.type === 'morpheme')
-        .map((part) => part.morpheme);
-    const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
-    if (unknownMorphemes.length > 0) {
-        return {
-            message: () => `expected example '${actual}' to have valid morphemes,` +
-                ` but these are unknown:\n${unknownMorphemes.join(', ')}`,
-            pass: false,
-        };
-    } else {
-        return {
-            message: () => 'expected example to have invalid morphemes',
-            pass: true,
-        };
-    }
-}
+        if (messages.length > 0) {
+            return {
+                message: () => `expected to be valid HTML\n\n${messages.join('\n')}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => 'expected to be invalid HTML',
+                pass: true,
+            };
+        }
+    },
+    toMatchBaseTranslationSchema(actual: Translations): SyncExpectationResult {
+        const messages = recursivelyValidateSchema(actual, baseTranslations);
+        if (messages.length > 0) {
+            return {
+                message: () => `expected translations to match schema of base translations\n\n${messages.join('\n')}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => 'expected translations to mismatch schema of base translations',
+                pass: true,
+            };
+        }
+    },
+    toBeValidPath(
+        this: MatcherState,
+        actual: string,
+        router: Router,
+        config: Config,
+        translator: Translator,
+        pronouns: Record<string, Pronoun>,
+        key: string,
+    ): SyncExpectationResult {
+        const location = router.resolve(actual);
+        const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
+        if (pass) {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
+                    'to not be a known internal link',
+                pass: true,
+            };
+        } else {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
+                    'to be a known internal link',
+                pass: false,
+            };
+        }
+    },
+    toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
+        const containedMorphemes = Example.parse(actual).parts
+            .filter((part) => typeof part !== 'string' && part.type === 'morpheme')
+            .map((part) => part.morpheme);
+        const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
+        if (unknownMorphemes.length > 0) {
+            return {
+                message: () => `expected example '${actual}' to have valid morphemes,` +
+                    ` but these are unknown:\n${unknownMorphemes.join(', ')}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => 'expected example to have invalid morphemes',
+                pass: true,
+            };
+        }
+    },
+    toBeValidMessageFormat2Syntax(
+        this: MatcherState,
+        actual: string,
+        key: string,
+    ): SyncExpectationResult {
+        let error = undefined;
+        try {
+            const message = parseMessage(actual);
+            validate(message);
+        } catch (caughtError) {
+            error = caughtError;
+        }
+        if (error === undefined) {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                    'to be invalid MessageFormat 2 syntax',
+                pass: true,
+            };
+        } else {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                    `to be valid MessageFormat 2 syntax: ${error}`,
+                pass: false,
+            };
+        }
+    },
+    toHaveArrayContaining<T>(
+        this: MatcherState,
+        actual: readonly T[],
+        sample: readonly T[]
+    ): SyncExpectationResult {
+        const missingElements = sample.filter((element) => !actual.includes(element));
+        if (missingElements.length > 0) {
+            return {
+                message: () => `expected array to contain ${this.utils.printExpected(sample)}, but these elements were missing:\n` +
+                    `${this.utils.printReceived(missingElements)}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => `expected array to not contain ${this.utils.printExpected(sample)}`,
+                pass: true,
+            };
+        }
+    },
+};
 
-export function toBeValidMessageFormat2Syntax(
-    this: MatcherState,
-    actual: string,
-    key: string,
-): SyncExpectationResult {
-    let error = undefined;
-    try {
-        const message = parseMessage(actual);
-        validate(message);
-    } catch (caughtError) {
-        error = caughtError;
-    }
-    if (error === undefined) {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
-                'to be invalid MessageFormat 2 syntax',
-            pass: true,
-        };
-    } else {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
-                `to be valid MessageFormat 2 syntax: ${error}`,
-            pass: false,
-        };
-    }
-}
+export const bunMatchers = {
+    toBeValidHTML: async function (actual: string) {
+        const validatorReport = await validator.validateString(actual);
+        const results: Result[] = validatorReport.results;
+        const messages = results
+            .flatMap((result) => result.messages)
+            .map((message) => `${message.ruleId} at ${message.line}:${message.column} (${message.selector})\n\t${message.message}`);
+
+        if (messages.length > 0) {
+            return {
+                message: () => `expected to be valid HTML\n\n${messages.join('\n')}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => 'expected to be invalid HTML',
+                pass: true,
+            };
+        }
+    } as CustomMatcher<string, []>,
+    toMatchBaseTranslationSchema: function (actual: Translations) {
+        const messages = recursivelyValidateSchema(actual, baseTranslations);
+        if (messages.length > 0) {
+            return {
+                message: () => `expected translations to match schema of base translations\n\n${messages.join('\n')}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => 'expected translations to mismatch schema of base translations',
+                pass: true,
+            };
+        }
+    } as CustomMatcher<Translations, []>,
+    toBeValidPath: function (
+        actual: string,
+        router: Router,
+        config: Config,
+        translator: Translator,
+        pronouns: Record<string, Pronoun>,
+        key: string,
+    ) {
+        const location = router.resolve(actual);
+        const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
+        if (pass) {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
+                    'to not be a known internal link',
+                pass: true,
+            };
+        } else {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
+                    'to be a known internal link',
+                pass: false,
+            };
+        }
+    } as CustomMatcher<string, [Router, Config, Translator, Record<string, Pronoun>, string]>,
+    toHaveValidMorphemes: function (actual: string, morphemes: string[]) {
+        const containedMorphemes = Example.parse(actual).parts
+            .filter((part) => typeof part !== 'string' && part.type === 'morpheme')
+            .map((part) => part.morpheme);
+        const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
+        if (unknownMorphemes.length > 0) {
+            return {
+                message: () => `expected example '${actual}' to have valid morphemes,` +
+                    ` but these are unknown:\n${unknownMorphemes.join(', ')}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => 'expected example to have invalid morphemes',
+                pass: true,
+            };
+        }
+    } as CustomMatcher<string, [string[]]>,
+    toBeValidMessageFormat2Syntax: function (
+        actual: string,
+        key: string,
+    ) {
+        let error = undefined;
+        try {
+            const message = parseMessage(actual);
+            validate(message);
+        } catch (caughtError) {
+            error = caughtError;
+        }
+        if (error === undefined) {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                    'to be invalid MessageFormat 2 syntax',
+                pass: true,
+            };
+        } else {
+            return {
+                message: () => `expected ${this.utils.printReceived(actual)} in ${this.utils.printReceived(key)} ` +
+                    `to be valid MessageFormat 2 syntax: ${error}`,
+                pass: false,
+            };
+        }
+    } as CustomMatcher<string, [string]>,
+    toHaveArrayContaining: function (
+        actual: unknown[],
+        sample: unknown[],
+    ) {
+        const missingElements = sample.filter((element) => !actual.includes(element));
+        if (missingElements.length > 0) {
+            return {
+                message: () => `expected array to contain ${this.utils.printExpected(sample)}, but these elements were missing:\n` +
+                    `${this.utils.printReceived(missingElements)}`,
+                pass: false,
+            };
+        } else {
+            return {
+                message: () => `expected array to not contain ${this.utils.printExpected(sample)}`,
+                pass: true,
+            };
+        }
+    } as CustomMatcher<unknown[], [unknown[]]>,
+};

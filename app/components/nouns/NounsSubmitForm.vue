@@ -4,7 +4,7 @@ import { fromUnionEntries, PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
 import { filterIrregularWords, genders } from '#shared/nouns.ts';
 import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '#shared/nouns.ts';
-import { loadNounAbbreviations } from '~/src/data.ts';
+import { loadNounAbbreviations } from '~~/app/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 
 interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {

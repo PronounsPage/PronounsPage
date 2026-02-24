@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Pronoun } from '#shared/classes.ts';
 import type { Example } from '#shared/language/examples.ts';
-import { loadPronounExamples } from '~/src/data.ts';
+import { loadPronounExamples } from '~~/app/src/data.ts';
 
 const props = withDefaults(defineProps<{
     pronoun: Pronoun;

@@ -3,8 +3,8 @@ import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import type { AbuseReport } from '#shared/classes';
 import { PermissionAreas } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
 
 definePageMeta({
     path: '/admin/abuse-reports',

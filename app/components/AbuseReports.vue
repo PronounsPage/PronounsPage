@@ -88,7 +88,7 @@ import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
 // TODO import type { AbuseReport } from '#shared/classes.js';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 export default {
     props: {

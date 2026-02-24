@@ -1,12 +1,12 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 
+import { checkContainsValidMorphemes } from '#root/test/src/grammarTables.ts';
 import { parsePronouns } from '#shared/buildPronoun.ts';
-import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
+import { loadGrammarTableVariantsConverter } from '~~/app/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import allLocales from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
-import { checkContainsValidMorphemes } from '~~/test/shared/language/grammarTables.ts';
 
 describe.each(allLocales)('config for $code', async ({ code }) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
@@ -24,13 +24,13 @@ describe.each(allLocales)('config for $code', async ({ code }) => {
         if (!config.pronouns.null || config.pronouns.null.morphemes === undefined) {
             return;
         }
-        expect(config.pronouns.morphemes).toEqual(expect.arrayContaining(Object.keys(config.pronouns.null.morphemes)));
+        expect(config.pronouns.morphemes).toHaveArrayContaining(Object.keys(config.pronouns.null.morphemes));
     });
     test('pronouns.null.emoji contain valid morphemes', () => {
         if (!config.pronouns.emoji) {
             return;
         }
-        expect(config.pronouns.morphemes).toEqual(expect.arrayContaining(Object.keys(config.pronouns.emoji.morphemes)));
+        expect(config.pronouns.morphemes).toHaveArrayContaining(Object.keys(config.pronouns.emoji.morphemes).sort());
     });
     test('pronouns.grammarTables contain valid morphemes', () => {
         if (!config.pronouns.enabled || !config.pronouns.grammarTables) {

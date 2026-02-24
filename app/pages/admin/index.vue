@@ -5,9 +5,9 @@ import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { formatFonts } from '#shared/fonts.ts';
 import { newDate, PermissionAreas } from '#shared/helpers.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadConfig } from '~/src/data.ts';
-import { useMainStore } from '~/store/index.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { loadConfig } from '~~/app/src/data.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 

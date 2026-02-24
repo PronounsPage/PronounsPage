@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
-import useConfig from '~/composables/useConfig.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
 
 withDefaults(defineProps<{
     pronunciation: string;

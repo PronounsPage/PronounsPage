@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useRoute, useNuxtApp } from '#app';
 import { clearUrl } from '#shared/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import useConfig from '~~/app/composables/useConfig.ts';
+import useSimpleHead from '~~/app/composables/useSimpleHead.ts';
+import { getUrlForLocale } from '~~/app/src/domain.ts';
 
 const { $locales: locales, $t, $translator: translator } = useNuxtApp();
 const config = useConfig();

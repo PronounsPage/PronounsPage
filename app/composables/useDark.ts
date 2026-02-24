@@ -3,7 +3,7 @@ import { computed, onMounted } from 'vue';
 
 import { useHead } from '#imports';
 import { sessionCookieSetting } from '#shared/cookieSettings.ts';
-import { useMainStore } from '~/store/index.ts';
+import { useMainStore } from '~~/app/store/index.ts';
 
 export type Mode = 'light' | 'dark' | 'automatic';
 

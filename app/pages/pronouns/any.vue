@@ -2,7 +2,7 @@
 import { buildAnyPronounsList, normaliseKey } from '#shared/buildPronoun.ts';
 import { ExampleCategory } from '#shared/classes.ts';
 import type { Pronoun, MergedPronounGroup } from '#shared/classes.ts';
-import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
+import { loadPronounExamples, loadPronounLibrary } from '~~/app/src/data.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

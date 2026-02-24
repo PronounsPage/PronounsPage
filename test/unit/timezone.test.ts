@@ -1,7 +1,7 @@
+import { beforeAll, describe, expect, test, vi } from 'bun:test';
 import { DateTime } from 'luxon';
-import { beforeAll, describe, expect, test, vi } from 'vitest';
 
-import useTimezone from '~/composables/useTimezone.ts';
+import useTimezone from '~~/app/composables/useTimezone.ts';
 
 describe('timezone info', () => {
     const { getTimezoneInfo } = useTimezone();

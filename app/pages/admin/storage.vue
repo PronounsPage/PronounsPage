@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PermissionAreas } from '#shared/helpers.ts';
 import { adminStorageRefreshInjectionKey } from '#shared/injectionKeys.ts';
-import AdminStorageTree from '~/components/admin/AdminStorageTree.vue';
+import AdminStorageTree from '~~/app/components/admin/AdminStorageTree.vue';
 
 const sizesAsyncData = useFetch('/api/admin/storage/sizes', { lazy: true });
 
