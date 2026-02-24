@@ -1,9 +1,9 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends Record<K, PropertyKey>, K extends keyof T">
 import Columnist from 'avris-columnist';
 
 withDefaults(defineProps<{
-    items: any[]; // eslint-disable-line @typescript-eslint/no-explicit-any
-    itemKey: string | number;
+    items: T[];
+    itemKey: K;
     columnClass?: string;
 }>(), {
     columnClass: 'col-6 col-lg-4 mb-3',

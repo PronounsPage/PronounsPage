@@ -12,6 +12,7 @@ withDefaults(defineProps<{
     </div>
 </template>
 
+<!-- TODO scoped doesn't seem to work with MDC? -->
 <style lang="scss">
 .alert > p:last-child {
     margin-bottom: 0;

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import type { LocaleCode } from '~~/locale/locales';
 
 defineProps<{
-    v: Record<LocaleCode, string>;
+    v: Record<LocaleCode, MarkdownPostData['slug']>;
 }>();
 
 const { $locales: locales } = useNuxtApp();

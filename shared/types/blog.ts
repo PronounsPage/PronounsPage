@@ -4,11 +4,11 @@ export type MarkdownPostData = MDCData & {
     slug: string;
     publishedDate: string;
     authors: string[];
-    heroImg: {
+    heroImg?: {
         src: string;
         alt: string;
         className: string[];
-    } | undefined;
+    };
 };
 
 export interface MarkdownPost extends MDCParserResult {
