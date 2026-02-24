@@ -1338,7 +1338,7 @@ flags:
     Trixic: 'Inema ulipo (Trixic)'
     Two_Spirit: 'Duspirita'
     Unlabeled: 'Sen etikedo'
-    Xenogender: 'Fremdgenra'
+    Xenogender: 'Ksenogenra'
 
 flags_alt:
     _black-ribbon: 'Nigra rubando'
@@ -1480,7 +1480,7 @@ calendar:
         mspec_gay_day: 'Tago de Videbleco kaj Scio pri Gejoj sur la Plurseksema Spektro'
         aids_vaccine_day: 'Monda Tago de Vakcino kontraŭ Aidoso'
         black_hiv_awareness_day: 'Tago de Scio pri Nigruloj kun HIV/Aidoso'
-        xenogender_day: 'Tago de Videbleco de Fremdgenruloj'
+        xenogender_day: 'Tago de Videbleco de Ksenogenruloj'
         hate_crime_awareness_week: 'Semajno de Scio pri Malam-Krimo'
         deaf_awareness_week: 'Semajno de Scio pri Surdaj GLAT-uloj'
         stonewall_day: 'Datreveno de la {#link to=|https://eo.wikipedia.org/wiki/Ribelo_de_Stonewall|}Ribelo de Stonewall{/link}'
