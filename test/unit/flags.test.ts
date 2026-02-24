@@ -1,6 +1,5 @@
-import fs from 'node:fs/promises';
-
 import { expect, test } from 'bun:test';
+import fs from 'node:fs/promises';
 
 import { buildFlags, flags } from '#shared/flags.ts';
 

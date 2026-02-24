@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
+import { configWithPronouns } from '#root/test/src/config.ts';
+import pronounsFactory, { generated as generatedPronouns } from '#root/test/src/pronouns.ts';
 import { MergedPronounGroup, PronounGroup, PronounLibrary } from '#shared/classes.ts';
 import { Example } from '#shared/language/examples.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import { configWithPronouns } from '#root/test/src/config.ts';
-import pronounsFactory, { generated as generatedPronouns } from '#root/test/src/pronouns.ts';
 
 const translations: Translations = {
     pronouns: {

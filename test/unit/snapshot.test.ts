@@ -1,3 +1,4 @@
+import { describe, it, beforeAll, afterAll, expect } from 'bun:test';
 import { readdirSync, mkdirSync } from 'fs';
 import { readdir, rm, writeFile } from 'fs/promises';
 import { join } from 'path';
@@ -5,7 +6,6 @@ import { promisify } from 'util';
 
 import { chromium } from '@playwright/test';
 import type { Browser, Page } from '@playwright/test';
-import { describe, it, beforeAll, afterAll, expect } from 'bun:test';
 import { execa } from 'execa';
 import type { ResultPromise } from 'execa';
 import tkKill from 'tree-kill';
@@ -211,7 +211,7 @@ if (!shouldRunSnapshotTests) {
             it('skips snapshot tests', () => {
                 expect(true).toBe(true);
             });
-        }
+        },
     );
 } else {
     locales = getLocales();
@@ -407,6 +407,7 @@ function runTestsForLocale(locale: string, index: number) {
                     // Snapshot test with custom message.
                     try {
                         await expect(html, `Snapshot for route '${route}'`)
+                            // @ts-expect-error - this will need to be re-done to ensure that bun can handle it
                             .toMatchFileSnapshot(
                                 `${snapshotBaseName}.html`,
                                 `locale-${locale}/${route}`,

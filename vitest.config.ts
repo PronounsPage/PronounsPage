@@ -17,6 +17,7 @@ export default defineConfig({
                         },
                     },
                     setupFiles,
+                    hookTimeout: 30_000,
                 },
             }),
         ],

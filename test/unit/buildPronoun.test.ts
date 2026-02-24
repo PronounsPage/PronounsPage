@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
+import { configWithPronouns } from '#root/test/src/config.ts';
+import pronounsFactory, { generated as generatedPronouns } from '#root/test/src/pronouns.ts';
 import { buildPronoun, buildPronounUsage } from '#shared/buildPronoun.ts';
 import { PronounGroup, Pronoun, PronounLibrary } from '#shared/classes.ts';
 import { deepSet } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { NullPronounsConfig } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import { configWithPronouns } from '#root/test/src/config.ts';
-import pronounsFactory, { generated as generatedPronouns } from '#root/test/src/pronouns.ts';
 
 const translations: Translations = {};
 

@@ -1,7 +1,7 @@
+import { describe, expect, test } from 'bun:test';
 import fs from 'node:fs/promises';
 
 import marked from 'marked';
-import { describe, expect, test } from 'bun:test';
 
 import { extractMetadata } from '#shared/blog/metadata.ts';
 import parseMarkdown from '#shared/parseMarkdown.ts';

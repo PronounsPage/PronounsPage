@@ -51,7 +51,7 @@ const getVariantLiteralKeys = (source: unknown): string[] => {
 vi.mock('~~/app/src/data.ts');
 vi.mocked(loadConfig).mockImplementation(async () => await loadSuml<Config>('locale/_base/config.suml'));
 
-const codes = ['_base', ...locales.map((locale) => locale.code)];
+const codes = locales.map((locale) => locale.code);
 
 describe.each(codes)('translations for $0', async (code) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);

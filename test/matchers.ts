@@ -1,5 +1,6 @@
-import type { AsyncExpectationResult, SyncExpectationResult, MatcherState } from '@vitest/expect';
 import type { CustomMatcher } from 'bun:test';
+
+import type { AsyncExpectationResult, SyncExpectationResult, MatcherState } from '@vitest/expect';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import { parseMessage, validate } from 'messageformat';
@@ -172,7 +173,7 @@ export const vitestMatchers = {
     toHaveArrayContaining<T>(
         this: MatcherState,
         actual: readonly T[],
-        sample: readonly T[]
+        sample: readonly T[],
     ): SyncExpectationResult {
         const missingElements = sample.filter((element) => !actual.includes(element));
         if (missingElements.length > 0) {
