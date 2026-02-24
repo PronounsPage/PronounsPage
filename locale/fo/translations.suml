@@ -1279,13 +1279,14 @@ census:
     shareButton: >
         Vilt tú hoyra um, nær næsta útgávan av spurnakanningin verður?
         Tú kanst skriva tína teldupostadressu her – vit senda tær tveir teldupostar 
-        fyri hvørja útgávu: nær nýggja útgávan byrjar, og tá vit geva spurnakanningina 
-        út. Tín teldupostadressa verður sjálvandi ikki knýtt at tínum svarum.
+        fyri hvørja útgávu: nær nýggja útgávan byrjar, og tá vit geva spurnakanningina út.
+        Tín teldupostadressa verður sjálvandi ikki knýtt at tínum svarum.
     subscribe:
         encouragement: >
-            Vilt tú hoyra um nær næsta útgávan av spurnakanningin verður?
-            Tú kanst skriva tína teldupostaddressu her – vit senda tær tveir teldupostar fyri hvørja útgávu: nær nýggja útgávan byrjar, og tá vit geva spurnakanningina út.
-            Tín teldupostaddressa verður sjálvandi ikki knýtt at tínum svarum.
+            Vilt tú hoyra um, nær næsta útgávan av spurnakanningin verður?
+            Tú kanst skriva tína teldupostadressu her – vit senda tær tveir teldupostar
+            fyri hvørja útgávu: nær nýggja útgávan byrjar, og tá vit geva spurnakanningina út.
+            Tín teldupostadressa verður sjálvandi ikki knýtt at tínum svarum.
         action: 'Melda teg til'
         unsubscribe: 'Melda teg frá'
         success: 'Vit hava goymt tína teldupostaddressu og fara at minna teg á næstu útgávuna!'
