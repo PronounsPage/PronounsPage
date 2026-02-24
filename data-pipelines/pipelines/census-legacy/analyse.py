@@ -13,7 +13,7 @@ import shutil
 year = datetime.now().year
 projectDir = Path(__file__).parent
 inputDir = projectDir / 'input'
-outputDir = projectDir.parent / 'locale' / 'pl' / 'docs' / f'spis-{year}'
+outputDir = projectDir.parent.parent.parent / 'locale' / 'pl' / 'docs' / f'spis-{year}'
 openFigs = False
 
 colours = ['#c71585']

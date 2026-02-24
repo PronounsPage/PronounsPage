@@ -25,6 +25,10 @@ tmp
 /junit.xml
 /public/banners
 
+/data-pipelines/data
+__marimo__
+__pycache__
+
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
 # Logs

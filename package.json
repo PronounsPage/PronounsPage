@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "private": true,
     "type": "module",
+    "license": "LicenseRef-OQL-1.4",
     "scripts": {
         "cli": "IS_CLI=true bun bin",
         "prepare-dev": "nuxt prepare && bun cli utils generate",
@@ -25,7 +26,7 @@
         "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
         "@sentry/bun": "^10.38.0",
         "@sentry/cli": "^2.31.0",
-        "@sentry/nuxt": "^10.34.0",
+        "@sentry/nuxt": "^10.39.0",
         "abort-controller": "^3.0.0",
         "canvas": "^3.2.0",
         "clipboard": "^2.0.11",
@@ -101,7 +102,7 @@
         "eslint-formatter-gitlab": "^7.0.1",
         "eslint-plugin-json-schema-validator": "^6.0.3",
         "eslint-plugin-jsonc": "^2.21.1",
-        "eslint-plugin-yml": "^3.1.2",
+        "eslint-plugin-yml": "^3.2.1",
         "execa": "^9.6.1",
         "express": "^4.22.1",
         "express-session": "^1.17.1",
@@ -140,9 +141,15 @@
         "@sentry/cli",
         "canvas",
         "esbuild",
+        "puppeteer",
         "sharp",
         "sqlite3",
         "unrs-resolver",
         "vue-demi"
-    ]
+    ],
+    "overrides": {
+        "minimatch": "^10.2.2",
+        "fast-xml-parser": "^5.3.6",
+        "qs": "^6.14.2"
+    }
 }
