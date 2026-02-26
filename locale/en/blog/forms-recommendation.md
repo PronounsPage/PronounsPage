@@ -30,7 +30,7 @@ then you might as well stop reading now — if you don't care about inclusivity,
 ## Explain why you need to know the gender
 
 Binary cisgender people don't usually treat the information about their gender as something personal or confidential.
-Coming out doesn't threaten them with social ostracism, job loss, problems at school…
+Coming out doesn't threaten them with social exclusion, job loss, problems at school…
 However, transgender people often have to be very careful about who they tell about their identity and how.
 
 That's why it's worth explaining in your form _why_ you need this confidential data.
@@ -53,7 +53,7 @@ Gender identity?
 
 Legal gender?
 
- - M/F/X (some countries have a third designation; available to varying degrees for different people)
+ - M/F/X (some countries have three or more designations; available to varying degrees for different people)
  - not every trans person changes their gender marker in documents,
    even though they function daily as a person of a different gender than the one assigned to them
 
@@ -489,7 +489,7 @@ and it might help respondents familiarize themselves with the topic.
                     <div class="form-check">
                         <label class="form-check-label">
                             <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
-                            First name only
+                            Full name only
                         </label>
                     </div>
                     <div class="form-check">
@@ -513,7 +513,8 @@ and it might help respondents familiarize themselves with the topic.
                     <label><strong>How should we refer to you?</strong></label>
                     <p><small>
                         <i class="fal fa-info-circle"></i>
-                        More information can be found at <a href="#" style="text-decoration: underline; white-space: nowrap">pronouns.page</a>
+                        More information can be found at
+                        <a href="https://en.pronouns.page/pronouns" target="_blank" rel="noopener" style="text-decoration: underline; white-space: nowrap">pronouns.page</a>
                     </small></p>
                     <div class="form-check">
                         <label class="form-check-label">

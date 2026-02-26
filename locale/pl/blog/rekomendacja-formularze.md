@@ -509,7 +509,8 @@ może to pomóc osobom respondenckim zapoznać się z tematem.
                     <label><strong>Jak mamy się do Ciebie zwracać?</strong></label>
                     <p><small>
                         <i class="fal fa-info-circle"></i>
-                        Więcej informacji znajdziesz na stronie <a href="#" style="text-decoration: underline; white-space: nowrap">zaimki.pl</a>
+                        Więcej informacji znajdziesz na stronie
+                        <a href="https://zaimki.pl" target="_blank" rel="noopener" style="text-decoration: underline; white-space: nowrap">zaimki.pl</a>
                     </small></p>
                     <div class="form-check">
                         <label class="form-check-label">
