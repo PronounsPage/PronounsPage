@@ -1,3 +1,27 @@
+<script setup lang="ts">
+import { onKeyStroke } from '@vueuse/core';
+import { storeToRefs } from 'pinia';
+
+import { useMainStore } from '~/store/index.ts';
+
+const { lightboxUrl: currentUrl } = storeToRefs(useMainStore());
+
+const hide = () => {
+    currentUrl.value = null;
+};
+
+onKeyStroke('Escape', (event) => {
+    if (!currentUrl.value) {
+        return;
+    }
+
+    hide();
+
+    event.preventDefault();
+    event.stopPropagation();
+});
+</script>
+
 <template>
     <div v-if="currentUrl" class="lightbox-wrapper" @click.self="hide">
         <div ref="inner" :class="['lightbox-inner', 'align-items-center']" @click.self="hide">
@@ -8,40 +32,6 @@
         </span>
     </div>
 </template>
-
-<script lang="ts">
-import { storeToRefs } from 'pinia';
-import { defineComponent } from 'vue';
-
-import { useMainStore } from '~/store/index.ts';
-
-export default defineComponent({
-    setup() {
-        return {
-            currentUrl: storeToRefs(useMainStore()).lightboxUrl,
-        };
-    },
-    mounted() {
-        document.body.addEventListener('keyup', (e) => {
-            if (!this.currentUrl) {
-                return;
-            }
-
-            if (e.keyCode === 27) { // ESC
-                this.hide();
-
-                e.preventDefault();
-                e.stopPropagation();
-            }
-        });
-    },
-    methods: {
-        hide(): void {
-            this.currentUrl = null;
-        },
-    },
-});
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";
