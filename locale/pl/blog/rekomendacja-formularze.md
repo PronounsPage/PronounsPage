@@ -2,8 +2,11 @@
 
 :imprint{published='2020-01-24' :authors='["@andrea", "@szymon"]'}
 
+:translations{:v='{"en": "/forms"}'}
+
 Formularze, czy to online czy papierowe, najczęściej są bardzo nieprzyjazne osobom niebinarnym.
 Narzucają nam wybór, w którym żadna opcja nie jest prawdą. Mężczyzna czy kobieta? Pan czy Pani?
+
 Poniżej prezentujemy najważniejsze, naszym zdaniem, punkty, które warto brać pod uwagę projektując formularze.
 
 ## Pytaj tylko o to, czego serio potrzebujesz
@@ -11,7 +14,7 @@ Poniżej prezentujemy najważniejsze, naszym zdaniem, punkty, które warto brać
 Na pytanie „co by można poprawić w formularzach pytających o płeć?”
 chyba najczęstszą odpowiedzią wśród osób niebinarnych jest „żeby wcale nie pytały”.
 
-Zastanów się, czy aby na pewno musisz wiedzieć.
+Zastanów się, czy aby na pewno musisz znać czyjąś płeć.
 Jeśli zbierasz dane do wysyłki zamówienia, to czy osoba kurierska będzie miała problemy z dostarczeniem paczki
 tylko dlatego, że jest zaadresowana „Ariel Nowak” zamiast „_Pan_ Ariel Nowak”?
 Czy twój newsletter tak bardzo ucierpi, jeśli zamiast „Szanowna Pani Kowalska” zacznie się od „Szanowni Klienci”?
@@ -48,7 +51,8 @@ Tożsamość płciową?
 Płeć prawną?
 
  - M/F/X (niektóre kraje mają trzecie oznaczenie; w różnym stopniu dostępne dla różnych osób)
- - nie każda osoba trans zmienia oznaczenie płci w dokumentach, mimo że funkcjonuje na co dzień jako osoba innej płci niż jej przypisano
+ - nie każda osoba trans zmienia oznaczenie płci w dokumentach,
+   mimo że funkcjonuje na co dzień jako osoba innej płci niż jej przypisano
 
 Płeć metrykalną? (tę oznaczoną przy urodzeniu)
 
@@ -65,7 +69,7 @@ Więcej na ten temat piszemy też w poście: [Ile jest płci?](/blog/ile-jest-p�
 
 Pamiętaj też, że **płeć ≠ zaimki**. Jeśli chcesz wiedzieć, jak się do kogoś zwracać, to spytaj… jak się najlepiej zwracać – a nie o płeć.
 Osoby trans często są pytane o płeć w bardzo negatywny sposób, implikujący wręcz niezdrową ciekawość „ale co masz w gaciach?”.
-Dlatego jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest po prostu spytać o zaimki, nie płeć.
+Dlatego **jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest po prostu spytać o zaimki, nie płeć**.
 
 ## Podstawy
 
@@ -392,7 +396,7 @@ Dlatego jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest p
                 <fieldset class="p-2">
                     <label><strong>Płeć:</strong></label>
                     <p><small>
-                        <i class="bi bi-info-circle"></i>
+                        <i class="fal fa-info-circle"></i>
                         Potrzebujemy znać Twoją tożsamość płciową, by móc zbadać zależność między płcią osób respondenckich
                         a badanymi zmiennymi.
                     </small></p>
@@ -504,8 +508,8 @@ może to pomóc osobom respondenckim zapoznać się z tematem.
                 <fieldset class="p-2">
                     <label><strong>Jak mamy się do Ciebie zwracać?</strong></label>
                     <p><small>
-                        <i class="bi bi-info-circle"></i>
-                        Więcej informacji znajdziesz na stronie <a href="#" style="text-decoration: underline">zaimki.pl</a>
+                        <i class="fal fa-info-circle"></i>
+                        Więcej informacji znajdziesz na stronie <a href="#" style="text-decoration: underline; white-space: nowrap">zaimki.pl</a>
                     </small></p>
                     <div class="form-check">
                         <label class="form-check-label">
@@ -551,5 +555,5 @@ może to pomóc osobom respondenckim zapoznać się z tematem.
 </div>
 
 ::prose-alert{variant='info'}
-  :prose-icon{v='info-circle'} Polecamy również [pracę dyplomową Magdaleny Daniec](/docs/pl/Praca%20Magisterska%20Magdalena%20Daniec.pdf) na ten temat.
+  :prose-icon{v='info-circle'} Polecamy również [pracę dyplomową Magdaleny Daniec](https://zaimki.pl/docs/pl/Praca%20Magisterska%20Magdalena%20Daniec.pdf) na ten temat.
 ::

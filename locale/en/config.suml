@@ -587,6 +587,7 @@ blog:
         logo: 'new-logo'
         new-version: 'creating-new-language-version'
         polish-revolution: 'polish-revolution'
+        forms: 'forms-recommendation'
 
 ads:
     enabled: true
