@@ -18,9 +18,7 @@ export async function loadParseEnrichMarkdown(filepath: string): Promise<Markdow
             }
         }
 
-        const rawMarkdown = filepath.startsWith('/')
-            ? await fs.readFile(filepath, 'utf-8') // server context
-            : (await import(`${filepath}?raw`)).default; // vite context
+        const rawMarkdown = await fs.readFile(filepath, 'utf-8');
 
         return parseEnrichMarkdown(
             rawMarkdown,
