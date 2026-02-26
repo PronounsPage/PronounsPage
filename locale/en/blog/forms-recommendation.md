@@ -1,4 +1,4 @@
-# Council Recommendation on Asking About Gender in Forms
+# Recommendation on Asking About Gender in Forms
 
 :imprint{published='2026-02-26' :authors='["@andrea", "@szymon"]' :translators='["@andrea"]'}
 
