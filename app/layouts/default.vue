@@ -237,7 +237,7 @@ const loadAds = async (): Promise<void> => {
 
 <style lang="scss">
     @import "~/assets/variables";
-    @import "../../node_modules/.pnpm/avris-sorter@0.0.3/node_modules/avris-sorter/dist/Sorter.min.css";
+    @import "avris-sorter/css";
 
     .vh {
         min-height: calc(100vh - #{$header-height});
