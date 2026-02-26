@@ -148,6 +148,7 @@
             "vue-demi"
         ],
         "overrides": {
+            "basic-ftp": "^5.2.0",
             "minimatch": "^10.2.2",
             "fast-xml-parser": "^5.3.6",
             "qs": "^6.14.2"
