@@ -4,6 +4,8 @@
 
 :translations{:v='{"pl": "/formularze"}'}
 
+![](/img/en/blog/forms-banner.png){.hero.d-none}
+
 One of many annoyances of the nonbinary daily life is… filling out forms.
 Whether online or on paper, they are often very unfriendly to nonbinary folks –
 forcing us to make a choice where none of the available options are actually true.
