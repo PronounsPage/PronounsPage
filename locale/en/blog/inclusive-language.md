@@ -1,6 +1,6 @@
 # Inclusive language (presentation)
 
-<small>2022-04-08 | [@andrea](/@andrea)</small>
+:imprint{published='2022-04-08' :authors='["@andrea"]'}
 
 A presentation prepared by Andrea for workshops with employees of a large tech company
 (click on the image to open).
@@ -11,9 +11,6 @@ A presentation prepared by Andrea for workshops with employees of a large tech c
     </a>
 </p>
 
-<p>
-    <a href="/docs/en/Inclusive language.pdf" target="_blank" class="btn btn-primary d-block-force">
-        <span class="fal fa-file-pdf"></span>
-        Slides
-    </a>
-</p>
+::large-button{link='/docs/en/Inclusive language.pdf'}
+:prose-icon{v='file-pdf'} Slides
+::

@@ -1,6 +1,6 @@
 # Renata Kim – „Pomiędzy. Historie osób niebinarnych”
 
-<small>2024-04-01 | [@andrea](/@andrea)</small>
+:imprint{published='2024-04-01' :authors='["@andrea"]'}
 
 ![Na czerwonym tle okładka książki: przeplatane palce, z lewej strony ze szpiczastymi paznokciami pomalowanymi na czerwono, z prawej ucięte krótko i niepomalowane. U góry napis „Renata Kim”, na dole „Pomiędzy”, poniżej „Historie osób niebinarnych” i logo wydawnictwa Luna](/img/pl/blog/renata-kim-pomiedzy.png)
 
@@ -53,18 +53,20 @@ przygotowaną przez [Szymona Miśka](/@szymon) z naszego Kolektywu.
 Koniecznie muszę też wspomnieć o cudownych ilustracjach autorstwa Dawida Grzelaka!
 Załączam trzy spośród tych udostępnionych nam przez wydawnictwo do celów promocyjnych:
 
-{gallery={
-    "/img/pl/blog/pomiedzy-ilustracja-1.png": "",
-    "/img/pl/blog/pomiedzy-ilustracja-2.png": "",
-    "/img/pl/blog/pomiedzy-ilustracja-3.png": "",
-}}
+::gallery
+---
+images:
+    "/img/pl/blog/pomiedzy-ilustracja-1.png": ""
+    "/img/pl/blog/pomiedzy-ilustracja-2.png": ""
+    "/img/pl/blog/pomiedzy-ilustracja-3.png": ""
+---
+::
 
 „Pomiędzy” to zbiór fascynujących rozmów, które nie tylko edukują, ale też w wielu miejscach napawają optymizmem na przyszłość.
 Dziękujemy serdecznie za podzielenie się treścią książki, ale przede wszystkim:
 dziękujemy za danie głosu osobom niebinarnym!❤️
 
-<a href="https://www.empik.com/pomiedzy-historie-osob-niebinarnych-kim-renata,p1468843855,ksiazka-p" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
-    <span class="fal fa-shopping-basket"></span>
-    Zamów na Empik.pl
-</a>
+::large-button{link='https://www.empik.com/pomiedzy-historie-osob-niebinarnych-kim-renata,p1468843855,ksiazka-p' variant='outline-primary'}
+:prose-icon{v='shopping-basket'} Zamów na Empik.pl
+::
 

@@ -1,6 +1,6 @@
 # Manifest Akceleracjonizmu Genderowego
 
-<small>2024-05-29 | [@andrea](/@andrea)</small>
+:imprint{published='2024-05-29' :authors='["@andrea"]'}
 
 ![Okładka książki: podzielona na różową część na górze i czarną na dole, z sylwetką osoby niosącej karabin maszynowy nad głową; tytuł „Manifest Akceleracjonizmu Genderowego” na górze i nazwiska autorów, Eme Flores & Vikky Storm, na dole](/img/pl/blog/gender-accelerationist-manifesto.png)
 
@@ -22,10 +22,9 @@ napisanym przez Eme Flores & Vikky Storm i opublikowanym w 2019 roku.
 W tym poście przedstawię wam treść Manifestu, ale oczywiście będę musiało pominąć wiele szczegółów
 (i szczerze mówiąc, mogę źle rozumieć niektóre jego części), więc _bardzo_ polecam przeczytanie całości:
 
-<a href="https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-    <span class="fal fa-book-open"></span>
-    Przeczytaj manifest na stronie The Anarchist Library
-</a>
+::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto'}
+:prose-icon{v='book-open'} Przeczytaj manifest na stronie The Anarchist Library
+::
 
 Więc… O co _naprawdę_ chodzi w płci? Osoby autorskie Manifestu twierdzą, że nie różni się ona tak bardzo
 od pozostałych systemów społecznych, takich jak kapitalizm – w niej również chodzi o… **pracę**.
@@ -217,7 +216,6 @@ którego twoja płeć „nie powinna” nosić.
 Ponieważ im więcej ludzi mówi płci „nie”, tym bardziej pomagają innym odważyć się na to samo,
 – tym szybciej społeczne fikcje płci upadną.
 
-<a href="https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-    <span class="fal fa-book-open"></span>
-    Przeczytaj manifest na stronie The Anarchist Library
-</a>
+::large-button{link='https://theanarchistlibrary.org/library/vikky-storm-the-gender-accelerationist-manifesto'}
+:prose-icon{v='book-open'} Przeczytaj manifest na stronie The Anarchist Library
+::

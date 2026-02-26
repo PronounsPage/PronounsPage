@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 definePageMeta({
@@ -17,7 +18,7 @@ useSimpleHead({
     title: translator.translate('links.blog'),
 }, translator);
 
-const { data: posts } = useFetch('/api/blog', { lazy: true });
+const { data: posts } = useFetch<MarkdownPostData[]>('/api/blog', { lazy: true });
 </script>
 
 <template>

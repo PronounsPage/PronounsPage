@@ -1,6 +1,6 @@
 # Podsumowanie roku 2020
 
-<small>2020-12-31 | [@andrea](/@andrea)</small>
+:imprint{published='2020-12-31' :authors='["@andrea"]'}
 
 Cóż to był za rok!
 

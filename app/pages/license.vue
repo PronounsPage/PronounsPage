@@ -2,30 +2,28 @@
 import { useAsyncData, useNuxtApp } from 'nuxt/app';
 import { computed } from 'vue';
 
-import parseMarkdown from '#shared/parseMarkdown.ts';
+import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
-const { data: license } = useAsyncData('license', async () => {
-    const markdown = (await import('../../LICENSE.md')).default;
-    return parseMarkdown(markdown, translator);
+
+const { data: ast } = useAsyncData('license', async () => {
+    return loadParseEnrichMarkdown('~~/LICENSE.md');
 });
-const title = computed(() => license.value?.title ?? null);
-const banner = computed(() => license.value?.img ?? null);
-const content = computed(() => license.value?.content);
+
+const title = computed(() => ast.value?.data.title ?? null);
+const description = computed(() => ast.value?.data.description ?? null);
 
 useSimpleHead({
     title,
-    banner,
-    description: computed(() => license.value?.intro ?? ''),
+    description,
 }, translator);
 </script>
 
 <template>
     <Page>
         <div class="blog-post">
-            <!-- eslint-disable-next-line vue/no-v-html -->
-            <div v-html="content"></div>
+            <MDCRenderer :body="ast!.body" />
 
             <Separator icon="heart" />
             <Support />

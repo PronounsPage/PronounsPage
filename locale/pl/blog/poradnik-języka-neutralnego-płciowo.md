@@ -1,6 +1,6 @@
 # Poradnik języka neutralnego płciowo
 
-<small>2021-08-28 | [@Sybil](/@Sybil)</small>
+:imprint{published='2021-08-28' :authors='["@Sybil"]'}
 
 Prezentacja Sybila stworzona na V Kongres Anarchistyczny Kongresono (kliknij na obrazek, aby otworzyć).
 
@@ -10,9 +10,6 @@ Prezentacja Sybila stworzona na V Kongres Anarchistyczny Kongresono (kliknij na 
     </a>
 </p>
 
-<p>
-    <a href="/docs/pl/Poradnik języka neutralnego płciowo.pdf" target="_blank" class="btn btn-primary d-block-force">
-        <span class="fal fa-file-pdf"></span>
-        Prezentacja
-    </a>
-</p>
+::large-button{link='/docs/pl/Poradnik języka neutralnego płciowo.pdf'}
+:prose-icon{v='file-pdf'} Prezentacja
+::

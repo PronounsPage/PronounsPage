@@ -1,6 +1,6 @@
 # I don't identify as…
 
-<small>2022-02-26 | [@andrea](/@andrea)</small>
+:imprint{published='2022-02-26' :authors='["@andrea"]'}
 
 ![@JuliaRidsBikes on Twitter: “How come cis people have a gender and I have a gender identity?”; @we_are_biscuit on Twitter: “Same reason they "are" straight but I "identify as" bi. They looooove to undermine us.”](/img/en/blog/cis-gender-identity.png)
 

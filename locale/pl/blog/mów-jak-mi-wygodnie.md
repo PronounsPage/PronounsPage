@@ -1,6 +1,6 @@
 # Mów do mnie, jak MI wygodnie
 
-<small>2021-07-12 | [@andrea](/@andrea)</small>
+:imprint{published='2021-07-12' :authors='["@andrea"]'}
 
 Felieton Kingi Dunin w Krytyce Politycznej
 pt. „[Mów do mnie, jak ci wygodnie. Nie sprowadzajmy problemów osób niebinarnych do zaimków](https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki/)”
@@ -10,17 +10,11 @@ zwłaszcza jeśli dzieje się to w klimacie szczerej (mam nadzieję) życzliwoś
 Ale jednak w felietonie niestety czegoś zabrakło – rzetelności, solidnego przeczytania materiałów,
 a przede wszystkim, jak się zdaje, porozmawiania na ten temat z osobami, o których się pisze.
 
-<div class="alert alert-info">
-    <p>
-        Felieton Kingi Dunin doczekał się również nie-polemiki Emilii Wiśniewskiej na łamach Krytyki Politycznej, serdecznie polecamy!
-    </p>
-    <p class="mb-0">
-        <span class="fal fa-link"></span>
-        <a href="https://krytykapolityczna.pl/kraj/emilia-wisniewska-mow-do-mnie-tak-jak-ci-niewygodnie/" target="_blank" rel="noopener">
-            Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz. Nie-polemika z Kingą Dunin
-        </a>
-    </p>
-</div>
+::prose-alert{variant='info'}
+Felieton Kingi Dunin doczekał się również nie-polemiki Emilii Wiśniewskiej na łamach Krytyki Politycznej, serdecznie polecamy!
+
+:prose-icon{v='link'} [Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz. Nie-polemika z Kingą Dunin](https://krytykapolityczna.pl/kraj/emilia-wisniewska-mow-do-mnie-tak-jak-ci-niewygodnie/)
+::
 
 Kinga (chyba będę pisać „na ty”, zgodnie z przesłaniem felietonu: „jakkolwiek, byle było łatwiej” 😉) zaczyna swój tekst następującymi akapitami:
 

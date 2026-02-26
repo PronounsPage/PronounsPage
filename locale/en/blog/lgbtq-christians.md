@@ -1,17 +1,17 @@
 # Living life as a Christian who is a part of LGBTQ+
 
-<small>2025-01-02 | [@Its_LilFroggo](/@Its_LilFroggo)</small>
+::imprint
+---
+published: '2025-01-02'
+authors: ["@Its_LilFroggo"]
+note: This is an opinion piece by a member of the pronouns.page collective.
+---
+::
 
-<div class="alert alert-info">
-    <span class="fal fa-info-circle"></span>
-    <strong>This is an opinion piece by a member of the pronouns.page collective.</strong>
-</div>
-
-<div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Content warning:</strong>
-    This blog post addresses religious intolerance against the LGBTQ+ community
-</div>
+::prose-alert
+:prose-icon{v='exclamation-triangle'} **Content warning:**
+This blog post addresses religious intolerance against the LGBTQ+ community
+::
 
 Living life as a Christian who is a part of the LGBTQ+ community is certainly difficult, but not impossible.
 This was not how it has always been and to be frank, it was not easy to see my feelings for what they were until I had freedom to think.

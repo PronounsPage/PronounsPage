@@ -1,6 +1,6 @@
 # Small change to Terms of Service – explicit ban of ableism
 
-<small>2023-03-06 | [@andrea](/@andrea)</small>
+:imprint{published='2023-03-06' :authors='["@andrea"]'}
 
 On our website we've never been allowing “Content that might break the law or violate social norms”.
 It's a pretty broad rule, but we also provide a (non-exhaustive) list of examples of content that we consider harmful.

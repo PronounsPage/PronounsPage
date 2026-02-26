@@ -1,6 +1,6 @@
 # Eurowizja 2024 – komentarz w sprawie artykułu o queerowych osobach artystycznych
 
-<small>2024-03-28 | Kolektyw</small>
+:imprint{published='2024-03-28' :authors='["Kolektyw"]'}
 
 Kolektyw Rada Języka Neutralnego od początku potępia izraelskie zbrodnie wojenne w Strefie Gazy. Przepraszamy za to, że zabrakło u nas większej ostrożności w pisaniu o Eurowizji. Nie zgadzamy się jednak z tym, że artykuł w ogóle nie powinien powstać.
 
@@ -14,11 +14,11 @@ Absolutnie zgadzamy się z tym, że Eurowizja powinna zdyskwalifikować Izrael, 
 
 Żałujemy, że na gali nie wystąpi Bashar Murad z Palestyny, który wziął udział w islandzkich preeliminacjach z utworem „Vestrið Villt / Wild West”, który cieszył się ogromnym poparciem publiki. W ścisłym finale pokonała go jednak Hera Björk ze „Scared of Heights”. Islandia zdecydowała, że preeliminacje będą oddzielone od samego wyniku Eurowizji, a więc gdyby wygrał Bashar Murad, mógłby zadecydować o tym, czy chce wziąć udział w konkursie.
 
-{embed=//youtube.com/embed/1Moqt2hnlEM=…}
+:video-embed{source='https://youtube.com/embed/1Moqt2hnlEM' title='…'}
 
 Sądzimy, że mimo że Bashar Murad nie wygrał preeliminacji, jego start jest kwestią niezwykle interesującą. Wokalista poprzez swoją muzykę i sztukę wizualną stara się odkłamywać stereotypu związane z osobami z Palestyny. „Moim marzeniem jest użyć mojej muzyki, by uwolnić Palestynę”, wyznał. W 2019 roku protestował przeciwko Eurowizji w Tel Awiwie. Współpracował też z zespołem Hatari, który brał udział w tym finale i w czasie oczekiwania na wyniki pokazał szarfy w barwach narodowych Palestyny. Nagrali wspólnie utwór „Klefi / Samed”.
 
-{embed=//youtube.com/embed/Xy84LnL_ghA=…}
+:video-embed{source='https://youtube.com/embed/Xy84LnL_ghA' title='…'}
 
 Bashar Murad jest gejem i działaczem społecznym sprzeciwiającym się queerfobii w Palestynie oraz we wszystkich krajach arabskich. W ramach protestu Bashar Murad wziął też udział w wydarzeniu GlobalVision 2019 transmitowanym w podobnym czasie do Eurowizji.
 

@@ -1,6 +1,12 @@
 # Announcing Pronouns.page Community Discord server!
 
-<small>2024-07-25 | Collective</small>
+::imprint
+---
+published: '2024-07-25'
+authors:
+  - "Collective „Neutral Language Council”": "/team"
+---
+::
 
 ![Logo of the Community server (PP logo on a pastel rainbow background) next to Discord's logo. Below text: discord.pronouns.page](/img/en/blog/community-discord.png)
 
@@ -12,9 +18,6 @@ Everyone's invited!<sup>*</sup>
 
 <sup>* with an obvious exception for trolls and queerphobes</sup>
 
-<p>
-    <a href="https://discord.pronouns.page" class="btn btn-primary d-block-force">
-        <span class="fab fa-discord"></span>
-        Join the server here!
-    </a>
-</p>
+::large-button{link='https://discord.pronouns.page'}
+:prose-icon{v='discord' set='b'} Join the server here!
+::

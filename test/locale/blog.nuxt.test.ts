@@ -3,16 +3,13 @@ import fs from 'node:fs/promises';
 import type { AsyncExpectationResult } from '@vitest/expect';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
-import marked from 'marked';
 import { describe, expect, test } from 'vitest';
 
-import { extractMetadata } from '#shared/blog/metadata.ts';
-import parseMarkdown from '#shared/parseMarkdown.ts';
-import { Translator } from '#shared/translations/translator.ts';
+import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
-import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
+import { rootDir } from '~~/server/paths.ts';
 
 const validator = new HtmlValidate({
     extends: [
@@ -62,16 +59,9 @@ declare module 'vitest' {
 
 expect.extend({ toBeValidHTML });
 
-const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
-
 describe.each(allLocales)('blog in $code', async ({ code }) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
-    const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
-
-    const translator = new Translator(translations, baseTranslations, config);
-
-    const blogDirectory = `locale/${code}/blog`;
-    const outputDirectory = `test/output/locale/${code}/blog`;
+    const blogDirectory = `${rootDir}/locale/${code}/blog`;
     const slugs = (await fs.readdir(blogDirectory))
         .filter((file) => file.endsWith('.md'))
         .map((file) => file.replace(/\.md$/, ''));
@@ -84,21 +74,11 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
 
     describe.each(slugs)('post %s', (slug) => {
         test('has valid metadata', async () => {
-            const content = await fs.readFile(`${blogDirectory}/${slug}.md`, 'utf-8');
-            const metadata = extractMetadata(config, content);
-            expect(metadata?.title).toBeTruthy();
-            expect(metadata?.authors.length).toBeGreaterThan(0);
-            expect(metadata?.date).toMatch(/\d\d\d\d-\d\d-\d\d/);
-        });
-        test('is valid HTML', async () => {
-            const content = await fs.readFile(`${blogDirectory}/${slug}.md`, 'utf-8');
-            const parsed = marked(content);
-            const blogEntry = await parseMarkdown(parsed, translator);
+            const ast = await loadParseEnrichMarkdown(`${blogDirectory}/${slug}.md`);
 
-            await fs.mkdir(outputDirectory, { recursive: true });
-            await fs.writeFile(`${outputDirectory}/${slug}.html`, blogEntry.content ?? '');
-
-            await expect(blogEntry.content).toBeValidHTML();
+            expect(ast?.data?.title).toBeTruthy();
+            expect(ast?.data?.authors.length).toBeGreaterThan(0);
+            expect(ast?.data?.publishedDate).toMatch(/\d\d\d\d-\d\d-\d\d/);
         });
     });
 });

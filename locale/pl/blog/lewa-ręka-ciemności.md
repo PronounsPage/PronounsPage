@@ -1,21 +1,23 @@
 # Jedna płeć, kilka pytań – dlaczego warto przeczytać „Lewą rękę ciemności”?
 
-<small>2022-01-25 | [Aleksander Hill-Obszyński](/@aleksander.obs)</small>
+::imprint
+---
+published: '2022-01-25'
+authors: ["@aleksander.obs"]
+note: "To jest wpis gościnny."
+---
+::
 
 ![Ursula Le Guin. Photo by Marian Wood Kolisch, CC BY-SA 2.0](/img/pl/blog/ursula-le-guin.jpg)
 
-<div class="alert alert-info">
-    <p>
-        <span class="fal fa-info-circle"></span>
-        To jest wpis gościnny.
-    </p>
-    <p>
-        <strong>Aleksander Hill-Obszyński</strong> <a href="/dowolne" target="_blank" rel="noopener">(any/all)</a> –
-        Student medycyny i twórczego pisania, osoba queer. Uwielbia koty, literaturę wszelaką, intrygujące historie i gry wideo.
-        Może bez przerwy opowiadać o najdziwniejszych ciekawostkach i anegdotkach.
-        Dzieli czas między Trójmiastem, Łodzią i jego ulubionymi podróżami pociągiem.
-    </p>
-</div>
+::prose-alert{variant='info'}
+:prose-icon{v='info-circle'} To jest wpis gościnny.
+
+**Aleksander Hill-Obszyński** [(any/all)](/dowolne) –
+Student medycyny i twórczego pisania, osoba queer. Uwielbia koty, literaturę wszelaką, intrygujące historie i gry wideo.
+Może bez przerwy opowiadać o najdziwniejszych ciekawostkach i anegdotkach.
+Dzieli czas między Trójmiastem, Łodzią i jego ulubionymi podróżami pociągiem.
+::
 
 Moją ulubioną powieścią sci-fi jest _Lewa ręka ciemności_ Ursuli K. Le Guin.
 Poza faktem, iż jest napisana świetnym językiem, to eksploruje tematy ważne i aktualne.

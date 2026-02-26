@@ -1,7 +1,4 @@
-import fs from 'node:fs/promises';
-
 import { JSDOM } from 'jsdom';
-import marked from 'marked';
 import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
@@ -11,12 +8,11 @@ import forbidden from '#shared/forbidden.ts';
 import { clearMF2, clearMD, buildImageUrl } from '#shared/helpers.ts';
 import { resolveFirstDeclension } from '#shared/nouns.ts';
 import type { Numerus } from '#shared/nouns.ts';
-import parseMarkdown from '#shared/parseMarkdown.ts';
 import { normaliseQuery, validateQuery } from '#shared/search.ts';
 import type { SearchDocument } from '#shared/search.ts';
 import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
-import { getPosts } from '~~/server/blog.ts';
+import { renderPost, getPosts } from '~~/server/blog.ts';
 import {
     getLocale,
     loadCalendar,
@@ -28,7 +24,6 @@ import {
 import type { Database } from '~~/server/db.ts';
 import { getInclusiveEntries } from '~~/server/inclusive.ts';
 import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
-import { rootDir } from '~~/server/paths.ts';
 import { getSourcesEntries } from '~~/server/sources.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 import { getTermsEntries } from '~~/server/terms.ts';
@@ -465,21 +460,6 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            {
-                const content = await fs.readFile(`${rootDir}/LICENSE.md`, 'utf-8');
-                const title = content.match(/^# (.*)\n/)?.[1];
-                // exclude title, date and author from searchable content
-                const trimmed = content.replace(/^(.+\n+){2}/, '');
-                const markdown = marked(trimmed);
-                const parsed = await parseMarkdown(markdown, translator);
-                const text = JSDOM.fragment(parsed.content ?? '').textContent?.replaceAll(/\s+/g, ' ');
-                addDocument({
-                    url: '/license',
-                    title: title ?? '',
-                    content: text ?? '',
-                });
-            }
-
             addDocument({
                 url: 'https://shop.pronouns.page',
                 title: translator.translate('contact.groups.shop'),
@@ -761,23 +741,19 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
-            const translator = await loadTranslator(config.locale);
             const documents: SearchDocument[] = [];
             for (const post of (await getPosts(config))) {
-                // exclude title, date and author from searchable content
-                const trimmed = post.content.replace(/^(.+\n+){2}/, '');
-                const markdown = marked(trimmed);
-                const parsed = await parseMarkdown(markdown, translator);
-                const text = JSDOM.fragment(parsed.content ?? '').textContent;
+                const content = await renderPost(config.locale, post.data.slug);
+                const text = JSDOM.fragment(content ?? '').textContent;
                 if (text !== null && config.links.enabled && config.links.blog) {
                     documents.push({
                         id: documents.length,
                         kind: this.kind,
-                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.slug}`,
-                        title: post.title,
-                        date: post.date,
-                        authors: post.authors,
-                        image: post.hero,
+                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.data.slug}`,
+                        title: post.data.title,
+                        date: post.data.publishedDate,
+                        authors: post.data.authors,
+                        image: post.data.heroImg,
                         content: text,
                     });
                 }

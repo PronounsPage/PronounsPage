@@ -1,6 +1,6 @@
 # Warto rozmawiać! (ale…)
 
-<small>2021-12-20 | [@andrea](/@andrea)</small>
+:imprint{published='2021-12-20' :authors='["@andrea"]'}
 
 ![Zdjęcie autorstwa Charla Folschera z portalu Unsplash przedstawiające drewniane ludziki, z których jedno dusi drugie. Dodana przez nas chmurka dialogowa z ust duszącego: „Czemu nie chcesz ze mną rozmawiać?”](/img/pl/blog/warto-rozmawiać.png)
 
@@ -103,7 +103,7 @@ albo „rada języka polskiego byłom zrobiłoś” i przeczytać,
 co te osoby eksperckie mają do powiedzenia w temacie
 (hint: [tutaj opinia prof. Bralczyka](https://ksiazki.wp.pl/w-tvp-wysmiewali-osoby-niebinarne-profesor-bralczyk-rozumie-dlaczego-6616979703601760a),
 [a tutaj RJP](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208);
-cytujemy je również u siebie, na podstronie [<span class="fal fa-vial"></span> Nauka](/nauka)).
+cytujemy je również u siebie, na podstronie [:prose-icon{v='vial'}  Nauka](/nauka)).
 W studiach telewizyjnych można nastawiać przeciwko sobie oprawców i ofiary, jak w jakiejś uwspółcześnionej wersji walk gladiatorskich,
 a można też przestać dawać atencję księdzom Oko wyzywającym osoby homoseksualne od pedofilów,
 lecz wreszcie dopuścić do głosu osoby, które od wieków tego głosu były pozbawiane.

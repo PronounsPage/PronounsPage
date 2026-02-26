@@ -1,38 +1,60 @@
 import fs from 'node:fs/promises';
 
+import { JSDOM } from 'jsdom';
 import { defineCachedFunction } from 'nitropack/runtime';
 import SQL from 'sql-template-strings';
 
-import { extractMetadata } from '#shared/blog/metadata.ts';
-import type { PostWithContent } from '#shared/blog/metadata.ts';
 import type { BlogReactions } from '#shared/blog/reactions.ts';
+import { loadParseEnrichMarkdown } from '#shared/mdc';
+import type { MarkdownPost } from '#shared/types/blog.ts';
 import type { Config } from '~~/locale/config.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
 import type { UserRow } from '~~/server/express/user.ts';
 import { rootDir } from '~~/server/paths.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
 
-export const getPosts = defineCachedFunction(async (config: Config): Promise<PostWithContent[]> => {
+export const renderPost = async (locale: LocaleCode, slug: string): Promise<string> => {
+    const html = await $fetch(`${getUrlForLocale(locale)}/blog/render-helper/${slug}.html`) as string;
+    const dom = new JSDOM(html);
+
+    const postNode = dom.window.document.querySelector('.blog-post')!;
+
+    const imprintNode = postNode.querySelector('.blog-post-imprint');
+    if (imprintNode) {
+        let prevSibling = imprintNode.previousSibling;
+        while (prevSibling) {
+            const nextSibling = prevSibling.previousSibling;
+            prevSibling.remove();
+            prevSibling = nextSibling;
+        }
+        imprintNode.remove();
+    }
+
+    return postNode.outerHTML;
+};
+
+export const getPosts = defineCachedFunction(async (config: Config): Promise<MarkdownPost[]> => {
     const dir = `${rootDir}/locale/${config.locale}/blog`;
-    const posts: PostWithContent[] = [];
+    const posts: MarkdownPost[] = [];
 
     for (const file of await fs.readdir(dir)) {
         if (!file.endsWith('.md')) {
             continue;
         }
-        const content = await fs.readFile(`${dir}/${file}`, 'utf-8');
 
-        const slug = file.substring(0, file.length - 3);
-        const metadata = extractMetadata(config, content);
-        if (metadata !== undefined) {
-            posts.push({ slug, content, ...metadata });
+        const ast = await loadParseEnrichMarkdown(`${dir}/${file}`);
+
+        if (ast !== null) {
+            posts.push(ast);
         }
     }
 
     posts.sort((a, b) => {
-        if (a.date < b.date) {
+        if (a.data.publishedDate < b.data.publishedDate) {
             return 1;
         }
-        if (a.date > b.date) {
+        if (a.data.publishedDate > b.data.publishedDate) {
             return -1;
         }
         return 0;

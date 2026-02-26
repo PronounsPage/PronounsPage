@@ -1,15 +1,14 @@
 # Avant-Drag! – „Grecja musi umrzeć, abyśmy mogły żyć!”
 
-<small>2024-05-11 | [@T_Vos](/@T_Vos), [@andrea](/@andrea)</small>
+:imprint{published='2024-05-11' :authors='["@T_Vos", "@andrea"]'}
 
 ![Sekwencja tytułowa filmu: tekst „Avant-Drag! – Radykalne performerki reinterpretują Ateny” na lśniącym tle](/img/pl/blog/avant-drag/avant-drag.png)
 
-<div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Ostrzeżenia dotyczące treści filmu:</strong>
-    migające światła, krew, samookaleczenia, przemoc, homofobia, ksenofobia,
-    nienawiść, morderstwo, policja, problemy medyczne, narkotyki.
-</div>
+::prose-alert
+:prose-icon{v='exclamation-triangle'} **Ostrzeżenia dotyczące treści filmu:**
+migające światła, krew, samookaleczenia, przemoc, homofobia, ksenofobia,
+nienawiść, morderstwo, policja, problemy medyczne, narkotyki.
+::
 
 Nasza rzeczywistość jest ciężka, zwłaszcza dla osób queer. Na szczęście w społeczności queerowej
 zawsze znajdą się osoby gotowe walczyć i zdolne przezwyciężyć strach.
@@ -126,37 +125,36 @@ To przypomina mi kolejny cytat, z Willema De Kooninga:
 Z całego serca polecamy Avant-Drag! Pokazuje prawdziwe emocje splecione z lękiem o przyszłość i docenieniem swojej społeczności.
 Dokument możesz zobaczyć podczas [festiwalu DAG w Warszawie](https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521) oraz podczas Xposed Queer Film Festival Berlin.
 
-<a href="https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-5">
-    <span class="fal fa-ticket-alt"></span>
-    Kup bilety tutaj
-</a>
+::large-button{link='https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521' variant='outline-primary'}
+:prose-icon{v='ticket-alt'} Kup bilety tutaj
+::
 
-<a href="https://www.instagram.com/avant.drag.film/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-instagram-square"></span>
-    Obserwuj na Instagramie
-</a>
+::large-button{link='https://www.instagram.com/avant.drag.film/' variant='outline-primary'}
+:prose-icon{v='instagram-square' set='b'} Obserwuj na Instagramie
+::
 
-<a href="https://www.facebook.com/avantdrag" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-facebook-square"></span>
-    Obserwuj na Facebooku
-</a>
+::large-button{link='https://www.facebook.com/avantdrag' variant='outline-primary'}
+:prose-icon{v='facebook-square' set='b'} Obserwuj na Facebooku
+::
 
-{gallery={
-    "/img/pl/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela",
-    "/img/pl/blog/avant-drag/avant-drag-1-kangela-art.png":           "Kangela",
-    "/img/pl/blog/avant-drag/avant-drag-2-er-libido.png":             "Er Libido",
-    "/img/pl/blog/avant-drag/avant-drag-2-er-libido-mary.png":        "Er libido",
-    "/img/pl/blog/avant-drag/avant-drag-3-aurora.png":                "Aurora",
-    "/img/pl/blog/avant-drag/avant-drag-3-aurora-flaga.png":          "Aurora",
-    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova.png":         "Parakatyanova",
-    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova-sergay.png":  "Parakatyanova & SerGay", 
-    "/img/pl/blog/avant-drag/avant-drag-4-sergay.png":                "SerGay",
-    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait.png":              "McMorait",
-    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png":  "McMorait",
-    "/img/pl/blog/avant-drag/avant-drag-6-cotsos.png":                "Cotsos",
-    "/img/pl/blog/avant-drag/avant-drag-6-cotsos-konstatntinos.png":  "Cotsos",
-    "/img/pl/blog/avant-drag/avant-drag-7-lala-kolopi.png":           "Lala Kolopi",
-    "/img/pl/blog/avant-drag/avant-drag-8-veronique.png":             "Veronique",
-    "/img/pl/blog/avant-drag/avant-drag-interview.png":               "",
-}}
-
+::gallery
+---
+images:
+    "/img/pl/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela"
+    "/img/pl/blog/avant-drag/avant-drag-1-kangela-art.png":           "Kangela"
+    "/img/pl/blog/avant-drag/avant-drag-2-er-libido.png":             "Er Libido"
+    "/img/pl/blog/avant-drag/avant-drag-2-er-libido-mary.png":        "Er libido"
+    "/img/pl/blog/avant-drag/avant-drag-3-aurora.png":                "Aurora"
+    "/img/pl/blog/avant-drag/avant-drag-3-aurora-flaga.png":          "Aurora"
+    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova.png":         "Parakatyanova"
+    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova-sergay.png":  "Parakatyanova & SerGay"
+    "/img/pl/blog/avant-drag/avant-drag-4-sergay.png":                "SerGay"
+    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait.png":              "McMorait"
+    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png":  "McMorait"
+    "/img/pl/blog/avant-drag/avant-drag-6-cotsos.png":                "Cotsos"
+    "/img/pl/blog/avant-drag/avant-drag-6-cotsos-konstatntinos.png":  "Cotsos"
+    "/img/pl/blog/avant-drag/avant-drag-7-lala-kolopi.png":           "Lala Kolopi"
+    "/img/pl/blog/avant-drag/avant-drag-8-veronique.png":             "Veronique"
+    "/img/pl/blog/avant-drag/avant-drag-interview.png":               ""
+---
+::

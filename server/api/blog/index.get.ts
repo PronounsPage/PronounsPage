@@ -1,4 +1,4 @@
-import type { Post } from '#shared/blog/metadata.ts';
+import type { MarkdownPost, MarkdownPostData } from '#shared/types/blog.ts';
 import { getPosts } from '~~/server/blog.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 
@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     if (!config.links.enabled || !config.links.blog) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 
@@ -20,24 +20,25 @@ export default defineEventHandler(async (event) => {
                 return false;
             }
 
-            if (!Object.values(config.blog.shortcuts).includes(post.slug)) {
+            if (!Object.values(config.blog.shortcuts).includes(post.data.slug)) {
                 return false;
             }
         }
 
         if (query.slugs !== undefined) {
             const slugs = Array.isArray(query.slugs) ? query.slugs : [query.slugs];
-            if (!slugs.includes(post.slug)) {
+            if (!slugs.includes(post.data.slug)) {
                 return false;
             }
         }
 
         return true;
-    }).map((post): Post => ({
-        slug: post.slug,
-        title: post.title,
-        date: post.date,
-        authors: post.authors,
-        hero: post.hero,
+    }).map((post: MarkdownPost): MarkdownPostData => ({
+        slug: post.data.slug,
+        title: post.data.title,
+        publishedDate: post.data.publishedDate,
+        authors: post.data.authors,
+        heroImg: post.data.heroImg,
+        description: '',
     }));
 });

@@ -1,6 +1,6 @@
 # Nadszedł czas się obnosić!
 
-<small>2020-10-03 | [@Sybil](/@Sybil)</small>
+:imprint{published='2020-10-03' :authors='["@Sybil"]'}
 
 ![](/img/pl/blog/czas-sie-obnosic.jpg)
 

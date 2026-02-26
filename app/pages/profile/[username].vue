@@ -9,6 +9,7 @@ import { sleep, PermissionAreas } from '#shared/helpers.ts';
 import opinions from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
 import type { UserWithProfiles, Profile } from '#shared/profile.ts';
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 import type { Authenticator } from '#shared/user.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
@@ -215,7 +216,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     if (!config.blog) {
         return [];
     }
-    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
+    return (await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
 }, {
     lazy: true,
 });

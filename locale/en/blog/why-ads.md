@@ -1,6 +1,6 @@
 # Why ads?
 
-<small>2022-09-04 | [@andrea](/@andrea)</small>
+:imprint{published='2022-09-04' :authors='["@andrea"]'}
 
 I don't like ads, I don't think anyone does… So it really wasn't an easy decision to have made…
 But recently we've decided to start an experiment in which we start funding the project using ads instead of donations. 

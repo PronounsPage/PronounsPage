@@ -1,6 +1,6 @@
 # nieznany i kropka – „TrójJednia”
 
-<small>2024-04-19 | [@andrea](/@andrea)</small>
+:imprint{published='2024-04-19' :authors='["@andrea"]'}
 
 ![Na drewnianym biurku książka o srebrnej okładce stylizowanej na laptopa, obrócona o 90°, jak zamknięty laptop, pośrodku zamiast loga firmy produkującej – czarny garnitur/płaszcz z trzema rękawami.](/img/pl/blog/nieznany-trojjednia.png)
 
@@ -47,18 +47,15 @@ TrójJednia wymyka się ograniczeniom formy i języka tak jak niebinarność wym
 
 Nie wiedziałom jak zacząć – i szczerze mówiąc, nie wiem też jak zakończyć. Chyba najlepiej najprościej: **polecam** 😉
 
-<a href="https://allegro.pl/oferta/trojjednia-niech-umarli-przewracaja-sie-w-grobach-15243156190" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-5">
-    <span class="fal fa-shopping-basket"></span>
-    Zamów na Allegro
-</a>
+::large-button{link='https://allegro.pl/oferta/trojjednia-niech-umarli-przewracaja-sie-w-grobach-15243156190' variant='outline-primary'}
+:prose-icon{v='shopping-basket'} Zamów na Allegro
+::
 
-<a href="https://www.instagram.com/nieznanyikropka/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-instagram-square"></span>
-    Śledź autora na Instagramie
-</a>
+::large-button{link='https://www.instagram.com/nieznanyikropka/' variant='outline-primary'}
+:prose-icon{v='instagram-square' set='b'} Śledź autora na Instagramie
+::
 
-<a href="https://www.facebook.com/nieznanyikropka" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-3">
-    <span class="fab fa-facebook-square"></span>
-    Śledź autora na Facebooku
-</a>
+::large-button{link='https://www.facebook.com/nieznanyikropka' variant='outline-primary'}
+:prose-icon{v='facebook-square' set='b'} Śledź autora na Facebooku
+::
 
