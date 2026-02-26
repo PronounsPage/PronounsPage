@@ -18,16 +18,16 @@ $header-height: 80px;
 $header-margin: $header-height + 36px;
 
 $grid-breakpoints: (
-        xs: 0,
-        sm: 576px,
-        md: 768px,
-        lg: 992px,
-        xl: 1200px,
-        xxl: 1500px
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1500px
 );
 $container-width: 920px;
 $container-wide-width: 1300px;
-$aside-width: 332px;
+$aside-width: 300px;
 
 $modal-backdrop-opacity: .1;
 
