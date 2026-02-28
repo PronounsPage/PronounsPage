@@ -30,6 +30,9 @@ examples:
     - 'Nach Meinung {article_g} {:noun Expert|flucht:Expertise e,en,in g singular} ist Gemüse gesund.'
     - 'Ich helfe {article_d} {:noun Paketbot|flucht:Paket e,en,in d singular} mit dem schweren Paket.'
     - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahrend er,er,erin a singular} völlig durchnässt.'
+    - 'Die {:noun Moderator|flucht:Moderations|partizip:Moderierend ∅,en,in n plural} führen souverän durch die Sendung.'
+    - 'Gestern war {article_n} berühmt{adjective_weak_n} {:noun Schauspiel|flucht:Schauspiel|partizip:Schauspielend er,er,erin n singular} auf der Bühne.'
+    - 'Ich kenne {indefinite_article_a} kompetent{adjective_strong_a} {:noun Arzt|flucht:Medizinfach|umlaut:Ärzt ∅,¨e,¨in a singular} in der Nähe.'
 grammarTables:
     -
         columnHeader:
