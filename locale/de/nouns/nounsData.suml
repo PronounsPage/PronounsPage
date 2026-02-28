@@ -377,8 +377,9 @@ classes:
     ∅,e,in:
         name: '–∅, –e, –in'
         exampleStems:
-            default: 'Freund'
-            flucht: 'Freundes'
+            default: 'Spion'
+            flucht: 'Spions'
+            partizip: 'Spionier'
     ∅,¨e,¨in:
         name: '–∅, ¨–e, ¨–in'
         exampleStems:
@@ -611,10 +612,6 @@ conventions:
                 suffix: 'end'
                 declension: '/,en'
             ∅,¨e,¨in:
-                stem: 'partizip'
-                suffix: 'end'
-                declension: '/,en'
-            e,en,in:
                 stem: 'partizip'
                 suffix: 'end'
                 declension: '/,en'
