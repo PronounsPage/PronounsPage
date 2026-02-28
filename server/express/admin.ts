@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
-import { encodeTime, decodeTime, ulid } from 'ulid';
+import { decodeTime, ulid } from 'ulid';
 
 import { auditLog, fetchAuditLog } from '../audit.ts';
 import { archiveBan, liftBan } from '../ban.ts';
@@ -14,6 +14,7 @@ import { loadCurrentUser } from './user.ts';
 import { fetchUserByUsername, normalise } from '#server/user.ts';
 import { shuffle, handleErrorAsync, PermissionAreas } from '#shared/helpers.ts';
 import type { Config } from '~~/locale/config.ts';
+import { fetchBanProposals } from '~~/server/admin.ts';
 import type { StatRow } from '~~/server/admin.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 
@@ -84,15 +85,6 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
     return res.json(incrementsChart);
 }));
 
-const fetchBanProposals = async (db: Database, userId: string) => {
-    return await db.all(SQL`
-        SELECT p.*, a.username AS bannedByUsername
-        FROM ban_proposals p
-            LEFT JOIN users a ON p.bannedBy = a.id
-        WHERE userId = ${userId}
-    `);
-};
-
 router.get('/admin/ban-snapshot/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
         return res.status(401).json({ error: 'Unauthorised' });
@@ -105,38 +97,6 @@ router.get('/admin/ban-snapshot/:id', handleErrorAsync(async (req, res) => {
     `);
 
     return res.json(row ? row.banSnapshot : null);
-}));
-
-router.get('/admin/ban-proposals', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const cutoff = encodeTime(Date.now() - 3 * 31 * 24 * 60 * 60 * 1000, 10) + '0'.repeat(16);
-
-    return res.json(await req.db.all(SQL`
-        SELECT u.username, group_concat(p.locale) as profiles, count(bp.id) / count(p.locale) as votes
-        FROM ban_proposals bp
-            LEFT JOIN users u ON bp.userId = u.id
-            LEFT JOIN profiles p on u.id = p.userId
-        WHERE bp.id > ${cutoff}
-            AND u.bannedBy IS NULL
-        GROUP BY u.username
-    `));
-}));
-
-router.get('/admin/ban-proposals/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const user = await fetchUserByUsername(req.db, req.params.username);
-
-    if (!user) {
-        return res.status(400).json({ error: 'No such user' });
-    }
-
-    return res.json(await fetchBanProposals(req.db, user.id));
 }));
 
 router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) => {

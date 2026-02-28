@@ -59,6 +59,15 @@ export const findAdmins = async (db: Database, locale: LocaleCode, area: Permiss
     return admins.filter((admin) => isGrantedForUser(admin, locale, area));
 };
 
+export const fetchBanProposals = async (db: Database, userId: string) => {
+    return await db.all(SQL`
+        SELECT p.*, a.username AS bannedByUsername
+        FROM ban_proposals p
+            LEFT JOIN users a ON p.bannedBy = a.id
+        WHERE userId = ${userId}
+    `);
+};
+
 interface UserMessageRow {
     id: string;
     userId: UserRow['id'];
