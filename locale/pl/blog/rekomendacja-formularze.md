@@ -2,7 +2,7 @@
 
 :imprint{published='2020-01-24' :authors='["@andrea", "@szymon"]'}
 
-:translations{:v='{"en": "/forms"}'}
+:translations{:v='{"en": "/forms", "de": "/formulare"}'}
 
 Formularze, czy to online czy papierowe, najczęściej są bardzo nieprzyjazne osobom niebinarnym.
 Narzucają nam wybór, w którym żadna opcja nie jest prawdą. Mężczyzna czy kobieta? Pan czy Pani?

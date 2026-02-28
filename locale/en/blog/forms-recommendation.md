@@ -2,7 +2,7 @@
 
 :imprint{published='2026-02-26' :authors='["@andrea", "@szymon"]' :translators='["@andrea"]'}
 
-:translations{:v='{"pl": "/formularze"}'}
+:translations{:v='{"pl": "/formularze", "de": "/formulare"}'}
 
 ![](/img/en/blog/forms-banner.png){.hero.d-none}
 
