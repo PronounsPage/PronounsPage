@@ -213,7 +213,6 @@ const translationMode = async () => {
             </div>
             <EasterEgg />
             <SupportBanners class="my-3" />
-            <!-- <SafariWarning /> -->
         </div>
     </footer>
     <div v-else>
