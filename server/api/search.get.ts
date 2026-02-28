@@ -460,6 +460,19 @@ const kinds: SearchKind[] = [
                 });
             }
 
+            {
+                const dom = new JSDOM(await $fetch('/license'));
+                const blogPost = dom.window.document.querySelector('.blog-post');
+                const title = blogPost?.querySelector('h1')?.textContent?.trim() ?? '';
+                blogPost?.querySelector('h1')?.remove();
+                const text = blogPost?.textContent?.replaceAll(/\s+/g, ' ').trim() ?? '';
+                addDocument({
+                    url: '/license',
+                    title,
+                    content: text,
+                });
+            }
+
             addDocument({
                 url: 'https://shop.pronouns.page',
                 title: translator.translate('contact.groups.shop'),
