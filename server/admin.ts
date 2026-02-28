@@ -1,6 +1,7 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
+import type { UserRow } from '#server/express/user.ts';
 import { isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
@@ -56,4 +57,20 @@ type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications
 export const findAdmins = async (db: Database, locale: LocaleCode, area: PermissionAreas): Promise<AdminUser[]> => {
     const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE (roles != \'\' AND roles != \'*-external\')');
     return admins.filter((admin) => isGrantedForUser(admin, locale, area));
+};
+
+interface UserMessageRow {
+    id: string;
+    userId: UserRow['id'];
+    adminId: UserRow['id'];
+    message: string;
+}
+
+export const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) => {
+    return db.all<Pick<UserMessageRow, 'id' | 'message'> & { adminUsername: UserRow['username'] }>(SQL`
+        SELECT m.id, a.username as adminUsername, m.message
+        FROM user_messages m
+            LEFT JOIN users a ON m.adminId = a.id
+        WHERE m.userId = ${user.id}
+    `);
 };

@@ -11,12 +11,12 @@ import {
     findAuthenticatorsByUser,
     invalidateAuthenticator,
     issueAuthentication,
-    normalise,
     fetchLoginAttempts,
     saveLoginAttempts,
 } from './user.ts';
 import type { UserRow } from './user.ts';
 
+import { normalise } from '#server/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { handleErrorAsync } from '#shared/helpers.ts';
 import { getLocale, loadTranslator } from '~~/server/data.ts';

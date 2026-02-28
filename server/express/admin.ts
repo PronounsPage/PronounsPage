@@ -10,8 +10,8 @@ import mailer from '../mailer.ts';
 
 import { profilesSnapshot } from './profile.ts';
 import { loadCurrentUser } from './user.ts';
-import type { UserRow } from './user.ts';
 
+import { fetchUserByUsername, normalise } from '#server/user.ts';
 import { shuffle, handleErrorAsync, PermissionAreas } from '#shared/helpers.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { StatRow } from '~~/server/admin.ts';
@@ -23,13 +23,6 @@ interface BanProposalRow {
     bannedBy: string;
     bannedTerms: string;
     bannedReason: string;
-}
-
-interface UserMessageRow {
-    id: string;
-    userId: string;
-    adminId: string;
-    message: string;
 }
 
 const router = Router();
@@ -90,14 +83,6 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
 
     return res.json(incrementsChart);
 }));
-
-const normalise = (s: string): string => s.trim().toLowerCase();
-
-const fetchUserByUsername = async (db: Database, username: string) => {
-    return await db.get<Pick<UserRow, 'id' | 'email'>>(
-        SQL`SELECT id, email FROM users WHERE usernameNorm = ${normalise(username)}`,
-    );
-};
 
 const fetchBanProposals = async (db: Database, userId: string) => {
     return await db.all(SQL`
@@ -255,67 +240,6 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
     `);
 
     return res.json(true);
-}));
-
-const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) => {
-    return db.all<Pick<UserMessageRow, 'id' | 'message'> & { adminUsername: UserRow['username'] }>(SQL`
-        SELECT m.id, a.username as adminUsername, m.message
-        FROM user_messages m
-            LEFT JOIN users a ON m.adminId = a.id
-        WHERE m.userId = ${user.id}
-    `);
-};
-
-router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    if (!req.body.message) {
-        return res.status(400).json({ error: 'Bad request' });
-    }
-
-    const locale = getLocale(getH3Event(req));
-
-    const user = await fetchUserByUsername(req.db, req.params.username);
-
-    if (!user) {
-        return res.status(400).json({ error: 'No such user' });
-    }
-
-    await req.db.get(SQL`INSERT INTO user_messages (id, userId, adminId, message) VALUES (
-        ${ulid()},
-        ${user.id},
-        ${req.user!.id},
-        ${req.body.message}
-    )`);
-
-    await mailer(user.email, 'modMessage', await loadTranslator(locale), {
-        message: req.body.message,
-        username: req.params.username,
-        modUsername: req.user!.username,
-    });
-
-    await auditLog(req.auditDb, req, 'mod/sent_mod_message', {
-        userId: user.id,
-        message: req.body.message,
-    });
-
-    return res.json(await fetchModMessages(req.db, user));
-}));
-
-router.get('/admin/mod-messages/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const user = await fetchUserByUsername(req.db, req.params.username);
-
-    if (!user) {
-        return res.status(400).json({ error: 'No such user' });
-    }
-
-    return res.json(await fetchModMessages(req.db, user));
 }));
 
 router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req, res) => {
