@@ -257,64 +257,6 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
     return res.json(true);
 }));
 
-router.get('/admin/reports', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const cutoff = encodeTime(Date.now() - 3 * 31 * 24 * 60 * 60 * 1000, 10) + '0'.repeat(16);
-
-    return res.json(await req.db.all(SQL`
-        SELECT reports.id, group_concat(p.locale) as profiles,
-            sus.username AS susUsername, reporter.username AS reporterUsername,
-            reports.comment, reports.isAutomatic, reports.isHandled
-        FROM reports
-            LEFT JOIN users sus ON reports.userId = sus.id
-            LEFT JOIN users reporter ON reports.reporterId = reporter.id
-            LEFT JOIN profiles p on sus.id = p.userId
-        WHERE reports.id > ${cutoff}
-            AND sus.username IS NOT NULL
-        GROUP BY reports.id
-        ORDER BY min(reports.isHandled) ASC, min(reports.isAutomatic) ASC, reports.id ASC
-    `));
-}));
-
-router.get('/admin/reports/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    return res.json(await req.db.all(SQL`
-        SELECT reports.id, sus.username AS susUsername,
-            reporter.username AS reporterUsername,
-            reports.comment, reports.isAutomatic,
-            reports.isHandled, reports.snapshot
-        FROM reports
-            LEFT JOIN users sus ON reports.userId = sus.id
-            LEFT JOIN users reporter ON reports.reporterId = reporter.id
-        WHERE reports.userId = ${req.params.id}
-        ORDER BY reports.isHandled ASC, reports.id DESC
-    `));
-}));
-
-router.post('/admin/reports/handle/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    await req.db.get(SQL`
-        UPDATE reports
-        SET isHandled = 1
-        WHERE id=${req.params.id}
-    `);
-
-    await auditLog(req.auditDb, req, 'mod/handled_report', {
-        id: req.params.id,
-    });
-
-    return res.json(true);
-}));
-
 const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) => {
     return db.all<Pick<UserMessageRow, 'id' | 'message'> & { adminUsername: UserRow['username'] }>(SQL`
         SELECT m.id, a.username as adminUsername, m.message

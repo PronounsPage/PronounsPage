@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
-import type { AbuseReport } from '#shared/classes';
 import { PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -15,7 +14,7 @@ useSimpleHead({
     title: `${translator.translate('admin.header')} • Abuse reports`,
 }, translator);
 
-const { data: abuseReports } = await useFetch<AbuseReport[]>('/api/admin/reports', { lazy: true, default: () => [] });
+const { data: abuseReports } = await useFetch('/api/admin/reports', { lazy: true, default: () => [] });
 
 const config = useConfig();
 
