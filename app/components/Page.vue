@@ -39,7 +39,7 @@ main, aside {
     }
 }
 
-@include media-breakpoint-up('xl', $grid-breakpoints) {
+@include media-breakpoint-up('xxl', $grid-breakpoints) {
     aside {
         max-width: $aside-width;
     }
