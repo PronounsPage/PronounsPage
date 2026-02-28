@@ -246,7 +246,7 @@ declensions:
             d: ['ne']
             a: ['nen']
     es,¨ne:
-        name: '–es, –¨ne (Inklusivum)'
+        name: '–es, ¨–ne (Inklusivum)'
         singular:
             n: ['e']
             g: ['es']
@@ -313,6 +313,26 @@ declensions:
             g: ['oj']
             d: ['ojn']
             a: ['oj']
+    us,¨oj:
+        name: '–us, ¨–oj (Ojum)'
+        singular:
+            n: ['u']
+            g: ['us']
+            d: ['u']
+            a: ['u']
+        plural:
+            n:
+                stem: 'umlaut'
+                suffixes: ['oj']
+            g:
+                stem: 'umlaut'
+                suffixes: ['oj']
+            d:
+                stem: 'umlaut'
+                suffixes: ['ojn']
+            a:
+                stem: 'umlaut'
+                suffixes: ['oj']
 stems:
     default:
         name: 'Hauptstamm'
@@ -784,7 +804,7 @@ conventions:
                 declension: 's,∅'
             er,ern,¨erin:
                 stem: 'umlaut'
-                suffix: 'chen'
+                suffix: 'erchen'
                 declension: 's,∅'
     y-formen:
         name: 'Y-Formen'
@@ -836,7 +856,7 @@ conventions:
                 suffix: 'y'
                 declension: 's,s'
             ∅,¨e,¨in:
-                suffix: 'y'
+                suffix: 'ery'
                 declension: 's,s'
             erer,erer,erin:
                 suffix: 'y'
@@ -845,13 +865,13 @@ conventions:
                 suffix: 'y'
                 declension: 's,s'
             yer,yer,yerin:
-                suffix: 'ry'
+                suffix: 'yry'
                 declension: 's,s'
             ∅,s,in:
                 suffix: 'y'
                 declension: 's,s'
             er,ern,¨erin:
-                suffix: 'y'
+                suffix: 'ry'
                 declension: 's,s'
     i-formen:
         name: 'I-Formen'
@@ -924,7 +944,7 @@ conventions:
                 suffix: 'i'
                 declension: 's,s'
             er,ern,¨erin:
-                suffix: 'i'
+                suffix: 'ri'
                 declension: 's,s'
     inklusivum:
         name: 'Inklusivum'
@@ -1188,13 +1208,22 @@ conventions:
                 declension: 'us,oj'
             ∅,en,in:
                 suffix: ''
-                declension: 'us,oj'
+                declension: 'us,oj' # auch ∅
+            ∅,en,¨in:
+                suffix: ''
+                declension: 'us,oj' # auch ∅
             e,en,in:
+                suffix: ''
+                declension: 'us,oj'
+            e,en,¨in:
                 suffix: ''
                 declension: 'us,oj'
             ∅,e,in:
                 suffix: ''
-                declension: 'us,oj'
+                declension: 'us,oj' # auch ∅
+            ∅,¨e,¨in:
+                suffix: ''
+                declension: 'us,¨oj'
             erer,erer,erin:
                 suffix: 'er'
                 declension: 'us,oj'
@@ -1206,6 +1235,9 @@ conventions:
                 declension: 'us,oj'
             ∅,s,in:
                 suffix: ''
+                declension: 'us,oj' # auch ∅
+            er,ern,¨erin:
+                suffix: 'er'
                 declension: 'us,oj'
     nona-system:
         name: 'NoNa-System'
