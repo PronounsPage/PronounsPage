@@ -1,3 +1,27 @@
+<script setup lang="ts" generic="T">
+const props = defineProps<{
+    field: string;
+    before: T;
+    after: T;
+}>();
+
+const emit = defineEmits<{
+    change: [string, boolean];
+}>();
+
+const propagate = ref(false);
+
+const hasChanges = computed(() => {
+    return JSON.stringify(props.before) !== JSON.stringify(props.after);
+});
+
+const emitChanged = () => {
+    emit('change', props.field, hasChanges.value && propagate.value);
+};
+watch(hasChanges, emitChanged);
+watch(propagate, emitChanged);
+</script>
+
 <template>
     <div v-if="hasChanges" class="form-check form-switch my-2">
         <label>
@@ -6,37 +30,3 @@
         </label>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        field: { required: true, type: String },
-        before: { required: true }, // eslint-disable-line vue/require-prop-types
-        after: { required: true }, // eslint-disable-line vue/require-prop-types
-    },
-    emits: ['change'],
-    data() {
-        return {
-            propagate: false,
-        };
-    },
-    computed: {
-        hasChanges() {
-            return JSON.stringify(this.before) !== JSON.stringify(this.after);
-        },
-    },
-    watch: {
-        hasChanges() {
-            this.emit();
-        },
-        propagate() {
-            this.emit();
-        },
-    },
-    methods: {
-        emit() {
-            this.$emit('change', this.field, this.hasChanges && this.propagate);
-        },
-    },
-};
-</script>

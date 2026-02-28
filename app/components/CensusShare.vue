@@ -1,3 +1,9 @@
+<script setup lang="ts">
+defineProps<{
+    text: string;
+}>();
+</script>
+
 <template>
     <div class="alert alert-light border">
         <p><T>census.share</T></p>
@@ -6,11 +12,3 @@
         </div>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        text: { type: String, required: true },
-    },
-};
-</script>
