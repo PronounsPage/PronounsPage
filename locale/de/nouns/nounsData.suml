@@ -26,10 +26,10 @@ morphemes:
     - 'adjective_strong_d'
     - 'adjective_strong_a'
 examples:
-    - '{''article_n} {:noun Lehr|flucht:Lehr|partizip:Lehr er,er,erin n singular} nimmt sich viel Zeit für Grammatik.'
+    - '{''article_n} {:noun Lehr|flucht:Lehr|partizip:Lehrend er,er,erin n singular} nimmt sich viel Zeit für Grammatik.'
     - 'Nach Meinung {article_g} {:noun Expert|flucht:Expertise e,en,in g singular} ist Gemüse gesund.'
     - 'Ich helfe {article_d} {:noun Paketbot|flucht:Paket e,en,in d singular} mit dem schweren Paket.'
-    - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahr er,er,erin a singular} völlig durchnässt.'
+    - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahrend er,er,erin a singular} völlig durchnässt.'
 grammarTables:
     -
         columnHeader:
@@ -345,20 +345,20 @@ stems:
         example: 'Substantiv, welches die Tätigkeit beschreibt, ggf. inkl. Genitivpartikel (Expertise bei Expert*in)'
     partizip:
         name: 'Partizip'
-        example: 'Partizip ohne Endung –ende (Studier bei Studierende)'
+        example: 'Partizip (Studierend bei Studierende)'
 classes:
     er,er,erin:
         name: '–er, –er, –erin'
         exampleStems:
             default: 'Arbeit'
             flucht: 'Arbeits'
-            partizip: 'Arbeit'
+            partizip: 'Arbeitend'
     ∅,en,in:
         name: '–∅, –en, –in'
         exampleStems:
             default: 'Student'
             flucht: 'Studiums'
-            partizip: 'Studier'
+            partizip: 'Studierend'
     ∅,en,¨in:
         name: '–∅, –en, ¨–in'
         exampleStems:
@@ -379,20 +379,20 @@ classes:
         exampleStems:
             default: 'Spion'
             flucht: 'Spions'
-            partizip: 'Spionier'
+            partizip: 'Spionierend'
     ∅,¨e,¨in:
         name: '–∅, ¨–e, ¨–in'
         exampleStems:
             default: 'Koch'
             umlaut: 'Köch'
             flucht: 'Koch'
-            partizip: 'Koch'
+            partizip: 'Kochend'
     erer,erer,erin:
         name: '–erer, –erer, –erin'
         exampleStems:
             default: 'Wand'
             flucht: 'Wander'
-            partizip: 'Wander'
+            partizip: 'Wandernd'
     ier,ier,ierin:
         name: '–ier, –ier, –ierin'
         exampleStems:
@@ -605,23 +605,23 @@ conventions:
         templates:
             er,er,erin:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
                 declension: '/,en'
             ∅,en,in:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
                 declension: '/,en'
             ∅,¨e,¨in:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
                 declension: '/,en'
             ∅,e,in:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
                 declension: '/,en'
             erer,erer,erin:
                 stem: 'partizip'
-                suffix: 'ernd'
+                suffix: ''
                 declension: '/,en'
     person-formen:
         name: 'Person-Formen'
