@@ -2,6 +2,7 @@ import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
 import type { UserRow } from '#server/express/user.ts';
+import type { BanProposal, ModMessage } from '#shared/admin.ts';
 import { isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
@@ -60,7 +61,7 @@ export const findAdmins = async (db: Database, locale: LocaleCode, area: Permiss
 };
 
 export const fetchBanProposals = async (db: Database, userId: string) => {
-    return await db.all(SQL`
+    return await db.all<BanProposal>(SQL`
         SELECT p.*, a.username AS bannedByUsername
         FROM ban_proposals p
             LEFT JOIN users a ON p.bannedBy = a.id
@@ -68,15 +69,8 @@ export const fetchBanProposals = async (db: Database, userId: string) => {
     `);
 };
 
-interface UserMessageRow {
-    id: string;
-    userId: UserRow['id'];
-    adminId: UserRow['id'];
-    message: string;
-}
-
 export const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) => {
-    return db.all<Pick<UserMessageRow, 'id' | 'message'> & { adminUsername: UserRow['username'] }>(SQL`
+    return db.all<ModMessage>(SQL`
         SELECT m.id, a.username as adminUsername, m.message
         FROM user_messages m
             LEFT JOIN users a ON m.adminId = a.id

@@ -1,5 +1,233 @@
+<script setup lang="ts">
+import type { BanProposal, ModMessage } from '#shared/admin.ts';
+import type { AbuseReport } from '#shared/classes.ts';
+import forbidden from '#shared/forbidden.ts';
+import { PermissionAreas, sleep } from '#shared/helpers.ts';
+import type { Profile, UserWithProfiles } from '#shared/profile.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
+
+const props = defineProps<{
+    user: UserWithProfiles;
+    profile?: Partial<Profile>;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+
+const dialogue = useDialogue();
+
+const showReportForm = ref(false);
+const reportComment = ref('');
+const reported = ref(false);
+
+const showBanForm = ref(!!props.user.bannedReason);
+const isBanned = ref(!!props.user.bannedReason);
+
+const banSnapshot = ref<string | undefined>(undefined);
+
+const showMessages = ref(false);
+const messages = ref<ModMessage[]>([]);
+const message = ref('');
+
+const showSensitive = ref(!!props.profile?.sensitive?.length);
+const sensitive = ref(props.profile?.sensitive);
+
+const saving = ref(false);
+
+const abuseReports = ref<AbuseReport[]>([]);
+const banProposals = ref<BanProposal[]>([]);
+
+const modMessageTemplates = {
+    'Generic content warning': `Hi!
+
+The following content is in breach of our Terms of Service (https://en.pronouns.page/terms):
+
+<insert context & more info here>
+
+To keep our platform safe and inclusive, please remove this content.
+
+Thanks!`,
+    'Suicide encouragement warning': `Hi!
+
+<describe the suicide encouragement content here>
+Suicide encouragement is prohibited by our Terms of Service (https://en.pronouns.page/terms).
+
+To keep our platform safe and inclusive, please remove this content.
+
+Thanks!
+`,
+    'Underage account removal notice': `Hi!
+
+We cannot process personal data of minors under 13 years old, as described in our Terms of Service: https://en.pronouns.page/terms
+
+Unfortunately, I need to remove your account.
+`,
+    'FB data removal confirmation': `Hi!
+
+We've received (via Facebook's system) your request to remove your data from our database.
+
+We've removed your Pronouns.page account as requested.
+`,
+};
+
+const moderationQueue = ref<string[]>([]);
+const moderationQueueCaret = ref<string | null>(null);
+const moderationQueueIndex = ref(0);
+
+// Local copies to avoid mutating props
+const localBannedReason = ref(props.user.bannedReason || '');
+const localBannedTerms = ref(props.user.bannedTerms ? [...props.user.bannedTerms] : []);
+
+const { $isGranted: isGranted, $isSafari: isSafari } = useNuxtApp();
+const canApplyBan = computed(() => {
+    return !isBanned.value &&
+        (isGranted(PermissionAreas.Users) || isGranted(PermissionAreas.Community)) &&
+        (banProposals.value.length >= 2 || isGranted(PermissionAreas.Superuser));
+});
+
+onMounted(async () => {
+    if (!isGranted(PermissionAreas.Users) && !isGranted(PermissionAreas.Community)) {
+        return;
+    }
+    if (isSafari()) {
+        await sleep(500); // spread out less important requests, it seems to cause issues on safari
+    }
+    abuseReports.value = await $fetch(`/api/admin/reports/${props.user.id}`);
+    if (isSafari()) {
+        await sleep(500);
+    }
+    banProposals.value = await $fetch(`/api/admin/ban-proposals/${encodeURIComponent(props.user.username)}`);
+    if (isSafari()) {
+        await sleep(500);
+    }
+    banSnapshot.value = await $fetch(`/api/admin/ban-snapshot/${props.user.id}`);
+    if (banProposals.value.length > 0) {
+        showBanForm.value = true;
+    }
+    if (isSafari()) {
+        await sleep(500);
+    }
+    messages.value = await $fetch(`/api/admin/mod-messages/${encodeURIComponent(props.user.username)}`);
+    if (messages.value.length > 0) {
+        showMessages.value = true;
+    }
+
+    const moderationQueueValue = localStorage.getItem('moderationQueue');
+    moderationQueueCaret.value = localStorage.getItem('moderationQueueCaret');
+
+    if (moderationQueueValue && moderationQueueCaret.value) {
+        moderationQueue.value = moderationQueueValue.split(',');
+        moderationQueueIndex.value = moderationQueue.value.indexOf(moderationQueueCaret.value);
+        if (moderationQueueIndex.value < 0) {
+            moderationQueue.value = [];
+            moderationQueueCaret.value = null;
+            moderationQueueIndex.value = 0;
+            localStorage.removeItem('moderationQueue');
+            localStorage.removeItem('moderationQueueCaret');
+            return;
+        }
+    }
+});
+
+const ban = async () => {
+    await dialogue.confirm(translator.translate('ban.confirm', { username: props.user.username }), 'danger');
+    saving.value = true;
+    try {
+        await dialogue.postWithAlertOnError(`/api/admin/propose-ban/${encodeURIComponent(props.user.username)}`, {
+            reason: localBannedReason.value,
+            terms: localBannedTerms.value,
+        });
+        window.location.reload();
+    } finally {
+        saving.value = false;
+    }
+};
+
+const applyBan = async (proposalId: BanProposal['id'] | 0) => {
+    await dialogue.confirm(translator.translate(proposalId ? 'ban.confirm' : 'ban.confirmUnban', { username: props.user.username }), 'danger');
+    saving.value = true;
+    try {
+        await dialogue.postWithAlertOnError(`/api/admin/apply-ban/${encodeURIComponent(props.user.username)}/${proposalId}`);
+        window.location.reload();
+    } finally {
+        saving.value = false;
+    }
+};
+const report = async () => {
+    if (!reportComment.value) {
+        return;
+    }
+    await dialogue.confirm(translator.translate('report.confirm', { username: props.user.username }), 'danger');
+    saving.value = true;
+    try {
+        await dialogue.postWithAlertOnError(`/api/profile/report/${encodeURIComponent(props.user.username)}`, {
+            comment: reportComment.value,
+        });
+        reported.value = true;
+    } finally {
+        saving.value = false;
+    }
+};
+const block = async () => {
+    await dialogue.confirm(translator.translate('profile.blocks.confirm', { username: props.user.username }), 'danger');
+    await dialogue.postWithAlertOnError(`/api/user/block/${props.user.id}`);
+    window.location.reload();
+};
+const copyProposal = (proposal: BanProposal) => {
+    localBannedReason.value = proposal.bannedReason;
+    localBannedTerms.value = proposal.bannedTerms.split(',');
+};
+const sendMessage = async () => {
+    if (!message.value) {
+        return;
+    }
+    await dialogue.confirm(`<strong>Please proof-read and confirm sending:</strong><br/><br/><div class="text-start">${nl2br(message.value)}</div>`, 'danger');
+    saving.value = true;
+    try {
+        messages.value = await dialogue.postWithAlertOnError(`/api/admin/mod-message/${encodeURIComponent(props.user.username)}`, {
+            message: message.value,
+        });
+        message.value = '';
+    } finally {
+        saving.value = false;
+    }
+};
+const saveSensitive = async () => {
+    await dialogue.confirm('Are you sure?', 'danger');
+    saving.value = true;
+    try {
+        await dialogue.postWithAlertOnError(`/api/admin/overwrite-sensitive/${encodeURIComponent(props.user.username)}`, {
+            sensitive: sensitive.value,
+        });
+        window.location.reload();
+    } finally {
+        saving.value = false;
+    }
+};
+const nl2br = (text: string) => {
+    return text.replace(new RegExp('\\n', 'g'), '<br/>');
+};
+
+const router = useRouter();
+const queuePrevious = () => {
+    if (moderationQueueIndex.value === 0) {
+        return;
+    }
+    moderationQueueCaret.value = moderationQueue.value[moderationQueueIndex.value - 1];
+    localStorage.setItem('moderationQueueCaret', moderationQueueCaret.value);
+    router.push(`/@${moderationQueueCaret.value}`);
+};
+const queueNext = () => {
+    if (moderationQueueIndex.value === moderationQueue.value.length - 1) {
+        return;
+    }
+    moderationQueueCaret.value = moderationQueue.value[moderationQueueIndex.value + 1];
+    localStorage.setItem('moderationQueueCaret', moderationQueueCaret.value);
+    router.push(`/@${moderationQueueCaret.value}`);
+};
+</script>
+
 <template>
-    <div v-if="$user() && $user().username !== user.username">
+    <div v-if="$user()?.username !== user.username">
         <section>
             <a v-if="!showReportForm" href="#" class="small" @click.prevent="showReportForm = true">
                 <Icon v="spider" />
@@ -48,7 +276,7 @@
                 <T>profile.blocks.action</T>
             </a>
         </section>
-        <section v-if="$isGranted('users') || $isGranted('community')">
+        <section v-if="$isGranted(PermissionAreas.Users) || $isGranted(PermissionAreas.Community)">
             <div v-if="banSnapshot" class="my-3">
                 <a
                     href="#"
@@ -161,7 +389,7 @@
             </div>
             <AbuseReports v-if="abuseReports.length" :abuse-reports="abuseReports" allow-resolving />
         </section>
-        <section v-if="$isGranted('users') || $isGranted('community')">
+        <section v-if="$isGranted(PermissionAreas.Users) || $isGranted(PermissionAreas.Community)">
             <a v-if="!showMessages" href="#" class="small" @click.prevent="showMessages = true">
                 <Icon v="comment-exclamation" />
                 Mod messages
@@ -215,7 +443,7 @@
                 </ul>
             </div>
         </section>
-        <section v-if="($isGranted('users') || $isGranted('community')) && profile">
+        <section v-if="($isGranted(PermissionAreas.Users) || $isGranted(PermissionAreas.Community)) && profile">
             <a v-if="!showSensitive" href="#" class="small" @click.prevent="showSensitive = true">
                 <Icon v="engine-warning" />
                 Content warning
@@ -237,7 +465,7 @@
                 </button>
             </div>
         </section>
-        <ModerationRules v-if="$isGranted('users') || $isGranted('community')" type="rulesUsers" class="mt-4" />
+        <ModerationRules v-if="$isGranted(PermissionAreas.Users) || $isGranted(PermissionAreas.Community)" type="rulesUsers" class="mt-4" />
         <div v-if="moderationQueueCaret === user.username" class="btn-group w-100">
             <button
                 type="button"
@@ -260,230 +488,3 @@
         </div>
     </div>
 </template>
-
-<script>
-import useDialogue from '../composables/useDialogue.ts';
-
-import forbidden from '#shared/forbidden.ts';
-import { sleep } from '#shared/helpers.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-
-export default {
-    props: {
-        user: { type: Object, required: true },
-        profile: { type: Object, default: () => ({}) },
-    },
-    setup() {
-        return {
-            dialogue: useDialogue(),
-        };
-    },
-    data() {
-        return {
-            showReportForm: false,
-            reportComment: '',
-            reported: false,
-
-            showBanForm: !!this.user.bannedReason,
-            isBanned: !!this.user.bannedReason,
-
-            banSnapshot: undefined,
-
-            showMessages: false,
-            messages: undefined,
-            message: '',
-
-            showSensitive: (this.profile?.sensitive || []).length,
-            sensitive: this.profile?.sensitive,
-
-            saving: false,
-
-            forbidden,
-
-            abuseReports: [],
-            banProposals: [],
-
-            modMessageTemplates: {
-                'Generic content warning': `Hi!
-
-The following content is in breach of our Terms of Service (https://en.pronouns.page/terms):
-
-<insert context & more info here>
-
-To keep our platform safe and inclusive, please remove this content.
-
-Thanks!`,
-                'Suicide encouragement warning': `Hi!
-
-<describe the suicide encouragement content here>
-Suicide encouragement is prohibited by our Terms of Service (https://en.pronouns.page/terms).
-
-To keep our platform safe and inclusive, please remove this content.
-
-Thanks!
-`,
-                'Underage account removal notice': `Hi!
-
-We cannot process personal data of minors under 13 years old, as described in our Terms of Service: https://en.pronouns.page/terms
-
-Unfortunately, I need to remove your account.
-`,
-                'FB data removal confirmation': `Hi!
-
-We've received (via Facebook's system) your request to remove your data from our database.
-
-We've removed your Pronouns.page account as requested.
-`,
-            },
-
-            moderationQueue: undefined,
-            moderationQueueCaret: undefined,
-            moderationQueueIndex: undefined,
-
-            // Local copies to avoid mutating props
-            localBannedReason: this.user.bannedReason || '',
-            localBannedTerms: this.user.bannedTerms ? [...this.user.bannedTerms] : [],
-        };
-    },
-    computed: {
-        canApplyBan() {
-            return !this.isBanned &&
-                (this.$isGranted('users') || this.$isGranted('community')) &&
-                (this.banProposals.length >= 2 || this.$isGranted('*'));
-        },
-    },
-    async mounted() {
-        if (!this.$isGranted('users') && !this.$isGranted('community')) {
-            return;
-        }
-        if (this.$isSafari()) {
-            await sleep(500); // spread out less important requests, it seems to cause issues on safari
-        }
-        this.abuseReports = await $fetch(`/api/admin/reports/${this.user.id}`);
-        if (this.$isSafari()) {
-            await sleep(500);
-        }
-        this.banProposals = await $fetch(`/api/admin/ban-proposals/${encodeURIComponent(this.user.username)}`);
-        if (this.$isSafari()) {
-            await sleep(500);
-        }
-        this.banSnapshot = await $fetch(`/api/admin/ban-snapshot/${this.user.id}`);
-        if (this.banProposals.length > 0) {
-            this.showBanForm = true;
-        }
-        if (this.$isSafari()) {
-            await sleep(500);
-        }
-        this.messages = await $fetch(`/api/admin/mod-messages/${encodeURIComponent(this.user.username)}`);
-        if (this.messages.length > 0) {
-            this.showMessages = true;
-        }
-
-        this.moderationQueue = localStorage.getItem('moderationQueue');
-        this.moderationQueueCaret = localStorage.getItem('moderationQueueCaret');
-
-        if (this.moderationQueue) {
-            this.moderationQueue = this.moderationQueue.split(',');
-            this.moderationQueueIndex = this.moderationQueue.indexOf(this.moderationQueueCaret);
-            if (this.moderationQueueIndex < 0) {
-                this.moderationQueue = undefined;
-                this.moderationQueueCaret = undefined;
-                this.moderationQueueIndex = undefined;
-                localStorage.removeItem('moderationQueue');
-                localStorage.removeItem('moderationQueueCaret');
-                return;
-            }
-        }
-    },
-    methods: {
-        getUrlForLocale,
-        async ban() {
-            await this.dialogue.confirm(this.$t('ban.confirm', { username: this.user.username }), 'danger');
-            this.saving = true;
-            try {
-                await this.dialogue.postWithAlertOnError(`/api/admin/propose-ban/${encodeURIComponent(this.user.username)}`, {
-                    reason: this.localBannedReason,
-                    terms: this.localBannedTerms,
-                });
-                window.location.reload();
-            } finally {
-                this.saving = false;
-            }
-        },
-        async applyBan(proposalId) {
-            await this.dialogue.confirm(this.$t(proposalId ? 'ban.confirm' : 'ban.confirmUnban', { username: this.user.username }), 'danger');
-            this.saving = true;
-            try {
-                await this.dialogue.postWithAlertOnError(`/api/admin/apply-ban/${encodeURIComponent(this.user.username)}/${proposalId}`);
-                window.location.reload();
-            } finally {
-                this.saving = false;
-            }
-        },
-        async report() {
-            if (!this.reportComment) {
-                return;
-            }
-            await this.dialogue.confirm(this.$t('report.confirm', { username: this.user.username }), 'danger');
-            this.saving = true;
-            try {
-                await this.dialogue.postWithAlertOnError(`/api/profile/report/${encodeURIComponent(this.user.username)}`, {
-                    comment: this.reportComment,
-                });
-                this.reported = true;
-            } finally {
-                this.saving = false;
-            }
-        },
-        async block() {
-            await this.dialogue.confirm(this.$t('profile.blocks.confirm', { username: this.user.username }), 'danger');
-            await this.dialogue.postWithAlertOnError(`/api/user/block/${this.user.id}`);
-            window.location.reload();
-        },
-        copyProposal(proposal) {
-            this.localBannedReason = proposal.bannedReason;
-            this.localBannedTerms = proposal.bannedTerms.split(',');
-        },
-        async sendMessage() {
-            if (!this.message) {
-                return;
-            }
-            await this.dialogue.confirm(`<strong>Please proof-read and confirm sending:</strong><br/><br/><div class="text-start">${this.nl2br(this.message)}</div>`, 'danger');
-            this.saving = true;
-            try {
-                this.messages = await this.dialogue.postWithAlertOnError(`/api/admin/mod-message/${encodeURIComponent(this.user.username)}`, {
-                    message: this.message,
-                });
-                this.message = '';
-            } finally {
-                this.saving = false;
-            }
-        },
-        async saveSensitive() {
-            await this.dialogue.confirm('Are you sure?', 'danger');
-            this.saving = true;
-            try {
-                await this.dialogue.postWithAlertOnError(`/api/admin/overwrite-sensitive/${encodeURIComponent(this.user.username)}`, {
-                    sensitive: this.sensitive,
-                });
-                window.location.reload();
-            } finally {
-                this.saving = false;
-            }
-        },
-        nl2br(text) {
-            return text.replace(new RegExp('\\n', 'g'), '<br/>');
-        },
-        queuePrevious() {
-            this.moderationQueueCaret = this.moderationQueue[this.moderationQueueIndex - 1];
-            localStorage.setItem('moderationQueueCaret', this.moderationQueueCaret);
-            this.$router.push(`/@${this.moderationQueueCaret}`);
-        },
-        queueNext() {
-            this.moderationQueueCaret = this.moderationQueue[this.moderationQueueIndex + 1];
-            localStorage.setItem('moderationQueueCaret', this.moderationQueueCaret);
-            this.$router.push(`/@${this.moderationQueueCaret}`);
-        },
-    },
-};
-</script>

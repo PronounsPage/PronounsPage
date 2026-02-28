@@ -14,7 +14,7 @@ useSimpleHead({
     title: `${translator.translate('admin.header')} • Abuse reports`,
 }, translator);
 
-const { data: abuseReports } = await useFetch('/api/admin/reports', { lazy: true, default: () => [] });
+const { data: abuseReports } = await useFetch('/api/admin/reports', { lazy: true, default: () => [], deep: true });
 
 const config = useConfig();
 
