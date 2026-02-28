@@ -85,20 +85,6 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
     return res.json(incrementsChart);
 }));
 
-router.get('/admin/ban-snapshot/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const row = await req.db.get<{ banSnapshot: string }>(SQL`
-        SELECT banSnapshot
-        FROM users
-        WHERE users.id = ${req.params.id}
-    `);
-
-    return res.json(row ? row.banSnapshot : null);
-}));
-
 router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) => {
     if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
         return res.status(401).json({ error: 'Unauthorised' });
