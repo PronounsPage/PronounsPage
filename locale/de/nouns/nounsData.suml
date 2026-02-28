@@ -1198,6 +1198,12 @@ conventions:
             erer,erer,erin:
                 suffix: 'er'
                 declension: 'us,oj'
+            ier,ier,ierin:
+                suffix: 'i'
+                declension: 'us,oj'
+            yer,yer,yerin:
+                suffix: 'y'
+                declension: 'us,oj'
             ∅,s,in:
                 suffix: ''
                 declension: 'us,oj'
