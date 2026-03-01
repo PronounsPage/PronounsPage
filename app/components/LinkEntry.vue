@@ -10,9 +10,12 @@ defineProps<{
     <li class="my-2">
         <Icon :v="link.icon" :set="link.iconSet || 'l'" />
         <span v-for="lang in link.lang || []" :key="lang" class="badge bg-light text-dark border">{{ lang }}</span>
-        <a v-if="link.url && link.headline" :href="link.url" target="_blank" rel="noopener">
-            <RenderMF2 :text="link.headline" />
-        </a>
+        <template v-if="link.headline">
+            <a v-if="link.url" :href="link.url" target="_blank" rel="noopener">
+                <RenderMF2 :text="link.headline" />
+            </a>
+            <RenderMF2 v-else :text="link.headline" />
+        </template>
         <RenderMF2 :text="link.extra || ''" />
         <p v-for="quote in link.quote ? Array.isArray(link.quote) ? link.quote : [link.quote] : []" :key="quote" class="small pl-4">
             <T>quotation.start</T><RenderMF2 :text="quote" /><T>quotation.end</T>

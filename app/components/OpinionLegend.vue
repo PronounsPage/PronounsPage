@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import opinions from '#shared/opinions.ts';
+import type { Opinion } from '#shared/opinions.ts';
+
+const props = defineProps<{
+    custom: Record<string, Opinion> | undefined;
+    used: Set<string>;
+}>();
+
+const usedPredefinedOpinions = computed((): Record<string, Opinion> => {
+    return Object.fromEntries(Object.entries(opinions).filter(([key, _]) => props.used.has(key)));
+});
+
+const usedCustomOpinions = computed((): Record<string, Opinion> => {
+    return Object.fromEntries(Object.entries(props.custom ?? {}).filter(([key, _]) => props.used.has(key)));
+});
+</script>
+
 <template>
     <div>
         <ul class="list-inline small text-muted text-center mx-4">
@@ -19,36 +37,3 @@
         </ul>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import opinions from '#shared/opinions.ts';
-import type { Opinion } from '#shared/opinions.ts';
-
-export default defineComponent({
-    props: {
-        custom: {
-            default: () => {
-                return {};
-            },
-            type: Object as PropType<Record<string, Opinion>>,
-        },
-        used: {
-            default: () => {
-                return new Set();
-            },
-            type: Set as PropType<Set<string>>,
-        },
-    },
-    computed: {
-        usedPredefinedOpinions(): Record<string, Opinion> {
-            return Object.fromEntries(Object.entries(opinions).filter(([key, _]) => this.used.has(key)));
-        },
-        usedCustomOpinions(): Record<string, Opinion> {
-            return Object.fromEntries(Object.entries<Opinion>(this.custom).filter(([key, _]) => this.used.has(key)));
-        },
-    },
-});
-</script>

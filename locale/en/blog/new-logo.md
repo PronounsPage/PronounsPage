@@ -1,6 +1,12 @@
 # Our new logo
 
-<small>2022-01-28 | Collective</small>
+::imprint
+---
+published: '2022-01-28'
+authors:
+- "Collective „Neutral Language Council”": "/team"
+---
+::
 
 Pronouns.page started as a simple, tiny project – and its logo reflected that fact:
 it was just a generic icon of tags (representing pronouns and labels).
@@ -23,7 +29,7 @@ It was designed by [詩央 / Shio](/@shio_o). In a simple yet distinctive shape 
 
 Thanks to [Daniel / Kris](/@CtrlAltGr) we can also present the new logo and the idea behind it using a cool video: 
 
-{embed=//player.vimeo.com/video/672093735?h=2f5f7fe10c=Pronouns.page – logo reveal}
+:video-embed{source='https://player.vimeo.com/video/672093735?h' title='2f5f7fe10c=Pronouns.page – logo reveal'}
 
 The new logo comes with an extra little feature:
 [Andrea](/@andrea) made sure that hovering your mouse over the logo in the header will reveal
@@ -31,9 +37,6 @@ a flag related to a celebration from the [Queer Calendar](/calendar) on the curr
 
 Hope y'all like it as much as we do 😉
 
-<p>
-    <a href="/design" class="btn btn-primary d-block-force">
-        <span class="fal fa-cloud-download"></span>
-        Download
-    </a>
-</p>
+::large-button{link='/design'}
+:prose-icon{v='cloud-download'} Download
+::

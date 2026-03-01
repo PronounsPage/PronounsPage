@@ -1,6 +1,6 @@
 # Pierwsze urodziny projektu!
 
-<small>2021-07-23 | [@andrea](/@andrea)</small>
+:imprint{published='2021-07-23' :authors='["@andrea"]'}
 
 [Rada Języka Neutralnego](/kolektyw-rjn) już od roku walczy z wszechobecnym androcentryzmem językowym oraz pomaga osobom niebinarnym
 wyrażać swą płeć w języku polskim. A teraz świętuje swoje pierwsze urodziny i czeka na Wasze pytania!
@@ -16,9 +16,6 @@ i jak do niego dołączyć. A także o wieeelu rzeczach nie na temat 😅
 
 Jeśli chcesz poznać, kim jesteśmy, i zobaczyć zajawkę tego, jak wyglądają narady Rady, możesz obejrzeć nagranie na Facebooku:
 
-<section>
-    <a href="https://www.facebook.com/neutratywy/videos/413774263292897" target="_blank" class="btn btn-lg btn-primary d-block-force">
-        <span class="fal fa-video"></span>
-        Nagranie live streamu
-    </a>
-</section>
+::large-button{link='https://www.facebook.com/neutratywy/videos/413774263292897'}
+:prose-icon{v='video'} Nagranie live streamu
+::

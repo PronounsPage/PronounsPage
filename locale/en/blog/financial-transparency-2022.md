@@ -1,6 +1,6 @@
 # Financial transparency (2022)
 
-<small>2022-09-04 | [@andrea](/@andrea)</small>
+:imprint{published='2022-09-04' :authors='["@andrea"]'}
 
 The year isn't over yet, but since we're [moving away](/blog/why-ads) from donation-based model of funding this project,
 I figured it's a good moment to let you know how your donations were spent this year.

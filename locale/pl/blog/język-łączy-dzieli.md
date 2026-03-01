@@ -1,6 +1,6 @@
 # O języku, który łączy, nie dzieli
 
-<small>2022-09-14 | [@andrea](/@andrea)</small>
+:imprint{published='2022-09-14' :authors='["@andrea"]'}
 
 ![Prof. Bralczyk na scenie, w tle slajd tytułowy „Wykład: Harmonia”](/img/pl/blog/bralczyk-harmonia.png)
 
@@ -98,8 +98,7 @@ Jeśli język ma łączyć tylko tych, którym system sprzyja, to ja nie chcę t
 
 <div class="alert alert-info">
     <p class="mb-0">
-        <span class="fal fa-link"></span>
-        <a href="https://www.o-jezyku.pl/2022/09/24/czy-mozna-ufac-autorytetom/" target="_blank" rel="noopener">
+        :prose-icon{v='link'}         <a href="https://www.o-jezyku.pl/2022/09/24/czy-mozna-ufac-autorytetom/" target="_blank" rel="noopener">
             Polecamy również artykuł „Czy można ufać autorytetom?” na Portalu o języku.
         </a>
     </p>

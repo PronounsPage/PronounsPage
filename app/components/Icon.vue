@@ -13,12 +13,11 @@
 </template>
 
 <script lang="ts">
+import { siBluesky } from 'simple-icons';
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-import blueSkySvg from '~~/public/img/bluesky.svg?raw';
-
-const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ');
+const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ').replaceAll('<path ', '<path fill="currentColor" ');
 
 const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, string> } => {
     const rawValues = Array.isArray(v) ? v : [v];
@@ -32,7 +31,7 @@ const buildQueue = (v: string | (string | undefined)[] | null): { value: string;
         value: values.shift()!,
         fallbacks: values,
         svgs: {
-            bluesky: postprocessSvg(blueSkySvg),
+            bluesky: postprocessSvg(siBluesky.svg),
         },
     };
 };

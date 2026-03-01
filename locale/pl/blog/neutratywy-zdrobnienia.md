@@ -1,6 +1,6 @@
 # Neutratywy: czemu nie końcówka -ę?
 
-<small>2022-02-22 | [@andrea](/@andrea)</small>
+:imprint{published='2022-02-22' :authors='["@andrea"]'}
 
 ![napis „-ę” na tle rozmytej flagi osób niebinarnych](/img/pl/blog/ę.png)
 

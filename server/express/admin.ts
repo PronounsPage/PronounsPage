@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
-import { encodeTime, decodeTime, ulid } from 'ulid';
+import { decodeTime, ulid } from 'ulid';
 
 import { auditLog, fetchAuditLog } from '../audit.ts';
 import { archiveBan, liftBan } from '../ban.ts';
@@ -10,10 +10,11 @@ import mailer from '../mailer.ts';
 
 import { profilesSnapshot } from './profile.ts';
 import { loadCurrentUser } from './user.ts';
-import type { UserRow } from './user.ts';
 
+import { fetchUserByUsername, normalise } from '#server/user.ts';
 import { shuffle, handleErrorAsync, PermissionAreas } from '#shared/helpers.ts';
 import type { Config } from '~~/locale/config.ts';
+import { fetchBanProposals } from '~~/server/admin.ts';
 import type { StatRow } from '~~/server/admin.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 
@@ -23,13 +24,6 @@ interface BanProposalRow {
     bannedBy: string;
     bannedTerms: string;
     bannedReason: string;
-}
-
-interface UserMessageRow {
-    id: string;
-    userId: string;
-    adminId: string;
-    message: string;
 }
 
 const router = Router();
@@ -89,69 +83,6 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
     }
 
     return res.json(incrementsChart);
-}));
-
-const normalise = (s: string): string => s.trim().toLowerCase();
-
-const fetchUserByUsername = async (db: Database, username: string) => {
-    return await db.get<Pick<UserRow, 'id' | 'email'>>(
-        SQL`SELECT id, email FROM users WHERE usernameNorm = ${normalise(username)}`,
-    );
-};
-
-const fetchBanProposals = async (db: Database, userId: string) => {
-    return await db.all(SQL`
-        SELECT p.*, a.username AS bannedByUsername
-        FROM ban_proposals p
-            LEFT JOIN users a ON p.bannedBy = a.id
-        WHERE userId = ${userId}
-    `);
-};
-
-router.get('/admin/ban-snapshot/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const row = await req.db.get<{ banSnapshot: string }>(SQL`
-        SELECT banSnapshot
-        FROM users
-        WHERE users.id = ${req.params.id}
-    `);
-
-    return res.json(row ? row.banSnapshot : null);
-}));
-
-router.get('/admin/ban-proposals', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const cutoff = encodeTime(Date.now() - 3 * 31 * 24 * 60 * 60 * 1000, 10) + '0'.repeat(16);
-
-    return res.json(await req.db.all(SQL`
-        SELECT u.username, group_concat(p.locale) as profiles, count(bp.id) / count(p.locale) as votes
-        FROM ban_proposals bp
-            LEFT JOIN users u ON bp.userId = u.id
-            LEFT JOIN profiles p on u.id = p.userId
-        WHERE bp.id > ${cutoff}
-            AND u.bannedBy IS NULL
-        GROUP BY u.username
-    `));
-}));
-
-router.get('/admin/ban-proposals/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const user = await fetchUserByUsername(req.db, req.params.username);
-
-    if (!user) {
-        return res.status(400).json({ error: 'No such user' });
-    }
-
-    return res.json(await fetchBanProposals(req.db, user.id));
 }));
 
 router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) => {
@@ -255,125 +186,6 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
     `);
 
     return res.json(true);
-}));
-
-router.get('/admin/reports', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const cutoff = encodeTime(Date.now() - 3 * 31 * 24 * 60 * 60 * 1000, 10) + '0'.repeat(16);
-
-    return res.json(await req.db.all(SQL`
-        SELECT reports.id, group_concat(p.locale) as profiles,
-            sus.username AS susUsername, reporter.username AS reporterUsername,
-            reports.comment, reports.isAutomatic, reports.isHandled
-        FROM reports
-            LEFT JOIN users sus ON reports.userId = sus.id
-            LEFT JOIN users reporter ON reports.reporterId = reporter.id
-            LEFT JOIN profiles p on sus.id = p.userId
-        WHERE reports.id > ${cutoff}
-            AND sus.username IS NOT NULL
-        GROUP BY reports.id
-        ORDER BY min(reports.isHandled) ASC, min(reports.isAutomatic) ASC, reports.id ASC
-    `));
-}));
-
-router.get('/admin/reports/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    return res.json(await req.db.all(SQL`
-        SELECT reports.id, sus.username AS susUsername,
-            reporter.username AS reporterUsername,
-            reports.comment, reports.isAutomatic,
-            reports.isHandled, reports.snapshot
-        FROM reports
-            LEFT JOIN users sus ON reports.userId = sus.id
-            LEFT JOIN users reporter ON reports.reporterId = reporter.id
-        WHERE reports.userId = ${req.params.id}
-        ORDER BY reports.isHandled ASC, reports.id DESC
-    `));
-}));
-
-router.post('/admin/reports/handle/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    await req.db.get(SQL`
-        UPDATE reports
-        SET isHandled = 1
-        WHERE id=${req.params.id}
-    `);
-
-    await auditLog(req.auditDb, req, 'mod/handled_report', {
-        id: req.params.id,
-    });
-
-    return res.json(true);
-}));
-
-const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) => {
-    return db.all<Pick<UserMessageRow, 'id' | 'message'> & { adminUsername: UserRow['username'] }>(SQL`
-        SELECT m.id, a.username as adminUsername, m.message
-        FROM user_messages m
-            LEFT JOIN users a ON m.adminId = a.id
-        WHERE m.userId = ${user.id}
-    `);
-};
-
-router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    if (!req.body.message) {
-        return res.status(400).json({ error: 'Bad request' });
-    }
-
-    const locale = getLocale(getH3Event(req));
-
-    const user = await fetchUserByUsername(req.db, req.params.username);
-
-    if (!user) {
-        return res.status(400).json({ error: 'No such user' });
-    }
-
-    await req.db.get(SQL`INSERT INTO user_messages (id, userId, adminId, message) VALUES (
-        ${ulid()},
-        ${user.id},
-        ${req.user!.id},
-        ${req.body.message}
-    )`);
-
-    await mailer(user.email, 'modMessage', await loadTranslator(locale), {
-        message: req.body.message,
-        username: req.params.username,
-        modUsername: req.user!.username,
-    });
-
-    await auditLog(req.auditDb, req, 'mod/sent_mod_message', {
-        userId: user.id,
-        message: req.body.message,
-    });
-
-    return res.json(await fetchModMessages(req.db, user));
-}));
-
-router.get('/admin/mod-messages/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const user = await fetchUserByUsername(req.db, req.params.username);
-
-    if (!user) {
-        return res.status(400).json({ error: 'No such user' });
-    }
-
-    return res.json(await fetchModMessages(req.db, user));
 }));
 
 router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req, res) => {

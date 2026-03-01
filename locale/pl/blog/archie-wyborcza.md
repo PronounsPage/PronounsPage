@@ -1,6 +1,6 @@
 # Przemówienie Archiego na konferencji prasowej ws. transfobii w Gazecie Wyborczej
 
-<small>2020-10-03 | [@Archie](/@Archie)</small>
+:imprint{published='2020-10-03' :authors='["@Archie"]'}
 
 ![Zdjęcie z demo Lobby LGBTQ pod siedzibą Gazety Wyborczej; piąte z lewej Archie](/img/pl/blog/lobby-lgbt-wyborcza.jpg)
 

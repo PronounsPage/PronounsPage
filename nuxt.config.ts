@@ -9,7 +9,6 @@ import { defineNuxtConfig } from 'nuxt/config';
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
-import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
@@ -51,6 +50,7 @@ const esBuildOptions = {
 export default defineNuxtConfig({
     modules: [
         '@pinia/nuxt',
+        '@nuxtjs/mdc',
         '@nuxtjs/plausible',
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
@@ -66,6 +66,11 @@ export default defineNuxtConfig({
     vue: {
         compilerOptions: {
             whitespace: 'preserve',
+        },
+    },
+    mdc: {
+        components: {
+            prose: true,
         },
     },
     runtimeConfig: {
@@ -133,7 +138,6 @@ export default defineNuxtConfig({
     ],
     vite: {
         plugins: [
-            mdPlugin(),
             sumlPlugin(),
             tsvPlugin(),
             yamlPlugin(),

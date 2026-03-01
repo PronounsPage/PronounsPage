@@ -49,13 +49,12 @@ $fa-font-path: "~@fortawesome/fontawesome-pro/webfonts";
 @import "~@fortawesome/fontawesome-pro/scss/solid";
 @import "~@fortawesome/fontawesome-pro/scss/brands";
 
-@import "./dark";
+@import "./nouns";
+@import "./blog";
 
 @import "./glass";
-
+@import "./dark";
 @import "./print";
-
-@import "./nouns";
 
 html {
     scroll-behavior: smooth;
@@ -160,6 +159,10 @@ img.icon, svg.icon {
     height: 1em;
     width: 1.25em;
     text-align: center;
+}
+
+.favicon {
+    height: 1em;
 }
 
 @each $breakpoint in map.keys($grid-breakpoints) {

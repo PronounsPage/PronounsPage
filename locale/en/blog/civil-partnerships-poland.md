@@ -1,6 +1,6 @@
 # We're consulting on a civil partnerships bill in Poland!
 
-<small>2024-03-21 | [@Tess](/@Tess), [@andrea](/@andrea)</small>
+:imprint{published='2024-03-21' :authors='["@Tess", "@andrea"]'}
 
 ![](/img/pl/blog/kprm-konsultacja.png)
 
@@ -27,7 +27,7 @@ so that we can consciously vote on them. We heard that we were at home in the Ch
 I realize that politics is politics and I may be wrong, but at this point I sincerely believe that Katarzyna Kotula
 wants to fight for our rights and is outraged that they are not yet obvious to everyone.
 
-{embed=//youtube.com/embed/Dpaj1DBG3ek=Polish news station TVN24 on the meeting}
+:video-embed{source='https://youtube.com/embed/Dpaj1DBG3ek' title='Polish news station TVN24 on the meeting'}
 
 The meeting consisted of two parts: presentation and discussion. First, people from our community, i.e. Mirosława Makuchowska
 ([“Campaign Against Homophobia”](https://kph.org.pl/en/)) and Hubert Sobecki ([“Love Does Not Exclude”](https://mnw.org.pl/en/)), briefly recalled the history of the Polish LGBTQIAP+ movement,
@@ -95,9 +95,13 @@ so those organizations must speak with _your_ voice.**
 
 — Anna Tess Gołębiowska (ono/jego, they/them)
 
-{gallery={
-    "/img/pl/blog/kprm-konsultacje-1.jpg": "! Tess and Ali Kopacz (on/jego) from the collective Równoważni_k",
-    "/img/pl/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) from niebinarnosc.pl, Katarzyna Kotula and Tess",
-    "/img/pl/blog/kprm-konsultacje-3.jpg": "! Minister Joanna Knapińska from the Government Legislation Center",
-    "/img/pl/blog/kprm-konsultacje-4.jpg": "! In front of the Chancellery of the Prime Minister",
-}}
+::gallery
+---
+labels: true
+images:
+    "/img/pl/blog/kprm-konsultacje-1.jpg": "Tess and Ali Kopacz (on/jego) from the collective Równoważni_k"
+    "/img/pl/blog/kprm-konsultacje-2.jpg": "Lu Olszewski (ona/jej) from niebinarnosc.pl, Katarzyna Kotula and Tess"
+    "/img/pl/blog/kprm-konsultacje-3.jpg": "Minister Joanna Knapińska from the Government Legislation Center",
+    "/img/pl/blog/kprm-konsultacje-4.jpg": "In front of the Chancellery of the Prime Minister"
+---
+::

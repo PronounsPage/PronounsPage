@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { newDate } from '#shared/helpers.ts';
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 
 const config = useConfig();
 
@@ -46,7 +47,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     if (!config.blog) {
         return [];
     }
-    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 9);
+    return (await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } })).slice(0, 9);
 }, {
     lazy: true,
 });
@@ -54,7 +55,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
     if (!config.blog?.shortcuts) {
         return [];
     }
-    return $fetch('/api/blog', { query: { locale: config.locale, shortcuts: null } });
+    return $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale, shortcuts: null } });
 }, {
     lazy: true,
 });

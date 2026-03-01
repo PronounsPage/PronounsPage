@@ -657,6 +657,10 @@ links:
         header: 'Fachliteratur'
     links: 'Links'
     blog: 'Blog'
+    blogLatest: 'Neueste Blogposts'
+    blogFeed: 'Feed'
+    blogReact: 'Reagieren'
+    blogReactAuthRequired: 'Du musst eingeloggt sein, um eine Reaktion zu hinterlassen'
 
     mediaShort: 'Medien'
     media: 'Pronouns.page in den Medien'

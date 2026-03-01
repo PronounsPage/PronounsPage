@@ -1,6 +1,6 @@
 # Polki, Polacy… Osoby Polskie?
 
-<small>2022-08-20 | [@andrea](/@andrea)</small>
+:imprint{published='2022-08-20' :authors='["@andrea"]'}
 
 ![Obraz akwarelowy, tłum osób namalowanych na biało-czerwono; wygenerowany przez AI Dall-e](/img/pl/blog/dall-e-white-red-people.png)
 

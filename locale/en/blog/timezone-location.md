@@ -1,6 +1,6 @@
 # Adding a timezone/location field
 
-<small>2022-12-17 | [@andrea](/@andrea)</small>
+:imprint{published='2022-12-17' :authors='["@andrea"]'}
 
 ![Screenshot of the profile editor on pronouns.page, the timezone section. Header: "Timezone". Description: "If you fill out this field, your card will tell people what time it is where you live. Optionally, you can also chose to publish your approximate location.". Then a select box with list of timezones along with a button "Detect". Then two switches: "Publish the continent in your card: Europe" and "Publish the area in your card: Amsterdam"](/img/en/blog/timezone-editor.png)
 
@@ -14,9 +14,6 @@ information about your **_very rough_ location** as well as show visitors **what
 
 If you're curious why did I implement it the way I did, here's a blog post explaining the reasoning:
 
-<section>
-    <a href="https://avris.it/blog/privacy-friendly-location-field" target="_blank" class="btn btn-lg btn-primary d-block-force">
-        <span class="fal fa-link"></span>
-        Avris » Privacy-friendly location field?
-    </a>
-</section>
+::large-button{link='https://avris.it/blog/privacy-friendly-location-field'}
+:prose-icon{v='link'} Avris » Privacy-friendly location field?
+::

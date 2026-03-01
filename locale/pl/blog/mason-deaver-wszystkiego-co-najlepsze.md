@@ -1,6 +1,6 @@
 # Mason Deaver – Wszystkiego, co najlepsze
 
-<small>2022-07-11 | [@andrea](/@andrea)</small>
+:imprint{published='2022-07-11' :authors='["@andrea"]'}
 
 ![Okładka recenzowanej książki](/img/pl/blog/deaver-najlepsze.png)
 
@@ -133,7 +133,6 @@ Aż ciepło na serduszku.
 Niezmiernie cieszy widok naszych pomysłów, projektów i postulatów będących tak serdecznie
 i z każdym dniem coraz odważniej przyjmowanych w świecie literackim ❤️
 
-<a href="https://weneedya.pl/produkt/wszystkiego-co-najlepsze/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
-    <span class="fal fa-shopping-basket"></span>
-    Zamów na stronie wydawnictwa We Need YA
-</a>
+::large-button{link='https://weneedya.pl/produkt/wszystkiego-co-najlepsze/' variant='outline-primary'}
+:prose-icon{v='shopping-basket'} Zamów na stronie wydawnictwa We Need YA
+::

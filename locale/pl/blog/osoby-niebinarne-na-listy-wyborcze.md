@@ -1,6 +1,6 @@
 # Osoby niebinarne na listy wyborcze! San Kocoń, Irys Barda, Miłosz Rabus i Jan Gierzyński kandydują do Sejmu
 
-<small>2023-09-13 | [@Tess](/@Tess)</small>
+:imprint{published='2023-09-13' :authors='["@Tess"]'}
 
 ![Zdjęcia osób kandydujących, od lewej: Jan Gierzyński, Irys Barda, San Kocoń, Miłosz Rabus](/img/pl/blog/osoby-niebinarne-na-listy-wyborcze.png)
 

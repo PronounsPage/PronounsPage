@@ -1,14 +1,13 @@
 # Surviving the Modern World Starts with Leaning on Each Other. Perspective of a Polish Queers Self-organizing a Better Life.
 
-<small>2025-02-09 | [@T_Vos](/@T_Vos)</small>
+:imprint{published='2025-02-09' :authors='["@T_Vos"]'}
 
 ![Grayscale picture of a person sitting on a ground, with their back to the camera. The only colour that pops out is a rainbow splash behind their back.](/img/en/blog/rainbow-gray.jpeg)
 
-<div class="alert alert-warning">
-    <span class="fal fa-exclamation-triangle"></span>
-    <strong>Content warnings:</strong>
-    minor mentions of homophobia and abuse
-</div>
+::prose-alert
+:prose-icon{v='exclamation-triangle'} **Content warnings:**
+minor mentions of homophobia and abuse
+::
 
 This times are tough for our community. We end up being a scapegoat for all sorts of evil creatures in this world.
 

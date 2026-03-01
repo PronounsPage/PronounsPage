@@ -1,6 +1,6 @@
 # Automisgendering – gdy robisz sobie, co tobie niemiłe (a także o skutkach ubocznych)
 
-<small>2023-08-26 | [@Tess](/@Tess)</small>
+:imprint{published='2023-08-26' :authors='["@Tess"]'}
 
 ![Zdjęcie główne jest połączeniem fragmentu zdjęcia Red Neon Signage autorstwa Marah Bashir (Unsplash.com) oraz flagi osób niebinarnych. Przedstawia neon będący wizualizacją złamanego serca na tle barw żółtej, białej, fioletowej i czarnej.](/img/pl/blog/broken-heart.jpg)
 
@@ -11,7 +11,7 @@ W „Niebinarnym Spisie Powszechnym” badamy m.in. powodu nieużywania form nie
 zaś najczęstszą przyczyną rezygnacji z niebinarnych form – wśród osób, które chciałyby ich używać! – był strach przed transfobią i enbyfobią.
 Tę odpowiedź zaznaczyło aż 60,3% osób respondenckich! Częsty był też strach przed stygmatyzacją z powodu „niepoprawnego” języka – aż 41,4%.
 
-{graph=/docs/pl/spis-2023/general/obstacles}
+:graph{source='/docs/pl/spis-2023/general/obstacles'}
 
 W komentarzach osób respondenckich pojawiły się dodatkowe powody, m.in. niechęć do robienia zamieszania czy stwarzania problemów
 czy zmęczenie koniecznością ciągłego wyjaśniania tematyki języka inkluzywnego.

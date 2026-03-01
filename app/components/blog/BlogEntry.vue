@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { DateTime } from 'luxon';
 import type { RouteLocationRaw } from 'vue-router';
 
-import type { Post } from '#shared/blog/metadata.ts';
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 import useConfig from '~/composables/useConfig.ts';
 
 const props = defineProps<{
-    post: Post;
+    post: MarkdownPostData;
     details?: boolean;
 }>();
 
@@ -24,8 +25,8 @@ const link = computed((): RouteLocationRaw => {
 
 <template>
     <div class="card shadow">
-        <nuxt-link v-if="post.hero" :to="link">
-            <img :src="post.hero.src" :class="['w-100', post.hero.class]" :alt="post.hero.alt" loading="lazy">
+        <nuxt-link v-if="post.heroImg" :to="link">
+            <img :src="post.heroImg.src" :class="['w-100', post.heroImg.className]" :alt="post.heroImg.alt" loading="lazy">
         </nuxt-link>
         <nuxt-link :to="link" class="card-body text-center h4 p-3 mb-0 post-title">
             <Spelling :text="post.title" />
@@ -34,7 +35,7 @@ const link = computed((): RouteLocationRaw => {
             <ul class="list-inline mb-0">
                 <li class="list-inline-item small">
                     <Icon v="calendar" />
-                    {{ post.date }}
+                    {{ DateTime.fromISO(post.publishedDate).toLocaleString(DateTime.DATE_FULL) }}
                 </li>
                 <li v-for="author in post.authors" :key="author" class="list-inline-item">
                     <nuxt-link v-if="author.startsWith('@')" :to="`/${author}`" class="badge bg-light text-dark border">

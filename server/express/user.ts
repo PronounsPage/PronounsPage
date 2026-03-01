@@ -26,6 +26,7 @@ import type { SocialProfilePayload } from '../social.ts';
 import { addMfaInfo } from './mfa.ts';
 
 import { getLocaleUrls } from '#root/shared/domain.ts';
+import { normalise } from '#server/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import {
     buildDict,
@@ -72,8 +73,6 @@ export interface AuthenticatorRow {
     payload: string;
     validUntil: number | null;
 }
-
-export const normalise = (s: string): string => s.trim().toLowerCase();
 
 const isSpam = (email: string): boolean => {
     const noDots = email.replace(/\./g, '');
