@@ -1,3 +1,4 @@
+import type { NounRaw } from '#shared/classes.ts';
 import { fromUnionEntries } from '#shared/helpers.ts';
 import type { GrammarTableDefinition } from '#shared/language/grammarTables.ts';
 import type { MorphemeValue } from '#shared/language/morphemes.ts';
@@ -363,3 +364,9 @@ export const filterIrregularWords = (words: NounWords) => {
     }
     return filteredNounWords;
 };
+
+export interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
+    words: Record<Gender, Record<Numerus, NounWordRaw[]>>;
+    classInstance: NounClassInstance | null;
+    categories: NonNullable<NounRaw['categories']>;
+}

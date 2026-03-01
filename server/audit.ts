@@ -11,7 +11,7 @@ import type { UserRow } from './express/user.ts';
 
 import type { AuditLogEntry } from '#shared/classes.ts';
 
-interface Payload {
+export interface Payload {
     userId?: string;
     [key: string]: unknown;
 }
