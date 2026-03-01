@@ -126,6 +126,7 @@ build:
         exclude:
             - 'locale/*/docs/*'
             - 'locale/*/img/*'
+        expire_in: 1 week
     timeout: 20m
 
 .deploy: &deploy
