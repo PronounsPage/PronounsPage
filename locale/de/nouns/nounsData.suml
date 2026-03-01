@@ -950,10 +950,10 @@ conventions:
                 suffix: 'y'
                 declension: 's,s'
             ∅,¨e,¨in:
-                suffix: 'ery'
+                suffix: 'y'
                 declension: 's,s'
             erer,erer,erin:
-                suffix: 'y'
+                suffix: 'ery'
                 declension: 's,s'
             ier,ier,ierin:
                 suffix: 'y'
