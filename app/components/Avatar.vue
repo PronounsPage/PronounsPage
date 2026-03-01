@@ -36,7 +36,7 @@ const resolvedSrc = computedAsync(async () => {
     <span>
         <img
             :src="resolvedSrc"
-            alt=""
+            :alt="`${props.user.username}'s avatar`"
             class="rounded-circle"
             :style="`width: ${dsize};height: ${dsize};`"
             @error="failedToLoad = true"
