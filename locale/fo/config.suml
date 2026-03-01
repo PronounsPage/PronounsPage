@@ -403,8 +403,8 @@ census:
     route: 'spurnakanning'
     # when bumping edition, remember to also bump max birth year
     edition: '2026'
-    start: '2027-02-01T00:00:00+01:00' # This is just set to far in the future as we don't have an exact date yet.
-    end: '2027-04-28T23:59:59+02:00' # This is just set to far in the future as we don't have an exact date yet.
+    start: '2026-03-02T00:00:00+00:00'
+    end: '2026-04-02T23:59:59+00:00'
     # end: '2025-02-28T23:59:59+02:00'
     # latestResults is not relevant yet
     latestResults: ''
@@ -416,7 +416,7 @@ census:
             options:
                 - ['viðkyndur persónur', 'títt kyn samsvarar við kynið, tú fekst tilskilað við føðing']
                 - ['binerur tvørkyndur persónur', 'Títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, men er enn binert: kvinna ella maður']
-                - ['ikki-binerur persónur', 'títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, og er ikki "kvinna, altíð, bara og fullkomiliga" ella "maður, altíð, baraog fullkomiliga"']
+                - ['ikki-binerur persónur', 'títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, og er ikki "kvinna, altíð, bara og fullkomiliga" ella "maður, altíð, bara og fullkomiliga"']
                 - ['veit ikki']
         -
             type: 'radio'
@@ -485,7 +485,7 @@ census:
                     – har er munur á, hvussu lýsingarorð skulu bendast, og um setningar 
                     skulu skrivast í eintali ella fleirtali)
             options:
-                - ['hon/hennara', '"hon er so vøkur", "eg síggi hana glaða", "eg møti henni", "eg fari til hennara"']
+                - ['hon/hennara', '"hon er so vøkur", "eg síggi hana", "eg møti henni", "eg fari til hennara"']
                 - ['hann/hansara', '"hann er so vakur", "eg síggi hann", "eg møti honum", "eg fari til hansara"']
 
                 - ['tey/teirra - samsvarsbent í kallkyni í fleirtali', '"tey eru so vakrir", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
@@ -495,7 +495,7 @@ census:
                 - ['tey/teirra - samsvarsbent í kvennkyni í eintali', '"tey er so vøkur", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
                 - ['tey/teirra - samsvarsbent í hvørkikyni í eintali', '"tey er so vakurt", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
 
-                - ['tað/tess', '"tað er so vakurt", "eg síggi tey", "eg møti tí", "eg fari til tess"']
+                - ['tað/tess', '"tað er so vakurt", "eg síggi tað", "eg møti tí", "eg fari til tess"']
 
                 - ['hinn/hins', '"hinn er so vakurt", "eg síggi hinn", "eg møti hinni", "eg fari til hins"']
             aggregates:
@@ -527,7 +527,7 @@ census:
             type: 'checkbox'
             question: 'Hvørji kyn vilt tú, at onnur brúka, tá ið tey snakka beinleiðis við teg? Og hvørji kyn brúkar tú um teg sjálva/n?'
             randomise: true
-            writein: false
+            writein: true
             options:
                 - ['kallkyn', '“Ert tú linur?”, “Eg eri linur”']
                 - ['kvennkyn', '“Ert tú lin?” – “Eg eri lin” ']
@@ -637,9 +637,9 @@ census:
             question: 'Hvat ávirkaði títt val av navni?'
             instruction:
                 - >
-                    Hetta er navnið, tú brúkar (ella vilt brúka) í gerandisdegnum uttan mun til løgfrøðiligt navnabroyting.
+                    Hetta er navnið, tú brúkar (ella vilt brúka) í gerandisdegnum uttan mun til um tú hevur broytt løgfrøðiligt navn ella ei.
                 - >
-                    Um tú brúkar fleiri ymisk nøvn (ella kelinøvn), skalt tú svara út frá sama navni, sum tú svaraði spurningi 10 út frá.
+                    Um tú brúkar fleiri ymisk nøvn (ella kelinøvn), skalt tú svara út frá sama navni, sum tú svaraði spurningi 14 út frá.
             randomise: true
             writein: true
             options:
