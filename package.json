@@ -70,7 +70,7 @@
         "zh_cn_zh_tw": "^1.0.7"
     },
     "devDependencies": {
-        "@nuxt/eslint": "^1.15.1",
+        "@nuxt/eslint": "^1.15.2",
         "@nuxt/test-utils": "^4.0.0",
         "@nuxtjs/mdc": "0.20.0",
         "@nuxtjs/plausible": "^2.0.1",
@@ -107,7 +107,7 @@
         "eslint-formatter-gitlab": "^7.0.1",
         "eslint-plugin-json-schema-validator": "^6.2.0",
         "eslint-plugin-jsonc": "^2.21.1",
-        "eslint-plugin-yml": "^3.2.2",
+        "eslint-plugin-yml": "^3.3.0",
         "execa": "^9.6.1",
         "express": "^4.22.1",
         "express-session": "^1.17.1",
