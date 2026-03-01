@@ -1347,6 +1347,7 @@ export interface AbuseReport {
     comment: string;
     isAutomatic: 0 | 1;
     isHandled: 0 | 1;
+    snapshot: string;
 }
 
 export interface AuditLogEntry {

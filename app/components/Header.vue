@@ -501,9 +501,6 @@ const dismissCensus = (): void => {
                 >
             </nuxt-link>
         </div>
-        <!-- <div class="container">
-            <SafariWarning dismissable />
-        </div> -->
         <div v-if="$user() && $user()!.bannedReason" class="alert alert-danger mb-0 container">
             <p class="h4 mb-2">
                 <Icon v="ban" />

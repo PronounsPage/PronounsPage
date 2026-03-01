@@ -5,6 +5,7 @@ import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import localeDescriptions from '~~/locale/locales.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 definePageMeta({
     path: '/admin/pending-bans',
@@ -54,7 +55,7 @@ const allLocales = Object.fromEntries(localeDescriptions.map((localeDescription)
                                 </a>
                                 <ul v-if="proposal.profiles" class="small list-inline">
                                     <li
-                                        v-for="locale in proposal.profiles.split(',').filter((locale: string) => allLocales?.[locale])"
+                                        v-for="locale in proposal.profiles.split(',').filter((locale: string) => allLocales?.[locale]) as LocaleCode[]"
                                         :key="locale"
                                         class="list-inline-item"
                                     >

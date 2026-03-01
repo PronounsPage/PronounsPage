@@ -1,3 +1,31 @@
+<script setup lang="ts">
+import type { Pronoun } from '#shared/classes.ts';
+import type { User } from '#shared/user.ts';
+
+const props = defineProps<{
+    user: Pick<User, 'username'>;
+    showQrStart?: boolean;
+    mainPronoun: Pronoun | null;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+
+const showQr = ref(props.showQrStart);
+const local = ref(true);
+const atAlternative = ref(false);
+const pronouns = ref(false);
+
+const link = computed(() => {
+    return (local.value ? translator.translate('domain') : 'pronouns.page') +
+        (atAlternative.value ? '/u/' : '/@') +
+        props.user.username +
+        (pronouns.value && props.mainPronoun ? `#${props.mainPronoun.name()}` : '');
+});
+const url = computed(() => {
+    return `https://${link.value}`;
+});
+</script>
+
 <template>
     <div class="list-group list-group-flare">
         <div class="list-group-item pt-3">
@@ -56,32 +84,3 @@
         </div>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        user: { required: true, type: Object },
-        showQrStart: { type: Boolean },
-        mainPronoun: {}, // eslint-disable-line vue/require-prop-types
-    },
-    data() {
-        return {
-            showQr: this.showQrStart,
-            local: true,
-            atAlternative: false,
-            pronouns: false,
-        };
-    },
-    computed: {
-        link() {
-            return (this.local ? this.$t('domain') : 'pronouns.page') +
-                (this.atAlternative ? '/u/' : '/@') +
-                this.user.username +
-                (this.pronouns && this.mainPronoun ? `#${this.mainPronoun.name()}` : '');
-        },
-        url() {
-            return `https://${this.link}`;
-        },
-    },
-};
-</script>
