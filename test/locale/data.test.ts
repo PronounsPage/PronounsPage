@@ -208,6 +208,31 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                             .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
                     }
                 });
+                test('conventions have valid classes in templates', () => {
+                    for (const convention of Object.values(nounsData.conventions!)) {
+                        expect(Object.keys(nounsData.classes!))
+                            .toEqual(expect.arrayContaining(Object.keys(convention.templates)));
+                    }
+                });
+                test('convention templates have valid declensions', () => {
+                    for (const convention of Object.values(nounsData.conventions!)) {
+                        for (const template of Object.values(convention.templates)) {
+                            expect(Object.keys(nounsData.declensions!))
+                                .toContain(template.declension);
+                        }
+                    }
+                });
+                test('convention templates have valid stems', () => {
+                    for (const convention of Object.values(nounsData.conventions!)) {
+                        for (const template of Object.values(convention.templates)) {
+                            if (template.stem === undefined) {
+                                continue;
+                            }
+                            expect(Object.keys(nounsData.stems!))
+                                .toContain(template.stem);
+                        }
+                    }
+                });
             }
             if (nounsData.conventions && nounsData.groups) {
                 test('convention groups reference conventions by key', () => {
@@ -223,6 +248,26 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                             expect(Object.keys(nounsData.cases!))
                                 .toEqual(expect.arrayContaining(Object.keys(declension[numerus] ?? {})));
                         }
+                    }
+                });
+                test('declensions have valid stems', () => {
+                    for (const declension of Object.values(nounsData.declensions!)) {
+                        for (const numerus of numeri) {
+                            for (const declensionVariant of Object.values(declension[numerus] ?? {})) {
+                                if (Array.isArray(declensionVariant)) {
+                                    continue;
+                                }
+                                expect(Object.keys(nounsData.stems!)).toContain(declensionVariant.stem);
+                            }
+                        }
+                    }
+                });
+            }
+            if (nounsData.classes) {
+                test('classes have valid example stems', () => {
+                    for (const nounClass of Object.values(nounsData.classes!)) {
+                        expect(Object.keys(nounsData.stems!))
+                            .toEqual(expect.arrayContaining(Object.keys(nounClass.exampleStems)));
                     }
                 });
             }
