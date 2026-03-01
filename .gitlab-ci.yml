@@ -8,7 +8,7 @@ workflow:
         - if: $CI_COMMIT_BRANCH
         - if: $CI_COMMIT_TAG
 
-check:
+.test: &test
     stage: test
     needs: []
     rules:
@@ -20,7 +20,7 @@ check:
         - >
             start_section () {
                 current_section=$1;
-                echo -e "\e[0Ksection_start:`date +%s`:${current_section//[^a-zA-Z0-9]/-}\r\e[0K$current_section";
+                echo -e "\e[0Ksection_start:`date +%s`:${current_section//[^a-zA-Z0-9]/-}[collapsed=true]\r\e[0K$current_section";
             };
             end_section () {
                 echo -e "\e[0Ksection_end:`date +%s`:${current_section//[^a-zA-Z0-9]/-}\r\e[0K";
@@ -36,40 +36,10 @@ check:
                 apt-get update -y
                 apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
             fi
-    script:
-        - start_section "Install Dependencies & Setup Environment"
         - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
         - corepack enable pnpm
-        - make install || record_failure
-        - end_section
-
-        - start_section "Type checking"
-        - pnpm nuxt typecheck || record_failure
-        - end_section
-
-        - start_section "Unit Tests"
-        - pnpm vitest --run --coverage --silent || record_failure
-        - end_section
-
-        - start_section "Check linting rules"
-        - pnpm lint || record_failure
-        - end_section
-
-        - start_section "Check for fixable problems"
-        - git diff --stat --exit-code || record_failure
-        - end_section
-
-        # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
-        # some scripts are left out because they need special configuration or are not safe to smoke test
-        - start_section "Smoke test server scripts"
-        - pnpm run-file server/migrate.ts || record_failure "Smoke test migrate"
-        - pnpm run-file server/calendarBot.ts en,pl "" || record_failure "Smoke test calendarBot"
-        - pnpm run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
-        - pnpm run-file server/notify.ts || record_failure "Smoke test notify"
-        - pnpm run-file server/stats.ts | grep "locale:" || record_failure "Smoke test stats"
-        - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
-        - end_section
-
+        - make install
+    after_script:
         - >
             if [[ ${failures[@]} ]]; then
                 echo -e "\033[0;31mSome checks have failed:";
@@ -77,6 +47,17 @@ check:
                 echo -en "\033[0m";
                 false;
             fi
+    timeout: 20m
+
+typecheck:
+    <<: *test
+    script:
+        - pnpm typecheck
+
+test:
+    <<: *test
+    script:
+        - pnpm vitest --run --coverage --silent
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
         reports:
@@ -84,8 +65,42 @@ check:
             coverage_report:
                 coverage_format: cobertura
                 path: coverage/cobertura-coverage.xml
+
+lint:
+    <<: *test
+    script:
+        - pnpm lint
+
+        - start_section "Check for fixable problems"
+        - git diff --stat --exit-code
+        - end_section
+    artifacts:
+        reports:
             codequality: gl-codequality.json
-    timeout: 20m
+
+script-smoketest:
+    <<: *test
+    script:
+        # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
+        # some scripts are left out because they need special configuration or are not safe to smoke test
+        - start_section "Smoke test migrate"
+        - pnpm run-file server/migrate.ts || record_failure
+        - end_section
+        - start_section "Smoke test calendarBot"
+        - pnpm run-file server/calendarBot.ts en,pl "" || record_failure
+        - end_section
+        - start_section "Smoke test cleanupAccounts"
+        - pnpm run-file server/cleanupAccounts.ts || record_failure
+        - end_section
+        - start_section "Smoke test notify"
+        - pnpm run-file server/notify.ts || record_failure
+        - end_section
+        - start_section "Smoke test stats"
+        - pnpm run-file server/stats.ts | grep "locale:" || record_failure
+        - end_section
+        - start_section "Smoke test subscriptions"
+        - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
+        - end_section
 
 build:
     stage: build
