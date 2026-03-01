@@ -1,35 +1,7 @@
-import fs from 'node:fs/promises';
-import path from 'path';
-
 import type { MDCNode } from '@nuxtjs/mdc';
 import { parseMarkdown } from '@nuxtjs/mdc/runtime';
-import * as Sentry from '@sentry/nuxt';
 
 import type { MarkdownPost } from '#shared/types/blog.ts';
-
-export async function loadParseEnrichMarkdown(filepath: string): Promise<MarkdownPost | null> {
-    try {
-        if (filepath.startsWith('~~/')) {
-            if (import.meta.server) {
-                const { rootDir } = await import('~~/server/paths.ts');
-                filepath = `${rootDir}/${filepath.slice(3)}`;
-            } else {
-                return $fetch('/api/blog/markdown', { query: { path: filepath } });
-            }
-        }
-
-        const rawMarkdown = await fs.readFile(filepath, 'utf-8');
-
-        return parseEnrichMarkdown(
-            rawMarkdown,
-            path.basename(filepath, path.extname(filepath)),
-        );
-    } catch (error) {
-        Sentry.captureException(error);
-        console.error(error);
-        return null;
-    }
-}
 
 export async function parseEnrichMarkdown(markdown: string, slug: string = ''): Promise<MarkdownPost | null> {
     const ast = await parseMarkdown(markdown) as MarkdownPost;

@@ -5,10 +5,10 @@ import { defineCachedFunction } from 'nitropack/runtime';
 import SQL from 'sql-template-strings';
 
 import type { BlogReactions } from '#shared/blog/reactions.ts';
-import { loadParseEnrichMarkdown } from '#shared/mdc';
 import type { MarkdownPost } from '#shared/types/blog.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
+import { loadParseEnrichMarkdown } from '~~/server/data.ts';
 import type { Database } from '~~/server/db.ts';
 import type { UserRow } from '~~/server/express/user.ts';
 import { rootDir } from '~~/server/paths.ts';
