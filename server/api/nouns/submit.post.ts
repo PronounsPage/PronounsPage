@@ -2,18 +2,19 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { PermissionAreas } from '#shared/helpers.ts';
-import type { NounClassInstance, NounWord, NounWords, NounWordsRaw } from '#shared/nouns.ts';
+import type { NounClassInstance, NounFormValue, NounWordRaw, NounWordsRaw } from '#shared/nouns.ts';
 import { auditLog } from '~~/server/audit.ts';
+import type { Payload } from '~~/server/audit.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 import { approveNounEntry } from '~~/server/nouns.ts';
 import { isAllowedToPost } from '~~/server/user.ts';
 
-const minimizeWords = (words: NounWords): NounWordsRaw => {
+const minimizeWords = (words: NounFormValue['words']): NounWordsRaw => {
     return Object.fromEntries(Object.entries(words)
         .map(([gender, wordsOfGender]) => {
             return [gender, Object.fromEntries(Object.entries(wordsOfGender)
                 .map(([numerus, wordsOfNumerus]) => {
-                    return [numerus, wordsOfNumerus.map((word): NounWord | string => {
+                    return [numerus, wordsOfNumerus.map((word): NounWordRaw | string => {
                         if (!word.convention && !word.declension) {
                             return word.spelling;
                         }
@@ -27,7 +28,7 @@ const minimizeWords = (words: NounWords): NounWordsRaw => {
         }));
 };
 
-const generateKey = (words: NounWords, classInstance: NounClassInstance | null): string => {
+const generateKey = (words: NounFormValue['words'], classInstance: NounClassInstance | null): string => {
     const defaultStem = classInstance?.stems.default;
     if (defaultStem) {
         return defaultStem.toLowerCase();
@@ -52,7 +53,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const body = await readBody(event);
+    const body: NounFormValue = await readBody(event);
 
     const id = ulid();
     await db.get(SQL`
@@ -69,7 +70,7 @@ export default defineEventHandler(async (event) => {
             0, ${body.base}, ${locale}, ${user.id}
         )
     `);
-    await auditLog(event.context.auditDb, { user }, 'nouns/submitted', body);
+    await auditLog(event.context.auditDb, { user }, 'nouns/submitted', body as unknown as Payload);
 
     if (isGranted(PermissionAreas.Nouns)) {
         await approveNounEntry(db, id, locale);

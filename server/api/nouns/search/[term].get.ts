@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
             return Object.entries(nounRaw.words)
                 .flatMap(([_, wordsOfNumerus]) => Object.values(wordsOfNumerus))
                 .flatMap((words) => words)
-                .map((word): NounWord => typeof word === 'string' ? { spelling: word } : word)
-                .some((word) => word.spelling.includes(term));
+                .map((word): NounWord => ({ stems: { default: typeof word === 'string' ? word : word.spelling } }))
+                .some((word) => word.stems.default.includes(term));
         });
 });

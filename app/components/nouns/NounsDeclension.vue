@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { capitalise } from '#shared/helpers.ts';
-import { getFirstDeclension, resolveArticles, resolveDeclensionByCase } from '#shared/nouns.ts';
+import { decline, getFirstDeclension, resolveArticles, resolveDeclensionByCase } from '#shared/nouns.ts';
 import type { Numerus, NounWord } from '#shared/nouns.ts';
 import { loadNounsData } from '~/src/data.ts';
 
@@ -34,7 +34,7 @@ const firstDeclension = computed(() => {
 <template>
     <ul v-if="declensionByCase" class="list-unstyled small mb-0">
         <li
-            v-for="(endings, caseAbbreviation) of declensionByCase"
+            v-for="(declensionVariant, caseAbbreviation) of declensionByCase"
             :key="caseAbbreviation"
             class="text-nowrap"
         >
@@ -42,7 +42,7 @@ const firstDeclension = computed(() => {
                 {{ capitalise(caseAbbreviation) }}
                 <small v-if="!condense">({{ nounsData.cases?.[caseAbbreviation] }})</small>
             </strong>
-            {{ endings.map(ending => `${articles?.[caseAbbreviation] ?? ''}${word.spelling}${ending}`).join(' / ') }}
+            <Spelling :text="decline(word.stems, declensionVariant).map(spelling => `${articles?.[caseAbbreviation] ?? ''}${spelling}`).join(' / ')" />
         </li>
     </ul>
     <Spelling v-else :text="firstDeclension" />

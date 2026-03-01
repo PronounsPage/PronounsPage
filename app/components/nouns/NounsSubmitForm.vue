@@ -1,17 +1,11 @@
 <script setup lang="ts">
-import type { Noun, NounRaw } from '#shared/classes.ts';
+import type { Noun } from '#shared/classes.ts';
 import { fromUnionEntries, PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
-import { filterIrregularWords, genders } from '#shared/nouns.ts';
-import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '#shared/nouns.ts';
+import { filterIrregularWords, genders, numeri } from '#shared/nouns.ts';
+import type { NounFormValue, NounWords } from '#shared/nouns.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
-
-interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
-    words: Record<Gender, Record<Numerus, NounWord[]>>;
-    classInstance: NounClassInstance | null;
-    categories: NonNullable<NounRaw['categories']>;
-}
 
 const emptyForm = (config: Config): NounFormValue => {
     return {
@@ -30,10 +24,9 @@ const emptyForm = (config: Config): NounFormValue => {
 
 const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
     return fromUnionEntries(genders.map((gender) => {
-        return [gender, {
-            singular: words[gender]?.singular ?? [],
-            plural: words[gender]?.plural ?? [],
-        }];
+        return [gender, fromUnionEntries(numeri.map((numerus) => {
+            return [numerus, words[gender]?.[numerus]?.map((word) => ({ spelling: word.stems.default })) ?? []];
+        }))];
     }));
 };
 

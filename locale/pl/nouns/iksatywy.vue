@@ -6,9 +6,8 @@ import templates from './iksatywy.tsv';
 
 import { Noun, SourceLibrary } from '#shared/classes.ts';
 import type { Source } from '#shared/classes.ts';
-import { removeSuffix } from '#shared/helpers.ts';
 import { neutralGenderNameInjectionKey } from '#shared/injectionKeys.ts';
-import { availableGenders, genders, numeri, symbolsByNumeri } from '#shared/nouns.ts';
+import { availableGenders, normaliseDeclensionByCase, numeri, symbolsByNumeri } from '#shared/nouns.ts';
 import type { NounWords, NounDeclension } from '#shared/nouns.ts';
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
@@ -75,16 +74,16 @@ const xNouns = [
         id: 'astronauta',
         words: {
             masc: {
-                singular: [{ spelling: 'astronauta' }],
-                plural: [{ spelling: 'astronauci' }],
+                singular: [{ stems: { default: 'astronauta' } }],
+                plural: [{ stems: { default: 'astronauci' } }],
             },
             fem: {
-                singular: [{ spelling: 'astronautka' }],
-                plural: [{ spelling: 'astronautki' }],
+                singular: [{ stems: { default: 'astronautka' } }],
+                plural: [{ stems: { default: 'astronautki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'astronau', declension: xTkaDeclension }],
-                plural: [{ spelling: 'astronau', declension: xTkaDeclension }],
+                singular: [{ stems: { default: 'astronau' }, declension: xTkaDeclension }],
+                plural: [{ stems: { default: 'astronau' }, declension: xTkaDeclension }],
             },
         },
     }),
@@ -92,16 +91,16 @@ const xNouns = [
         id: 'Europejczyk',
         words: {
             masc: {
-                singular: [{ spelling: 'Europejczyk' }],
-                plural: [{ spelling: 'Europejczycy' }],
+                singular: [{ stems: { default: 'Europejczyk' } }],
+                plural: [{ stems: { default: 'Europejczycy' } }],
             },
             fem: {
-                singular: [{ spelling: 'Europejka' }],
-                plural: [{ spelling: 'Europejki' }],
+                singular: [{ stems: { default: 'Europejka' } }],
+                plural: [{ stems: { default: 'Europejki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'Europejk', declension: xDeclension }],
-                plural: [{ spelling: 'Europejk', declension: xDeclension }],
+                singular: [{ stems: { default: 'Europejk' }, declension: xDeclension }],
+                plural: [{ stems: { default: 'Europejk' }, declension: xDeclension }],
             },
         },
     }),
@@ -109,16 +108,16 @@ const xNouns = [
         id: 'przyjaciel',
         words: {
             masc: {
-                singular: [{ spelling: 'przyjaciel' }],
-                plural: [{ spelling: 'przyjaciele' }],
+                singular: [{ stems: { default: 'przyjaciel' } }],
+                plural: [{ stems: { default: 'przyjaciele' } }],
             },
             fem: {
-                singular: [{ spelling: 'przyjaciółka' }],
-                plural: [{ spelling: 'przyjaciółki' }],
+                singular: [{ stems: { default: 'przyjaciółka' } }],
+                plural: [{ stems: { default: 'przyjaciółki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'przyjacioł', declension: xDeclension }],
-                plural: [{ spelling: 'przyjacioł', declension: xDeclension }],
+                singular: [{ stems: { default: 'przyjacioł' }, declension: xDeclension }],
+                plural: [{ stems: { default: 'przyjacioł' }, declension: xDeclension }],
             },
         },
     }),
@@ -126,16 +125,16 @@ const xNouns = [
         id: 'twórca',
         words: {
             masc: {
-                singular: [{ spelling: 'twórca' }],
-                plural: [{ spelling: 'twórcy' }],
+                singular: [{ stems: { default: 'twórca' } }],
+                plural: [{ stems: { default: 'twórcy' } }],
             },
             fem: {
-                singular: [{ spelling: 'twórczyni' }],
-                plural: [{ spelling: 'twórczynie' }],
+                singular: [{ stems: { default: 'twórczyni' } }],
+                plural: [{ stems: { default: 'twórczynie' } }],
             },
             neutr: {
-                singular: [{ spelling: 'twórc', declension: xDeclension }],
-                plural: [{ spelling: 'twórc', declension: xDeclension }],
+                singular: [{ stems: { default: 'twórc' }, declension: xDeclension }],
+                plural: [{ stems: { default: 'twórc' }, declension: xDeclension }],
             },
         },
     }),
@@ -143,16 +142,16 @@ const xNouns = [
         id: 'radny',
         words: {
             masc: {
-                singular: [{ spelling: 'radny' }],
-                plural: [{ spelling: 'radni' }],
+                singular: [{ stems: { default: 'radny' } }],
+                plural: [{ stems: { default: 'radni' } }],
             },
             fem: {
-                singular: [{ spelling: 'radna' }],
-                plural: [{ spelling: 'radne' }],
+                singular: [{ stems: { default: 'radna' } }],
+                plural: [{ stems: { default: 'radne' } }],
             },
             neutr: {
-                singular: [{ spelling: 'radn', declension: xDeclension }],
-                plural: [{ spelling: 'radn', declension: xDeclension }],
+                singular: [{ stems: { default: 'radn' }, declension: xDeclension }],
+                plural: [{ stems: { default: 'radn' }, declension: xDeclension }],
             },
         },
     }),
@@ -209,16 +208,23 @@ const generatorResult = computed(() => {
     const root = generatorWord.value.substring(0, generatorWord.value.length - (template.value.masc?.length ?? 0));
 
     const words: NounWords = {};
-    for (const gender of genders) {
+    for (const gender of availableGenders(config)) {
         for (const numerus of numeri) {
             const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
+            let spelling = root + template.value[genderWithNumerus];
+            let declension: NounDeclension | undefined = undefined;
+            if (gender === 'neutr') {
+                declension = template.value?.neutr?.endsWith('txa') ? xTkaDeclension : xDeclension;
+                const normalisedDeclension = normaliseDeclensionByCase(declension[numerus]!);
+                const firstDeclension = Object.values(normalisedDeclension)[0].suffixes[0];
+                spelling = spelling.substring(0, spelling.length - firstDeclension.length);
+            }
+
             words[gender] ??= {};
-            words[gender][numerus] = (template.value[genderWithNumerus] ?? '').split('/').map((ending) => {
-                return {
-                    spelling: root + removeSuffix(ending, xDeclension[numerus]!.m[0]),
-                    declension: xDeclension,
-                };
-            });
+            words[gender][numerus] = [{
+                stems: { default: spelling },
+                declension,
+            }];
         }
     }
 
@@ -301,7 +307,7 @@ onMounted(async () => {
                 <div class="d-flex flex-column flex-md-row">
                     <div v-for="numerus of numeri" :key="numerus" class="p-3">
                         <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: xExtendedDeclension }" :numerus />
+                        <NounsDeclension :word="{ stems: { default: '' }, declension: xExtendedDeclension }" :numerus />
                     </div>
                 </div>
             </div>

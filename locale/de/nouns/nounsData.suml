@@ -26,10 +26,13 @@ morphemes:
     - 'adjective_strong_d'
     - 'adjective_strong_a'
 examples:
-    - '{''article_n} {:noun Lehr|flucht:Lehr|partizip:Lehr er,er,erin n singular} nimmt sich viel Zeit für Grammatik.'
+    - '{''article_n} {:noun Lehr|flucht:Lehr|partizip:Lehrend er,er,erin n singular} nimmt sich viel Zeit für Grammatik.'
     - 'Nach Meinung {article_g} {:noun Expert|flucht:Expertise e,en,in g singular} ist Gemüse gesund.'
     - 'Ich helfe {article_d} {:noun Paketbot|flucht:Paket e,en,in d singular} mit dem schweren Paket.'
-    - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahr er,er,erin a singular} völlig durchnässt.'
+    - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahrend er,er,erin a singular} völlig durchnässt.'
+    - 'Die {:noun Moderator|flucht:Moderations|partizip:Moderierend ∅,en,in n plural} führen souverän durch die Sendung.'
+    - 'Gestern war {article_n} berühmt{adjective_weak_n} {:noun Schauspiel|flucht:Schauspiel|partizip:Schauspielend er,er,erin n singular} auf der Bühne.'
+    - 'Ich kenne {indefinite_article_a} kompetent{adjective_strong_a} {:noun Arzt|flucht:Medizinfach|umlaut:Ärzt ∅,¨e,¨in a singular} in der Nähe.'
 grammarTables:
     -
         columnHeader:
@@ -78,6 +81,26 @@ declensions:
             g: ['']
             d: ['']
             a: ['']
+    ∅,¨∅:
+        name: '–∅, –¨∅'
+        singular:
+            n: ['']
+            g: ['']
+            d: ['']
+            a: ['']
+        plural:
+            n:
+                stem: 'umlaut'
+                suffixes: ['']
+            g:
+                stem: 'umlaut'
+                suffixes: ['']
+            d:
+                stem: 'umlaut'
+                suffixes: ['']
+            a:
+                stem: 'umlaut'
+                suffixes: ['']
     (e)s,e:
         name: '–(e)s, –e'
         singular:
@@ -90,6 +113,26 @@ declensions:
             g: ['e']
             d: ['en']
             a: ['e']
+    (e)s,¨e:
+        name: '–(e)s, ¨–e'
+        singular:
+            n: ['']
+            g: ['s', 'es']
+            d: ['', 'e']
+            a: ['']
+        plural:
+            n:
+                stem: 'umlaut'
+                suffixes: ['e']
+            g:
+                stem: 'umlaut'
+                suffixes: ['e']
+            d:
+                stem: 'umlaut'
+                suffixes: ['en']
+            a:
+                stem: 'umlaut'
+                suffixes: ['e']
     n,n:
         name: '–n, –n'
         singular:
@@ -169,6 +212,18 @@ declensions:
             g: ['']
             d: ['n']
             a: ['']
+    s,n:
+        name: '–s, –n'
+        singular:
+            n: ['']
+            g: ['s']
+            d: ['']
+            a: ['']
+        plural:
+            n: ['n']
+            g: ['n']
+            d: ['n']
+            a: ['n']
     s,s:
         name: '–s, –s'
         singular:
@@ -193,6 +248,26 @@ declensions:
             g: ['ne']
             d: ['ne']
             a: ['nen']
+    es,¨ne:
+        name: '–es, ¨–ne (Inklusivum)'
+        singular:
+            n: ['e']
+            g: ['es']
+            d: ['e']
+            a: ['e']
+        plural:
+            n:
+                stem: 'umlaut'
+                suffixes: ['ne']
+            g:
+                stem: 'umlaut'
+                suffixes: ['ne']
+            d:
+                stem: 'umlaut'
+                suffixes: ['ne']
+            a:
+                stem: 'umlaut'
+                suffixes: ['nen']
     s,rne:
         name: '–s, –rne (Inklusivum)'
         singular:
@@ -205,6 +280,18 @@ declensions:
             g: ['rne']
             d: ['rne']
             a: ['rnen']
+    e,(er)rne:
+        name: '–e, –(er)rne (Inklusivum)'
+        singular:
+            n: ['e']
+            g: ['es']
+            d: ['e']
+            a: ['e']
+        plural:
+            n: ['ne', 'erne']
+            g: ['ne', 'erne']
+            d: ['ne', 'erne']
+            a: ['nen', 'ernen']
     s,nen:
         name: '–s, –nen (Indefinitivum)'
         singular:
@@ -229,35 +316,103 @@ declensions:
             g: ['oj']
             d: ['ojn']
             a: ['oj']
+    us,¨oj:
+        name: '–us, ¨–oj (Ojum)'
+        singular:
+            n: ['u']
+            g: ['us']
+            d: ['u']
+            a: ['u']
+        plural:
+            n:
+                stem: 'umlaut'
+                suffixes: ['oj']
+            g:
+                stem: 'umlaut'
+                suffixes: ['oj']
+            d:
+                stem: 'umlaut'
+                suffixes: ['ojn']
+            a:
+                stem: 'umlaut'
+                suffixes: ['oj']
 stems:
     default:
         name: 'Hauptstamm'
         example: 'Stamm vor der geschlechtsspezifischen Endung (Arbeit bei Arbeiter*in)'
+    umlaut:
+        name: 'Umlautstamm'
+        example: 'Hauptstamm mit Umlaut, falls ein Vokal des Hauptstamms in einigen Formen umlautet (Ärzt bei Ärzt*in)'
     flucht:
         name: 'Fluchtsubstantiv'
         example: 'Substantiv, welches die Tätigkeit beschreibt, ggf. inkl. Genitivpartikel (Expertise bei Expert*in)'
     partizip:
         name: 'Partizip'
-        example: 'Partizip ohne Endung –ende (Studier bei Studierende)'
+        example: 'Partizip (Studierend bei Studierende)'
 classes:
     er,er,erin:
+        name: '–er, –er, –erin'
         exampleStems:
             default: 'Arbeit'
             flucht: 'Arbeits'
-            partizip: 'Arbeit'
+            partizip: 'Arbeitend'
     ∅,en,in:
+        name: '–∅, –en, –in'
         exampleStems:
             default: 'Student'
             flucht: 'Studiums'
-            partizip: 'Studier'
+            partizip: 'Studierend'
+    ∅,en,¨in:
+        name: '–∅, –en, ¨–in'
+        exampleStems:
+            default: 'Narr'
+            umlaut: 'Närr'
     e,en,in:
+        name: '–e, –en, –in'
         exampleStems:
             default: 'Expert'
             flucht: 'Expertise'
-    ∅,e,in:
+    e,en,¨in:
+        name: '–e, –en, ¨–in'
         exampleStems:
-            default: 'Freund'
-            flucht: 'Freundes'
+            default: 'Franzos'
+            umlaut: 'Französ'
+    ∅,e,in:
+        name: '–∅, –e, –in'
+        exampleStems:
+            default: 'Spion'
+            flucht: 'Spions'
+            partizip: 'Spionierend'
+    ∅,¨e,¨in:
+        name: '–∅, ¨–e, ¨–in'
+        exampleStems:
+            default: 'Koch'
+            umlaut: 'Köch'
+            flucht: 'Koch'
+            partizip: 'Kochend'
+    erer,erer,erin:
+        name: '–erer, –erer, –erin'
+        exampleStems:
+            default: 'Wand'
+            flucht: 'Wander'
+            partizip: 'Wandernd'
+    ier,ier,ierin:
+        name: '–ier, –ier, –ierin'
+        exampleStems:
+            default: 'Span'
+    yer,yer,yerin:
+        name: '–yer, –yer, –yerin'
+        exampleStems:
+            default: 'Ba'
+    ∅,s,in:
+        name: '–∅, –s, –in'
+        exampleStems:
+            default: 'Chef'
+    er,ern,¨erin:
+        name: '–er, –ern, ¨–erin'
+        exampleStems:
+            default: 'Bau'
+            umlaut: 'Bäu'
 classExample:
     singular:
         n: '{article_n} '
@@ -306,7 +461,7 @@ groups:
             sodass diese keine „vollständigen“ Neogenera bilden.
     sonderzeichen:
         name: 'Formen mit Sonderzeichen'
-        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'binnen-i']
+        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'gendermediopunkt', 'binnen-i']
         description: >
             Diese Formen benutzen Sonderzeichen, die der Trennung der Bestandteile dienen
             und vor einem Vokal als {#link to=|https://de.wikipedia.org/wiki/Glottaler_Plosiv|}Glottisschlag{/link} ausgesprochen werden.
@@ -343,12 +498,36 @@ conventions:
             ∅,en,in:
                 suffix: ''
                 declension: 'en,en'
+            ∅,en,¨in:
+                suffix: ''
+                declension: 'en,en'
             e,en,in:
+                suffix: 'e'
+                declension: 'n,n'
+            e,en,¨in:
                 suffix: 'e'
                 declension: 'n,n'
             ∅,e,in:
                 suffix: ''
                 declension: '(e)s,e'
+            ∅,¨e,¨in:
+                suffix: ''
+                declension: '(e)s,¨e'
+            erer,erer,erin:
+                suffix: 'erer'
+                declension: 's,(n)'
+            ier,ier,ierin:
+                suffix: 'ier'
+                declension: 's,(n)'
+            yer,yer,yerin:
+                suffix: 'yer'
+                declension: 's,(n)'
+            ∅,s,in:
+                suffix: ''
+                declension: 's,s'
+            er,ern,¨erin:
+                suffix: 'er'
+                declension: 's,n'
     femininum:
         name: 'Femininum'
         normative: true
@@ -381,11 +560,39 @@ conventions:
             ∅,en,in:
                 suffix: 'in'
                 declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: 'in'
+                declension: '∅,nen'
             e,en,in:
+                suffix: 'in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: 'in'
                 declension: '∅,nen'
             ∅,e,in:
                 suffix: 'in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: 'in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'erin'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ierin'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yerin'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: 'in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'erin'
                 declension: '∅,nen'
     partizip-formen:
         name: 'Partizip-Formen'
@@ -401,19 +608,23 @@ conventions:
         templates:
             er,er,erin:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
                 declension: '/,en'
             ∅,en,in:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
                 declension: '/,en'
-            e,en,in:
+            ∅,¨e,¨in:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
                 declension: '/,en'
             ∅,e,in:
                 stem: 'partizip'
-                suffix: 'end'
+                suffix: ''
+                declension: '/,en'
+            erer,erer,erin:
+                stem: 'partizip'
+                suffix: ''
                 declension: '/,en'
     person-formen:
         name: 'Person-Formen'
@@ -454,6 +665,18 @@ conventions:
                 suffix: 'person'
                 declension: '∅,en'
             ∅,e,in:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: '∅,en'
+            ∅,¨e,¨in:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: '∅,en'
+            erer,erer,erin:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: '∅,en'
+            ∅,s,in:
                 stem: 'flucht'
                 suffix: 'person'
                 declension: '∅,en'
@@ -499,6 +722,18 @@ conventions:
                 stem: 'flucht'
                 suffix: 'mensch'
                 declension: 'en,en'
+            ∅,¨e,¨in:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'en,en'
+            erer,erer,erin:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'en,en'
+            ∅,s,in:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'en,en'
     diminuitiv:
         name: 'Diminuitiv'
         normative: true
@@ -537,11 +772,39 @@ conventions:
             ∅,en,in:
                 suffix: 'chen'
                 declension: 's,∅'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: 'chen'
+                declension: 's,∅'
             e,en,in:
+                suffix: 'chen'
+                declension: 's,∅'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: 'chen'
                 declension: 's,∅'
             ∅,e,in:
                 suffix: 'chen'
+                declension: 's,∅'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: 'chen'
+                declension: 's,∅'
+            erer,erer,erin:
+                suffix: 'erchen'
+                declension: 's,∅'
+            ier,ier,ierin:
+                suffix: 'ierchen'
+                declension: 's,∅'
+            yer,yer,yerin:
+                suffix: 'yerchen'
+                declension: 's,∅'
+            ∅,s,in:
+                suffix: 'chen'
+                declension: 's,∅'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'erchen'
                 declension: 's,∅'
     y-formen:
         name: 'Y-Formen'
@@ -580,11 +843,35 @@ conventions:
             ∅,en,in:
                 suffix: 'y'
                 declension: 's,s'
+            ∅,en,¨in:
+                suffix: 'y'
+                declension: 's,s'
             e,en,in:
+                suffix: 'y'
+                declension: 's,s'
+            e,en,¨in:
                 suffix: 'y'
                 declension: 's,s'
             ∅,e,in:
                 suffix: 'y'
+                declension: 's,s'
+            ∅,¨e,¨in:
+                suffix: 'ery'
+                declension: 's,s'
+            erer,erer,erin:
+                suffix: 'y'
+                declension: 's,s'
+            ier,ier,ierin:
+                suffix: 'y'
+                declension: 's,s'
+            yer,yer,yerin:
+                suffix: 'yry'
+                declension: 's,s'
+            ∅,s,in:
+                suffix: 'y'
+                declension: 's,s'
+            er,ern,¨erin:
+                suffix: 'ry'
                 declension: 's,s'
     i-formen:
         name: 'I-Formen'
@@ -629,11 +916,35 @@ conventions:
             ∅,en,in:
                 suffix: 'i'
                 declension: 's,s'
+            ∅,en,¨in:
+                suffix: 'i'
+                declension: 's,s'
             e,en,in:
+                suffix: 'i'
+                declension: 's,s'
+            e,en,¨in:
                 suffix: 'i'
                 declension: 's,s'
             ∅,e,in:
                 suffix: 'i'
+                declension: 's,s'
+            ∅,¨e,¨in:
+                suffix: 'i'
+                declension: 's,s'
+            erer,erer,erin:
+                suffix: 'eri'
+                declension: 's,s'
+            ier,ier,ierin:
+                suffix: 'i'
+                declension: 's,s'
+            yer,yer,yerin:
+                suffix: 'yri'
+                declension: 's,s'
+            ∅,s,in:
+                suffix: 'i'
+                declension: 's,s'
+            er,ern,¨erin:
+                suffix: 'ri'
                 declension: 's,s'
     inklusivum:
         name: 'Inklusivum'
@@ -671,10 +982,34 @@ conventions:
             ∅,en,in:
                 suffix: 'e'
                 declension: 's,rne'
+            ∅,en,¨in:
+                suffix: 'e'
+                declension: 's,rne'
             e,en,in:
                 suffix: 'er'
                 declension: 'es,ne'
+            e,en,¨in:
+                suffix: 'er'
+                declension: 'es,ne'
             ∅,e,in:
+                suffix: 'er'
+                declension: 'es,ne'
+            ∅,¨e,¨in:
+                suffix: ''
+                declension: 'es,¨ne'
+            erer,erer,erin:
+                suffix: 'er'
+                declension: 'e,(er)rne'
+            ier,ier,ierin:
+                suffix: 'ier'
+                declension: 'es,ne'
+            yer,yer,yerin:
+                suffix: 'yer'
+                declension: 'es,ne'
+            ∅,s,in:
+                suffix: 'e'
+                declension: 's,rne'
+            er,ern,¨erin:
                 suffix: 'er'
                 declension: 'es,ne'
     indefinitivum:
@@ -709,11 +1044,39 @@ conventions:
             ∅,en,in:
                 suffix: 'nin'
                 declension: 's,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: 'nin'
+                declension: 's,nen'
             e,en,in:
+                suffix: 'nin'
+                declension: 's,nen'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: 'nin'
                 declension: 's,nen'
             ∅,e,in:
                 suffix: 'nin'
+                declension: 's,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: 'nin'
+                declension: 's,nen'
+            erer,erer,erin:
+                suffix: 'ernin'
+                declension: 's,nen'
+            ier,ier,ierin:
+                suffix: 'iernin'
+                declension: 's,nen'
+            yer,yer,yerin:
+                suffix: 'yernin'
+                declension: 's,nen'
+            ∅,s,in:
+                suffix: 'nin'
+                declension: 's,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'ernin'
                 declension: 's,nen'
     ens-formen:
         name: 'ens-Formen'
@@ -740,10 +1103,34 @@ conventions:
             ∅,en,in:
                 suffix: 'ens'
                 declension: '∅,∅'
+            ∅,en,¨in:
+                suffix: 'ens'
+                declension: '∅,∅'
             e,en,in:
                 suffix: 'ens'
                 declension: '∅,∅'
+            e,en,¨in:
+                suffix: 'ens'
+                declension: '∅,∅'
             ∅,e,in:
+                suffix: 'ens'
+                declension: '∅,∅'
+            ∅,¨e,¨in:
+                suffix: 'ens'
+                declension: '∅,¨∅'
+            erer,erer,erin:
+                suffix: 'erens'
+                declension: '∅,∅'
+            ier,ier,ierin:
+                suffix: 'iens'
+                declension: '∅,∅'
+            yer,yer,yerin:
+                suffix: 'yens'
+                declension: '∅,∅'
+            ∅,s,in:
+                suffix: 'ens'
+                declension: '∅,∅'
+            er,ern,¨erin:
                 suffix: 'ens'
                 declension: '∅,∅'
     ex-formen:
@@ -765,10 +1152,34 @@ conventions:
             ∅,en,in:
                 suffix: 'ex'
                 declension: '∅,/'
+            ∅,en,¨in:
+                suffix: 'ex'
+                declension: '∅,/'
             e,en,in:
                 suffix: 'ex'
                 declension: '∅,/'
+            e,en,¨in:
+                suffix: 'ex'
+                declension: '∅,/'
             ∅,e,in:
+                suffix: 'ex'
+                declension: '∅,/'
+            ∅,¨e,¨in:
+                suffix: 'ex'
+                declension: '∅,/'
+            erer,erer,erin:
+                suffix: 'erex'
+                declension: '∅,/'
+            ier,ier,ierin:
+                suffix: 'iex'
+                declension: '∅,/'
+            yer,yer,yerin:
+                suffix: 'yex'
+                declension: '∅,/'
+            ∅,s,in:
+                suffix: 'ex'
+                declension: '∅,/'
+            er,ern,¨erin:
                 suffix: 'ex'
                 declension: '∅,/'
     ojum:
@@ -797,12 +1208,36 @@ conventions:
                 declension: 'us,oj'
             ∅,en,in:
                 suffix: ''
-                declension: 'us,oj'
+                declension: 'us,oj' # auch ∅
+            ∅,en,¨in:
+                suffix: ''
+                declension: 'us,oj' # auch ∅
             e,en,in:
+                suffix: ''
+                declension: 'us,oj'
+            e,en,¨in:
                 suffix: ''
                 declension: 'us,oj'
             ∅,e,in:
                 suffix: ''
+                declension: 'us,oj' # auch ∅
+            ∅,¨e,¨in:
+                suffix: ''
+                declension: 'us,¨oj'
+            erer,erer,erin:
+                suffix: 'er'
+                declension: 'us,oj'
+            ier,ier,ierin:
+                suffix: 'i'
+                declension: 'us,oj'
+            yer,yer,yerin:
+                suffix: 'y'
+                declension: 'us,oj'
+            ∅,s,in:
+                suffix: ''
+                declension: 'us,oj' # auch ∅
+            er,ern,¨erin:
+                suffix: 'er'
                 declension: 'us,oj'
     nona-system:
         name: 'NoNa-System'
@@ -835,11 +1270,39 @@ conventions:
             ∅,en,in:
                 suffix: '*in'
                 declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: '*in'
+                declension: '∅,nen'
             e,en,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: '*in'
                 declension: '∅,nen'
             ∅,e,in:
                 suffix: '*in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: '*in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'erer*in'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ier*in'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yer*in'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'er*in'
                 declension: '∅,nen'
     genderdoppelpunkt:
         name: 'Genderdoppelpunkt'
@@ -874,11 +1337,39 @@ conventions:
             ∅,en,in:
                 suffix: ':in'
                 declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: ':in'
+                declension: '∅,nen'
             e,en,in:
+                suffix: ':in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: ':in'
                 declension: '∅,nen'
             ∅,e,in:
                 suffix: ':in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: ':in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'erer:in'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ier:in'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yer:in'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: ':in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'er:in'
                 declension: '∅,nen'
     gendergap:
         name: 'Gendergap'
@@ -913,11 +1404,39 @@ conventions:
             ∅,en,in:
                 suffix: '_in'
                 declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: '_in'
+                declension: '∅,nen'
             e,en,in:
+                suffix: '_in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: '_in'
                 declension: '∅,nen'
             ∅,e,in:
                 suffix: '_in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: '_in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'erer_in'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ier_in'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yer_in'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: '_in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'er_in'
                 declension: '∅,nen'
     gendersternchen:
         name: 'Gendersternchen'
@@ -952,11 +1471,106 @@ conventions:
             ∅,en,in:
                 suffix: '*in'
                 declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: '*in'
+                declension: '∅,nen'
             e,en,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: '*in'
                 declension: '∅,nen'
             ∅,e,in:
                 suffix: '*in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: '*in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'erer*in'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ier*in'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yer*in'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'er*in'
+                declension: '∅,nen'
+    gendermediopunkt:
+        name: 'Gendermediopunkt'
+        normative: false
+        gender: 'neutr'
+        collapsible: true
+        morphemes:
+            article_n: 'der·die'
+            article_g: 'des·der'
+            article_d: 'dem·der'
+            article_a: 'den·die'
+            indefinite_article_n: 'ein·e'
+            indefinite_article_g: 'einer·s'
+            indefinite_article_d: 'einer·m'
+            indefinite_article_a: 'eine·n'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e·r'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e·n'
+            adjective_strong_n: 'e·r'
+            adjective_strong_g: 'er·n'
+            adjective_strong_d: 'er·m'
+            adjective_strong_a: 'e·n'
+        templates:
+            er,er,erin:
+                suffix: 'er·in'
+                declension: '∅,nen'
+            ∅,en,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: '·in'
+                declension: '∅,nen'
+            e,en,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
+                suffix: '·in'
+                declension: '∅,nen'
+            ∅,e,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: '·in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'erer·in'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ier·in'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yer·in'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'er·in'
                 declension: '∅,nen'
     binnen-i:
         name: 'Binnen-I'
@@ -995,9 +1609,37 @@ conventions:
             ∅,en,in:
                 suffix: 'In'
                 declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: 'In'
+                declension: '∅,nen'
             e,en,in:
+                suffix: 'In'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
                 suffix: 'In'
                 declension: '∅,nen'
             ∅,e,in:
                 suffix: 'In'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: 'In'
+                declension: '∅,nen'
+            erer,erer,erin:
+                suffix: 'ererIn'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: 'ierIn'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yerIn'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: 'In'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: 'erIn'
                 declension: '∅,nen'

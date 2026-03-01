@@ -1,5 +1,6 @@
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
+import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
 import type { NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
 import type { Config } from '~~/locale/config.ts';
 
@@ -112,14 +113,14 @@ export class Example {
                 if (template === undefined) {
                     return undefined;
                 }
-                const stem = part.stems[template.stem ?? 'default'];
                 const numerus = part.numerus ?? 'singular';
-                const declension = exampleValues.nounDeclensions[template.declension][numerus];
-                if (declension === undefined) {
+                const declensionRaw = exampleValues.nounDeclensions[template.declension][numerus];
+                if (declensionRaw === undefined) {
                     return undefined;
                 }
-                const declensionSuffix = declension[part.caseAbbreviation];
-                return `${stem}${template.suffix}${declensionSuffix}`;
+                const declension = normaliseDeclensionByCase(declensionRaw);
+                const declensionVariant = declension[part.caseAbbreviation];
+                return decline(part.stems, declensionVariant, template)[0];
             }
         }
     }
