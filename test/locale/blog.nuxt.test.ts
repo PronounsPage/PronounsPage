@@ -5,9 +5,9 @@ import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import { describe, expect, test } from 'vitest';
 
-import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
+import { loadParseEnrichMarkdown } from '~~/server/data.ts';
 import { loadSuml } from '~~/server/loader.ts';
 import { rootDir } from '~~/server/paths.ts';
 

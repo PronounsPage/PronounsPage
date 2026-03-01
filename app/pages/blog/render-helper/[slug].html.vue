@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRoute } from '#app';
-import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import useConfig from '~/composables/useConfig.ts';
+import { loadParseEnrichMarkdown } from '~/src/data.ts';
 
 definePageMeta({
     layout: 'basic',

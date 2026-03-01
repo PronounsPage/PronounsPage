@@ -1,4 +1,4 @@
-import { loadParseEnrichMarkdown } from '#shared/mdc';
+import { loadParseEnrichMarkdown } from '~~/server/data.ts';
 import { rootDir } from '~~/server/paths.ts';
 
 export default defineEventHandler(async (event) => {

@@ -2,8 +2,8 @@
 import { useAsyncData, useNuxtApp } from 'nuxt/app';
 import { computed } from 'vue';
 
-import { loadParseEnrichMarkdown } from '#shared/mdc.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { loadParseEnrichMarkdown } from '~/src/data.ts';
 
 const { $translator: translator } = useNuxtApp();
 
