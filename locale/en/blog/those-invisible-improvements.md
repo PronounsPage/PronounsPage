@@ -6,7 +6,7 @@
 <p style="margin-top: -.75rem"><small class="text-muted">
   3D render by <a href="https://unsplash.com/@simonppt?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">SIMON LEE</a>
   on <a href="https://unsplash.com/photos/a-large-iceberg-floating-in-the-water-qjs2R1lMMcw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>;
-  with background for horizontal orientation infilled by NanoBanana2; text added by the author.
+  with background for horizontal orientation infilled by NanoBanana2; text added by us.
 </small></p>
 
 :table-of-contents{:toc='toc'}
