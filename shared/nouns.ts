@@ -220,8 +220,8 @@ export const getFirstDeclension = (
         return word.stems.default;
     }
     const caseAbbreviation = Object.keys(nounsData.cases)[0];
-    const suffix = declensionByCase?.[caseAbbreviation].suffixes[0] ?? '';
-    return `${articles[caseAbbreviation] ?? ''}${word.stems.default}${suffix}`;
+    const declensionVariant = declensionByCase?.[caseAbbreviation];
+    return `${articles[caseAbbreviation] ?? ''}${decline(word.stems, declensionVariant)[0]}`;
 };
 
 export const resolveFirstDeclension = (word: NounWord, numerus: Numerus, nounsData: NounsData) => {
@@ -238,11 +238,12 @@ export const resolveFirstDeclension = (word: NounWord, numerus: Numerus, nounsDa
 
 export const decline = (
     stems: string | Record<NounStemKey, string>,
-    declensionVariant: NounDeclensionVariant,
+    declensionVariant: NounDeclensionVariant | undefined,
     template: NounConventionTemplate | undefined = undefined,
 ): string[] => {
-    const stem = typeof stems === 'string' ? stems : stems[declensionVariant.stem ?? template?.stem ?? 'default'];
-    return declensionVariant.suffixes.map((declensionSuffix) => `${stem}${template?.suffix ?? ''}${declensionSuffix}`);
+    const stem = typeof stems === 'string' ? stems : stems[declensionVariant?.stem ?? template?.stem ?? 'default'];
+    const suffixes = declensionVariant?.suffixes ?? [''];
+    return suffixes.map((declensionSuffix) => `${stem}${template?.suffix ?? ''}${declensionSuffix}`);
 };
 
 export interface NounDeclensionsByFirstCase {
@@ -302,12 +303,17 @@ export const resolveWordsFromClassInstance = (
             continue;
         }
         const template = convention.templates[nounClassInstance.classKey];
-        const stem = nounClassInstance.stems[template.stem ?? 'default'];
-        if (!stem) {
+        // stem used for most declensions
+        const defaultStem = nounClassInstance.stems[template.stem ?? 'default'];
+        if (!defaultStem) {
             continue;
         }
+        // other stems might be used for special declensions
+        const otherStems = Object.fromEntries(Object.entries(nounClassInstance.stems)
+            .filter(([stemKey]) => stemKey !== 'default' && stemKey !== template.stem)
+            .map(([stemKey, stem]) => [stemKey, stem + template.suffix]));
         const word: NounWord = {
-            stems: { default: stem + template.suffix },
+            stems: { default: defaultStem + template.suffix, ...otherStems },
             regularity: convention.collapsible ? 'collapsible' : 'standalone',
             convention: conventionKey,
             declension: template.declension,

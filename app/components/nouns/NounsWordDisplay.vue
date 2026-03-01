@@ -23,7 +23,7 @@ const dissectedWord = computed((): { abbrs: Record<string, string | null>; mainW
         spelling = spelling.substring(abbr.length + 1).trim();
     }
 
-    return { abbrs, mainWord: { ...props.word, stems: { default: spelling } } };
+    return { abbrs, mainWord: { ...props.word, stems: { ...props.word.stems, default: spelling } } };
 });
 
 const abbrs = computed((): Record<string, string | null> => dissectedWord.value.abbrs);
