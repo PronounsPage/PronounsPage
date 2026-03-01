@@ -59,9 +59,9 @@ const applyTemplate = async (template: Noun): Promise<void> => {
     form.value = {
         words: fillMissingVariants(template.words),
         classInstance: null,
-        categories: template.categories ?? [],
-        sources: template.sources,
-        base: template.id,
+        categories: form.value.categories ?? [],
+        sources: form.value.sources,
+        base: form.value.base,
     };
     templateVisible.value = false;
     await nextTick();
