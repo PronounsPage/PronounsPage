@@ -103,7 +103,7 @@ stale merge requests, and reviewed and prioritised open issues in our kanban boa
 
 Many of our translation strings aren’t just a simple text – they might include things like *emphasis,* :prose-icon{v='icons'} inline icons,
 or [links](https://www.youtube.com/watch?v=E4WlUXrJgy4). We used to use a simple, but non-standard syntax to specify all of that.
-Over time, that syntax got less and less simple, while at the same time Unicode has been working on a very cool standard for this kind of things
+Over time, that syntax got less and less simple, while at the same time Unicode has been working on a very cool standard for this kind of thing
 called [MessageFormat2]([https://messageformat.unicode.org](https://messageformat.unicode.org/)).
 It offers a lot of functionality out of the box (like pluralisation for various languages) and allows for easy extending with custom tags.
 
@@ -183,4 +183,4 @@ We had mitigated the issue by simply caching the result. However, now we finally
 Okay, it actually turned out there was no leak… A background process was hogging up way more RAM than it needed,
 and whenever the server’s workload increased (as our traffic naturally fluctuates throughout the day), it was looking as if we had a memory leak.
 
-That red herring made is very hard to find the actual root cause – but ultimately we did, freeing up a lot of resources and making the server more stable.
+That red herring made it very hard to find the actual root cause – but ultimately we did, freeing up a lot of resources and making the server more stable.
