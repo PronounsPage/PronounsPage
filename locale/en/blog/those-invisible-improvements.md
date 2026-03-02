@@ -17,7 +17,8 @@ All the small design decisions that turned out not to fit the future reality, al
 all the technologies that simply got outdated, or the third-party libraries that ended up having security vulnerabilities discovered etc. etc.
 
 “Paying off” that technical debt is not as exciting as adding new features… But over the last few months, 
-we’ve put in a lot of effort to make our codebase easier to work with and our toolkit more useful. 
+our technical team: [Valentyne](/@pixunil), [Benjamin](/@therealbenpai) and [myself](/@andrea),
+have put in a lot of effort to make our codebase easier to work with and our toolkit more useful. 
 So why not put together a brief summary of those improvements and celebrate them in a little blog post? 😉
 
 ## About using AI
