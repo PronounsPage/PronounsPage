@@ -66,6 +66,12 @@ export const socialLinks: GroupedLinks = {
             url: 'https://bsky.app/profile/pronouns.page',
             headline: 'pronouns.page',
         },
+        instagram: {
+            icon: 'instagram',
+            iconSet: 'b',
+            url: 'https://instagram.com/pronouns_page',
+            headline: '@pronouns_page',
+        },
         // twitter: {
         //     icon: 'twitter',
         //     iconSet: 'b',
