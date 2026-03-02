@@ -102,6 +102,9 @@ body {
                     rgb(255,255,255),
                     rgb(255,255,255)
             );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
     min-height: 100vh;
     --bs-primary-inverted: #{$primary-dark};
 }
