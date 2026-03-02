@@ -165,6 +165,19 @@ But! This doesn’t mean we didn’t get anything out of the attempt. During the
 we’ve refactored our custom test matchers and restructured our CLI commands to be available in a predictable place
 rather than scattered all over the codebase. Those improvements can be included with or without Bun.
 
+> Hello! I am Benjamin (@therealbenpai), but I also go by Oliver too. I have been working on some improvements for the website. I so far have done some small changes behind the scene to make development for the project easier from time to time. I helped make moderation permissions easier to check using enums and adding a Discord linked roles system for our community server.
+> 
+> Recently, I have been spending a lot of time doing work on the Bun branch as mentioned, and while it certainly was a long process (34 hours + more time debugging and doing research), I am happy to see that at least with my own testing, it worked for me. Sadly though, no one else seems to be able share the same success as I did, but that is okay! Ultimately, what is important is that the groundwork has been laid. Some of the things I spent hours doing will still me made as part of the repository soon!
+>
+> Our CLI tooling, test optimizations, and CI job changes are amazing things to become part of the code that the website runs off of.
+>
+> More than any of that, I look forward to all the other changes that will be hopefully made in the code in the near future. I still have more things in the woodworks, such as an improved API system with new clean documentation included.
+>
+> While the job may take some serious time and dedication, the outcomes make it more than worth it!
+>
+> Signed,  
+> Benjamin/Oliver
+
 ### Optimised loading of cards
 
 In the [cards](/@example) we host, users can put their pride flags, among other things.
