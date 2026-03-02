@@ -1844,6 +1844,7 @@ pronunciation:
 census:
     header: 'Spis'
     headerLong: 'Niebinarny Spis Powszechny'
+    bannerAlt: 'Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis'
     banner: >
         Trwa Niebinarny Spis Powszechny!
         Jeśli jesteś osobą niebinarną i chcesz nam pomóc zbadać, jakiego języka używamy by się wyrażać,

@@ -465,12 +465,12 @@ const dismissCensus = (): void => {
             <nuxt-link :to="{ name: 'census' }">
                 <img
                     :src="`/img/${config.locale}/census/census-banner-horizontal.png`"
-                    alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
+                    :alt="$t('census.bannerAlt')"
                     class="w-100 shadow d-none d-md-block"
                 >
                 <img
                     :src="`/img/${config.locale}/census/census-banner-horizontal-mobile.png`"
-                    alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
+                    :alt="$t('census.bannerAlt')"
                     class="w-100 shadow d-md-none"
                 >
             </nuxt-link>
