@@ -98,6 +98,14 @@ We’ve triaged and mitigated all of the issues found in our own code, and most 
 (although resolving those coming from dependencies is tough, so a few are still open). We’ve also cleaned up
 stale merge requests, and reviewed and prioritised open issues in our kanban board.
 
+### Splitting up the CI pipeline
+
+Our Continues Integration pipeline – an automated system that runs a bunch of checks before any new code reaches the server –
+used to include a long job called just `checks` that would perform a lot of them.
+Recently we've finally spit it up into more granular jobs, so that when a pipeline fails it's immediately obvious
+whether the problem is in linter, type checks or unit tests – we don't need to sift through the long output log anymore.
+Additionally, that makes our pipelines faster, because multiple checks can now run in parallel.
+
 ## Migrating to standard formats
 
 ### LinkedText → MessageFormat2 & Markdown
