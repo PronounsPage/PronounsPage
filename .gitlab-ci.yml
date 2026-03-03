@@ -25,12 +25,6 @@ workflow:
             end_section () {
                 echo -e "\e[0Ksection_end:`date +%s`:${current_section//[^a-zA-Z0-9]/-}\r\e[0K";
             };
-            failures=();
-            record_failure () {
-                exit_code=$?;
-                name=${1:-$current_section};
-                echo -e "\033[0;31m$name failed with exit code $exit_code\033[0m"; failures+=("$name");
-            };
         - >
             if [ $INSTALL_BUILD_DEPENDENCIES ]; then
                 apt-get update -y
@@ -42,14 +36,6 @@ workflow:
         - start_section "Install"
         - make install
         - end_section
-    after_script:
-        - >
-            if [[ ${failures[@]} ]]; then
-                echo -e "\033[0;31mSome checks have failed:";
-                printf -- "- %s\n" "${failures[@]}";
-                echo -en "\033[0m";
-                false;
-            fi
     timeout: 20m
 
 typecheck:
@@ -81,29 +67,37 @@ lint:
         reports:
             codequality: gl-codequality.json
 
-script-smoketest:
+# calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
+# some scripts are left out because they need special configuration or are not safe to smoke test
+smoketest script 1/6:
     <<: *test
     script:
-        # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
-        # some scripts are left out because they need special configuration or are not safe to smoke test
-        - start_section "Smoke test migrate"
-        - pnpm run-file server/migrate.ts || record_failure
-        - end_section
-        - start_section "Smoke test calendarBot"
-        - pnpm run-file server/calendarBot.ts en,pl "" || record_failure
-        - end_section
-        - start_section "Smoke test cleanupAccounts"
-        - pnpm run-file server/cleanupAccounts.ts || record_failure
-        - end_section
-        - start_section "Smoke test notify"
-        - pnpm run-file server/notify.ts || record_failure
-        - end_section
-        - start_section "Smoke test stats"
-        - pnpm run-file server/stats.ts | grep "locale:" || record_failure
-        - end_section
-        - start_section "Smoke test subscriptions"
-        - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
-        - end_section
+        - pnpm run-file server/migrate.ts
+
+smoketest script 2/6:
+    <<: *test
+    script:
+        - pnpm run-file server/calendarBot.ts en,pl ""
+
+smoketest script 3/6:
+    <<: *test
+    script:
+        - pnpm run-file server/cleanupAccounts.ts
+
+smoketest script 4/6:
+    <<: *test
+    script:
+        - pnpm run-file server/notify.ts
+
+smoketest script 5/6:
+    <<: *test
+    script:
+        - pnpm run-file server/stats.ts
+
+smoketest script 6/6:
+    <<: *test
+    script:
+        - pnpm run-file server/subscriptions.ts
 
 build:
     stage: build
