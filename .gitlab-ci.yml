@@ -38,7 +38,10 @@ workflow:
             fi
         - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
         - corepack enable pnpm
+
+        - start_section "Install"
         - make install
+        - end_section
     after_script:
         - >
             if [[ ${failures[@]} ]]; then
