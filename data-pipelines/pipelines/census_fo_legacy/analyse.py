@@ -133,10 +133,10 @@ def extract_question_single_sentiment(
 
     sentiment_series = pd.Series(
         data=[
-            round(question_series[1], 1),
-            round(question_series[0], 1),
-            round(question_series[-1], 1),
-            round(question_series[0] + question_series[-1], 1)
+            round(question_series.get(1, 0), 1),
+            round(question_series.get(0, 0), 1),
+            round(question_series.get(-1, 0), 1),
+            round(question_series.get(0, 0) + question_series.get(-1, 0), 1)
         ],
         index=['positive', 'neutral', 'negative', 'non-positive'],
     )
@@ -210,6 +210,8 @@ def generate_graph(
 
 
 def percent(value: int, size: int, precision: int = 2) -> float:
+    if size == 0:
+        return 0.0
     return round(100 * value / size, precision)
 
 
@@ -223,6 +225,9 @@ def ensure_empty_dir(dir: Path) -> Path:
 
 def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = False, diffs: List[int] = None):
     ensure_empty_dir(outputDir / group)
+
+    if len(df) == 0:
+        return {}
 
     # Clean HTML underline tags from transition answer columns
     for q in [18, 19, 20, 21, 22, 23]:
@@ -318,6 +323,8 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
 
 def build_ages_histogram(df: pd.DataFrame) -> pd.Series:
     ages = [int(a) for a in df['age'].to_list() if a > 0]
+    if not ages:
+        return pd.Series(dtype=float)
     ages_hist = {i: 0 for i in range(min(ages), max(ages) + 1)}
     for age in ages:
         ages_hist[age] += 1
@@ -417,6 +424,8 @@ if __name__ == '__main__':
     }
 
     for group, group_stats in stats.items():
+        if not group_stats:
+            continue
         for graph, graph_label in graphs.items():
             generate_graph(group_stats[graph], group, graph, graph_label)
 
@@ -430,6 +439,7 @@ if __name__ == '__main__':
                 groupLabel: stats[group][graph]
                 for group, groupLabel
                 in comparison_groups.items()
+                if stats[group]
             })
             generate_graph(data, comparison_key, graph, graph_label)
 
