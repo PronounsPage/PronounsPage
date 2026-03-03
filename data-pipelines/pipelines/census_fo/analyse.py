@@ -9,11 +9,16 @@ from datetime import datetime
 import json
 from argparse import ArgumentParser
 import shutil
+import yaml
 
 year = datetime.now().year
 projectDir = Path(__file__).parent
 inputDir = projectDir / 'input'
 outputDir = projectDir.parent.parent.parent / 'locale' / 'fo' / 'docs' / f'spurnakanning-{year}'
+
+with open(projectDir.parent.parent.parent / 'locale' / 'fo' / 'config.suml', 'r', encoding='utf-8') as _f:
+    _config = yaml.safe_load(_f)
+questions: List[Dict] = _config['census']['questions']
 openFigs = False
 
 colours = ['#c71585']
@@ -25,6 +30,12 @@ graphHead = '''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap" rel="stylesheet">
 '''
+
+def q(n: int) -> str:
+    """Return the question text for question index n, with whitespace normalised."""
+    text = questions[n]['question']
+    return ' '.join(str(text).split())
+
 
 # Sentiment map for transition questions (Q18–Q23).
 # Each transition question's answer text maps to: 1=positive, 0=neutral, -1=negative.
@@ -382,27 +393,27 @@ if __name__ == '__main__':
 
     graphs = {
         'age': 'Aldur',
-        'pronouns': 'Persónsfornøvn',
-        'pronounsAggr': 'Persónsfornøvn (samanlagt)',
-        'gramGender': 'Kyn í talsmáli',
-        'sibling': 'Orð sum systkin',
-        'parent': 'Orð sum foreldur',
-        'grandparent': 'Orð sum foreldraforeldur',
-        'obstacles': 'Hví ikki kynsnevtral fornøvn?',
-        'reasons': 'Hvat ávirkaði val av fornøvnum?',
-        'namesGender': 'Kyn av navni',
-        'namesGenderAggr': 'Kyn av navni (samanlagt)',
-        'names': 'Val av navni',
-        'namesAggr': 'Val av navni (samanlagt)',
-        'english': 'Persónsfornøvn á enskum',
-        'labelsGender': 'Orð um kyn',
-        'transitionAnswered': 'Hevur hug at svara um kynsskifti',
-        'transitionSocial': 'Sosialt kynsskifti',
-        'transitionName': 'Løgfrøðilig navnabroyting',
-        'transitionMarker': 'Løgfrøðiligt kynsskifti',
-        'transitionPhysical': 'Ikki-læknafrøðiligt kropsligt kynsskifti',
-        'transitionHormonal': 'Læknafrøðiligt kynsskifti við hormonviðgerð',
-        'transitionSurgical': 'Læknafrøðiligt kynsskifti við skurðviðgerðum',
+        'pronouns': q(6),
+        'pronounsAggr': q(6) + ' (samanlagt)',
+        'gramGender': q(7),
+        'sibling': q(8),
+        'parent': q(9),
+        'grandparent': q(10),
+        'obstacles': q(11),
+        'reasons': q(12),
+        'namesGender': q(13),
+        'namesGenderAggr': q(13) + ' (samanlagt)',
+        'names': q(14),
+        'namesAggr': q(14) + ' (samanlagt)',
+        'english': q(15),
+        'labelsGender': q(16),
+        'transitionAnswered': q(17),
+        'transitionSocial': q(18),
+        'transitionName': q(19),
+        'transitionMarker': q(20),
+        'transitionPhysical': q(21),
+        'transitionHormonal': q(22),
+        'transitionSurgical': q(23),
     }
 
     for group, group_stats in stats.items():
