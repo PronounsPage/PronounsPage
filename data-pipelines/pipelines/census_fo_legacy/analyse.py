@@ -1,4 +1,6 @@
 from typing import Union, List, Dict
+import re
+import polars as pl
 import pandas as pd
 from pathlib import Path
 import plotly.express as px
@@ -23,7 +25,6 @@ openFigs = False
 
 colours = ['#c71585']
 colours_multi = ['#c71585', '#8b0f7a', '#15c79c', '#20a0d7']
-pd.options.mode.chained_assignment = None
 fontFamily = 'Nunito, "Open Sans", sans-serif'
 graphHead = '''
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,81 +74,85 @@ transition_sentiment = {
 }
 
 
-def calculate_percentages(df: pd.DataFrame, counts: pd.Series) -> pd.Series:
-    percentages = counts.apply(lambda x: round(100 * x / len(df), 1))
-
-    return pd.Series({
-        **{k: percentages[k] for k in percentages.index},
-        **{f"{k}__count": counts[k] for k in counts.index}
-    })
+def calculate_percentages(df: pl.DataFrame, counts: Dict) -> Dict:
+    n = len(df)
+    return {
+        **{k: round(100 * v / n, 1) for k, v in counts.items()},
+        **{f"{k}__count": v for k, v in counts.items()}
+    }
 
 
 def extract_question(
-        df: pd.DataFrame,
+        df: pl.DataFrame,
         question_number: int,
         include_answers: bool = True,
         include_aggregates: bool = False,
         remove_underscores: bool = True
-    ) -> pd.Series:
+    ) -> Dict:
     print('Extracting question', question_number)
-    question_series = df.filter(regex='^%s_%s(?!_writein)' % (
+    pattern = '^%s_%s(?!_writein)' % (
         question_number,
         ('' if include_answers else 'aggr_') if include_aggregates else '(?!aggr)'
-    ))
-    question_series.columns = [
-        c[len(str(question_number)) + 1:]
+    )
+    cols = [c for c in df.columns if re.search(pattern, c)]
+
+    prefix_len = len(str(question_number)) + 1
+    def rename_col(c: str) -> str:
+        return (
+            c[prefix_len:]
             .replace('aggr_', 'samanlagt: ')
             .replace('_', ' ' if remove_underscores else '_')
             .replace('samanlagt: trans ', 'samanlagt: trans*')
-        for c in question_series.columns
-    ]
+        )
 
-    return calculate_percentages(df, question_series.sum())
+    counts = {rename_col(c): df[c].cast(pl.Int64, strict=False).fill_null(0).sum() for c in cols}
+    return calculate_percentages(df, counts)
 
 
 def extract_question_single(
-        df: pd.DataFrame,
+        df: pl.DataFrame,
         question_number: int,
         include_answers: bool = True,
         include_aggregates: bool = False
-    ) -> pd.Series:
+    ) -> Dict:
     print('Extracting question', question_number)
-    question_series = df.filter(regex='^%s_%s(?!_writein)' % (
-        question_number,
-        ('' if include_answers else 'aggr_') if include_aggregates else '(?!aggr)'
-    ))
-
-    return calculate_percentages(df, question_series.groupby(f'{question_number}_')[f'{question_number}_'].count())
+    col = f'{question_number}_'
+    counts_df = (
+        df.select(pl.col(col))
+        .drop_nulls()
+        .group_by(col)
+        .agg(pl.len().alias('count'))
+    )
+    counts = {row[col]: row['count'] for row in counts_df.to_dicts()}
+    return calculate_percentages(df, counts)
 
 
 def extract_question_single_sentiment(
-        df: pd.DataFrame,
+        df: pl.DataFrame,
         question_number: int,
         sentiment_map: Dict[str, int],
         include_answers: bool = True,
         include_aggregates: bool = False
-    ) -> pd.Series:
-    question_series = extract_question_single(df, question_number, include_answers, include_aggregates)
-    question_series.index = question_series.index.map(sentiment_map)
-    question_series = question_series.groupby(question_series.index).sum()
-
-    sentiment_series = pd.Series(
-        data=[
-            round(question_series.get(1, 0), 1),
-            round(question_series.get(0, 0), 1),
-            round(question_series.get(-1, 0), 1),
-            round(question_series.get(0, 0) + question_series.get(-1, 0), 1)
-        ],
-        index=['positive', 'neutral', 'negative', 'non-positive'],
-    )
-
-    return sentiment_series
+    ) -> Dict:
+    percentages = extract_question_single(df, question_number, include_answers, include_aggregates)
+    sentiment_totals = {1: 0.0, 0: 0.0, -1: 0.0}
+    for k, v in percentages.items():
+        if k.endswith('__count'):
+            continue
+        sentiment = sentiment_map.get(k)
+        if sentiment is not None:
+            sentiment_totals[sentiment] += v
+    return {
+        'positive': round(sentiment_totals[1], 1),
+        'neutral': round(sentiment_totals[0], 1),
+        'negative': round(sentiment_totals[-1], 1),
+        'non-positive': round(sentiment_totals[0] + sentiment_totals[-1], 1),
+    }
 
 
 def rename_index(data: Union[pd.DataFrame, pd.Series], new_index: List[str]) -> Union[pd.DataFrame, pd.Series]:
     if type(data) is pd.Series:
         data = data.copy()
-        data.columns = new_index
         data.index = new_index
         return data
 
@@ -155,13 +160,16 @@ def rename_index(data: Union[pd.DataFrame, pd.Series], new_index: List[str]) -> 
 
 
 def generate_graph(
-        data: Union[pd.DataFrame, pd.Series],
+        data: Union[Dict, pd.DataFrame, pd.Series],
         group: str,
         name: str,
         title: str,
         show: bool = False
     ):
     print('Generating graph', group, name)
+
+    if isinstance(data, dict):
+        data = pd.Series(data)
 
     if isinstance(data, pd.DataFrame):
         data = data.loc[[idx for idx in data.index if not str(idx).endswith('__count')]]
@@ -223,38 +231,53 @@ def ensure_empty_dir(dir: Path) -> Path:
     return dir
 
 
-def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = False, diffs: List[int] = None):
+def build_ages_histogram(df: pl.DataFrame) -> Dict:
+    ages = [a for a in df['age'].to_list() if a is not None and a > 0]
+    if not ages:
+        return {}
+    ages_hist = {i: 0 for i in range(min(ages), max(ages) + 1)}
+    for age in ages:
+        ages_hist[int(age)] += 1
+    s = len(ages)
+
+    return {age: percent(count, s, 3) for age, count in ages_hist.items()}
+
+
+def analyse(group: str, df: pl.DataFrame, full_df: pl.DataFrame, echo: bool = False, diffs: List[int] = None):
     ensure_empty_dir(outputDir / group)
 
     if len(df) == 0:
         return {}
 
     # Clean HTML underline tags from transition answer columns
-    for q in [18, 19, 20, 21, 22, 23]:
-        df[f'{q}_'] = df[f'{q}_'].str.replace('<u>', '').str.replace('</u>', '')
+    for q_num in [18, 19, 20, 21, 22, 23]:
+        df = df.with_columns(
+            pl.col(f'{q_num}_').str.replace_all('<u>', '').str.replace_all('</u>', '')
+        )
 
-    df_transition = df[df['17_'] == 'ja']
+    df_transition = df.filter(pl.col('17_') == 'ja')
 
+    n = len(df)
     stats = {
-        'size': len(df),
-        'size_subset_percent': percent(len(df), len(full_df)),
+        'size': n,
+        'size_subset_percent': percent(n, len(full_df)),
         'size_transition': len(df_transition),
-        'size_transition_subset_percent': percent(len(df_transition), len(df)),
-        'age': pd.Series(build_ages_histogram(df)),
+        'size_transition_subset_percent': percent(len(df_transition), n),
+        'age': build_ages_histogram(df),
         'ageStats': {
             'avg': round(df['age'].mean(), 1),
             'median': round(df['age'].median(), 1),
             'std': round(df['age'].std(), 1),
-            'adults': percent(len(df[df['age'] >= 18]), len(df)),
-            'adults_count': len(df[df['age'] >= 18]),
-            'under_30': percent(len(df[df['age'] < 30]), len(df)),
-            'under_30_count': len(df[df['age'] < 30]),
-            'over_30': percent(len(df[df['age'] >= 30]), len(df)),
-            'over_30_count': len(df[df['age'] >= 30]),
-            'under_25': percent(len(df[df['age'] < 25]), len(df)),
-            'under_25_count': len(df[df['age'] < 25]),
-            'over_25': percent(len(df[df['age'] >= 25]), len(df)),
-            'over_25_count': len(df[df['age'] >= 25]),
+            'adults': percent(df.filter(pl.col('age') >= 18).height, n),
+            'adults_count': df.filter(pl.col('age') >= 18).height,
+            'under_30': percent(df.filter(pl.col('age') < 30).height, n),
+            'under_30_count': df.filter(pl.col('age') < 30).height,
+            'over_30': percent(df.filter(pl.col('age') >= 30).height, n),
+            'over_30_count': df.filter(pl.col('age') >= 30).height,
+            'under_25': percent(df.filter(pl.col('age') < 25).height, n),
+            'under_25_count': df.filter(pl.col('age') < 25).height,
+            'over_25': percent(df.filter(pl.col('age') >= 25).height, n),
+            'over_25_count': df.filter(pl.col('age') >= 25).height,
         },
         'pronouns': extract_question(df, 6),
         'pronounsAggr': extract_question(df, 6, include_answers=False, include_aggregates=True),
@@ -285,11 +308,7 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
         'transitionSurgicalSentiment': extract_question_single_sentiment(df_transition, 23, transition_sentiment),
     }
 
-    stats_json = {
-        k: v.to_dict() if type(v) is pd.Series else v
-        for k, v
-        in stats.items()
-    }
+    stats_json = dict(stats)
 
     stats_json['diff'] = {}
     for prev_year in (diffs or []):
@@ -321,22 +340,6 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
     return stats
 
 
-def build_ages_histogram(df: pd.DataFrame) -> pd.Series:
-    ages = [int(a) for a in df['age'].to_list() if a > 0]
-    if not ages:
-        return pd.Series(dtype=float)
-    ages_hist = {i: 0 for i in range(min(ages), max(ages) + 1)}
-    for age in ages:
-        ages_hist[age] += 1
-    s = len(ages)
-
-    return pd.Series({
-        age: percent(count, s, 3)
-        for age, count
-        in ages_hist.items()
-    })
-
-
 if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('-s', '--show', dest='show', default=False, nargs='?', const=True)
@@ -346,27 +349,31 @@ if __name__ == '__main__':
     if args.show:
         openFigs = True
 
-    df = pd.read_csv(inputDir / 'export.csv')
-    df = df[df['0_'].isin(['ikki-binerur persónur', 'veit ikki'])]
-    df.loc[:, 'age'] = year - df['3_']
-    df.loc[df['age'] > 100, 'age'] = None
+    df = pl.read_csv(inputDir / 'export.csv')
+    df = df.filter(pl.col('0_').is_in(['ikki-binerur persónur', 'veit ikki']))
+    df = df.with_columns(
+        (year - pl.col('3_')).alias('age')
+    )
+    df = df.with_columns(
+        pl.when(pl.col('age') > 100).then(None).otherwise(pl.col('age')).alias('age')
+    )
 
     diffs = []
 
     stats = {
         'general': analyse('general', df, df, args.echo, diffs),
-        'location_fo': analyse('location_fo', df[df['4_'] == 'í Føroyum'], df, args.echo, diffs),
-        'location_dk': analyse('location_dk', df[df['4_'] == 'í Danmark'], df, args.echo, diffs),
-        'location_abroad': analyse('location_abroad', df[df['4_'] == 'uttanlands, men ikki í Danmark'], df, args.echo, diffs),
-        'agab_f': analyse('agab_f', df[df['1_'] == 'kvinna'], df, args.echo, diffs),
-        'agab_m': analyse('agab_m', df[df['1_'] == 'maður'], df, args.echo, diffs),
-        'younger': analyse('younger', df[df['age'] < 25], df, args.echo, diffs),
-        'older': analyse('older', df[df['age'] >= 25], df, args.echo, diffs),
-        'name_f': analyse('name_f', df[df['13_'] == 'kvinna'], df, args.echo, diffs),
-        'name_m': analyse('name_m', df[df['13_'] == 'maður'], df, args.echo, diffs),
-        'name_n': analyse('name_n', df[df['13_'] == 'kynsnevtralt'], df, args.echo, diffs),
-        'native': analyse('native', df[df['5_'] == 'ja'], df, args.echo, diffs),
-        'non_native': analyse('non_native', df[df['5_'] == 'nei'], df, args.echo, diffs),
+        'location_fo': analyse('location_fo', df.filter(pl.col('4_') == 'í Føroyum'), df, args.echo, diffs),
+        'location_dk': analyse('location_dk', df.filter(pl.col('4_') == 'í Danmark'), df, args.echo, diffs),
+        'location_abroad': analyse('location_abroad', df.filter(pl.col('4_') == 'uttanlands, men ikki í Danmark'), df, args.echo, diffs),
+        'agab_f': analyse('agab_f', df.filter(pl.col('1_') == 'kvinna'), df, args.echo, diffs),
+        'agab_m': analyse('agab_m', df.filter(pl.col('1_') == 'maður'), df, args.echo, diffs),
+        'younger': analyse('younger', df.filter(pl.col('age') < 25), df, args.echo, diffs),
+        'older': analyse('older', df.filter(pl.col('age') >= 25), df, args.echo, diffs),
+        'name_f': analyse('name_f', df.filter(pl.col('13_') == 'kvinna'), df, args.echo, diffs),
+        'name_m': analyse('name_m', df.filter(pl.col('13_') == 'maður'), df, args.echo, diffs),
+        'name_n': analyse('name_n', df.filter(pl.col('13_') == 'kynsnevtralt'), df, args.echo, diffs),
+        'native': analyse('native', df.filter(pl.col('5_') == 'ja'), df, args.echo, diffs),
+        'non_native': analyse('non_native', df.filter(pl.col('5_') == 'nei'), df, args.echo, diffs),
     }
 
     comparisons = {
@@ -469,9 +476,13 @@ if __name__ == '__main__':
 
         print(f'Extracting write-ins for question {column}')
 
-        writeins = df[column].dropna().value_counts().reset_index()
-        writeins.columns = ['write-in', 'count']
-        writeins = writeins[['count', 'write-in']]
-        writeins = writeins.sort_values(by=['count'], ascending=False)
-
-        writeins.to_csv(write_ins_dir / f'{column}.tsv', index=False, sep='\t')
+        writeins = (
+            df.select(pl.col(column))
+            .drop_nulls()
+            .group_by(column)
+            .agg(pl.len().alias('count'))
+            .rename({column: 'write-in'})
+            .select(['count', 'write-in'])
+            .sort('count', descending=True)
+        )
+        writeins.write_csv(write_ins_dir / f'{column}.tsv', separator='\t')
