@@ -64,7 +64,7 @@ but out of the recent improvements it’s worth calling out in particular:
 - replacing `sass` with `sass-embedded`
 - migrating our object storage (avatars, flags, backups) from AWS S3 to Cloudflare R2, which is both cheaper and makes us *a little less* reliable on tech giants (still big tech, though…)
 - migrating our Vue component from Options API to more modern and composable [Composition API]([https://vuejs.org/guide/extras/composition-api-faq.html](https://vuejs.org/guide/extras/composition-api-faq.html#why-composition-api))
-- migrating our backend server from expressjs to [H3]([https://h3.dev](https://h3.dev/)), which is more performant and better integrated with Nuxt
+- (ongoing) migrating our backend server from expressjs to [H3]([https://h3.dev](https://h3.dev/)), which is more performant and better integrated with Nuxt
 - cleaning up some dead code (things that we used in the past, thought we might still need at some point, but never actually did)
 
 ## Making the tool we use… well, useful
