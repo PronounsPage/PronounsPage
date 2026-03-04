@@ -93,22 +93,22 @@ const skip = async () => {
                 </div>
 
                 <ol>
-                    <template v-for="(question, i) in config.census.questions">
+                    <template v-for="(question, key) in config.census.questions">
                         <li
                             v-if="!hideEmpty ||
-                                suspect!.writins[i.toString()] ||
-                                suspect!.answers[i.toString()] && question.type === 'textarea'"
-                            :key="i"
+                                suspect!.writins[key] ||
+                                suspect!.answers[key] && question.type === 'textarea'"
+                            :key="key"
                         >
                             <p>{{ question.question }}</p>
                             <p
-                                v-if="suspect!.answers[i.toString()]"
+                                v-if="suspect!.answers[key]"
                                 :class="question.type === 'textarea' ? 'bg-primary text-white p-2 rounded' : ''"
                             >
-                                <strong>{{ suspect!.answers[i.toString()] }}</strong>
+                                <strong>{{ suspect!.answers[key] }}</strong>
                             </p>
-                            <p v-if="suspect!.writins[i.toString()]" class="bg-primary text-white p-2 rounded">
-                                <strong><em>{{ suspect!.writins[i.toString()] }}</em></strong>
+                            <p v-if="suspect!.writins[key]" class="bg-primary text-white p-2 rounded">
+                                <strong><em>{{ suspect!.writins[key] }}</em></strong>
                             </p>
                         </li>
                     </template>

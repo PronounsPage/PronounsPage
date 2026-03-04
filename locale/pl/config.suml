@@ -3627,7 +3627,7 @@ census:
     latestResults: 'spis-2025'
     relevant: ['osobą niebinarną', 'nie wiem']
     questions:
-        -
+        genderIdentity:
             type: 'radio'
             question: 'Jesteś…'
             options:
@@ -3635,7 +3635,7 @@ census:
                 - ['binarną osobą transpłciową', 'Twoja płeć jest inna niż przypisana Ci przy urodzeniu, ale wciąż binarna: żeńska lub męska']
                 - ['osobą niebinarną', 'Twoja płeć jest inna niż „kobieta – zawsze i wyłącznie” albo „mężczyzna – zawsze i wyłącznie”']
                 - ['nie wiem']
-        -
+        agab:
             type: 'radio'
             question: 'Przy urodzeniu przypisano Ci płeć… (nieobowiązkowe)'
             instruction:
@@ -3650,7 +3650,7 @@ census:
                 - ['męską']
                 - ['inną (w jurysdykcjach, gdzie to możliwe)']
                 - ['nie chcę odpowiadać']
-        -
+        legalGender:
             type: 'radio'
             question: 'W dokumentach masz obecnie płeć… (nieobowiązkowe)'
             instruction:
@@ -3664,12 +3664,12 @@ census:
                 - ['męską']
                 - ['inną (w jurysdykcjach, gdzie to możliwe)']
                 - ['nie chcę odpowiadać']
-        -
+        birthYear:
             type: 'number'
             min: 1900
             max: 2012 # min. 13 lat, GDPR
             question: 'Twój rok urodzenia'
-        -
+        location:
             type: 'radio'
             question: 'Gdzie obecnie mieszkasz?'
             instruction:
@@ -3679,13 +3679,13 @@ census:
                 - ['w Polsce']
                 - ['za granicą']
                 - ['nie chcę odpowiadać']
-        -
+        nativeSpeaker:
             type: 'radio'
             question: 'Język polski jest dla Ciebie…'
             options:
                 - ['językiem rodzimym']
                 - ['kolejnym językiem']
-        -
+        neuter:
             type: 'checkbox'
             question: >
                 Jak powinno nazywać się formy typu „zrobiłom”, „powiedziałoś”, „(ono) było zmęczone”?
@@ -3698,7 +3698,7 @@ census:
                 - ['rodzaj łosiowy']
             optionsLast:
                 - ['nie mam zdania']
-        -
+        pronounGroups:
             type: 'checkbox'
             question: 'Jakimi formami chcesz mówić o sobie / chcesz by mówiono o Tobie?'
             randomise: true
@@ -3745,9 +3745,9 @@ census:
                 mnogie:
                     operation: 'OR'
                     values: ['liczba mnoga, rodzaj męskoosobowy', 'liczba mnoga, rodzaj niemęskoosobowy', 'liczba mnoga, rodzaj neutralny', 'liczba mnoga, rodzaj postpłciowy']
-        -
+        pluralNouns:
             type: 'radio'
-            conditionalOn: 7
+            conditionalOn: 'pronounGroups'
             conditionalValue:
                 - 'liczba mnoga, rodzaj męskoosobowy'
                 - 'liczba mnoga, rodzaj niemęskoosobowy'
@@ -3762,9 +3762,9 @@ census:
                 - ['nie', 'np. (ten) nauczyciel, (to) partnerze, (ta) pracownica']
             optionsLast:
                 - ['wymiennie / bez różnicy / nie mam zdania']
-        -
+        pluralNonGendered:
             type: 'radio'
-            conditionalOn: 7
+            conditionalOn: 'pronounGroups'
             conditionalValue:
                 - 'liczba mnoga, rodzaj męskoosobowy'
                 - 'liczba mnoga, rodzaj niemęskoosobowy'
@@ -3779,7 +3779,7 @@ census:
                 - ['nie', 'wprawdzie „zrobiliśmy” czy „powiedziałośmy” w l.mn., ale „robię” czy „mówię” nie wskazują na płeć, więc mogą być pojedyncze']
             optionsLast:
                 - ['wymiennie / bez różnicy / nie mam zdania']
-        -
+        pronouns:
             type: 'checkbox'
             question: 'Jak piszesz o sobie / chcesz, by pisano o Tobie?'
             randomise: true
@@ -3850,7 +3850,7 @@ census:
                 graficzne:
                     operation: 'OR'
                     values: ['onæ/jæ', 'on/a/jego/jej', 'onx/jex', 'on_/je_', 'on*/je*', 'onø/jenø']
-        -
+        nouns:
             type: 'checkbox'
             question: 'Jakich form rzeczownikowych używasz wobec siebie?'
             randomise: true
@@ -3868,7 +3868,7 @@ census:
                 - ['dukatywy', 'nauczycielu, partneru, pracowniku']
                 - ['iksatywy', 'nauczycielx, partnerx, pracownikx']
                 - ['osobatywy', 'osoba nauczająca, osoba partnerska, osoba pracująca']
-        -
+        honorifics:
             type: 'checkbox'
             question: 'Jakich form grzecznościowych i tytułów chcesz, by używano wobec Ciebie?'
             randomise: true
@@ -3920,7 +3920,7 @@ census:
                 # jexmość:
                 #     operation: 'OR'
                 #     values: ['jexmość', 'jegomość', 'jejmość', 'jenumość', 'jenomość', 'jejgomość', 'ichmość']
-        -
+        obstacles:
             type: 'checkbox'
             question: >
                 Jeśli chcesz używać wobec siebie rodzaju neutralnego, liczby mnogiej czy neologicznych form językowych
@@ -3942,7 +3942,7 @@ census:
                 - ['jeszcze nie wiem, których form chcę używać']
                 - ['osoby z mojego otoczenia i tak by ich nie używały']
                 - ['poczucie osamotnienia w używaniu nienormatywnych form']
-        -
+        groups:
             type: 'checkbox'
             question: 'Jakie formy preferujesz do opisania grupy osób mieszanych płci?'
             instruction:
@@ -3958,7 +3958,7 @@ census:
                 - ['rodzaj neutralny w liczbie mnogiej', '„zrobiłośmy”, „poszłoście”, „ona były”']
                 - ['rodzaj postpłciowy w liczbie mnogiej', '„zrobiłuśmy”, „poszłuście”, „ony były”']
                 - ['neozaimek „onie”', '„zrobileśmy”, „poszleście”, „onie byle”']
-        -
+        reasons:
             type: 'checkbox'
             question: 'Co wpłynęło/wpływa na Twój wybór zaimków i używanych form językowych?'
             randomise: true
@@ -3976,7 +3976,7 @@ census:
                 - ['używanie tych form daje mi euforię płciową']
                 - ['inspiracja książką, filmem, serialem, …']
                 - ['inspiracja osobą z mojego otoczenia']
-        -
+        namesGender:
             type: 'radio'
             question: >
                 Używasz imienia, które jest powszechnie odbierane jako…
@@ -3999,7 +3999,7 @@ census:
                 nachowane:
                     operation: 'OR'
                     values: ['żeńskie', 'męskie']
-        -
+        names:
             type: 'radio'
             question: 'Co wpłynęło na Twój wybór imienia?'
             instruction:
@@ -4025,7 +4025,7 @@ census:
                 wybrane:
                     operation: 'OR'
                     values: ['wybrał_m neutralne/unisex imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię']
-        -
+        namesDeclension:
             type: 'radio'
             question: >
                 Czy Twoje imię się odmienia?
@@ -4050,7 +4050,7 @@ census:
                     - 'Tak, w inny sposób (wpisz w komentarzu odmianę imienia lub same końcówki wg wzoru).'
                     - 'Nie ma z nami __; dałom prezent __; spotkałem wczoraj __; byłam tam z __; opowiem Wam o __; hej, __!'
             writein: true
-        -
+        english:
             type: 'checkbox'
             question: 'Jakich zaimków chcesz, by używano wobec Ciebie po angielsku?'
             randomise: true
@@ -4101,7 +4101,7 @@ census:
                 neozaimki:
                     operation: 'OR'
                     values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
-        -
+        labelsGender:
             type: 'checkbox'
             question: 'Jakimi słowami opisujesz swoją płeć?'
             randomise: true
@@ -4200,7 +4200,7 @@ census:
                 binarne:
                     operation: 'OR'
                     values: ['trans kobieta', 'kobieta', 'trans mężczyzna', 'mężczyzna', 'kobieta', 'mężczyzna', 'kobiec_', 'męsk_', 'transfeminine', 'transmasculine']
-        -
+        labelsAttractionSplit:
             type: 'radio'
             question: >
                 Czy rozdzielasz swoją orientację seksualną i romantyczną?
@@ -4210,7 +4210,7 @@ census:
             options:
                 - ['tak']
                 - ['nie']
-        -
+        labelsSexuality:
             type: 'checkbox'
             question: 'Jakimi słowami opisujesz swoją orientację seksualną?'
             randomise: true
@@ -4282,10 +4282,10 @@ census:
                 aspec:
                     operation: 'OR'
                     values: ['aseksualn_', 'demiseksualn_', 'szaroseksualn_']
-        -
+        labelsRomantic:
             type: 'checkbox'
             question: 'Jakimi słowami opisujesz swoją orientację romantyczną?'
-            conditionalOn: 21
+            conditionalOn: 'labelsAttractionSplit'
             conditionalValue: 'tak'
             randomise: true
             writein: true
@@ -4363,7 +4363,7 @@ census:
                 pedał:
                     operation: 'OR'
                     values: ['pedał', 'pedałka', 'pedał_ka']
-        -
+        transitionAnswered:
             type: 'radio'
             question: >
                 Czy chcesz też odpowiedzieć na pytania o swoim procesie tranzycji?
@@ -4380,11 +4380,11 @@ census:
             options:
                 - ['tak']
                 - ['nie']
-        -
+        transitionSocial:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję społeczną?
-            conditionalOn: 24
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'tak'
             instruction:
                 - >
@@ -4400,11 +4400,11 @@ census:
                 - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
-        -
+        transitionName:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję prawną w zakresie urzędowej zmiany imienia?
-            conditionalOn: 24
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'tak'
             writein: true
             options:
@@ -4415,11 +4415,11 @@ census:
                 - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję', 'tzn. urzędowo wrócił_m do dawnego imienia']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
-        -
+        transitionMarker:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję prawną w zakresie zmiany znacznika płci?
-            conditionalOn: 24
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'tak'
             writein: true
             options:
@@ -4434,11 +4434,11 @@ census:
                 - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję', 'prawny powrót do dawnego znacznika płci']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
-        -
+        transitionPhysical:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie niewymagającym pomocy lekarskiej?
-            conditionalOn: 24
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'tak'
             instruction:
                 - >
@@ -4451,11 +4451,11 @@ census:
                 - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
-        -
+        transitionHormonal:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie terapii hormonalnej?
-            conditionalOn: 24
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'tak'
             writein: true
             options:
@@ -4466,11 +4466,11 @@ census:
                 - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
-        -
+        transitionSurgical:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie interwencji chirurgicznych?
-            conditionalOn: 24
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'tak'
             writein: true
             options:
@@ -4481,7 +4481,7 @@ census:
                 - ['przechodzę/przeszł_m {#underline}de{/underline}tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
-        -
+        comments:
             type: 'textarea'
             question: 'Czy masz jakieś dodatkowe uwagi? (nieobowiązkowe)'
             optional: true

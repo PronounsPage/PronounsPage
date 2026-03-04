@@ -48,14 +48,15 @@ const store = useMainStore();
 const user = store.user;
 
 type SortedCensusQuestion =
-    CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion;
+    (CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion) & { _key: string };
 
-const questions = config.census.questions.map((question): SortedCensusQuestion => {
+const questions = Object.entries(config.census.questions).map(([key, question]): SortedCensusQuestion => {
     switch (question.type) {
         case 'radio':
         case 'checkbox':
             return {
                 ...question,
+                _key: key,
                 optionsSorted: question.randomise
                     ? [
                             ...question.optionsFirst || [],
@@ -65,24 +66,20 @@ const questions = config.census.questions.map((question): SortedCensusQuestion =
                     : question.options,
             };
         default:
-            return question;
+            return { ...question, _key: key };
     }
 });
 
 const agreement = ref(false);
 const q = ref<number | null>(null);
-const answers = ref<Record<number, string | string[] | null>>(buildDict(function* () {
-    let i = 0;
+const answers = ref<Record<string, string | string[] | null>>(buildDict(function* () {
     for (const question of questions) {
-        yield [i, question.type === 'checkbox' ? [] : null];
-        i++;
+        yield [question._key, question.type === 'checkbox' ? [] : null];
     }
 }));
-const writins = ref<Record<number, string>>(buildDict(function* () {
-    let i = 0;
-    for (const _question of questions) {
-        yield [i, ''];
-        i++;
+const writins = ref<Record<string, string>>(buildDict(function* () {
+    for (const question of questions) {
+        yield [question._key, ''];
     }
 }));
 const cw = ref(false);
@@ -97,13 +94,14 @@ const stepValid = computed((): boolean => {
     if (q.value === null || question.value === null) {
         return false;
     }
-    if (writins.value[q.value] !== '') {
+    const qKey = question.value._key;
+    if (writins.value[qKey] !== '') {
         return true;
     }
     if (question.value.optional) {
         return true;
     }
-    const answer = answers.value[q.value];
+    const answer = answers.value[qKey];
     if (question.value.type === 'radio') {
         return answer !== undefined && answer !== null;
     }
@@ -317,7 +315,7 @@ const startSurvey = () => {
                     <div v-for="[option, help] in question.optionsSorted" :key="option" class="form-check mb-2">
                         <label class="form-check-label small">
                             <input
-                                v-model="answers[q]"
+                                v-model="answers[question._key]"
                                 type="radio"
                                 class="form-check-input"
                                 :name="`question${q}`"
@@ -339,7 +337,7 @@ const startSurvey = () => {
                 <div v-else-if="question.type === 'checkbox'" :class="['form-group', question.optionsSorted.length > 10 ? 'multi-column' : '']">
                     <div v-for="[option, help] in question.optionsSorted" :key="option" class="form-check mb-2">
                         <label class="form-check-label small">
-                            <input v-model="answers[q]" type="checkbox" class="form-check-input" :value="option">
+                            <input v-model="answers[question._key]" type="checkbox" class="form-check-input" :value="option">
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
                             <span v-else><RenderMF2 :text="option" /></span>
                             <template v-if="help">
@@ -353,11 +351,11 @@ const startSurvey = () => {
                     </div>
                 </div>
                 <div v-else-if="question.type === 'text'" class="form-group">
-                    <input v-model="answers[q]" type="text" class="form-control" required>
+                    <input v-model="answers[question._key]" type="text" class="form-control" required>
                 </div>
                 <div v-else-if="question.type === 'number'" class="form-group">
                     <input
-                        v-model="answers[q]"
+                        v-model="answers[question._key]"
                         type="number"
                         class="form-control"
                         :min="question.min"
@@ -366,11 +364,11 @@ const startSurvey = () => {
                     >
                 </div>
                 <div v-else-if="question.type === 'textarea'" class="form-group">
-                    <textarea v-model="answers[q]" class="form-control"></textarea>
+                    <textarea v-model="answers[question._key]" class="form-control"></textarea>
                 </div>
 
                 <div v-if="question.writein" class="form-group">
-                    <input v-model="writins[q]" type="text" class="form-control form-control-sm" :placeholder="$t('census.writein')">
+                    <input v-model="writins[question._key]" type="text" class="form-control form-control-sm" :placeholder="$t('census.writein')">
                 </div>
             </form>
 
