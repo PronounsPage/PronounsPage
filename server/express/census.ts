@@ -66,7 +66,7 @@ const hasFinished = async (req: Request, config: Config): Promise<boolean> => {
 };
 
 const isRelevant = (config: Config, answers: Record<string, string>): boolean => {
-    return config.census.relevant!.includes(answers['genderIdentity']);
+    return config.census.relevant!.includes(answers.genderIdentity);
 };
 
 const isTroll = (config: Config, answers: Record<string, string>, writins: Record<string, string>): boolean | null => {
