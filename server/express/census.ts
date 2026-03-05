@@ -48,7 +48,7 @@ const hasFinished = async (req: Request, config: Config): Promise<boolean> => {
         const byUser = await req.db.get(SQL`
             SELECT * FROM census_deduplication
             WHERE locale = ${config.locale}
-            AND edition = ${config.census.edition}
+            AND edition = ${config.census.latestEdition}
             AND userId = ${req.user.id}
         `);
         return !!byUser;
@@ -58,7 +58,7 @@ const hasFinished = async (req: Request, config: Config): Promise<boolean> => {
     const byFingerprint = await req.db.get(SQL`
         SELECT * FROM census_deduplication
         WHERE locale = ${config.locale}
-        AND edition = ${config.census.edition}
+        AND edition = ${config.census.latestEdition}
         AND fingerprint = ${fingerprint}
         AND userId IS NULL
     `);
@@ -66,7 +66,7 @@ const hasFinished = async (req: Request, config: Config): Promise<boolean> => {
 };
 
 const isRelevant = (config: Config, answers: Record<string, string>): boolean => {
-    return config.census.relevant!.includes(answers.genderIdentity);
+    return config.census.editions[config.census.latestEdition].relevant!.includes(answers.genderIdentity);
 };
 
 const isTroll = (config: Config, answers: Record<string, string>, writins: Record<string, string>): boolean | null => {
@@ -74,7 +74,7 @@ const isTroll = (config: Config, answers: Record<string, string>, writins: Recor
         return null; // unknown, send to moderation
     }
 
-    const hasAnswersToTextAnswers = Object.entries(config.census.questions!).some(([key, question]) => {
+    const hasAnswersToTextAnswers = Object.entries(config.census.editions[config.census.latestEdition].questions).some(([key, question]) => {
         return question.type === 'textarea' && answers[key];
     });
     if (hasAnswersToTextAnswers) {
@@ -118,7 +118,7 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
         VALUES (
             ${id},
             ${config.locale},
-            ${config.census.edition},
+            ${config.census.latestEdition},
             ${req.body.answers},
             ${req.body.writins},
             ${await hasFinished(req, config)},
@@ -129,7 +129,7 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
 
     await req.db.get(SQL`INSERT INTO census_deduplication (locale, edition, userId, fingerprint) VALUES (
         ${config.locale},
-        ${config.census.edition},
+        ${config.census.latestEdition},
         ${req.user ? req.user.id : null},
         ${buildFingerprint(req)}
     )`);
@@ -175,25 +175,25 @@ router.get('/census/count', handleErrorAsync(async (req, res) => {
         all: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-                AND edition = ${config.census.edition}
+                AND edition = ${config.census.latestEdition}
         `))!.c,
         nonbinary: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-                AND edition = ${config.census.edition}
+                AND edition = ${config.census.latestEdition}
                 AND relevant = 1
         `))!.c,
         usable: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-                AND edition = ${config.census.edition}
+                AND edition = ${config.census.latestEdition}
                 AND relevant = 1
                 AND troll = 0
         `))!.c,
         awaiting: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-                AND edition = ${config.census.edition}
+                AND edition = ${config.census.latestEdition}
                 AND troll IS NULL
         `))!.c,
         graphs: Object.fromEntries(Object.entries(groupBy(
@@ -234,7 +234,7 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
     const locale = getLocale(getH3Event(req));
     const config = await loadConfig(locale);
 
-    const edition = req.params.edition || config.census.edition;
+    const edition = req.params.edition || config.census.latestEdition;
 
     const report = [];
     for (const { answers: answersRaw, writins: writinsRaw } of await req.db
@@ -250,7 +250,7 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
         const writins = JSON.parse(writinsRaw);
 
         const answer: Record<string, number | string> = {};
-        for (const [qKey, question] of Object.entries(config.census.questions!)) {
+        for (const [qKey, question] of Object.entries(config.census.editions[edition].questions)) {
             if (question.type === 'checkbox') {
                 const answerForAggregate: Set<string> = new Set();
                 for (const [option, _comment] of [...(question.optionsFirst || []), ...question.options, ...(question.optionsLast || [])]) {
@@ -291,7 +291,7 @@ router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
     const queue = await req.db.all(SQL`
         SELECT id, answers, writins FROM census
         WHERE locale = ${config.locale}
-          AND edition = ${config.census.edition}
+          AND edition = ${config.census.latestEdition}
           AND troll IS NULL
         ORDER BY RANDOM()
     `);

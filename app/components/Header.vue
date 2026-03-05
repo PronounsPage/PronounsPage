@@ -230,15 +230,16 @@ const showCensus = computed((): boolean => {
     if (!import.meta.client) {
         return false;
     }
-    const finished = !!parseInt(window.localStorage.getItem(`census-${config.census.edition}-finished`) || '0');
-    const dismissed = !!parseInt(window.localStorage.getItem(`census-${config.census.edition}-dismissed`) || '0');
+    const finished = !!parseInt(window.localStorage.getItem(`census-${config.census.latestEdition}-finished`) || '0');
+    const dismissed = !!parseInt(window.localStorage.getItem(`census-${config.census.latestEdition}-dismissed`) || '0');
     const alreadyIn = route.name === 'census';
     const isHomepage = route.name === 'index';
     if (!config.census.enabled || (!isHomepage && (finished || dismissed)) || censusDismissed.value || alreadyIn) {
         return false;
     }
-    const start = DateTime.fromISO(config.census.start).toLocal();
-    const end = DateTime.fromISO(config.census.end).toLocal();
+    const latestEdition = config.census.editions[config.census.latestEdition];
+    const start = DateTime.fromISO(latestEdition.start).toLocal();
+    const end = DateTime.fromISO(latestEdition.end).toLocal();
     const now = DateTime.utc().setZone(config.format?.timezone ?? 'utc');
     return now >= start && now <= end;
 });
@@ -284,7 +285,7 @@ const updateShown = (): void => {
     hamburgerShown.value = st > 300;
 };
 const dismissCensus = (): void => {
-    window.localStorage.setItem(`census-${config.census.edition}-dismissed`, '1');
+    window.localStorage.setItem(`census-${config.census.latestEdition}-dismissed`, '1');
     censusDismissed.value = true;
 };
 </script>

@@ -47,10 +47,12 @@ onBeforeRouteLeave(async (to, from, next) => {
 const store = useMainStore();
 const user = store.user;
 
+const latestEdition = config.census.latestEditions[config.census.latestEdition];
+
 type SortedCensusQuestion =
     (CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion) & { _key: string };
 
-const questions = Object.entries(config.census.questions).map(([key, question]): SortedCensusQuestion => {
+const questions = Object.entries(latestEdition.questions).map(([key, question]): SortedCensusQuestion => {
     switch (question.type) {
         case 'radio':
         case 'checkbox':
@@ -118,8 +120,8 @@ const stepValid = computed((): boolean => {
     return true;
 });
 
-const start = DateTime.fromISO(config.census.start).toLocal();
-const end = DateTime.fromISO(config.census.end).toLocal();
+const start = DateTime.fromISO(latestEdition.start).toLocal();
+const end = DateTime.fromISO(latestEdition.end).toLocal();
 
 const open = computed(() => {
     const now = DateTime.utc();
@@ -129,7 +131,7 @@ const open = computed(() => {
     return now >= start && now <= end;
 });
 
-const finishedEditionKey = `census-${config.census.edition}-finished`;
+const finishedEditionKey = `census-${config.census.latestEdition}-finished`;
 
 const questionform = useTemplateRef('questionform');
 watch(q, async (newValue, oldValue) => {
@@ -155,7 +157,7 @@ watch(q, async (newValue, oldValue) => {
             writins: JSON.stringify(writins.value),
         });
         finished.value = true;
-        window.localStorage.setItem(finishedEditionKey, `${config.census.edition}`);
+        window.localStorage.setItem(finishedEditionKey, `${config.census.latestEdition}`);
     }
     await nextTick();
     if (questionform.value) {
@@ -166,7 +168,7 @@ watch(q, async (newValue, oldValue) => {
 onMounted(async () => {
     if (import.meta.client && !user) {
         const finishedEdition = window.localStorage.getItem(finishedEditionKey) ?? '0';
-        finished.value = config.census.edition && parseInt(finishedEdition) === parseInt(config.census.edition);
+        finished.value = config.census.latestEdition && parseInt(finishedEdition) === parseInt(config.census.latestEdition);
         if (!finished.value) {
             finished.value = await $fetch('/api/census/finished');
         }
@@ -223,9 +225,9 @@ const startSurvey = () => {
                     <T v-else>census.descriptionClosed</T>
                 </div>
                 <div class="col-12 col-lg-6">
-                    <div v-if="Object.keys(config.census.results).length > 0" class="alert alert-info">
+                    <div v-if="Object.keys(latestEdition.results ?? {}).length > 0" class="alert alert-info">
                         <ul class="list-unstyled mb-0">
-                            <li v-for="(text, link) in config.census.results" :key="link" class="h5 m-3">
+                            <li v-for="(text, link) in latestEdition.results" :key="link" class="h5 m-3">
                                 <router-link v-if="typeof text === 'string'" :to="`/blog/${link}`">
                                     <Icon v="file-chart-line" />
                                     {{ text }}
