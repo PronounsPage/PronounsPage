@@ -51,7 +51,7 @@ def _(EDITION, LOCALE, pipeline, yaml):
     questions: dict[str, dict] = edition['questions']
     relevant_genders = edition['relevant']
 
-    {k: q['question'] for k, q in questions.items()}
+    # {k: q['question'] for k, q in questions.items()}
     return questions, relevant_genders
 
 
@@ -118,7 +118,7 @@ def _(pl):
         'native': pl.col('nativeSpeaker_') == 'ja',
         'non_native': pl.col('nativeSpeaker_') == 'nei',
     }
-    return
+    return (GROUPS,)
 
 
 @app.cell
@@ -258,20 +258,33 @@ def _(EDITION, mo, pl, raw_answers, relevant_genders):
 
 
 @app.cell
-def _(analyse, answers_df):
-    # stats = {
-    #     group: analyse(group, answers_df.filter(group_filter), answers_df)
-    #     for group, group_filter in mo.status.progress_bar(GROUPS.items())
-    # }
+def _(GROUPS, analyse, answers_df, mo):
+    stats = {
+        group: analyse(group, answers_df.filter(group_filter), answers_df)
+        for group, group_filter in mo.status.progress_bar(GROUPS.items())
+    }
 
     # stats
 
-    analyse('general', answers_df, answers_df)
-    return
+    # analyse('general', answers_df, answers_df)
+    return (stats,)
 
 
 @app.cell
-def _():
+def _(mo, stats):
+    group_dropdown = mo.ui.dropdown(
+        label="Display raw stats for group: ",
+        options=stats.keys(),
+        value="general",
+    )
+
+    group_dropdown
+    return (group_dropdown,)
+
+
+@app.cell
+def _(group_dropdown, stats):
+    stats[group_dropdown.value]
     return
 
 
