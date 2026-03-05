@@ -48,6 +48,8 @@ const store = useMainStore();
 const user = store.user;
 
 const latestEdition = config.census.editions![config.census.latestEdition!];
+const editions = Object.keys(config.census.editions!).sort().reverse();
+const selectedEdition = ref(config.census.latestEdition!);
 
 type SortedCensusQuestion =
     (CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion) & { _key: string };
@@ -191,9 +193,14 @@ const startSurvey = () => {
         <template v-if="q === null || question === null">
             <section v-if="$isGranted(PermissionAreas.Census)">
                 <div class="alert alert-info">
-                    <a href="/api/census/export" class="btn btn-outline-secondary btn-sm float-end">
-                        <Icon v="download" />
-                    </a>
+                    <div class="float-end d-flex gap-1">
+                        <select v-model="selectedEdition" class="form-select form-select-sm">
+                            <option v-for="edition in editions" :key="edition" :value="edition">{{ edition }}</option>
+                        </select>
+                        <a :href="`/api/census/${selectedEdition}/export`" class="btn btn-outline-secondary btn-sm">
+                            <Icon v="download" />
+                        </a>
+                    </div>
 
                     <p>{{ countResponses.all }} <T>census.replies</T></p>
                     <ul>

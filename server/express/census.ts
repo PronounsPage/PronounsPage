@@ -226,7 +226,7 @@ const calculateAggregate = (config: Aggregate, answer: Set<number | string>): bo
     }
 };
 
-router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
+router.get('/census/:edition/export', handleErrorAsync(async (req, res) => {
     if (!req.isGranted(PermissionAreas.Census)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
@@ -234,7 +234,7 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
     const locale = getLocale(getH3Event(req));
     const config = await loadConfig(locale);
 
-    const edition = req.params.edition || config.census.latestEdition!;
+    const edition = req.params.edition;
 
     const report = [];
     for (const { answers: answersRaw, writins: writinsRaw } of await req.db
@@ -277,7 +277,10 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
         report.push(answer);
     }
 
-    return res.set('content-type', 'text/csv').send(Papa.unparse(report));
+    return res
+        .set('content-type', 'text/csv')
+        .set('content-disposition', `attachment; filename="census-${config.locale}-${edition}.csv"`)
+        .send(Papa.unparse(report));
 }));
 
 router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
