@@ -195,7 +195,9 @@ const startSurvey = () => {
                 <div class="alert alert-info">
                     <div class="float-end d-flex gap-1">
                         <select v-model="selectedEdition" class="form-select form-select-sm">
-                            <option v-for="edition in editions" :key="edition" :value="edition">{{ edition }}</option>
+                            <option v-for="edition in editions" :key="edition" :value="edition">
+                                {{ edition }}
+                            </option>
                         </select>
                         <a :href="`/api/census/${selectedEdition}/export`" class="btn btn-outline-secondary btn-sm">
                             <Icon v="download" />
