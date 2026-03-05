@@ -402,557 +402,556 @@ census:
     enabled: true
     route: 'spurnakanning'
     # when bumping edition, remember to also bump max birth year
-    edition: '2026'
-    start: '2026-03-02T00:00:00+00:00'
-    end: '2026-04-02T23:59:59+00:00'
-    # end: '2025-02-28T23:59:59+02:00'
-    # latestResults is not relevant yet
-    latestResults: ''
-    relevant: ['ikki-binerur persónur', 'veit ikki']
-    questions:
-        genderIdentity:
-            type: 'radio'
-            question: 'Tú ert ein...'
-            options:
-                - ['viðkyndur persónur', 'títt kyn samsvarar við kynið, tú fekst tilskilað við føðing']
-                - ['binerur tvørkyndur persónur', 'Títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, men er enn binert: kvinna ella maður']
-                - ['ikki-binerur persónur', 'títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, og er ikki "kvinna, altíð, bara og fullkomiliga" ella "maður, altíð, bara og fullkomiliga"']
-                - ['veit ikki']
-        agab:
-            type: 'radio'
-            question: 'Kynið, tú fekst tilskilað við føðing, er … (valfrítt)'
-            instruction:
-                - >
-                    Vit vita, at hesin spurningurin snýr seg um eitt sera viðkvæmt 
-                    evni. Vit spyrja eftir hesum fyri at kunna samanbera, hvussu nógv 
-                    ikki-biner fólk brúka fornøvn, sum samsvara við tey, ið samfelagið 
-                    forvæntar út frá kyninum, tey fingu tilskilað við føðing, og hvussu 
-                    nógv brúka fornøvn, sum eru tað "øvuta."
-            options:
-                - ['kvinna']
-                - ['maður']
-                - ['annað (í landi har tað er møguligt)']
-                - ['vil ikki svara']
-        legalGender:
-            type: 'radio'
-            question: 'Títt núverandi løgfrøðiliga kyn er … (valfrítt)'
-            instruction:
-                - >
-                    Vit vita, at hesin spurningurin handlar um eitt sera viðkvæmt evni. 
-                    Vit spyrja um hettar fyri at máta lutfallið av føroyskt tosandi 
-                    ikki-biner fólk ið lógliga broyta sítt løgfrøðiliga kyn hóast tey 
-                    ikki hava nakran møguleika uttanfyri kynstvískipanina.
-            options:
-                - ['kvinna']
-                - ['maður']
-                - ['annað (í landi, har tað er møguligt)']
-                - ['vil ikki svara']
-        birthYear:
-            type: 'number'
-            min: 1900
-            max: 2013 # min. 13 ár, o.a. Dátuverndarlógin (https://www.logir.fo/Logtingslog/80-fra-07-06-2020-um-vernd-av-personupplysingum)
-            question: 'Føðiár'
-        location:
-            type: 'radio'
-            question: 'Hvar býrt tú nú? (valfrítt)'
-            instruction:
-                - >
-                    Vit vilja samanbera, hvussu málið, sum verður brúkt í landinum,
-                    er øðrvísi enn málið, sum verður brúkt av útisetum.
-            options:
-                - ['í Føroyum']
-                - ['í Danmark']
-                - ['uttanlands, men ikki í Danmark']
-                - ['vil ikki svara']
-        nativeSpeaker:
-            type: 'radio'
-            question: 'Er føroyskt tað málið, tú hevur lært sum barn og ert vaksin upp við?'
-            options:
-                - ['ja']
-                - ['nei']
-        pronouns:
-            type: 'checkbox'
-            question: 'Hvørji persónsfornøvn brúkar tú?'
-            randomise: true
-            writein: true
-            instruction:
-                - >
-                    Valmøguleikarnir eru í tilvildarligari raðfylgju.
-                - >
-                    Meira kunning er {#link to=|/fornøvn|}á síðuni yvir "ofta brúkt fornøvn."{/link}.
-                - >
-                    (valmøguleikarnir við "tey/teirra" eru ikki endurtøka
-                    – har er munur á, hvussu lýsingarorð skulu bendast, og um setningar 
-                    skulu skrivast í eintali ella fleirtali)
-            options:
-                - ['hon/hennara', '"hon er so vøkur", "eg síggi hana", "eg møti henni", "eg fari til hennara"']
-                - ['hann/hansara', '"hann er so vakur", "eg síggi hann", "eg møti honum", "eg fari til hansara"']
+    latestEdition: '2026'
+    editions:
+        2026:
+            start: '2026-03-02T00:00:00+00:00'
+            end: '2026-04-02T23:59:59+00:00'
+            relevant: ['ikki-binerur persónur', 'veit ikki']
+            questions:
+                genderIdentity:
+                    type: 'radio'
+                    question: 'Tú ert ein...'
+                    options:
+                        - ['viðkyndur persónur', 'títt kyn samsvarar við kynið, tú fekst tilskilað við føðing']
+                        - ['binerur tvørkyndur persónur', 'Títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, men er enn binert: kvinna ella maður']
+                        - ['ikki-binerur persónur', 'títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, og er ikki "kvinna, altíð, bara og fullkomiliga" ella "maður, altíð, bara og fullkomiliga"']
+                        - ['veit ikki']
+                agab:
+                    type: 'radio'
+                    question: 'Kynið, tú fekst tilskilað við føðing, er … (valfrítt)'
+                    instruction:
+                        - >
+                            Vit vita, at hesin spurningurin snýr seg um eitt sera viðkvæmt 
+                            evni. Vit spyrja eftir hesum fyri at kunna samanbera, hvussu nógv 
+                            ikki-biner fólk brúka fornøvn, sum samsvara við tey, ið samfelagið 
+                            forvæntar út frá kyninum, tey fingu tilskilað við føðing, og hvussu 
+                            nógv brúka fornøvn, sum eru tað "øvuta."
+                    options:
+                        - ['kvinna']
+                        - ['maður']
+                        - ['annað (í landi har tað er møguligt)']
+                        - ['vil ikki svara']
+                legalGender:
+                    type: 'radio'
+                    question: 'Títt núverandi løgfrøðiliga kyn er … (valfrítt)'
+                    instruction:
+                        - >
+                            Vit vita, at hesin spurningurin handlar um eitt sera viðkvæmt evni. 
+                            Vit spyrja um hettar fyri at máta lutfallið av føroyskt tosandi 
+                            ikki-biner fólk ið lógliga broyta sítt løgfrøðiliga kyn hóast tey 
+                            ikki hava nakran møguleika uttanfyri kynstvískipanina.
+                    options:
+                        - ['kvinna']
+                        - ['maður']
+                        - ['annað (í landi, har tað er møguligt)']
+                        - ['vil ikki svara']
+                birthYear:
+                    type: 'number'
+                    min: 1900
+                    max: 2013 # min. 13 ár, o.a. Dátuverndarlógin (https://www.logir.fo/Logtingslog/80-fra-07-06-2020-um-vernd-av-personupplysingum)
+                    question: 'Føðiár'
+                location:
+                    type: 'radio'
+                    question: 'Hvar býrt tú nú? (valfrítt)'
+                    instruction:
+                        - >
+                            Vit vilja samanbera, hvussu málið, sum verður brúkt í landinum,
+                            er øðrvísi enn málið, sum verður brúkt av útisetum.
+                    options:
+                        - ['í Føroyum']
+                        - ['í Danmark']
+                        - ['uttanlands, men ikki í Danmark']
+                        - ['vil ikki svara']
+                nativeSpeaker:
+                    type: 'radio'
+                    question: 'Er føroyskt tað málið, tú hevur lært sum barn og ert vaksin upp við?'
+                    options:
+                        - ['ja']
+                        - ['nei']
+                pronouns:
+                    type: 'checkbox'
+                    question: 'Hvørji persónsfornøvn brúkar tú?'
+                    randomise: true
+                    writein: true
+                    instruction:
+                        - >
+                            Valmøguleikarnir eru í tilvildarligari raðfylgju.
+                        - >
+                            Meira kunning er {#link to=|/fornøvn|}á síðuni yvir "ofta brúkt fornøvn."{/link}.
+                        - >
+                            (valmøguleikarnir við "tey/teirra" eru ikki endurtøka
+                            – har er munur á, hvussu lýsingarorð skulu bendast, og um setningar 
+                            skulu skrivast í eintali ella fleirtali)
+                    options:
+                        - ['hon/hennara', '"hon er so vøkur", "eg síggi hana", "eg møti henni", "eg fari til hennara"']
+                        - ['hann/hansara', '"hann er so vakur", "eg síggi hann", "eg møti honum", "eg fari til hansara"']
 
-                - ['tey/teirra - samsvarsbent í kallkyni í fleirtali', '"tey eru so vakrir", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
-                - ['tey/teirra - samsvarsbent í kvennkyni í fleirtali', '"tey eru so vakrar", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
-                - ['tey/teirra - samsvarsbent í hvørkikyni í fleirtali', '"tey eru so vøkur", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
-                - ['tey/teirra - samsvarsbent í kallkyni í eintali', '"tey er so vakur", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
-                - ['tey/teirra - samsvarsbent í kvennkyni í eintali', '"tey er so vøkur", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
-                - ['tey/teirra - samsvarsbent í hvørkikyni í eintali', '"tey er so vakurt", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
+                        - ['tey/teirra - samsvarsbent í kallkyni í fleirtali', '"tey eru so vakrir", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
+                        - ['tey/teirra - samsvarsbent í kvennkyni í fleirtali', '"tey eru so vakrar", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
+                        - ['tey/teirra - samsvarsbent í hvørkikyni í fleirtali', '"tey eru so vøkur", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
+                        - ['tey/teirra - samsvarsbent í kallkyni í eintali', '"tey er so vakur", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
+                        - ['tey/teirra - samsvarsbent í kvennkyni í eintali', '"tey er so vøkur", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
+                        - ['tey/teirra - samsvarsbent í hvørkikyni í eintali', '"tey er so vakurt", "eg síggi tey", "eg møti teimum", "eg fari til teirra"']
 
-                - ['tað/tess', '"tað er so vakurt", "eg síggi tað", "eg møti tí", "eg fari til tess"']
+                        - ['tað/tess', '"tað er so vakurt", "eg síggi tað", "eg møti tí", "eg fari til tess"']
 
-                - ['hinn/hins', '"hinn er so vakurt", "eg síggi hinn", "eg møti hinni", "eg fari til hins"']
-            aggregates:
-                binert:
-                    operation: 'OR'
-                    values: ['hon/hennara', 'hann/hansara']
-                binert_skiftandi:
-                    operation: 'AND'
-                    values: ['hon/hennara', 'hann/hansara']
-                bert_binert:
-                    operation: 'OR'
-                    values: ['hon/hennara', 'hann/hansara']
-                    exclusive: true
-                nevtralt:
-                    operation: 'OR'
-                    values:
-                        - 'tey/teirra - samsvarsbent í kallkyni í fleirtali'
-                        - 'tey/teirra - samsvarsbent í kvennkyni í fleirtali'
-                        - 'tey/teirra - samsvarsbent í hvørkikyni í fleirtali'
-                        - 'tey/teirra - samsvarsbent í kallkyni í eintali'
-                        - 'tey/teirra - samsvarsbent í kvennkyni í eintali'
-                        - 'tey/teirra - samsvarsbent í hvørkikyni í eintali'
-                        - 'tað/tess'
-                        - 'hinn/hins'
-                nýfornøvn:
-                    operation: 'OR'
-                    values: ['hinn/hins']
-            report:
-                also_aggregates: true
-        gramGender:
-            type: 'checkbox'
-            question: 'Hvørji kyn vilt tú, at onnur brúka, tá ið tey snakka beinleiðis við teg? Og hvørji kyn brúkar tú um teg sjálva/n?'
-            randomise: true
-            writein: true
-            options:
-                - ['kallkyn', '“Ert tú linur?”, “Eg eri linur”']
-                - ['kvennkyn', '“Ert tú lin?” – “Eg eri lin” ']
-                - ['hvørkikyn', '”Ert tú lint?” – “Eg eri lint”']
-            report: true
-        sibling:
-            type: 'checkbox'
-            question: 'Um tú hevur/fært eitt systkin, hvussu skulu tey umrøða teg?'
-            randomise: true
-            writein: true
-            options:
-                - ['beiggi', '"Hetta er beiggin hjá mær"']
-                - ['systir', '"Hetta er systirin hjá mær"']
-                - ['bróðir', '"Hetta er bróðirin hjá mær"']
-                - ['systkin', '"Hetta er systkinið hjá mær"']
-            report: true
-        parent:
-            type: 'checkbox'
-            question: 'Um tú eigur børn (ella fert at fáa), hvussu skulu tey kalla teg?'
-            randomise: true
-            writein: true
-            options:
-                - ['mamma']
-                - ['babba']
-                - ['foreldur']
-                - ['pápi']
-                - ['pabba']
-                - ['momma']
-                - ['mammi']
-                - ['navnið á mær']
-            report: true
-        grandparent:
-            type: 'checkbox'
-            question: 'Um tú hevur/fært eitt barn, sum fær eitt barn, hvussu skal tað barnabarnið kalla teg?'
-            randomise: true
-            writein: true
-            options:
-                - ['abbi']
-                - ['omma']
-                - ['foreldraforeldur']
-                - ['forforeldur']
-                - ['abba']
-                - ['ommi']
-                - ['navnið á mær']
-            report: true
-        obstacles:
-            type: 'checkbox'
-            question: >
-                Um tú vilt brúka onnur kynsnevtral persónsfornøvn ella nýfornøvn í gerandisdegnum,
-                men (í summum førum) ikki kanst, hvat forðar tær í at gera tað?
-            randomise: true
-            writein: true
-            options:
-                - ['eg vil ikki brúka tílík fornøvn. Eg havi tað fínt við normativum binerum fornøvnum']
-                - ['einki, eg brúki tílík fornøvn']
-                - ['eg óttist stigmatisering orsakað av, at tað er "skeivt" at tosa soleiðis á føroyskum']
-                - ['eg óttist fyri transfobi/enbyfobi', 'at brúka "óvanlig" fornøvn hevði avdúkað mín samleika, og tað er ikki altíð trygt']
-                - ['tað er torført hjá mær at venja meg við tílík fornøvn']
-                - ['eg eri ikki komin út']
-                - ['eg havi trupult við at læra mállæruna til fornøvnini']
-                - ['eg vil ikki elva til trupulleikar ella ørkymlan hjá øðrum']
-                - ['eg orki ikki at greiða frá fornøvnunum alla tíðina; eg vil ikki alla tíðina tosa um mítt kyn']
-                - ['eg vil ikki verða uppfatað/ur sum óprofessionell/ur; eg eri bangin fyri at verða spilt/ur út']
-                - ['einki av fornøvnunum, sum eru skotin upp, hóska til mín']
-                - ['eg veit ikki enn, hvørji fornøvn eg vil brúka']
-                - ['fólkini rundan um meg høvdu ikki brúkt tey allíkavæl']
-                - ['eg hevði havt eina kenslu av einsemi, um eg hevði brúkt tílík fornøvn']
-            report: true
-        reasons:
-            type: 'checkbox'
-            question: 'Hvat ávirkaði/ávirkar títt val av persónsfornøvnum?'
-            randomise: true
-            writein: true
-            options:
-                - ['popularitetur av einum ávísum persónsfornavni', 't.d. millum vinfólk']
-                # - ['opinie osób eksperckich', 'np. opinia RJP o poprawności form „byłom”, „zrobiłoś”; prof. Bralczyk zachęcający do używania neutrum, itp.'] # Álit á málráðið?
-                - ['javnaldratrýst']
-                - ['fyri at identifisera meg tættari við eitt ávíst binert kyn']
-                - ['vælvera; tryggleiki, "vibes"']
-                - ['estetiskt; hvussu tað ljóðar']
-                - ['vanasak']
-                - ['lætt at brúka']
-                - ['at brúka tey persónsfornøvnini gevur mær kynseufori']
-                # - ['inspiracja książką, filmem, serialem, …'] # There are no Faroese books that use gender neutral pronouns, AFAIK.
-                - ['íblástur frá onkrum rundan um meg']
-            report: true
-        namesGender:
-            type: 'radio'
-            question: >
-                Tú brúkar eitt navn, sum vanliga verður fatað sum … (valfrítt)
-            instruction:
-                - >
-                    Hetta er navnið, tú brúkar (ella vilt brúka) í tínum gerandisdegi, 
-                    uttan mun til um tú hevur broytt løgfrøðiligt navn ella ei.
-                - >
-                    Um tú brúkar fleiri ymisk nøvn (ella kelinøvn), vel so eitt (t.d. 
-                    tað, tú følir teg best við; tað, tú brúkar saman við fólki,
-                    sum kenna tín kynssamleika; tað, tú vilt brúka, tá ið tú kemur út; 
-                    tað, tú brúkar oftast).
-            options:
-                - ['kvinna']
-                - ['maður']
-                - ['kynsnevtralt']
-                - ['vil ikki svara']
-            writein: true
-            # TODO reflect in analyse.py
-            aggregates:
-                binert:
-                    operation: 'OR'
-                    values: ['kvinna', 'maður']
-            report:
-                also_aggregates: true
-        names:
-            type: 'radio'
-            question: 'Hvat ávirkaði títt val av navni?'
-            instruction:
-                - >
-                    Hetta er navnið, tú brúkar (ella vilt brúka) í gerandisdegnum uttan mun til um tú hevur broytt løgfrøðiligt navn ella ei.
-                - >
-                    Um tú brúkar fleiri ymisk nøvn (ella kelinøvn), skalt tú svara út frá sama navni, sum tú svaraði spurningi 14 út frá.
-            randomise: true
-            writein: true
-            options:
-                - ['einki; eg brúki navnið, sum foreldur míni góvu mær']
-                - ['tað er eitt nevtralari snið av navninum, sum foreldrini hava givið mær', 't.d. Kristina → Kristin']
-                - ['tað er binera sniðið av "øvuta" kyninum av navninum, sum foreldrini hava givið mær', 't.d. Jónas → Jóna']
-                - ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær']
-                - ['eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær']
-                - ['eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
-            aggregates:
-                givið:
-                    operation: 'OR'
-                    values: ['einki; eg brúki navnið, sum foreldur míni góvu mær', 'er ein meira nevtralur/unisex formur av navninum sum foreldrini hava givið mær', 'tað er binera sniðið av "øvuta" kyninum av navninum, sum foreldrini hava givið mær']
-                valt:
-                    operation: 'OR'
-                    values: ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
-            report:
-                also_aggregates: true
-        english:
-            type: 'checkbox'
-            question: 'Hvørji persónsfornøvn brúkar tú á enskum?'
-            randomise: true
-            writein: true
-            instruction:
-                - >
-                    Meira kunning {#link to=|https://en.pronouns.page|}á okkara ensku heimasíðu{/link}.
-                - >
-                    ("they/them" verður ikki endurtikið – har er munur á "themselves" og "themself")
-            optionsFirst:
-                - ['eg dugi/brúki ikki enskt']
-            options:
-                - ['he/him']
-                - ['she/her']
+                        - ['hinn/hins', '"hinn er so vakurt", "eg síggi hinn", "eg møti hinni", "eg fari til hins"']
+                    aggregates:
+                        binert:
+                            operation: 'OR'
+                            values: ['hon/hennara', 'hann/hansara']
+                        binert_skiftandi:
+                            operation: 'AND'
+                            values: ['hon/hennara', 'hann/hansara']
+                        bert_binert:
+                            operation: 'OR'
+                            values: ['hon/hennara', 'hann/hansara']
+                            exclusive: true
+                        nevtralt:
+                            operation: 'OR'
+                            values:
+                                - 'tey/teirra - samsvarsbent í kallkyni í fleirtali'
+                                - 'tey/teirra - samsvarsbent í kvennkyni í fleirtali'
+                                - 'tey/teirra - samsvarsbent í hvørkikyni í fleirtali'
+                                - 'tey/teirra - samsvarsbent í kallkyni í eintali'
+                                - 'tey/teirra - samsvarsbent í kvennkyni í eintali'
+                                - 'tey/teirra - samsvarsbent í hvørkikyni í eintali'
+                                - 'tað/tess'
+                                - 'hinn/hins'
+                        nýfornøvn:
+                            operation: 'OR'
+                            values: ['hinn/hins']
+                    report:
+                        also_aggregates: true
+                gramGender:
+                    type: 'checkbox'
+                    question: 'Hvørji kyn vilt tú, at onnur brúka, tá ið tey snakka beinleiðis við teg? Og hvørji kyn brúkar tú um teg sjálva/n?'
+                    randomise: true
+                    writein: true
+                    options:
+                        - ['kallkyn', '“Ert tú linur?”, “Eg eri linur”']
+                        - ['kvennkyn', '“Ert tú lin?” – “Eg eri lin” ']
+                        - ['hvørkikyn', '“Ert tú lint?” – “Eg eri lint”']
+                    report: true
+                sibling:
+                    type: 'checkbox'
+                    question: 'Um tú hevur/fært eitt systkin, hvussu skulu tey umrøða teg?'
+                    randomise: true
+                    writein: true
+                    options:
+                        - ['beiggi', '"Hetta er beiggin hjá mær"']
+                        - ['systir', '"Hetta er systirin hjá mær"']
+                        - ['bróðir', '"Hetta er bróðirin hjá mær"']
+                        - ['systkin', '"Hetta er systkinið hjá mær"']
+                    report: true
+                parent:
+                    type: 'checkbox'
+                    question: 'Um tú eigur børn (ella fert at fáa), hvussu skulu tey kalla teg?'
+                    randomise: true
+                    writein: true
+                    options:
+                        - ['mamma']
+                        - ['babba']
+                        - ['foreldur']
+                        - ['pápi']
+                        - ['pabba']
+                        - ['momma']
+                        - ['mammi']
+                        - ['navnið á mær']
+                    report: true
+                grandparent:
+                    type: 'checkbox'
+                    question: 'Um tú hevur/fært eitt barn, sum fær eitt barn, hvussu skal tað barnabarnið kalla teg?'
+                    randomise: true
+                    writein: true
+                    options:
+                        - ['abbi']
+                        - ['omma']
+                        - ['foreldraforeldur']
+                        - ['forforeldur']
+                        - ['abba']
+                        - ['ommi']
+                        - ['navnið á mær']
+                    report: true
+                obstacles:
+                    type: 'checkbox'
+                    question: >
+                        Um tú vilt brúka onnur kynsnevtral persónsfornøvn ella nýfornøvn í gerandisdegnum,
+                        men (í summum førum) ikki kanst, hvat forðar tær í at gera tað?
+                    randomise: true
+                    writein: true
+                    options:
+                        - ['eg vil ikki brúka tílík fornøvn. Eg havi tað fínt við normativum binerum fornøvnum']
+                        - ['einki, eg brúki tílík fornøvn']
+                        - ['eg óttist stigmatisering orsakað av, at tað er "skeivt" at tosa soleiðis á føroyskum']
+                        - ['eg óttist fyri transfobi/enbyfobi', 'at brúka "óvanlig" fornøvn hevði avdúkað mín samleika, og tað er ikki altíð trygt']
+                        - ['tað er torført hjá mær at venja meg við tílík fornøvn']
+                        - ['eg eri ikki komin út']
+                        - ['eg havi trupult við at læra mállæruna til fornøvnini']
+                        - ['eg vil ikki elva til trupulleikar ella ørkymlan hjá øðrum']
+                        - ['eg orki ikki at greiða frá fornøvnunum alla tíðina; eg vil ikki alla tíðina tosa um mítt kyn']
+                        - ['eg vil ikki verða uppfatað/ur sum óprofessionell/ur; eg eri bangin fyri at verða spilt/ur út']
+                        - ['einki av fornøvnunum, sum eru skotin upp, hóska til mín']
+                        - ['eg veit ikki enn, hvørji fornøvn eg vil brúka']
+                        - ['fólkini rundan um meg høvdu ikki brúkt tey allíkavæl']
+                        - ['eg hevði havt eina kenslu av einsemi, um eg hevði brúkt tílík fornøvn']
+                    report: true
+                reasons:
+                    type: 'checkbox'
+                    question: 'Hvat ávirkaði/ávirkar títt val av persónsfornøvnum?'
+                    randomise: true
+                    writein: true
+                    options:
+                        - ['popularitetur av einum ávísum persónsfornavni', 't.d. millum vinfólk']
+                        # - ['opinie osób eksperckich', 'np. opinia RJP o poprawności form „byłom”, „zrobiłoś”; prof. Bralczyk zachęcający do używania neutrum, itp.'] # Álit á málráðið?
+                        - ['javnaldratrýst']
+                        - ['fyri at identifisera meg tættari við eitt ávíst binert kyn']
+                        - ['vælvera; tryggleiki, "vibes"']
+                        - ['estetiskt; hvussu tað ljóðar']
+                        - ['vanasak']
+                        - ['lætt at brúka']
+                        - ['at brúka tey persónsfornøvnini gevur mær kynseufori']
+                        # - ['inspiracja książką, filmem, serialem, …'] # There are no Faroese books that use gender neutral pronouns, AFAIK.
+                        - ['íblástur frá onkrum rundan um meg']
+                    report: true
+                namesGender:
+                    type: 'radio'
+                    question: >
+                        Tú brúkar eitt navn, sum vanliga verður fatað sum … (valfrítt)
+                    instruction:
+                        - >
+                            Hetta er navnið, tú brúkar (ella vilt brúka) í tínum gerandisdegi, 
+                            uttan mun til um tú hevur broytt løgfrøðiligt navn ella ei.
+                        - >
+                            Um tú brúkar fleiri ymisk nøvn (ella kelinøvn), vel so eitt (t.d. 
+                            tað, tú følir teg best við; tað, tú brúkar saman við fólki,
+                            sum kenna tín kynssamleika; tað, tú vilt brúka, tá ið tú kemur út; 
+                            tað, tú brúkar oftast).
+                    options:
+                        - ['kvinna']
+                        - ['maður']
+                        - ['kynsnevtralt']
+                        - ['vil ikki svara']
+                    writein: true
+                    # TODO reflect in analyse.py
+                    aggregates:
+                        binert:
+                            operation: 'OR'
+                            values: ['kvinna', 'maður']
+                    report:
+                        also_aggregates: true
+                names:
+                    type: 'radio'
+                    question: 'Hvat ávirkaði títt val av navni?'
+                    instruction:
+                        - >
+                            Hetta er navnið, tú brúkar (ella vilt brúka) í gerandisdegnum uttan mun til um tú hevur broytt løgfrøðiligt navn ella ei.
+                        - >
+                            Um tú brúkar fleiri ymisk nøvn (ella kelinøvn), skalt tú svara út frá sama navni, sum tú svaraði spurningi 14 út frá.
+                    randomise: true
+                    writein: true
+                    options:
+                        - ['einki; eg brúki navnið, sum foreldur míni góvu mær']
+                        - ['tað er eitt nevtralari snið av navninum, sum foreldrini hava givið mær', 't.d. Kristina → Kristin']
+                        - ['tað er binera sniðið av "øvuta" kyninum av navninum, sum foreldrini hava givið mær', 't.d. Jónas → Jóna']
+                        - ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær']
+                        - ['eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær']
+                        - ['eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
+                    aggregates:
+                        givið:
+                            operation: 'OR'
+                            values: ['einki; eg brúki navnið, sum foreldur míni góvu mær', 'er ein meira nevtralur/unisex formur av navninum sum foreldrini hava givið mær', 'tað er binera sniðið av "øvuta" kyninum av navninum, sum foreldrini hava givið mær']
+                        valt:
+                            operation: 'OR'
+                            values: ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
+                    report:
+                        also_aggregates: true
+                english:
+                    type: 'checkbox'
+                    question: 'Hvørji persónsfornøvn brúkar tú á enskum?'
+                    randomise: true
+                    writein: true
+                    instruction:
+                        - >
+                            Meira kunning {#link to=|https://en.pronouns.page|}á okkara ensku heimasíðu{/link}.
+                        - >
+                            ("they/them" verður ikki endurtikið – har er munur á "themselves" og "themself")
+                    optionsFirst:
+                        - ['eg dugi/brúki ikki enskt']
+                    options:
+                        - ['he/him']
+                        - ['she/her']
 
-                - ['they/them/themselves']
-                - ['they/them/themself']
-                - ['it/its']
-                -
-                    - >
-                        one/one's
+                        - ['they/them/themselves']
+                        - ['they/them/themself']
+                        - ['it/its']
+                        -
+                            - >
+                                one/one's
 
-                - ['ae/aer']
-                - ['co/cos']
-                - ['e/em/eir']
-                - ['e/em/es']
-                - ['ey/em']
-                - ['fae/faer']
-                - ['hu/hum']
-                - ['ne/nem']
-                - ['ne/nir']
-                - ['per/per']
-                - ['s/he/hir']
-                - ['thon/thons']
-                - ['ve/ver']
-                - ['vi/vir']
-                - ['xe/xem']
-                - ['ze/hir']
-                - ['ze/zir']
-                - ['zhe/zher']
-            optionsLast:
-                - ['eg dámi øll fornøvn á enskum líka væl']
-                - ['brúki ikki fornøvn á enskum (nounself, emojiself, …)']
-            aggregates:
-                they:
-                    operation: 'OR'
-                    values: ['they/them/themselves', 'they/them/themself']
-                nýfornøvn:
-                    operation: 'OR'
-                    values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
-            report:
-                include_aggregates: true
-        labelsGender:
-            type: 'checkbox'
-            question: 'Hvørji orð brúkar tú til at lýsa títt kyn á føroyskum?'
-            randomise: true
-            writein: true
-            instruction:
-                - >
-                    Umskylda at tað eru so nógvir valmøguleikar her …
-                    Vit vilja kanna nógv!
-                - >
-                    Í staðin fyri at royna at finna ein einstakan kynssamleika,
-                    les møguleikarnar ein fyri og annan eftir, og vel so hvørt,
-                    sum tú identifiserar teg við tann møguleikan.
-                - >
-                    Fleiri møguleikar eru samheiti (t.d. "ikki-biner", "non-binær", "non-biner", "ei-tvískipað") – vit vilja vita, hvørji samheiti hava bestu undirtøku.
-            options:
-                - ['ikki-biner/ur']
-                - ['ikki-binær/ur']
-                - ['non-biner/ur']
-                - ['non-binær/ur']
-                - ['ei-tvískipað/ur']
-                - ['hvørkikyn']
-                - ['enby']
+                        - ['ae/aer']
+                        - ['co/cos']
+                        - ['e/em/eir']
+                        - ['e/em/es']
+                        - ['ey/em']
+                        - ['fae/faer']
+                        - ['hu/hum']
+                        - ['ne/nem']
+                        - ['ne/nir']
+                        - ['per/per']
+                        - ['s/he/hir']
+                        - ['thon/thons']
+                        - ['ve/ver']
+                        - ['vi/vir']
+                        - ['xe/xem']
+                        - ['ze/hir']
+                        - ['ze/zir']
+                        - ['zhe/zher']
+                    optionsLast:
+                        - ['eg dámi øll fornøvn á enskum líka væl']
+                        - ['brúki ikki fornøvn á enskum (nounself, emojiself, …)']
+                    aggregates:
+                        they:
+                            operation: 'OR'
+                            values: ['they/them/themselves', 'they/them/themself']
+                        nýfornøvn:
+                            operation: 'OR'
+                            values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
+                    report:
+                        include_aggregates: true
+                labelsGender:
+                    type: 'checkbox'
+                    question: 'Hvørji orð brúkar tú til at lýsa títt kyn á føroyskum?'
+                    randomise: true
+                    writein: true
+                    instruction:
+                        - >
+                            Umskylda at tað eru so nógvir valmøguleikar her …
+                            Vit vilja kanna nógv!
+                        - >
+                            Í staðin fyri at royna at finna ein einstakan kynssamleika,
+                            les møguleikarnar ein fyri og annan eftir, og vel so hvørt,
+                            sum tú identifiserar teg við tann møguleikan.
+                        - >
+                            Fleiri møguleikar eru samheiti (t.d. "ikki-biner", "non-binær", "non-biner", "ei-tvískipað") – vit vilja vita, hvørji samheiti hava bestu undirtøku.
+                    options:
+                        - ['ikki-biner/ur']
+                        - ['ikki-binær/ur']
+                        - ['non-biner/ur']
+                        - ['non-binær/ur']
+                        - ['ei-tvískipað/ur']
+                        - ['hvørkikyn']
+                        - ['enby']
 
-                - ['trans']
-                - ['tvørkynd/ur']
-                - ['transmaskulinur']
-                - ['transfeminin']
-                - ['transmaður']
-                - ['transkvinna']
-                - ['tvørkyndur maður']
-                - ['tvørkynd kvinna']
+                        - ['trans']
+                        - ['tvørkynd/ur']
+                        - ['transmaskulinur']
+                        - ['transfeminin']
+                        - ['transmaður']
+                        - ['transkvinna']
+                        - ['tvørkyndur maður']
+                        - ['tvørkynd kvinna']
 
-                - ['qveer']
-                - ['queer']
-                - ['kvir']
+                        - ['qveer']
+                        - ['queer']
+                        - ['kvir']
 
-                - ['kynskvir']
-                - ['kynsqveer']
-                - ['kynsqueer']
+                        - ['kynskvir']
+                        - ['kynsqveer']
+                        - ['kynsqueer']
 
-                - ['kynsleys/ur, kynssamleikaleys/ur, uttan kyn, uttan kynssamleika', 'umseting av "umseting av "agender" á enskum']
-                - ['agender']
-                - ['akyn', 'umseting av "agender" á enskum']
-                - ['ókynd/ur']
-                - ['ókyn']
-                - ['eikynd/ur']
-                - ['eikyn']
+                        - ['kynsleys/ur, kynssamleikaleys/ur, uttan kyn, uttan kynssamleika', 'umseting av "umseting av "agender" á enskum']
+                        - ['agender']
+                        - ['akyn', 'umseting av "agender" á enskum']
+                        - ['ókynd/ur']
+                        - ['ókyn']
+                        - ['eikynd/ur']
+                        - ['eikyn']
 
-                - ['demigender']
-                - ['demigenta']
-                - ['demidrongur']
-                - ['demikyn']
-                - ['hálvkynjað/ur']
-                - ['hálvgenta']
-                - ['hálvdrongur']
-                - ['partvís kynjað/ur']
-                - ['partvís genta']
-                - ['partvís drongur']
+                        - ['demigender']
+                        - ['demigenta']
+                        - ['demidrongur']
+                        - ['demikyn']
+                        - ['hálvkynjað/ur']
+                        - ['hálvgenta']
+                        - ['hálvdrongur']
+                        - ['partvís kynjað/ur']
+                        - ['partvís genta']
+                        - ['partvís drongur']
 
-                - ['flótandi kyn']
+                        - ['flótandi kyn']
 
-                - ['kynsvilling/ur']
+                        - ['kynsvilling/ur']
 
-                - ['androgyn/ur']
+                        - ['androgyn/ur']
 
-                - ['kvinna']
-                - ['maður']
+                        - ['kvinna']
+                        - ['maður']
 
-                - ['viðkynd/ur']
+                        - ['viðkynd/ur']
 
-                - ['kynsspyrjandi']
-                
-                - ['butch']
-                - ['femme']
+                        - ['kynsspyrjandi']
 
-            aggregates:
-                trans_:
-                    operation: 'OR'
-                    values: ['trans', 'tvørkynd/ur', 'transmaskulinur', 'transfeminin', 'transmaður', 'transkvinna', 'tvørkyndur maður', 'tvørkynd kvinna']
-                binert:
-                    operation: 'OR'
-                    values: ['transmaður', 'transkvinna', 'kvinna', 'maður', 'transmaskulinur', 'transfeminin']
-            # NOTE: Was agreed on in a meeting to not put this behind a CW.
-            # cw:
-            #     - 'kynsvilling/ur'
-            report:
-                include_aggregates: true
-                remove_underscores: false
-        transitionAnswered:
-            type: 'radio'
-            question: >
-                Hevur tú eisini hug at svara spurningum um títt kynsskifti?
-            instruction:
-                - >
-                    Hóast spurnakanningin hjá Fornøvn.fo snýr seg um mál, 
-                    vilja vit eisini nýta høvið at kanna onnur øki í okkara samfelagi.
-                - >
-                    Tær nýtist ikki at svara nøkrum av kynsskiftisspurningunum.
-                    Um tú ikki vilt deila hesar upplýsingar, so vel "nei."
-                    Tú kanst eisini lata vera at svara summum av spurningunum.
-                # TODO: Any Faroese resources?
-                # - >
-                #     Więcej informacji o procesie tranzycji znajdziesz na stronie {https://tranzycja.pl=tranzycja.pl}.
-            options:
-                - ['ja']
-                - ['nei']
-            report: true
-        transitionSocial:
-            type: 'radio'
-            question: >
-                Ert tú í gongd við at fara ígjøgnum eitt sosialt kynsskifti?
-            conditionalOn: 'transitionAnswered'
-            conditionalValue: 'ja'
-            instruction:
-                - >
-                    Sosialt kynsskifti fevnir um broytingar so sum at broyta klæðir, 
-                    sminku, brúka nýggj nøvn og persónsfornøvn og at kunna familju, 
-                    vinir og tín lestrar-/arbeiðsstað um tín kynssamleika.
-            writein: true
-            options:
-                - ['eg fari ikki ígjøgnum tað']
-                - ['eg ætli mær í framtíðini']
-                - ['eg eri í gongd upp á allar mátar']
-                - ['summastaðni ja, summastaðni nei']
-                - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
-                - ['eg veit ikki enn']
-                - ['eg vil ikki svara']
-            report:
-                transition_only: true
-                sentiment: true
-        transitionName:
-            type: 'radio'
-            question: >
-                Ert tú í gongd við at fáa eina løgfrøðiliga navnabroyting?
-            conditionalOn: 'transitionAnswered'
-            conditionalValue: 'ja'
-            writein: true
-            options:
-                - ['eg ætli mær ikki ígjøgnum tað']
-                - ['eg ætli mær í framtíðini']
-                - ['eg eri í gongd við at savna inn skjøl ella bíði eftir einari avgerð frá viðkomandi stovni (Fólkakirkjuni/Umhvørvisstovuni/Navnanevndini)']
-                - ['eg havi longu fingið løgfrøðiliga navnabroyting']
-                - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 't.e. eg eri farin aftur til eitt navn ið samsvarar við mítt upprunaliga løgfrøðiliga kyn']
-                - ['eg veit ikki enn']
-                - ['eg vil ikki svara']
-            report:
-                transition_only: true
-                sentiment: true
-        transitionMarker:
-            type: 'radio'
-            question: >
-                Ert tú í gongd við at fáa eitt løgfrøðiligt kynsskifti?
-            conditionalOn: 'transitionAnswered'
-            conditionalValue: 'ja'
-            writein: true
-            options:
-                - ['eg ætli mær ikki']
-                - ['eg ætli mær at skifta til eitt binert kyn í framtíðini', 'M → K / K → M']
-                - ['eg ætli mær at skifta í framtíðini, men bert um ein nevtralur møguleiki verður tøkur í Føroyum', 't.d. M → X / K → X']
-                # - ['zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie możliwe usunięcie znacznika'] // Is it relevant? Eg ætli mær at fara í framtíðini, bert um tað verður møguligt at taka markørin burtur í Póllandi
-                - ['eg eri í gongd við at broyta til eitt annað binert kyn', 'M → K / K → M']
-                - ['eg eri í gongd við at broyta til ein nevtralan møguleika', 'í londum, har tað ber til; t.d. M → X / K → X']
-                - ['eg havi longu broytt til eitt annað binert kyn', 'M → K / K → M']
-                - ['eg havi longu broytt til nevtralt kyn', 'í londum, har tað ber til; t.d. M → X / K → X']
-                - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 'havi broytt aftur til mítt upprunaliga løgfrøðiliga kyn']
-                - ['eg veit ikki enn']
-                - ['eg vil ikki svara']
-            report:
-                transition_only: true
-                sentiment: true
-        transitionPhysical:
-            type: 'radio'
-            question: >
-                Ert tú í gongd við at fáa eitt ikki-læknafrøðiligt kropsligt kynsskifti?
-            conditionalOn: 'transitionAnswered'
-            conditionalValue: 'ja'
-            instruction:
-                - >
-                    Hesin spurningurin fevnir um broytingar so sum hártøka, 
-                    raddarvenjing, at vera í binders, pakkara ...
-            writein: true
-            options:
-                - ['eg ætli mær ikki']
-                - ['eg ætli mær í framtíðini']
-                - ['ja']
-                - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
-                - ['eg veit ikki enn']
-                - ['eg vil ikki svara']
-            report:
-                transition_only: true
-                sentiment: true
-        transitionHormonal:
-            type: 'radio'
-            question: >
-                Ert tú í gongd við at fáa eitt læknafrøðiligt kynsskifti við hormonviðgerð?
-            conditionalOn: 'transitionAnswered'
-            conditionalValue: 'ja'
-            writein: true
-            options:
-                - ['eg ætli mær ikki']
-                - ['eg ætli mær í framtíðini']
-                - ['eg taki hormonir']
-                - ['eg brúki mikroskamtan (microdosing)']
-                - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
-                - ['eg veit ikki enn']
-                - ['eg vil ikki svara']
-            report:
-                transition_only: true
-                sentiment: true
-        transitionSurgical:
-            type: 'radio'
-            question: >
-                Ert tú í gongd við at fáa eitt læknafrøðiligt kynsskifti við skurðviðgerðum?
-            conditionalOn: 'transitionAnswered'
-            conditionalValue: 'ja'
-            writein: true
-            options:
-                - ['eg ætli mær ikki']
-                - ['eg ætli mær í framtíðini']
-                - ['eg havi framt nakrar av teimum viðgerðum, sum eg ætli']
-                - ['eg havi longu verið ígjøgnum allar tær viðgerðirnar, sum eg vil fremja']
-                - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
-                - ['eg veit ikki enn']
-                - ['eg vil ikki svara']
-            report:
-                transition_only: true
-                sentiment: true
-        comments:
-            type: 'textarea'
-            question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'
-            optional: true
-    results: {}
+                        - ['butch']
+                        - ['femme']
+
+                    aggregates:
+                        trans_:
+                            operation: 'OR'
+                            values: ['trans', 'tvørkynd/ur', 'transmaskulinur', 'transfeminin', 'transmaður', 'transkvinna', 'tvørkyndur maður', 'tvørkynd kvinna']
+                        binert:
+                            operation: 'OR'
+                            values: ['transmaður', 'transkvinna', 'kvinna', 'maður', 'transmaskulinur', 'transfeminin']
+                    # NOTE: Was agreed on in a meeting to not put this behind a CW.
+                    # cw:
+                    #     - 'kynsvilling/ur'
+                    report:
+                        include_aggregates: true
+                        remove_underscores: false
+                transitionAnswered:
+                    type: 'radio'
+                    question: >
+                        Hevur tú eisini hug at svara spurningum um títt kynsskifti?
+                    instruction:
+                        - >
+                            Hóast spurnakanningin hjá Fornøvn.fo snýr seg um mál, 
+                            vilja vit eisini nýta høvið at kanna onnur øki í okkara samfelagi.
+                        - >
+                            Tær nýtist ikki at svara nøkrum av kynsskiftisspurningunum.
+                            Um tú ikki vilt deila hesar upplýsingar, so vel "nei."
+                            Tú kanst eisini lata vera at svara summum av spurningunum.
+                        # TODO: Any Faroese resources?
+                        # - >
+                        #     Więcej informacji o procesie tranzycji znajdziesz na stronie {https://tranzycja.pl=tranzycja.pl}.
+                    options:
+                        - ['ja']
+                        - ['nei']
+                    report: true
+                transitionSocial:
+                    type: 'radio'
+                    question: >
+                        Ert tú í gongd við at fara ígjøgnum eitt sosialt kynsskifti?
+                    conditionalOn: 'transitionAnswered'
+                    conditionalValue: 'ja'
+                    instruction:
+                        - >
+                            Sosialt kynsskifti fevnir um broytingar so sum at broyta klæðir, 
+                            sminku, brúka nýggj nøvn og persónsfornøvn og at kunna familju, 
+                            vinir og tín lestrar-/arbeiðsstað um tín kynssamleika.
+                    writein: true
+                    options:
+                        - ['eg fari ikki ígjøgnum tað']
+                        - ['eg ætli mær í framtíðini']
+                        - ['eg eri í gongd upp á allar mátar']
+                        - ['summastaðni ja, summastaðni nei']
+                        - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
+                        - ['eg veit ikki enn']
+                        - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment: true
+                transitionName:
+                    type: 'radio'
+                    question: >
+                        Ert tú í gongd við at fáa eina løgfrøðiliga navnabroyting?
+                    conditionalOn: 'transitionAnswered'
+                    conditionalValue: 'ja'
+                    writein: true
+                    options:
+                        - ['eg ætli mær ikki ígjøgnum tað']
+                        - ['eg ætli mær í framtíðini']
+                        - ['eg eri í gongd við at savna inn skjøl ella bíði eftir einari avgerð frá viðkomandi stovni (Fólkakirkjuni/Umhvørvisstovuni/Navnanevndini)']
+                        - ['eg havi longu fingið løgfrøðiliga navnabroyting']
+                        - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 't.e. eg eri farin aftur til eitt navn ið samsvarar við mítt upprunaliga løgfrøðiliga kyn']
+                        - ['eg veit ikki enn']
+                        - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment: true
+                transitionMarker:
+                    type: 'radio'
+                    question: >
+                        Ert tú í gongd við at fáa eitt løgfrøðiligt kynsskifti?
+                    conditionalOn: 'transitionAnswered'
+                    conditionalValue: 'ja'
+                    writein: true
+                    options:
+                        - ['eg ætli mær ikki']
+                        - ['eg ætli mær at skifta til eitt binert kyn í framtíðini', 'M → K / K → M']
+                        - ['eg ætli mær at skifta í framtíðini, men bert um ein nevtralur møguleiki verður tøkur í Føroyum', 't.d. M → X / K → X']
+                        # - ['zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie możliwe usunięcie znacznika'] // Is it relevant? Eg ætli mær at fara í framtíðini, bert um tað verður møguligt at taka markørin burtur í Póllandi
+                        - ['eg eri í gongd við at broyta til eitt annað binert kyn', 'M → K / K → M']
+                        - ['eg eri í gongd við at broyta til ein nevtralan møguleika', 'í londum, har tað ber til; t.d. M → X / K → X']
+                        - ['eg havi longu broytt til eitt annað binert kyn', 'M → K / K → M']
+                        - ['eg havi longu broytt til nevtralt kyn', 'í londum, har tað ber til; t.d. M → X / K → X']
+                        - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 'havi broytt aftur til mítt upprunaliga løgfrøðiliga kyn']
+                        - ['eg veit ikki enn']
+                        - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment: true
+                transitionPhysical:
+                    type: 'radio'
+                    question: >
+                        Ert tú í gongd við at fáa eitt ikki-læknafrøðiligt kropsligt kynsskifti?
+                    conditionalOn: 'transitionAnswered'
+                    conditionalValue: 'ja'
+                    instruction:
+                        - >
+                            Hesin spurningurin fevnir um broytingar so sum hártøka, 
+                            raddarvenjing, at vera í binders, pakkara ...
+                    writein: true
+                    options:
+                        - ['eg ætli mær ikki']
+                        - ['eg ætli mær í framtíðini']
+                        - ['ja']
+                        - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
+                        - ['eg veit ikki enn']
+                        - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment: true
+                transitionHormonal:
+                    type: 'radio'
+                    question: >
+                        Ert tú í gongd við at fáa eitt læknafrøðiligt kynsskifti við hormonviðgerð?
+                    conditionalOn: 'transitionAnswered'
+                    conditionalValue: 'ja'
+                    writein: true
+                    options:
+                        - ['eg ætli mær ikki']
+                        - ['eg ætli mær í framtíðini']
+                        - ['eg taki hormonir']
+                        - ['eg brúki mikroskamtan (microdosing)']
+                        - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
+                        - ['eg veit ikki enn']
+                        - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment: true
+                transitionSurgical:
+                    type: 'radio'
+                    question: >
+                        Ert tú í gongd við at fáa eitt læknafrøðiligt kynsskifti við skurðviðgerðum?
+                    conditionalOn: 'transitionAnswered'
+                    conditionalValue: 'ja'
+                    writein: true
+                    options:
+                        - ['eg ætli mær ikki']
+                        - ['eg ætli mær í framtíðini']
+                        - ['eg havi framt nakrar av teimum viðgerðum, sum eg ætli']
+                        - ['eg havi longu verið ígjøgnum allar tær viðgerðirnar, sum eg vil fremja']
+                        - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
+                        - ['eg veit ikki enn']
+                        - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment: true
+                comments:
+                    type: 'textarea'
+                    question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'
+                    optional: true
+            results: {}
 
 redirects: []

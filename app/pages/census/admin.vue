@@ -93,7 +93,7 @@ const skip = async () => {
                 </div>
 
                 <ol>
-                    <template v-for="(question, key) in config.census.questions">
+                    <template v-for="(question, key) in config.census.editions![config.census.latestEdition!].questions">
                         <li
                             v-if="!hideEmpty ||
                                 suspect!.writins[key] ||

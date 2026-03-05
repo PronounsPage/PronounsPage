@@ -892,15 +892,7 @@ interface CalendarConfig {
     sources?: string[];
 }
 
-interface CensusConfig {
-    /**
-     * route path for census (translated)
-     */
-    route: string;
-    /**
-     * key for the census run, typically the year
-     */
-    edition: string;
+interface CensusEditionConfig {
     /**
      * date when the census opens for submissions
      * @format date-time
@@ -912,13 +904,9 @@ interface CensusConfig {
      */
     end: string;
     /**
-     * which json file to use for fetching in-page stats
-     */
-    latestResults: string;
-    /**
      * which answers for the first question are considered to be relevant for the census
      */
-    relevant: string[];
+    relevant?: string[];
     /**
      * questions of the census
      */
@@ -926,7 +914,26 @@ interface CensusConfig {
     /**
      * result pages of past census (key is a valid blog slug, value is its title)
      */
-    results: Record<string, string | Record<string, string>>;
+    results?: Record<string, string | Record<string, string>>;
+}
+
+interface CensusConfig {
+    /**
+     * route path for census (translated)
+     */
+    route: string;
+    /**
+     * key of the latest census edition, typically the year
+     */
+    latestEdition: string;
+    /**
+     * which json file to use for fetching in-page stats
+     */
+    latestResults?: string;
+    /**
+     * all census editions keyed by year (or other edition identifier)
+     */
+    editions: Record<string, CensusEditionConfig>;
 }
 
 interface CensusBaseQuestion {

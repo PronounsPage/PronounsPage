@@ -2,7 +2,7 @@
 
 :imprint{published='2022-08-20' :authors='["@andrea"]'}
 
-![Obraz akwarelowy, tłum osób namalowanych na biało-czerwono; wygenerowany przez AI Dall-e](/img/pl/blog/dall-e-white-red-people.png)
+![Zdjęcie autorstwa Roba Currana na Unsplash, przedstawiające tłum ludzi, z nałożonym czerwonym filtrem](/img/pl/blog/crowd-white-red.png)
 
 [Osobatywy](/osobatywy) są świetnym sposobem na rzeczownikowe opisanie osoby lub grupy osób bez wskazywania na płeć.
 Użycie [epicenu](https://en.wikipedia.org/wiki/Epicenity) (np. „osoba”)

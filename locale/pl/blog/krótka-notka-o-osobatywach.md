@@ -10,8 +10,6 @@ links:
 ---
 ::
 
-![Rysunek czterech humanoidalnych postaci: psiej, boskiej, elfiej i ludzkiej; wygenerowany przez AI Dall-e](/img/pl/blog/dall-e-fantasy-humanoids.png)
-
 _Osoba_ jest bardziej uniwersalna niż _człowiek_, bo może dotyczyć osób kosmicznych, bóstw i australopitejek_ków. 
 
 W kwestii samych homo sapiens _osoba_ jest w języku polskim najbardziej neutralną płciowo alternatywą -

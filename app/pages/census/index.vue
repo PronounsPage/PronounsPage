@@ -47,10 +47,14 @@ onBeforeRouteLeave(async (to, from, next) => {
 const store = useMainStore();
 const user = store.user;
 
+const latestEdition = config.census.editions![config.census.latestEdition!];
+const editions = Object.keys(config.census.editions!).sort().reverse();
+const selectedEdition = ref(config.census.latestEdition!);
+
 type SortedCensusQuestion =
     (CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion) & { _key: string };
 
-const questions = Object.entries(config.census.questions).map(([key, question]): SortedCensusQuestion => {
+const questions = Object.entries(latestEdition.questions).map(([key, question]): SortedCensusQuestion => {
     switch (question.type) {
         case 'radio':
         case 'checkbox':
@@ -118,8 +122,8 @@ const stepValid = computed((): boolean => {
     return true;
 });
 
-const start = DateTime.fromISO(config.census.start).toLocal();
-const end = DateTime.fromISO(config.census.end).toLocal();
+const start = DateTime.fromISO(latestEdition.start).toLocal();
+const end = DateTime.fromISO(latestEdition.end).toLocal();
 
 const open = computed(() => {
     const now = DateTime.utc();
@@ -129,7 +133,7 @@ const open = computed(() => {
     return now >= start && now <= end;
 });
 
-const finishedEditionKey = `census-${config.census.edition}-finished`;
+const finishedEditionKey = `census-${config.census.latestEdition}-finished`;
 
 const questionform = useTemplateRef('questionform');
 watch(q, async (newValue, oldValue) => {
@@ -155,7 +159,7 @@ watch(q, async (newValue, oldValue) => {
             writins: JSON.stringify(writins.value),
         });
         finished.value = true;
-        window.localStorage.setItem(finishedEditionKey, `${config.census.edition}`);
+        window.localStorage.setItem(finishedEditionKey, `${config.census.latestEdition}`);
     }
     await nextTick();
     if (questionform.value) {
@@ -166,7 +170,7 @@ watch(q, async (newValue, oldValue) => {
 onMounted(async () => {
     if (import.meta.client && !user) {
         const finishedEdition = window.localStorage.getItem(finishedEditionKey) ?? '0';
-        finished.value = config.census.edition && parseInt(finishedEdition) === parseInt(config.census.edition);
+        finished.value = config.census.latestEdition && parseInt(finishedEdition) === parseInt(config.census.latestEdition);
         if (!finished.value) {
             finished.value = await $fetch('/api/census/finished');
         }
@@ -189,9 +193,16 @@ const startSurvey = () => {
         <template v-if="q === null || question === null">
             <section v-if="$isGranted(PermissionAreas.Census)">
                 <div class="alert alert-info">
-                    <a href="/api/census/export" class="btn btn-outline-secondary btn-sm float-end">
-                        <Icon v="download" />
-                    </a>
+                    <div class="float-end d-flex gap-1">
+                        <select v-model="selectedEdition" class="form-select form-select-sm">
+                            <option v-for="edition in editions" :key="edition" :value="edition">
+                                {{ edition }}
+                            </option>
+                        </select>
+                        <a :href="`/api/census/${selectedEdition}/export`" class="btn btn-outline-secondary btn-sm">
+                            <Icon v="download" />
+                        </a>
+                    </div>
 
                     <p>{{ countResponses.all }} <T>census.replies</T></p>
                     <ul>
@@ -223,9 +234,9 @@ const startSurvey = () => {
                     <T v-else>census.descriptionClosed</T>
                 </div>
                 <div class="col-12 col-lg-6">
-                    <div v-if="Object.keys(config.census.results).length > 0" class="alert alert-info">
+                    <div v-if="Object.keys(latestEdition.results ?? {}).length > 0" class="alert alert-info">
                         <ul class="list-unstyled mb-0">
-                            <li v-for="(text, link) in config.census.results" :key="link" class="h5 m-3">
+                            <li v-for="(text, link) in latestEdition.results" :key="link" class="h5 m-3">
                                 <router-link v-if="typeof text === 'string'" :to="`/blog/${link}`">
                                     <Icon v="file-chart-line" />
                                     {{ text }}
