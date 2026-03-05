@@ -978,6 +978,7 @@ interface CensusBaseQuestion {
      */
     report?: boolean | {
         also_aggregates?: boolean;
+        include_aggregates?: boolean;
         remove_underscores?: boolean;
         transition_only?: boolean;
         sentiment?: boolean;
