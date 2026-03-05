@@ -121,7 +121,7 @@ def _(pl):
 
 
 @app.cell
-def _(census_extractor, pl, questions, transition_sentiment):
+def _(census_extractor, pl, questions: dict[str, dict], transition_sentiment):
     def analyse(group: str, df: pl.DataFrame, full_df: pl.DataFrame):
         if not len(df):
             return {}
@@ -159,6 +159,8 @@ def _(census_extractor, pl, questions, transition_sentiment):
             },
         }
 
+        # TODO clean up (bool vs dict; calculate_sentiment; include_aggregates + also_aggregates -> aggregates: false | included | separate)
+        # TODO config types
         for key, q in questions.items():
             report = q.get('report')
             if not report:
