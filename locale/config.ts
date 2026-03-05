@@ -966,6 +966,15 @@ interface CensusBaseQuestion {
      */
     optional?: boolean;
     aggregates?: Record<string, Aggregate>;
+    /**
+     * configuration for how this question appears in census reports
+     */
+    report?: boolean | {
+        also_aggregates?: boolean;
+        remove_underscores?: boolean;
+        transition_only?: boolean;
+        sentiment?: boolean;
+    };
 }
 
 export interface CensusOptionsQuestion extends CensusBaseQuestion {
