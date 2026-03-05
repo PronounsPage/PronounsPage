@@ -34,7 +34,8 @@ class CensusExtractor:
         df: pl.DataFrame,
         question_key: str,
         include_answers: bool = True,
-        include_aggregates: bool = False
+        include_aggregates: bool = False,
+        remove_underscores: bool = True
     ) -> dict:
         col = f'{question_key}_'
         counts_df = (
@@ -47,15 +48,12 @@ class CensusExtractor:
         return self.calculate_percentages(df, counts)
 
 
-    def extract_question_single_sentiment(
+    def extract_sentiment(
         self,
         df: pl.DataFrame,
-        question_key: str,
+        percentages: dict,
         sentiment_map: dict[str, int],
-        include_answers: bool = True,
-        include_aggregates: bool = False
     ) -> dict[str, int]:
-        percentages = self.extract_question_single(df, question_key, include_answers, include_aggregates)
         sentiment_totals = {1: 0.0, 0: 0.0, -1: 0.0}
         for k, v in percentages.items():
             if k.endswith('__count'):

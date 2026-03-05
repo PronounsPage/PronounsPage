@@ -3749,7 +3749,7 @@ census:
                             operation: 'OR'
                             values: ['liczba mnoga, rodzaj męskoosobowy', 'liczba mnoga, rodzaj niemęskoosobowy', 'liczba mnoga, rodzaj neutralny', 'liczba mnoga, rodzaj postpłciowy']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 pluralNouns:
                     type: 'radio'
                     conditionalOn: 'pronounGroups'
@@ -3858,7 +3858,7 @@ census:
                             operation: 'OR'
                             values: ['onæ/jæ', 'on/a/jego/jej', 'onx/jex', 'on_/je_', 'on*/je*', 'onø/jenø']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 nouns:
                     type: 'checkbox'
                     question: 'Jakich form rzeczownikowych używasz wobec siebie?'
@@ -3931,7 +3931,7 @@ census:
                         #     operation: 'OR'
                         #     values: ['jexmość', 'jegomość', 'jejmość', 'jenumość', 'jenomość', 'jejgomość', 'ichmość']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 obstacles:
                     type: 'checkbox'
                     question: >
@@ -4015,7 +4015,7 @@ census:
                             operation: 'OR'
                             values: ['żeńskie', 'męskie']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 names:
                     type: 'radio'
                     question: 'Co wpłynęło na Twój wybór imienia?'
@@ -4043,7 +4043,7 @@ census:
                             operation: 'OR'
                             values: ['wybrał_m neutralne/unisex imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 namesDeclension:
                     type: 'radio'
                     question: >
@@ -4122,7 +4122,7 @@ census:
                             operation: 'OR'
                             values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
                     report:
-                        include_aggregates: true
+                        aggregates: 'included'
                 labelsGender:
                     type: 'checkbox'
                     question: 'Jakimi słowami opisujesz swoją płeć?'
@@ -4223,7 +4223,7 @@ census:
                             operation: 'OR'
                             values: ['trans kobieta', 'kobieta', 'trans mężczyzna', 'mężczyzna', 'kobieta', 'mężczyzna', 'kobiec_', 'męsk_', 'transfeminine', 'transmasculine']
                     report:
-                        include_aggregates: true
+                        aggregates: 'included'
                         remove_underscores: false
                 labelsAttractionSplit:
                     type: 'radio'
@@ -4309,7 +4309,7 @@ census:
                             operation: 'OR'
                             values: ['aseksualn_', 'demiseksualn_', 'szaroseksualn_']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 labelsRomantic:
                     type: 'checkbox'
                     question: 'Jakimi słowami opisujesz swoją orientację romantyczną?'
@@ -4392,7 +4392,7 @@ census:
                             operation: 'OR'
                             values: ['pedał', 'pedałka', 'pedał_ka']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 transitionAnswered:
                     type: 'radio'
                     question: >
@@ -4674,7 +4674,7 @@ census:
                             operation: 'OR'
                             values: ['liczba mnoga, rodzaj męskoosobowy', 'liczba mnoga, rodzaj niemęskoosobowy', 'liczba mnoga, rodzaj neutralny', 'liczba mnoga, rodzaj postpłciowy']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 pluralNouns:
                     type: 'radio'
                     conditionalOn: 'pronounGroups'
@@ -4784,7 +4784,7 @@ census:
                             operation: 'OR'
                             values: ['onæ/jæ', 'on/a/jego/jej', 'onx/jex', 'on_/je_', 'on*/je*', 'onø/jenø']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 nouns:
                     type: 'checkbox'
                     question: 'Jakich form rzeczownikowych używasz wobec siebie?'
@@ -4915,7 +4915,7 @@ census:
                             operation: 'OR'
                             values: ['wybrał_m neutralne/unisex imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 english:
                     type: 'checkbox'
                     question: 'Jakich zaimków chcesz, by używano wobec Ciebie po angielsku?'
@@ -5512,7 +5512,7 @@ census:
                             operation: 'OR'
                             values: ['liczba mnoga, rodzaj męskoosobowy', 'liczba mnoga, rodzaj niemęskoosobowy', 'liczba mnoga, rodzaj neutralny', 'liczba mnoga, rodzaj postpłciowy']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 pluralNouns:
                     type: 'radio'
                     conditionalOn: 'pronounGroups'
@@ -5621,7 +5621,7 @@ census:
                             operation: 'OR'
                             values: ['onæ/jæ', 'on/a/jego/jej', 'onx/jex', 'on_/je_', 'on*/je*', 'onø/jenø']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 nouns:
                     type: 'checkbox'
                     question: 'Jakich form rzeczownikowych używasz wobec siebie?'
@@ -5748,7 +5748,7 @@ census:
                             operation: 'OR'
                             values: ['wybrał_m neutralne/unisex imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 english:
                     type: 'checkbox'
                     question: 'Jakich zaimków chcesz, by używano wobec Ciebie po angielsku?'
@@ -6087,7 +6087,7 @@ census:
                             operation: 'OR'
                             values: ['liczba mnoga, rodzaj męskoosobowy', 'liczba mnoga, rodzaj niemęskoosobowy', 'liczba mnoga, rodzaj neutralny', 'liczba mnoga, rodzaj postpłciowy']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 pronouns:
                     type: 'checkbox'
                     question: 'Jak piszesz o sobie / chcesz, by pisano o Tobie?'
@@ -6156,7 +6156,7 @@ census:
                             operation: 'OR'
                             values: ['onæ/jæ', 'on/a/jego/jej', 'onx/jex', 'on_/je_', 'on*/je*', 'onø/jenø']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 nouns:
                     type: 'checkbox'
                     question: 'Jakich form rzeczownikowych używasz wobec siebie?'

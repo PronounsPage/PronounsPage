@@ -523,7 +523,7 @@ census:
                             operation: 'OR'
                             values: ['hinn/hins']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 gramGender:
                     type: 'checkbox'
                     question: 'Hvørji kyn vilt tú, at onnur brúka, tá ið tey snakka beinleiðis við teg? Og hvørji kyn brúkar tú um teg sjálva/n?'
@@ -640,7 +640,7 @@ census:
                             operation: 'OR'
                             values: ['kvinna', 'maður']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 names:
                     type: 'radio'
                     question: 'Hvat ávirkaði títt val av navni?'
@@ -666,7 +666,7 @@ census:
                             operation: 'OR'
                             values: ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
                     report:
-                        also_aggregates: true
+                        aggregates: 'separate'
                 english:
                     type: 'checkbox'
                     question: 'Hvørji persónsfornøvn brúkar tú á enskum?'
@@ -719,7 +719,7 @@ census:
                             operation: 'OR'
                             values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
                     report:
-                        include_aggregates: true
+                        aggregates: 'included'
                 labelsGender:
                     type: 'checkbox'
                     question: 'Hvørji orð brúkar tú til at lýsa títt kyn á føroyskum?'
@@ -807,7 +807,7 @@ census:
                     # cw:
                     #     - 'kynsvilling/ur'
                     report:
-                        include_aggregates: true
+                        aggregates: 'included'
                         remove_underscores: false
                 transitionAnswered:
                     type: 'radio'

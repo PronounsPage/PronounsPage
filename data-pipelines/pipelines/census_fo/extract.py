@@ -33,25 +33,26 @@ def _():
 @app.cell
 def _(ds):
     LOCALE = 'fo'
+    EDITION = 2026
     DIFFS_YEARS: list[int] = []
 
     pipeline = ds.Pipeline(__file__)
     raw_answers = ds.Dataset(pipeline, "raw", "answers")
     extracted_stats = ds.Dataset(pipeline, "extracted", "stats")
-    return LOCALE, pipeline, raw_answers
+    return EDITION, LOCALE, pipeline, raw_answers
 
 
 @app.cell
-def _(LOCALE, pipeline, yaml):
+def _(EDITION, LOCALE, pipeline, yaml):
     with open(pipeline.project_path.parent / "locale" / LOCALE / "config.suml", 'r', encoding='utf-8') as _f:
         _config = yaml.safe_load(_f)
 
-    questions: dict[str, dict] = _config['census']['questions']
-    edition: str = _config['census']['edition']
-    relevant_genders = _config['census']['relevant']
+    edition = _config['census']['editions'][EDITION]
+    questions: dict[str, dict] = edition['questions']
+    relevant_genders = edition['relevant']
 
     {k: q['question'] for k, q in questions.items()}
-    return edition, questions, relevant_genders
+    return questions, relevant_genders
 
 
 @app.cell
@@ -169,27 +170,36 @@ def _(census_extractor, pl, questions: dict[str, dict], transition_sentiment):
                 report = {}
 
             target_df = df_transition if report.get('transition_only') else df
-            include_aggregates = report.get('include_aggregates', False)
-            also_aggregates = report.get('also_aggregates', False)
-            remove_underscores = report.get('remove_underscores', True)
-            do_sentiment = report.get('sentiment', False)
+            aggregates = report.get('aggregates', False)
 
             if q['type'] == 'checkbox':
                 stats[key] = census_extractor.extract_question(
-                    target_df, key,
-                    include_aggregates=include_aggregates,
-                    remove_underscores=remove_underscores,
+                    target_df,
+                    key,
+                    include_aggregates=(aggregates == 'included'),
+                    remove_underscores=report.get('remove_underscores', True),
                 )
             else:
-                stats[key] = census_extractor.extract_question_single(target_df, key)
+                stats[key] = census_extractor.extract_question_single(
+                    target_df,
+                    key,
+                    include_aggregates=(aggregates == 'included'),
+                )
 
-            if also_aggregates:
+            if aggregates == 'separate':
                 stats[f'{key}Aggr'] = census_extractor.extract_question(
-                    target_df, key, include_answers=False, include_aggregates=True)
+                    target_df,
+                    key,
+                    include_answers=False,
+                    include_aggregates=True,
+                )
 
-            if do_sentiment:
-                stats[f'{key}Sentiment'] = census_extractor.extract_question_single_sentiment(
-                    target_df, key, transition_sentiment)
+            if report.get('sentiment', False):
+                stats[f'{key}Sentiment'] = census_extractor.extract_sentiment(
+                    target_df,
+                    stats[key],
+                    transition_sentiment
+                )
 
         # TODO
         # stats_json['diff'] = {}
@@ -217,7 +227,7 @@ def _(census_extractor, pl, questions: dict[str, dict], transition_sentiment):
 
 
 @app.cell(column=1)
-def _(edition: str, mo, pl, raw_answers, relevant_genders):
+def _(EDITION, mo, pl, raw_answers, relevant_genders):
     _raw_answers_path = raw_answers.get_dir() / "export.csv"
     if not _raw_answers_path.exists():
         raise FileNotFoundError(f"Please download the latest export.csv file and place it in {_raw_answers_path}")
@@ -226,7 +236,7 @@ def _(edition: str, mo, pl, raw_answers, relevant_genders):
         pl.read_csv(_raw_answers_path)
         .filter(pl.col('genderIdentity_').is_in(relevant_genders))
         .with_columns(
-            (pl.lit(int(edition)) - pl.col('birthYear_')).alias('age')
+            (pl.lit(EDITION) - pl.col('birthYear_')).alias('age')
         )
         .with_columns(
             pl.when(pl.col('age') > 100).then(None).otherwise(pl.col('age')).alias('age')

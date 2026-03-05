@@ -977,8 +977,7 @@ interface CensusBaseQuestion {
      * configuration for how this question appears in census reports
      */
     report?: boolean | {
-        also_aggregates?: boolean;
-        include_aggregates?: boolean;
+        aggregates?: 'included' | 'separate';
         remove_underscores?: boolean;
         transition_only?: boolean;
         sentiment?: boolean;
