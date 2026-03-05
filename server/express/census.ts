@@ -66,7 +66,7 @@ const hasFinished = async (req: Request, config: Config): Promise<boolean> => {
 };
 
 const isRelevant = (config: Config, answers: Record<string, string>): boolean => {
-    return config.census.relevant!.includes(answers['0']);
+    return config.census.relevant!.includes(answers.genderIdentity);
 };
 
 const isTroll = (config: Config, answers: Record<string, string>, writins: Record<string, string>): boolean | null => {
@@ -74,8 +74,8 @@ const isTroll = (config: Config, answers: Record<string, string>, writins: Recor
         return null; // unknown, send to moderation
     }
 
-    const hasAnswersToTextAnswers = config.census.questions!.some((question, index) => {
-        return question.type === 'textarea' && answers[index.toString()];
+    const hasAnswersToTextAnswers = Object.entries(config.census.questions!).some(([key, question]) => {
+        return question.type === 'textarea' && answers[key];
     });
     if (hasAnswersToTextAnswers) {
         return null; // unknown, send to moderation
@@ -250,30 +250,28 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
         const writins = JSON.parse(writinsRaw);
 
         const answer: Record<string, number | string> = {};
-        let i = 0;
-        for (const question of config.census.questions!) {
+        for (const [qKey, question] of Object.entries(config.census.questions!)) {
             if (question.type === 'checkbox') {
                 const answerForAggregate: Set<string> = new Set();
                 for (const [option, _comment] of [...(question.optionsFirst || []), ...question.options, ...(question.optionsLast || [])]) {
-                    const checked = (answers[i.toString()] || [] as string[]).includes(option);
-                    answer[`${i}_${option}`] = checked ? 1 : '';
+                    const checked = (answers[qKey] || [] as string[]).includes(option);
+                    answer[`${qKey}_${option}`] = checked ? 1 : '';
                     if (checked) {
                         answerForAggregate.add(option);
                     }
                 }
-                for (const [key, aggr] of Object.entries(question.aggregates || {})) {
-                    answer[`${i}_aggr_${key}`] = calculateAggregate(aggr, answerForAggregate) ? 1 : '';
+                for (const [aggrKey, aggr] of Object.entries(question.aggregates || {})) {
+                    answer[`${qKey}_aggr_${aggrKey}`] = calculateAggregate(aggr, answerForAggregate) ? 1 : '';
                 }
             } else {
-                answer[`${i}_`] = (answers[i.toString()] || '').toString().replace(/\n/g, ' | ');
-                for (const [key, aggr] of Object.entries(question.aggregates || {})) {
-                    answer[`${i}_aggr_${key}`] = calculateAggregate(aggr, new Set([answer[`${i}_`]])) ? 1 : '';
+                answer[`${qKey}_`] = (answers[qKey] || '').toString().replace(/\n/g, ' | ');
+                for (const [aggrKey, aggr] of Object.entries(question.aggregates || {})) {
+                    answer[`${qKey}_aggr_${aggrKey}`] = calculateAggregate(aggr, new Set([answer[`${qKey}_`]])) ? 1 : '';
                 }
             }
             if (question.writein) {
-                answer[`${i}__writein`] = (writins[i.toString()] || '').replace(/\n/g, ' | ');
+                answer[`${qKey}__writein`] = (writins[qKey] || '').replace(/\n/g, ' | ');
             }
-            i++;
         }
 
         report.push(answer);

@@ -410,7 +410,7 @@ census:
     latestResults: ''
     relevant: ['ikki-binerur persónur', 'veit ikki']
     questions:
-        -
+        genderIdentity:
             type: 'radio'
             question: 'Tú ert ein...'
             options:
@@ -418,7 +418,7 @@ census:
                 - ['binerur tvørkyndur persónur', 'Títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, men er enn binert: kvinna ella maður']
                 - ['ikki-binerur persónur', 'títt kyn samsvarar ikki við kynið, tú fekst tilskilað við føðing, og er ikki "kvinna, altíð, bara og fullkomiliga" ella "maður, altíð, bara og fullkomiliga"']
                 - ['veit ikki']
-        -
+        agab:
             type: 'radio'
             question: 'Kynið, tú fekst tilskilað við føðing, er … (valfrítt)'
             instruction:
@@ -433,7 +433,7 @@ census:
                 - ['maður']
                 - ['annað (í landi har tað er møguligt)']
                 - ['vil ikki svara']
-        -
+        legalGender:
             type: 'radio'
             question: 'Títt núverandi løgfrøðiliga kyn er … (valfrítt)'
             instruction:
@@ -447,12 +447,12 @@ census:
                 - ['maður']
                 - ['annað (í landi, har tað er møguligt)']
                 - ['vil ikki svara']
-        -
+        birthYear:
             type: 'number'
             min: 1900
             max: 2013 # min. 13 ár, o.a. Dátuverndarlógin (https://www.logir.fo/Logtingslog/80-fra-07-06-2020-um-vernd-av-personupplysingum)
             question: 'Føðiár'
-        -
+        location:
             type: 'radio'
             question: 'Hvar býrt tú nú? (valfrítt)'
             instruction:
@@ -464,13 +464,13 @@ census:
                 - ['í Danmark']
                 - ['uttanlands, men ikki í Danmark']
                 - ['vil ikki svara']
-        -
+        nativeSpeaker:
             type: 'radio'
             question: 'Er føroyskt tað málið, tú hevur lært sum barn og ert vaksin upp við?'
             options:
                 - ['ja']
                 - ['nei']
-        -
+        pronouns:
             type: 'checkbox'
             question: 'Hvørji persónsfornøvn brúkar tú?'
             randomise: true
@@ -523,7 +523,7 @@ census:
                 nýfornøvn:
                     operation: 'OR'
                     values: ['hinn/hins']
-        -
+        gramGender:
             type: 'checkbox'
             question: 'Hvørji kyn vilt tú, at onnur brúka, tá ið tey snakka beinleiðis við teg? Og hvørji kyn brúkar tú um teg sjálva/n?'
             randomise: true
@@ -532,7 +532,7 @@ census:
                 - ['kallkyn', '“Ert tú linur?”, “Eg eri linur”']
                 - ['kvennkyn', '“Ert tú lin?” – “Eg eri lin” ']
                 - ['hvørkikyn', '“Ert tú lint?” – “Eg eri lint”']
-        -
+        sibling:
             type: 'checkbox'
             question: 'Um tú hevur/fært eitt systkin, hvussu skulu tey umrøða teg?'
             randomise: true
@@ -542,7 +542,7 @@ census:
                 - ['systir', '"Hetta er systirin hjá mær"']
                 - ['bróðir', '"Hetta er bróðirin hjá mær"']
                 - ['systkin', '"Hetta er systkinið hjá mær"']
-        -
+        parent:
             type: 'checkbox'
             question: 'Um tú eigur børn (ella fert at fáa), hvussu skulu tey kalla teg?'
             randomise: true
@@ -556,7 +556,7 @@ census:
                 - ['momma']
                 - ['mammi']
                 - ['navnið á mær']
-        -
+        grandparent:
             type: 'checkbox'
             question: 'Um tú hevur/fært eitt barn, sum fær eitt barn, hvussu skal tað barnabarnið kalla teg?'
             randomise: true
@@ -569,7 +569,7 @@ census:
                 - ['abba']
                 - ['ommi']
                 - ['navnið á mær']
-        -
+        obstacles:
             type: 'checkbox'
             question: >
                 Um tú vilt brúka onnur kynsnevtral persónsfornøvn ella nýfornøvn í gerandisdegnum,
@@ -591,7 +591,7 @@ census:
                 - ['eg veit ikki enn, hvørji fornøvn eg vil brúka']
                 - ['fólkini rundan um meg høvdu ikki brúkt tey allíkavæl']
                 - ['eg hevði havt eina kenslu av einsemi, um eg hevði brúkt tílík fornøvn']
-        -
+        reasons:
             type: 'checkbox'
             question: 'Hvat ávirkaði/ávirkar títt val av persónsfornøvnum?'
             randomise: true
@@ -608,7 +608,7 @@ census:
                 - ['at brúka tey persónsfornøvnini gevur mær kynseufori']
                 # - ['inspiracja książką, filmem, serialem, …'] # There are no Faroese books that use gender neutral pronouns, AFAIK.
                 - ['íblástur frá onkrum rundan um meg']
-        -
+        namesGender:
             type: 'radio'
             question: >
                 Tú brúkar eitt navn, sum vanliga verður fatað sum … (valfrítt)
@@ -632,7 +632,7 @@ census:
                 binert:
                     operation: 'OR'
                     values: ['kvinna', 'maður']
-        -
+        names:
             type: 'radio'
             question: 'Hvat ávirkaði títt val av navni?'
             instruction:
@@ -656,7 +656,7 @@ census:
                 valt:
                     operation: 'OR'
                     values: ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
-        -
+        english:
             type: 'checkbox'
             question: 'Hvørji persónsfornøvn brúkar tú á enskum?'
             randomise: true
@@ -707,7 +707,7 @@ census:
                 nýfornøvn:
                     operation: 'OR'
                     values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
-        -
+        labelsGender:
             type: 'checkbox'
             question: 'Hvørji orð brúkar tú til at lýsa títt kyn á føroyskum?'
             randomise: true
@@ -793,7 +793,7 @@ census:
             # NOTE: Was agreed on in a meeting to not put this behind a CW.
             # cw:
             #     - 'kynsvilling/ur'
-        -
+        transitionAnswered:
             type: 'radio'
             question: >
                 Hevur tú eisini hug at svara spurningum um títt kynsskifti?
@@ -811,11 +811,11 @@ census:
             options:
                 - ['ja']
                 - ['nei']
-        -
+        transitionSocial:
             type: 'radio'
             question: >
                 Ert tú í gongd við at fara ígjøgnum eitt sosialt kynsskifti?
-            conditionalOn: 17
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'ja'
             instruction:
                 - >
@@ -831,11 +831,11 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
-        -
+        transitionName:
             type: 'radio'
             question: >
                 Ert tú í gongd við at fáa eina løgfrøðiliga navnabroyting?
-            conditionalOn: 17
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'ja'
             writein: true
             options:
@@ -846,11 +846,11 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 't.e. eg eri farin aftur til eitt navn ið samsvarar við mítt upprunaliga løgfrøðiliga kyn']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
-        -
+        transitionMarker:
             type: 'radio'
             question: >
                 Ert tú í gongd við at fáa eitt løgfrøðiligt kynsskifti?
-            conditionalOn: 17
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'ja'
             writein: true
             options:
@@ -865,11 +865,11 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 'havi broytt aftur til mítt upprunaliga løgfrøðiliga kyn']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
-        -
+        transitionPhysical:
             type: 'radio'
             question: >
                 Ert tú í gongd við at fáa eitt ikki-læknafrøðiligt kropsligt kynsskifti?
-            conditionalOn: 17
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'ja'
             instruction:
                 - >
@@ -883,11 +883,11 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
-        -
+        transitionHormonal:
             type: 'radio'
             question: >
                 Ert tú í gongd við at fáa eitt læknafrøðiligt kynsskifti við hormonviðgerð?
-            conditionalOn: 17
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'ja'
             writein: true
             options:
@@ -898,11 +898,11 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
-        -
+        transitionSurgical:
             type: 'radio'
             question: >
                 Ert tú í gongd við at fáa eitt læknafrøðiligt kynsskifti við skurðviðgerðum?
-            conditionalOn: 17
+            conditionalOn: 'transitionAnswered'
             conditionalValue: 'ja'
             writein: true
             options:
@@ -913,7 +913,7 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
-        -
+        comments:
             type: 'textarea'
             question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'
             optional: true

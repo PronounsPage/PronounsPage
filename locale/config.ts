@@ -922,7 +922,7 @@ interface CensusConfig {
     /**
      * questions of the census
      */
-    questions: CensusQuestion[];
+    questions: Record<string, CensusQuestion>;
     /**
      * result pages of past census (key is a valid blog slug, value is its title)
      */
@@ -936,9 +936,9 @@ interface CensusBaseQuestion {
     question: string;
     /**
      * whether this questions only shows depending on the answers of another question
-     * (referenced by its 0-indexed number)
+     * (referenced by its key in the questions dict)
      */
-    conditionalOn?: number;
+    conditionalOn?: string;
     /**
      * which value of the referenced question will show this question
      */

@@ -7,7 +7,7 @@ import withNuxt from './.nuxt/eslint.config.mjs';
 export default withNuxt(
     {
         name: 'pronouns-page/ignores',
-        ignores: ['census', 'data', 'dist', 'keys', 'new', 'public', 'pnpm-lock.yaml'],
+        ignores: ['data-pipelines', 'dist', 'keys', 'public', 'pnpm-lock.yaml'],
     },
     {
         name: 'pronouns-page/typescript/type-info',
