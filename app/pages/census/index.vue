@@ -47,7 +47,7 @@ onBeforeRouteLeave(async (to, from, next) => {
 const store = useMainStore();
 const user = store.user;
 
-const latestEdition = config.census.latestEditions[config.census.latestEdition];
+const latestEdition = config.census.editions![config.census.latestEdition!];
 
 type SortedCensusQuestion =
     (CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion) & { _key: string };

@@ -403,7 +403,6 @@ census:
     route: 'spurnakanning'
     # when bumping edition, remember to also bump max birth year
     latestEdition: '2026'
-    latestResults: ~
     editions:
         2026:
             start: '2026-03-02T00:00:00+00:00'

@@ -929,7 +929,7 @@ interface CensusConfig {
     /**
      * which json file to use for fetching in-page stats
      */
-    latestResults: string;
+    latestResults?: string;
     /**
      * all census editions keyed by year (or other edition identifier)
      */

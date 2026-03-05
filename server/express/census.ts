@@ -66,7 +66,7 @@ const hasFinished = async (req: Request, config: Config): Promise<boolean> => {
 };
 
 const isRelevant = (config: Config, answers: Record<string, string>): boolean => {
-    return config.census.editions[config.census.latestEdition].relevant!.includes(answers.genderIdentity);
+    return config.census.editions![config.census.latestEdition!].relevant!.includes(answers.genderIdentity);
 };
 
 const isTroll = (config: Config, answers: Record<string, string>, writins: Record<string, string>): boolean | null => {
@@ -74,7 +74,7 @@ const isTroll = (config: Config, answers: Record<string, string>, writins: Recor
         return null; // unknown, send to moderation
     }
 
-    const hasAnswersToTextAnswers = Object.entries(config.census.editions[config.census.latestEdition].questions).some(([key, question]) => {
+    const hasAnswersToTextAnswers = Object.entries(config.census.editions![config.census.latestEdition!].questions).some(([key, question]) => {
         return question.type === 'textarea' && answers[key];
     });
     if (hasAnswersToTextAnswers) {
@@ -234,7 +234,7 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
     const locale = getLocale(getH3Event(req));
     const config = await loadConfig(locale);
 
-    const edition = req.params.edition || config.census.latestEdition;
+    const edition = req.params.edition || config.census.latestEdition!;
 
     const report = [];
     for (const { answers: answersRaw, writins: writinsRaw } of await req.db
@@ -250,7 +250,7 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
         const writins = JSON.parse(writinsRaw);
 
         const answer: Record<string, number | string> = {};
-        for (const [qKey, question] of Object.entries(config.census.editions[edition].questions)) {
+        for (const [qKey, question] of Object.entries(config.census.editions![edition].questions)) {
             if (question.type === 'checkbox') {
                 const answerForAggregate: Set<string> = new Set();
                 for (const [option, _comment] of [...(question.optionsFirst || []), ...question.options, ...(question.optionsLast || [])]) {
