@@ -523,6 +523,8 @@ census:
                 nýfornøvn:
                     operation: 'OR'
                     values: ['hinn/hins']
+            report:
+                also_aggregates: true
         gramGender:
             type: 'checkbox'
             question: 'Hvørji kyn vilt tú, at onnur brúka, tá ið tey snakka beinleiðis við teg? Og hvørji kyn brúkar tú um teg sjálva/n?'
@@ -531,7 +533,8 @@ census:
             options:
                 - ['kallkyn', '“Ert tú linur?”, “Eg eri linur”']
                 - ['kvennkyn', '“Ert tú lin?” – “Eg eri lin” ']
-                - ['hvørkikyn', '“Ert tú lint?” – “Eg eri lint”']
+                - ['hvørkikyn', '”Ert tú lint?” – “Eg eri lint”']
+            report: true
         sibling:
             type: 'checkbox'
             question: 'Um tú hevur/fært eitt systkin, hvussu skulu tey umrøða teg?'
@@ -542,6 +545,7 @@ census:
                 - ['systir', '"Hetta er systirin hjá mær"']
                 - ['bróðir', '"Hetta er bróðirin hjá mær"']
                 - ['systkin', '"Hetta er systkinið hjá mær"']
+            report: true
         parent:
             type: 'checkbox'
             question: 'Um tú eigur børn (ella fert at fáa), hvussu skulu tey kalla teg?'
@@ -556,6 +560,7 @@ census:
                 - ['momma']
                 - ['mammi']
                 - ['navnið á mær']
+            report: true
         grandparent:
             type: 'checkbox'
             question: 'Um tú hevur/fært eitt barn, sum fær eitt barn, hvussu skal tað barnabarnið kalla teg?'
@@ -569,6 +574,7 @@ census:
                 - ['abba']
                 - ['ommi']
                 - ['navnið á mær']
+            report: true
         obstacles:
             type: 'checkbox'
             question: >
@@ -591,6 +597,7 @@ census:
                 - ['eg veit ikki enn, hvørji fornøvn eg vil brúka']
                 - ['fólkini rundan um meg høvdu ikki brúkt tey allíkavæl']
                 - ['eg hevði havt eina kenslu av einsemi, um eg hevði brúkt tílík fornøvn']
+            report: true
         reasons:
             type: 'checkbox'
             question: 'Hvat ávirkaði/ávirkar títt val av persónsfornøvnum?'
@@ -608,6 +615,7 @@ census:
                 - ['at brúka tey persónsfornøvnini gevur mær kynseufori']
                 # - ['inspiracja książką, filmem, serialem, …'] # There are no Faroese books that use gender neutral pronouns, AFAIK.
                 - ['íblástur frá onkrum rundan um meg']
+            report: true
         namesGender:
             type: 'radio'
             question: >
@@ -632,6 +640,8 @@ census:
                 binert:
                     operation: 'OR'
                     values: ['kvinna', 'maður']
+            report:
+                also_aggregates: true
         names:
             type: 'radio'
             question: 'Hvat ávirkaði títt val av navni?'
@@ -656,6 +666,8 @@ census:
                 valt:
                     operation: 'OR'
                     values: ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
+            report:
+                also_aggregates: true
         english:
             type: 'checkbox'
             question: 'Hvørji persónsfornøvn brúkar tú á enskum?'
@@ -707,6 +719,8 @@ census:
                 nýfornøvn:
                     operation: 'OR'
                     values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
+            report:
+                include_aggregates: true
         labelsGender:
             type: 'checkbox'
             question: 'Hvørji orð brúkar tú til at lýsa títt kyn á føroyskum?'
@@ -793,6 +807,9 @@ census:
             # NOTE: Was agreed on in a meeting to not put this behind a CW.
             # cw:
             #     - 'kynsvilling/ur'
+            report:
+                include_aggregates: true
+                remove_underscores: false
         transitionAnswered:
             type: 'radio'
             question: >
@@ -811,6 +828,7 @@ census:
             options:
                 - ['ja']
                 - ['nei']
+            report: true
         transitionSocial:
             type: 'radio'
             question: >
@@ -831,6 +849,9 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
+            report:
+                transition_only: true
+                sentiment: true
         transitionName:
             type: 'radio'
             question: >
@@ -846,6 +867,9 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 't.e. eg eri farin aftur til eitt navn ið samsvarar við mítt upprunaliga løgfrøðiliga kyn']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
+            report:
+                transition_only: true
+                sentiment: true
         transitionMarker:
             type: 'radio'
             question: >
@@ -865,6 +889,9 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 'havi broytt aftur til mítt upprunaliga løgfrøðiliga kyn']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
+            report:
+                transition_only: true
+                sentiment: true
         transitionPhysical:
             type: 'radio'
             question: >
@@ -883,6 +910,9 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
+            report:
+                transition_only: true
+                sentiment: true
         transitionHormonal:
             type: 'radio'
             question: >
@@ -898,6 +928,9 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
+            report:
+                transition_only: true
+                sentiment: true
         transitionSurgical:
             type: 'radio'
             question: >
@@ -913,6 +946,9 @@ census:
                 - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                 - ['eg veit ikki enn']
                 - ['eg vil ikki svara']
+            report:
+                transition_only: true
+                sentiment: true
         comments:
             type: 'textarea'
             question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'

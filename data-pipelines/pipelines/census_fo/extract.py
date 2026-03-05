@@ -46,12 +46,12 @@ def _(LOCALE, pipeline, yaml):
     with open(pipeline.project_path.parent / "locale" / LOCALE / "config.suml", 'r', encoding='utf-8') as _f:
         _config = yaml.safe_load(_f)
 
-    questions: list[dict] = _config['census']['questions']
+    questions: dict[str, dict] = _config['census']['questions']
     edition: str = _config['census']['edition']
     relevant_genders = _config['census']['relevant']
 
-    [q['question'] for q in questions.values()]
-    return edition, relevant_genders
+    {k: q['question'] for k, q in questions.items()}
+    return edition, questions, relevant_genders
 
 
 @app.cell
@@ -117,16 +117,23 @@ def _(pl):
         'native': pl.col('nativeSpeaker_') == 'ja',
         'non_native': pl.col('nativeSpeaker_') == 'nei',
     }
-    return (GROUPS,)
+    return
 
 
 @app.cell
-def _(census_extractor, pl, transition_sentiment):
+def _(census_extractor, pl, questions, transition_sentiment):
     def analyse(group: str, df: pl.DataFrame, full_df: pl.DataFrame):
         if not len(df):
             return {}
 
-        df_transition = df.filter(pl.col('transitionAnswered_') == 'ja')
+        # Derive the transition filter value from whichever sub-question is conditional on transitionAnswered
+        transition_value = next(
+            (q['conditionalValue'] for q in questions.values()
+             if q.get('conditionalOn') == 'transitionAnswered'
+             and isinstance(q.get('conditionalValue'), str)),
+            None,
+        )
+        df_transition = df.filter(pl.col('transitionAnswered_') == transition_value) if transition_value else df.head(0)
 
         n = len(df)
         stats = {
@@ -150,36 +157,37 @@ def _(census_extractor, pl, transition_sentiment):
                 'over_25': census_extractor.percent(df.filter(pl.col('age') >= 25).height, n),
                 'over_25_count': df.filter(pl.col('age') >= 25).height,
             },
-            'pronouns': census_extractor.extract_question(df, 'pronouns'),
-            'pronounsAggr': census_extractor.extract_question(df, 'pronouns', include_answers=False, include_aggregates=True),
-            'gramGender': census_extractor.extract_question(df, 'gramGender'),
-            'sibling': census_extractor.extract_question(df, 'sibling'),
-            'parent': census_extractor.extract_question(df, 'parent'),
-            'grandparent': census_extractor.extract_question(df, 'grandparent'),
-            'obstacles': census_extractor.extract_question(df, 'obstacles'),
-            'reasons': census_extractor.extract_question(df, 'reasons'),
-            'namesGender': census_extractor.extract_question_single(df, 'namesGender'),
-            'namesGenderAggr': census_extractor.extract_question(df, 'namesGender', include_answers=False, include_aggregates=True),
-            'names': census_extractor.extract_question_single(df, 'names'),
-            'namesAggr': census_extractor.extract_question(df, 'names', include_answers=False, include_aggregates=True),
-            'english': census_extractor.extract_question(df, 'english', include_aggregates=True),  # TODO: filter df_english
-            'labelsGender': census_extractor.extract_question(df, 'labelsGender', include_aggregates=True, remove_underscores=False),
-            'transitionAnswered': census_extractor.extract_question_single(df, 'transitionAnswered'),
-            'transitionSocial': census_extractor.extract_question_single(df_transition, 'transitionSocial'),
-            'transitionSocialSentiment': census_extractor.extract_question_single_sentiment(df_transition, 'transitionSocial', transition_sentiment),
-            'transitionName': census_extractor.extract_question_single(df_transition, 'transitionName'),
-            'transitionNameSentiment': census_extractor.extract_question_single_sentiment(df_transition, 'transitionName', transition_sentiment),
-            'transitionMarker': census_extractor.extract_question_single(df_transition, 'transitionMarker'),
-            'transitionMarkerSentiment': census_extractor.extract_question_single_sentiment(df_transition, 'transitionMarker', transition_sentiment),
-            'transitionPhysical': census_extractor.extract_question_single(df_transition, 'transitionPhysical'),
-            'transitionPhysicalSentiment': census_extractor.extract_question_single_sentiment(df_transition, 'transitionPhysical', transition_sentiment),
-            'transitionHormonal': census_extractor.extract_question_single(df_transition, 'transitionHormonal'),
-            'transitionHormonalSentiment': census_extractor.extract_question_single_sentiment(df_transition, 'transitionHormonal', transition_sentiment),
-            'transitionSurgical': census_extractor.extract_question_single(df_transition, 'transitionSurgical'),
-            'transitionSurgicalSentiment': census_extractor.extract_question_single_sentiment(df_transition, 'transitionSurgical', transition_sentiment),
         }
 
-        stats_json = dict(stats)
+        for key, q in questions.items():
+            report = q.get('report')
+            if not report:
+                continue
+            if isinstance(report, bool):
+                report = {}
+
+            target_df = df_transition if report.get('transition_only') else df
+            include_aggregates = report.get('include_aggregates', False)
+            also_aggregates = report.get('also_aggregates', False)
+            remove_underscores = report.get('remove_underscores', True)
+            do_sentiment = report.get('sentiment', False)
+
+            if q['type'] == 'checkbox':
+                stats[key] = census_extractor.extract_question(
+                    target_df, key,
+                    include_aggregates=include_aggregates,
+                    remove_underscores=remove_underscores,
+                )
+            else:
+                stats[key] = census_extractor.extract_question_single(target_df, key)
+
+            if also_aggregates:
+                stats[f'{key}Aggr'] = census_extractor.extract_question(
+                    target_df, key, include_answers=False, include_aggregates=True)
+
+            if do_sentiment:
+                stats[f'{key}Sentiment'] = census_extractor.extract_question_single_sentiment(
+                    target_df, key, transition_sentiment)
 
         # TODO
         # stats_json['diff'] = {}
@@ -238,13 +246,15 @@ def _(edition: str, mo, pl, raw_answers, relevant_genders):
 
 
 @app.cell
-def _(GROUPS, analyse, answers_df, mo):
-    stats = {
-        group: analyse(group, answers_df.filter(group_filter), answers_df)
-        for group, group_filter in mo.status.progress_bar(GROUPS.items())
-    }
+def _(analyse, answers_df):
+    # stats = {
+    #     group: analyse(group, answers_df.filter(group_filter), answers_df)
+    #     for group, group_filter in mo.status.progress_bar(GROUPS.items())
+    # }
 
-    stats
+    # stats
+
+    analyse('general', answers_df, answers_df)
     return
 
 
