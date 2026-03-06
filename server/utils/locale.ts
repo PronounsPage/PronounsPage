@@ -1,7 +1,7 @@
 import { isEnabled } from '~~/locale/config.ts';
 import type { Config, ConfigModule } from '~~/locale/config.ts';
 
-export default <M extends ConfigModule>(config: Config, module: M) => {
+export const checkIsConfigEnabled = <M extends ConfigModule>(config: Config, module: M) => {
     if (!isEnabled(config, module)) {
         throw createError({
             status: 404,
