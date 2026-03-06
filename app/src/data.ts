@@ -1,14 +1,14 @@
 import { parsePronouns, parsePronounGroups } from '#shared/buildPronoun.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
-import { PronounExample, NounTemplate, PronounLibrary, Person } from '#shared/classes.ts';
+import { NounTemplate, PronounLibrary, Person } from '#shared/classes.ts';
 import { buildList } from '#shared/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
+import type { ExampleSource } from '#shared/language/examples.ts';
 import type { VariantsFromBaseConverter } from '#shared/language/grammarTables.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import type { MarkdownPost } from '#shared/types/blog.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { PronounExamplesData } from '~~/locale/data.ts';
 import type { Translations } from '~~/locale/translations.ts';
 
 export const loadParseEnrichMarkdown = (filepath: string): Promise<MarkdownPost | null> => {
@@ -45,22 +45,7 @@ export const loadPronounGroups = async () => {
 };
 
 export const loadPronounExamples = async () => {
-    const examplesRaw = (await import(`~~/locale/${getLocale()}/pronouns/examples.tsv`)).default as PronounExamplesData[];
-    return buildList(function* () {
-        for (const e of examplesRaw) {
-            yield new PronounExample(
-                Example.parse(e.singular),
-                Example.parse(e.plural || e.singular),
-                Example.parse(e.null || e.singular),
-                Example.parse(e.null_plural || e.plural || e.singular),
-                e.isHonorific,
-                e.categories
-                    ? e.categories.split(',').map((c) => c.trim())
-                            .filter((c) => c)
-                    : [],
-            );
-        }
-    });
+    return ((await import(`~~/locale/${getLocale()}/pronouns/examples.suml`)).default as ExampleSource[]).map(Example.parse);
 };
 
 export const loadPronounLibrary = async (config: Config) => {

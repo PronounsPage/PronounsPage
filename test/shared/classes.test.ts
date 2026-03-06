@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 
 import { MergedPronounGroup, PronounGroup, PronounLibrary } from '#shared/classes.ts';
 import { Example } from '#shared/language/examples.ts';
+import { MorphemeValues } from '#shared/language/morphemes.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { configWithPronouns } from '~~/test/fixtures/config.ts';
@@ -29,25 +30,20 @@ beforeEach(() => {
     config = structuredClone(configWithPronouns);
 });
 
-const inlineMorphemeExample = new Example([
-    'This house is ',
-    { type: 'morpheme', morpheme: 'possessive_pronoun' },
-]);
+const inlineMorphemeExample = new Example('This house is {#morpheme name=possessive_pronoun /}');
 
-const capitalizedMorphemeExample = new Example([
-    { type: 'morpheme', morpheme: 'pronoun_subject', capitalise: true },
-    ' is very nice.',
-]);
+const capitalizedMorphemeExample = new Example('{#morpheme name=pronoun_subject/} is very nice.');
 
 describe('morphemes of examples', () => {
+    const exampleValues = { morphemeValues: new MorphemeValues({}) };
     test('are contained when present as variable', () => {
-        expect(inlineMorphemeExample.hasMorpheme('possessive_pronoun')).toBe(true);
+        expect(inlineMorphemeExample.hasMorpheme(exampleValues, 'possessive_pronoun')).toBe(true);
     });
     test('are contained when present as capitalized variable', () => {
-        expect(capitalizedMorphemeExample.hasMorpheme('pronoun_subject')).toBe(true);
+        expect(capitalizedMorphemeExample.hasMorpheme(exampleValues, 'pronoun_subject')).toBe(true);
     });
     test('are not contained when missing as variable', () => {
-        expect(inlineMorphemeExample.hasMorpheme('pronoun_subject')).toBe(false);
+        expect(inlineMorphemeExample.hasMorpheme(exampleValues, 'pronoun_subject')).toBe(false);
     });
 });
 

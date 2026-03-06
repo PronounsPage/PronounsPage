@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import type { ExampleCategory, PronounExample, Pronoun } from '#shared/classes.ts';
+import type { ExampleCategory, Pronoun } from '#shared/classes.ts';
 import { randomItem } from '#shared/helpers.ts';
+import type { Example } from '#shared/language/examples.ts';
 
 const props = withDefaults(defineProps<{
     exampleCategory: ExampleCategory;
@@ -14,29 +15,22 @@ const props = withDefaults(defineProps<{
 
 const { $translator: translator } = useNuxtApp();
 
-const pronounExample = ref(props.exampleCategory.examples[0]);
-const example = computed(() => {
-    if (pronoun.value === undefined) {
-        return pronounExample.value.singular;
-    }
-    return pronounExample.value.example(pronoun.value, props.counter);
-});
+const example = shallowRef(props.exampleCategory.examples[0]);
 
 const pronoun = ref<Pronoun | undefined>();
 
 const exampleValues = computed(() => pronoun.value?.toExampleValues(props.counter));
 
-const suitablePronounExamples = computed((): PronounExample[] => {
-    return props.exampleCategory.examples.filter((pronounExample) => {
+const suitableExamples = computed((): Example[] => {
+    return props.exampleCategory.examples.filter((example) => {
         return props.pronounsChoice.some((pronoun) => {
-            const example = pronounExample.example(pronoun, props.counter);
             return example.areRequiredExampleValuesPresent(pronoun.toExampleValues(props.counter));
         });
     });
 });
 
 const hasDifferentExample = computed((): boolean => {
-    return props.pronounsChoice.length > 1 || suitablePronounExamples.value.length > 1;
+    return props.pronounsChoice.length > 1 || suitableExamples.value.length > 1;
 });
 
 const tooltipText = computed((): string => {
@@ -47,12 +41,12 @@ const tooltipText = computed((): string => {
 });
 
 const selectDifferentExample = (): void => {
-    const changeExample = suitablePronounExamples.value.length > 1;
+    const changeExample = suitableExamples.value.length > 1;
     if (changeExample) {
-        const differentPronounExamples = suitablePronounExamples.value.filter((otherExample) => {
-            return otherExample !== toRaw(pronounExample.value);
+        const differentExamples = suitableExamples.value.filter((otherExample) => {
+            return otherExample !== toRaw(example.value);
         });
-        pronounExample.value = randomItem(differentPronounExamples);
+        example.value = randomItem(differentExamples);
     }
     selectPronounForExample(!changeExample);
 };

@@ -1,0 +1,20 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Cred că {#morpheme name=pronoun_n /} este de treabă.}}
+    plural {{Cred că {#morpheme name=pronoun_n /} sunt de treabă.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=first_article capitalise=true /} întrebat{#morpheme name=second_article /} pe {#morpheme name=pronoun_n /} dacă îi pot împrumuta creionul său.}}
+    plural {{{#morpheme name=first_article capitalise=true /}am întrebat pe {#morpheme name=pronoun_n /} dacă le pot împrumuta creionul lor.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} mi-a spus că această casă este a {#morpheme name=pronoun_dg /}.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} mi-au spus că această casă este a {#morpheme name=pronoun_dg /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} {#morpheme name=strengthening /} și-a dorit să devină erou.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} {#morpheme name=strengthening /} și-au dorit să devină eroi.}}

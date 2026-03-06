@@ -1,0 +1,7 @@
+- 'Eu acho que {#morpheme name=pronoun /} é muito simpáti{#morpheme name=inflection_c /}.'
+- 'Liguei para {#morpheme name=possessive /} sobrinh{#morpheme name=inflection /} esta manhã e {#morpheme name=pronoun /} disse que estará ocupad{#morpheme name=inflection /} esta tarde.'
+- 'O Natal está chegando e não sei que presentes comprar para {#morpheme name=plural_pronoun /}.'
+- '{#morpheme name=definite_article capitalise=true /} don{#morpheme name=inflection /} desta loja é uma pessoa gentil.'
+- 'Eu {#morpheme name=plural_definite_article /} vi ontem à noite, mas {#morpheme name=plural_pronoun /} não me reconheceram.'
+- '{#morpheme name=pronoun capitalise=true /} é {#morpheme name=indefinite_article /} alun{#morpheme name=inflection /} muito espert{#morpheme name=inflection /}.'
+- '{#morpheme name=pronoun capitalise=true /} me disse que esta é a casa {#morpheme name=de_pronoun /}.'

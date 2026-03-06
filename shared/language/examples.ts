@@ -1,7 +1,9 @@
+import { MessageFormat } from 'messageformat';
+
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
-import type { NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
+import type { NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
@@ -15,88 +17,86 @@ interface ExamplePartMorpheme {
 interface ExamplePartNoun {
     type: 'noun';
     stems: Record<string, string>;
-    nounClass: string;
-    caseAbbreviation: string;
+    nounClass: NounClassKey;
+    caseAbbreviation: NounCaseKey;
     numerus?: Numerus;
 }
 
 export interface ExampleValues {
     morphemeValues: MorphemeValues;
+    kind?: | 'null';
     plural?: boolean;
+    pluralHonorific?: boolean;
     nounConvention?: NounConvention;
     nounDeclensions?: Record<string, NounDeclension>;
 }
 
-const placeholderRegex = /{([^}]+)}/g;
-const morphemeRegex = /^(?<capitalise>'?)(?<morpheme>[a-z0-9_]+)$/;
-const nounRegex = /^:noun (?<stems>\S+) (?<nounClass>\S+) (?<caseAbbreviation>\w+) (?<numerus>singular|plural)$/;
+export type ExampleSource = string | {
+    text: string;
+    categories?: string[];
+    isHonorific?: boolean;
+};
 
 export class Example {
-    parts: ExamplePart[];
+    messageFormat: MessageFormat;
+    categories: string[];
+    isHonorific: boolean;
 
-    constructor(parts: ExamplePart[]) {
-        this.parts = parts;
+    constructor(text: string, categories: string[] = [], isHonorific: boolean = false) {
+        this.messageFormat = new MessageFormat(undefined, text);
+        this.categories = categories;
+        this.isHonorific = isHonorific;
     }
 
-    static parse(example: string): Example {
-        const parts: ExamplePart[] = [];
-        let lastPosition = 0;
-
-        const processStaticText = (match: RegExpExecArray) => {
-            const textBefore = example.substring(lastPosition, match.index);
-            if (textBefore) {
-                parts.push(textBefore);
-            }
-            lastPosition = match.index + match[0].length;
-        };
-
-        for (const match of example.matchAll(placeholderRegex)) {
-            const morphemeMatch = match[1].match(morphemeRegex);
-            if (morphemeMatch && morphemeMatch.groups) {
-                processStaticText(match);
-                parts.push({
-                    type: 'morpheme',
-                    capitalise: !!morphemeMatch.groups.capitalise,
-                    morpheme: morphemeMatch.groups.morpheme,
-                });
-                continue;
-            }
-            const nounMatch = match[1].match(nounRegex);
-            if (nounMatch && nounMatch.groups) {
-                processStaticText(match);
-                parts.push({
-                    type: 'noun',
-                    stems: Object.fromEntries(nounMatch.groups.stems.split('|').map((stem) => {
-                        const chunks = stem.split(':');
-                        return chunks.length === 1 ? ['default', chunks[0]] : chunks;
-                    })),
-                    nounClass: nounMatch.groups.nounClass,
-                    caseAbbreviation: nounMatch.groups.caseAbbreviation,
-                    numerus: nounMatch.groups.numerus as Numerus | undefined,
-                });
-            }
+    static parse(exampleSource: ExampleSource) {
+        if (typeof exampleSource === 'string') {
+            return new Example(exampleSource);
         }
-
-        const textAfter = example.substring(lastPosition);
-        if (textAfter.length) {
-            parts.push(textAfter);
-        }
-
-        return new Example(parts);
+        return new Example(exampleSource.text, exampleSource.categories, exampleSource.isHonorific);
     }
 
-    hasMorpheme(morpheme: string): boolean {
-        return this.parts.filter((part) => typeof part !== 'string' && part.type === 'morpheme')
+    parts(exampleValues: ExampleValues) {
+        const parts = this.messageFormat.formatToParts({
+            pronoun: {
+                kind: exampleValues.kind ?? '',
+                numerus: exampleValues.plural ? 'plural' : 'singular',
+                numerusHonorific: exampleValues.pluralHonorific ? 'plural' : 'singular',
+            },
+        });
+        return parts.map((part): ExamplePart | undefined => {
+            if (part.type === 'text' || part.type === 'string' || part.type === 'bidiIsolation') {
+                return part.value;
+            }
+            if (part.type === 'markup' && part.kind === 'standalone') {
+                if (part.name === 'morpheme') {
+                    return {
+                        type: 'morpheme',
+                        morpheme: part.options!.name as string,
+                        capitalise: part.options!.capitalise as boolean | undefined,
+                    };
+                } else if (part.name === 'noun') {
+                    return {
+                        type: 'noun',
+                        stems: part.options!.stems as Record<string, string>,
+                        nounClass: part.options!.class as NounClassKey,
+                        caseAbbreviation: part.options!.case as NounCaseKey,
+                        numerus: part.options!.numerus as Numerus | undefined,
+                    };
+                }
+            }
+        }).filter((part) => part !== undefined);
+    }
+
+    hasMorpheme(exampleValues: ExampleValues, morpheme: string): boolean {
+        return this.parts(exampleValues).filter((part) => typeof part !== 'string' && part.type === 'morpheme')
             .some((part) => part.morpheme === morpheme);
     }
 
     areRequiredExampleValuesPresent(exampleValues: ExampleValues): boolean {
-        return this.parts.every((part, index) => this.getSpelling(index, exampleValues) !== undefined);
+        return this.parts(exampleValues).every((part) => this.getSpelling(part, exampleValues) !== undefined);
     }
 
-    getSpelling(index: number, exampleValues: ExampleValues): string | undefined {
-        const part = this.parts[index];
-
+    getSpelling(part: ExamplePart, exampleValues: ExampleValues): string | undefined {
         if (typeof part === 'string') {
             return part;
         }
@@ -126,7 +126,7 @@ export class Example {
     }
 
     toSpellingString(exampleValues: ExampleValues): string {
-        return this.parts.map((part, index) => this.getSpelling(index, exampleValues)).join('');
+        return this.parts(exampleValues).map((part) => this.getSpelling(part, exampleValues)).join('');
     }
 
     toPronunciationString(
@@ -151,7 +151,7 @@ export class Example {
             return spelling;
         };
 
-        const pronunciationParts = this.parts.map((part, index) => {
+        const pronunciationParts = this.parts(exampleValues).map((part) => {
             if (typeof part === 'string') {
                 return escapePronunciationString(part);
             }
@@ -159,7 +159,7 @@ export class Example {
                 case 'morpheme':
                     return buildPronunciation(part.morpheme);
                 case 'noun':
-                    return this.getSpelling(index, exampleValues);
+                    return this.getSpelling(part, exampleValues);
             }
         });
 

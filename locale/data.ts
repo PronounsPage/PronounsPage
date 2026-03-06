@@ -22,15 +22,6 @@ export interface PronounGroupData {
     hidden?: boolean;
 }
 
-export interface PronounExamplesData {
-    singular: string;
-    plural?: string;
-    null?: string;
-    null_plural?: string;
-    isHonorific?: boolean;
-    categories?: string;
-}
-
 export type NounTemplatesData = {
     [G in typeof gendersWithNumerus[number]]?: string;
 };

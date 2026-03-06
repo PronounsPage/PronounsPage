@@ -1,0 +1,3 @@
+- '{#morpheme name=3rd_person /}是一個非常好的學生。'
+- '我可以借{#morpheme name=2nd_person /}的鉛筆嗎？'
+- '{#morpheme name=3rd_person /}告訴我那所房子是{#morpheme name=3rd_person /}的。'

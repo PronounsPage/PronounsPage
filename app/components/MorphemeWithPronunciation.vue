@@ -34,7 +34,7 @@ const pronunciation = computed(() => {
 const visibleExamples = computed(() => {
     return props.examples?.filter((example) => {
         return example.areRequiredExampleValuesPresent(props.exampleValues) &&
-            [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(morpheme));
+            [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(props.exampleValues, morpheme));
     });
 });
 </script>

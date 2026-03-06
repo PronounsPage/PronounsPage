@@ -11,49 +11,25 @@ import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
-export class PronounExample {
-    singular: Example;
-    plural: Example;
-    singularNull: Example;
-    pluralNull: Example;
-    isHonorific: boolean;
-    categories: string[];
-
-    constructor(singular: Example, plural: Example, singularNull: Example, pluralNull: Example, isHonorific = false, categories: string[] = []) {
-        this.singular = singular;
-        this.plural = plural;
-        this.singularNull = singularNull;
-        this.pluralNull = pluralNull;
-        this.isHonorific = isHonorific;
-        this.categories = categories;
-    }
-
-    example(pronoun: Pronoun, counter = 0): Example {
-        const plural = this.isHonorific ? pronoun.isPluralHonorific(counter) : pronoun.isPlural(counter);
-        return pronoun.nullPronoun
-            ? this[plural ? 'pluralNull' : 'singularNull']
-            : this[plural ? 'plural' : 'singular'];
-    }
-}
-
 export class ExampleCategory {
     name: string | undefined;
-    examples: PronounExample[];
+    examples: Example[];
     comprehensive: boolean;
 
-    constructor(name: string | undefined, examples: PronounExample[], comprehensive: boolean = false) {
+    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
         this.name = name;
         this.examples = examples;
         this.comprehensive = comprehensive;
     }
 
-    static from(examples: PronounExample[], config: Config): ExampleCategory[] {
+    static from(examples: Example[], config: Config): ExampleCategory[] {
         if (!config.pronouns.exampleCategories) {
             return examples.map((example) => new ExampleCategory(undefined, [example]));
         }
         return config.pronouns.exampleCategories.map((exampleCategory) => {
+            const exampleValues = { morphemeValues: new MorphemeValues({}) };
             const matchingExamples = examples.filter((example) => {
-                return exampleCategory.morphemes?.some((morpheme) => example.singular.hasMorpheme(morpheme)) ||
+                return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
                     example.categories?.includes(exampleCategory.name);
             });
             return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
@@ -519,7 +495,12 @@ export class Pronoun {
     }
 
     toExampleValues(counter = 0): ExampleValues {
-        return { morphemeValues: this.toMorphemeValues(counter), plural: this.isPlural(counter) };
+        return {
+            morphemeValues: this.toMorphemeValues(counter),
+            kind: this.nullPronoun ? 'null' : undefined,
+            plural: this.isPlural(counter),
+            pluralHonorific: this.isPluralHonorific(counter),
+        };
     }
 
     isInterchangable(morpheme: string): boolean {

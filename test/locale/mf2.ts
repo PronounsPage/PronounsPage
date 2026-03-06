@@ -13,6 +13,11 @@ import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import type { NounsData } from '~~/shared/nouns';
 
+interface MarkupOptions {
+    required?: string[];
+    optional?: string[];
+}
+
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
 export const testValidMessageFormat2 = async <T extends { key: string } & Partial<Record<V, string | string[]>>, V extends keyof T & string>(
@@ -62,35 +67,48 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
     });
 
     test('contain known markup', () => {
-        const standaloneMarkups: Record<string, string[]> = {
-            break: [],
-            icon: ['name'],
-            morpheme: ['name'],
+        const standaloneMarkups: Record<string, MarkupOptions> = {
+            break: {},
+            icon: { required: ['name'] },
+            morpheme: { required: ['name'], optional: ['capitalise'] },
         };
 
-        const nestingMarkups: Record<string, string[]> = {
-            link: ['to'],
-            item: [],
-            italics: [],
-            bold: [],
-            code: [],
-            underline: [],
-            kbd: [],
+        const nestingMarkups: Record<string, MarkupOptions> = {
+            link: { required: ['to'] },
+            item: {},
+            italics: {},
+            bold: {},
+            code: {},
+            underline: {},
+            kbd: {},
         };
 
         for (const { key, value } of iterate()) {
             const message = parseMessage(value);
             visit(message, {
                 markup(markup) {
+                    const actualOptions = Object.keys(markup.options ?? {});
+                    let markups;
+                    let kind;
                     if (markup.kind === 'standalone') {
-                        expect(Object.keys(standaloneMarkups), `unknown standalone markup in ${key}`).toContain(markup.name);
-                        expect(standaloneMarkups[markup.name], `invalid options of standalone markup ${markup.name} in ${key}`)
-                            .toEqual(Object.keys(markup.options ?? {}));
+                        markups = standaloneMarkups;
+                        kind = 'standalone';
                     } else if (markup.kind === 'open') {
-                        expect(Object.keys(nestingMarkups), `unknown nested markup in ${key}`).toContain(markup.name);
-                        expect(nestingMarkups[markup.name], `invalid options of nested markup ${markup.name} in ${key}`)
-                            .toEqual(Object.keys(markup.options ?? {}));
+                        markups = nestingMarkups;
+                        kind = 'nested';
+                    } else {
+                        return;
                     }
+
+                    expect(Object.keys(markups), `unknown ${kind} markup in ${key}`).toContain(markup.name);
+                    const expectedOptions = {
+                        required: markups[markup.name].required ?? [],
+                        optional: markups[markup.name].optional ?? [],
+                    };
+                    expect(actualOptions, `missing required options of ${kind} markup ${markup.name} in ${key}`)
+                        .toEqual(expect.arrayContaining(expectedOptions.required));
+                    expect([...expectedOptions.required, ...expectedOptions.optional], `invalid options of ${kind} markup ${markup.name} in ${key}`)
+                        .toEqual(expect.arrayContaining(actualOptions));
                 },
             });
         }

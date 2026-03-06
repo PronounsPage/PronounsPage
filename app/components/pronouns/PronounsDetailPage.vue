@@ -189,7 +189,7 @@ const counterFast = () => {
 
     <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-    <PronounsGrammarTables :pronoun :counter :comprehensive :pronoun-examples />
+    <PronounsGrammarTables :pronoun :counter :comprehensive :examples="pronounExamples" />
 
     <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 

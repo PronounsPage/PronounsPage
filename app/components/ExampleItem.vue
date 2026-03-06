@@ -13,27 +13,27 @@ const startsWithArabicLetter = /^[\u0621-\u064A]/;
 const endsWithArabicLetter = /[\u0621-\u064A]$/;
 const zeroWidthJoiner = '\u200d';
 
-const getContent = (index: number): string | undefined => {
-    return props.example.getSpelling(index, props.exampleValues);
-};
+const parts = computed(() => props.example.parts(props.exampleValues));
+const partSpellings = computed(() => parts.value.map((part) => props.example.getSpelling(part, props.exampleValues)));
+
 const getPrepend = (index: number): string => {
-    if (getContent(index)?.match(startsWithArabicLetter) &&
-        index > 0 && getContent(index - 1)?.match(endsWithArabicLetter)) {
+    if (partSpellings.value[index]?.match(startsWithArabicLetter) &&
+        index > 0 && partSpellings.value[index - 1]?.match(endsWithArabicLetter)) {
         return zeroWidthJoiner;
     }
     return '';
 };
 const getAppend = (index: number): string => {
-    if (getContent(index)?.match(endsWithArabicLetter) &&
-        index < props.example.parts.length - 1 && getContent(index + 1)?.match(startsWithArabicLetter)) {
+    if (partSpellings.value[index]?.match(endsWithArabicLetter) &&
+        index < partSpellings.value.length - 1 && partSpellings.value[index + 1]?.match(startsWithArabicLetter)) {
         return zeroWidthJoiner;
     }
     return '';
 };
 
 const processedExampleParts = computed(() => {
-    return props.example.parts.map((part, index) => {
-        const spelling = getPrepend(index) + getContent(index) + getAppend(index);
+    return parts.value.map((part, index) => {
+        const spelling = getPrepend(index) + partSpellings.value[index] + getAppend(index);
         if (typeof part === 'string') {
             return spelling;
         }

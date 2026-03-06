@@ -7,7 +7,6 @@ import type { Router } from 'vue-router';
 
 import { buildPronoun } from '#shared/buildPronoun.ts';
 import type { Pronoun } from '#shared/classes.ts';
-import { Example } from '#shared/language/examples.ts';
 import type { NounConvention } from '#shared/nouns.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
@@ -27,7 +26,6 @@ interface CustomMatchers<R> {
         nounConventions: Record<string, NounConvention>,
         key: string
     ): R;
-    toHaveValidMorphemes(morphemes: string[]): R;
 }
 
 declare module 'vitest' {
@@ -168,24 +166,6 @@ expect.extend({
                 message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
                     'to be a known internal link',
                 pass: false,
-            };
-        }
-    },
-    toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
-        const containedMorphemes = Example.parse(actual).parts
-            .filter((part) => typeof part !== 'string' && part.type === 'morpheme')
-            .map((part) => part.morpheme);
-        const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
-        if (unknownMorphemes.length > 0) {
-            return {
-                message: () => `expected example '${actual}' to have valid morphemes,` +
-                    ` but these are unknown:\n${unknownMorphemes.join(', ')}`,
-                pass: false,
-            };
-        } else {
-            return {
-                message: () => 'expected example to have invalid morphemes',
-                pass: true,
             };
         }
     },
