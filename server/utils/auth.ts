@@ -8,7 +8,7 @@ import jwt from '~~/server/jwt.ts';
 
 export type IsGrantedFn = (area?: PermissionAreas | PermissionAreas[], locale?: LocaleCode | '*') => boolean;
 
-export default async (event: H3Event) => {
+export const useAuthentication = async (event: H3Event) => {
     let rawUser = undefined;
 
     const authorizationHeader = getHeader(event, 'authorization');
@@ -32,4 +32,13 @@ export default async (event: H3Event) => {
             : isGrantedForUser(user, locale, area);
     };
     return { rawUser, user, isGranted };
+};
+
+export const checkPermission = (isGranted: IsGrantedFn, area?: PermissionAreas | PermissionAreas[], locale?: LocaleCode | '*') => {
+    if (!isGranted(area, locale)) {
+        throw createError({
+            status: 401,
+            statusMessage: 'Unauthorised',
+        });
+    }
 };
