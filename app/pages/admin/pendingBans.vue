@@ -16,7 +16,7 @@ useSimpleHead({
     title: `${translator.translate('admin.header')} • Pending bans`,
 }, translator);
 
-const { data: banProposals } = await useFetch('/api/admin/ban');
+const { data: banProposals } = await useFetch('/api/admin/ban/proposals');
 
 const allLocales = Object.fromEntries(localeDescriptions.map((localeDescription) => {
     return [localeDescription.code, localeDescription];

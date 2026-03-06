@@ -190,7 +190,8 @@ const selectMainPronouns = (profile: Partial<Profile>) => {
     return best.slice(0, 3);
 };
 const impersonate = async () => {
-    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
+    // For some reason, nitro is having issues pulling the return type here
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`) as { token: string };
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
     await router.push(`/${config.user.route}`);

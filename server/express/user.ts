@@ -975,32 +975,6 @@ router.get(
     }),
 );
 
-const canImpersonate = (req: Request) => {
-    return req.isGranted(PermissionAreas.Superuser) || req.isGranted(PermissionAreas.Impersonate) ||
-        (
-            (req.isGranted(PermissionAreas.Users) || req.isGranted(PermissionAreas.Community)) &&
-            ['example@pronouns.page'].includes(req.params.email)
-        )
-    ;
-};
-
-router.get('/admin/impersonate/:email', handleErrorAsync(async (req, res) => {
-    if (!canImpersonate(req)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    let email = req.params.email;
-    if (!email.includes('@')) {
-        email = (await req.db.get<Pick<UserRow, 'email'>>(SQL`
-            SELECT email FROM users WHERE usernameNorm = ${normalise(email)}
-        `))!.email;
-    }
-
-    await auditLog(req.auditDb, req, 'auth/impersonated', { email });
-
-    return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), { email }) });
-}));
-
 const saveAuthenticatorSocialLookup = async (
     db: Database,
     authenticator: Pick<Authenticator, 'userId' | 'type' | 'payload'>,
