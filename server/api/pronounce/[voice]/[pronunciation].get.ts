@@ -11,7 +11,7 @@ import {
 } from '#shared/helpers.ts';
 import { voices } from '#shared/pronunciation/voices.ts';
 import type { VoiceKey, AwsPollyVoice, NarakeetVoice, Voice } from '#shared/pronunciation/voices.ts';
-import { s3, awsConfig, s3BucketParams } from '~~/server/cloudServices.ts';
+import { s3, awsConfig, s3BucketParams } from '#server/cloudServices.ts';
 
 type ProviderKey = 'aws_polly' | 'narakeet';
 interface Provider {

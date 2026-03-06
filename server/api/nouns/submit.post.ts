@@ -3,11 +3,11 @@ import { ulid } from 'ulid';
 
 import { PermissionAreas } from '#shared/helpers.ts';
 import type { NounClassInstance, NounFormValue, NounWordRaw, NounWordsRaw } from '#shared/nouns.ts';
-import { auditLog } from '~~/server/audit.ts';
-import type { Payload } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveNounEntry } from '~~/server/nouns.ts';
-import { isAllowedToPost } from '~~/server/user.ts';
+import { auditLog } from '#server/audit.ts';
+import type { Payload } from '#server/audit.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveNounEntry } from '#server/nouns.ts';
+import { isAllowedToPost } from '#server/user.ts';
 
 const minimizeWords = (words: NounFormValue['words']): NounWordsRaw => {
     return Object.fromEntries(Object.entries(words)

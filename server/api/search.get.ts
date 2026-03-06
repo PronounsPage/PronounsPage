@@ -12,7 +12,7 @@ import { normaliseQuery, validateQuery } from '#shared/search.ts';
 import type { SearchDocument } from '#shared/search.ts';
 import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
-import { renderPost, getPosts } from '~~/server/blog.ts';
+import { renderPost, getPosts } from '#server/blog.ts';
 import {
     getLocale,
     loadCalendar,
@@ -20,13 +20,13 @@ import {
     loadNounsData,
     loadPronounLibrary,
     loadTranslator,
-} from '~~/server/data.ts';
-import type { Database } from '~~/server/db.ts';
-import { getInclusiveEntries } from '~~/server/inclusive.ts';
-import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
-import { getSourcesEntries } from '~~/server/sources.ts';
-import { getUrlForLocale } from '~~/server/src/domain.ts';
-import { getTermsEntries } from '~~/server/terms.ts';
+} from '#server/data.ts';
+import type { Database } from '#server/db.ts';
+import { getInclusiveEntries } from '#server/inclusive.ts';
+import { buildNoun, getNounEntries } from '#server/nouns.ts';
+import { getSourcesEntries } from '#server/sources.ts';
+import { getUrlForLocale } from '#server/src/domain.ts';
+import { getTermsEntries } from '#server/terms.ts';
 
 interface SearchKind {
     kind: SearchDocument['kind'];

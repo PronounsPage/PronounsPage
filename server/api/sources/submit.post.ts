@@ -2,10 +2,10 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { clearKey, PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveSourceEntry } from '~~/server/sources.ts';
-import { isAllowedToPost } from '~~/server/user.ts';
+import { auditLog } from '#server/audit.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveSourceEntry } from '#server/sources.ts';
+import { isAllowedToPost } from '#server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

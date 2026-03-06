@@ -2,7 +2,7 @@ import SQL from 'sql-template-strings';
 
 import { PermissionAreas } from '#shared/helpers.ts';
 import { TRANSLATION_STATUS } from '~~/locale/translations.ts';
-import { getLocale } from '~~/server/data.ts';
+import { getLocale } from '#server/data.ts';
 
 interface TranslationProposal {
     id: string;

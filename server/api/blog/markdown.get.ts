@@ -1,5 +1,5 @@
-import { loadParseEnrichMarkdown } from '~~/server/data.ts';
-import { rootDir } from '~~/server/paths.ts';
+import { loadParseEnrichMarkdown } from '#server/data.ts';
+import { rootDir } from '#server/paths.ts';
 
 export default defineEventHandler(async (event) => {
     const { path } = getQuery(event);

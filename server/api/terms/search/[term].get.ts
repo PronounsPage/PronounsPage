@@ -1,9 +1,9 @@
 import SQL from 'sql-template-strings';
 
 import { sortClearedEntryKeys, PermissionAreas } from '#shared/helpers.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { linkOtherVersions } from '~~/server/terms.ts';
-import type { TermRowWithAuthor } from '~~/server/terms.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { linkOtherVersions } from '#server/terms.ts';
+import type { TermRowWithAuthor } from '#server/terms.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

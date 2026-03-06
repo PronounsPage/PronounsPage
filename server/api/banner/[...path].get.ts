@@ -13,8 +13,8 @@ import type { PronounLibrary, PronounUsage } from '#shared/classes.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
-import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~~/server/data.ts';
-import type { Database } from '~~/server/db.ts';
+import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '#server/data.ts';
+import type { Database } from '#server/db.ts';
 
 const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, y: number, size: number): void => {
     context.save();
