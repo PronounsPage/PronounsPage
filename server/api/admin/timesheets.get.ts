@@ -1,10 +1,12 @@
 import { SQL } from 'sql-template-strings';
 
 import { PermissionAreas } from '#shared/helpers.ts';
+import type { TimesheetDataOptionalDetails } from '#shared/timesheets.ts';
+import type { User } from '#shared/user.ts';
 
 interface TimesheetRow {
-    username: string;
-    timesheets: string | Record<string, string>;
+    username: User['username'];
+    timesheets: string;
 }
 
 export default defineEventHandler(async (event) => {
@@ -18,19 +20,19 @@ export default defineEventHandler(async (event) => {
 
     const db = useDatabase(event);
 
-    const timesheetsByUsername: Record<string, string> = {};
+    const timesheetsByUsername: Record<User['username'], TimesheetDataOptionalDetails> = {};
     for (
-        const data of await db.all<TimesheetRow>(SQL`
+        const { username, timesheets } of await db.all<TimesheetRow>(SQL`
             SELECT username, timesheets
             FROM users
             WHERE timesheets IS NOT NULL
         `)
     ) {
-        data.timesheets = JSON.parse(data.timesheets as string);
+        const parsedTimesheets = JSON.parse(timesheets) as TimesheetDataOptionalDetails;
         if (!isGranted(PermissionAreas.Org)) {
-            delete (data.timesheets as Record<string, string>).details;
+            delete parsedTimesheets.details;
         }
-        timesheetsByUsername[data.username] = data.timesheets as string;
+        timesheetsByUsername[username] = parsedTimesheets;
     }
 
     return timesheetsByUsername;
