@@ -1,7 +1,7 @@
 import { SQL } from 'sql-template-strings';
 
 import { PermissionAreas } from '#shared/helpers.ts';
-import type { Timesheet, TimesheetData } from '#shared/timesheets.ts';
+import type { TimesheetData } from '#shared/timesheets.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user } = await useAuthentication(event);
