@@ -6,30 +6,16 @@ import { deepSet, PermissionAreas } from '#shared/helpers.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
-interface TranslationProposal {
-    id: string;
-    tKey: string;
-    tValue: string | string[];
-    author: string;
-    status?: 0 | 1;
-}
-
-interface Contributor {
-    username: string;
-    isMember: boolean;
-    count: number;
-}
-
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();
 useSimpleHead({
     title: `${translator.translate('admin.header')} • Translation proposals`,
 }, translator);
 
-const { data: translationProposals } = useFetch<TranslationProposal[]>('/api/translations/proposals', {
+const { data: translationProposals } = useFetch('/api/translations/proposals', {
     default: () => [],
 });
-const { data: contributors } = useFetch<Contributor[]>('/api/translations/contributors', {
+const { data: contributors } = useFetch('/api/translations/contributors', {
     default: () => [],
 });
 await Promise.all([translationProposals, contributors]);

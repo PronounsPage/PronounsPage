@@ -4,6 +4,14 @@ import { PermissionAreas } from '#shared/helpers.ts';
 import { TRANSLATION_STATUS } from '~~/locale/translations.ts';
 import { getLocale } from '~~/server/data.ts';
 
+interface TranslationProposal {
+    id: string;
+    tKey: string;
+    tValue: string | string[];
+    author: string;
+    status?: 0 | 1;
+}
+
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, [PermissionAreas.Translations, PermissionAreas.Code]);
@@ -19,7 +27,7 @@ export default defineEventHandler(async (event) => {
                 status = ${TRANSLATION_STATUS.AWAITING} OR
                 status = ${TRANSLATION_STATUS.APPROVED}
             )
-        `)).map((tp) => {
+        `)).map((tp): TranslationProposal => {
         return {
             ...tp,
             tValue: JSON.parse(tp.tValue),
