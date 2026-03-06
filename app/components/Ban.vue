@@ -95,18 +95,18 @@ onMounted(async () => {
     if (isSafari()) {
         await sleep(500);
     }
-    banProposals.value = await $fetch(`/api/admin/ban-proposals/${encodeURIComponent(props.user.username)}`);
+    banProposals.value = await $fetch(`/api/admin/ban/proposals/${encodeURIComponent(props.user.username)}`);
     if (isSafari()) {
         await sleep(500);
     }
-    banSnapshot.value = await $fetch(`/api/admin/ban-snapshot/${props.user.id}`);
+    banSnapshot.value = await $fetch(`/api/admin/ban/snapshot/${props.user.id}`);
     if (banProposals.value.length > 0) {
         showBanForm.value = true;
     }
     if (isSafari()) {
         await sleep(500);
     }
-    messages.value = await $fetch(`/api/admin/mod-messages/${encodeURIComponent(props.user.username)}`);
+    messages.value = await $fetch(`/api/admin/message/${encodeURIComponent(props.user.username)}/list`);
     if (messages.value.length > 0) {
         showMessages.value = true;
     }
@@ -132,7 +132,7 @@ const ban = async () => {
     await dialogue.confirm(translator.translate('ban.confirm', { username: props.user.username }), 'danger');
     saving.value = true;
     try {
-        await dialogue.postWithAlertOnError(`/api/admin/propose-ban/${encodeURIComponent(props.user.username)}`, {
+        await dialogue.postWithAlertOnError(`/api/admin/proposals/create/${encodeURIComponent(props.user.username)}`, {
             reason: localBannedReason.value,
             terms: localBannedTerms.value,
         });
@@ -146,7 +146,7 @@ const applyBan = async (proposalId: BanProposal['id'] | 0) => {
     await dialogue.confirm(translator.translate(proposalId ? 'ban.confirm' : 'ban.confirmUnban', { username: props.user.username }), 'danger');
     saving.value = true;
     try {
-        await dialogue.postWithAlertOnError(`/api/admin/apply-ban/${encodeURIComponent(props.user.username)}/${proposalId}`);
+        await dialogue.postWithAlertOnError(`/api/admin/ban/apply/${encodeURIComponent(props.user.username)}/${proposalId}`);
         window.location.reload();
     } finally {
         saving.value = false;
@@ -169,7 +169,7 @@ const report = async () => {
 };
 const block = async () => {
     await dialogue.confirm(translator.translate('profile.blocks.confirm', { username: props.user.username }), 'danger');
-    await dialogue.postWithAlertOnError(`/api/user/block/${props.user.id}`);
+    await dialogue.postWithAlertOnError(`/api/user/block/create/${props.user.id}`);
     window.location.reload();
 };
 const copyProposal = (proposal: BanProposal) => {
@@ -183,7 +183,7 @@ const sendMessage = async () => {
     await dialogue.confirm(`<strong>Please proof-read and confirm sending:</strong><br/><br/><div class="text-start">${nl2br(message.value)}</div>`, 'danger');
     saving.value = true;
     try {
-        messages.value = await dialogue.postWithAlertOnError(`/api/admin/mod-message/${encodeURIComponent(props.user.username)}`, {
+        messages.value = await dialogue.postWithAlertOnError(`/api/admin/message/${encodeURIComponent(props.user.username)}/send`, {
             message: message.value,
         });
         message.value = '';

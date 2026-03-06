@@ -8,7 +8,6 @@ import { defineExpressHandler, getH3Event } from 'h3-express';
 import './dotenv.ts';
 
 import { MainDatabase, AuditDatabase } from './db.ts';
-import adminRoute from './express/admin.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
 import discord from './express/discord.ts';
@@ -80,7 +79,6 @@ router.use(grant.express()(config));
 
 router.use(userRoute);
 router.use(profileRoute);
-router.use(adminRoute);
 router.use(mfaRoute);
 router.use(censusRoute);
 router.use(imagesRoute);
