@@ -1,11 +1,10 @@
 import SQL from 'sql-template-strings';
 
+import { auditLog } from '#server/audit.ts';
+import { getLocale, loadTranslator } from '#server/data.ts';
+import { deduplicateEmailPreset } from '#server/express/user.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
 import { TRANSLATION_STATUS } from '~~/locale/translations.ts';
-import { findAdmins } from '~~/server/admin.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadTranslator } from '~~/server/data.ts';
-import { deduplicateEmailPreset } from '~~/server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user } = await useAuthentication(event);

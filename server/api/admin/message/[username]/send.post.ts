@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { fetchModMessages } from '#server/admin.ts';
 import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
 import mailer from '#server/mailer.ts';

@@ -1,6 +1,5 @@
 import { SQL } from 'sql-template-strings';
 
-import { fetchBanProposals } from '#server/admin.ts';
 import { auditLog } from '#server/audit.ts';
 import { archiveBan, liftBan } from '#server/ban.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';

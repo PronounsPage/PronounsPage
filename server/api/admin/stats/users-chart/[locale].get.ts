@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
-import type { StatRow } from '#server/admin.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
