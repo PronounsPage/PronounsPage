@@ -10,7 +10,7 @@ import type { Config } from '~~/locale/config.ts';
 import type { Database } from '~~/server/db.ts';
 import type { UserRow } from '~~/server/express/user.ts';
 import type { SourceRow } from '~~/server/sources.ts';
-import type { IsGrantedFn } from '~~/server/utils/useAuthentication.ts';
+import type { IsGrantedFn } from '~~/server/utils/auth.ts';
 
 export interface NounRow {
     id: string;
