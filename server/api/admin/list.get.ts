@@ -1,14 +1,14 @@
 import SQL from 'sql-template-strings';
 
-import { now } from '#shared/helpers.ts';
-import type { Admin } from '#shared/user.ts';
-import locales from '~~/locale/locales.ts';
-import type { LocaleCode } from '~~/locale/locales.ts';
 import avatar from '#server/avatar.ts';
 import { getLocale } from '#server/data.ts';
 import type { Database } from '#server/db.ts';
 import type { ProfileRow } from '#server/express/profile.ts';
 import type { AuthenticatorRow, UserRow } from '#server/express/user.ts';
+import { now } from '#shared/helpers.ts';
+import type { Admin } from '#shared/user.ts';
+import locales from '~~/locale/locales.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 type AdminInfoRow = Pick<UserRow, 'username' | 'id' | 'email' | 'avatarSource'>
     & Pick<ProfileRow, 'teamName' | 'locale' | 'credentials' | 'credentialsLevel' | 'credentialsName'>

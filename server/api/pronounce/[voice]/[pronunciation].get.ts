@@ -4,6 +4,7 @@ import type { S3 } from '@aws-sdk/client-s3';
 import type { NodeJsClient } from '@smithy/types';
 import { Base64 } from 'js-base64';
 
+import { s3, awsConfig, s3BucketParams } from '#server/cloudServices.ts';
 import {
     convertPronunciationStringToSsml,
     convertPronunciationStringToNarakeetFormat,
@@ -11,7 +12,6 @@ import {
 } from '#shared/helpers.ts';
 import { voices } from '#shared/pronunciation/voices.ts';
 import type { VoiceKey, AwsPollyVoice, NarakeetVoice, Voice } from '#shared/pronunciation/voices.ts';
-import { s3, awsConfig, s3BucketParams } from '#server/cloudServices.ts';
 
 type ProviderKey = 'aws_polly' | 'narakeet';
 interface Provider {

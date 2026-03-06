@@ -3,15 +3,6 @@ import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
-import { Day } from '#shared/calendar/helpers.ts';
-import forbidden from '#shared/forbidden.ts';
-import { clearMF2, clearMD, buildImageUrl } from '#shared/helpers.ts';
-import { resolveFirstDeclension } from '#shared/nouns.ts';
-import type { Numerus } from '#shared/nouns.ts';
-import { normaliseQuery, validateQuery } from '#shared/search.ts';
-import type { SearchDocument } from '#shared/search.ts';
-import type { Config } from '~~/locale/config.ts';
-import localeDescriptions from '~~/locale/locales.ts';
 import { renderPost, getPosts } from '#server/blog.ts';
 import {
     getLocale,
@@ -27,6 +18,15 @@ import { buildNoun, getNounEntries } from '#server/nouns.ts';
 import { getSourcesEntries } from '#server/sources.ts';
 import { getUrlForLocale } from '#server/src/domain.ts';
 import { getTermsEntries } from '#server/terms.ts';
+import { Day } from '#shared/calendar/helpers.ts';
+import forbidden from '#shared/forbidden.ts';
+import { clearMF2, clearMD, buildImageUrl } from '#shared/helpers.ts';
+import { resolveFirstDeclension } from '#shared/nouns.ts';
+import type { Numerus } from '#shared/nouns.ts';
+import { normaliseQuery, validateQuery } from '#shared/search.ts';
+import type { SearchDocument } from '#shared/search.ts';
+import type { Config } from '~~/locale/config.ts';
+import localeDescriptions from '~~/locale/locales.ts';
 
 interface SearchKind {
     kind: SearchDocument['kind'];
