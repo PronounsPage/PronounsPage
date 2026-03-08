@@ -3,8 +3,7 @@ import { decodeTime } from 'ulid';
 
 import type { UserRow } from '#server/express/user.ts';
 import type { BanProposal, ModMessage } from '#shared/admin.ts';
-import { isGrantedForUser } from '#shared/helpers.ts';
-import type { PermissionAreas } from '#shared/helpers.ts';
+import { isGrantedForUser, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { LocaleStatsData, OverallStatsData } from '~~/server/buildStats.ts';
@@ -77,3 +76,5 @@ export const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) 
         WHERE m.userId = ${user.id}
     `);
 };
+
+export { PermissionAreas };

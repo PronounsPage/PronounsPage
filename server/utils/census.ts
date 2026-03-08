@@ -1,0 +1,42 @@
+import type { H3Event } from 'h3';
+import sha1 from 'sha1';
+import SQL from 'sql-template-strings';
+
+import { getLocale, loadConfig } from '#server/data.ts';
+
+export const buildFingerprint = (event: H3Event): string => {
+    const headers = getRequestHeaders(event);
+    const ipHeader = headers['x-forwarded-for'] || headers.remoteAddress || headers.ips || headers.ip || '';
+    return sha1(`
+        ${ipHeader}
+        ${headers['user-agent']}
+        ${headers['accept-language']}
+    `);
+};
+
+export const hasFinished = async (event: H3Event): Promise<boolean> => {
+    const config = await loadConfig(getLocale(event));
+
+    const { user } = await useAuthentication(event);
+    const db = useDatabase(event);
+
+    if (user) {
+        const byUser = await db.get(SQL`
+            SELECT * FROM census_deduplication
+            WHERE locale = ${config.locale}
+            AND edition = ${config.census.latestEdition}
+            AND userId = ${user.id}
+        `);
+        return !!byUser;
+    }
+
+    const byFingerprint = await db.get(SQL`
+        SELECT * FROM census_deduplication
+        WHERE locale = ${config.locale}
+        AND edition = ${config.census.latestEdition}
+        AND fingerprint = ${buildFingerprint(event)}
+        AND userId IS NULL
+    `);
+
+    return !!byFingerprint;
+};
