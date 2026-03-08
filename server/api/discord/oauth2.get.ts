@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
     });
 
     if (!code || typeof code !== 'string') {
-        return createError({
+        throw createError({
             status: 400,
             statusText: 'Bad Request',
             data: 'Missing or invalid state',

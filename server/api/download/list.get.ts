@@ -8,7 +8,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const db = useDatabase(event);
 
     if (!isGranted([PermissionAreas.Users, PermissionAreas.Community])) {
-        return createError({
+        throw createError({
             statusCode: 401,
             message: 'Unauthorised',
         });

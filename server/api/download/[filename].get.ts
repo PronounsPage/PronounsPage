@@ -17,7 +17,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const filepath = `${rootDir}/locale/${locale}/files/${filename}`;
 
     if (!fs.existsSync(filepath)) {
-        return createError({
+        throw createError({
             statusCode: 404,
             message: 'Not Found',
         });
