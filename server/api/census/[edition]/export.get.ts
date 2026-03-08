@@ -4,7 +4,9 @@ import SQL from 'sql-template-strings';
 
 import { getLocale, loadConfig } from '#server/data.ts';
 import { intersection, difference } from '#shared/sets.ts';
-import type { Aggregate } from '~~/locale/config.ts';
+import type { Aggregate, Config } from '~~/locale/config.ts';
+
+type Answer = Record<string, number | string>;
 
 const calculateAggregate = (config: Aggregate, answer: Set<number | string>): boolean => {
     const expected = new Set(config.values);
@@ -24,7 +26,7 @@ const calculateAggregate = (config: Aggregate, answer: Set<number | string>): bo
 export default defineEventHandler(async (event: H3Event) => {
     const { isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const edition = getRouterParam(event, 'edition') as keyof Awaited<ReturnType<typeof loadConfig>>['census']['editions'];
+    const edition = getRouterParam(event, 'edition') as keyof Config['census']['editions'];
 
     if (!isGranted(PermissionAreas.Census)) {
         throw createError({
@@ -35,7 +37,14 @@ export default defineEventHandler(async (event: H3Event) => {
 
     const config = await loadConfig(getLocale(event));
 
-    const report = [];
+    if (!config.census?.enabled || !(edition in config.census.editions)) {
+        throw createError({
+            statusCode: 404,
+            statusText: 'Unknown edition',
+        });
+    }
+
+    const report: Answer[] = [];
     const answersAndWritins = await db.all<Pick<CensusRow, 'answers' | 'writins'>>(SQL`
             SELECT answers, writins FROM census
             WHERE locale = ${config.locale}
@@ -48,8 +57,8 @@ export default defineEventHandler(async (event: H3Event) => {
         const answers = JSON.parse(answersRaw) as Record<string, string>;
         const writins = JSON.parse(writinsRaw);
 
-        const answer: Record<string, number | string> = {};
-        for (const [qKey, question] of Object.entries(config.census.editions![edition].questions)) {
+        const answer: Answer = {};
+        for (const [qKey, question] of Object.entries(config.census.editions[edition].questions)) {
             if (question.type === 'checkbox') {
                 const answerForAggregate: Set<string> = new Set();
                 for (const [option, _comment] of [...(question.optionsFirst || []), ...question.options, ...(question.optionsLast || [])]) {
@@ -75,9 +84,6 @@ export default defineEventHandler(async (event: H3Event) => {
 
         report.push(answer);
     }
-
-    setHeader(event, 'content-type', 'text/csv');
-    setHeader(event, 'content-disposition', `attachment; filename="census-${config.locale}-${edition}.csv"`);
 
     return new Response(
         Papa.unparse(report),
