@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
+import { getLocale, loadConfig } from '#server/data.ts';
+import { linkOtherVersions } from '#server/sources.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { linkOtherVersions } from '~~/server/sources.ts';
 
 export default defineEventHandler(async (event) => {
     // TODO: tag as public

@@ -5,7 +5,8 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { PermissionAreas } from '#shared/helpers.ts';
 import { min, max, MONTHS, PERIODS } from '#shared/timesheets.ts';
-import type { TimesheetData } from '#shared/timesheets.ts';
+import type { TimesheetDataOptionalDetails } from '#shared/timesheets.ts';
+import type { User } from '#shared/user.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 function* range(start: number, end: number) {
@@ -19,9 +20,9 @@ useSimpleHead({
     title: `${translator.translate('admin.header')} • Timesheets overview`,
 }, translator);
 
-const { data: timesheets } = await useFetch<Record<string, TimesheetData>>(
+const { data: timesheets } = await useFetch(
     '/api/admin/timesheets',
-    { default: () => ({}) },
+    { default: (): Record<User['username'], TimesheetDataOptionalDetails> => ({}) },
 );
 
 const firstPeriod = '2020-2022';

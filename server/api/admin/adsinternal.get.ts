@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 
-import { rootDir } from '~~/server/paths.ts';
+import { rootDir } from '#server/paths.ts';
 
 export default defineEventHandler(async (_event) => {
     try {

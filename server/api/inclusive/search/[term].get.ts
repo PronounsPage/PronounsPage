@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
+import { getLocale, loadConfig } from '#server/data.ts';
+import type { InclusiveRowWithAuthor } from '#server/inclusive.ts';
 import { sortClearedEntryKeys, PermissionAreas } from '#shared/helpers.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import type { InclusiveRowWithAuthor } from '~~/server/inclusive.ts';
 
 export default defineEventHandler(async (event) => {
     // TODO: tag as public

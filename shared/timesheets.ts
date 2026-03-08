@@ -15,6 +15,8 @@ export interface TimesheetData {
     };
 }
 
+export type TimesheetDataOptionalDetails = Omit<TimesheetData, 'details'> & Partial<Pick<TimesheetData, 'details'>>;
+
 const now = DateTime.now();
 const prevMonth = now.minus({ months: 1 });
 export const max = now;

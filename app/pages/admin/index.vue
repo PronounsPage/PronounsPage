@@ -47,14 +47,15 @@ watch(adminNotifications, async () => {
         method: 'POST',
         body: { frequency: adminNotifications.value },
     });
-    await store.setToken(res.token);
+    await store.setToken(res!.token);
 });
 
 const filterAttention = ref<boolean>(false);
 
 const router = useRouter();
 const impersonate = async (email: string) => {
-    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
+    // For some reason, nitro is having issues pulling the return type here
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`) as { token: string };
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
     await router.push({ name: 'user' });

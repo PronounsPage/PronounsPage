@@ -7,7 +7,7 @@ declare global {
         interface Request {
             rawUser: User | undefined;
             user: User | null;
-            isGranted: (area?: PermissionAreas, locale?: LocaleCode) => boolean;
+            isGranted: (area?: PermissionAreas | PermissionAreas[], locale?: LocaleCode) => boolean;
             db: Database;
             auditDb: Database;
             // TODO: this is redundant to @types/express-session, but somehow Typescript does not pick it up

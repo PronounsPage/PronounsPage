@@ -1,8 +1,14 @@
 import SQL from 'sql-template-strings';
 
+import { getLocale } from '#server/data.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
 import { TRANSLATION_STATUS } from '~~/locale/translations.ts';
-import { getLocale } from '~~/server/data.ts';
+
+interface Contributor {
+    username: string;
+    isMember: boolean;
+    count: number;
+}
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
@@ -10,7 +16,7 @@ export default defineEventHandler(async (event) => {
 
     const locale = getLocale(event);
     const db = useDatabase(event);
-    const contributors = [];
+    const contributors: Contributor[] = [];
     const translationCountByContributor = db.all<{ author_id: string; c: number }>(SQL`
         SELECT author_id, count(*) AS c FROM translations
             WHERE locale = ${locale} AND status >= ${TRANSLATION_STATUS.APPROVED}

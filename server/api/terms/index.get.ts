@@ -1,5 +1,5 @@
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { getTermsEntries } from '~~/server/terms.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { getTermsEntries } from '#server/terms.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs';
 
 import { rootDir } from '../../paths.ts';
 
-import { getLocale } from '~~/server/data.ts';
+import { getLocale } from '#server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const filename = getRouterParam(event, 'filename');
