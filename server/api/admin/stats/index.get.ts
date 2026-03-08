@@ -1,4 +1,3 @@
-import { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export default defineEventHandler(async (event) => {

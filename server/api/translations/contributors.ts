@@ -1,8 +1,6 @@
 import SQL from 'sql-template-strings';
 
 import { getLocale } from '#server/data.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
-import { TRANSLATION_STATUS } from '~~/locale/translations.ts';
 
 interface Contributor {
     username: string;
@@ -19,7 +17,7 @@ export default defineEventHandler(async (event) => {
     const contributors: Contributor[] = [];
     const translationCountByContributor = db.all<{ author_id: string; c: number }>(SQL`
         SELECT author_id, count(*) AS c FROM translations
-            WHERE locale = ${locale} AND status >= ${TRANSLATION_STATUS.APPROVED}
+            WHERE locale = ${locale} AND status >= ${TranslationStatus.Approved}
             GROUP BY author_id
     `);
     for (const { author_id: authorId, c } of await translationCountByContributor) {

@@ -1,5 +1,3 @@
-import { PermissionAreas } from '#shared/helpers.ts';
-
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, PermissionAreas.Code);

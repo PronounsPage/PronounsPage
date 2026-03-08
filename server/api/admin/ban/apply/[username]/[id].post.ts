@@ -6,7 +6,6 @@ import { getLocale, loadTranslator } from '#server/data.ts';
 import { profilesSnapshot } from '#server/express/profile.ts';
 import mailer from '#server/mailer.ts';
 import { fetchUserByUsername, normalise } from '#server/user.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 
 interface BanProposalRow {
     id: string;

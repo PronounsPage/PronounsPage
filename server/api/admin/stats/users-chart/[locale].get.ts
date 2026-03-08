@@ -1,8 +1,6 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     const locale = getRouterParam(event, 'locale');

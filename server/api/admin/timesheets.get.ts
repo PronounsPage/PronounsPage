@@ -1,6 +1,5 @@
 import { SQL } from 'sql-template-strings';
 
-import { PermissionAreas } from '#shared/helpers.ts';
 import type { TimesheetDataOptionalDetails } from '#shared/timesheets.ts';
 import type { User } from '#shared/user.ts';
 

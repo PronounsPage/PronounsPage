@@ -1,7 +1,6 @@
 import { auditLog } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import { approveSourceEntry } from '#server/sources.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

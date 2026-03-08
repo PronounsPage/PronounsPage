@@ -4,7 +4,6 @@ import zlib from 'node:zlib';
 import { SQL } from 'sql-template-strings';
 
 import type { AuditLogEntry } from '#shared/classes.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 
 const gunzip = promisify(zlib.gunzip);
 

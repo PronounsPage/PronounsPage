@@ -1,8 +1,6 @@
 import SQL from 'sql-template-strings';
 
 import { getLocale } from '#server/data.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
-import { TRANSLATION_STATUS } from '~~/locale/translations.ts';
 
 interface TranslationProposal {
     id: string;
@@ -24,8 +22,8 @@ export default defineEventHandler(async (event) => {
             FROM translations t
                 LEFT JOIN users u ON t.author_id = u.id
             WHERE locale = ${locale} AND (
-                status = ${TRANSLATION_STATUS.AWAITING} OR
-                status = ${TRANSLATION_STATUS.APPROVED}
+                status = ${TranslationStatus.Awaiting} OR
+                status = ${TranslationStatus.Approved}
             )
         `)).map((tp): TranslationProposal => {
         return {

@@ -2,7 +2,6 @@ import SQL from 'sql-template-strings';
 
 import { getLocale } from '#server/data.ts';
 import type { UserRow } from '#server/express/user.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export default defineEventHandler(async (event) => {

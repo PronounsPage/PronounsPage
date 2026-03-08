@@ -1,6 +1,5 @@
 import { SQL } from 'sql-template-strings';
 
-import { PermissionAreas } from '#shared/helpers.ts';
 import type { TimesheetData } from '#shared/timesheets.ts';
 
 export default defineEventHandler(async (event) => {

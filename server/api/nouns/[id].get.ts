@@ -5,7 +5,6 @@ import { getLocale, loadConfig, loadNounsData, loadTranslator } from '#server/da
 import { registerLocaleFont } from '#server/localeFont.ts';
 import { buildNoun, parseNounRow } from '#server/nouns.ts';
 import type { NounRow } from '#server/nouns.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 import {
     availableGenders,
     availableNumeri,

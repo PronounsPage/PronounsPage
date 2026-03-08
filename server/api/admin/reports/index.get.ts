@@ -2,7 +2,6 @@ import SQL from 'sql-template-strings';
 import { encodeTime } from 'ulid';
 
 import type { AbuseReport } from '#shared/classes.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);

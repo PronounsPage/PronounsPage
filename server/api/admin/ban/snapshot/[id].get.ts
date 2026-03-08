@@ -1,7 +1,5 @@
 import SQL from 'sql-template-strings';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     if (!isGranted(PermissionAreas.Users) && !isGranted(PermissionAreas.Community)) {

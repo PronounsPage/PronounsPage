@@ -5,7 +5,6 @@ import { getLocale } from '#server/data.ts';
 import { issueAuthentication } from '#server/express/user.ts';
 import type { UserRow } from '#server/express/user.ts';
 import { normalise } from '#server/user.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user, rawUser } = await useAuthentication(event);
