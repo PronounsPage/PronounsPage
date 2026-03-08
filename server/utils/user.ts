@@ -3,8 +3,18 @@ import type { H3Event } from 'h3';
 import { SQL } from 'sql-template-strings';
 
 import { getLocale } from '#server/data';
+import type { Database } from '#server/db.ts';
 import { issueAuthentication } from '#server/express/user';
 import type { UserRow } from '#server/express/user';
+import type { User } from '#shared/user.ts';
+
+export const normalise = (s: string): string => s.trim().toLowerCase();
+
+export const fetchUserByUsername = async (db: Database, username: string) => {
+    return await db.get<Pick<UserRow, 'id' | 'email'>>(
+        SQL`SELECT id, email FROM users WHERE usernameNorm = ${normalise(username)}`,
+    );
+};
 
 export const loadCurrentUser = async (event: H3Event) => {
     const db = useDatabase(event);
@@ -43,4 +53,12 @@ export const loadCurrentUser = async (event: H3Event) => {
     }
 
     return { ...user, token };
+};
+
+export const isAllowedToPost = async (db: Database, user: User | null): Promise<boolean> => {
+    if (!user) {
+        return false;
+    }
+    const dbUser = await db.get<Pick<User, 'bannedReason'>>(SQL`SELECT bannedReason FROM users WHERE id = ${user.id}`);
+    return !!dbUser && !dbUser.bannedReason;
 };

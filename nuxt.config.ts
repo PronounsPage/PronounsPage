@@ -91,6 +91,14 @@ export default defineNuxtConfig({
             sentry: {
                 dsn: '',
             },
+            discord: {
+                clientId: process.env.DISCORD_CLIENT_ID!,
+                redirectUri: process.env.DISCORD_REDIRECT_URI!,
+            },
+        },
+        discord: {
+            token: process.env.DISCORD_TOKEN!,
+            clientSecret: process.env.DISCORD_CLIENT_SECRET!,
         },
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
