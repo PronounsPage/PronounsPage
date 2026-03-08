@@ -16,14 +16,9 @@ export default defineEventHandler(async (event: H3Event) => {
 
     const locale = getLocale(event);
 
-    const stats: Record<string, number> = {};
-
     const downloads = await db.all<{ filename: string; c: number }>(SQL`
             SELECT filename, count(*) as c FROM downloads WHERE locale = ${locale} GROUP BY filename;
         `);
-    for (const { filename, c } of downloads) {
-        stats[filename] = c;
-    }
 
-    return stats;
+    return Object.fromEntries(downloads.map(({ filename, c }) => [filename, c]));
 });
