@@ -4,6 +4,21 @@ import SQL from 'sql-template-strings';
 
 import { getLocale, loadConfig } from '#server/data.ts';
 
+export interface CensusRow {
+    id: string;
+    locale: string;
+    edition: string;
+    userId: string | null;
+    fingerprint: string | null;
+    answers: string;
+    writins: string;
+    ip: string | null;
+    userAgent: string | null;
+    suspicious: number;
+    troll: number | null;
+    relevant: number | null;
+}
+
 export const buildFingerprint = (event: H3Event): string => {
     const headers = getRequestHeaders(event);
     const ipHeader = headers['x-forwarded-for'] || headers.remoteAddress || headers.ips || headers.ip || '';

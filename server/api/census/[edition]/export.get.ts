@@ -6,21 +6,6 @@ import { getLocale, loadConfig } from '#server/data.ts';
 import { intersection, difference } from '#shared/sets.ts';
 import type { Aggregate } from '~~/locale/config.ts';
 
-interface CensusRow {
-    id: string;
-    locale: string;
-    edition: string;
-    userId: string | null;
-    fingerprint: string | null;
-    answers: string;
-    writins: string;
-    ip: string | null;
-    userAgent: string | null;
-    suspicious: number;
-    troll: number | null;
-    relevant: number | null;
-}
-
 const calculateAggregate = (config: Aggregate, answer: Set<number | string>): boolean => {
     const expected = new Set(config.values);
     if (config.exclusive && difference(answer, expected).size > 0) {
@@ -44,8 +29,8 @@ export default defineEventHandler(async (event: H3Event) => {
     if (!isGranted(PermissionAreas.Census)) {
         throw createError({
             statusCode: 401,
-            data: 'Unauthorized'
-        })
+            data: 'Unauthorized',
+        });
     }
 
     const config = await loadConfig(getLocale(event));
@@ -58,7 +43,7 @@ export default defineEventHandler(async (event: H3Event) => {
               AND suspicious = 0
               AND troll = 0
               AND relevant = 1
-        `)
+        `);
     for (const { answers: answersRaw, writins: writinsRaw } of answersAndWritins) {
         const answers = JSON.parse(answersRaw) as Record<string, string>;
         const writins = JSON.parse(writinsRaw);
@@ -90,11 +75,9 @@ export default defineEventHandler(async (event: H3Event) => {
 
         report.push(answer);
     }
-    event
 
-    event.node.res
-        .setHeader('content-type', 'text/csv')
-        .setHeader('content-disposition', `attachment; filename="census-${config.locale}-${edition}.csv"`);
+    setHeader(event, 'content-type', 'text/csv');
+    setHeader(event, 'content-disposition', `attachment; filename="census-${config.locale}-${edition}.csv"`);
 
     return new Response(
         Papa.unparse(report),
@@ -102,7 +85,7 @@ export default defineEventHandler(async (event: H3Event) => {
             headers: {
                 'content-type': 'text/csv',
                 'content-disposition': `attachment; filename="census-${config.locale}-${edition}.csv"`,
-            }
-        }
-    )
+            },
+        },
+    );
 });

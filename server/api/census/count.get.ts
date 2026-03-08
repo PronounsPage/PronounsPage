@@ -5,6 +5,8 @@ import SQL from 'sql-template-strings';
 import { buildChart } from '#server/buildStats.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 
+export type Dataset = Record<number | string, number>;
+
 interface Count {
     c: number;
 }
@@ -74,6 +76,6 @@ export default defineEventHandler(async (event: H3Event) => {
             (r) => r.edition,
         )).map(([edition, rows]) => {
             return [edition, normaliseCensusGraph(buildChart(rows, false))];
-        })),
+        })) as unknown as Dataset | Dataset[], // Need to cast due to how Nitro sends it back
     };
 });
