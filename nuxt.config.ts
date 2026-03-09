@@ -318,5 +318,6 @@ export default defineNuxtConfig({
         unstable_sentryBundlerPluginOptions: {
             applicationKey: 'pronounspageapp',
         },
+        silent: true,
     },
 });
