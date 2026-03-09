@@ -14,7 +14,7 @@ workflow:
     rules:
         - if: $CI_COMMIT_BRANCH
     image: node:22.16.0
-    before_script:
+    before_script: &test_before_script
         - set -o pipefail
         - export NODE_ENV=development
         - >
@@ -69,33 +69,40 @@ lint:
 
 # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
 # some scripts are left out because they need special configuration or are not safe to smoke test
-smoketest script 1/6:
+.smoketest script: &smoketest_script
     <<: *test
+    before_script:
+        - *test_before_script
+        # on production, no dev dependencies are installed
+        - pnpm install -P
+
+smoketest script 1/6:
+    <<: *smoketest_script
     script:
         - pnpm run-file server/migrate.ts
 
 smoketest script 2/6:
-    <<: *test
+    <<: *smoketest_script
     script:
         - pnpm run-file server/calendarBot.ts en,pl ""
 
 smoketest script 3/6:
-    <<: *test
+    <<: *smoketest_script
     script:
         - pnpm run-file server/cleanupAccounts.ts
 
 smoketest script 4/6:
-    <<: *test
+    <<: *smoketest_script
     script:
         - pnpm run-file server/notify.ts
 
 smoketest script 5/6:
-    <<: *test
+    <<: *smoketest_script
     script:
         - pnpm run-file server/stats.ts
 
 smoketest script 6/6:
-    <<: *test
+    <<: *smoketest_script
     script:
         - pnpm run-file server/subscriptions.ts
 
