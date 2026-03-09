@@ -850,7 +850,14 @@ census:
                         - ['eg vil ikki svara']
                     report:
                         transition_only: true
-                        sentiment: true
+                        sentiment:
+                            eg fari ikki ígjøgnum tað: -1
+                            eg ætli mær í framtíðini: 1
+                            eg eri í gongd upp á allar mátar: 1
+                            summastaðni ja, summastaðni nei: 1
+                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
+                            eg veit ikki enn: 0
+                            eg vil ikki svara: 0
                 transitionName:
                     type: 'radio'
                     question: >
@@ -868,7 +875,14 @@ census:
                         - ['eg vil ikki svara']
                     report:
                         transition_only: true
-                        sentiment: true
+                        sentiment:
+                            eg ætli mær ikki ígjøgnum tað: -1
+                            eg ætli mær í framtíðini: 1
+                            eg eri í gongd við at savna inn skjøl ella bíði eftir einari avgerð frá viðkomandi stovni (Fólkakirkjuni/Umhvørvisstovuni/Navnanevndini): 1
+                            eg havi longu fingið løgfrøðiliga navnabroyting: 1
+                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
+                            eg veit ikki enn: 0
+                            eg vil ikki svara: 0
                 transitionMarker:
                     type: 'radio'
                     question: >
@@ -880,7 +894,6 @@ census:
                         - ['eg ætli mær ikki']
                         - ['eg ætli mær at skifta til eitt binert kyn í framtíðini', 'M → K / K → M']
                         - ['eg ætli mær at skifta í framtíðini, men bert um ein nevtralur møguleiki verður tøkur í Føroyum', 't.d. M → X / K → X']
-                        # - ['zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie możliwe usunięcie znacznika'] // Is it relevant? Eg ætli mær at fara í framtíðini, bert um tað verður møguligt at taka markørin burtur í Póllandi
                         - ['eg eri í gongd við at broyta til eitt annað binert kyn', 'M → K / K → M']
                         - ['eg eri í gongd við at broyta til ein nevtralan møguleika', 'í londum, har tað ber til; t.d. M → X / K → X']
                         - ['eg havi longu broytt til eitt annað binert kyn', 'M → K / K → M']
@@ -890,7 +903,17 @@ census:
                         - ['eg vil ikki svara']
                     report:
                         transition_only: true
-                        sentiment: true
+                        sentiment:
+                            eg ætli mær ikki: -1
+                            eg ætli mær at skifta til eitt binert kyn í framtíðini: 1
+                            eg ætli mær at skifta í framtíðini, men bert um ein nevtralur møguleiki verður tøkur í Føroyum: 1
+                            eg eri í gongd við at broyta til eitt annað binert kyn: 1
+                            eg eri í gongd við at broyta til ein nevtralan møguleika: 1
+                            eg havi longu broytt til eitt annað binert kyn: 1
+                            eg havi longu broytt til nevtralt kyn: 1
+                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
+                            eg veit ikki enn: 0
+                            eg vil ikki svara: 0
                 transitionPhysical:
                     type: 'radio'
                     question: >
@@ -911,7 +934,13 @@ census:
                         - ['eg vil ikki svara']
                     report:
                         transition_only: true
-                        sentiment: true
+                        sentiment:
+                            eg ætli mær ikki: -1
+                            eg ætli mær í framtíðini: 1
+                            ja: 1
+                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
+                            eg veit ikki enn: 0
+                            eg vil ikki svara: 0
                 transitionHormonal:
                     type: 'radio'
                     question: >
@@ -929,7 +958,14 @@ census:
                         - ['eg vil ikki svara']
                     report:
                         transition_only: true
-                        sentiment: true
+                        sentiment:
+                            eg ætli mær ikki: -1
+                            eg ætli mær í framtíðini: 1
+                            eg taki hormonir: 1
+                            eg brúki mikroskamtan (microdosing): 1
+                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
+                            eg veit ikki enn: 0
+                            eg vil ikki svara: 0
                 transitionSurgical:
                     type: 'radio'
                     question: >
@@ -947,7 +983,14 @@ census:
                         - ['eg vil ikki svara']
                     report:
                         transition_only: true
-                        sentiment: true
+                        sentiment:
+                            eg ætli mær ikki: -1
+                            eg ætli mær í framtíðini: 1
+                            eg havi framt nakrar av teimum viðgerðum, sum eg ætli: 1
+                            eg havi longu verið ígjøgnum allar tær viðgerðirnar, sum eg vil fremja: 1
+                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
+                            eg veit ikki enn: 0
+                            eg vil ikki svara: 0
                 comments:
                     type: 'textarea'
                     question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'

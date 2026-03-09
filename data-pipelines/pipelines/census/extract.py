@@ -73,35 +73,6 @@ def _():
 
 
 @app.cell
-def _():
-    transition_sentiment = {
-        'eg fari ikki ígjøgnum tað': -1,
-        'eg eri í gongd upp á allar mátar': 1,
-        'summastaðni ja, summastaðni nei': 1,
-        'eg ætli mær ikki ígjøgnum tað': -1,
-        'eg eri í gongd við at savna inn skjøl ella bíði eftir einari avgerð frá viðkomandi stovni (Fólkakirkjuni/Umhvørvisstovuni/Navnanevndini)': 1,
-        'eg havi longu fingið løgfrøðiliga navnabroyting': 1,
-        'eg ætli mær ikki': -1,
-        'eg ætli mær at skifta til eitt binert kyn í framtíðini': 1,
-        'eg ætli mær at skifta í framtíðini, men bert um ein nevtralur møguleiki verður tøkur í Føroyum': 1,
-        'eg eri í gongd við at broyta til eitt annað binert kyn': 1,
-        'eg eri í gongd við at broyta til ein nevtralan møguleika': 1,
-        'eg havi longu broytt til eitt annað binert kyn': 1,
-        'eg havi longu broytt til nevtralt kyn': 1,
-        'ja': 1,
-        'eg taki hormonir': 1,
-        'eg brúki mikroskamtan (microdosing)': 1,
-        'eg havi framt nakrar av teimum viðgerðum, sum eg ætli': 1,
-        'eg havi longu verið ígjøgnum allar tær viðgerðirnar, sum eg vil fremja': 1,
-        'eg ætli mær í framtíðini': 1,
-        'eg fari ígjøgnum/havi verið ígjøgnum eina detransitión': -1,
-        'eg veit ikki enn': 0,
-        'eg vil ikki svara': 0,
-    }
-    return (transition_sentiment,)
-
-
-@app.cell
 def _(pl):
     GROUPS = {
         'general': True,
@@ -122,7 +93,7 @@ def _(pl):
 
 
 @app.cell
-def _(census_extractor, pl, questions: dict[str, dict], transition_sentiment):
+def _(census_extractor, pl, questions: dict[str, dict]):
     def analyse(group: str, df: pl.DataFrame, full_df: pl.DataFrame):
         if not len(df):
             return {}
@@ -160,8 +131,6 @@ def _(census_extractor, pl, questions: dict[str, dict], transition_sentiment):
             },
         }
 
-        # TODO clean up (bool vs dict; calculate_sentiment; include_aggregates + also_aggregates -> aggregates: false | included | separate)
-        # TODO config types
         for key, q in questions.items():
             report = q.get('report')
             if not report:
@@ -194,11 +163,11 @@ def _(census_extractor, pl, questions: dict[str, dict], transition_sentiment):
                     include_aggregates=True,
                 )
 
-            if report.get('sentiment', False):
+            if sentiment_map := report.get('sentiment', None):
                 stats[f'{key}Sentiment'] = census_extractor.extract_sentiment(
                     target_df,
                     stats[key],
-                    transition_sentiment
+                    sentiment_map
                 )
 
         # TODO
