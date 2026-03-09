@@ -132,7 +132,7 @@ const ban = async () => {
     await dialogue.confirm(translator.translate('ban.confirm', { username: props.user.username }), 'danger');
     saving.value = true;
     try {
-        await dialogue.postWithAlertOnError(`/api/admin/proposals/create/${encodeURIComponent(props.user.username)}`, {
+        await dialogue.postWithAlertOnError(`/api/admin/ban/proposals/create/${encodeURIComponent(props.user.username)}`, {
             reason: localBannedReason.value,
             terms: localBannedTerms.value,
         });
