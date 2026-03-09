@@ -1477,6 +1477,9 @@ privacy:
         reject: 'Reject'
         revoke: 'Revoke personalised ads consent'
 
+ai-policy:
+    header: 'AI policy'
+
 admin:
     header: 'Team panel'
     user:

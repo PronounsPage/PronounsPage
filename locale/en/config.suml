@@ -588,6 +588,7 @@ blog:
         new-version: 'creating-new-language-version'
         polish-revolution: 'polish-revolution'
         forms: 'forms-recommendation'
+        ai-policy: 'ai-policy'
 
 ads:
     enabled: true

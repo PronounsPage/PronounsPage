@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
     const body: { reason?: string; terms: string[] } = await readBody(event);
 
     if (body.reason) {
-        if (body.terms.length) {
+        if (!body.terms.length) {
             throw createError({
                 status: 400,
                 statusText: 'Terms are required',

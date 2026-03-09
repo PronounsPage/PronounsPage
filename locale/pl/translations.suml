@@ -2128,6 +2128,11 @@ privacy:
         gdpr: >
             Twoje dane osobowe są chronione przez RODO, co oznacza, że masz prawo
             do wglądu, poprawy, aktualizacji i usunięcia Twoich danych, które przechowujemy.
+
+
+ai-policy:
+    header: 'Polityka dotycząca AI'
+
 admin:
     header: 'Panel kolektywu'
     user:

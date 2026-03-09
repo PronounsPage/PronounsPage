@@ -147,10 +147,16 @@ faq:
     route: 'faq'
 
 links:
-    enabled: false
+    enabled: true
     route: 'links'
     blogRoute: 'blog'
-    links: []
+    links:
+        -
+            icon: 'book'
+            url: 'https://taaladvies.net/taal-en-gender/'
+            headline: 'Taal en gender'
+            extra: '– advies van de Taalunie'
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended: []
