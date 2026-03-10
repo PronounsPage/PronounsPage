@@ -5322,7 +5322,15 @@ census:
                         - ['nie chcę odpowiadać']
                     report:
                         transition_only: true
-                        sentiment: {}  # TODO
+                        sentiment:
+                            nie zamierzam: -1
+                            zamierzam zacząć w przyszłości: 1
+                            jestem w trakcie: 1
+                            w części miejsc tak, w części nie: 1
+                            już przeszł_m proces: 1
+                            przechodzę/przeszł_m detranzycję: -1
+                            jeszcze nie wiem: 0
+                            nie chcę odpowiadać: 0
                 transitionName:
                     type: 'radio'
                     question: >
@@ -5340,7 +5348,14 @@ census:
                         - ['nie chcę odpowiadać']
                     report:
                         transition_only: true
-                        sentiment: {}  # TODO
+                        sentiment:
+                            nie zamierzam: -1
+                            zamierzam zacząć w przyszłości: 1
+                            jestem w trakcie: 1
+                            już przeszł_m proces: 1
+                            przechodzę/przeszł_m detranzycję: -1
+                            jeszcze nie wiem: 0
+                            nie chcę odpowiadać: 0
                 transitionMarker:
                     type: 'radio'
                     question: >
@@ -5360,7 +5375,16 @@ census:
                         - ['nie chcę odpowiadać']
                     report:
                         transition_only: true
-                        sentiment: {}  # TODO
+                        sentiment:
+                            nie zamierzam: -1
+                            zamierzam zacząć w przyszłości, na znacznik binarny: 1
+                            zamierzam zacząć w przyszłości, tylko jeśli będzie dostępna opcja neutralna: 1
+                            zamierzam zacząć w przyszłości, tylko jeśli będzie możliwe usunięcie znacznika: 1
+                            jestem w trakcie: 1
+                            już przeszł_m proces: 1
+                            przechodzę/przeszł_m detranzycję: -1
+                            jeszcze nie wiem: 0
+                            nie chcę odpowiadać: 0
                 transitionPhysical:
                     type: 'radio'
                     question: >
@@ -5381,7 +5405,14 @@ census:
                         - ['nie chcę odpowiadać']
                     report:
                         transition_only: true
-                        sentiment: {}  # TODO
+                        sentiment:
+                            nie zamierzam: -1
+                            zamierzam zacząć w przyszłości: 1
+                            jestem w trakcie: 1
+                            już przeszł_m proces / osiągnęł_m zamierzone efekty: 1
+                            przechodzę/przeszł_m detranzycję: -1
+                            jeszcze nie wiem: 0
+                            nie chcę odpowiadać: 0
                 transitionHormonal:
                     type: 'radio'
                     question: >
@@ -5400,7 +5431,15 @@ census:
                         - ['nie chcę odpowiadać']
                     report:
                         transition_only: true
-                        sentiment: {}  # TODO
+                        sentiment:
+                            nie zamierzam: -1
+                            zamierzam zacząć w przyszłości: 1
+                            jestem w trakcie / osiągnęł_m zamierzone efekty: 1
+                            stosuję microdosing: 1
+                            już przeszł_m proces: 1
+                            przechodzę/przeszł_m detranzycję: -1
+                            jeszcze nie wiem: 0
+                            nie chcę odpowiadać: 0
                 transitionSurgical:
                     type: 'radio'
                     question: >
@@ -5418,7 +5457,14 @@ census:
                         - ['nie chcę odpowiadać']
                     report:
                         transition_only: true
-                        sentiment: {}  # TODO
+                        sentiment:
+                            nie zamierzam: -1
+                            zamierzam zacząć w przyszłości: 1
+                            jestem w trakcie: 1
+                            już przeszł_m proces: 1
+                            przechodzę/przeszł_m detranzycję: -1
+                            jeszcze nie wiem: 0
+                            nie chcę odpowiadać: 0
                 comments:
                     type: 'textarea'
                     question: 'Czy masz jakieś dodatkowe uwagi? (nieobowiązkowe)'
