@@ -4,7 +4,7 @@ import SQL from 'sql-template-strings';
 import { auditLog } from '#server/audit.ts';
 
 export default defineEventHandler(async (event: H3Event) => {
-    const { user, rawUser, isGranted } = await useAuthentication(event);
+    const { user, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
     const auditDb = useAuditDatabase(event);
     const body = await readBody(event);
@@ -22,7 +22,7 @@ export default defineEventHandler(async (event: H3Event) => {
 
     await auditLog(
         auditDb,
-        { user, rawUser },
+        { user },
         'census/moderated_answer',
         {
             id: body.id,

@@ -61,7 +61,7 @@ export default defineEventHandler(async (event: H3Event) => {
                 ${config.census.latestEdition},
                 ${body.answers},
                 ${body.writins},
-                ${await hasFinished(event)},
+                ${await hasCensusFinished(event)},
                 ${boolToInt(isRelevant(config, answers))},
                 ${boolToInt(isTroll(config, answers, writins))}
             )
@@ -71,7 +71,7 @@ export default defineEventHandler(async (event: H3Event) => {
             ${config.locale},
             ${config.census.latestEdition},
             ${user ? user.id : null},
-            ${buildFingerprint(event)}
+            ${buildCensusFingerprint(event)}
         )`);
 
     await auditLog(auditDb, { user, rawUser }, 'census/submitted_answer');

@@ -8,11 +8,11 @@ import { issueAuthentication } from '#server/express/user';
 import type { UserRow } from '#server/express/user';
 import type { User } from '#shared/user.ts';
 
-export const normalise = (s: string): string => s.trim().toLowerCase();
+export const normaliseUsername = (s: string): string => s.trim().toLowerCase();
 
 export const fetchUserByUsername = async (db: Database, username: string) => {
     return await db.get<Pick<UserRow, 'id' | 'email'>>(
-        SQL`SELECT id, email FROM users WHERE usernameNorm = ${normalise(username)}`,
+        SQL`SELECT id, email FROM users WHERE usernameNorm = ${normaliseUsername(username)}`,
     );
 };
 

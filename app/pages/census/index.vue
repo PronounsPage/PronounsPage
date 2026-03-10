@@ -25,7 +25,16 @@ if (!config.census.enabled) {
 }
 
 const finishedAsyncData = useFetch('/api/census/finished');
-const countResponsesAsyncData = useFetch('/api/census/count');
+const countResponsesAsyncData = useFetch('/api/census/count', {
+    default: () => ({
+        all: 0,
+        nonbinary: 0,
+        usable: 0,
+        awaiting: 0,
+        graphs: {},
+    }),
+});
+
 await Promise.all([finishedAsyncData, countResponsesAsyncData]);
 
 const finished = finishedAsyncData.data;
@@ -204,17 +213,17 @@ const startSurvey = () => {
                         </a>
                     </div>
 
-                    <p>{{ countResponses!.all }} <T>census.replies</T></p>
+                    <p>{{ countResponses.all }} <T>census.replies</T></p>
                     <ul>
-                        <li>{{ countResponses!.nonbinary }} <T>census.repliesNonbinary</T></li>
-                        <li>{{ countResponses!.usable }} <T>census.repliesUsable</T></li>
+                        <li>{{ countResponses.nonbinary }} <T>census.repliesNonbinary</T></li>
+                        <li>{{ countResponses.usable }} <T>census.repliesUsable</T></li>
                         <li>
                             <nuxt-link :to="`/${config.census.route}/admin`">
-                                {{ countResponses!.awaiting }} <T>census.repliesAwaiting</T>
+                                {{ countResponses.awaiting }} <T>census.repliesAwaiting</T>
                             </nuxt-link>
                         </li>
                     </ul>
-                    <ChartSet name="useful responses" :data="countResponses!.graphs" init="cumulative" class="mb-3" />
+                    <ChartSet name="useful responses" :data="countResponses.graphs" init="cumulative" class="mb-3" />
                 </div>
             </section>
 

@@ -4,7 +4,6 @@ import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
 import { issueAuthentication } from '#server/express/user.ts';
 import type { UserRow } from '#server/express/user.ts';
-import { normalise } from '#server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user, rawUser } = await useAuthentication(event);
@@ -27,7 +26,7 @@ export default defineEventHandler(async (event) => {
 
     if (!email.includes('@')) {
         email = (await db.get<Pick<UserRow, 'email'>>(SQL`
-            SELECT email FROM users WHERE usernameNorm = ${normalise(email)}
+            SELECT email FROM users WHERE usernameNorm = ${normaliseUsername(email)}
         `))!.email;
     }
 

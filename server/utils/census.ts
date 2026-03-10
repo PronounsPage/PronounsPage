@@ -19,7 +19,7 @@ export interface CensusRow {
     relevant: number | null;
 }
 
-export const buildFingerprint = (event: H3Event): string => {
+export const buildCensusFingerprint = (event: H3Event): string => {
     const headers = getRequestHeaders(event);
     const ipHeader = headers['x-forwarded-for'] || headers.remoteAddress || headers.ips || headers.ip || '';
     return sha1(`
@@ -29,7 +29,7 @@ export const buildFingerprint = (event: H3Event): string => {
     `);
 };
 
-export const hasFinished = async (event: H3Event): Promise<boolean> => {
+export const hasCensusFinished = async (event: H3Event): Promise<boolean> => {
     const config = await loadConfig(getLocale(event));
 
     const { user } = await useAuthentication(event);
@@ -49,7 +49,7 @@ export const hasFinished = async (event: H3Event): Promise<boolean> => {
         SELECT * FROM census_deduplication
         WHERE locale = ${config.locale}
         AND edition = ${config.census.latestEdition}
-        AND fingerprint = ${buildFingerprint(event)}
+        AND fingerprint = ${buildCensusFingerprint(event)}
         AND userId IS NULL
     `);
 
