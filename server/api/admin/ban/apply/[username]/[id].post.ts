@@ -5,7 +5,6 @@ import { archiveBan, liftBan } from '#server/ban.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
 import { profilesSnapshot } from '#server/express/profile.ts';
 import mailer from '#server/mailer.ts';
-import { fetchUserByUsername } from '#server/user.ts';
 
 interface BanProposalRow {
     id: string;

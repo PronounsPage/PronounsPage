@@ -1,5 +1,3 @@
-import { fetchUserByUsername } from '#server/user.ts';
-
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     if (!isGranted(PermissionAreas.Users) && !isGranted(PermissionAreas.Community)) {

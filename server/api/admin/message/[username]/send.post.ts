@@ -4,7 +4,6 @@ import { ulid } from 'ulid';
 import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
 import mailer from '#server/mailer.ts';
-import { fetchUserByUsername } from '#server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user: moderatorUser } = await useAuthentication(event);

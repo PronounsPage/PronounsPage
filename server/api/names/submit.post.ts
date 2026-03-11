@@ -4,7 +4,6 @@ import { ulid } from 'ulid';
 import { auditLog } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import { approveNameEntry } from '#server/names.ts';
-import { isAllowedToPost } from '#server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

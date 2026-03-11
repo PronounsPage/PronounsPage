@@ -2,7 +2,6 @@ import { SQL } from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { auditLog } from '#server/audit.ts';
-import { fetchUserByUsername } from '#server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user: authenticatedUser, rawUser } = await useAuthentication(event);
