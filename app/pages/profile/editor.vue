@@ -495,7 +495,14 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 <T>profile.pronounsInfo</T>
                             </p>
                         </div>
-                        <OpinionListInput v-model="formData.pronouns" :validation="validatePronoun" :custom-opinions="formData.opinions" :maxitems="128" :maxlength="192" />
+                        <OpinionListInput
+                            v-model="formData.pronouns"
+                            :prototype="{ value: '', opinion: 'meh' }"
+                            :validation="validatePronoun"
+                            :custom-opinions="formData.opinions"
+                            :maxitems="128"
+                            :maxlength="192"
+                        />
                         <PronounsIndex />
                     </template>
 
@@ -632,7 +639,13 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 <T>profile.column</T> {{ i + 1 }}
                             </h4>
                             <input v-model="formData.words[i].header" class="form-control form-control-sm mb-2" :placeholder="$t('profile.wordsColumnHeader')" maxlength="36">
-                            <OpinionListInput v-model="formData.words[i].values" group="words" :custom-opinions="formData.opinions" :maxitems="128" />
+                            <OpinionListInput
+                                v-model="formData.words[i].values"
+                                :prototype="{ value: '', opinion: 'meh' }"
+                                group="words"
+                                :custom-opinions="formData.opinions"
+                                :maxitems="128"
+                            />
                         </template>
                         <button type="button" class="btn btn-outline-warning btn-sm" @click.prevent="resetWords">
                             <T>profile.editor.defaults</T>

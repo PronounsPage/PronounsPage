@@ -63,7 +63,7 @@ export interface ValueOpinion {
 }
 
 export interface NameOpinion extends ValueOpinion {
-    pronunciation: string;
+    pronunciation: string | null;
     voice: VoiceKey | null;
 }
 

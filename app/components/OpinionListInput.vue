@@ -1,5 +1,50 @@
+<script setup lang="ts" generic="T extends {value: string, opinion: string}">
+import opinions from '#shared/opinions.ts';
+import type { Opinion } from '#shared/opinions.ts';
+
+const props = withDefaults(defineProps<{
+    prototype: T;
+    group?: string;
+    validation?: (value: T['value']) => string | null;
+    customOpinions: (Opinion & { description: string })[];
+    maxlength?: number;
+    maxitems?: number;
+}>(), {
+    maxlength: 32,
+});
+
+const modelValue = defineModel<T[]>();
+
+const showOpinionSelector = ref(false);
+
+const validate = (value: T) => {
+    if (!getIcon(value.opinion)) {
+        return 'profile.opinions.validation.invalidOpinion';
+    }
+
+    if (!value.value) {
+        return null;
+    }
+
+    return props.validation?.(value.value);
+};
+
+const getIcon = (opinion: string) => {
+    if (Object.hasOwn(opinions, opinion)) {
+        return opinions[opinion].icon;
+    }
+    for (const op of props.customOpinions) {
+        if (op.icon === opinion) {
+            return opinion;
+        }
+    }
+
+    return '';
+};
+</script>
+
 <template>
-    <ListInput v-model="v" :prototype="prototype" :group="group" :maxitems="maxitems">
+    <ListInput v-model="modelValue" :prototype="prototype" :group="group" :maxitems="maxitems">
         <template #default="s">
             <button
                 type="button"
@@ -47,78 +92,11 @@
         <template #validation="s">
             <p v-if="validate(s.val)" class="small text-danger">
                 <Icon v="exclamation-triangle" />
-                <span class="ml-1">{{ $t(validate(s.val)) }}</span>
+                <span class="ml-1">{{ $t(validate(s.val)!) }}</span>
             </p>
         </template>
     </ListInput>
 </template>
-
-<script>
-import opinions from '#shared/opinions.ts';
-
-export default {
-    props: {
-        modelValue: { type: Array },
-        prototype: {
-            default: () => {
-                return { value: '', opinion: 'meh' };
-            },
-            type: Object,
-        },
-        group: { type: String },
-        validation: { type: Function },
-        customOpinions: {
-            default: () => {
-                return [];
-            },
-            type: Array,
-        },
-        maxlength: { default: 32, type: Number },
-        maxitems: { default: null, type: Number },
-    },
-    emits: ['update:modelValue'],
-    data() {
-        return {
-            v: this.modelValue,
-            showOpinionSelector: false,
-            opinions,
-        };
-    },
-    watch: {
-        v() {
-            this.$emit('update:modelValue', this.v);
-        },
-        modelValue(v) {
-            this.v = v;
-        },
-    },
-    methods: {
-        validate(val) {
-            if (!this.getIcon(val.opinion)) {
-                return 'profile.opinions.validation.invalidOpinion';
-            }
-
-            if (!val.value) {
-                return null;
-            }
-
-            return this.validation && this.validation(val.value);
-        },
-        getIcon(opinion) {
-            if (Object.hasOwn(opinions, opinion)) {
-                return opinions[opinion].icon;
-            }
-            for (const op of this.customOpinions) {
-                if (op.icon === opinion) {
-                    return opinion;
-                }
-            }
-
-            return '';
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "~/assets/variables";
