@@ -1,3 +1,4 @@
+import type { Profile } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 
 export interface Opinion {
@@ -27,4 +28,16 @@ export const addDescriptionToDefaultOpinion = (opinionKey: string, translator: T
             description: translator.translate(`profile.opinion.${opinionKey}`),
         };
     }
+};
+
+export const resolveOpinion = (
+    opinionKey: string,
+    customOpinions: Profile['opinions'] | undefined,
+    translator: Translator,
+): OpinionWithDescription | undefined => {
+    const defaultOpinion = addDescriptionToDefaultOpinion(opinionKey, translator);
+    if (defaultOpinion) {
+        return defaultOpinion;
+    }
+    return customOpinions?.[opinionKey];
 };

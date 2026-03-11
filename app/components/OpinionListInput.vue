@@ -1,12 +1,12 @@
 <script setup lang="ts" generic="T extends {value: string, opinion: string}">
-import opinions from '#shared/opinions.ts';
-import type { OpinionWithDescription } from '#shared/opinions.ts';
+import opinions, { resolveOpinion } from '#shared/opinions.ts';
+import type { Profile } from '#shared/profile.ts';
 
 const props = withDefaults(defineProps<{
     prototype: T;
     group?: string;
     validation?: (value: T['value']) => string | null;
-    customOpinions: OpinionWithDescription[];
+    customOpinions: Profile['opinions'];
     maxlength?: number;
     maxitems?: number;
 }>(), {
@@ -14,6 +14,8 @@ const props = withDefaults(defineProps<{
 });
 
 const modelValue = defineModel<T[]>();
+
+const { $translator: translator } = useNuxtApp();
 
 const showOpinionSelector = ref(false);
 
@@ -29,17 +31,9 @@ const validate = (value: T) => {
     return props.validation?.(value.value);
 };
 
-const getIcon = (opinion: string) => {
-    if (Object.hasOwn(opinions, opinion)) {
-        return opinions[opinion].icon;
-    }
-    for (const op of props.customOpinions) {
-        if (op.icon === opinion) {
-            return opinion;
-        }
-    }
-
-    return '';
+const getIcon = (opinionKey: string) => {
+    const opinion = resolveOpinion(opinionKey, props.customOpinions, translator);
+    return opinion?.icon ?? '';
 };
 </script>
 
@@ -72,7 +66,7 @@ const getIcon = (opinion: string) => {
                         </button>
                     </li>
                 </ul>
-                <ul v-if="customOpinions.length" class="list-unstyled icons-list p-1 text-center mb-0">
+                <ul v-if="Object.keys(customOpinions).length > 0" class="list-unstyled icons-list p-1 text-center mb-0">
                     <li
                         v-for="opinion in customOpinions"
                         :key="opinion.icon"

@@ -456,7 +456,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <OpinionListInput
                             v-model="formData.names"
                             :prototype="{ value: '', opinion: 'meh', pronunciation: null, voice: null }"
-                            :custom-opinions
+                            :custom-opinions="formData.opinions"
                             :maxitems="128"
                             :maxlength="config.profile.longNames ? 255 : 32"
                         >
@@ -486,7 +486,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                             v-model="formData.pronouns"
                             :prototype="{ value: '', opinion: 'meh' }"
                             :validation="validatePronoun"
-                            :custom-opinions
+                            :custom-opinions="formData.opinions"
                             :maxitems="128"
                             :maxlength="192"
                         />
@@ -630,7 +630,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 v-model="formData.words[i].values"
                                 :prototype="{ value: '', opinion: 'meh' }"
                                 group="words"
-                                :custom-opinions
+                                :custom-opinions="formData.opinions"
                                 :maxitems="128"
                             />
                         </template>

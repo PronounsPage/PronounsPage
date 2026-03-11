@@ -4,19 +4,20 @@ import useConfig from './useConfig.ts';
 
 import { buildPronoun, buildPronounUsage } from '#shared/buildPronoun.ts';
 import type { Pronoun, PronounLibrary, PronounUsage } from '#shared/classes.ts';
-import opinions from '#shared/opinions.ts';
+import { resolveOpinion } from '#shared/opinions.ts';
+import type { OpinionWithDescription } from '#shared/opinions.ts';
 import type { Profile } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 
 export interface PronounOpinion extends PronounUsage {
     link: string;
-    opinion: string;
+    opinion: OpinionWithDescription;
 }
 
 export default (
     pronounLibrary: PronounLibrary,
-    profile: Ref<Partial<Pick<Profile, 'pronouns'>> | null>,
+    profile: Ref<Partial<Pick<Profile, 'pronouns' | 'opinions'> | null>>,
     translator: Translator,
 ) => {
     const config = useConfig();
@@ -27,7 +28,7 @@ export default (
             return [];
         }
         return (profile.value.pronouns ?? [])
-            .map(({ value: pronoun, opinion }) => {
+            .map(({ value: pronoun, opinion: opinionKey }): PronounOpinion | undefined => {
                 let link = pronoun
                     .trim()
                     .replace(new RegExp(`^${baseUrl}`), '')
@@ -41,7 +42,8 @@ export default (
                 }
 
                 const usage = buildPronounUsage(pronounLibrary, link, config, translator);
-                if (usage) {
+                const opinion = resolveOpinion(opinionKey, profile.value?.opinions, translator);
+                if (usage && opinion) {
                     return {
                         ...usage,
                         link,
@@ -61,7 +63,7 @@ export default (
             if (!pronoun) {
                 continue;
             }
-            const opinionValue = opinions[opinion]?.value || 0;
+            const opinionValue = opinion.value || 0;
             if (opinionValue > mainOpinion) {
                 mainPronoun = pronoun;
                 mainOpinion = opinionValue;
