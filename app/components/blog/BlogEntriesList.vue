@@ -25,11 +25,13 @@ const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`,
             slugs: props.posts,
         },
     });
+}, {
+    default: () => [],
 });
 </script>
 
 <template>
-    <Columnist :items="postsFull!" item-key="slug" :column-class="`col-12 col-sm-6 col-md-${col} mb-3`">
+    <Columnist :items="postsFull" item-key="slug" :column-class="`col-12 col-sm-6 col-md-${col} mb-3`">
         <template #default="{ item: post }">
             <BlogEntry :post :details />
         </template>
