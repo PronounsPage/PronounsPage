@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import opinions, { sentiments } from '#shared/opinions.ts';
+import opinions, { colours, sentiments, styles } from '#shared/opinions.ts';
 import type { Opinion } from '#shared/opinions.ts';
-import { colours, styles } from '#shared/styling.ts';
 
 const props = defineProps<{
     readonly?: boolean;
@@ -13,7 +12,7 @@ const modelValue = defineModel<Opinion[]>({ required: true });
 const showIconSelector = ref(false);
 
 const prototype = (): Opinion => {
-    return { icon: '', description: '', colour: '', style: '', sentiment: undefined };
+    return { icon: '', description: '', colour: undefined, style: undefined, sentiment: undefined };
 };
 
 const skipIcons = [...Object.values(opinions).map((op) => op.icon), 'ad', 'helicopter', 'meh'];

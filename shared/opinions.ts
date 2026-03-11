@@ -2,6 +2,8 @@ import type { Profile } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 
 export const sentiments = [2, 1, 0, -1] as const;
+export const colours = [undefined, 'pink', 'red', 'orange', 'brown', 'yellow', 'green', 'teal', 'blue', 'purple', 'grey'] as const;
+export const styles = [undefined, 'bold-italics', 'bold', 'italics', 'small', 'spoiler'] as const;
 
 export interface Opinion {
     /**
@@ -13,8 +15,16 @@ export interface Opinion {
     icon: string;
     description?: string;
     emoji?: string;
-    colour?: string;
-    style?: string;
+    /**
+     * text colour valid for both light and dark theme
+     * missing / undefined means default text color (black or white respectively)
+     */
+    colour?: typeof colours[number];
+    /**
+     * text style; might be overridden by markdown formatting in individual items
+     * missing / undefined means normal text
+     */
+    style?: typeof styles[number];
 }
 
 export type OpinionWithDescription = Opinion & Required<Pick<Opinion, 'description'>>;

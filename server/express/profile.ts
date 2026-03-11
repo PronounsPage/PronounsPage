@@ -31,7 +31,7 @@ import {
     PermissionAreas,
 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
-import { sentiments } from '#shared/opinions.ts';
+import { colours, sentiments, styles } from '#shared/opinions.ts';
 import { ProfileVisibility, applyProfileVisibilityRules } from '#shared/profile.ts';
 import type {
     LinkMetadata,
@@ -42,7 +42,6 @@ import type {
     ValueOpinion,
 } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
-import { colours, styles } from '#shared/styling.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
