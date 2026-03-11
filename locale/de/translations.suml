@@ -1254,6 +1254,10 @@ terms:
 privacy:
     header: 'Datenschutzbestimmung'
 
+
+ai-policy:
+    header: 'KI-Richtlinie'
+
 admin:
     header: 'Verwaltungsbereich'
     user:
