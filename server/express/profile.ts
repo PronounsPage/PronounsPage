@@ -31,6 +31,7 @@ import {
     PermissionAreas,
 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
+import { sentiments } from '#shared/opinions.ts';
 import { ProfileVisibility, applyProfileVisibilityRules } from '#shared/profile.ts';
 import type {
     LinkMetadata,
@@ -689,8 +690,11 @@ const cleanupBirthday = (config: Config, bd: string | null): string | null => {
 
 const cleanupOpinions = (opinions: Profile['opinions']) => {
     return Object.fromEntries(Object.entries(opinions)
-        .filter(([_, opinion]) => opinion.icon && opinion.description)
+        .filter(([_, opinion]) => {
+            return opinion.icon && opinion.description && (opinion.sentiment === undefined || sentiments.includes(opinion.sentiment));
+        })
         .map(([key, opinion]) => [key, {
+            sentiment: opinion.sentiment,
             icon: opinion.icon,
             description: opinion.description.substring(0, 36),
             colour: opinion.colour && colours.includes(opinion.colour) ? opinion.colour : undefined,

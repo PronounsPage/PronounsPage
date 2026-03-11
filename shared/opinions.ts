@@ -1,8 +1,15 @@
 import type { Profile } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 
+export const sentiments = [2, 1, 0, -1] as const;
+
 export interface Opinion {
-    value?: number;
+    /**
+     * sentiment values give a machine-evaluatable preference order of opinions
+     * +2 … -1: numeric values are explicit set for default opinions or by the user for custom ones
+     * missing / undefined behaves like 0 (neutral), but was automatically migrated
+     */
+    sentiment?: typeof sentiments[number];
     icon: string;
     description?: string;
     emoji?: string;
@@ -13,11 +20,11 @@ export interface Opinion {
 export type OpinionWithDescription = Opinion & Required<Pick<Opinion, 'description'>>;
 
 const opinions: Record<string, Opinion> = {
-    yes: { value: 3, icon: 's:heart', emoji: '❤️', colour: 'pink', style: 'bold' },
-    jokingly: { value: 1, icon: 'grin-tongue', emoji: '😜', colour: 'orange' },
-    close: { value: 1, icon: 'user-friends', emoji: '🫂', colour: 'red' },
-    meh: { value: 0, icon: 'thumbs-up', emoji: '👍' },
-    no: { value: -3, icon: 'thumbs-down', emoji: '👎', colour: 'grey', style: 'small' },
+    yes: { sentiment: 2, icon: 's:heart', emoji: '❤️', colour: 'pink', style: 'bold' },
+    jokingly: { sentiment: 1, icon: 'grin-tongue', emoji: '😜', colour: 'orange' },
+    close: { sentiment: 1, icon: 'user-friends', emoji: '🫂', colour: 'red' },
+    meh: { sentiment: 0, icon: 'thumbs-up', emoji: '👍' },
+    no: { sentiment: -1, icon: 'thumbs-down', emoji: '👎', colour: 'grey', style: 'small' },
 };
 export default opinions;
 

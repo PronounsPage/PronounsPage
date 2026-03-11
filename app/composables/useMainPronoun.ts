@@ -58,15 +58,15 @@ export default (
             return null;
         }
         let mainPronoun = buildPronoun(pronouns, config.profile.flags?.defaultPronoun, config, translator);
-        let mainOpinion = -1;
+        let mainSentiment = -1;
         for (const { pronoun, opinion } of pronounOpinions.value) {
             if (!pronoun) {
                 continue;
             }
-            const opinionValue = opinion.value || 0;
-            if (opinionValue > mainOpinion) {
+            const opinionSentiment = opinion.sentiment ?? 0;
+            if (opinionSentiment > mainSentiment) {
                 mainPronoun = pronoun;
-                mainOpinion = opinionValue;
+                mainSentiment = opinionSentiment;
             }
         }
 

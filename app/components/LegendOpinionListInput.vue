@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import opinions from '#shared/opinions.ts';
+import opinions, { sentiments } from '#shared/opinions.ts';
 import type { Opinion } from '#shared/opinions.ts';
 import { colours, styles } from '#shared/styling.ts';
 
@@ -12,8 +12,8 @@ const modelValue = defineModel<Opinion[]>({ required: true });
 
 const showIconSelector = ref(false);
 
-const prototype = () => {
-    return { icon: '', description: '', colour: '', style: '' };
+const prototype = (): Opinion => {
+    return { icon: '', description: '', colour: '', style: '', sentiment: undefined };
 };
 
 const skipIcons = [...Object.values(opinions).map((op) => op.icon), 'ad', 'helicopter', 'meh'];
@@ -73,6 +73,14 @@ const validation = (v: Opinion) => {
             <select v-model="s.val.style" :class="['form-control', s.val.style || 'text-muted']" :disabled="readonly" @change="s.update(s.val)">
                 <option v-for="st in styles" :key="st" :value="st">
                     {{ $t(`profile.opinions.styles.${st || '_'}`) }}
+                </option>
+            </select>
+            <select v-model="s.val.sentiment" class="form-control" :disabled="readonly" @change="s.update(s.val)">
+                <option :value="undefined" disabled>
+                    undefined
+                </option>
+                <option v-for="sentiment of sentiments" :key="sentiment ?? '_'" :value="sentiment">
+                    {{ sentiment }}
                 </option>
             </select>
 

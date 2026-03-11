@@ -6,7 +6,7 @@ import type { TermsEntryBasics } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { sleep, PermissionAreas } from '#shared/helpers.ts';
-import opinions from '#shared/opinions.ts';
+import { resolveOpinion } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
 import type { UserWithProfiles, Profile } from '#shared/profile.ts';
 import type { MarkdownPostData } from '#shared/types/blog.ts';
@@ -167,27 +167,15 @@ const selectMainPronouns = (profile: Partial<Profile>) => {
         return [];
     }
 
-    const best = [];
-    for (const { value: pronoun, opinion } of profile.pronouns) {
-        const opinionValue = opinions[opinion]?.value;
-        if (opinionValue !== undefined) {
-            if (opinionValue >= 0) {
-                best.push(pronoun);
-            }
-        } else {
-            const customOpinion = profile.opinions?.[opinion];
-            if (customOpinion !== undefined &&
-                customOpinion.colour !== 'grey' &&
-                customOpinion.style !== 'small' &&
-                !['ban', 'slash'].includes(customOpinion.icon) &&
-                !(customOpinion.icon || '').endsWith('-slash')
-            ) {
-                best.push(pronoun);
-            }
-        }
-    }
-
-    return best.slice(0, 3);
+    return profile.pronouns
+        .map(({ value: pronoun, opinion: opinionKey }) => ({
+            pronoun,
+            opinion: resolveOpinion(opinionKey, profile.opinions, translator),
+        }))
+        .filter(({ opinion }) => opinion !== undefined && (opinion.sentiment ?? 0) >= 0)
+        .toSorted((a, b) => (b.opinion!.sentiment ?? 0) - (a.opinion!.sentiment ?? 0))
+        .map(({ pronoun }) => pronoun)
+        .slice(0, 3);
 };
 const impersonate = async () => {
     // For some reason, nitro is having issues pulling the return type here
