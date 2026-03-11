@@ -57,7 +57,7 @@ const validation = (v: Opinion) => {
             <input
                 v-model="s.val.description"
                 class="form-control"
-                :readonly="readonly"
+                :disabled="readonly"
                 required
                 maxlength="36"
                 :placeholder="$t('profile.opinions.description')"
