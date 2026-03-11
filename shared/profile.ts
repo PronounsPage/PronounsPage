@@ -1,5 +1,5 @@
 import type { CustomEvent } from './calendar/helpers.ts';
-import type { Opinion } from './opinions.ts';
+import type { OpinionWithDescription } from './opinions.ts';
 import type { User } from './user.ts';
 
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
@@ -43,7 +43,7 @@ export interface Profile {
     credentialsName: string | null;
     card: string | null;
     cardDark: string | null;
-    opinions: Record<string, Opinion & { description: string }>;
+    opinions: Record<string, OpinionWithDescription>;
     circle: RelatedPerson[];
     sensitive: string[];
     markdown: boolean;
@@ -107,19 +107,10 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
     customFlags: Record<string, string>;
 }
 
-export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'opinions'
+export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks'
     | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
     username: string;
-    opinions: OpinionFormValue[];
     propagate: string[];
-}
-
-export interface OpinionFormValue {
-    key: string;
-    icon: string;
-    description: string;
-    colour: string;
-    style: string;
 }
 
 export enum ProfileVisibility {

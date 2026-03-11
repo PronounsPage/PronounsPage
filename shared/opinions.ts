@@ -1,3 +1,5 @@
+import type { Translator } from '#shared/translations/translator.ts';
+
 export interface Opinion {
     value?: number;
     icon: string;
@@ -7,6 +9,8 @@ export interface Opinion {
     style?: string;
 }
 
+export type OpinionWithDescription = Opinion & Required<Pick<Opinion, 'description'>>;
+
 const opinions: Record<string, Opinion> = {
     yes: { value: 3, icon: 's:heart', emoji: '❤️', colour: 'pink', style: 'bold' },
     jokingly: { value: 1, icon: 'grin-tongue', emoji: '😜', colour: 'orange' },
@@ -15,3 +19,12 @@ const opinions: Record<string, Opinion> = {
     no: { value: -3, icon: 'thumbs-down', emoji: '👎', colour: 'grey', style: 'small' },
 };
 export default opinions;
+
+export const addDescriptionToDefaultOpinion = (opinionKey: string, translator: Translator): OpinionWithDescription | undefined => {
+    if (Object.hasOwn(opinions, opinionKey)) {
+        return {
+            ...opinions[opinionKey],
+            description: translator.translate(`profile.opinion.${opinionKey}`),
+        };
+    }
+};

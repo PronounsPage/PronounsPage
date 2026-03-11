@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import opinions from '#shared/opinions.ts';
-import type { Opinion } from '#shared/opinions.ts';
+import type { OpinionWithDescription } from '#shared/opinions.ts';
 
 const props = withDefaults(defineProps<{
     word: string;
     opinion: string;
     link?: unknown;
     escape?: boolean;
-    customOpinions?: Record<string, Opinion & { description: string }>;
+    customOpinions?: Record<string, OpinionWithDescription>;
     markdown?: boolean;
 }>(), {
     escape: true,
@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
 
 const { $translator: translator } = useNuxtApp();
 
-const op = computed((): (Opinion & { description: string }) | null => {
+const op = computed((): OpinionWithDescription | null => {
     if (Object.hasOwn(opinions, props.opinion)) {
         return {
             ...opinions[props.opinion],

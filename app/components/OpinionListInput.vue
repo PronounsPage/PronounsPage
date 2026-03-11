@@ -1,12 +1,12 @@
 <script setup lang="ts" generic="T extends {value: string, opinion: string}">
 import opinions from '#shared/opinions.ts';
-import type { Opinion } from '#shared/opinions.ts';
+import type { OpinionWithDescription } from '#shared/opinions.ts';
 
 const props = withDefaults(defineProps<{
     prototype: T;
     group?: string;
     validation?: (value: T['value']) => string | null;
-    customOpinions: (Opinion & { description: string })[];
+    customOpinions: OpinionWithDescription[];
     maxlength?: number;
     maxitems?: number;
 }>(), {
