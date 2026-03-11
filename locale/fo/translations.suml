@@ -1187,6 +1187,8 @@ profile:
             - 'tekstur við ^háskrift^'
             - 'tekstur við ~lágskrift~'
             - 'brúk bakskák fyri at \\_óvirkað\\_ hendan setningsbygnað'
+        examplesLinks:
+            - '[leinki](https://example.com)'
     calendar:
         header: 'Kalendari'
         info:
