@@ -5,7 +5,7 @@ import { getH3Event } from 'h3-express';
 import { createEvents } from 'ics';
 import SQL from 'sql-template-strings';
 
-import { normalise } from '#server/user.ts';
+import { normaliseUsername as normalise } from '#server/utils/user.ts';
 import { Calendar, Day } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 import { handleErrorAsync } from '#shared/helpers.ts';

@@ -8,10 +8,9 @@ import { ulid } from 'ulid';
 
 import avatar from '#server/avatar.ts';
 import type { Database } from '#server/db.ts';
-import type { AuthenticatorRow, UserRow } from '#server/express/user.ts';
 import { rootDir } from '#server/paths.ts';
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
-import { now, newDate, sha256, PermissionAreas } from '#shared/helpers.ts';
+import { now, newDate, sha256 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
 import type { Opinion } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';

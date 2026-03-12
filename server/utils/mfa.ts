@@ -1,9 +1,4 @@
 import type { Database } from '#server/db.ts';
-import {
-    findAuthenticatorsByUser,
-    invalidateAuthenticator,
-} from '#server/express/user.ts';
-import type { UserRow } from '#server/express/user.ts';
 
 export type UserMfa<T> = T & {
     mfa: boolean;

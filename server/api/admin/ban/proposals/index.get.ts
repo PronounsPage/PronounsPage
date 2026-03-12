@@ -1,7 +1,7 @@
 import SQL from 'sql-template-strings';
 import { encodeTime } from 'ulid';
 
-import type { UserRow } from '#server/express/user.ts';
+import type { UserRow } from '#server/utils/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);

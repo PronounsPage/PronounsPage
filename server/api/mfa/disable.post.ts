@@ -1,6 +1,6 @@
 import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
-import { issueAuthentication } from '#server/express/user.ts';
+import { issueAuthentication } from '#server/utils/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 
 export default defineEventHandler(async (event) => {

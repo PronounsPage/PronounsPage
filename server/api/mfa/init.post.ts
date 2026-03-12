@@ -5,7 +5,7 @@ import { getLocale } from '#server/data.ts';
 import {
     saveAuthenticator,
     issueAuthentication,
-} from '#server/express/user.ts';
+} from '#server/utils/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 
 export default defineEventHandler(async (event) => {

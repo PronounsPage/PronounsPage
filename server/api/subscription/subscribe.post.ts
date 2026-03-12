@@ -3,7 +3,7 @@ import { ulid } from 'ulid';
 
 import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
-import { validateEmail } from '#server/express/user.ts';
+import { validateEmail } from '#server/utils/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { user, rawUser } = await useAuthentication(event);

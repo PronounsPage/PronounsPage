@@ -2,8 +2,8 @@ import SQL from 'sql-template-strings';
 
 import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
-import { issueAuthentication } from '#server/express/user.ts';
-import type { UserRow } from '#server/express/user.ts';
+import { issueAuthentication } from '#server/utils/user.ts';
+import type { UserRow } from '#server/utils/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user, rawUser } = await useAuthentication(event);

@@ -10,7 +10,7 @@ import type { Config } from '~~/locale/config.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadParseEnrichMarkdown } from '~~/server/data.ts';
 import type { Database } from '~~/server/db.ts';
-import type { UserRow } from '~~/server/express/user.ts';
+import type { UserRow } from '~~/server/utils/user.ts';
 import { rootDir } from '~~/server/paths.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 

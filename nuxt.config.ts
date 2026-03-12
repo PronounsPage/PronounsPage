@@ -47,6 +47,15 @@ const esBuildOptions = {
     },
 };
 
+const expressManagedRoutes = [
+    '/api/user/social/**',
+    '/api/user/social-redirect/**',
+    '/api/user/social-redirect-callback/**',
+    '/api/connect/**',
+    '/api/calendar/**',
+    '/api/queer-calendar/**',
+];
+
 export default defineNuxtConfig({
     modules: [
         '@pinia/nuxt',
@@ -138,24 +147,10 @@ export default defineNuxtConfig({
             },
         },
     },
-    serverHandlers: [
-        {
-            route: '/api/user/**',
-            handler: '~~/server/index.ts',
-        },
-        {
-            route: '/api/calendar/**',
-            handler: '~~/server/index.ts',
-        },
-        {
-            route: '/api/queer-calendar**',
-            handler: '~~/server/index.ts',
-        },
-        {
-            route: '/api/connect/**',
-            handler: '~~/server/index.ts',
-        },
-    ],
+    serverHandlers: expressManagedRoutes.map((route) => ({
+        route,
+        handler: './server/index.ts',
+    })),
     vite: {
         plugins: [
             sumlPlugin(),

@@ -1,6 +1,6 @@
 import SQL from 'sql-template-strings';
 
-import type { AuthenticatorRow } from '#server/express/user.ts';
+import type { AuthenticatorRow } from '#server/utils/user.ts';
 import { filterObjectKeys, PermissionAreas } from '#shared/helpers.ts';
 import type { Authenticator } from '#shared/user.ts';
 

@@ -1,7 +1,7 @@
 import SQL from 'sql-template-strings';
 
 import type { Database } from './db.ts';
-import type { AuthenticatorRow, UserRow } from './express/user.ts';
+import type { AuthenticatorRow, UserRow } from './utils/user.ts';
 import { config as socialLoginConfig } from './social.ts';
 
 const upsertBanArchive = async (db: Database, type: string, value: string): Promise<void> => {

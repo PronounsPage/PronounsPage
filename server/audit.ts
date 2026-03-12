@@ -5,8 +5,8 @@ import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import type { Database } from './db';
-import type { UserRow } from './express/user.ts';
+import type { Database } from '#server/db';
+import type { UserRow } from '#server/utils/user.ts';
 
 export interface Payload {
     userId?: string;

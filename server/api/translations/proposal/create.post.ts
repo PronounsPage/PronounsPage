@@ -3,7 +3,7 @@ import { ulid } from 'ulid';
 
 import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
-import { deduplicateEmailPreset } from '#server/express/user.ts';
+import { deduplicateEmailPreset } from '#server/utils/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { user, isGranted } = await useAuthentication(event);

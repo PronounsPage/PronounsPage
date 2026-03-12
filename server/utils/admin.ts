@@ -1,13 +1,12 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
-import type { UserRow } from '#server/express/user.ts';
+import type { LocaleStatsData, OverallStatsData } from '#server/buildStats.ts';
+import type { Database } from '#server/db.ts';
 import type { BanProposal, ModMessage } from '#shared/admin.ts';
 import { isGrantedForUser, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-import type { LocaleStatsData, OverallStatsData } from '~~/server/buildStats.ts';
-import type { Database } from '~~/server/db.ts';
 
 export interface StatRow {
     id: string;

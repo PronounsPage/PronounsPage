@@ -581,12 +581,12 @@ const addBrackets = (str: string): string => {
                                 </span>
                             </div>
                         </li>
-                        <li v-for="(providerOptions, provider) in socialProviders" :key="provider" :class="['list-group-item', socialConnections[provider] !== undefined ? 'profile-current' : '']">
+                        <li v-for="(providerOptions, provider) in socialProviders" :key="provider" :class="['list-group-item', socialConnections![provider] !== undefined ? 'profile-current' : '']">
                             <SocialConnection
-                                :provider="provider"
+                                :provider="provider as string"
                                 :provider-options="providerOptions"
-                                :connection="socialConnections[provider]"
-                                @disconnected="socialConnections[provider] = undefined"
+                                :connection="socialConnections![provider]"
+                                @disconnected="socialConnections![provider] = {}"
                                 @set-avatar="setAvatar"
                             />
                         </li>

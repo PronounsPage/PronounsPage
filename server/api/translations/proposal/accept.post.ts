@@ -2,7 +2,7 @@ import SQL from 'sql-template-strings';
 
 import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
-import { deduplicateEmailPreset } from '#server/express/user.ts';
+import { deduplicateEmailPreset } from '#server/utils/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user } = await useAuthentication(event);

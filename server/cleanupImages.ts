@@ -6,7 +6,7 @@ import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
 import { MainDatabase } from './db.ts';
 
 import type { Profile } from '#shared/profile.ts';
-import type { UserRow } from '~~/server/express/user.ts';
+import type { UserRow } from '~~/server/utils/user.ts';
 import type { SourceRow } from '~~/server/sources.ts';
 import type { TermRow } from '~~/server/terms.ts';
 import type { ProfileRow } from '~~/server/utils/profile.ts';

@@ -3,7 +3,7 @@ import { ulid } from 'ulid';
 
 import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
-import type { UserRow } from '#server/express/user.ts';
+import type { UserRow } from '#server/utils/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { user: authenticatedUser } = await useAuthentication(event);
