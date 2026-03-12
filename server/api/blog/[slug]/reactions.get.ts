@@ -1,6 +1,5 @@
 import { getPostReactions } from '#server/blog.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
-import { useAuthentication } from '#server/utils/auth.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
