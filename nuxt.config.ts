@@ -53,7 +53,7 @@ const expressManagedRoutes = [
     '/api/user/social-redirect-callback/**',
     '/api/connect/**',
     '/api/calendar/**',
-    '/api/queer-calendar/**',
+    '/api/queer-calendar**',
 ];
 
 export default defineNuxtConfig({
