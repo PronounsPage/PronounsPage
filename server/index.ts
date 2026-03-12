@@ -10,9 +10,6 @@ import './dotenv.ts';
 import { MainDatabase, AuditDatabase } from './db.ts';
 import calendarRoute from './express/calendar.ts';
 import grantOverridesRoute from './express/grantOverrides.ts';
-import mfaRoute from './express/mfa.ts';
-import profileRoute from './express/profile.ts';
-import subscriptionRoute from './express/subscription.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
@@ -75,10 +72,7 @@ router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
 router.use(userRoute);
-router.use(profileRoute);
-router.use(mfaRoute);
 router.use(calendarRoute);
-router.use(subscriptionRoute);
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
