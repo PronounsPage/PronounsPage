@@ -25,7 +25,16 @@ if (!config.census.enabled) {
 }
 
 const finishedAsyncData = useFetch('/api/census/finished');
-const countResponsesAsyncData = useFetch('/api/census/count');
+const countResponsesAsyncData = useFetch('/api/census/count', {
+    default: () => ({
+        all: 0,
+        nonbinary: 0,
+        usable: 0,
+        awaiting: 0,
+        graphs: {},
+    }),
+});
+
 await Promise.all([finishedAsyncData, countResponsesAsyncData]);
 
 const finished = finishedAsyncData.data;
@@ -170,7 +179,7 @@ watch(q, async (newValue, oldValue) => {
 onMounted(async () => {
     if (import.meta.client && !user) {
         const finishedEdition = window.localStorage.getItem(finishedEditionKey) ?? '0';
-        finished.value = config.census.latestEdition && parseInt(finishedEdition) === parseInt(config.census.latestEdition);
+        finished.value = !!(config.census.latestEdition && parseInt(finishedEdition) === parseInt(config.census.latestEdition));
         if (!finished.value) {
             finished.value = await $fetch('/api/census/finished');
         }

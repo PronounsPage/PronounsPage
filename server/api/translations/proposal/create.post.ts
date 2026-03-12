@@ -4,8 +4,6 @@ import { ulid } from 'ulid';
 import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
 import { deduplicateEmailPreset } from '#server/express/user.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
-import { TRANSLATION_STATUS } from '~~/locale/translations.ts';
 
 export default defineEventHandler(async (event) => {
     const { user, isGranted } = await useAuthentication(event);
@@ -24,7 +22,7 @@ export default defineEventHandler(async (event) => {
         await db.get(SQL`INSERT INTO translations (id, locale, tKey, tValue, status, author_id)
                              VALUES (${ulid()}, ${locale},
                                      ${tKey}, ${JSON.stringify(tValue)},
-                                     ${TRANSLATION_STATUS.AWAITING}, ${user.id})`);
+                                     ${TranslationStatus.Awaiting}, ${user.id})`);
     }
 
     await auditLog(event.context.auditDb, { user }, 'translations/proposed', {

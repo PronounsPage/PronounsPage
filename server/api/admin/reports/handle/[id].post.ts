@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 
 import { auditLog } from '#server/audit.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const { user, isGranted } = await useAuthentication(event);

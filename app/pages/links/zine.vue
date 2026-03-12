@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { InternalApi } from 'nitropack/types';
 import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
@@ -23,8 +24,8 @@ useSimpleHead({
         : null,
 }, translator);
 
-const { data: stats } = useFetch('/api/downloads', {
-    default: () => ({}),
+const { data: stats } = useFetch('/api/download/list', {
+    default: (): InternalApi['/api/download/list']['get'] => ({}),
 });
 
 const selectedFormat = ref<string | null>(null);

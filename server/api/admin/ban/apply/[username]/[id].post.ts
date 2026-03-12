@@ -5,8 +5,6 @@ import { archiveBan, liftBan } from '#server/ban.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
 import { profilesSnapshot } from '#server/express/profile.ts';
 import mailer from '#server/mailer.ts';
-import { fetchUserByUsername, normalise } from '#server/user.ts';
-import { PermissionAreas } from '#shared/helpers.ts';
 
 interface BanProposalRow {
     id: string;
@@ -63,13 +61,13 @@ export default defineEventHandler(async (event) => {
                 SET bannedReason = ${proposal.bannedReason},
                     bannedTerms = ${proposal.bannedTerms},
                     bannedBy = ${authenticatedUser!.id},
-                    banSnapshot = ${await profilesSnapshot(db, locale, normalise(username))}
+                    banSnapshot = ${await profilesSnapshot(db, locale, normaliseUsername(username))}
                 WHERE id = ${user.id}
             `);
         await archiveBan(db, user);
         await mailer(user.email, 'ban', await loadTranslator(locale), {
             reason: proposal.bannedReason,
-            username: normalise(username),
+            username: normaliseUsername(username),
         });
         await auditLog(
             auditDb,
