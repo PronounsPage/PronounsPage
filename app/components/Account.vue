@@ -68,7 +68,8 @@ const showTermsUpdate = ref(newDate() < new Date(2023, 3, 6) && !termsUpdateDism
 
 const profiles = computed(() => profilesData.value?.profiles);
 const setProfiles = (profiles: Record<string, Partial<Profile>>) => {
-    profilesData.value.profiles = profiles;
+    // @ts-expect-error There seems to be a type checking issue here
+    profilesData.value!.profiles = profiles;
 };
 
 const impersonationActive = computed(() => {

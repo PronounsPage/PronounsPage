@@ -576,7 +576,7 @@ export type ProfileRouteUserParam = Partial<Omit<User, 'bannedTerms'>> & {
 };
 
 export interface ProfileRouteReturn extends ProfileRouteUserParam {
-    profiles: Record<string, Partial<Profile>>;
+    profiles: Record<string, Profile>;
 }
 
 export const fetchProfilesRoute = async (
@@ -613,13 +613,13 @@ export const fetchProfilesRoute = async (
 
     delete user.email;
 
-    const profiles: Record<string, Partial<Profile>> = await fetchProfiles(
+    const profiles = (await fetchProfiles(
         req.db,
         locale,
         user.username!,
         isSelf,
         opts,
-    );
+    )) as Record<string, Profile>;
 
     // Depreciating v1 profiles
     // if (req.query.version !== '2') {
@@ -633,7 +633,7 @@ export const fetchProfilesRoute = async (
             req.user!,
             profile as Partial<Profile>,
             true,
-        );
+        ) as Profile;
     }
 
     return { ...user, profiles };

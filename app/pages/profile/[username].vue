@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
+import type { TermRowBasics } from '#server/terms.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import type { TermsEntryBasics } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
@@ -118,7 +119,7 @@ onMounted(async () => {
         if (isSafari()) {
             await sleep(500); // spread out less important requests, it seems to cause issues on safari
         }
-        terms.value = await $fetch('/api/terms/basics');
+        terms.value = await $fetch<TermRowBasics[]>('/api/terms/basics');
     }
     if (user.value && multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])) {
         authenticators.value = await $fetch(`/api/admin/authenticators/${user.value.id}`);
@@ -151,7 +152,7 @@ const checkForCard = async () => {
         return;
     }
     try {
-        const card = await $fetch('/api/profile/has-card');
+        const card = await $fetch<{ card: string; cardDark: string }>('/api/profile/has-card');
         if (card.card !== '' && card.cardDark !== '') {
             profile.value.card = card.card;
             profile.value.cardDark = card.cardDark;
@@ -191,7 +192,7 @@ const selectMainPronouns = (profile: Partial<Profile>) => {
 };
 const impersonate = async () => {
     // For some reason, nitro is having issues pulling the return type here
-    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`) as { token: string };
+    const { token } = await $fetch<{ token: string }>(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
     await router.push(`/${config.user.route}`);

@@ -3,7 +3,6 @@ import { SQL } from 'sql-template-strings';
 import { auditLog } from '#server/audit.ts';
 import { archiveBan, liftBan } from '#server/ban.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
-import { profilesSnapshot } from '#server/express/profile.ts';
 import mailer from '#server/mailer.ts';
 
 interface BanProposalRow {

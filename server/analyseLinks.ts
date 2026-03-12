@@ -8,7 +8,6 @@ import { printMemoryUsage } from './memory.ts';
 
 import { newDate, random } from '#shared/helpers.ts';
 import { LinkAnalyser } from '#shared/links.ts';
-import type { LinkRow } from '~~/server/express/profile.ts';
 
 const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 

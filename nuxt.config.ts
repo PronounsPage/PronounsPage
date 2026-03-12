@@ -140,7 +140,19 @@ export default defineNuxtConfig({
     },
     serverHandlers: [
         {
-            route: '/api/**',
+            route: '/api/user/**',
+            handler: '~~/server/index.ts',
+        },
+        {
+            route: '/api/calandar/**',
+            handler: '~~/server/index.ts',
+        },
+        {
+            route: '/api/queer-calandar**',
+            handler: '~~/server/index.ts',
+        },
+        {
+            route: '/api/connect/**',
             handler: '~~/server/index.ts',
         },
     ],
