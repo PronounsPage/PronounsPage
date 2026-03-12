@@ -22,8 +22,7 @@ import {
     lookup as socialLookup,
 } from '../social.ts';
 import type { SocialProfilePayload } from '../social.ts';
-
-import { addMfaInfo } from './mfa.ts';
+import { addMfaInfo } from '../utils/mfa.ts';
 
 import { getLocaleUrls } from '#root/shared/domain.ts';
 import { normalise } from '#server/user.ts';
