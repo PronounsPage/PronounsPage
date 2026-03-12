@@ -8,9 +8,9 @@ import type { NounsData } from '#shared/nouns.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Database } from '~~/server/db.ts';
-import type { UserRow } from '~~/server/utils/user.ts';
 import type { SourceRow } from '~~/server/sources.ts';
 import type { IsGrantedFn } from '~~/server/utils/auth.ts';
+import type { UserRow } from '~~/server/utils/user.ts';
 
 export interface NounRow {
     id: string;

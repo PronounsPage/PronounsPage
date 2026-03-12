@@ -10,9 +10,9 @@ import type { Config } from '~~/locale/config.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadParseEnrichMarkdown } from '~~/server/data.ts';
 import type { Database } from '~~/server/db.ts';
-import type { UserRow } from '~~/server/utils/user.ts';
 import { rootDir } from '~~/server/paths.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
+import type { UserRow } from '~~/server/utils/user.ts';
 
 export const renderPost = async (locale: LocaleCode, slug: string): Promise<string> => {
     const html = await $fetch(`${getUrlForLocale(locale)}/blog/render-helper/${slug}.html`) as string;

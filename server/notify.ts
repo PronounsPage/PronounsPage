@@ -3,8 +3,8 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 
 import { MainDatabase } from './db.ts';
-import type { UserRow } from './utils/user.ts';
 import mailer from './mailer.ts';
+import type { UserRow } from './utils/user.ts';
 
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';

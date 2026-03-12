@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
 import type { Database } from './db.ts';
-import type { AuthenticatorRow, UserRow } from './utils/user.ts';
 import { config as socialLoginConfig } from './social.ts';
+import type { AuthenticatorRow, UserRow } from './utils/user.ts';
 
 const upsertBanArchive = async (db: Database, type: string, value: string): Promise<void> => {
     await db.get(SQL`INSERT INTO bans (type, value) VALUES (${type}, ${value}) ON CONFLICT DO NOTHING`);
