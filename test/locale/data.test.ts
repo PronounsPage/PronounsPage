@@ -78,6 +78,13 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
             }
         }
     });
+    test('pronouns/pronouns.tsv contain valid MessageFormat 2 syntax', () => {
+        for (const pronoun of pronouns) {
+            if (pronoun.history) {
+                expect(pronoun.history).toBeValidMessageFormat2Syntax(`${pronoun.key}.history`);
+            }
+        }
+    });
     test('pronouns/pronounGroups.tsv match schema', () => {
         if (pronounGroups.length === 0) {
             return;
