@@ -14,11 +14,9 @@ export default defineEventHandler(async (event) => {
 
     const locale = getLocale(event);
 
-    const card = await db.get(SQL`
+    return await db.get<Pick<ProfileRow, 'card' | 'cardDark'>>(SQL`
             SELECT card, cardDark
             FROM profiles
             WHERE userId=${user.id} AND locale=${locale}
-        `);
-
-    return card;
+        `) ?? { card: null, cardDark: null };
 });

@@ -152,7 +152,7 @@ const checkForCard = async () => {
         return;
     }
     try {
-        const card = await $fetch<{ card: string; cardDark: string }>('/api/profile/has-card');
+        const card = await $fetch('/api/profile/has-card');
         if (card.card !== '' && card.cardDark !== '') {
             profile.value.card = card.card;
             profile.value.cardDark = card.cardDark;
