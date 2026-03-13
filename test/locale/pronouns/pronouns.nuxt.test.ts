@@ -1,14 +1,27 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 
-import { normaliseKey } from '#shared/buildPronoun.ts';
+import { normaliseKey, parsePronouns } from '#shared/buildPronoun.ts';
+import { Translator } from '#shared/translations/translator.ts';
+import { loadConfig } from '~/src/data.ts';
+import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
-import { loadTsv } from '~~/server/loader.ts';
+import type { Translations } from '~~/locale/translations.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { localesWithConfig } from '~~/test/locale/locales.ts';
+import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
+
+const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
+
+vi.mock('~/src/data.ts');
+vi.mocked(loadConfig).mockImplementation(async () => await loadSuml<Config>('locale/_base/config.suml'));
 
 const localesWithPronouns = localesWithConfig.filter(({ config }) => config.pronouns.enabled);
 
 describe.each(localesWithPronouns)('$code', async ({ code, config }) => {
     const pronounsRaw = await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`);
+    const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
+    const translator = new Translator(translations, baseTranslations, config);
+    const pronouns = parsePronouns(config, pronounsRaw);
 
     test('matches schema', async () => {
         const required = [
@@ -38,11 +51,5 @@ describe.each(localesWithPronouns)('$code', async ({ code, config }) => {
             }
         }
     });
-    test('contains valid MessageFormat 2 syntax', () => {
-        for (const pronoun of pronounsRaw) {
-            if (pronoun.history) {
-                expect(pronoun.history).toBeValidMessageFormat2Syntax(`${pronoun.key}.history`);
-            }
-        }
-    });
+    testValidMessageFormat2(pronounsRaw, ['history', 'description'], config, translator, pronouns);
 });

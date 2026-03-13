@@ -1,17 +1,16 @@
 import { parseMessage, visit } from 'messageformat';
-import { beforeAll, describe, expect, test, vi } from 'vitest';
-import { createMemoryHistory, createRouter } from 'vue-router';
+import { describe, expect, test, vi } from 'vitest';
 
 import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
-import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
+import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
@@ -49,45 +48,11 @@ describe.each(codes)('translations for $0', async (code) => {
     const pronouns = parsePronouns(config, await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`));
     const pronounGroups = parsePronounGroups(await loadTsv(`locale/${code}/pronouns/pronounGroups.tsv`));
 
-    beforeAll(() => {
-        // for router.options.ts
-        vi.mocked(loadConfig).mockImplementation(async () => config);
-    });
-
     test('match schema of base translations', () => {
         expect(translations).toMatchBaseTranslationSchema();
     });
 
-    test('contain valid MessageFormat 2 syntax', () => {
-        for (const { key, value } of listTranslations(translator)) {
-            expect(value).toBeValidMessageFormat2Syntax(key);
-        }
-    });
-
-    test('contain valid internal links', async () => {
-        const routes = await routerOptions.routes!(global.originalRoutes);
-        const router = createRouter({ routes, history: createMemoryHistory() });
-
-        for (const { key, value } of listTranslations(translator)) {
-            const message = parseMessage(value);
-            visit(message, {
-                markup(markup) {
-                    if (markup.kind === 'open' && markup.name === 'link') {
-                        if (markup.options?.to === undefined) {
-                            throw new Error(`${key}: to option of ${JSON.stringify(markup)} must be defined`);
-                        }
-                        if (markup.options.to.type === 'variable') {
-                            return;
-                        }
-                        const match = markup.options.to.value.match(/^(\/.+?)(?:\?.+)?(?:#.+)?$/);
-                        if (match) {
-                            expect(match[1]).toBeValidPath(router, config, translator, pronouns, key);
-                        }
-                    }
-                },
-            });
-        }
-    });
+    testValidMessageFormat2(listTranslations(translator), ['value'], config, translator, pronouns, false);
 
     test('pronouns.any.group.short contains variants for pronoun groups', () => {
         if (config.pronouns.any) {
