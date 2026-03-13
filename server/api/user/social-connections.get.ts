@@ -22,11 +22,7 @@ export default defineEventHandler(async (event) => {
         AND (validUntil IS NULL OR validUntil > ${now()})
     `);
 
-    const auths = {} as Record<string, object>;
-
-    for (const auth of authenticators) {
-        auths[auth.type] = JSON.parse(auth.payload);
-    }
-
-    return auths;
+    return Object.fromEntries(authenticators.map((authenticator) => {
+        return [authenticator.type, JSON.parse(authenticator.payload) as Record<string, string>];
+    }));
 });

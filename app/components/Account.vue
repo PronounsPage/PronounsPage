@@ -550,7 +550,7 @@ const addBrackets = (str: string): string => {
                             </label>
                         </div>
                     </template>
-                    <ul v-if="socialConnections !== null" class="list-group">
+                    <ul v-if="socialConnections !== undefined" class="list-group">
                         <li :class="['list-group-item', hasEmail ? 'profile-current' : '']">
                             <div class="d-md-flex justify-content-between align-items-center">
                                 <h4 class="my-md-0 d-flex align-items-center gap-2">
@@ -581,12 +581,12 @@ const addBrackets = (str: string): string => {
                                 </span>
                             </div>
                         </li>
-                        <li v-for="(providerOptions, provider) in socialProviders" :key="provider" :class="['list-group-item', socialConnections![provider] !== undefined ? 'profile-current' : '']">
+                        <li v-for="(providerOptions, provider) in socialProviders" :key="provider" :class="['list-group-item', socialConnections[provider] !== undefined ? 'profile-current' : '']">
                             <SocialConnection
-                                :provider="provider as string"
+                                :provider="provider"
                                 :provider-options="providerOptions"
-                                :connection="socialConnections![provider]"
-                                @disconnected="socialConnections![provider] = {}"
+                                :connection="socialConnections[provider]"
+                                @disconnected="socialConnections[provider] = {}"
                                 @set-avatar="setAvatar"
                             />
                         </li>
