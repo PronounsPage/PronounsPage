@@ -5,7 +5,7 @@ export const checkIsConfigEnabled = <M extends ConfigModule>(config: Config, mod
     if (!isEnabled(config, module)) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 };

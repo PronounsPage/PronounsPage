@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
     if (!config.links.enabled || !config.links.blog) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 

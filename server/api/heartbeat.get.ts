@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
 
         throw createError({
             status: 500,
-            statusMessage: 'Unexpected server error',
+            statusText: 'Unexpected server error',
         });
     }
 });

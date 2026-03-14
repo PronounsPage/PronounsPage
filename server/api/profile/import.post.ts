@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     if (!files || files.length !== 1) {
         throw createError({
             statusCode: 400,
-            message: 'One file expected',
+            statusText: 'One file expected',
         });
     }
 
@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
     if (contentParts.length !== 2) {
         throw createError({
             statusCode: 400,
-            message: 'profile.backup.error.signature',
+            statusText: 'profile.backup.error.signature',
         });
     }
 
@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
     if (!crypto.validate(payload, signature)) {
         throw createError({
             statusCode: 400,
-            message: 'profile.backup.error.signature',
+            statusText: 'profile.backup.error.signature',
         });
     }
 

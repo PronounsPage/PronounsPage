@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     if (!authenticatedUser) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
     const user = await db.get<Pick<UserRow, 'id'>>(SQL`
@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             statusCode: 400,
-            message: 'Missing user',
+            statusText: 'Missing user',
         });
     }
 

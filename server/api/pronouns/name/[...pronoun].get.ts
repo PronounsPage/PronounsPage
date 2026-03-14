@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     if (usage === null) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
     return usage.short.options.join(usage.short.glue);

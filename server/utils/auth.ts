@@ -38,7 +38,7 @@ export const checkPermission = (isGranted: IsGrantedFn, area?: PermissionAreas |
     if (!isGranted(area, locale)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 };

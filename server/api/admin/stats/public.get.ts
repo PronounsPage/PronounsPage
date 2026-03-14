@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
     if (statsAll === null) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 

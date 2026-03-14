@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     if (!user || user.mfa) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 

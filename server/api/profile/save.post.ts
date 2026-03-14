@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
         });
         throw createError({
             statusCode: 401,
-            message: 'Payload username does not match the token',
+            statusText: 'Payload username does not match the token',
         });
     }
 
@@ -67,7 +67,7 @@ export default defineEventHandler(async (event) => {
         });
         throw createError({
             statusCode: 400,
-            message: 'crud.validation.genericForm',
+            statusText: 'crud.validation.genericForm',
         });
     }
 

@@ -19,7 +19,7 @@ export default defineEventHandler(async (event: H3Event) => {
     if (!fs.existsSync(filepath)) {
         throw createError({
             statusCode: 404,
-            message: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 

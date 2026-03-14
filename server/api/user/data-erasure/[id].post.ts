@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     if (!isGranted([PermissionAreas.Superuser, PermissionAreas.Community])) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 

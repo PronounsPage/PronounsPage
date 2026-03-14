@@ -10,7 +10,7 @@ export default defineEventHandler(async (event: H3Event) => {
     if (!isGranted([PermissionAreas.Users, PermissionAreas.Community])) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 

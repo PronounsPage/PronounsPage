@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
     if (!pronoun) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
     return makePublicPronoun(pronoun, await getPronounExamples(event));

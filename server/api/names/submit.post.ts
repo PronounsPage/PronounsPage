@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 

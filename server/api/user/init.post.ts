@@ -69,7 +69,7 @@ export default defineEventHandler(async (event) => {
         await auditLog(auditDb, { user }, 'auth/blocked_archive_ban');
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 

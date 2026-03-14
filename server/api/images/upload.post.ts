@@ -74,7 +74,7 @@ export default defineEventHandler(async (event: H3Event) => {
         } catch {
             throw createError({
                 statusCode: 400,
-                message: 'error.invalidImage',
+                statusText: 'error.invalidImage',
             });
         }
 

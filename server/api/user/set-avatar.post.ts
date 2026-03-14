@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
     if (!isValidAvatarSource(source)) {
         throw createError({
             statusCode: 400,
-            message: 'Invalid avatar source',
+            statusText: 'Invalid avatar source',
         });
     }
 

@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
     if (!user || !blockedUser || user.id === blockedUser.id) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 

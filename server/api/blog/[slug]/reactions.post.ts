@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
     if (!config.links.enabled || !config.links.blog) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 
@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -29,8 +29,8 @@ export default defineEventHandler(async (event) => {
     if (!reactionOptions.includes(emoji)) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
-            message: 'Invalid emoji',
+            statusText: 'Bad Request',
+            statusText: 'Invalid emoji',
         });
     }
     const slug = getRouterParam(event, 'slug')!;

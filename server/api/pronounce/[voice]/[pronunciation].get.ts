@@ -77,7 +77,7 @@ export default defineEventHandler(async (event) => {
     if (!text || text.length > 256) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 
@@ -85,7 +85,7 @@ export default defineEventHandler(async (event) => {
     if (voiceKey === undefined || !(voiceKey in voices)) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 

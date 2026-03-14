@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     if (!filename || filename.includes('..')) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
+            statusText: 'Bad Request',
         });
     }
 
@@ -25,7 +25,7 @@ export default defineEventHandler(async (event) => {
     } catch (err) {
         throw createError({
             statusCode: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 });

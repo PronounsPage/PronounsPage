@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
     if (!user || user.mfa) {
         throw createError({
             statusCode: 401,
-            message: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
     if (!verified) {
         throw createError({
             statusCode: 400,
-            message: 'Invalid token',
+            statusText: 'Invalid token',
         });
     }
 

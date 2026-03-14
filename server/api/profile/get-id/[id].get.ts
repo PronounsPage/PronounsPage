@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             statusCode: 404,
-            message: 'User not found',
+            statusText: 'User not found',
         });
     }
 

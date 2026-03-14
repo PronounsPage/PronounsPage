@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     if (fields === undefined || !identifier) {
         throw createError({
             statusCode: 400,
-            message: 'Unsupported provider',
+            statusText: 'Unsupported provider',
         });
     }
 

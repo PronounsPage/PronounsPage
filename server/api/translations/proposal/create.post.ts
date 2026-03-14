@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 

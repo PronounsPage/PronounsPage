@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
     if (!getRouterParam(event, 'id')?.endsWith('.png')) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 
@@ -43,7 +43,7 @@ export default defineEventHandler(async (event) => {
     if (!nounRow) {
         throw createError({
             status: 404,
-            statusMessage: 'Not Found',
+            statusText: 'Not Found',
         });
     }
 

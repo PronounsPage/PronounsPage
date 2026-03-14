@@ -19,13 +19,13 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw createError({
             statusCode: 400,
-            message: 'Missing user',
+            statusText: 'Missing user',
         });
     }
     if (!body.comment) {
         throw createError({
             statusCode: 400,
-            message: 'Missing comment',
+            statusText: 'Missing comment',
         });
     }
 
