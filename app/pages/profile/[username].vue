@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
-import type { TermRowBasics } from '#server/terms.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import type { TermsEntryBasics } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
@@ -119,7 +118,7 @@ onMounted(async () => {
         if (isSafari()) {
             await sleep(500); // spread out less important requests, it seems to cause issues on safari
         }
-        terms.value = await $fetch<TermRowBasics[]>('/api/terms/basics');
+        terms.value = await $fetch('/api/terms/basics');
     }
     if (user.value && multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])) {
         authenticators.value = await $fetch(`/api/admin/authenticators/${user.value.id}`);
@@ -192,7 +191,7 @@ const selectMainPronouns = (profile: Partial<Profile>) => {
 };
 const impersonate = async () => {
     // For some reason, nitro is having issues pulling the return type here
-    const { token } = await $fetch<{ token: string }>(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
     await router.push(`/${config.user.route}`);
@@ -218,7 +217,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     if (!config.blog) {
         return [];
     }
-    return (await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
+    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
 }, {
     lazy: true,
 });
@@ -298,7 +297,7 @@ const embedCode = computed(() => {
                                 <T>links.blogLatest</T>
                             </h2>
                         </template>
-                        <BlogEntriesList :posts="latestPosts!" :col="6" />
+                        <BlogEntriesList :posts="latestPosts! as MarkdownPostData[]" :col="6" />
                     </Loading>
                 </div>
             </section>
