@@ -42,7 +42,7 @@ home:
         base: 'Ausgehend von'
         alt: 'Du kannst auch austauschbare Formen in jedes Feld eintragen, z.B. {#code}er&sie{/code} = „er“ oder „sie“.'
         pronunciation: >
-            Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination {#kbd}Alt Gr+&lt;{/kbd}) hinzufügst.
+            Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination {#kbd}Alt Gr+<{/kbd}) hinzufügst.
             Benutze dafür die {#link to=|https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen|}Lautschrift IPA (Internationales Phonetisches Alphabet){/link}.
             Ein Beispiel wäre: {#code}sier|zi:ɐ̯{/code} = „sier“, ausgesprochen wie /zi:ɐ̯/.
         compressedAlternative: 'komprimierte Formatierung verwenden'
