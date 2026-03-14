@@ -8,13 +8,12 @@ import type { UserRow } from '#server/express/user.ts';
 export default defineEventHandler(async (event) => {
     const { isGranted, user, rawUser } = await useAuthentication(event);
     let email = getRouterParam(event, 'email')!;
-    if (
-        !isGranted([PermissionAreas.Superuser, PermissionAreas.Impersonate]) ||
-        (
-            (isGranted([PermissionAreas.Users, PermissionAreas.Community])) &&
-            !['example@pronouns.page'].includes(email)
-        )
-    ) {
+    const canImpersonateEveryone = isGranted([PermissionAreas.Superuser, PermissionAreas.Impersonate]);
+
+    const canImpersonateExample = isGranted([PermissionAreas.Users, PermissionAreas.Community]) &&
+        ['example@pronouns.page'].includes(email);
+
+    if (!canImpersonateEveryone && !canImpersonateExample) {
         throw createError({
             status: 401,
             statusText: 'Unauthorised',
