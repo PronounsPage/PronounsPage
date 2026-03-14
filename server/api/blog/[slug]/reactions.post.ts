@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
         throw createError({
             status: 400,
             statusText: 'Bad Request',
-            statusText: 'Invalid emoji',
+            message: 'Invalid emoji',
         });
     }
     const slug = getRouterParam(event, 'slug')!;
