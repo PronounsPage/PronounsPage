@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 
 import { getLocale } from '#server/data.ts';
-import type { UserRow } from '#server/utils/user.ts';
 import type { User } from '#shared/user.ts';
 
 export default defineEventHandler(async (event) => {
@@ -12,7 +11,7 @@ export default defineEventHandler(async (event) => {
 
     const locale = getLocale(event);
 
-    const user = await db.get<UserRow>(SQL`
+    const user = await db.get<User>(SQL`
             SELECT
                 users.id,
                 users.username,
@@ -43,6 +42,6 @@ export default defineEventHandler(async (event) => {
             db,
         },
         locale,
-        user as User,
+        user,
     );
 });
