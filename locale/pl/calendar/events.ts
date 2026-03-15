@@ -135,7 +135,7 @@ export default [
     new Event('{#link to=|https://www.paradarownosci.pl/|}Parada Równości w Warszawie{/link}', 'LGBTQ', 6, dayYear(14, 2025), EventLevel.Day),
 
     // marsze i eventy 2026
-    ...await loadMiastaMaszerujace(2026),
+    //...await loadMiastaMaszerujace(2026),
 
     // --- dynamic date ---
 
