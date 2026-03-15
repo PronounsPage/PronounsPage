@@ -1,14 +1,15 @@
 import SQL from 'sql-template-strings';
 
-import type { UserRow } from '#server/express/user.ts';
-
-interface UserData extends Pick<UserRow, 'id' | 'roles' | 'username'> {
-    translationCount: number;
-    profiles: {
-        teamName: string;
-        footerName: string;
-    }[];
-}
+const create404Error = () => createError({
+    status: 404,
+    statusText: 'Not Found',
+    data: [
+        'We are unable to locate your account using the information provided to us by Discord.',
+        'Please insure you have COMPLETELY followed all of the steps shown in the verification channel.',
+        'If you are still having an issue after confirming the above,',
+        'please contact the Modmail bot for further assistance.',
+    ].join(' '),
+});
 
 export default defineEventHandler(async (event) => {
     const discordConfig = getDiscordConfig(event);
@@ -48,42 +49,50 @@ export default defineEventHandler(async (event) => {
         headers: { Authorization: `Bearer ${token.access_token}` },
     }).then((res) => res.json());
 
-    const dbUser = await db.get<UserData>(
-        SQL`SELECT users.id, users.roles, users.username,
-        (
-            SELECT count(*) FROM translations
-            WHERE status >= 1 AND author_id = users.id
-            LIMIT 1
-        ) AS translationCount,
-        (
-            SELECT teamName, footerName FROM profiles
-            WHERE userId = users.id
-        ) AS profiles
-        FROM social_lookup
+    const initDBUser = await db.get<{ username: string }>(
+        SQL`
+        SELECT users.username FROM social_lookup
         LEFT JOIN users on social_lookup.userId = users.id
-        WHERE social_lookup.provider = 'discord' AND social_lookup.identifier = ${data.uid};`,
+        WHERE social_lookup.provider = 'discord' AND social_lookup.identifier = ${data.id};`,
     );
 
-    if (!dbUser) {
-        throw createError({
-            status: 404,
-            statusText: 'Not Found',
-            data: [
-                'We are unable to locate your account using the information provided to us by Discord.',
-                'Please insure you have COMPLETELY followed all of the steps shown in the verification channel.',
-                'If you are still having an issue after confirming the above,',
-                'please contact the Modmail bot for further assistance.',
-            ].join(' '),
-        });
+    if (!initDBUser) {
+        throw create404Error();
     }
 
-    const isTeam = (
-        (dbUser.roles && dbUser.roles.length > 0) ||
-        (dbUser.translationCount !== undefined && dbUser.translationCount > 0) ||
-        dbUser.profiles.some(
-            ({ teamName, footerName }) => [teamName, footerName].some(Boolean),
-        )
+    const state = {
+        isuser: true,
+        isteam: false,
+    };
+
+    const user = await db.get<{ id: string; roles: string[] }>(
+        SQL`SELECT id, roles FROM users WHERE username=${initDBUser.username}`,
     );
+
+    if (!user) {
+        throw create404Error();
+    }
+
+    if (user.roles.length > 0) {
+        state.isteam = true;
+    }
+
+    const translationCountByContributor = await db.get<{ c: number }>(SQL`
+            SELECT count(*) AS c FROM translations
+                WHERE status >= ${TranslationStatus.Approved} AND author_id=${user.id}
+                LIMIT 1
+        `);
+
+    if (translationCountByContributor !== undefined && translationCountByContributor.c > 0) {
+        state.isteam = true;
+    }
+    const profiles = await db.all<{ teamName: string; footerName: string }>(
+        SQL`SELECT teamName, footerName FROM profiles WHERE userId=${user.id}`,
+    );
+
+    if (profiles.some((profile) => profile.teamName !== '' || profile.footerName !== '')) {
+        state.isteam = true;
+    }
 
     await fetch(
         `${discordConfig.base}/users/@me/applications/${discordConfig.clientId}/role-connection`,
@@ -95,11 +104,8 @@ export default defineEventHandler(async (event) => {
             },
             body: JSON.stringify({
                 platform_name: 'Pronouns.Page',
-                platform_username: dbUser.username,
-                metadata: {
-                    isteam: isTeam,
-                    isuser: true,
-                },
+                platform_username: initDBUser.username,
+                metadata: state,
             }),
         },
     );
