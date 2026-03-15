@@ -583,9 +583,12 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.birthday</T>
                     </template>
                     <template #birthday>
-                        <p class="small text-muted">
-                            <T>profile.birthdayInfo</T>
-                        </p>
+                        <div class="alert alert-info">
+                            <p class="small mb-0">
+                                <Icon v="info-circle" />
+                                <T>profile.birthdayInfo</T>
+                            </p>
+                        </div>
                         <div class="input-group mb-3">
                             <datepicker
                                 v-model="formData.birthday"
@@ -615,9 +618,12 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.timezone.header</T>
                     </template>
                     <template #timezone>
-                        <p class="small text-muted">
-                            <T>profile.timezone.info</T>
-                        </p>
+                        <div class="alert alert-info">
+                            <p class="small mb-0">
+                                <Icon v="info-circle" />
+                                <T>profile.timezone.info</T>
+                            </p>
+                        </div>
                         <TimezoneSelect v-model="formData.timezone" />
                         <PropagateCheckbox v-if="otherProfiles > 0" field="timezone" :before="beforeChanges.timezone" :after="formData.timezone" @change="propagateChanged" />
                     </template>
