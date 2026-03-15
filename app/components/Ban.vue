@@ -169,7 +169,7 @@ const report = async () => {
 };
 const block = async () => {
     await dialogue.confirm(translator.translate('profile.blocks.confirm', { username: props.user.username }), 'danger');
-    await dialogue.postWithAlertOnError(`/api/user/block/create/${props.user.id}`);
+    await dialogue.postWithAlertOnError(`/api/user/create/${props.user.id}`);
     window.location.reload();
 };
 const copyProposal = (proposal: BanProposal) => {
