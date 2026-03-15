@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import { upgradeToV2 } from '#server/profileV2.ts';
 import { isValidLink } from '#shared/helpers.ts';
@@ -12,7 +11,6 @@ import type { SaveProfilePayload } from '#shared/profile.ts';
 export default defineEventHandler(async (event) => {
     const { user, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     let body = await readBody(event);
 
     if (!user) {
@@ -23,7 +21,7 @@ export default defineEventHandler(async (event) => {
     }
 
     if (body.username && user.username !== body.username) {
-        await auditLog(auditDb, { user }, 'profile/username_mismatch', {
+        await auditLog(event, 'profile/username_mismatch', {
             intended: body.username,
             token: user.username,
         });
@@ -62,9 +60,7 @@ export default defineEventHandler(async (event) => {
         profile.customEvents.length > 100 ||
         !Object.values(ProfileVisibility).includes(profile.visibility)
     ) {
-        await auditLog(auditDb, { user }, 'profile/form_validation_failed', {
-            ...body,
-        });
+        await auditLog(event, 'profile/form_validation_failed', body);
         throw createError({
             statusCode: 400,
             statusText: 'crud.validation.genericForm',
@@ -287,7 +283,7 @@ export default defineEventHandler(async (event) => {
                     ${ulid()}, ${user.id}, null, 1,
                     ${sus.join(', ')}, 0, ${snapshot});
             `);
-        await auditLog(auditDb, { user }, 'profile/triggered_report', { ...body });
+        await auditLog(event, 'profile/triggered_report', { ...body });
     }
 
     if (profile.teamName) {
@@ -299,7 +295,7 @@ export default defineEventHandler(async (event) => {
         SQL`UPDATE users SET inactiveWarning = null WHERE id = ${user.id}`,
     );
 
-    await auditLog(auditDb, { user }, 'profile/updated', { ...body, locale });
+    await auditLog(event, 'profile/updated', { ...body, locale });
 
     return await fetchProfiles(db, locale, user.username, true);
 });

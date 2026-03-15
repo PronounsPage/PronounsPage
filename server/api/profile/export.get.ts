@@ -3,7 +3,6 @@ import zlib from 'node:zlib';
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
 import { s3, s3BucketParams } from '#server/cloudServices.ts';
 import crypto from '#server/crypto.ts';
 import { newDate } from '#shared/helpers.ts';
@@ -11,7 +10,6 @@ import { newDate } from '#shared/helpers.ts';
 export default defineEventHandler(async (event) => {
     const { user } = await useAuthentication(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
 
     if (!user || user.bannedReason) {
         throw createError({
@@ -71,9 +69,7 @@ export default defineEventHandler(async (event) => {
         }
     }
 
-    await auditLog(auditDb, { user }, 'profile/exported', {
-        profiles,
-    });
+    await auditLog(event, 'profile/exported', { profiles });
 
     const payload = Buffer.from(
         JSON.stringify({

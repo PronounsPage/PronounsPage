@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import { approveSourceEntry } from '#server/sources.ts';
 import { clearKey, PermissionAreas } from '#shared/helpers.ts';
@@ -35,11 +34,11 @@ export default defineEventHandler(async (event) => {
             ${user.id}, ${body.base}
         )
     `);
-    await auditLog(event.context.auditDb, { user }, 'sources/submitted', body);
+    await auditLog(event, 'sources/submitted', body);
 
     if (isGranted(PermissionAreas.Sources)) {
         await approveSourceEntry(db, id, locale);
-        await auditLog(event.context.auditDb, { user }, 'sources/approved', { id });
+        await auditLog(event, 'sources/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

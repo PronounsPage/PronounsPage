@@ -1,14 +1,11 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
-import type { UserRow } from '#server/utils/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { user: authenticatedUser } = await useAuthentication(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const username = getRouterParam(event, 'username') as string;
     const body = await readBody(event);
 
@@ -39,10 +36,7 @@ export default defineEventHandler(async (event) => {
             );
         `);
 
-    await auditLog(auditDb, { user: authenticatedUser }, 'mod/reported', {
-        userId: user.id,
-        comment: body.comment,
-    });
+    await auditLog(event, 'mod/reported', { userId: user.id, comment: body.comment });
 
     return 'OK';
 });

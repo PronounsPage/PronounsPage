@@ -1,18 +1,10 @@
 import { SQL } from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
-
 export default defineEventHandler(async (event) => {
-    const { isGranted, user, rawUser } = await useAuthentication(event);
-    if (!isGranted([PermissionAreas.Panel, PermissionAreas.External])) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    const { isGranted, user } = await useAuthentication(event);
+    checkPermission(isGranted, [PermissionAreas.Panel, PermissionAreas.External]);
 
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
 
     const body = await readBody(event);
 
@@ -23,8 +15,7 @@ export default defineEventHandler(async (event) => {
         `);
 
     await auditLog(
-        auditDb,
-        { user, rawUser },
+        event,
         'team/updated_timesheets',
         {
             timesheets: body.timesheets,

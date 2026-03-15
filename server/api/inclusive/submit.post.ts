@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import { approveInclusiveEntry } from '#server/inclusive.ts';
 
@@ -33,11 +32,11 @@ export default defineEventHandler(async (event) => {
             ${body.categories.join(',')}, ${JSON.stringify(body.links)}, ${body.clarification || null}
         )
     `);
-    await auditLog(event.context.auditDb, { user }, 'inclusive/submitted', { ...body });
+    await auditLog(event, 'inclusive/submitted', { ...body });
 
     if (isGranted(PermissionAreas.Inclusive)) {
         await approveInclusiveEntry(db, id, locale);
-        await auditLog(event.context.auditDb, { user }, 'inclusive/approved', { id });
+        await auditLog(event, 'inclusive/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

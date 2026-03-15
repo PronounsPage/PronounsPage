@@ -1,7 +1,5 @@
 import SQL from 'sql-template-strings';
 
-import type { UserRow } from '#server/utils/user.ts';
-
 interface UserData extends Pick<UserRow, 'id' | 'roles' | 'username'> {
     translationCount: number;
     profiles: {

@@ -1,12 +1,8 @@
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
-import type { UserRow } from '#server/utils/user.ts';
-
 export default defineEventHandler(async (event) => {
     const { user: authenticatedUser } = await useAuthentication(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const username = getRouterParam(event, 'username') as string;
 
     if (!authenticatedUser) {
@@ -32,8 +28,7 @@ export default defineEventHandler(async (event) => {
         `);
 
     await auditLog(
-        auditDb,
-        { user: authenticatedUser },
+        event,
         'profile/removed_self_from_circle',
         {
             userId: user.id,

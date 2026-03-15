@@ -5,12 +5,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     const locale = getRouterParam(event, 'locale');
 
-    if (!isGranted([PermissionAreas.Users, PermissionAreas.Community])) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const formatDate = Intl.DateTimeFormat('en-GB', {
         dateStyle: 'short',

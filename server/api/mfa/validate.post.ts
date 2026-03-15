@@ -1,24 +1,16 @@
 import speakeasy from 'speakeasy';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
 import { env } from '#server/env.ts';
-import {
-    findAuthenticatorsByUser,
-    issueAuthentication,
-    fetchLoginAttempts,
-    saveLoginAttempts,
-} from '#server/utils/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 
 export default defineEventHandler(async (event) => {
-    const { user, rawUser } = await useAuthentication(event);
+    const { rawUser } = await useAuthentication(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const body = await readBody(event);
 
     if (!rawUser || !rawUser.mfaRequired) {
-        await auditLog(auditDb, { user, rawUser }, 'auth/mfa_token_expired');
+        await auditLog(event, 'auth/mfa_token_expired');
         return {
             error: 'user.tokenExpired',
         };
@@ -43,18 +35,14 @@ export default defineEventHandler(async (event) => {
                     { mfa: false, mfaRequired: false },
                 );
 
-                await auditLog(
-                    auditDb,
-                    { user, rawUser },
-                    'auth/mfa_recovery_successful',
-                );
+                await auditLog(event, 'auth/mfa_recovery_successful');
 
                 setCookie(event, 'token', token, longtimeCookieSetting);
                 return { token };
             }
         }
 
-        await auditLog(auditDb, { user, rawUser }, 'auth/mfa_recovery_failed');
+        await auditLog(event, 'auth/mfa_recovery_failed');
         return { error: 'user.code.invalid' };
     }
 
@@ -67,7 +55,7 @@ export default defineEventHandler(async (event) => {
         authenticator.userId!,
     );
     if (block) {
-        await auditLog(auditDb, { user, rawUser }, 'auth/mfa_too_many_attempts');
+        await auditLog(event, 'auth/mfa_too_many_attempts');
         return { error: 'user.tooManyAttempts' };
     }
 
@@ -90,7 +78,7 @@ export default defineEventHandler(async (event) => {
             firstAttemptAt || new Date(),
         );
 
-        await auditLog(auditDb, { user, rawUser }, 'auth/mfa_validation_failed');
+        await auditLog(event, 'auth/mfa_validation_failed');
         return { error: 'user.code.invalid' };
     }
 
@@ -98,7 +86,7 @@ export default defineEventHandler(async (event) => {
         mfaRequired: false,
     });
 
-    await auditLog(auditDb, { user, rawUser }, 'auth/mfa_validation_successful');
+    await auditLog(event, 'auth/mfa_validation_successful');
 
     setCookie(event, 'token', token, longtimeCookieSetting);
     return { token };

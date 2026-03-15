@@ -1,15 +1,10 @@
 import speakeasy from 'speakeasy';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
-import {
-    saveAuthenticator,
-    issueAuthentication,
-} from '#server/utils/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 
 export default defineEventHandler(async (event) => {
-    const { user, rawUser } = await useAuthentication(event);
+    const { user } = await useAuthentication(event);
     const db = useDatabase(event);
     const auditDb = useAuditDatabase(event);
     const body = await readBody(event);
@@ -44,7 +39,7 @@ export default defineEventHandler(async (event) => {
 
     const token = await issueAuthentication(db, getLocale(event), user);
 
-    await auditLog(auditDb, { user, rawUser }, 'auth/mfa_initialised');
+    await auditLog(event, 'auth/mfa_initialised');
 
     setCookie(event, 'token', token, longtimeCookieSetting);
 

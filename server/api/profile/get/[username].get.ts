@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 
 import { getLocale } from '#server/data.ts';
-import type { UserRow } from '#server/utils/user.ts';
 import type { User } from '#shared/user.ts';
 
 export default defineEventHandler(async (event) => {

@@ -1,20 +1,13 @@
 import { SQL } from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
 import mailer from '#server/mailer.ts';
 
 export default defineEventHandler(async (event) => {
-    const { isGranted, user: authenticatedUser, rawUser } = await useAuthentication(event);
-    if (!isGranted([PermissionAreas.Users, PermissionAreas.Community])) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    const { isGranted, user: authenticatedUser } = await useAuthentication(event);
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const username = getRouterParam(event, 'username')!;
     const user = await fetchUserByUsername(db, username);
 
@@ -51,8 +44,7 @@ export default defineEventHandler(async (event) => {
     }
 
     await auditLog(
-        auditDb,
-        { user: authenticatedUser, rawUser },
+        event,
         'mod/overwrote_content_warnings',
         {
             userId: user.id,

@@ -29,15 +29,15 @@ export const auditLog = async (
     payload?: Record<string, unknown>,
 ) => {
     const auditDb = useAuditDatabase(event);
-    const { user: authenticatedUser, rawUser } = await useAuthentication(event);
+    const { user, rawUser } = await useAuthentication(event);
     try {
         const compressedPayload = payload
             ? await gzip(Buffer.from(JSON.stringify(payload)) as Uint8Array)
             : null;
 
-        const user = authenticatedUser || rawUser || { id: null, username: null };
+        const resolvedUser = user || rawUser || { id: null, username: null };
         await auditDb.get(SQL`INSERT INTO audit_log (id, userId, aboutUserId, username, event, payload) VALUES (
-                ${ulid()}, ${user.id}, ${payload?.userId || null}, ${user.username}, ${auditEvent}, ${compressedPayload}
+                ${ulid()}, ${resolvedUser.id}, ${payload?.userId || null}, ${resolvedUser.username}, ${auditEvent}, ${compressedPayload}
             )`);
     } catch (error) {
         Sentry.captureException(error);

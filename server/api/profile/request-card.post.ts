@@ -1,12 +1,10 @@
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
 
 export default defineEventHandler(async (event) => {
-    const { user, rawUser } = await useAuthentication(event);
+    const { user } = await useAuthentication(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
 
     const { dark } = getQuery(event);
 
@@ -33,7 +31,7 @@ export default defineEventHandler(async (event) => {
             `);
     }
 
-    await auditLog(auditDb, { user, rawUser }, 'profile/requested_card_image');
+    await auditLog(event, 'profile/requested_card_image');
 
     return 'OK';
 });
