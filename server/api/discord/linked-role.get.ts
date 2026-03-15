@@ -1,17 +1,10 @@
 export default defineEventHandler(async (event) => {
-    const { discord, public: { discord: publicDiscord } } = useRuntimeConfig();
+    const { clientId, redirectUri, base } = getDiscordConfig(event);
 
-    const configs = {
-        discordToken: discord.token,
-        discordClientId: publicDiscord.clientId,
-        discordClientSecret: discord.clientSecret,
-        discordRedirectUri: publicDiscord.redirectUri,
-    };
-
-    const OAUTH_URL = Object.assign(new URL('/oauth2/authorize', BASE_DISCORD_URI), {
+    const OAUTH_URL = Object.assign(new URL('/oauth2/authorize', base), {
         search: new URLSearchParams({
-            client_id: configs.discordClientId,
-            redirect_uri: configs.discordRedirectUri,
+            client_id: clientId,
+            redirect_uri: redirectUri,
             response_type: 'code',
             scope: [
                 'role_connections.write',

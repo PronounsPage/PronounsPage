@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const token = await fetch(`${BASE_DISCORD_URI}/oauth2/token`, {
+    const token = await fetch(`${discordConfig.base}/oauth2/token`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(
@@ -44,7 +44,7 @@ export default defineEventHandler(async (event) => {
         ),
     }).then((res) => res.json());
 
-    const data = await fetch(`${BASE_DISCORD_URI}/users/@me`, {
+    const data = await fetch(`${discordConfig.base}/users/@me`, {
         headers: { Authorization: `Bearer ${token.access_token}` },
     }).then((res) => res.json());
 
@@ -86,7 +86,7 @@ export default defineEventHandler(async (event) => {
     );
 
     await fetch(
-        `${BASE_DISCORD_URI}/users/@me/applications/${discordConfig.clientId}/role-connection`,
+        `${discordConfig.base}/users/@me/applications/${discordConfig.clientId}/role-connection`,
         {
             method: 'PUT',
             headers: {

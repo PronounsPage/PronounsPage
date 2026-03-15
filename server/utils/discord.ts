@@ -1,14 +1,13 @@
 import type { H3Event } from 'h3';
 
 export const getDiscordConfig = (event: H3Event) => {
-    const { discord, public: { discord: publicDiscord } } = useRuntimeConfig(event);
+    const runtimeConfig = useRuntimeConfig(event);
 
     return {
-        token: discord.token,
-        clientId: publicDiscord.clientId,
-        clientSecret: discord.clientSecret,
-        redirectUri: publicDiscord.redirectUri,
+        token: runtimeConfig.discord.token,
+        clientSecret: runtimeConfig.discord.clientSecret,
+        clientId: runtimeConfig.public.discord.clientId,
+        redirectUri: runtimeConfig.public.discord.redirectUri,
+        base: 'https://discord.com/api/v10',
     };
 };
-
-export const BASE_DISCORD_URI = 'https://discord.com/api/v10';
