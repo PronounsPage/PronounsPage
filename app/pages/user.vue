@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useNuxtApp } from 'nuxt/app';
+import { useNuxtApp, useRoute } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -8,10 +8,16 @@ definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.user),
 });
 
-const { $translator: translator } = useNuxtApp();
+const { $translator: translator, $setToken } = useNuxtApp();
 useSimpleHead({
     title: translator.translate('user.headerLong'),
 }, translator);
+
+const route = useRoute();
+const tokenParam = route.query.token;
+if (import.meta.client && typeof tokenParam === 'string') {
+    await $setToken(tokenParam);
+}
 
 const store = useMainStore();
 </script>
