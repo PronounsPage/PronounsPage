@@ -1,6 +1,5 @@
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
 import { lookupBanArchive } from '#server/ban.ts';
 import { validateCaptcha } from '#server/captcha.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
@@ -11,10 +10,9 @@ import { makeId, obfuscateEmail } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const body = await readBody(event);
 
-    if (body.usernameOrEmail && isSpam(body.usernameOrEmail || '')) {
+    if (isSpam(body?.usernameOrEmail || '')) {
         event.node.req.socket.end();
         return;
     }
@@ -25,7 +23,6 @@ export default defineEventHandler(async (event) => {
 
     const locale = getLocale(event);
 
-    let user: UserRow | undefined = undefined;
     let usernameOrEmail = body.usernameOrEmail;
 
     const isEmail = usernameOrEmail.indexOf('@') > -1;
@@ -36,11 +33,13 @@ export default defineEventHandler(async (event) => {
         usernameOrEmail = usernameOrEmail.substring(0, usernameOrEmail.length - 1);
     }
 
-    if (isEmail) {
-        user = await db.get<UserRow>(SQL`SELECT * FROM users WHERE email = ${normaliseUsername(usernameOrEmail)}`);
-    } else {
-        user = await db.get<UserRow>(SQL`SELECT * FROM users WHERE usernameNorm = ${normaliseUsername(usernameOrEmail)}`);
-    }
+    const user = await db.get<UserRow>(
+        SQL`SELECT * FROM users WHERE `.append(
+            isEmail ? 'email' : 'usernameNorm',
+        ).append(
+            SQL`= ${normaliseUsername(usernameOrEmail)}`,
+        ),
+    );
 
     if (!user && !isEmail) {
         return { error: 'user.login.userNotFound' };
@@ -49,7 +48,7 @@ export default defineEventHandler(async (event) => {
     if (user) {
         const { block } = await fetchLoginAttempts(db, user.id);
         if (block) {
-            await auditLog(auditDb, { user }, 'auth/login_too_many_attempts');
+            await auditLog(event, 'auth/login_too_many_attempts');
             return { error: 'user.tooManyAttempts' };
         }
     }
@@ -61,12 +60,12 @@ export default defineEventHandler(async (event) => {
     };
 
     if (!await validateEmail(payload.email)) {
-        await auditLog(auditDb, { user }, 'auth/email_invalid', { email: payload.email });
+        await auditLog(event, 'auth/email_invalid', { email: payload.email });
         return { error: 'user.account.changeEmail.invalid' };
     }
 
     if (!user && await lookupBanArchive(db, 'email', payload)) {
-        await auditLog(auditDb, { user }, 'auth/blocked_archive_ban');
+        await auditLog(event, 'auth/blocked_archive_ban');
         throw createError({
             statusCode: 401,
             statusText: 'Unauthorised',
@@ -75,22 +74,22 @@ export default defineEventHandler(async (event) => {
 
     let codeKey: string | null = null;
     if (isTest) {
-        codeKey = await saveAuthenticator(db, auditDb, 'email', user!, payload, 15);
+        codeKey = await saveAuthenticator(event, 'email', user!, payload, 15);
     } else {
         await deduplicateEmail(
             db,
             payload.email,
             async () => {
-                codeKey = await saveAuthenticator(db, auditDb, 'email', user!, payload, 15);
+                codeKey = await saveAuthenticator(event, 'email', user!, payload, 15);
 
                 await mailer(payload.email, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
-                await auditLog(auditDb, { user }, 'auth/requested_email_code', { email: payload.email });
+                await auditLog(event, 'auth/requested_email_code', { email: payload.email });
             },
             async () => {
                 const auth = await findLatestEmailAuthenticator(db, payload.email, 'email');
                 codeKey = auth ? auth.id : null;
-                await auditLog(auditDb, { user }, 'auth/requested_email_code_duplicate', { email: payload.email });
+                await auditLog(event, 'auth/requested_email_code_duplicate', { email: payload.email });
             },
         );
     }

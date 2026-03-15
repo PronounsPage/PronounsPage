@@ -83,8 +83,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     }
 
     await saveAuthenticator(
-        req.db,
-        req.auditDb,
+        getH3Event(req),
         req.params.provider,
         dbUser as UserRow,
         // @ts-expect-error For some reason, the interface is causing issues with the record type

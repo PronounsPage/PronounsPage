@@ -5,7 +5,6 @@ import type { H3Event } from 'h3';
 import { SQL } from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import avatar from '#server/avatar.ts';
 import { lookupBanArchive } from '#server/ban.ts';
 import { getLocale } from '#server/data.ts';
@@ -72,13 +71,13 @@ export const replaceExtension = (username: string): string => username
 ;
 
 export const saveAuthenticator = async (
-    db: Database,
-    auditDb: Database,
+    event: H3Event,
     type: string,
     user: Pick<UserRow, 'id' | 'username'> & Partial<Pick<UserRow, 'socialLookup'>>,
     payload: Record<string, string> | string,
     validForMinutes: number | null = null,
 ) => {
+    const db = useDatabase(event);
     const recordPayload = payload as Record<string, string>;
     if (!user && await lookupBanArchive(db, type, recordPayload)) {
         throw new Error('banned');
@@ -98,7 +97,7 @@ export const saveAuthenticator = async (
             payload,
         });
     }
-    await auditLog(auditDb, { user }, 'auth/saved_authenticator', {
+    await auditLog(event, 'auth/saved_authenticator', {
         type,
         payloadId: recordPayload.id || undefined,
         name: recordPayload.name || undefined,

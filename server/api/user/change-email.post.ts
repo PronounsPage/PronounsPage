@@ -8,7 +8,6 @@ import { makeId } from '#shared/helpers.ts';
 export default defineEventHandler(async (event) => {
     const { user } = await useAuthentication(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const body = await readBody(event);
 
     if (!user || user.bannedReason || isSpam(body.email || '')) {
@@ -41,7 +40,7 @@ export default defineEventHandler(async (event) => {
             code: makeId(6, '0123456789'),
         };
 
-        const authId = await saveAuthenticator(db, auditDb, 'changeEmail', user, payload, 15);
+        const authId = await saveAuthenticator(event, 'changeEmail', user, payload, 15);
 
         await mailer(payload.to, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
