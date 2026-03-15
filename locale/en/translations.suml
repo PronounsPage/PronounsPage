@@ -1039,6 +1039,16 @@ profile:
     column: 'Column'
     opinions:
         header: 'Legend/opinions'
+        info: >
+            You can categorise various items on your profile
+            (like {#icon name=signature /} Names, {#icon name=tags /} Pronouns and {#icon name=scroll /} Words)
+            using opinions listed here.
+            There are five default opinions, but you can add additional custom ones.
+            {#break /}
+            The sentiment helps the application understand how the human-friendly description
+            should be mapped onto values computers can use.
+            E.g. the three first pronoun usages which are ranked highest according to sentiment
+            will be displayed along your profile preview.
         description: 'Description…'
         colours:
             _: '(Font colour…)'
@@ -1059,6 +1069,11 @@ profile:
             italics: 'Italics'
             small: 'Small'
             spoiler: 'Hidden (spoiler, content warning)'
+        sentiments:
+            2: 'Preferred'
+            1: 'Positive'
+            0: 'Neutral'
+            -1: 'Negative'
         validation:
             missingIcon: 'Icon is required'
             missingDescription: 'Description is required'
@@ -1237,6 +1252,7 @@ crud:
     filter: 'Search…'
     filterLong: 'Search…'
     resetFilter: 'Reset filter'
+    select: 'Select…'
     search: 'Search…'
     all: 'All'
     author: 'Added by'

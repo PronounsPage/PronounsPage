@@ -74,12 +74,12 @@ const validation = (v: Opinion) => {
                     {{ $t(`profile.opinions.styles.${st || '_'}`) }}
                 </option>
             </select>
-            <select v-model="s.val.sentiment" class="form-control" :disabled="readonly" @change="s.update(s.val)">
+            <select v-model="s.val.sentiment" class="form-control" :class="s.val.sentiment !== undefined ? '' : 'text-muted'" :disabled="readonly" @change="s.update(s.val)">
                 <option :value="undefined" disabled>
-                    undefined
+                    {{ $t('crud.select') }}
                 </option>
                 <option v-for="sentiment of sentiments" :key="sentiment ?? '_'" :value="sentiment">
-                    {{ sentiment }}
+                    {{ $t(`profile.opinions.sentiments.${sentiment}`) }}
                 </option>
             </select>
 

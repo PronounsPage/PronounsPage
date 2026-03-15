@@ -438,6 +438,12 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.opinions.header</T>
                     </template>
                     <template #opinions>
+                        <div class="alert alert-info">
+                            <p class="small mb-0">
+                                <Icon v="info-circle" />
+                                <T>profile.opinions.info</T>
+                            </p>
+                        </div>
                         <LegendOpinionListInput v-model="defaultOpinions" readonly class="mb-0" />
                         <LegendOpinionListInput v-model="customOpinions" :maxitems="10" />
                     </template>
