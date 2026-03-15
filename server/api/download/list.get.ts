@@ -1,7 +1,7 @@
 import type { H3Event } from 'h3';
 import SQL from 'sql-template-strings';
 
-import { getLocale } from '~~/server/data.ts';
+import { getLocale } from '#server/data.ts';
 
 export default defineEventHandler(async (event: H3Event) => {
     const { isGranted } = await useAuthentication(event);

@@ -1,8 +1,8 @@
 import { sendRedirect } from 'h3';
 
+import { getLocale, loadConfig } from '#server/data.ts';
 import locales from '~~/locale/locales.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
 
 /**
  * When the current locale represents a macrolanguage, redirects the user to the

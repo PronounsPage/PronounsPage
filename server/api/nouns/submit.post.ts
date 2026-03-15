@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import type { Payload } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import { approveNounEntry } from '#server/nouns.ts';
 import type { NounClassInstance, NounFormValue, NounWordRaw, NounWordsRaw } from '#shared/nouns.ts';

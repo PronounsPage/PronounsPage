@@ -1,6 +1,6 @@
+import type { Database } from '#server/db.ts';
 import type { LocaleCode, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
-import type { Database } from '~~/server/db.ts';
 
 declare global {
     namespace Express {

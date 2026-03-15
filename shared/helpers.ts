@@ -4,9 +4,9 @@ import { Base64 } from 'js-base64';
 import { safeInlineMarkdown } from './simpleMarkdown.ts';
 import type { User } from './user.ts';
 
+import type { Database } from '#server/db.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import type { Database } from '~~/server/db.ts';
 
 const runningSnapshotTests = (() => {
     // Server or Node-like environment

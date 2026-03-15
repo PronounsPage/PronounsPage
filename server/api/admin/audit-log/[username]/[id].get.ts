@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     const username = getRouterParam(event, 'username');
     const id = getRouterParam(event, 'id');
 
-    const auditDb = useAuditDatabase(event);
+    const auditDb = event.context.auditDb;
 
     const entries = await auditDb.all<AuditLogEntry>(SQL`
             SELECT * FROM audit_log
