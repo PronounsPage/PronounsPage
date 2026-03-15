@@ -849,9 +849,9 @@ profile:
     column: 'Kolon'
     opinions:
         header: 'Kitabe/görüşler'
-        description: 'Açıklama…'
+        description: 'Açıklama'
+        colour: 'Yazı rengi'
         colours:
-            _: '(Yazı rengi…)'
             pink: 'Pembe'
             red: 'Kırmızı'
             orange: 'Turuncu'
@@ -862,8 +862,8 @@ profile:
             purple: 'Mor'
             brown: 'Kahverengi'
             grey: 'Gri'
+        style: 'Yazı stili'
         styles:
-            _: '(Yazı stili…)'
             bold-italics: 'Kalın ve italik'
             bold: 'Kalın'
             italics: 'Italik'

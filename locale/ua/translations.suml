@@ -864,6 +864,7 @@ profile:
     opinions:
         custom: 'додане користувач_кою:'
         header: 'Легенда/думки'
+        colour: 'Кольор шрифту'
         colours:
             pink: 'Рожевий'
             red: 'Чорвоний'
@@ -875,15 +876,14 @@ profile:
             blue: 'Блакитний'
             purple: 'Фіолетовий'
             grey: 'Сірий'
-            _: '(Кольор шрифту...)'
+        style: 'Стиль'
         styles:
-            _: '(Стиль...)'
             bold-italics: 'Жирний & Курсив'
             bold: 'Жирний'
             italics: 'Курсив'
             small: 'Маленький'
             spoiler: 'Приховано (спойлер, попередження про контент)'
-        description: 'Опис...'
+        description: 'Опис'
         validation:
             duplicateIcon: 'Іконка повинна бути унікальною'
             duplicateDescription: 'Опис має бути унікальним'

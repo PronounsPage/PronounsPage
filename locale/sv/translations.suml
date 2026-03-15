@@ -617,9 +617,9 @@ profile:
     opinions:
         header: 'Legend/åsikter'
         custom: 'anpasade åsikter, tillagda av användaren:'
-        description: 'Beskrivning...'
+        description: 'Beskrivning'
+        colour: 'Teckensnittsfärg'
         colours:
-            _: '(Teckensnittsfärg...)'
             pink: 'Rosa'
             red: 'Röd'
             orange: 'Orange'
@@ -630,8 +630,8 @@ profile:
             teal: 'Blågrön'
             purple: 'Lila'
             brown: 'Brun'
+        style: 'Stil'
         styles:
-            _: '(Stil...)'
             bold: 'Fetstil'
             italics: 'Kursiv'
             small: 'Liten'

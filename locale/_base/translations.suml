@@ -822,9 +822,11 @@ profile:
             should be mapped onto values computers can use.
             E.g. the three first pronoun usages which are ranked highest according to sentiment
             will be displayed along your profile preview.
-        description: 'Description…'
+        icon: 'Icon'
+        description: 'Description'
+        colour: 'Font colour'
         colours:
-            _: '(Font colour…)'
+            _: 'Default'
             pink: 'Pink'
             red: 'Red'
             orange: 'Orange'
@@ -835,13 +837,15 @@ profile:
             purple: 'Purple'
             brown: 'Brown'
             grey: 'Grey'
+        style: 'Style'
         styles:
-            _: '(Style…)'
+            _: 'Normal'
             bold-italics: 'Bold & italics'
             bold: 'Bold'
             italics: 'Italics'
             small: 'Small'
             spoiler: 'Hidden (spoiler, content warning)'
+        sentiment: 'Sentiment'
         sentiments:
             2: 'Preferred'
             1: 'Positive'

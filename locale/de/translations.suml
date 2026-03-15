@@ -954,9 +954,11 @@ profile:
             auf eine maschinenauswertbare Zahl abzubilden.
             Beispielsweise werden die drei ersten Pronomen mit dem besten Empfindungswert
             in der Vorschau deiner Visitenkarte gezeigt.
-        description: 'Beschreibung…'
+        icon: 'Symbol'
+        description: 'Beschreibung'
+        colour: 'Schriftfarbe'
         colours:
-            _: '(Schriftfarbe…)'
+            _: 'Standard'
             pink: 'Rosa'
             red: 'Rot'
             orange: 'Orange'
@@ -967,13 +969,15 @@ profile:
             purple: 'Violett'
             brown: 'Braun'
             grey: 'Grau'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
+            _: 'Normal'
             bold: 'Fett'
             bold-italics: 'Fett & kursiv'
             italics: 'Kursiv'
             small: 'Klein'
             spoiler: 'Versteckt (Spoiler, Content-/Triggerwarnung)'
+        sentiment: 'Empfinden'
         sentiments:
             2: 'Bevorzugt'
             1: 'Positiv'

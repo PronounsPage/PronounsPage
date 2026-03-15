@@ -538,17 +538,17 @@ profile:
         no: '不好'
     opinions:
         header: '圖例及意見'
-        description: '描述…'
+        description: '描述'
+        colour: '字體顏色'
         colours:
-            _: '(字體顏色…)'
             pink: '粉紅色'
             red: '紅色'
             orange: '橙色'
             green: '綠色'
             blue: '藍色'
             grey: '灰色'
+        style: '字形'
         styles:
-            _: '(字形…)'
             bold-italics: '粗體及斜體'
             bold: '粗體'
             italics: '斜體'

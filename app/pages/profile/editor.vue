@@ -444,6 +444,23 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 <T>profile.opinions.info</T>
                             </p>
                         </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <label id="label-opinion-icon" class="form-control text-end" style="width: 5em; flex: initial">
+                                <T>profile.opinions.icon</T>
+                            </label>
+                            <label id="label-opinion-description" class="form-control">
+                                <T>profile.opinions.description</T>
+                            </label>
+                            <label id="label-opinion-colour" class="form-control">
+                                <T>profile.opinions.colour</T>
+                            </label>
+                            <label id="label-opinion-style" class="form-control">
+                                <T>profile.opinions.style</T>
+                            </label>
+                            <label id="label-opinion-sentiment" class="form-control" style="margin-inline-end: 2.5em">
+                                <T>profile.opinions.sentiment</T>
+                            </label>
+                        </div>
                         <LegendOpinionListInput v-model="defaultOpinions" readonly class="mb-0" />
                         <LegendOpinionListInput v-model="customOpinions" :maxitems="10" />
                     </template>

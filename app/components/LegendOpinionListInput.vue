@@ -49,6 +49,7 @@ const validation = (v: Opinion) => {
                 type="button"
                 :class="['btn', props.readonly ? 'btn-light border' : 'btn-outline-secondary', showIconSelector === s.i ? 'btn-secondary text-white border' : '']"
                 :disabled="readonly"
+                aria-labelledby="label-opinion-icon"
                 @click="showIconSelector = showIconSelector === s.i ? false : s.i"
             >
                 <Icon :v="s.val.icon" />
@@ -59,22 +60,41 @@ const validation = (v: Opinion) => {
                 :disabled="readonly"
                 required
                 maxlength="36"
-                :placeholder="$t('profile.opinions.description')"
+                aria-labelledby="label-opinion-description"
                 @keyup="s.update(s.val)"
                 @paste="$nextTick(() => s.update(s.val))"
                 @change="s.update(s.val)"
             >
-            <select v-model="s.val.colour" :class="['form-control', s.val.colour ? `colour-${s.val.colour}` : 'text-muted']" :disabled="readonly" @change="s.update(s.val)">
+            <select
+                v-model="s.val.colour"
+                :class="['form-control', s.val.colour ? `colour-${s.val.colour}` : '']"
+                :disabled="readonly"
+                aria-labelledby="label-opinion-colour"
+                @change="s.update(s.val)"
+            >
                 <option v-for="colour in colours" :key="colour" :value="colour">
                     {{ $t(`profile.opinions.colours.${colour || '_'}`) }}
                 </option>
             </select>
-            <select v-model="s.val.style" :class="['form-control', s.val.style || 'text-muted']" :disabled="readonly" @change="s.update(s.val)">
+            <select
+                v-model="s.val.style"
+                :class="['form-control', s.val.style]"
+                :disabled="readonly"
+                aria-labelledby="label-opinion-style"
+                @change="s.update(s.val)"
+            >
                 <option v-for="st in styles" :key="st" :value="st">
                     {{ $t(`profile.opinions.styles.${st || '_'}`) }}
                 </option>
             </select>
-            <select v-model="s.val.sentiment" class="form-control" :class="s.val.sentiment !== undefined ? '' : 'text-muted'" :disabled="readonly" @change="s.update(s.val)">
+            <select
+                v-model="s.val.sentiment"
+                class="form-control"
+                :class="s.val.sentiment !== undefined ? '' : 'text-muted'"
+                :disabled="readonly"
+                aria-labelledby="label-opinion-sentiment"
+                @change="s.update(s.val)"
+            >
                 <option :value="undefined" disabled>
                     {{ $t('crud.select') }}
                 </option>
