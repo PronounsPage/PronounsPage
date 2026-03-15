@@ -20,11 +20,6 @@
         "module": "nodenext",
         "rewriteRelativeImportExtensions": true,
         "erasableSyntaxOnly": true,
-        "verbatimModuleSyntax": true,
-        "paths": {
-            "~~/*": [
-                "./*"
-            ],
-        }
+        "verbatimModuleSyntax": true
     }
 }
