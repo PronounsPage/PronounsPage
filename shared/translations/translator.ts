@@ -18,6 +18,13 @@ export class Translator {
         this.messageFormats = new Map();
     }
 
+    overrideLocale(translations: Translations, baseTranslations: Translations, config: Config) {
+        this.translations = translations;
+        this.baseTranslations = baseTranslations;
+        this.config = config;
+        this.messageFormats = new Map();
+    }
+
     translate(
         key: string,
         params: Record<string, string | number> = {},
