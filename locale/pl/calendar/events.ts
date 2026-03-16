@@ -11,7 +11,7 @@ const loadMiastaMaszerujace = async (year: number): Promise<Event[]> => {
     }
     return miastamaszerujaceEvents.map((e: MiastamaszerujaceEvent) => {
         return new Event(
-            e.link ? `{${e.link}=${e.name}}` : e.name,
+            e.link ? `{#link to=|${e.link}|}${e.name}{/link}` : e.name,
             'LGBTQ',
             e.date.month,
             dayYear(e.date.day, e.date.year),
@@ -133,6 +133,9 @@ export default [
     // marsze i eventy 2025
     ...await loadMiastaMaszerujace(2025),
     new Event('{#link to=|https://www.paradarownosci.pl/|}Parada Równości w Warszawie{/link}', 'LGBTQ', 6, dayYear(14, 2025), EventLevel.Day),
+
+    // marsze i eventy 2026
+    // ...await loadMiastaMaszerujace(2026),
 
     // --- dynamic date ---
 

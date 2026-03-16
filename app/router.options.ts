@@ -21,19 +21,15 @@ const routerOptions: RouterOptions = {
                 }
 
                 if (Array.isArray(translatedPaths)) {
-                    return [{
-                        ...route,
-                        path: decodeURI(translatedPaths[0]),
-                        alias: translatedPaths.slice(1).map((r) => decodeURI(r)),
-                    }];
+                    return [{ ...route, path: translatedPaths[0], alias: translatedPaths.slice(1) }];
                 }
 
                 return Object.entries(translatedPaths).map(([name, translatedRoute]) => {
                     return {
                         ...route,
                         name,
-                        path: decodeURI(translatedRoute.paths[0]),
-                        alias: translatedRoute.paths.slice(1).map((r) => decodeURI(r)),
+                        path: translatedRoute.paths[0],
+                        alias: translatedRoute.paths.slice(1),
                         meta: translatedRoute.meta,
                     };
                 });

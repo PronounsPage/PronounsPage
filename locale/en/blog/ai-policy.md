@@ -5,6 +5,7 @@
 published: '2026-03-09'
 authors:
 - "Collective „Neutral Language Council”": "/team"
+- "@andrea"
 ---
 ::
 
@@ -263,6 +264,18 @@ actually work on the system ourselves.
 It’s crucial that you understand the code you commit and that you keep our codebase understandable by other humans.
 Remember that you’re still responsible for the code you commit – whether you typed it by hand or “just” approved
 Copilot’s suggestion.
+
+### Don't turn AI into a dependency
+
+We don't intend to become dependent on any particular provider, nor on generative AI in general.
+If they have an outage (which already happens way more often than would be acceptable of any serious business in the past)
+or decide to drastically hike the prices (which will _have to_ happen at some point, if any of them is to become profitable),
+our website will not go down, nor will we be held hostage.
+
+Do not integrate AI into any critical workflows. Again, it's just a tool.
+If your power drill breaks down, you can always just fall back to using a screwdriver.
+But if for some asinine reason your front door cannot be opened without your power drill working fine,
+then you're definitely doing something wrong.
 
 ### Enjoy the learning opportunities
 
