@@ -59,9 +59,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: '술어'
-
 inclusive:
     enabled: false
 

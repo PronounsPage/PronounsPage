@@ -44,9 +44,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'kulupu-pi-nasin-toki'
-
 inclusive:
     enabled: false
 

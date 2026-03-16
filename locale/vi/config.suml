@@ -94,9 +94,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'thuật-ngữ'
-
 inclusive:
     enabled: false
 
