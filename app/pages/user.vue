@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useNuxtApp, useRoute } from 'nuxt/app';
 
+import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { useMainStore } from '~/store/index.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import useConfig from "../composables/useConfig";
+import { useMainStore } from '~/store/index.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.user),
@@ -43,7 +43,7 @@ const ssoLoginLink = `${getUrlForLocale('_')}/login/${config.locale}`;
         <a v-else :href="ssoLoginLink" class="btn btn-lg btn-primary d-block">
             <!-- TODO -->
             Log in via pronouns.page
-            <br/><small class="text-muted">TODO: drop the button, just link directly – but figure out multi-account handling first</small>
+            <br><small class="text-muted">TODO: drop the button, just link directly – but figure out multi-account handling first</small>
         </a>
 
         <!-- <Separator icon="users"/> -->

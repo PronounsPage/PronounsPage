@@ -5,9 +5,9 @@ import { loadConfig, loadTranslations } from '~/src/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
 import baseTranslations from '~~/locale/_base/translations.suml';
+import type { Config } from '~~/locale/config.ts';
 import locales from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-import type { Config } from '~~/locale/config.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -30,13 +30,12 @@ const redirecting = ref<boolean>(false);
 const navigateToAccount = async (config: Config) => {
     redirecting.value = true;
     if (!store.token) {
-        throw "Invalid call to navigateToAccount";
+        throw 'Invalid call to navigateToAccount';
     }
     const url = new URL(`${getUrlForLocale(locale)}/${config.user.route!}`);
     url.searchParams.set('token', store.token!);
     await navigateTo(url.href, { external: true });
-}
-
+};
 
 if (localeDescription) {
     const [config, translations] = await Promise.all([
