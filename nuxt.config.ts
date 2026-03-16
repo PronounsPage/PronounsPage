@@ -92,13 +92,13 @@ export default defineNuxtConfig({
                 dsn: '',
             },
             discord: {
-                clientId: process.env.DISCORD_CLIENT_ID!,
-                redirectUri: process.env.DISCORD_REDIRECT_URI!,
+                clientId: '',
+                redirectUri: '',
             },
         },
         discord: {
-            token: process.env.DISCORD_TOKEN!,
-            clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+            token: '',
+            clientSecret: '',
         },
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
@@ -177,25 +177,35 @@ export default defineNuxtConfig({
                 // list dependencies which trigger “optimized dependencies changed. reloading”
                 // https://github.com/nuxt/nuxt/discussions/27700
                 '@floating-ui/vue',
+                '@sentry/browser',
+                '@vue/devtools-core',
+                '@vue/devtools-kit',
                 '@vuepic/vue-datepicker',
                 '@vueuse/core',
-                'avris-columnist',
+                'avris-columnist', // CJS
                 'avris-futurus',
                 'avris-sorter',
                 'chart.js/auto',
                 'clipboard',
-                'generic-diff',
+                'generic-diff', // CJS
                 'html2canvas',
+                'jose',
+                'js-base64',
+                'luxon',
                 'markdown-it',
                 'markdown-it-mark',
                 'markdown-it-sub',
                 'markdown-it-sup',
-                'nepali-calendar-js',
-                'qr-code-styling',
-                'suml',
+                'messageformat',
+                'nepali-calendar-js', // CJS
+                'qr-code-styling', // CJS
+                'sha1', // CJS
+                'simple-icons',
+                'suml', // CJS
+                'ulid',
                 'uuid',
-                'vuedraggable',
-                'zh_cn_zh_tw',
+                'vuedraggable', // CJS
+                'zh_cn_zh_tw', // CJS
             ],
         },
         server: {
