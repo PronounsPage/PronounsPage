@@ -150,7 +150,7 @@ expect.extend({
         pronouns: Record<string, Pronoun>,
         key: string,
     ): SyncExpectationResult {
-        const location = router.resolve(actual);
+        const location = router.resolve(encodeURI(actual));
         const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
         if (pass) {
             return {
