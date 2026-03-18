@@ -1,4 +1,4 @@
-import '~~/server/setup.ts';
+import '#server/setup.ts';
 
 import fs from 'fs';
 import type { ReadStream } from 'fs';

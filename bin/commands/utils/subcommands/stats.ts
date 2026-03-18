@@ -1,10 +1,10 @@
-import '~~/server/setup.ts';
+import '#server/setup.ts';
 
 import Command from '#bin/lib/command.ts';
 import { __dirname } from '#bin/src/utils/base.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import { calculateStats } from '~~/server/buildStats.ts';
-import { MainDatabase } from '~~/server/db.ts';
+import { calculateStats } from '#server/buildStats.ts';
+import { MainDatabase } from '#server/db.ts';
 
 const Stats = new Command(
     'stats',

@@ -5,7 +5,7 @@ import SentryCli from '@sentry/cli';
 
 import Command from '#bin/lib/command.ts';
 
-import '~~/server/setup.ts';
+import '#server/setup.ts';
 
 const Release = new Command(
     'release',

@@ -1,5 +1,5 @@
 /* eslint-disable camelcase */
-import '~~/server/setup.ts';
+import '#server/setup.ts';
 
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
@@ -8,9 +8,9 @@ import Command from '#bin/lib/command.ts';
 import { CAMPAIGNS } from '#bin/src/utils/subscriptions.ts';
 import type { Subscription, SubscriptionMessage } from '#bin/src/utils/subscriptions.ts';
 import { newDate } from '#shared/helpers.ts';
-import { loadTranslator } from '~~/server/data.ts';
-import { MainDatabase } from '~~/server/db.ts';
-import mailer from '~~/server/mailer.ts';
+import { loadTranslator } from '#server/data.ts';
+import { MainDatabase } from '#server/db.ts';
+import mailer from '#server/mailer.ts';
 
 const Subsciptions = new Command(
     'subscriptions',
