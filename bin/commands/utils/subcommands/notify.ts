@@ -1,16 +1,25 @@
-import './setup.ts';
+import '~~/server/setup.ts';
 
 import SQL from 'sql-template-strings';
 
-import { loadTranslator } from './data.ts';
-import { MainDatabase } from './db.ts';
-import mailer from './mailer.ts';
-import type { UserRow } from './utils/user.ts';
-
+import Command from '#bin/lib/command.ts';
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import { findLocaleDescription } from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
+import { loadTranslator } from '~~/server/data.ts';
+import { MainDatabase } from '~~/server/db.ts';
+import type { UserRow } from '~~/server/express/user.ts';
+import mailer from '~~/server/mailer.ts';
+
+const Notify = new Command(
+    'notify',
+    {
+        describe: 'Notify admins of pending moderation items',
+    },
+    [],
+    [],
+);
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {
@@ -24,17 +33,7 @@ const shouldNotify = (frequency: number) => {
     return true;
 };
 
-const normaliseArea = (rawArea: string): PermissionAreas => {
-    if (['reports', 'ban-proposals'].includes(rawArea)) {
-        return 'users' as PermissionAreas;
-    }
-    if (rawArea === 'mutual-aid') {
-        return 'community' as PermissionAreas;
-    }
-    return rawArea as PermissionAreas;
-};
-
-async function notify() {
+Notify.handle = async (_argv) => {
     const db = new MainDatabase();
 
     const awaitingModeration = [
@@ -168,6 +167,6 @@ async function notify() {
     }
 
     await db.close();
-}
+};
 
-notify();
+export default Notify;

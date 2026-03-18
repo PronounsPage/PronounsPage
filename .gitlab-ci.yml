@@ -81,32 +81,32 @@ lint:
 smoketest script 1/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/migrate.ts
+        - pnpm cli utils migrate
 
 smoketest script 2/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/calendarBot.ts en,pl ""
+        - pnpm cli utils calendarBot -l en,pl
 
 smoketest script 3/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/cleanupAccounts.ts
+        - pnpm cli utils cleanupAccounts
 
 smoketest script 4/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/notify.ts
+        - pnpm cli utils notify
 
 smoketest script 5/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/stats.ts
+        - pnpm cli utils stats
 
 smoketest script 6/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/subscriptions.ts
+        - pnpm cli utils subscriptions
 
 build:
     stage: build

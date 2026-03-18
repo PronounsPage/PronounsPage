@@ -3,12 +3,23 @@ import { promisify } from 'node:util';
 
 import SentryCli from '@sentry/cli';
 
-import './setup.ts';
+import Command from '#bin/lib/command.ts';
 
-const exec = promisify(childProcess.exec);
-const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
+import '~~/server/setup.ts';
 
-const notifyRelease = async () => {
+const Release = new Command(
+    'release',
+    {
+        describe: 'Create a release with Sentry for the current state of the codebase',
+    },
+    [],
+    [],
+);
+
+Release.handle = async (_argv) => {
+    const exec = promisify(childProcess.exec);
+    const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
+
     if (!process.env.SENTRY_DSN) {
         process.stdout.write('SENTRY_DSN is not defined, skipping deployment information to Sentry');
         return;
@@ -22,14 +33,4 @@ const notifyRelease = async () => {
     await sentryCli.releases.finalize(version);
 };
 
-const main = async () => {
-    switch (process.argv[2]) {
-        case 'release':
-            await notifyRelease();
-            break;
-        default:
-            throw new Error(`Unknown command: ${process.argv[2]}`);
-    }
-};
-
-await main();
+export default Release;

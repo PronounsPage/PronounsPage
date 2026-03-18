@@ -8,6 +8,7 @@
         "./server/dotenv.ts"
     ],
     "scripts": {
+        "cli": "IS_CLI=true tsx --tsconfig .nuxt/tsconfig.node.json --import ./sentry.scripts.config.ts --env-file=.env bin/index.ts",
         "prepare-dev": "nuxt prepare && pnpm run-file locale/generate.ts",
         "dev": "NODE_OPTIONS=\"--max-old-space-size=4096\" nuxt dev",
         "dev:check": "TYPE_CHECK=true NODE_OPTIONS=\"--max-old-space-size=4096\" nuxt dev",
@@ -23,7 +24,8 @@
         "@aws-sdk/client-s3": "^3.525.0",
         "@floating-ui/vue": "^1.1.9",
         "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
-        "@nuxtjs/mdc": "0.22.0",
+        "@inquirer/prompts": "^8.3.2",
+        "@nuxtjs/mdc": "0.20.2",
         "@sentry/cli": "^2.31.0",
         "@sentry/node": "^10.39.0",
         "@sentry/nuxt": "^10.39.0",
