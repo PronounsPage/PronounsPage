@@ -36,6 +36,8 @@ const censusDismissed = ref(false);
 
 const today = newDate();
 
+const communityRoutes = useCommunityRoutes();
+
 const { user } = storeToRefs(useMainStore());
 const links = computed((): HeaderLink[] => {
     // remember to modify ~~/server/api/search.get.ts, page kind too
@@ -141,42 +143,14 @@ const links = computed((): HeaderLink[] => {
         }
     }
 
-    if ((config.terminology.enabled && config.terminology.published) ||
-        config.calendar?.enabled ||
-        config.census?.enabled ||
-        config.inclusive?.enabled ||
-        config.people?.enabled ||
-        (config.contact && config.contact.team?.enabled)
-    ) {
-        const extra = [
-            config.terminology.enabled && config.terminology.published ? 'terminology' : '',
-            config.calendar?.enabled ? 'calendar' : '',
-            config.calendar?.enabled ? 'calendarDay' : '',
-            config.census.enabled ? 'census' : '',
-            config.inclusive.enabled ? 'inclusive' : '',
-            config.names.enabled && config.names.published ? 'names' : '',
-            config.people.enabled ? 'people' : '',
-            config.contact.enabled ? 'team' : '',
-            config.workshops?.enabled ? 'workshops' : '',
-        ];
-
-        if (config.community) {
-            links.push({
-                link: `/${encodeURIComponent(config.community.route)}`,
-                icon: 'users',
-                text: translator.translate('community.header'),
-                textLong: translator.translate('community.headerLong'),
-                extra,
-            });
-        } else if (config.calendar && config.calendar.enabled) {
-            links.push({
-                name: 'calendar',
-                icon: 'calendar-star',
-                text: translator.translate('calendar.header'),
-                textLong: translator.translate('calendar.headerLong'),
-                extra,
-            });
-        }
+    if (communityRoutes.value.length > 0) {
+        links.push({
+            name: communityRoutes.value[0],
+            icon: 'users',
+            text: translator.translate('community.header'),
+            textLong: translator.translate('community.headerLong'),
+            extra: communityRoutes.value.slice(1),
+        });
     }
 
     if (config.contact.enabled) {
@@ -396,7 +370,7 @@ const dismissCensus = (): void => {
                 class="mb-0 container py-5 hide-if-empty"
             />
             <CommunityNav
-                v-if="config.community && hoverItem?.link === `/${encodeURIComponent(config.community.route)}`"
+                v-if="hoverItem?.name === communityRoutes[0]"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <AccountSwitch

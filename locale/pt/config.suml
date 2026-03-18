@@ -100,9 +100,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'terminologia'
-
 inclusive:
     enabled: false
 

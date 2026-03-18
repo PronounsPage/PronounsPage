@@ -169,9 +169,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'terminology'
-
 inclusive:
     enabled: false
 

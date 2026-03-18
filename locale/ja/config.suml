@@ -57,9 +57,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: '用語'
-
 inclusive:
     enabled: false
 
