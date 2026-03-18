@@ -2,14 +2,14 @@
 import type { Noun } from '#shared/classes.ts';
 import { fromUnionEntries, PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
-import { filterIrregularWords, genders, numeri, resolveDeclensionByCase } from '#shared/nouns.ts';
+import { availableGenders, availableNumeri, filterIrregularWords, resolveDeclensionByCase } from '#shared/nouns.ts';
 import type { NounFormValue, NounWords } from '#shared/nouns.ts';
 import { loadNounAbbreviations, loadNounsData } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 
 const emptyForm = (config: Config): NounFormValue => {
     return {
-        words: fromUnionEntries(genders.map((gender) => {
+        words: fromUnionEntries(availableGenders(config).map((gender) => {
             return [gender, {
                 singular: !config.nouns.conventions?.enabled ? [{ spelling: '' }] : [],
                 plural: config.nouns.pluralsRequired ? [{ spelling: '' }] : [],
@@ -23,8 +23,8 @@ const emptyForm = (config: Config): NounFormValue => {
 };
 
 const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
-    return fromUnionEntries(genders.map((gender) => {
-        return [gender, fromUnionEntries(numeri.map((numerus) => {
+    return fromUnionEntries(availableGenders(config).map((gender) => {
+        return [gender, fromUnionEntries(availableNumeri(config).map((numerus) => {
             return [numerus, words[gender]?.[numerus]?.map((word) => {
                 let spelling = word.stems.default;
                 if (config.nouns.declension?.detect) {
