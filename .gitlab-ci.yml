@@ -126,6 +126,7 @@ build:
     artifacts:
         access: developer
         paths:
+            - '.nuxt/tsconfig.server.json'
             - '.output'
             - 'locale'
             - 'migrations'

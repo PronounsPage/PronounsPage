@@ -233,6 +233,7 @@ export default defineNuxtConfig({
                 ...compilerOptions,
                 paths: {
                     '~~/*': ['../*'],
+                    '#shared/*': ['../shared/*'],
                 },
             },
             include: [

@@ -110,9 +110,6 @@ nouns:
     templates:
         enabled: true
 
-community:
-    route: 'terminologio'
-
 inclusive:
     enabled: false
 

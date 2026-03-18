@@ -10,6 +10,7 @@ import { handlers as socialLoginHandlers } from '#server/social.ts';
 import type { SocialProfilePayload } from '#server/social.ts';
 import { getUrlForLocale } from '#server/src/domain.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { getLocaleUrls } from '#shared/domain.ts';
 import { now, handleErrorAsync } from '#shared/helpers.ts';
 import locales from '~~/locale/locales.ts';
 

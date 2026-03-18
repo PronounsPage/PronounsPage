@@ -205,9 +205,6 @@ nouns:
         route: 'endings'
         filter: true
 
-community:
-    route: 'terminology'
-
 inclusive:
     enabled: false
 
