@@ -25,9 +25,9 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
-import { getLocaleUrls } from '#root/shared/domain.ts';
 import { normalise } from '#server/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { getLocaleUrls } from '#shared/domain.ts';
 import {
     buildDict,
     makeId,
