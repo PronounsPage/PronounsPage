@@ -2,9 +2,9 @@
 import type { Noun } from '#shared/classes.ts';
 import { fromUnionEntries, PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
-import { filterIrregularWords, genders, numeri } from '#shared/nouns.ts';
+import { filterIrregularWords, genders, numeri, resolveDeclensionByCase } from '#shared/nouns.ts';
 import type { NounFormValue, NounWords } from '#shared/nouns.ts';
-import { loadNounAbbreviations } from '~/src/data.ts';
+import { loadNounAbbreviations, loadNounsData } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 
 const emptyForm = (config: Config): NounFormValue => {
@@ -25,7 +25,14 @@ const emptyForm = (config: Config): NounFormValue => {
 const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
     return fromUnionEntries(genders.map((gender) => {
         return [gender, fromUnionEntries(numeri.map((numerus) => {
-            return [numerus, words[gender]?.[numerus]?.map((word) => ({ spelling: word.stems.default })) ?? []];
+            return [numerus, words[gender]?.[numerus]?.map((word) => {
+                let spelling = word.stems.default;
+                if (config.nouns.declension?.detect) {
+                    const declensionByCase = resolveDeclensionByCase(word, numerus, nounsData);
+                    spelling += declensionByCase?.[firstCaseAbbreviation].suffixes[0] ?? '';
+                }
+                return { spelling };
+            }) ?? []];
         }))];
     }));
 };
@@ -101,7 +108,8 @@ const focus = (editable = true): void => {
 
 defineExpose({ edit, focus });
 
-const abbreviations = await loadNounAbbreviations();
+const [nounsData, abbreviations] = await Promise.all([loadNounsData(), loadNounAbbreviations()]);
+const firstCaseAbbreviation = Object.keys(nounsData.cases ?? {})[0];
 const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => ({}) });
 </script>
 
