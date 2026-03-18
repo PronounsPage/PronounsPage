@@ -73,7 +73,7 @@ lint:
     <<: *test
     before_script:
         - *test_before_script
-        - pnpm install
+        - pnpm install -P
 
 smoketest script 1/6:
     <<: *smoketest_script
@@ -133,6 +133,7 @@ build:
             - 'public/logo'
             - 'public/bg.png'
             - 'server'
+            - 'bin'
             - 'shared'
             - '.npmrc'
             - '.nvmrc'
