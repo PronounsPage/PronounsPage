@@ -4,7 +4,7 @@ import Migrate from './subcommands/migrate.ts';
 
 import Command from '#bin/lib/command.ts';
 
-export default new Command(
+const Translation = new Command(
     'translation',
     {
         describe: 'Translation utilities',
@@ -16,3 +16,5 @@ export default new Command(
         Migrate,
     ],
 );
+
+export default Translation;

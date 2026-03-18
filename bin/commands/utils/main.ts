@@ -1,5 +1,5 @@
 import CalendarBot from './subcommands/calendarBot.ts';
-import CleanupAccounts from './subcommands/cleanupAccounts.ts';
+import Cleanup from './subcommands/cleanup/main.ts';
 import Generate from './subcommands/generate.ts';
 import Migrate from './subcommands/migrate.ts';
 import Notify from './subcommands/notify.ts';
@@ -8,7 +8,7 @@ import Subscriptions from './subcommands/subscriptions.ts';
 
 import Command from '#bin/lib/command.ts';
 
-export default new Command(
+const Utils = new Command(
     'utils',
     {
         describe: 'General repository utilities',
@@ -16,7 +16,7 @@ export default new Command(
     [],
     [
         CalendarBot,
-        CleanupAccounts,
+        Cleanup,
         Generate,
         Migrate,
         Notify,
@@ -24,3 +24,5 @@ export default new Command(
         Subscriptions,
     ],
 );
+
+export default Utils;
