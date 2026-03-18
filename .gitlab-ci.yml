@@ -90,7 +90,7 @@ smoketest script 2/6:
 smoketest script 3/6:
     <<: *smoketest_script
     script:
-        - pnpm cli utils cleanupAccounts
+        - pnpm cli utils cleanup accounts
 
 smoketest script 4/6:
     <<: *smoketest_script
