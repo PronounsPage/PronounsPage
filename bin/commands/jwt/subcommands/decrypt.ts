@@ -1,8 +1,8 @@
 import { password } from '@inquirer/prompts';
 
 import Command from '#bin/lib/command.ts';
-import '~~/server/setup.ts';
-import jwt from '~~/server/jwt.ts';
+import '#server/setup.ts';
+import jwt from '#server/jwt.ts';
 
 const Decrypt = new Command(
     'decrypt',

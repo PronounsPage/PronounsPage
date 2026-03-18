@@ -3,7 +3,7 @@ import z from 'zod';
 import Command from '#bin/lib/command.ts';
 import Option from '#bin/lib/option.ts';
 import { warnInactive, removeWarned } from '#bin/src/utils/cleanupAccounts.ts';
-import { MainDatabase } from '~~/server/db.ts';
+import { MainDatabase } from '#server/db.ts';
 
 const CleanupAccounts = new Command(
     'cleanupAccounts',

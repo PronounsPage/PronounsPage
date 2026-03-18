@@ -1,8 +1,8 @@
 import { editor } from '@inquirer/prompts';
 
 import Command from '#bin/lib/command.ts';
-import '~~/server/setup.ts';
-import jwt from '~~/server/jwt.ts';
+import '#server/setup.ts';
+import jwt from '#server/jwt.ts';
 
 const Encrypt = new Command(
     'encrypt',
