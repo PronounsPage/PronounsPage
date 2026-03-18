@@ -5,8 +5,8 @@ import Option from '#bin/lib/option.ts';
 import { warnInactive, removeWarned } from '#bin/src/utils/cleanupAccounts.ts';
 import { MainDatabase } from '#server/db.ts';
 
-const CleanupAccounts = new Command(
-    'cleanupAccounts',
+const Accounts = new Command(
+    'accounts',
     {
         describe: 'Cleanup inactive accounts',
     },
@@ -26,7 +26,7 @@ const CleanupAccounts = new Command(
     [],
 );
 
-CleanupAccounts.handle = async (argv) => {
+Accounts.handle = async (argv) => {
     console.log(argv.execute ? 'WILL EXECUTE!' : 'Dry run');
 
     const db = new MainDatabase();
@@ -39,4 +39,4 @@ CleanupAccounts.handle = async (argv) => {
     await db.close();
 };
 
-export default CleanupAccounts;
+export default Accounts;

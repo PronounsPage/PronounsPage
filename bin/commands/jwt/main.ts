@@ -3,7 +3,7 @@ import Encrypt from './subcommands/encrypt.ts';
 
 import Command from '#bin/lib/command.ts';
 
-export default new Command(
+const JWT = new Command(
     'jwt',
     {
         describe: 'JSON Web Token utilities',
@@ -14,3 +14,5 @@ export default new Command(
         Decrypt,
     ],
 );
+
+export default JWT;

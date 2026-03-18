@@ -2,7 +2,7 @@ import Release from './subcommands/release.ts';
 
 import Command from '#bin/lib/command.ts';
 
-export default new Command(
+const Sentry = new Command(
     'sentry',
     {
         describe: 'Sentry utilities',
@@ -12,3 +12,5 @@ export default new Command(
         Release,
     ],
 );
+
+export default Sentry;

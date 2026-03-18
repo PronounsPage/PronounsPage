@@ -2,7 +2,7 @@
     "files": [],
     "references": [
         {
-            "path": "../.nuxt/tsconfig.node.json"
+            "path": "../.nuxt/tsconfig.server.json"
         },
     ],
 }

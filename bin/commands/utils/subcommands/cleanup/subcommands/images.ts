@@ -1,63 +1,73 @@
-import './setup.ts';
-
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
+import z from 'zod';
 
-import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
-import { MainDatabase } from './db.ts';
-import type { SourceRow } from './sources.ts';
-import type { TermRow } from './terms.ts';
-import type { ProfileRow } from './utils/profile.ts';
-import type { UserRow } from './utils/user.ts';
-
+import Command from '#bin/lib/command.ts';
+import Option from '#bin/lib/option.ts';
+import { validateIds } from '#bin/src/utils/cleanup/images.ts';
+import { s3, s3BucketParams, s3Config } from '#server/cloudServices.ts';
+import { MainDatabase } from '#server/db.ts';
+import type { ProfileRow } from '#server/express/profile.ts';
+import type { UserRow } from '#server/express/user.ts';
+import type { SourceRow } from '#server/sources.ts';
+import type { TermRow } from '#server/terms.ts';
 import type { Profile } from '#shared/profile.ts';
 
-const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
+const Accounts = new Command(
+    'accounts',
+    {
+        describe: 'Cleanup inactive accounts',
+    },
+    [
+        new Option(
+            'execute',
+            {
+                alias: 'e',
+                demandOption: false,
+                describe: 'Actually execute the cleanup instead of doing a dry run',
+                type: 'boolean',
+                default: false,
+            },
+            z.boolean().default(false),
+        ),
+        new Option(
+            'cutoff',
+            {
+                alias: 'c',
+                demandOption: false,
+                describe: 'Cutoff in hours (default: 6)',
+                type: 'number',
+                default: 6,
+            },
+            z.number().int().positive().default(6),
+        ),
+    ],
+    [],
+);
 
-const execute = process.env.EXECUTE === '1';
+Accounts.handle = async (argv) => {
+    const FRESH_CUTOFF = argv.cutoff as number * 3_600_000; // hours to milliseconds
 
-console.log(execute ? 'WILL REMOVE FILES!' : 'Dry run');
+    const execute = argv.execute as boolean;
 
-const validateIds = (type: string, data: Record<string, boolean>, expectedMinimumSize: number = 0): void => {
-    console.log(`${type}: ${Object.keys(data).length}`);
-
-    if (Object.keys(data).length <= expectedMinimumSize) {
-        throw new Error('List of ids has unexpectedly few items!');
-    }
-
-    const invalidKeys = [];
-    for (const key of Object.keys(data)) {
-        if (!key.match(/^[A-Z0-9]{26}$/)) {
-            invalidKeys.push(key);
-        }
-    }
-
-    if (invalidKeys.length) {
-        console.warn(`${invalidKeys.length} invalid ${type} keys: ${invalidKeys.join(', ')}`);
-        if (invalidKeys.length > 10) {
-            throw new Error('Too many invalid keys');
-        }
-    }
-};
-
-async function cleanup(): Promise<void> {
+    console.log(execute ? 'WILL REMOVE FILES!' : 'Dry run');
     console.log('--- Fetching ids expected to stay ---');
     const db = new MainDatabase();
 
     const avatars: Record<string, true> = {};
     for (const row of await db.all<Pick<UserRow, 'avatarSource'>>(`
-        SELECT avatarSource
-        FROM users
-        WHERE avatarSource LIKE 'https://%/images/%'
-    `)) {
+            SELECT avatarSource
+            FROM users
+            WHERE avatarSource LIKE 'https://%/images/%'
+        `)) {
         avatars[row.avatarSource!.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')![1]] = true;
     }
 
     const flags: Record<string, true> = {};
     for (const row of await db.all<Pick<ProfileRow, 'customFlags'>>(`
-        SELECT customFlags
-        FROM profiles
-        WHERE customFlags != '[]'
-    `)) {
+            SELECT customFlags
+            FROM profiles
+            WHERE customFlags != '[]'
+        `)) {
         for (const { value } of JSON.parse(row.customFlags)) {
             flags[value] = true;
         }
@@ -65,10 +75,10 @@ async function cleanup(): Promise<void> {
 
     const sources: Record<string, true> = {};
     for (const row of await db.all<Pick<SourceRow, 'images'>>(`
-        SELECT images
-        FROM sources
-        WHERE images is not null AND images != '' AND deleted = 0
-    `)) {
+            SELECT images
+            FROM sources
+            WHERE images is not null AND images != '' AND deleted = 0
+        `)) {
         for (const key of row.images!.split(',')) {
             sources[key] = true;
         }
@@ -76,10 +86,10 @@ async function cleanup(): Promise<void> {
 
     const terms: Record<string, true> = {};
     for (const row of await db.all<Pick<TermRow, 'images'>>(`
-        SELECT images
-        FROM terms
-        WHERE images is not null AND images != ''
-    `)) {
+            SELECT images
+            FROM terms
+            WHERE images is not null AND images != ''
+        `)) {
         for (const key of row.images.split(',')) {
             terms[key] = true;
         }
@@ -87,19 +97,19 @@ async function cleanup(): Promise<void> {
 
     const cards: Record<string, true> = {};
     for (const row of await db.all<Pick<Profile, 'card'>>(`
-        SELECT card
-        FROM profiles
-        WHERE card is not null AND card != ''
-    `)) {
+            SELECT card
+            FROM profiles
+            WHERE card is not null AND card != ''
+        `)) {
         cards[row.card!.match(
             `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
         )![1]] = true;
     }
     for (const row of await db.all<Pick<Profile, 'cardDark'>>(`
-        SELECT cardDark
-        FROM profiles
-        WHERE cardDark is not null AND cardDark != ''
-    `)) {
+            SELECT cardDark
+            FROM profiles
+            WHERE cardDark is not null AND cardDark != ''
+        `)) {
         const m = row.cardDark!.match(
             `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
         );
@@ -117,70 +127,84 @@ async function cleanup(): Promise<void> {
     validateIds('Cards', cards, 50_000);
 
     console.log('--- Cleaning up S3: Images ---');
-    let overall = 0;
-    let fresh = 0;
-    let removed = 0;
-    let removedSize = 0;
-    let awsRequests = 0;
+
+    const stats = {
+        overall: 0,
+        fresh: 0,
+        removed: 0,
+        removedSize: 0,
+        awsRequests: 0,
+    };
 
     const chunkSize = 1000;
-    let continuationToken: string | undefined = undefined;
+    let ContinuationToken: string | undefined = undefined;
     while (true) {
         console.log('Making a request');
-        awsRequests++;
+        stats.awsRequests++;
         const objects: ListObjectsV2Output = await s3.listObjectsV2({
             Prefix: 'images/',
             MaxKeys: chunkSize,
-            ContinuationToken: continuationToken,
+            ContinuationToken,
             ...s3BucketParams,
         });
         if (!objects.Contents) {
             break;
         }
-        continuationToken = objects.NextContinuationToken;
+
+        ContinuationToken = objects.NextContinuationToken;
 
         const toRemove: ObjectIdentifier[] = [];
         const remove = async (object: _Object, reason: string): Promise<void> => {
             console.log(`REMOVING: ${object.Key} (${reason})`);
             toRemove.push({ Key: object.Key! });
-            removed += 1;
-            removedSize += object.Size!;
+            stats.removed += 1;
+            stats.removedSize += object.Size!;
         };
 
         for (const object of objects.Contents) {
-            overall++;
+            stats.overall++;
 
             if (object.LastModified!.getTime() > new Date().getTime() - FRESH_CUTOFF) {
-                fresh++;
+                stats.fresh++;
                 continue;
             }
 
             const [, id, size] = object.Key!.match('images/(.*)-(.*).png')!;
 
-            if (avatars[id]) {
-                if (size !== 'thumb' && size !== 'avatar') {
+            if (avatars[id] && ['thumb', 'avatar'].includes(size)) {
+                if (!['thumb', 'avatar'].includes(size)) {
                     await remove(object, 'avatar');
                 }
-            } else if (flags[id]) {
+                continue;
+            }
+
+            if (flags[id]) {
                 if (size !== 'flag') {
                     await remove(object, 'flag');
                 }
-            } else if (sources[id]) {
+                continue;
+            }
+
+            if (sources[id]) {
                 if (size !== 'big' && size !== 'thumb') {
                     await remove(object, 'source');
                 }
-            } else if (terms[id]) {
+                continue;
+            }
+
+            if (terms[id]) {
                 if (size !== 'flag') {
                     await remove(object, 'term');
                 }
-            } else {
-                await remove(object, 'not used');
+                continue;
             }
+
+            await remove(object, 'not used');
         }
 
         if (execute && toRemove.length) {
             console.log('--- Removal request ---');
-            awsRequests++;
+            stats.awsRequests++;
             await s3.deleteObjects({
                 Delete: {
                     Objects: toRemove,
@@ -195,28 +219,28 @@ async function cleanup(): Promise<void> {
     }
 
     console.log('--- Cleaning up S3: Cards ---');
-    continuationToken = undefined;
+    ContinuationToken = undefined;
     while (true) {
         console.log('Making a request');
-        awsRequests++;
+        stats.awsRequests++;
         const objects: ListObjectsV2Output = await s3.listObjectsV2({
             Prefix: 'card/',
             MaxKeys: chunkSize,
-            ContinuationToken: continuationToken,
+            ContinuationToken,
             ...s3BucketParams,
         });
         if (!objects.Contents) {
             break;
         }
-        continuationToken = objects.NextContinuationToken;
+        ContinuationToken = objects.NextContinuationToken;
 
         const toRemove = [];
 
         for (const object of objects.Contents) {
-            overall++;
+            stats.overall++;
 
             if (object.LastModified!.getTime() > new Date().getTime() - FRESH_CUTOFF) {
-                fresh++;
+                stats.fresh++;
                 continue;
             }
 
@@ -227,14 +251,14 @@ async function cleanup(): Promise<void> {
             if (!cards[id]) {
                 console.log(`REMOVING: ${object.Key}`);
                 toRemove.push({ Key: object.Key! });
-                removed += 1;
-                removedSize += object.Size!;
+                stats.removed += 1;
+                stats.removedSize += object.Size!;
             }
         }
 
         if (execute && toRemove.length) {
             console.log('--- Removal request ---');
-            awsRequests++;
+            stats.awsRequests++;
             await s3.deleteObjects({
                 Delete: {
                     Objects: toRemove,
@@ -248,12 +272,20 @@ async function cleanup(): Promise<void> {
         }
     }
 
-    console.log('--- Summary ---');
-    console.log(`Overall: ${overall}`);
-    console.log(`Fresh: ${fresh}`);
-    console.log(`Removed: ${removed}`);
-    console.log(`Removed size: ${Math.round(removedSize / 1024 / 1024)} MB`);
-    console.log(`AWS requests: ${awsRequests}`);
-}
+    const sizeFmt = Intl.NumberFormat('en-GB', {
+        notation: 'compact',
+        compactDisplay: 'short',
+        style: 'unit',
+        unit: 'megabyte',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
 
-cleanup();
+    console.log('--- Summary ---');
+    console.dir(
+        Object.assign(stats, { removedSize: sizeFmt.format(stats.removedSize / 2 ** 20) }),
+        { depth: null, colors: true },
+    );
+};
+
+export default Accounts;
