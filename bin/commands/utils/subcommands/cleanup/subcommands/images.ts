@@ -12,10 +12,10 @@ import type { SourceRow } from '#server/sources.ts';
 import type { TermRow } from '#server/terms.ts';
 import type { Profile } from '#shared/profile.ts';
 
-const Accounts = new Command(
-    'accounts',
+const Images = new Command(
+    'images',
     {
-        describe: 'Cleanup inactive accounts',
+        describe: 'Cleanup unused images from accounts, sources, and terms',
     },
     [
         new Option(
@@ -44,7 +44,7 @@ const Accounts = new Command(
     [],
 );
 
-Accounts.handle = async (argv) => {
+Images.handle = async (argv) => {
     const FRESH_CUTOFF = argv.cutoff as number * 3_600_000; // hours to milliseconds
 
     const execute = argv.execute as boolean;
@@ -288,4 +288,4 @@ Accounts.handle = async (argv) => {
     );
 };
 
-export default Accounts;
+export default Images;
