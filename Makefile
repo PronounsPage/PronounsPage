@@ -13,7 +13,7 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md
 	pnpm install
 	pnpm prepare-dev
-	pnpm run-file server/migrate.ts
+	pnpm cli utils migrate
 
 run:
 	pnpm dev
@@ -34,12 +34,12 @@ lint:
 
 build: install
 	pnpm build
-	pnpm run-file server/sentry.ts release
+	pnpm cli sentry release
 
 deploy:
 	pnpm install -P
-	pnpm run-file server/migrate.ts
+	pnpm cli utils migrate
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
 
 migrate:
-	pnpm run-file server/migrate.ts
+	pnpm cli utils migrate

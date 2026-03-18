@@ -1,27 +1,23 @@
-import './setup.ts';
+import '~~/server/setup.ts';
 
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { MainDatabase } from './db.ts';
-import type { Database } from './db.ts';
-import mailer from './mailer.ts';
-
 import { newDate } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import { loadTranslator } from '~~/server/data.ts';
-
-const execute = process.env.EXECUTE === '1';
-console.log(execute ? 'WILL EXECUTE!' : 'Dry run');
+import type { Database } from '~~/server/db.ts';
+import mailer from '~~/server/mailer.ts';
 
 const now = +newDate();
-const month = 30 * 24 * 60 * 60 * 1000;
-const week = 7 * 24 * 60 * 60 * 1000;
+const day = 24 * (60 ** 2) * 1000;
+const month = 30 * day;
+const week = 7 * day;
 
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
-async function warnInactive(db: Database) {
+export async function warnInactive(db: Database, execute: boolean) {
     console.log('--- Finding totally empty cards ---');
 
     const emptyProfiles = await db.all<{ id: string }>(SQL`
@@ -40,8 +36,7 @@ async function warnInactive(db: Database) {
             AND (lastUpdate is null or lastUpdate < ${ulid(now - week)})
     `);
 
-    console.log(emptyProfiles);
-    console.log(emptyProfiles.length);
+    console.log(emptyProfiles, emptyProfiles.length);
     if (execute) {
         for (const { id } of emptyProfiles) {
             await db.get(SQL`DELETE FROM profiles WHERE id = ${id}`);
@@ -107,7 +102,7 @@ async function warnInactive(db: Database) {
     }
 }
 
-async function removeWarned(db: Database) {
+export async function removeWarned(db: Database, execute: boolean) {
     console.log('--- Fetching ids to remove ---');
 
     const users = await db.all<Pick<User, 'id' | 'username' | 'email'>>(`
@@ -138,16 +133,3 @@ async function removeWarned(db: Database) {
         await db.get(`DELETE FROM users WHERE id = '${user.id}'`);
     }
 }
-
-async function cleanup() {
-    const db = new MainDatabase();
-
-    await db.get('PRAGMA foreign_keys = ON');
-
-    await warnInactive(db);
-    await removeWarned(db);
-
-    await db.close();
-}
-
-cleanup();

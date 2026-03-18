@@ -1,19 +1,14 @@
-import './setup.ts';
+import '~~/server/setup.ts';
 
 import fs from 'fs';
-import type { ReadStream } from 'node:fs';
+import type { ReadStream } from 'fs';
 
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 import { createRestAPIClient as Mastodon } from 'masto';
 
-import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-
-const __dirname = new URL('.', import.meta.url).pathname;
-
-const locales = buildLocaleList('_');
 
 type BlueskyId = { uri: string; cid: string };
 
@@ -148,18 +143,19 @@ const publishers: Publishers = {
     },
 };
 
-const isPublisher = (value: string): value is keyof PublisherIds => {
+export const isPublisher = (value: string): value is keyof PublisherIds => {
     return value in publishers;
 };
-
-const tmpDir = `${__dirname}/../cache/tmp`;
-fs.mkdirSync(tmpDir, { recursive: true });
-const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
 
 const rootPostId: Partial<PublisherIds> = {};
 const previousId: Partial<PublisherIds> = {};
 
-const publish = async <P extends keyof PublisherIds>(publisher: P, message: string, locale: LocaleCode) => {
+export const publish = async <P extends keyof PublisherIds>(
+    publisher: P,
+    message: string,
+    locale: LocaleCode,
+    imageTmpPath: string,
+) => {
     console.log(`Publishing: ${publisher}`);
 
     let imageStream: ReadStream | null = null;
@@ -180,42 +176,3 @@ const publish = async <P extends keyof PublisherIds>(publisher: P, message: stri
     }
     previousId[publisher] = postId;
 };
-
-(async () => {
-    if (process.argv.length !== 4) {
-        console.error('Missing parameters. Usage: node server/calendarBot.ts <locales> <publishers>');
-        return;
-    }
-    for (const code of process.argv[2].split(',')) {
-        const locale = locales.find((locale) => locale.code === code);
-        if (!locale) {
-            console.error(`unknown locale ${code}`);
-            continue;
-        }
-        console.log('------------');
-        console.log(locale.name);
-
-        try {
-            const { message, image } = await (await fetch(`${locale.url}/api/calendar/today`)).json();
-            console.log('<<<', message, '>>>');
-            if (!message) {
-                continue;
-            }
-
-            fs.writeFileSync(
-                imageTmpPath,
-                Buffer.from(await (await fetch(image)).arrayBuffer()),
-                { encoding: 'binary' },
-            );
-
-            for (const publisher of process.argv[3].split(',')) {
-                if (isPublisher(publisher)) {
-                    await publish(publisher, message, locale.code);
-                }
-            }
-        } catch (error) {
-            console.error(error);
-            Sentry.captureException(error);
-        }
-    }
-})();

@@ -15,6 +15,11 @@ let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
 if (!transport && env === 'development') {
     transport = { streamTransport: true };
 }
+
+if (process.env.IS_CLI) {
+    transport ||= 'smtp://localhost';
+}
+
 const transporter = nodemailer.createTransport(transport);
 
 const sendEmail = async (

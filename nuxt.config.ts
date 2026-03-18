@@ -227,6 +227,7 @@ export default defineNuxtConfig({
                 paths: {
                     '~~/*': ['../*'],
                     '#shared/*': ['../shared/*'],
+                    '#bin/*': ['../bin/*'],
                 },
             },
             include: [

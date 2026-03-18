@@ -1,16 +1,4 @@
-/* eslint-disable camelcase */
-import './setup.ts';
-
-import SQL from 'sql-template-strings';
-import { ulid, decodeTime } from 'ulid';
-
-import { MainDatabase } from './db.ts';
-import mailer from './mailer.ts';
-
-import { newDate } from '#shared/helpers.ts';
-import { loadTranslator } from '~~/server/data.ts';
-
-const CAMPAIGNS = [
+export const CAMPAIGNS = [
     {
         name: 'spis-2023',
         sendAt: new Date(2023, 1, 1, 9, 0, 0),
@@ -160,58 +148,15 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2025, a wersja skr
     },
 ];
 
-interface Subscription {
+export interface Subscription {
     id: string;
     locale: string;
     type: string;
     email: string;
 }
 
-interface SubscriptionMessage {
+export interface SubscriptionMessage {
     id: string;
     subscription_id: string;
     campaign: string;
 }
-
-async function calculate() {
-    const db = new MainDatabase();
-    const translator = await loadTranslator('_');
-
-    const sent: Record<string, unknown[]> = {};
-    for (const { subscription_id, campaign } of await db.all<SubscriptionMessage>(SQL`SELECT * FROM subscription_messages`)) {
-        if (sent[subscription_id] === undefined) {
-            sent[subscription_id] = [];
-        }
-        sent[subscription_id].push(campaign);
-    }
-
-    const now = newDate();
-
-    for (const { id, locale, type, email } of await db.all<Subscription>(SQL`SELECT * FROM subscriptions`)) {
-        const campaign = CAMPAIGNS.filter((n) => {
-            return n.type === type &&
-                now >= n.sendAt &&
-                decodeTime(id) <= n.sendAt.getTime() && // don't send to people who signed up after send date
-                (n.locales === undefined || n.locales.includes(locale)) &&
-                !(sent[id] || []).includes(n.name)
-            ;
-        })?.[0];
-
-        if (!campaign) {
-            continue;
-        }
-
-        console.log(`Sending to ${email}`);
-
-        await mailer(email, campaign, translator, {
-            emailEncoded: encodeURIComponent(email),
-        });
-
-        await db.get(SQL`INSERT INTO subscription_messages (id, subscription_id, campaign)
-            VALUES (${ulid()}, ${id}, ${campaign.name})`);
-    }
-
-    await db.close();
-}
-
-calculate();

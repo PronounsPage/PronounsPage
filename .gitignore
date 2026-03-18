@@ -15,8 +15,6 @@
 /keys
 
 /locale/*.schema.json
-/locale/calendar.ts
-/locale/fonts.ts
 
 /cache
 /calendar
