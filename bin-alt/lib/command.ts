@@ -4,6 +4,7 @@ import { ok } from 'node:assert/strict';
 import type { Argv, CommandBuilder, CommandModule } from 'yargs';
 import type { infer as zi, z } from 'zod';
 
+import type Arg from './arg.ts';
 import type Option from './option.ts';
 
 /**
@@ -55,7 +56,7 @@ type ArrayKeyValue<A extends any[], K extends string, V extends string> = {
  * ```
  */
 type FormattedArgv<
-    A extends Option<string, z.ZodType<any>>[],
+    A extends (Option<string, z.ZodType<any>> | Arg<string, z.ZodType<any>>)[],
     KVP = ArrayKeyValue<A, 'name', 'fmt'>,
     // @ts-expect-error For some reason, TS is complaining about type collisions
 > = { [K in keyof KVP]: zi<KVP[K]>; };
@@ -63,22 +64,31 @@ type FormattedArgv<
 class Command<
     Name extends string,
     Options extends Option<string, z.ZodType<any>>[],
-    Commands extends Command<string, any[], any[]>[],
+    Commands extends Command<string, any[], any[], any[]>[],
+    Args extends Arg<string, z.ZodType<any>>[] = [],
 > implements Omit<CommandModule, 'handler'> {
-    command: Name;
-    handler: ((args: FormattedArgv<Options>) => Promise<void>) | undefined;
+    command: string;
+    handler: ((args: FormattedArgv<[...Options, ...Args]>) => Promise<void>) | undefined;
     builder: CommandBuilder<object, object>;
     opts: Options = [] as unknown as Options;
+    args: Args = [] as unknown as Args;
     cmds: Commands = [] as unknown as Commands;
     constructor(
         name: Name,
         details: Partial<CommandModule> = {},
         opts: Options = [] as unknown as Options,
         cmds: Commands = [] as unknown as Commands,
+        args: Args = [] as unknown as Args,
     ) {
-        this.command = name;
-        this.opts = opts;
+        this.args = args;
         this.cmds = cmds;
+        this.opts = opts;
+
+        // Build the yargs command string: "name <arg1> [arg2]"
+        const argStr = args
+            .map((a) => a.options.demandOption ? `<${a.name}>` : `[${a.name}]`)
+            .join(' ');
+        this.command = argStr ? `${name} ${argStr}` : name;
 
         for (const [key, value] of Object.entries(details)) {
             // @ts-expect-error -- TS7053 Fix --
@@ -89,6 +99,9 @@ class Command<
             for (const cmd of cmds) {
                 // @ts-expect-error -- TS2769 Fix --
                 yargs.command(cmd);
+            }
+            for (const arg of args) {
+                yargs.positional(arg.name, arg.options);
             }
             for (const opt of opts) {
                 yargs.option(opt.name, opt.options);
@@ -102,7 +115,7 @@ class Command<
         };
     }
 
-    set handle(fn: (args: FormattedArgv<Options>) => Promise<void>) {
+    set handle(fn: (args: FormattedArgv<[...Options, ...Args]>) => Promise<void>) {
         this.handler = async (argv) => {
             process.env.IS_CLI = 'true';
             const Controller = new AbortController();
@@ -116,30 +129,26 @@ class Command<
                 process.exit(1);
             });
 
+            const allParams = [...this.opts, ...this.args];
+
             return void await fn(
                 Object.fromEntries(
                     await Promise.all(
                         Object
                             .entries(argv)
-                            .filter(([key, value]) => this.opts.some((opt) => opt.name === key) && value !== undefined)
+                            .filter(([key, value]) => allParams.some((p) => p.name === key) && value !== undefined)
                             .map(([key, value]) => new Promise<[string, any]>((res, rej) => {
-                                const opt = this.opts.find((o) => o.name === key)!;
+                                const param = allParams.find((p) => p.name === key)!;
                                 try {
-                                    // Checking Options (Required ones)
                                     ok(
-                                        !opt.options.demandOption,
-                                        `Missing required option: ${opt.name}`,
+                                        param.fmt.safeParse(value).success,
+                                        param.fmt.safeParse(value).error?.message || `Invalid value for: ${param.name}`,
                                     );
-                                    // Type checking specified options
-                                    ok(
-                                        opt.fmt.safeParse(value).success,
-                                        opt.fmt.safeParse(value).error?.message || `Invalid value for option: ${opt.name}`,
-                                    );
-                                    res([key, opt.fmt.safeParse(value).data]);
+                                    res([key, param.fmt.safeParse(value).data]);
                                 } catch (error) { rej(error); }
                             }).catch((error) => Controller.abort(error))),
                     )! as [string, any][],
-                ) as FormattedArgv<Options>,
+                ) as FormattedArgv<[...Options, ...Args]>,
             );
         };
     }

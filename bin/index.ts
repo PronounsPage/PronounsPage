@@ -1,23 +1,42 @@
-import yargs from 'yargs';
-import type { CommandModule } from 'yargs';
+import yargs, { Argv, CommandModule } from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
-import JWT from './commands/jwt/main.ts';
-import Sentry from './commands/sentry/main.ts';
-import Translation from './commands/translation/main.ts';
-import Utils from './commands/utils/main.ts';
+import FooGreet from './commands/foo/greet.ts';
+import BarGreet from "./commands/bar/greet.ts";
+import BarGreetz from "./commands/bar/greetz.ts";
 
-process.env.IS_CLI = 'true';
+// FIXME any
+const GroupedCommands = (name: string, description: string, commands: CommandModule<object, any>[]) => ({
+    command: name,
+    describe: description,
+    builder: (yargs: Argv) => {
+        for (const command of commands) {
+            yargs = yargs.command(command);
+        }
+        return yargs.demandCommand(1).strict()
+    },
+    handler: () => {},
+});
 
 yargs(hideBin(process.argv))
-    .scriptName('ppage-cli')
+    .scriptName('pnpm cli')
     .help()
-    .version('1.0.0')
-    .alias({ v: 'version', h: 'help' })
-    .command(JWT as CommandModule)
-    .command(Sentry as CommandModule)
-    .command(Translation as CommandModule)
-    .command(Utils as CommandModule)
-    .demandCommand(1, 'You need at least one command before moving on')
+    .alias({ h: 'help' })
+    .command(GroupedCommands(
+        'foo',
+        'foo group',
+        [
+            FooGreet,
+        ]
+    ))
+    .command(GroupedCommands(
+        'bar',
+        'bar group',
+        [
+            BarGreet,
+            BarGreetz,
+        ]
+    ))
+    .demandCommand(1)
     .strict()
     .parseAsync();
