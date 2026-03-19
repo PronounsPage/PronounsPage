@@ -1,9 +1,22 @@
 import yargs, { Argv, CommandModule } from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
-import FooGreet from './commands/foo/greet.ts';
-import BarGreet from "./commands/bar/greet.ts";
-import BarGreetz from "./commands/bar/greetz.ts";
+import JwtDecrypt from './commands/jwt/decrypt.ts';
+import JwtEncrypt from './commands/jwt/encrypt.ts';
+import SentryRelease from './commands/sentry/release.ts';
+import TranslationCreate from './commands/translation/create.ts';
+import TranslationMerge from './commands/translation/merge.ts';
+import TranslationMigrate from './commands/translation/migrate.ts';
+import CalendarBot from './commands/utils/calendarBot.ts';
+import Generate from './commands/utils/generate.ts';
+import UtilsMigrate from './commands/utils/migrate.ts';
+import Notify from './commands/utils/notify.ts';
+import Stats from './commands/utils/stats.ts';
+import Subscriptions from './commands/utils/subscriptions.ts';
+import TestDatabase from './commands/utils/testDatabase.ts';
+import Account from './commands/cleanup/account.ts';
+import Audit from './commands/cleanup/audit.ts';
+import Images from './commands/cleanup/images.ts';
 
 // FIXME any
 const GroupedCommands = (name: string, description: string, commands: CommandModule<object, any>[]) => ({
@@ -22,21 +35,32 @@ yargs(hideBin(process.argv))
     .scriptName('pnpm cli')
     .help()
     .alias({ h: 'help' })
-    .command(GroupedCommands(
-        'foo',
-        'foo group',
-        [
-            FooGreet,
-        ]
-    ))
-    .command(GroupedCommands(
-        'bar',
-        'bar group',
-        [
-            BarGreet,
-            BarGreetz,
-        ]
-    ))
+    .command(GroupedCommands('jwt', 'JSON Web Token utilities', [
+        JwtDecrypt,
+        JwtEncrypt,
+    ]))
+    .command(GroupedCommands('sentry', 'Sentry utilities', [
+        SentryRelease,
+    ]))
+    .command(GroupedCommands('translation', 'Translation utilities', [
+        TranslationCreate,
+        TranslationMerge,
+        TranslationMigrate,
+    ]))
+    .command(GroupedCommands('cleanup', 'Cleanup utility commands', [
+        Account,
+        Audit,
+        Images,
+    ]))
+    .command(GroupedCommands('utils', 'Utility commands', [
+        CalendarBot,
+        Generate,
+        UtilsMigrate,
+        Notify,
+        Stats,
+        Subscriptions,
+        TestDatabase,
+    ]))
     .demandCommand(1)
     .strict()
     .parseAsync();
