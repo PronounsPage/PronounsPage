@@ -50,6 +50,7 @@ install:
                 apt-get update -y
                 apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
             fi
+        - *install_before_script
     cache:
         key: pnpm-cache-${CI_COMMIT_REF_SLUG}
         paths:
