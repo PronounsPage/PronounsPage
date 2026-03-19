@@ -80,27 +80,27 @@ lint:
 smoketest script 1/6:
     <<: *smoketest_script
     script:
-        - pnpm cli utils migrate
+        - pnpm cli db migrate
 
 smoketest script 2/6:
     <<: *smoketest_script
     script:
-        - pnpm cli utils calendarBot -l en,pl
+        - pnpm cli calendar bot -l en,pl
 
 smoketest script 3/6:
     <<: *smoketest_script
     script:
-        - pnpm cli utils cleanup accounts
+        - pnpm cli cleanup accounts
 
 smoketest script 4/6:
     <<: *smoketest_script
     script:
-        - pnpm cli utils notify
+        - pnpm cli admin notify
 
 smoketest script 5/6:
     <<: *smoketest_script
     script:
-        - pnpm cli utils stats
+        - pnpm cli admin stats
 
 smoketest script 6/6:
     <<: *smoketest_script
