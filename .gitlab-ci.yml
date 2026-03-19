@@ -32,6 +32,7 @@ workflow:
             fi
         - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
         - corepack enable pnpm
+        - pnpm cache delete *
 
         - start_section "Install"
         - make install
@@ -122,6 +123,7 @@ build:
         - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
 
         - corepack enable pnpm
+        - pnpm cache delete *
         - make build
     artifacts:
         access: developer
