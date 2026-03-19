@@ -5,6 +5,7 @@ import Migrate from './subcommands/migrate.ts';
 import Notify from './subcommands/notify.ts';
 import Stats from './subcommands/stats.ts';
 import Subscriptions from './subcommands/subscriptions.ts';
+import TestDatabase from './subcommands/testDatabase.ts';
 
 import Command from '#bin/lib/command.ts';
 
@@ -22,6 +23,7 @@ const Utils = new Command(
         Notify,
         Stats,
         Subscriptions,
+        TestDatabase,
     ],
 );
 
