@@ -11,7 +11,7 @@ import type { UserRow } from '#server/express/user.ts';
 import jwt from '#server/jwt.ts';
 
 const TestDatabase = new Command(
-    'test-database',
+    'init-test-database',
     {
         describe: 'Initializes the test database with a test user and prints an authentication token for that user.',
     },
