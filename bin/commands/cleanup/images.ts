@@ -1,7 +1,7 @@
 import '#server/setup.ts';
 
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
-import type { ArgumentsCamelCase, CommandModule } from 'yargs';
+import type { CommandModule } from 'yargs';
 
 import { s3, s3BucketParams, s3Config } from '#server/cloudServices.ts';
 import { MainDatabase } from '#server/db.ts';
@@ -10,11 +10,6 @@ import type { UserRow } from '#server/express/user.ts';
 import type { SourceRow } from '#server/sources.ts';
 import type { TermRow } from '#server/terms.ts';
 import type { Profile } from '#shared/profile.ts';
-
-type Args = {
-    execute: boolean;
-    cutoff: number;
-};
 
 const validateIds = (type: string, data: Record<string, boolean>, expectedMinimumSize: number = 0): void => {
     console.log(`${type}: ${Object.keys(data).length}`);
@@ -41,26 +36,26 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
 export default {
     command: 'images',
     describe: 'Cleanup unused images from accounts, sources, and terms',
-    builder: (yargs) =>
-        yargs
-            .option('execute', {
-                alias: 'e',
-                demandOption: false,
-                describe: 'Actually execute the cleanup instead of doing a dry run',
-                type: 'boolean',
-                default: false,
-            })
-            .option('cutoff', {
-                alias: 'c',
-                demandOption: false,
-                describe: 'Cutoff in hours (default: 6)',
-                type: 'number',
-                default: 6,
-            }),
-    handler: async ({ execute, cutoff }: ArgumentsCamelCase<Args>) => {
-        const FRESH_CUTOFF = cutoff * 3_600_000; // hours to milliseconds
+    builder: (yargs) => yargs
+        .option('execute', {
+            alias: 'e',
+            demandOption: false,
+            describe: 'Actually execute the cleanup instead of doing a dry run',
+            type: 'boolean',
+            default: false,
+        })
+        .option('cutoff', {
+            alias: 'c',
+            demandOption: false,
+            describe: 'Cutoff in hours (default: 6)',
+            type: 'number',
+            default: 6,
+        })
+        .usage('Usage: $0 cleanup images [-e] [-c <hours>]'),
+    handler: async (argv) => {
+        const FRESH_CUTOFF = argv.cutoff * 3_600_000; // hours to milliseconds
 
-        console.log(execute ? 'WILL REMOVE FILES!' : 'Dry run');
+        console.log(argv.execute ? 'WILL REMOVE FILES!' : 'Dry run');
         console.log('--- Fetching ids expected to stay ---');
         const db = new MainDatabase();
 
@@ -213,7 +208,7 @@ export default {
                 await remove(object, 'not used');
             }
 
-            if (execute && toRemove.length) {
+            if (argv.execute && toRemove.length) {
                 console.log('--- Removal request ---');
                 stats.awsRequests++;
                 await s3.deleteObjects({
@@ -267,7 +262,7 @@ export default {
                 }
             }
 
-            if (execute && toRemove.length) {
+            if (argv.execute && toRemove.length) {
                 console.log('--- Removal request ---');
                 stats.awsRequests++;
                 await s3.deleteObjects({
@@ -298,4 +293,4 @@ export default {
             { depth: null, colors: true },
         );
     },
-} as CommandModule<object, Args>;
+} as CommandModule<object, { execute: boolean; cutoff: number }>;

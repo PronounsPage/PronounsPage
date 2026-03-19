@@ -13,7 +13,7 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md
 	pnpm install
 	pnpm prepare-dev
-	pnpm cli utils migrate
+	pnpm cli db migrate
 
 run:
 	pnpm dev
@@ -38,8 +38,8 @@ build: install
 
 deploy:
 	pnpm install -P
-	pnpm cli utils migrate
+	pnpm cli db migrate
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
 
 migrate:
-	pnpm cli utils migrate
+	pnpm cli db migrate

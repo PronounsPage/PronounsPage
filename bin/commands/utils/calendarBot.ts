@@ -6,16 +6,11 @@ import type { ReadStream } from 'fs';
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 import { createRestAPIClient as Mastodon } from 'masto';
-import type { ArgumentsCamelCase, CommandModule } from 'yargs';
+import type { CommandModule } from 'yargs';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-
-type Args = {
-    locales: string;
-    publishers: string;
-};
 
 type BlueskyId = { uri: string; cid: string };
 
@@ -155,25 +150,24 @@ const isPublisher = (value: string): value is keyof PublisherIds => {
 };
 
 export default {
-    command: 'calendarBot',
+    command: 'bot',
     describe: 'Post calendar entries to social media',
-    builder: (yargs) =>
-        yargs
-            .option('locales', {
-                alias: 'l',
-                default: '',
-                demandOption: false,
-                describe: 'The locale(s) to used to index the calendar entries, comma separated',
-                type: 'string',
-            })
-            .option('publishers', {
-                alias: 'p',
-                default: '',
-                demandOption: false,
-                describe: 'The platforms to publish the calendar entries to, comma separated. Supported values are "mastodon" and "bluesky"',
-                type: 'string',
-            }),
-    handler: async ({ locales: localesArg, publishers: publishersArg }: ArgumentsCamelCase<Args>) => {
+    builder: (yargs) => yargs
+        .option('locales', {
+            alias: 'l',
+            demandOption: false,
+            describe: 'The locale(s) to used to index the calendar entries, comma separated',
+            type: 'string',
+        })
+        .option('publishers', {
+            alias: 'p',
+            choices: Object.keys(publishers),
+            demandOption: false,
+            describe: 'The platforms to publish the calendar entries to, comma separated.',
+            type: 'string',
+        })
+        .usage('Usage: $0 calendar bot [-l [locales]] [-p [publishers]]'),
+    handler: async (argv) => {
         const __dirname = process.cwd();
         const localeList = buildLocaleList('_');
         const tmpDir = `${__dirname}/cache/tmp`;
@@ -182,6 +176,15 @@ export default {
 
         const rootPostId: Partial<PublisherIds> = {};
         const previousId: Partial<PublisherIds> = {};
+
+        // Default to all locales and publishers if not specified
+        argv.locales ||= '';
+        argv.publishers ||= '';
+
+        if (!argv.locales) {
+            console.error('No locales specified, exiting');
+            return;
+        }
 
         const publish = async <P extends keyof PublisherIds>(
             publisher: P,
@@ -210,7 +213,7 @@ export default {
             previousId[publisher] = postId;
         };
 
-        for (const code of localesArg.split(',')) {
+        for (const code of argv.locales.split(',')) {
             const locale = localeList.find((locale) => locale.code === code);
             if (!locale) {
                 console.error(`unknown locale ${code}`);
@@ -235,7 +238,7 @@ export default {
                     { encoding: 'binary' },
                 );
 
-                for (const publisher of publishersArg.split(',')) {
+                for (const publisher of argv.publishers.split(',')) {
                     if (isPublisher(publisher)) {
                         await publish(publisher, message, locale.code, imageTmpPath);
                     }
@@ -246,4 +249,4 @@ export default {
             }
         }
     },
-} as CommandModule<object, Args>;
+} as CommandModule<object, { locales: string; publishers: string }>;

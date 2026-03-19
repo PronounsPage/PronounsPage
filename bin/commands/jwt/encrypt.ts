@@ -9,7 +9,8 @@ export default {
     describe: 'Encrypt a JWT token',
     handler: async () => {
         if (process.platform === 'win32') {
-            console.error('The encrypt command is not supported on Windows due to limitations with the editor prompt. Please use the decrypt command instead.');
+            console.error('The encrypt command is not supported on Windows due to limitations with the editor prompt. \
+                Please use the decrypt command instead.');
             process.exit(1);
         }
 

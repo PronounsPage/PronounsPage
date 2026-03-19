@@ -1,6 +1,10 @@
-import yargs, { Argv, CommandModule } from 'yargs';
+import yargs from 'yargs';
+import type { Argv, CommandModule } from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
+import CleanupAccount from './commands/cleanup/account.ts';
+import CleanupAudit from './commands/cleanup/audit.ts';
+import CleanupImages from './commands/cleanup/images.ts';
 import JwtDecrypt from './commands/jwt/decrypt.ts';
 import JwtEncrypt from './commands/jwt/encrypt.ts';
 import SentryRelease from './commands/sentry/release.ts';
@@ -14,9 +18,6 @@ import Notify from './commands/utils/notify.ts';
 import Stats from './commands/utils/stats.ts';
 import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
-import CleanupAccount from './commands/cleanup/account.ts';
-import CleanupAudit from './commands/cleanup/audit.ts';
-import CleanupImages from './commands/cleanup/images.ts';
 
 // FIXME any
 const GroupedCommands = (name: string, description: string, commands: CommandModule<object, any>[]) => ({
@@ -26,9 +27,9 @@ const GroupedCommands = (name: string, description: string, commands: CommandMod
         for (const command of commands) {
             yargs = yargs.command(command);
         }
-        return yargs.demandCommand(1).strict()
+        return yargs.demandCommand(1).strict();
     },
-    handler: () => {},
+    handler: () => { },
 });
 
 yargs(hideBin(process.argv))
@@ -53,14 +54,20 @@ yargs(hideBin(process.argv))
         CleanupImages,
     ]))
     .command(GroupedCommands('utils', 'Utility commands', [
-        CalendarBot,
-        Generate,
-        Migrate,
-        Notify,
-        Stats,
         Subscriptions,
+    ]))
+    .command(GroupedCommands('calendar', 'Calendar utility commands', [
+        CalendarBot,
+    ]))
+    .command(GroupedCommands('db', 'Migration utility commands', [
+        Migrate,
         TestDatabase,
     ]))
+    .command(GroupedCommands('admin', 'Admin utility commands', [
+        Notify,
+        Stats,
+    ]))
+    .command(Generate)
     .demandCommand(1)
     .strict()
     .parseAsync();

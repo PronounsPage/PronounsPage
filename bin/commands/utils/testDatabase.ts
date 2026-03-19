@@ -10,7 +10,7 @@ import type { UserRow } from '#server/express/user.ts';
 import jwt from '#server/jwt.ts';
 
 export default {
-    command: 'test-database',
+    command: 'init-test',
     describe: 'Initializes the test database with a test user and prints an authentication token for that user.',
     handler: async () => {
         const __dirname = process.cwd();

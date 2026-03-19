@@ -3,7 +3,7 @@ import '#server/setup.ts';
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import type { ArgumentsCamelCase, CommandModule } from 'yargs';
+import type { CommandModule } from 'yargs';
 
 import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
@@ -11,22 +11,19 @@ import mailer from '#server/mailer.ts';
 import { newDate } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 
-type Args = {
-    execute: boolean;
-};
-
 export default {
     command: 'accounts',
     describe: 'Cleanup inactive accounts',
-    builder: (yargs) =>
-        yargs.option('execute', {
+    builder: (yargs) => yargs
+        .option('execute', {
             alias: 'e',
             demandOption: false,
             describe: 'Actually execute the cleanup instead of doing a dry run',
             type: 'boolean',
             default: false,
-        }),
-    handler: async ({ execute }: ArgumentsCamelCase<Args>) => {
+        })
+        .usage('Usage: $0 cleanup accounts [-e]'),
+    handler: async (argv) => {
         const now = +newDate();
         const day = 24 * (60 ** 2) * 1000;
         const month = 30 * day;
@@ -34,7 +31,7 @@ export default {
 
         const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
-        console.log(execute ? 'WILL EXECUTE!' : 'Dry run');
+        console.log(argv.execute ? 'WILL EXECUTE!' : 'Dry run');
 
         const db = new MainDatabase();
 
@@ -59,7 +56,7 @@ export default {
         `);
 
         console.log(emptyProfiles, emptyProfiles.length);
-        if (execute) {
+        if (argv.execute) {
             for (const { id } of emptyProfiles) {
                 await db.get(SQL`DELETE FROM profiles WHERE id = ${id}`);
             }
@@ -87,7 +84,7 @@ export default {
 
         for (const user of usersA) {
             console.log('warn', user);
-            if (execute) {
+            if (argv.execute) {
                 try {
                     const userRefreshed = await db.get<
                         Pick<User, 'id' | 'username' | 'email' | 'bannedReason' | 'inactiveWarning'>
@@ -145,11 +142,11 @@ export default {
 
         for (const user of usersB) {
             console.log('remove', user);
-            if (execute) {
+            if (argv.execute) {
                 await db.get(`DELETE FROM users WHERE id = '${user.id}'`);
             }
         }
 
         await db.close();
     },
-} as CommandModule<object, Args>;
+} as CommandModule<object, { execute: boolean }>;
