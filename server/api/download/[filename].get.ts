@@ -14,9 +14,10 @@ export default defineEventHandler(async (event: H3Event) => {
 
     const filename = getRouterParam(event, 'filename');
 
-    const filepath = `${rootDir}/locale/${locale}/files/${filename}`;
+    const baseDir = path.resolve(rootDir, 'locale', locale, 'files');
+    const filepath = path.resolve(baseDir, filename ?? '');
 
-    if (!fs.existsSync(filepath)) {
+    if (!filepath.startsWith(baseDir + path.sep) || !fs.existsSync(filepath)) {
         throw createError({
             statusCode: 404,
             statusText: 'Not Found',

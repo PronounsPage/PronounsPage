@@ -6,19 +6,17 @@ import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
 import { loadSuml } from '~~/server/loader.ts';
 
-const __dirname = new URL('.', import.meta.url).pathname;
-
 const generateJsonSchema = async (path: string, typeName: string) => {
     const schema = createGenerator({
         path,
-        tsconfig: `${__dirname}/../.nuxt/tsconfig.node.json`,
+        tsconfig: `${import.meta.dirname}/../.nuxt/tsconfig.node.json`,
         strictTuples: true,
         markdownDescription: true,
         // speed up schema generation; type checking happens separately
         skipTypeCheck: true,
     }).createSchema(typeName);
     await fs.writeFile(
-        `${__dirname}/${typeName[0].toLowerCase()}${typeName.substring(1)}.schema.json`,
+        `${import.meta.dirname}/${typeName[0].toLowerCase()}${typeName.substring(1)}.schema.json`,
         `${JSON.stringify(schema, null, 4)}\n`,
     );
 };
@@ -33,7 +31,7 @@ const generateCalendarEventsModule = async () => {
         `import type { LocaleCode } from '~~/locale/locales.ts';\n\n` +
         `export const calendarEventsByLocale: Partial<Record<LocaleCode, () => Promise<Event[]>>> = ` +
         `{\n${imports.join('')}};`;
-    await fs.writeFile(`${__dirname}/calendar.ts`, content);
+    await fs.writeFile(`${import.meta.dirname}/calendar.ts`, content);
 };
 
 const generateFontsModule = async () => {
@@ -45,15 +43,15 @@ const generateFontsModule = async () => {
         .map(([localeCode, config]) => [localeCode, config.style.fontHeadings]));
 
     await fs.writeFile(
-        `${__dirname}/fonts.ts`,
+        `${import.meta.dirname}/fonts.ts`,
         `export const fontHeadingsByLocale: Record<string, string[]> = ${JSON.stringify(fontHeadingsByLocale)}`,
     );
 };
 
 await Promise.all([
-    generateJsonSchema(`${__dirname}/config.ts`, 'Config'),
-    generateJsonSchema(`${__dirname}/translations.ts`, 'Translations'),
-    generateJsonSchema(`${__dirname}/../shared/nouns.ts`, 'NounsData'),
+    generateJsonSchema(`${import.meta.dirname}/config.ts`, 'Config'),
+    generateJsonSchema(`${import.meta.dirname}/translations.ts`, 'Translations'),
+    generateJsonSchema(`${import.meta.dirname}/../shared/nouns.ts`, 'NounsData'),
     generateCalendarEventsModule(),
     generateFontsModule(),
 ]);

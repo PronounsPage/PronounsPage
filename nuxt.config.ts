@@ -1,6 +1,5 @@
 import childProcess from 'node:child_process';
 import { promisify } from 'node:util';
-import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
@@ -29,12 +28,6 @@ const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescr
 const configByLocale: Record<string, Config> = Object.fromEntries(await Promise.all(codes.map(async (localeCode) => {
     return [localeCode, await loadSuml<Config>(`locale/${localeCode}/config.suml`)];
 })));
-
-let __dirname = new URL('.', import.meta.url).pathname;
-if (process.platform === 'win32') {
-    // A small hack, for Windows can't have nice things.
-    __dirname = __dirname.slice(1);
-}
 
 const compilerOptions = {
     allowImportingTsExtensions: true,
@@ -172,10 +165,10 @@ export default defineNuxtConfig({
         },
         resolve: {
             alias: {
-                '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
-                '~@vuepic': path.resolve(__dirname, 'node_modules/@vuepic'),
-                '~avris-sorter': path.resolve(__dirname, 'node_modules/avris-sorter'),
-                '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
+                '~@fortawesome': await resolvePath('node_modules/@fortawesome'),
+                '~@vuepic': await resolvePath('node_modules/@vuepic'),
+                '~avris-sorter': await resolvePath('node_modules/avris-sorter'),
+                '~bootstrap': await resolvePath('node_modules/bootstrap'),
             },
         },
         esbuild: esBuildOptions,
