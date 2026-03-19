@@ -1,7 +1,7 @@
 import '#server/setup.ts';
 
-import fs from 'fs';
-import type { ReadStream } from 'fs';
+import fs from 'node:fs';
+import type { ReadStream } from 'node:fs';
 
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
@@ -168,11 +168,9 @@ export default {
         })
         .usage('Usage: $0 calendar bot [-l [locales]] [-p [publishers]]'),
     handler: async (argv) => {
-        const __dirname = process.cwd();
         const localeList = buildLocaleList('_');
-        const tmpDir = `${__dirname}/cache/tmp`;
-        fs.mkdirSync(tmpDir, { recursive: true });
-        const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
+        using temp = fs.mkdtempDisposableSync('calendar-bot-');
+        const imageTmpPath = `${temp.path}/calendar-tmp.png`;
 
         const rootPostId: Partial<PublisherIds> = {};
         const previousId: Partial<PublisherIds> = {};
