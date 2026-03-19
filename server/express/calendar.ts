@@ -5,7 +5,7 @@ import { getH3Event } from 'h3-express';
 import { createEvents } from 'ics';
 import SQL from 'sql-template-strings';
 
-import { normaliseUsername as normalise } from '#server/utils/user.ts';
+import { Normalise } from '#server/utils/general.ts';
 import { Calendar, Day } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 import { handleErrorAsync } from '#shared/helpers.ts';
@@ -158,7 +158,7 @@ router.get(
         const profiles = await req.db.all<Pick<ProfileRaw, 'events' | 'customEvents'>>(SQL`
             SELECT events, customEvents FROM profiles p
             LEFT JOIN users u ON p.userId = u.id
-            WHERE u.usernameNorm = ${normalise(req.params.username)}
+            WHERE u.usernameNorm = ${Normalise.username(req.params.username)}
             AND p.locale = ${req.params.locale}
         `);
 

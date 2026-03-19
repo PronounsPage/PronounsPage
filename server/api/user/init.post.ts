@@ -37,7 +37,7 @@ export default defineEventHandler(async (event) => {
         SQL`SELECT * FROM users WHERE `.append(
             isEmail ? 'email' : 'usernameNorm',
         ).append(
-            SQL`= ${normaliseUsername(usernameOrEmail)}`,
+            SQL`= ${Normalise.username(usernameOrEmail)}`,
         ),
     );
 
@@ -55,7 +55,7 @@ export default defineEventHandler(async (event) => {
 
     const payload = {
         username: isEmail ? user ? user.username : null : usernameOrEmail,
-        email: isEmail ? normaliseUsername(usernameOrEmail) : user!.email,
+        email: isEmail ? Normalise.username(usernameOrEmail) : user!.email,
         code: isTest ? '999999' : makeId(6, '0123456789'),
     };
 

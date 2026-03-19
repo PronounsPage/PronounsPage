@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     const username = getRouterParam(event, 'username') as string;
 
     const user = await db.get<Pick<UserRow, 'id'>>(SQL`
-            SELECT * FROM users WHERE usernameNorm = ${normaliseProfile(username)}
+            SELECT * FROM users WHERE usernameNorm = ${Normalise.profile(username)}
         `);
     if (await isUserBlocked(db, authenticatedUser ?? ({} as User), user ?? {})) {
         return [];
@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
                 profiles.locale
             FROM users
                 LEFT JOIN profiles ON profiles.userId = users.id
-            WHERE users.usernameNorm = ${normaliseProfileWithLink(username)}
+            WHERE users.usernameNorm = ${Normalise.profileWithLinks(username)}
         `)
     ).map((x) => x.locale);
 });

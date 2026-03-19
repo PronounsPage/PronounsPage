@@ -6,24 +6,14 @@ import { SQL } from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import avatar from '#server/avatar.ts';
-import { lookupBanArchive } from '#server/ban.ts';
 import { getLocale } from '#server/data.ts';
 import type { Database } from '#server/db.ts';
-import jwt from '#server/jwt.ts';
 import mailer from '#server/mailer.ts';
-import {
-    config as socialLoginConfig,
-    lookup as socialLookup,
-} from '#server/social.ts';
-import { getLocaleUrls } from '#shared/domain.ts';
-import {
-    now,
-    newDate,
-} from '#shared/helpers.ts';
+import { config as socialLoginConfig } from '#server/social.ts';
+import { now, newDate } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
-import type { User, Authenticator } from '#shared/user.ts';
+import type { User } from '#shared/user.ts';
 import { usernameUnsafeRegex } from '#shared/username.ts';
-import type { LocaleCode } from '~~/locale/locales.ts';
 
 export interface UserRow {
     id: string;
@@ -70,133 +60,14 @@ export const replaceExtension = (username: string): string => username
     .replace(/\.$/, '_') // trailing dots get ignored by auto-linkers on external pages
 ;
 
-export const saveAuthenticator = async (
-    event: H3Event,
-    type: string,
-    user: Pick<UserRow, 'id' | 'username'> & Partial<Pick<UserRow, 'socialLookup'>>,
-    payload: Record<string, string> | string,
-    validForMinutes: number | null = null,
-) => {
-    const db = useDatabase(event);
-    const recordPayload = payload as Record<string, string>;
-    if (!user && await lookupBanArchive(db, type, recordPayload)) {
-        throw new Error('banned');
-    }
-    const id = ulid();
-    await db.get(SQL`INSERT INTO authenticators (id, userId, type, payload, validUntil) VALUES (
-        ${id},
-        ${user ? user.id : null},
-        ${type},
-        ${JSON.stringify(payload)},
-        ${validForMinutes ? now() + validForMinutes * 60 : null}
-    )`);
-    if (user && user.socialLookup) {
-        await saveAuthenticatorSocialLookup(db, {
-            userId: user.id,
-            type,
-            payload,
-        });
-    }
-    await auditLog(event, 'auth/saved_authenticator', {
-        type,
-        payloadId: recordPayload.id || undefined,
-        name: recordPayload.name || undefined,
-        username: recordPayload.username || undefined,
-        email: recordPayload.email || undefined,
-        from: recordPayload.from || undefined,
-        to: recordPayload.to || undefined,
-    });
-    return id;
-};
-
-export const findAuthenticatorById = async (
-    db: Database,
-    id: string,
-    type: string,
-): Promise<Authenticator | undefined> => {
-    const authenticator = await db.get<AuthenticatorRow>(SQL`SELECT * FROM authenticators
-        WHERE id = ${id}
-        AND type = ${type}
-        AND (validUntil IS NULL OR validUntil > ${now()})
-    `);
-
-    if (authenticator === undefined) {
-        return undefined;
-    }
-
-    return {
-        ...authenticator,
-        payload: JSON.parse(authenticator.payload),
-    };
-};
-
-export const findAuthenticatorsByUser = async (
-    db: Database,
-    user: Pick<User, 'id'>,
-    type: string | undefined = undefined,
-): Promise<Authenticator[]> => {
-    let query = SQL`
-        SELECT * FROM authenticators
-        WHERE userId = ${user.id}
-    `;
-    if (type) {
-        query = query.append(SQL`AND type = ${type} `);
-    }
-    query = query.append(SQL`AND (validUntil IS NULL OR validUntil > ${now()})`);
-
-    const authenticators = await db.all<AuthenticatorRow>(query);
-
-    return authenticators.map((a) => ({
-        ...a,
-        payload: JSON.parse(a.payload),
-    }));
-};
-
-export const findLatestEmailAuthenticator = async (
-    db: Database,
-    email: string,
-    type: string,
-): Promise<Authenticator | undefined> => {
-    const authenticator = await db.get<AuthenticatorRow>(SQL`SELECT * FROM authenticators
-        WHERE payload LIKE ${`%"email":"${email}"%`}
-        AND type = ${type}
-        AND (validUntil IS NULL OR validUntil > ${now()})
-        ORDER BY id DESC
-    `);
-
-    if (authenticator === undefined) {
-        return undefined;
-    }
-
-    return {
-        ...authenticator,
-        payload: JSON.parse(authenticator.payload),
-    };
-};
-
-export const invalidateAuthenticator = async (db: Database, id: string) => {
-    await db.get(SQL`UPDATE authenticators
-        SET validUntil = ${now()}
-        WHERE id = ${id}
-    `);
-};
-
-export const invalidateAuthenticatorsOfType = async (db: Database, userId: string, type: string) => {
-    await db.get(SQL`UPDATE authenticators
-        SET validUntil = ${now()}
-        WHERE userId = ${userId}
-            AND type = ${type}
-    `);
-};
-
 export const defaultUsername = async (db: Database, email: string) => {
-    const base = normaliseUsername(replaceExtension(email.substring(0, email.includes('@') ? email.indexOf('@') : email.length)
+    const base = Normalise.username(replaceExtension(email.substring(0, email.includes('@') ? email.indexOf('@') : email.length)
         .padEnd(4, '0')
         .substring(0, 14)
         .replace(usernameUnsafeRegex, '_')));
 
     const conflicts = (await db.all<Pick<User, 'usernameNorm'>>(SQL`
-        SELECT usernameNorm FROM users WHERE usernameNorm LIKE ${`${normaliseUsername(base)}%`}
+        SELECT usernameNorm FROM users WHERE usernameNorm LIKE ${`${Normalise.username(base)}%`}
     `)).map(({ usernameNorm }) => usernameNorm);
 
     let c = 0;
@@ -215,13 +86,13 @@ export const fetchOrCreateUser = async (
     avatarSource = 'gravatar',
 ) => {
     let dbUser: Partial<UserRow> & { avatar?: string } | undefined = user.email
-        ? await db.get(SQL`SELECT * FROM users WHERE email = ${normaliseUsername(user.email)}`)
-        : await db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${normaliseUsername(user.username!)}`);
+        ? await db.get(SQL`SELECT * FROM users WHERE email = ${Normalise.username(user.email)}`)
+        : await db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${Normalise.username(user.username!)}`);
     if (!dbUser) {
         dbUser = {
             id: ulid(),
             username: await defaultUsername(db, user.name || user.email),
-            email: normaliseUsername(user.email),
+            email: Normalise.username(user.email),
             roles: '',
             avatarSource,
         };
@@ -229,7 +100,7 @@ export const fetchOrCreateUser = async (
             VALUES (
                 ${dbUser.id},
                 ${dbUser.username},
-                ${normaliseUsername(dbUser.username as string)},
+                ${Normalise.username(dbUser.username as string)},
                 ${dbUser.email},
                 ${dbUser.roles},
                 ${dbUser.avatarSource},
@@ -240,41 +111,6 @@ export const fetchOrCreateUser = async (
     dbUser.avatar = await avatar(db, dbUser as UserRow);
 
     return dbUser;
-};
-
-export const issueAuthentication = async (
-    db: Database,
-    locale: LocaleCode,
-    user: Pick<UserRow, 'email'>,
-    fetch = true,
-    guardMfa = false,
-    extend: unknown = undefined,
-) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let userAuthentication: any = fetch ? await fetchOrCreateUser(db, user) : user;
-
-    if (userAuthentication.mfa === undefined && userAuthentication.id) {
-        userAuthentication = await addMfaInfo(db, userAuthentication, guardMfa);
-    }
-
-    if (!userAuthentication.mfaRequired) {
-        userAuthentication.authenticated = true;
-    }
-
-    userAuthentication.avatar = await avatar(db, userAuthentication);
-    delete userAuthentication.suspiciousChecked;
-    delete userAuthentication.bannedBy;
-    delete userAuthentication.banSnapshot;
-    delete userAuthentication.timesheets;
-
-    if (extend) {
-        userAuthentication = {
-            ...userAuthentication,
-            ...extend,
-        };
-    }
-
-    return await jwt.sign(locale, userAuthentication satisfies User);
 };
 
 export const validateHasMxRecords = async (domain: string): Promise<boolean> => {
@@ -288,7 +124,7 @@ export const validateHasMxRecords = async (domain: string): Promise<boolean> => 
 };
 
 export const validateEmail = async (email: string): Promise<boolean> => {
-    email = normaliseUsername(String(email));
+    email = Normalise.username(String(email));
     // eslint-disable-next-line no-useless-escape
     const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     if (email.endsWith('.oauth') || !re.test(email)) {
@@ -352,41 +188,9 @@ export const resetCards = async (db: Database, id: string): Promise<void> => {
     await db.get(SQL`UPDATE profiles SET card = null, cardDark = null WHERE userId = ${id}`);
 };
 
-export const MAX_LOGIN_ATTEMPTS_COUNT = 3;
-export const MAX_LOGIN_ATTEMPTS_BLOCK_MS = 60 * 60 * 1000;
-
-export const fetchLoginAttempts = async (db: Database, userId: string) => {
-    const user = await db.get<Pick<UserRow, 'loginAttempts'>>(SQL`
-        SELECT loginAttempts FROM users WHERE id = ${userId}
-    `);
-
-    const chunks = (user?.loginAttempts || '0|0').split('|');
-    let attemptCount = parseInt(chunks[0]);
-    let firstAttemptAt: Date | null = new Date(parseInt(chunks[1]));
-
-    if (firstAttemptAt.getTime() < new Date().getTime() - MAX_LOGIN_ATTEMPTS_BLOCK_MS) {
-        attemptCount = 0;
-        firstAttemptAt = null;
-    }
-
-    return { attemptCount, firstAttemptAt, block: attemptCount >= MAX_LOGIN_ATTEMPTS_COUNT };
-};
-
-export const saveLoginAttempts = async (
-    db: Database,
-    userId: string,
-    attemptCount: number,
-    firstOneAt: Date,
-): Promise<void> => {
-    const loginAttempts = `${attemptCount}|${firstOneAt.getTime()}`;
-    await db.get(SQL`UPDATE users SET loginAttempts = ${loginAttempts} WHERE id = ${userId}`);
-};
-
-export const normaliseUsername = (s: string): string => s.trim().toLowerCase();
-
 export const fetchUserByUsername = async (db: Database, username: string) => {
     return await db.get<Pick<UserRow, 'id' | 'email'>>(
-        SQL`SELECT id, email FROM users WHERE usernameNorm = ${normaliseUsername(username)}`,
+        SQL`SELECT id, email FROM users WHERE usernameNorm = ${Normalise.username(username)}`,
     );
 };
 
@@ -437,11 +241,6 @@ export const isAllowedToPost = async (db: Database, user: User | null): Promise<
     return !!dbUser && !dbUser.bannedReason;
 };
 
-export const normaliseExternalId = (id: string): string => id
-    .replace(/@/g, '_')
-    .replace(/^https?:\/\//, '')
-    .replace(new RegExp('/', 'g'), '_');
-
 export const isValidAvatarSource = (source: string | null): boolean => {
     if (source === null) {
         return true;
@@ -460,44 +259,4 @@ export const isValidAvatarSource = (source: string | null): boolean => {
     }
 
     return false;
-};
-
-export const universalLoginHeadersMiddleware = (event: H3Event) => {
-    const origin = getHeader(event, 'origin');
-    const localeUrls = Object.values(getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE));
-
-    if (origin && localeUrls.includes(origin)) {
-        const headers = [
-            ['Access-Control-Allow-Origin', origin],
-            ['Access-Control-Allow-Methods', 'GET, POST, OPTIONS'],
-            ['Access-Control-Allow-Headers', 'Content-Type, Authorization'],
-        ];
-        headers.forEach(([key, value]) => {
-            setHeader(event, key, value);
-        });
-    }
-
-    clearResponseHeaders(event, ['X-Frame-Options']);
-
-    return event;
-};
-
-export const saveAuthenticatorSocialLookup = async (
-    db: Database,
-    authenticator: Pick<Authenticator, 'userId' | 'type' | 'payload'>,
-) => {
-    if (socialLookup[authenticator.type] === undefined) {
-        return;
-    }
-    for (const field of socialLookup[authenticator.type]) {
-        const identifier = (authenticator.payload as Record<string, string>)[field];
-        if (identifier === undefined) {
-            continue;
-        }
-        await db.get(SQL`INSERT INTO social_lookup (userId, provider, identifier) VALUES (
-            ${authenticator.userId},
-            ${authenticator.type},
-            ${identifier}
-        )`);
-    }
 };

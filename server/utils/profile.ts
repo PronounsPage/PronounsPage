@@ -1,14 +1,11 @@
 /* eslint-disable camelcase */
-
-import fs from 'fs';
-
+import type { H3Event } from 'h3';
 import type { ParsedQs } from 'qs';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import avatar from '#server/avatar.ts';
 import type { Database } from '#server/db.ts';
-import { rootDir } from '#server/paths.ts';
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
 import { now, newDate, sha256 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
@@ -19,7 +16,6 @@ import type {
     OpinionFormValue,
     Profile,
     RelatedPerson,
-    SaveProfilePayload,
     ValueOpinion,
     ProfileVisibility,
 } from '#shared/profile.ts';
@@ -77,14 +73,6 @@ export interface UserConnectionRow {
     relationship: string;
 }
 
-export const normaliseProfile = (s: string): string => decodeURIComponent(s.trim().toLowerCase());
-
-export const normaliseProfileWithLink = (s: string): string => {
-    return normaliseProfile(
-        s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), ''),
-    );
-};
-
 export const calcAge = (birthday: string): number | null => {
     if (!birthday) {
         return null;
@@ -134,7 +122,7 @@ export const verifyLinks = (
             relMe = relMe
                 .replace(new RegExp('^/@'), '')
                 .replace(new RegExp('^/u/'), '');
-            if (normaliseProfile(username) === normaliseProfile(relMe)) {
+            if (Normalise.profile(username) === Normalise.profile(relMe)) {
                 verifiedLinks[link] = 'relMe';
             }
         }
@@ -294,7 +282,7 @@ export const fetchProfiles = async (
 ): Promise<Record<string, Partial<Profile>>> => {
     const opts = optsArg ?? new ProfileOptions({});
     const user = await db.get<Pick<UserRow, 'id'>>(SQL`
-        SELECT id FROM users WHERE usernameNorm = ${normaliseProfile(username)}
+        SELECT id FROM users WHERE usernameNorm = ${Normalise.profile(username)}
     `);
     if (!user) {
         return {};
@@ -421,34 +409,6 @@ export const profilesSnapshot = async (
     );
 };
 
-export const susRegexes = fs
-    .readFileSync(`${rootDir}/moderation/sus.txt`)
-    .toString('utf-8')
-    .split('\n')
-    .filter((x) => !!x);
-
-export function* isSuspicious(profile: SaveProfilePayload) {
-    for (let s of [
-        profile.description,
-        JSON.stringify(profile.customFlags),
-        JSON.stringify(profile.pronouns),
-        JSON.stringify(profile.names),
-        JSON.stringify(profile.words),
-        JSON.stringify(profile.opinions),
-        JSON.stringify(profile.circle),
-    ]) {
-        s = s.toLowerCase().replace(/\s+/g, ' ');
-        for (const sus of susRegexes) {
-            const m = s.match(new RegExp(sus, 'ig'));
-            if (m) {
-                yield `${m[0]} (${sus})`;
-            }
-        }
-    }
-}
-
-export const mildSus = ['fag', 'faggot', 'tranny', 'phobic', 'kys'];
-
 export const hasAutomatedReports = async (
     db: Database,
     id: string,
@@ -470,7 +430,7 @@ export const usernamesToIds = async (
         FROM users
         WHERE users.usernameNorm IN (`
             .append(
-                usernames.map((k) => `'${normaliseProfileWithLink(k)}'`).join(','),
+                usernames.map((k) => `'${Normalise.profileWithLinks(k)}'`).join(','),
             )
             .append(SQL`)`),
     );
@@ -478,8 +438,8 @@ export const usernamesToIds = async (
     const idMap: Record<string, string> = {};
     for (const username of usernames) {
         for (const { id, usernameNorm } of users) {
-            if (normaliseProfileWithLink(username) === usernameNorm) {
-                idMap[normaliseProfileWithLink(username)] = id;
+            if (Normalise.profileWithLinks(username) === usernameNorm) {
+                idMap[Normalise.profileWithLinks(username)] = id;
             }
         }
     }
@@ -735,7 +695,7 @@ export interface SaveProfileRequest {
 }
 
 export const saveProfile = async (
-    { user, db, isGranted }: SaveProfileRequest,
+    event: H3Event,
     locale: string,
     {
         opinions,
@@ -762,6 +722,8 @@ export const saveProfile = async (
     }: SaveProfile,
 ) => {
     // TODO just make it a transaction...
+    const { user, isGranted } = await useAuthentication(event);
+    const db = useDatabase(event);
     const ids = (
         await db.all<ProfileRow>(SQL`
         SELECT * FROM profiles WHERE userId = ${user!.id} AND locale = ${locale}

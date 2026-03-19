@@ -116,11 +116,7 @@ export default defineEventHandler(async (event) => {
     });
 
     const profileId = await saveProfile(
-        {
-            user,
-            db,
-            isGranted,
-        },
+        event,
         config.locale,
         {
             opinions,
@@ -156,7 +152,7 @@ export default defineEventHandler(async (event) => {
     );
     for (const connection of profile.circle) {
         const toUserId =
-            usernameIdMap[normaliseProfileWithLink(connection.username)];
+            usernameIdMap[Normalise.profileWithLinks(connection.username)];
         const relationship = connection.relationship.substring(0, 64).trim();
         if (
             toUserId === undefined ||
@@ -274,7 +270,7 @@ export default defineEventHandler(async (event) => {
         const snapshot = await profilesSnapshot(
             db,
             locale,
-            normaliseProfile(user.username),
+            Normalise.profile(user.username),
             new ProfileOptions({}),
         );
         await db.get(SQL`

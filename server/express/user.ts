@@ -9,7 +9,8 @@ import copyImage from '#server/imageCopy.ts';
 import { handlers as socialLoginHandlers } from '#server/social.ts';
 import type { SocialProfilePayload } from '#server/social.ts';
 import { getUrlForLocale } from '#server/src/domain.ts';
-import { fetchOrCreateUser, invalidateAuthenticatorsOfType, issueAuthentication, normaliseExternalId, saveAuthenticator } from '#server/utils/user.ts';
+import { invalidateAuthenticatorsOfType, issueAuthentication, saveAuthenticator } from '#server/utils/auth.ts';
+import { fetchOrCreateUser } from '#server/utils/user.ts';
 import type { AuthenticatorRow, UserRow } from '#server/utils/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { now, handleErrorAsync } from '#shared/helpers.ts';
@@ -71,7 +72,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         : req.user;
 
     const dbUser = await fetchOrCreateUser(req.db, user || {
-        email: payload.email || `${normaliseExternalId(payload.id)}@${req.params.provider}.oauth`,
+        email: payload.email || `${Normalise.externalID(payload.id)}@${req.params.provider}.oauth`,
         name: payload.name,
     }, req.params.provider);
 

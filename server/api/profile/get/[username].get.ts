@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
                 users.roles NOT IN ('', '*-external') AS team,
                 users.personally
             FROM users
-            WHERE users.usernameNorm = ${normaliseProfile(username)}
+            WHERE users.usernameNorm = ${Normalise.profile(username)}
         `);
 
     if (!user) {
@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
     return await fetchProfilesRoute(
         {
             user: authenticatedUser!,
-            username: normaliseProfile(username),
+            username: Normalise.profile(username),
             isGranted,
             query: await getQuery(event),
             db,

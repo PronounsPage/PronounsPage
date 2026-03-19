@@ -6,8 +6,7 @@ import { s3, s3BucketParams } from '#server/cloudServices.ts';
 import crypto from '#server/crypto.ts';
 
 export default defineEventHandler(async (event) => {
-    const { user, isGranted } = await useAuthentication(event);
-    const db = useDatabase(event);
+    const { user } = await useAuthentication(event);
 
     if (!user) {
         throw createError({
@@ -74,7 +73,7 @@ export default defineEventHandler(async (event) => {
     }
 
     for (const [locale, profile] of Object.entries(profiles)) {
-        await saveProfile({ user, db, isGranted }, locale, profile);
+        await saveProfile(event, locale, profile);
     }
 
     return 'OK';

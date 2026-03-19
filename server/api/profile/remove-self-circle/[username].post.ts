@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
         });
     }
     const user = await db.get<Pick<UserRow, 'id'>>(SQL`
-            SELECT id FROM users WHERE usernameNorm = ${normaliseProfile(username)}
+            SELECT id FROM users WHERE usernameNorm = ${Normalise.profile(username)}
         `);
     if (!user) {
         throw createError({

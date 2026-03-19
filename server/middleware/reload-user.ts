@@ -28,16 +28,20 @@ export default defineEventHandler(async (event) => {
         SQL`UPDATE users SET lastActive = ${+new Date()} WHERE id = ${user!.id}`,
     );
 
-    if (user!.username !== dbUserWithMfa.username ||
+    if (
+        user!.username !== dbUserWithMfa.username ||
         user!.email !== dbUserWithMfa.email ||
         user!.roles !== dbUserWithMfa.roles ||
         user!.avatarSource !== dbUserWithMfa.avatarSource ||
         user!.bannedReason !== dbUserWithMfa.bannedReason ||
         user!.mfa !== dbUserWithMfa.mfa
     ) {
-        const locale = getLocale(event);
-        const token = await issueAuthentication(db, locale, dbUserWithMfa, false);
-        setCookie(event, 'token', token, longtimeCookieSetting);
+        setCookie(
+            event,
+            'token',
+            await issueAuthentication(db, getLocale(event), dbUserWithMfa, false),
+            longtimeCookieSetting,
+        );
     }
     return;
 });

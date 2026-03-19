@@ -17,12 +17,12 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    if (!await validateEmail(normaliseUsername(body.email))) {
+    if (!await validateEmail(Normalise.username(body.email))) {
         await auditLog(event, 'auth/email_invalid', { email: body.email });
         return { error: 'user.account.changeEmail.invalid' };
     }
 
-    const dbUser = await db.get(SQL`SELECT * FROM users WHERE lower(trim(email)) = ${normaliseUsername(body.email)}`);
+    const dbUser = await db.get(SQL`SELECT * FROM users WHERE lower(trim(email)) = ${Normalise.username(body.email)}`);
     if (dbUser) {
         return { error: 'user.account.changeEmail.taken' };
     }
@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
 
         const payload = {
             from: user.email,
-            to: normaliseUsername(body.email),
+            to: Normalise.username(body.email),
             code: makeId(6, '0123456789'),
         };
 
@@ -46,7 +46,7 @@ export default defineEventHandler(async (event) => {
 
         await auditLog(event, 'auth/change_email_requested', {
             from: user.email,
-            to: normaliseUsername(body.email),
+            to: Normalise.username(body.email),
         });
 
         return { authId };
@@ -57,7 +57,7 @@ export default defineEventHandler(async (event) => {
         return { error: 'user.tokenExpired' };
     }
 
-    if ((authenticator.payload as Record<string, string>).code !== normaliseUsername(body.code)) {
+    if ((authenticator.payload as Record<string, string>).code !== Normalise.username(body.code)) {
         return { error: 'user.code.invalid' };
     }
 

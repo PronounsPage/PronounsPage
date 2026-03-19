@@ -9,10 +9,8 @@ import type { LocaleDescription } from '~~/locale/locales.ts';
  * appropriate sublanguage based on the Accept-Language header.
  */
 export default defineEventHandler(async (event) => {
-    const { node: { req }, path } = event;
-
-    const locale = getLocale(event);
-    const config = await loadConfig(locale);
+    const { path } = event;
+    const config = await loadConfig(getLocale(event));
 
     if (
         !config.macrolanguage?.enabled ||
@@ -25,7 +23,7 @@ export default defineEventHandler(async (event) => {
     const langswitchPath = path !== '/'
         ? `/langswitch?return=${encodeURIComponent(path)}`
         : '/langswitch';
-    const acceptLanguage = req.headers['accept-language'];
+    const acceptLanguage = getHeader(event, 'accept-language');
 
     // Map individual languages to their locales
     const individualLanguages = config.macrolanguage?.languages || [];
@@ -90,7 +88,7 @@ export default defineEventHandler(async (event) => {
         const foundLocale = subLocales.get(profiles[0].locale);
 
         if (foundLocale) {
-            return sendRedirect(event, `${foundLocale.url}${req.url}`);
+            return sendRedirect(event, `${foundLocale.url}${path}`);
         }
 
         return sendRedirect(event, langswitchPath);
@@ -123,5 +121,5 @@ export default defineEventHandler(async (event) => {
         return sendRedirect(event, langswitchPath);
     }
 
-    return sendRedirect(event, `${localeDescription.url}${req.url}`);
+    return sendRedirect(event, `${localeDescription.url}${path}`);
 });

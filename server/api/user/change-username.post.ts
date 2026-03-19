@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
         return { error: 'user.account.changeUsername.invalid' };
     }
 
-    const dbUser = await db.get<UserRow>(SQL`SELECT * FROM users WHERE usernameNorm = ${normaliseUsername(newUsername)}`);
+    const dbUser = await db.get<UserRow>(SQL`SELECT * FROM users WHERE usernameNorm = ${Normalise.username(newUsername)}`);
     if (dbUser && dbUser.id !== user.id) {
         await auditLog(event, 'auth/change_username_taken', { requested: newUsername });
         return { error: 'user.account.changeUsername.taken' };
@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
 
     await db.get(SQL`
             UPDATE users
-            SET username = ${newUsername}, usernameNorm = ${normaliseUsername(newUsername)}
+            SET username = ${newUsername}, usernameNorm = ${Normalise.username(newUsername)}
             WHERE id = ${user.id}
         `);
 

@@ -53,13 +53,13 @@ export default defineEventHandler(async (event) => {
                 SET bannedReason = ${proposal.bannedReason},
                     bannedTerms = ${proposal.bannedTerms},
                     bannedBy = ${authenticatedUser!.id},
-                    banSnapshot = ${await profilesSnapshot(db, locale, normaliseUsername(username))}
+                    banSnapshot = ${await profilesSnapshot(db, locale, Normalise.username(username))}
                 WHERE id = ${user.id}
             `);
         await archiveBan(db, user);
         await mailer(user.email, 'ban', await loadTranslator(locale), {
             reason: proposal.bannedReason,
-            username: normaliseUsername(username),
+            username: Normalise.username(username),
         });
         await auditLog(
             event,

@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
 
     if (!email.includes('@')) {
         email = (await db.get<Pick<UserRow, 'email'>>(SQL`
-            SELECT email FROM users WHERE usernameNorm = ${normaliseUsername(email)}
+            SELECT email FROM users WHERE usernameNorm = ${Normalise.username(email)}
         `))!.email;
     }
 

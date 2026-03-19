@@ -62,11 +62,11 @@ export default defineEventHandler(async (event) => {
     let tokenValidates = speakeasy.totp.verify({
         secret: authenticator.payload as string,
         encoding: 'base32',
-        token: normaliseUsername(body.code),
+        token: Normalise.username(body.code),
         window: 6,
     });
 
-    if (env === 'development' && normaliseUsername(body.code) === '999999') {
+    if (env === 'development' && Normalise.username(body.code) === '999999') {
         tokenValidates = true;
     }
 

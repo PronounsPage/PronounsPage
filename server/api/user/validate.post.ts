@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
         return { error: 'user.tooManyAttempts' };
     }
 
-    if ((authenticator.payload as Record<string, string>).code !== normaliseUsername(body.code)) {
+    if ((authenticator.payload as Record<string, string>).code !== Normalise.username(body.code)) {
         await saveLoginAttempts(
             db,
             authenticator.userId!,
