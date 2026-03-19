@@ -27,7 +27,7 @@ export default {
         await Promise.all([
             generateJsonSchema(`${__dirname}/locale/config.ts`, 'Config'),
             generateJsonSchema(`${__dirname}/locale/translations.ts`, 'Translations'),
-            generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounsData'),
+            generateJsonSchema(`${__dirname}/shared/nouns.ts`, 'NounsData'),
         ]);
     },
 } as CommandModule;
