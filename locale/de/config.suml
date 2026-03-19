@@ -521,9 +521,6 @@ nouns:
     conventions:
         enabled: true
 
-community:
-    route: 'kalender'
-
 inclusive:
     enabled: false
 

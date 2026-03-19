@@ -12,18 +12,24 @@ const minimizeWords = (words: NounFormValue['words']): NounWordsRaw => {
         .map(([gender, wordsOfGender]) => {
             return [gender, Object.fromEntries(Object.entries(wordsOfGender)
                 .map(([numerus, wordsOfNumerus]) => {
-                    return [numerus, wordsOfNumerus.map((word): NounWordRaw | string => {
-                        if (!word.convention && !word.declension) {
-                            return word.spelling;
-                        }
-                        return word;
-                    })] as const;
+                    return [numerus, minimizeWordsList(wordsOfNumerus)] as const;
                 })
                 .filter(([_, wordsOfNumerus]) => wordsOfNumerus.length > 0))] as const;
         })
         .filter(([_, wordsOfGender]) => {
             return Object.keys(wordsOfGender).length > 0;
         }));
+};
+
+const minimizeWordsList = (words: NounWordRaw[]): (NounWordRaw | string)[] => {
+    return words
+        .filter((word) => word.spelling.length > 0)
+        .map((word): NounWordRaw | string => {
+            if (!word.convention && !word.declension) {
+                return word.spelling;
+            }
+            return word;
+        });
 };
 
 const generateKey = (words: NounFormValue['words'], classInstance: NounClassInstance | null): string => {

@@ -31,9 +31,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'terminoloji'
-
 inclusive:
     enabled: true
     categories:

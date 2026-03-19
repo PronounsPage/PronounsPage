@@ -527,7 +527,7 @@ conventions:
             adjective_weak_n: 'e'
             adjective_weak_g: 'en'
             adjective_weak_d: 'en'
-            adjective_weak_a: 'e'
+            adjective_weak_a: 'en'
             adjective_mixed_n: 'er'
             adjective_mixed_g: 'en'
             adjective_mixed_d: 'en'

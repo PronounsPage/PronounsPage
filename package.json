@@ -11,14 +11,10 @@
         "prepare-dev": "nuxt prepare && pnpm run-file locale/generate.ts",
         "dev": "nuxt dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
-        "run-file": "JITI_ALIAS='{\"~~\":\"#root\"}' node --import=jiti/register --import ./sentry.scripts.config.ts --env-file=.env",
+        "run-file": "tsx --tsconfig .nuxt/tsconfig.server.json --import ./sentry.scripts.config.ts --env-file=.env",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
         "test": "vitest"
-    },
-    "imports": {
-        "#root/*": "./*",
-        "#shared/*": "./shared/*"
     },
     "dependencies": {
         "@atproto/api": "^0.13.16",
@@ -26,7 +22,7 @@
         "@aws-sdk/client-s3": "^3.525.0",
         "@floating-ui/vue": "^1.1.9",
         "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
-        "@nuxtjs/mdc": "0.20.0",
+        "@nuxtjs/mdc": "0.20.2",
         "@sentry/cli": "^2.31.0",
         "@sentry/node": "^10.39.0",
         "@sentry/nuxt": "^10.39.0",
@@ -40,7 +36,6 @@
         "html2canvas": "^1.4.1",
         "ics": "^3.7.6",
         "import-in-the-middle": "^2.0.4",
-        "jiti": "^2.5.1",
         "jose": "^5.9.6",
         "js-base64": "^3.5.2",
         "jsdom": "^28.1.0",
@@ -65,6 +60,7 @@
         "sqlite": "^4.0.12",
         "sqlite3": "^5.1.6",
         "suml": "^0.2.3",
+        "tsx": "^4.21.0",
         "ulid": "^2.3.0",
         "uuid": "^11.1.0",
         "yargs": "^18.0.0",
@@ -92,7 +88,7 @@
         "@types/twitter": "^1.7.4",
         "@types/yargs": "^17.0.33",
         "@vite-pwa/nuxt": "^1.1.1",
-        "@vitest/coverage-v8": "^4.0.18",
+        "@vitest/coverage-v8": "^4.1.0",
         "@vue/test-utils": "^2.4.6",
         "@vuepic/vue-datepicker": "^11.0.3",
         "@vueuse/core": "^14.1.0",
@@ -115,7 +111,7 @@
         "html-validate": "^10.0.0",
         "ioredis": "^5.6.0",
         "lodash-es": "^4.17.23",
-        "nuxt": "^4.3.0",
+        "nuxt": "^4.4.2",
         "oxc-minify": "0.102.0",
         "oxc-parser": "0.102.0",
         "postcss-rtl": "^2.0.0",
@@ -124,7 +120,7 @@
         "tree-kill": "^1.2.2",
         "ts-json-schema-generator": "^2.5.0",
         "typescript": "^5.9.3",
-        "vitest": "^4.0.18",
+        "vitest": "^4.1.0",
         "vue-component-type-helpers": "^3.0.3",
         "vue-tsc": "^3.2.5",
         "vuedraggable": "^4.1.0"
@@ -150,7 +146,7 @@
         "overrides": {
             "basic-ftp": "^5.2.0",
             "minimatch": "^10.2.3",
-            "fast-xml-parser": "^5.3.8",
+            "fast-xml-parser": "^5.5.6",
             "qs": "^6.14.2",
             "rollup": "^4.59.0"
         }

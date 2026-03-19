@@ -350,9 +350,6 @@ nouns:
         - 'osobatywy'
         - 'iksatywy'
 
-community:
-    route: 'terminologia'
-
 inclusive:
     enabled: true
     categories:

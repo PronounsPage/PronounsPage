@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { PermissionAreas } from '#shared/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
-const config = useConfig();
+const communityRoutes = useCommunityRoutes();
 
 const store = useMainStore();
 const darkMode = store.darkMode;
@@ -10,41 +9,38 @@ const darkMode = store.darkMode;
 
 <template>
     <Submenu
-        v-if="config.community"
+        v-if="communityRoutes.length > 1"
         :links="[{
             header: 'terminology.header',
             name: 'terminology',
             icon: 'flag',
-            condition: config.terminology.enabled &&
-                (config.terminology.published || $isGranted(PermissionAreas.Terms)),
+            condition: communityRoutes.includes('terminology'),
         }, {
             header: 'inclusive.header',
             name: 'inclusive',
             icon: 'book-heart',
-            condition: config.inclusive.enabled,
+            condition: communityRoutes.includes('inclusive'),
         }, {
             header: 'calendar.header',
             name: 'calendar',
             namesExtra: ['calendarDay'],
             icon: 'calendar-star',
-            condition: config.calendar && config.calendar.enabled,
+            condition: communityRoutes.includes('calendar'),
         }, {
             header: 'names.header',
             name: 'names',
             icon: 'signature',
-            condition: config.names &&
-                config.names.enabled &&
-                (config.names.published || $isGranted(PermissionAreas.Names)),
+            condition: communityRoutes.includes('names'),
         }, {
             header: 'census.header',
             name: 'census',
             icon: 'user-chart',
-            condition: config.census.enabled,
+            condition: communityRoutes.includes('census'),
         }, {
             header: 'people.header',
             name: 'people',
             icon: 'user-friends',
-            condition: config.people.enabled,
+            condition: communityRoutes.includes('people'),
         }, {
             header: 'contact.team.nameShort',
             name: 'team',
@@ -54,7 +50,7 @@ const darkMode = store.darkMode;
             header: 'workshops.header',
             name: 'workshops',
             icon: 'chalkboard-teacher',
-            condition: config.workshops?.enabled ?? false,
+            condition: communityRoutes.includes('workshops'),
         }]"
     />
 </template>

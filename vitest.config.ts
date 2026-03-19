@@ -17,6 +17,7 @@ export default defineConfig({
                     alias: {
                         '~~': new URL('.', import.meta.url).pathname,
                         '~': new URL('./app', import.meta.url).pathname,
+                        '#shared': new URL('./shared', import.meta.url).pathname,
                     },
                     hookTimeout: 30_000,
                     setupFiles,
