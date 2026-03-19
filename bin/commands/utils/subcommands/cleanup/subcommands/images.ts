@@ -1,9 +1,10 @@
+import '#server/setup.ts';
+
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 import z from 'zod';
 
 import Command from '#bin/lib/command.ts';
 import Option from '#bin/lib/option.ts';
-import { validateIds } from '#bin/src/utils/cleanup/images.ts';
 import { s3, s3BucketParams, s3Config } from '#server/cloudServices.ts';
 import { MainDatabase } from '#server/db.ts';
 import type { ProfileRow } from '#server/express/profile.ts';
@@ -43,6 +44,28 @@ const Images = new Command(
     ],
     [],
 );
+
+const validateIds = (type: string, data: Record<string, boolean>, expectedMinimumSize: number = 0): void => {
+    console.log(`${type}: ${Object.keys(data).length}`);
+
+    if (Object.keys(data).length <= expectedMinimumSize) {
+        throw new Error('List of ids has unexpectedly few items!');
+    }
+
+    const invalidKeys = [];
+    for (const key of Object.keys(data)) {
+        if (!key.match(/^[A-Z0-9]{26}$/)) {
+            invalidKeys.push(key);
+        }
+    }
+
+    if (invalidKeys.length) {
+        console.warn(`${invalidKeys.length} invalid ${type} keys: ${invalidKeys.join(', ')}`);
+        if (invalidKeys.length > 10) {
+            throw new Error('Too many invalid keys');
+        }
+    }
+};
 
 Images.handle = async (argv) => {
     const FRESH_CUTOFF = argv.cutoff as number * 3_600_000; // hours to milliseconds
