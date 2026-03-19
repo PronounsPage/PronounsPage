@@ -6,46 +6,11 @@ import type { ReadStream } from 'fs';
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 import { createRestAPIClient as Mastodon } from 'masto';
-import z from 'zod';
+import type { CommandModule } from 'yargs';
 
-import Command from '#bin/lib/command.ts';
-import Option from '#bin/lib/option.ts';
-import { __dirname } from '#bin/src/utils/base.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-
-const CalendarBot = new Command(
-    'calendarBot',
-    {
-        describe: 'Create translation files for a specific locale',
-    },
-    [
-        new Option(
-            'locales',
-            {
-                alias: 'l',
-                default: '',
-                demandOption: false,
-                describe: 'The locale(s) to used to index the calendar entries, comma separated',
-                type: 'string',
-            },
-            z.string().default(''),
-        ),
-        new Option(
-            'publishers',
-            {
-                alias: 'p',
-                default: '',
-                demandOption: false,
-                describe: 'The platforms to publish the calendar entries to, comma separated. Supported values are "mastodon" and "bluesky"',
-                type: 'string',
-            },
-            z.string().default(''),
-        ),
-    ],
-    [],
-);
 
 type BlueskyId = { uri: string; cid: string };
 
@@ -184,77 +149,104 @@ const isPublisher = (value: string): value is keyof PublisherIds => {
     return value in publishers;
 };
 
-const rootPostId: Partial<PublisherIds> = {};
-const previousId: Partial<PublisherIds> = {};
+export default {
+    command: 'bot',
+    describe: 'Post calendar entries to social media',
+    builder: (yargs) => yargs
+        .option('locales', {
+            alias: 'l',
+            demandOption: false,
+            describe: 'The locale(s) to used to index the calendar entries, comma separated',
+            type: 'string',
+        })
+        .option('publishers', {
+            alias: 'p',
+            choices: Object.keys(publishers),
+            demandOption: false,
+            describe: 'The platforms to publish the calendar entries to, comma separated.',
+            type: 'string',
+        })
+        .usage('Usage: $0 calendar bot [-l [locales]] [-p [publishers]]'),
+    handler: async (argv) => {
+        const __dirname = process.cwd();
+        const localeList = buildLocaleList('_');
+        const tmpDir = `${__dirname}/cache/tmp`;
+        fs.mkdirSync(tmpDir, { recursive: true });
+        const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
 
-const publish = async <P extends keyof PublisherIds>(
-    publisher: P,
-    message: string,
-    locale: LocaleCode,
-    imageTmpPath: string,
-) => {
-    console.log(`Publishing: ${publisher}`);
+        const rootPostId: Partial<PublisherIds> = {};
+        const previousId: Partial<PublisherIds> = {};
 
-    let imageStream: ReadStream | null = null;
-    try {
-        imageStream = fs.createReadStream(imageTmpPath);
-    } catch { void 0; }
+        // Default to all locales and publishers if not specified
+        argv.locales ||= '';
+        argv.publishers ||= '';
 
-    const postId = await publishers[publisher](
-        message,
-        imageStream,
-        rootPostId[publisher],
-        previousId[publisher],
-        locale,
-    );
-    console.log(postId);
-    if (!rootPostId[publisher]) {
-        rootPostId[publisher] = postId;
-    }
-    previousId[publisher] = postId;
-};
-
-CalendarBot.handle = async (argv) => {
-    const locales = buildLocaleList('_');
-    const tmpDir = `${__dirname}/cache/tmp`;
-    fs.mkdirSync(tmpDir, { recursive: true });
-    const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
-
-    for (const code of argv.locales.split(',')) {
-        const locale = locales.find((locale) => locale.code === code);
-        if (!locale) {
-            console.error(`unknown locale ${code}`);
-            continue;
+        if (!argv.locales) {
+            console.error('No locales specified, exiting');
+            return;
         }
-        console.log('------------');
-        console.log(locale.name);
 
-        try {
-            const { message, image } = await fetch(`${locale.url}/api/calendar/today`)
-                .then((res) => res.json()) as Record<string, string>;
+        const publish = async <P extends keyof PublisherIds>(
+            publisher: P,
+            message: string,
+            locale: LocaleCode,
+            imagePath: string,
+        ) => {
+            console.log(`Publishing: ${publisher}`);
 
-            console.log('<<<', message, '>>>');
+            let imageStream: ReadStream | null = null;
+            try {
+                imageStream = fs.createReadStream(imagePath);
+            } catch { void 0; }
 
-            if (!message) {
+            const postId = await publishers[publisher](
+                message,
+                imageStream,
+                rootPostId[publisher],
+                previousId[publisher],
+                locale,
+            );
+            console.log(postId);
+            if (!rootPostId[publisher]) {
+                rootPostId[publisher] = postId;
+            }
+            previousId[publisher] = postId;
+        };
+
+        for (const code of argv.locales.split(',')) {
+            const locale = localeList.find((locale) => locale.code === code);
+            if (!locale) {
+                console.error(`unknown locale ${code}`);
                 continue;
             }
+            console.log('------------');
+            console.log(locale.name);
 
-            fs.writeFileSync(
-                imageTmpPath,
-                Buffer.from(await (await fetch(image)).arrayBuffer()),
-                { encoding: 'binary' },
-            );
+            try {
+                const { message, image } = await fetch(`${locale.url}/api/calendar/today`)
+                    .then((res) => res.json()) as Record<string, string>;
 
-            for (const publisher of argv.publishers.split(',')) {
-                if (isPublisher(publisher)) {
-                    await publish(publisher, message, locale.code, imageTmpPath);
+                console.log('<<<', message, '>>>');
+
+                if (!message) {
+                    continue;
                 }
-            }
-        } catch (error) {
-            console.error(error);
-            Sentry.captureException(error);
-        }
-    }
-};
 
-export default CalendarBot;
+                fs.writeFileSync(
+                    imageTmpPath,
+                    Buffer.from(await (await fetch(image)).arrayBuffer()),
+                    { encoding: 'binary' },
+                );
+
+                for (const publisher of argv.publishers.split(',')) {
+                    if (isPublisher(publisher)) {
+                        await publish(publisher, message, locale.code, imageTmpPath);
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+                Sentry.captureException(error);
+            }
+        }
+    },
+} as CommandModule<object, { locales: string; publishers: string }>;

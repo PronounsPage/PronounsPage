@@ -9,7 +9,7 @@
     ],
     "scripts": {
         "cli": "IS_CLI=true tsx --tsconfig .nuxt/tsconfig.server.json --import ./sentry.scripts.config.ts --env-file=.env bin/index.ts",
-        "prepare-dev": "nuxt prepare && pnpm cli utils generate",
+        "prepare-dev": "nuxt prepare && pnpm cli generate",
         "dev": "nuxt dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
         "typecheck": "nuxt typecheck",
