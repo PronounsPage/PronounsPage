@@ -2,10 +2,10 @@ import './setup.ts';
 
 import util from 'util';
 
+import { calculateStats } from './buildStats.ts';
 import { MainDatabase } from './db.ts';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import { calculateStats } from '~~/server/buildStats.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

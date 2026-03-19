@@ -4,12 +4,12 @@ import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/cl
 
 import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
 import { MainDatabase } from './db.ts';
+import type { SourceRow } from './sources.ts';
+import type { TermRow } from './terms.ts';
+import type { ProfileRow } from './utils/profile.ts';
+import type { UserRow } from './utils/user.ts';
 
 import type { Profile } from '#shared/profile.ts';
-import type { SourceRow } from '~~/server/sources.ts';
-import type { TermRow } from '~~/server/terms.ts';
-import type { ProfileRow } from '~~/server/utils/profile.ts';
-import type { UserRow } from '~~/server/utils/user.ts';
 
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
 

@@ -4,8 +4,7 @@ import type { GrantConfig, GrantResponse } from 'grant';
 import { importPKCS8, SignJWT } from 'jose';
 
 import { rootDir } from './paths.ts';
-
-import { getUrlForLocale } from '~~/server/src/domain.ts';
+import { getUrlForLocale } from './src/domain.ts';
 
 const getAppleClientSecret = async (): Promise<string | undefined> => {
     const headers = {

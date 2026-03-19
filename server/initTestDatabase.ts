@@ -6,8 +6,7 @@ import './dotenv.ts';
 import { MainDatabase } from './db.ts';
 import { env } from './env.ts';
 import jwt from './jwt.ts';
-
-import type { UserRow } from '~~/server/utils/user.ts';
+import type { UserRow } from './utils/user.ts';
 
 // This module creates a test user in the database with the username "admin"
 // that has the "*" role. It also creates an authentication token for the user,

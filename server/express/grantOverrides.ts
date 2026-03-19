@@ -6,9 +6,8 @@ import assert from 'assert';
 
 import { Router } from 'express';
 
-import type { Database } from '../db.ts';
-
 import { handleErrorAsync } from '#shared/helpers.ts';
+import type { Database } from '~~/server/db.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 
 const normalizeDomainName = (domain: string): string => {

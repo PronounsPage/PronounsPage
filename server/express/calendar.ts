@@ -5,7 +5,6 @@ import { getH3Event } from 'h3-express';
 import { createEvents } from 'ics';
 import SQL from 'sql-template-strings';
 
-import { Normalise } from '#server/utils/general.ts';
 import { Calendar, Day } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 import { handleErrorAsync } from '#shared/helpers.ts';
@@ -14,6 +13,7 @@ import type { Config } from '~~/locale/config.ts';
 import { findLocaleDescription } from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 import { getLocale, loadCalendar, loadConfig, loadTranslator } from '~~/server/data.ts';
+import { Normalise } from '~~/server/utils/general.ts';
 
 // TODO caching? // import { caches } from "../../src/cache";
 

@@ -1,5 +1,10 @@
 import SQL from 'sql-template-strings';
 
+import type { Database } from './db.ts';
+import type { SourceRow } from './sources.ts';
+import type { IsGrantedFn } from './utils/auth.ts';
+import type { UserRow } from './utils/user.ts';
+
 import { loadWords, Noun } from '#shared/classes.ts';
 import type { NounRaw } from '#shared/classes.ts';
 import { clearKey, PermissionAreas } from '#shared/helpers.ts';
@@ -7,10 +12,6 @@ import { addWordsFromClassInstance } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { Database } from '~~/server/db.ts';
-import type { SourceRow } from '~~/server/sources.ts';
-import type { IsGrantedFn } from '~~/server/utils/auth.ts';
-import type { UserRow } from '~~/server/utils/user.ts';
 
 export interface NounRow {
     id: string;
