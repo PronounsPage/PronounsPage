@@ -43,7 +43,6 @@ const esBuildOptions = {
 const expressManagedRoutes = [
     '/api/user/social/**',
     '/api/user/social-redirect/**',
-    '/api/user/social-redirect-callback/**',
     '/api/connect/**',
     '/api/calendar/**',
     '/api/queer-calendar**',

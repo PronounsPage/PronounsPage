@@ -4,17 +4,17 @@ import { Router } from 'express';
 import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 
-import { getLocale, loadConfig } from '#server/data.ts';
-import copyImage from '#server/imageCopy.ts';
-import { handlers as socialLoginHandlers } from '#server/social.ts';
-import type { SocialProfilePayload } from '#server/social.ts';
-import { getUrlForLocale } from '#server/src/domain.ts';
-import { invalidateAuthenticatorsOfType, issueAuthentication, saveAuthenticator } from '#server/utils/auth.ts';
-import { fetchOrCreateUser } from '#server/utils/user.ts';
-import type { AuthenticatorRow, UserRow } from '#server/utils/user.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { now, handleErrorAsync } from '#shared/helpers.ts';
 import locales from '~~/locale/locales.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import copyImage from '~~/server/imageCopy.ts';
+import { handlers as socialLoginHandlers } from '~~/server/social.ts';
+import type { SocialProfilePayload } from '~~/server/social.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
+import { invalidateAuthenticatorsOfType, issueAuthentication, saveAuthenticator } from '~~/server/utils/auth.ts';
+import { fetchOrCreateUser } from '~~/server/utils/user.ts';
+import type { AuthenticatorRow, UserRow } from '~~/server/utils/user.ts';
 
 const router = Router();
 
@@ -104,13 +104,6 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     };
 
     return res.cookie('token', token, longtimeCookieSetting).redirect(buildRedirectUrl());
-}));
-
-// happens on locale
-router.get('/user/social-redirect-callback/:token', handleErrorAsync(async (req, res) => {
-    const locale = getLocale(getH3Event(req));
-    const config = await loadConfig(locale);
-    res.cookie('token', req.params.token, longtimeCookieSetting).redirect(`/${config.user.route}`);
 }));
 
 export default router;
