@@ -12,7 +12,6 @@
         "prepare-dev": "nuxt prepare && pnpm cli utils generate",
         "dev": "nuxt dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
-        "run-file": "tsx --tsconfig .nuxt/tsconfig.server.json --import ./sentry.scripts.config.ts --env-file=.env",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
         "test": "vitest"
