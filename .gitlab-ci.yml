@@ -22,18 +22,15 @@ install:
         - corepack prepare pnpm@latest --activate
         - pnpm config set store-dir .pnpm-store
     script:
-        - make install
+        - pnpm install --frozen-lockfile
     cache:
-        key:
-            files:
-                - pnpm-lock.yaml
+        key: pnpm-cache-${CI_COMMIT_REF_SLUG}
         paths:
             - .pnpm-store
-        policy: push
 
 .test: &test
     stage: test
-    needs: [ install ]
+    needs: ['install']
     rules:
         - if: $CI_COMMIT_BRANCH
     image: node:22.16.0
@@ -53,14 +50,10 @@ install:
                 apt-get update -y
                 apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
             fi
-        - *install_before_script
     cache:
-        key:
-            files:
-                - pnpm-lock.yaml
+        key: pnpm-cache-${CI_COMMIT_REF_SLUG}
         paths:
             - .pnpm-store
-        policy: pull
     timeout: 20m
 
 typecheck:
@@ -71,7 +64,7 @@ typecheck:
 test:
     <<: *test
     script:
-        - pnpm vitest --run --coverage --silent
+        - pnpm test --run --silent
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
         reports:
@@ -133,7 +126,7 @@ smoketest 6/6:
 
 build:
     stage: build
-    needs: []
+    needs: ['install']
     tags: ['build']
     rules:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
