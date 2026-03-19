@@ -9,9 +9,31 @@ workflow:
         - if: $CI_COMMIT_BRANCH
         - if: $CI_COMMIT_TAG
 
+install:
+    stage: install
+    needs: []
+    rules:
+        - if: $CI_COMMIT_BRANCH
+    image: node:22.16.0
+    before_script: &install_before_script
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
+        # https://pnpm.io/continuous-integration#gitlab-ci
+        - corepack enable
+        - corepack prepare pnpm@latest --activate
+        - pnpm config set store-dir .pnpm-store
+    script:
+        - make install
+    cache:
+        key:
+            files:
+                - pnpm-lock.yaml
+        paths:
+            - .pnpm-store
+        policy: push
+
 .test: &test
     stage: test
-    needs: []
+    needs: [ install ]
     rules:
         - if: $CI_COMMIT_BRANCH
     image: node:22.16.0
@@ -31,19 +53,14 @@ workflow:
                 apt-get update -y
                 apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
             fi
-        - corepack enable
-        - corepack prepare pnpm@latest --activate
-        - pnpm config set store-dir .pnpm-store
-
-        - start_section "Install"
-        - make install
-        - end_section
+        - *install_before_script
     cache:
         key:
             files:
                 - pnpm-lock.yaml
         paths:
             - .pnpm-store
+        policy: pull
     timeout: 20m
 
 typecheck:
