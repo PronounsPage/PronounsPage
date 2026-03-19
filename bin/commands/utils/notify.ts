@@ -11,7 +11,7 @@ import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
-const Notify: CommandModule = {
+export default {
     command: 'notify',
     describe: 'Notify admins of pending moderation items',
     handler: async () => {
@@ -118,6 +118,4 @@ const Notify: CommandModule = {
 
         await db.close();
     },
-};
-
-export default Notify;
+} as CommandModule;

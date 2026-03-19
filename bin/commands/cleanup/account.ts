@@ -15,7 +15,7 @@ type Args = {
     execute: boolean;
 };
 
-const Account: CommandModule<object, Args> = {
+export default {
     command: 'accounts',
     describe: 'Cleanup inactive accounts',
     builder: (yargs) =>
@@ -152,6 +152,4 @@ const Account: CommandModule<object, Args> = {
 
         await db.close();
     },
-};
-
-export default Account;
+} as CommandModule<object, Args>;

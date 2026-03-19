@@ -154,7 +154,7 @@ const isPublisher = (value: string): value is keyof PublisherIds => {
     return value in publishers;
 };
 
-const CalendarBot: CommandModule<object, Args> = {
+export default {
     command: 'calendarBot',
     describe: 'Post calendar entries to social media',
     builder: (yargs) =>
@@ -246,6 +246,4 @@ const CalendarBot: CommandModule<object, Args> = {
             }
         }
     },
-};
-
-export default CalendarBot;
+} as CommandModule<object, Args>;

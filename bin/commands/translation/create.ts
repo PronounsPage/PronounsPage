@@ -6,7 +6,7 @@ type Args = {
     locale: string;
 };
 
-const Create: CommandModule<object, Args> = {
+export default {
     command: 'create',
     describe: 'Create translation files for a specific locale',
     builder: (yargs) =>
@@ -19,6 +19,4 @@ const Create: CommandModule<object, Args> = {
     handler: async ({ locale }: ArgumentsCamelCase<Args>) => {
         await createTranslationFiles(locale);
     },
-};
-
-export default Create;
+} as CommandModule<object, Args>;

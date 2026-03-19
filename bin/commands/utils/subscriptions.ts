@@ -173,7 +173,7 @@ interface SubscriptionMessage {
     campaign: string;
 }
 
-const Subscriptions: CommandModule = {
+export default {
     command: 'subscriptions',
     describe: 'Send subscription messages',
     handler: async () => {
@@ -216,6 +216,4 @@ const Subscriptions: CommandModule = {
 
         await db.close();
     },
-};
-
-export default Subscriptions;
+} as CommandModule;

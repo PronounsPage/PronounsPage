@@ -4,7 +4,7 @@ import type { CommandModule } from 'yargs';
 import '#server/setup.ts';
 import jwt from '#server/jwt.ts';
 
-const Decrypt: CommandModule = {
+export default {
     command: 'decrypt',
     describe: 'Decrypt a JWT token',
     handler: async () => {
@@ -16,6 +16,4 @@ const Decrypt: CommandModule = {
 
         console.dir(await jwt.validate('_', input, domainBase), { depth: null });
     },
-};
-
-export default Decrypt;
+} as CommandModule;

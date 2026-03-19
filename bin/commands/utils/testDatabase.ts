@@ -9,7 +9,7 @@ import { env } from '#server/env.ts';
 import type { UserRow } from '#server/express/user.ts';
 import jwt from '#server/jwt.ts';
 
-const TestDatabase: CommandModule = {
+export default {
     command: 'test-database',
     describe: 'Initializes the test database with a test user and prints an authentication token for that user.',
     handler: async () => {
@@ -57,6 +57,4 @@ const TestDatabase: CommandModule = {
 
         console.log(token);
     },
-};
-
-export default TestDatabase;
+} as CommandModule;

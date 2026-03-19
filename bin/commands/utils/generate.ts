@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import { createGenerator } from 'ts-json-schema-generator';
 import type { CommandModule } from 'yargs';
 
-const Generate: CommandModule = {
+export default {
     command: 'generate',
     describe: 'Generate locale-related files',
     handler: async () => {
@@ -30,6 +30,4 @@ const Generate: CommandModule = {
             generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounsData'),
         ]);
     },
-};
-
-export default Generate;
+} as CommandModule;

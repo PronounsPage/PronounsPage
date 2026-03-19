@@ -8,7 +8,7 @@ type Args = {
     file: string;
 };
 
-const Merge: CommandModule<object, Args> = {
+export default {
     command: 'merge',
     describe: 'Merge in pending translation changes',
     builder: (yargs) =>
@@ -29,6 +29,4 @@ const Merge: CommandModule<object, Args> = {
     handler: async ({ locale, file }: ArgumentsCamelCase<Args>) => {
         await mergeTranslationProposals(locale, file);
     },
-};
-
-export default Merge;
+} as CommandModule<object, Args>;

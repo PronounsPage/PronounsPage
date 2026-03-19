@@ -11,7 +11,7 @@ type Args = {
     months: number;
 };
 
-const Audit: CommandModule<object, Args> = {
+export default {
     command: 'audit',
     describe: 'Cleanup audit logs',
     builder: (yargs) =>
@@ -51,6 +51,4 @@ const Audit: CommandModule<object, Args> = {
             await db.exec(`DELETE FROM audit_log WHERE id < ?`, [cutoffId]);
         }
     },
-};
-
-export default Audit;
+} as CommandModule<object, Args>;

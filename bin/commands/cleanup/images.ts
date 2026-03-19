@@ -38,7 +38,7 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
     }
 };
 
-const Images: CommandModule<object, Args> = {
+export default {
     command: 'images',
     describe: 'Cleanup unused images from accounts, sources, and terms',
     builder: (yargs) =>
@@ -298,6 +298,4 @@ const Images: CommandModule<object, Args> = {
             { depth: null, colors: true },
         );
     },
-};
-
-export default Images;
+} as CommandModule<object, Args>;

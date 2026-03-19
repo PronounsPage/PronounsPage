@@ -6,7 +6,7 @@ import type { CommandModule } from 'yargs';
 
 import '#server/setup.ts';
 
-const Release: CommandModule = {
+export default {
     command: 'release',
     describe: 'Create a release with Sentry for the current state of the codebase',
     handler: async () => {
@@ -25,6 +25,4 @@ const Release: CommandModule = {
         });
         await sentryCli.releases.finalize(version);
     },
-};
-
-export default Release;
+} as CommandModule;

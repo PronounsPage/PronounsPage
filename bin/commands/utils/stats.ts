@@ -6,7 +6,7 @@ import { calculateStats } from '#server/buildStats.ts';
 import { MainDatabase } from '#server/db.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 
-const Stats: CommandModule = {
+export default {
     command: 'stats',
     describe: 'Calculate and display statistics',
     handler: async () => {
@@ -17,6 +17,4 @@ const Stats: CommandModule = {
 
         console.log(JSON.stringify(stats, null, 2));
     },
-};
-
-export default Stats;
+} as CommandModule;

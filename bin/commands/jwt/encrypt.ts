@@ -4,7 +4,7 @@ import type { CommandModule } from 'yargs';
 import '#server/setup.ts';
 import jwt from '#server/jwt.ts';
 
-const Encrypt: CommandModule = {
+export default {
     command: 'encrypt',
     describe: 'Encrypt a JWT token',
     handler: async () => {
@@ -30,6 +30,4 @@ const Encrypt: CommandModule = {
 
         console.log(await jwt.sign('_', JSON.parse(input), '365d', domainBase));
     },
-};
-
-export default Encrypt;
+} as CommandModule;

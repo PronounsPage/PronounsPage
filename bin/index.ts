@@ -9,14 +9,14 @@ import TranslationMerge from './commands/translation/merge.ts';
 import TranslationMigrate from './commands/translation/migrate.ts';
 import CalendarBot from './commands/utils/calendarBot.ts';
 import Generate from './commands/utils/generate.ts';
-import UtilsMigrate from './commands/utils/migrate.ts';
+import Migrate from './commands/utils/migrate.ts';
 import Notify from './commands/utils/notify.ts';
 import Stats from './commands/utils/stats.ts';
 import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
-import Account from './commands/cleanup/account.ts';
-import Audit from './commands/cleanup/audit.ts';
-import Images from './commands/cleanup/images.ts';
+import CleanupAccount from './commands/cleanup/account.ts';
+import CleanupAudit from './commands/cleanup/audit.ts';
+import CleanupImages from './commands/cleanup/images.ts';
 
 // FIXME any
 const GroupedCommands = (name: string, description: string, commands: CommandModule<object, any>[]) => ({
@@ -48,14 +48,14 @@ yargs(hideBin(process.argv))
         TranslationMigrate,
     ]))
     .command(GroupedCommands('cleanup', 'Cleanup utility commands', [
-        Account,
-        Audit,
-        Images,
+        CleanupAccount,
+        CleanupAudit,
+        CleanupImages,
     ]))
     .command(GroupedCommands('utils', 'Utility commands', [
         CalendarBot,
         Generate,
-        UtilsMigrate,
+        Migrate,
         Notify,
         Stats,
         Subscriptions,

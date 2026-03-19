@@ -3,7 +3,7 @@ import type { CommandModule } from 'yargs';
 import { migrateTranslationFiles } from './shared/migrate.ts';
 import locales from '~~/locale/locales.ts';
 
-const Migrate: CommandModule = {
+export default {
     command: 'migrate',
     describe: 'Migrate translation files with respect to schema changes ' +
         'like renamed keys, removed keys, added parameters, format changes',
@@ -13,6 +13,4 @@ const Migrate: CommandModule = {
             await migrateTranslationFiles(locale.code);
         }
     },
-};
-
-export default Migrate;
+} as CommandModule;
