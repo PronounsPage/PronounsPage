@@ -23,6 +23,9 @@ import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
+import { rootDir } from '~~/server/paths.ts';
+import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
 
 export const loadParseEnrichMarkdown = async (filepath: string): Promise<MarkdownPost | null> => {
     try {
@@ -118,7 +121,7 @@ export const loadNounsData = async (locale: LocaleCode): Promise<NounsData> => {
 const calendarByLocale: Map<LocaleCode, Calendar> = new Map();
 export const loadCalendar = async (locale: LocaleCode): Promise<Calendar> => {
     return setDefault(calendarByLocale, locale, async () => {
-        const localEvents = (await import(`~~/locale/${locale}/calendar/events.ts`)).default || [];
+        const localEvents = (await import(`${rootDir}/locale/${locale}/calendar/events.ts`)).default || [];
         return buildCalendar(localEvents, getUrlForLocale(locale));
     });
 };
