@@ -1,23 +1,73 @@
 import yargs from 'yargs';
-import type { CommandModule } from 'yargs';
+import type { Argv, CommandModule } from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
-import JWT from './commands/jwt/main.ts';
-import Sentry from './commands/sentry/main.ts';
-import Translation from './commands/translation/main.ts';
-import Utils from './commands/utils/main.ts';
+import CleanupAccount from './commands/cleanup/account.ts';
+import CleanupAudit from './commands/cleanup/audit.ts';
+import CleanupImages from './commands/cleanup/images.ts';
+import JwtDecrypt from './commands/jwt/decrypt.ts';
+import JwtEncrypt from './commands/jwt/encrypt.ts';
+import SentryRelease from './commands/sentry/release.ts';
+import TranslationCreate from './commands/translation/create.ts';
+import TranslationMerge from './commands/translation/merge.ts';
+import TranslationMigrate from './commands/translation/migrate.ts';
+import CalendarBot from './commands/utils/calendarBot.ts';
+import Generate from './commands/utils/generate.ts';
+import Migrate from './commands/utils/migrate.ts';
+import Notify from './commands/utils/notify.ts';
+import Stats from './commands/utils/stats.ts';
+import Subscriptions from './commands/utils/subscriptions.ts';
+import TestDatabase from './commands/utils/testDatabase.ts';
 
-process.env.IS_CLI = 'true';
+// FIXME any
+const GroupedCommands = (name: string, description: string, commands: CommandModule<object, any>[]) => ({
+    command: name,
+    describe: description,
+    builder: (yargs: Argv) => {
+        for (const command of commands) {
+            yargs = yargs.command(command);
+        }
+        return yargs.demandCommand(1).strict();
+    },
+    handler: () => { },
+});
 
 yargs(hideBin(process.argv))
-    .scriptName('ppage-cli')
+    .scriptName('pnpm cli')
     .help()
-    .version('1.0.0')
-    .alias({ v: 'version', h: 'help' })
-    .command(JWT as CommandModule)
-    .command(Sentry as CommandModule)
-    .command(Translation as CommandModule)
-    .command(Utils as CommandModule)
-    .demandCommand(1, 'You need at least one command before moving on')
+    .alias({ h: 'help' })
+    .command(GroupedCommands('jwt', 'JSON Web Token utilities', [
+        JwtDecrypt,
+        JwtEncrypt,
+    ]))
+    .command(GroupedCommands('sentry', 'Sentry utilities', [
+        SentryRelease,
+    ]))
+    .command(GroupedCommands('translation', 'Translation utilities', [
+        TranslationCreate,
+        TranslationMerge,
+        TranslationMigrate,
+    ]))
+    .command(GroupedCommands('cleanup', 'Cleanup utility commands', [
+        CleanupAccount,
+        CleanupAudit,
+        CleanupImages,
+    ]))
+    .command(GroupedCommands('utils', 'Utility commands', [
+        Subscriptions,
+    ]))
+    .command(GroupedCommands('calendar', 'Calendar utility commands', [
+        CalendarBot,
+    ]))
+    .command(GroupedCommands('db', 'Migration utility commands', [
+        Migrate,
+        TestDatabase,
+    ]))
+    .command(GroupedCommands('admin', 'Admin utility commands', [
+        Notify,
+        Stats,
+    ]))
+    .command(Generate)
+    .demandCommand(1)
     .strict()
     .parseAsync();
