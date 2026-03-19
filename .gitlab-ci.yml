@@ -1,5 +1,4 @@
 stages:
-    - 'install'
     - 'test'
     - 'build'
     - 'deploy'
@@ -9,28 +8,9 @@ workflow:
         - if: $CI_COMMIT_BRANCH
         - if: $CI_COMMIT_TAG
 
-install:
-    stage: install
-    needs: []
-    rules:
-        - if: $CI_COMMIT_BRANCH
-    image: node:22.16.0
-    before_script: &install_before_script
-        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
-        # https://pnpm.io/continuous-integration#gitlab-ci
-        - corepack enable
-        - corepack prepare pnpm@latest --activate
-        - pnpm config set store-dir .pnpm-store
-    script:
-        - pnpm install --frozen-lockfile
-    cache:
-        key: pnpm-cache-${CI_COMMIT_REF_SLUG}
-        paths:
-            - .pnpm-store
-
 .test: &test
     stage: test
-    needs: ['install']
+    needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
     image: node:22.16.0
@@ -50,11 +30,12 @@ install:
                 apt-get update -y
                 apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
             fi
-        - *install_before_script
-    cache:
-        key: pnpm-cache-${CI_COMMIT_REF_SLUG}
-        paths:
-            - .pnpm-store
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
+        - corepack enable pnpm
+
+        - start_section "Install"
+        - make install
+        - end_section
     timeout: 20m
 
 typecheck:
@@ -65,7 +46,7 @@ typecheck:
 test:
     <<: *test
     script:
-        - pnpm test --run --silent
+        - pnpm vitest --run --coverage --silent
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
         reports:
@@ -88,46 +69,46 @@ lint:
 
 # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
 # some scripts are left out because they need special configuration or are not safe to smoke test
-.smoketest: &smoketest_script
+.smoketest script: &smoketest_script
     <<: *test
     before_script:
         - *test_before_script
         # on production, no dev dependencies are installed
         - pnpm install -P
 
-smoketest 1/6:
+smoketest script 1/6:
     <<: *smoketest_script
     script:
         - pnpm run-file server/migrate.ts
 
-smoketest 2/6:
+smoketest script 2/6:
     <<: *smoketest_script
     script:
         - pnpm run-file server/calendarBot.ts en,pl ""
 
-smoketest 3/6:
+smoketest script 3/6:
     <<: *smoketest_script
     script:
         - pnpm run-file server/cleanupAccounts.ts
 
-smoketest 4/6:
+smoketest script 4/6:
     <<: *smoketest_script
     script:
         - pnpm run-file server/notify.ts
 
-smoketest 5/6:
+smoketest script 5/6:
     <<: *smoketest_script
     script:
         - pnpm run-file server/stats.ts
 
-smoketest 6/6:
+smoketest script 6/6:
     <<: *smoketest_script
     script:
         - pnpm run-file server/subscriptions.ts
 
 build:
     stage: build
-    needs: ['install']
+    needs: []
     tags: ['build']
     rules:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
