@@ -70,7 +70,7 @@ ENV APP_ENV=development
 ENV RUN_SNAPSHOT_TESTS=true
 
 # Initialize the database with a test user, then set up the entrypoint script.
-RUN export TEST_JWT_TOKEN=$(pnpm --silent cli utils test-database) \
+RUN export TEST_JWT_TOKEN=$(pnpm --silent cli db init-test) \
     && echo "export TEST_JWT_TOKEN=$TEST_JWT_TOKEN" > /app/entrypoint.sh \
     && echo "pnpm test -- --no-watch test/snapshot.test.ts \$@" >> /app/entrypoint.sh \
     && chmod +x /app/entrypoint.sh
