@@ -20,6 +20,7 @@ export default (
     translator: Translator,
 ) => {
     const config = useConfig();
+    const baseUrl = getUrlForLocale(config.locale);
     const pronouns = pronounLibrary.pronouns;
     const pronounOpinions = computed((): PronounOpinion[] => {
         if (!profile.value) {
@@ -27,7 +28,6 @@ export default (
         }
         return (profile.value.pronouns ?? [])
             .map(({ value: pronoun, opinion }) => {
-                const baseUrl = getUrlForLocale(config.locale);
                 let link = pronoun
                     .trim()
                     .replace(new RegExp(`^${baseUrl}`), '')
