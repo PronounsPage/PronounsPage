@@ -3,7 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
-import { colours } from '#shared/styling.ts';
+import { colours } from '#shared/opinions.ts';
 import PropertyDisplay from '~/components/PropertyDisplay.vue';
 
 const fonts = [

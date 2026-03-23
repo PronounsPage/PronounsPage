@@ -907,9 +907,9 @@ profile:
     column: 'Coloana'
     opinions:
         header: 'Legendă/opinii'
-        description: 'Descriere…'
+        description: 'Descriere'
+        colour: 'Culoarea fontului'
         colours:
-            _: '(Culoarea fontului…)'
             pink: 'Roz'
             red: 'Roșu'
             orange: 'Portocaliu'
@@ -920,8 +920,8 @@ profile:
             teal: 'Albastru-verzui'
             purple: 'Mov'
             brown: 'Maro'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
             bold-italics: 'Îngroșat italic'
             bold: 'Îngroșat'
             italics: 'Italic'

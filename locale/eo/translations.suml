@@ -696,9 +696,9 @@ profile:
     column: 'Kolumno'
     opinions:
         header: 'Klarigo/opinisignoj'
-        description: 'Priskribo…'
+        description: 'Priskribo'
+        colour: 'Tiparkoloro'
         colours:
-            _: '(Tiparkoloro...)'
             pink: 'Roza'
             red: 'Ruĝa'
             orange: 'Oranĝa'
@@ -709,8 +709,8 @@ profile:
             purple: 'Viola'
             brown: 'Bruna'
             grey: 'Griza'
+        style: 'Stilo'
         styles:
-            _: '(Stilo…)'
             bold: 'Grasa'
             italics: 'Kursivo'
             bold-italics: 'Grasa ϗ kursiva'
