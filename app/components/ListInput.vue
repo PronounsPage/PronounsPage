@@ -12,7 +12,7 @@
         <template #item="{ element: { value, index } }">
             <li>
                 <div>
-                    <div class="input-group input-group-sm mb-1">
+                    <div class="input-group input-group-sm mb-1" :class="itemClass">
                         <button
                             v-if="!disableSorting"
                             :class="['btn', 'btn-light border', readonly ? '' : 'handle']"
@@ -85,6 +85,7 @@ export default {
         maxlength: { default: 32, type: Number },
         minitems: { default: 0, type: Number },
         maxitems: { default: null, type: Number },
+        itemClass: { type: String },
         disableSorting: { type: Boolean },
     },
     emits: ['update:modelValue'],

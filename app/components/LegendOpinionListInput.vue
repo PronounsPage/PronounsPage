@@ -43,7 +43,7 @@ const validation = (v: Opinion) => {
 </script>
 
 <template>
-    <ListInput v-model="modelValue" :prototype="prototype()" :readonly="readonly" :maxitems="maxitems">
+    <ListInput v-model="modelValue" :prototype="prototype()" :readonly :maxitems item-class="d-grid grid-opinion-list-input">
         <template #default="s">
             <button
                 type="button"
@@ -78,7 +78,7 @@ const validation = (v: Opinion) => {
             </select>
             <select
                 v-model="s.val.style"
-                :class="['form-control', s.val.style]"
+                :class="['form-control', 'col-start-3 col-start-md-auto', s.val.style]"
                 :disabled="readonly"
                 aria-labelledby="label-opinion-style"
                 @change="s.update(s.val)"

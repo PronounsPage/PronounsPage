@@ -444,8 +444,8 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 <T>profile.opinions.info</T>
                             </p>
                         </div>
-                        <div class="input-group input-group-sm mb-1">
-                            <label id="label-opinion-icon" class="form-control text-end" style="width: 5em; flex: initial">
+                        <div class="d-grid grid-opinion-list-input input-group input-group-sm sticky-top bg-white mb-1">
+                            <label id="label-opinion-icon" class="form-control text-end col-span-2">
                                 <T>profile.opinions.icon</T>
                             </label>
                             <label id="label-opinion-description" class="form-control">
@@ -454,10 +454,10 @@ const propagateChanged = (field: string, checked: boolean): void => {
                             <label id="label-opinion-colour" class="form-control">
                                 <T>profile.opinions.colour</T>
                             </label>
-                            <label id="label-opinion-style" class="form-control">
+                            <label id="label-opinion-style" class="form-control col-start-3 col-start-md-auto">
                                 <T>profile.opinions.style</T>
                             </label>
-                            <label id="label-opinion-sentiment" class="form-control" style="margin-inline-end: 2.5em">
+                            <label id="label-opinion-sentiment" class="form-control">
                                 <T>profile.opinions.sentiment</T>
                             </label>
                         </div>
