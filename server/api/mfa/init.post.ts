@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
     }
 
     await saveAuthenticator(event, 'mfa_secret', user, body.secret);
-    const recoveryCodes = [];
+    const recoveryCodes: string[] = [];
     for (let i = 0; i < 5; i++) {
         const code = speakeasy.generateSecretASCII(24);
         recoveryCodes.push(code);

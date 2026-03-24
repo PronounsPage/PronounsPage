@@ -14,10 +14,8 @@ export default defineEventHandler(async (event) => {
 
     const translator = await loadTranslator(getLocale(event));
 
-    const secret = speakeasy.generateSecret({
+    return speakeasy.generateSecret({
         length: 16,
         name: translator.translate('title'),
     });
-
-    return secret;
 });
