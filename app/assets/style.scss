@@ -350,7 +350,7 @@ form[inert] {
 
 body:not(.reduced-colours) {
     @each $name, $value in $colours {
-        .colour-#{$name} {
+        .colour-#{$name}:not(.spoiler:not(:hover)) {
             color: map.get($value, 'light') !important;
         }
     }
@@ -411,6 +411,10 @@ body:not(.reduced-colours) {
 
 .scroll-mt-7 {
     scroll-margin-top: 6 * $spacer;
+}
+
+.text-inherit {
+    color: inherit !important;
 }
 
 body:has(dialog[open]) {

@@ -373,7 +373,7 @@ body[data-theme="dark"] {
 
     &:not(.reduced-colours) {
         @each $name, $value in $colours {
-            .colour-#{$name} {
+            .colour-#{$name}:not(.spoiler:not(:hover)) {
                 color: map.get($value, 'dark') !important;
             }
         }
@@ -381,9 +381,8 @@ body[data-theme="dark"] {
 
     .spoiler {
         background-color: $primary-bg-subtle-dark;
-        color: $primary-bg-subtle-dark;
-        &:hover {
-            color: $white;
+        &:not(:hover) {
+            color: $primary-bg-subtle-dark;
         }
     }
 

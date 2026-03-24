@@ -13,11 +13,11 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-    <span v-if="opinion" :class="[opinion.style, `colour-${opinion.colour}`]">
+    <span v-if="opinion" :class="[opinion.style, `colour-${opinion.colour ?? 'default'}`]">
         <Tooltip :text="opinion.description">
             <Icon :v="opinion.icon" />
         </Tooltip>
-        <nuxt-link v-if="link" :to="link" :class="`colour-${opinion.colour || 'default'}`"><Spelling :escape="escape" :text="word" /></nuxt-link>
+        <nuxt-link v-if="link" :to="link" class="text-inherit"><Spelling :escape="escape" :text="word" /></nuxt-link>
         <Spelling v-else :escape="escape" :markdown="markdown" :text="word" class="d-inline-block" />
         <slot></slot>
     </span>
