@@ -219,6 +219,17 @@ const impersonate = async (email: string) => {
                         ]"
                     />
                     <AdminDashboardCard
+                        v-if="stats && config.pronouns.enabled"
+                        :locale
+                        icon="tags"
+                        header="Pronouns"
+                        :link="`/${encodeURIComponent(config.pronouns.route)}`"
+                    >
+                        <LocaleLink link="/admin/pronouns/stats" class="btn btn-sm btn-secondary text-white" :locale>
+                            Statistics
+                        </LocaleLink>
+                    </AdminDashboardCard>
+                    <AdminDashboardCard
                         v-if="stats &&
                             config.nouns &&
                             config.nouns.enabled &&

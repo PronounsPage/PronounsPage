@@ -58,3 +58,13 @@ export const resolveOpinion = (
     }
     return customOpinions?.[opinionKey];
 };
+
+export type KeyableSentiment = Exclude<Opinion['sentiment'], undefined> | '_';
+
+export const normaliseSentiment = (sentiment: Opinion['sentiment']): KeyableSentiment => {
+    return sentiment ?? '_';
+};
+
+export const sumSentiments = (pronounStat: Partial<Record<KeyableSentiment, number>>): number => {
+    return [...sentiments, '_' as const].reduce<number>((sum, sentiment) => sum + (pronounStat[sentiment] ?? 0), 0);
+};
