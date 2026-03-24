@@ -1041,9 +1041,9 @@ profile:
     column: 'Súla'
     opinions:
         header: 'Frágreiðingar/meiningar'
-        description: 'Lýsing…'
+        description: 'Lýsing'
+        colour: 'Lit á stavsnið'
         colours:
-            _: '(Lit á stavsnið…)'
             pink: 'Ljósareytt'
             red: 'Reytt'
             orange: 'Appilsingult'
@@ -1054,8 +1054,8 @@ profile:
             purple: 'Bláreytt'
             brown: 'Brúnt'
             grey: 'Grátt'
+        style: 'Stavir'
         styles:
-            _: '(Stavir…)'
             bold-italics: 'Feitar stavir & skákskrift'
             bold: 'Feitar stavir'
             italics: 'Skákskrift'

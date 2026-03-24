@@ -660,9 +660,9 @@ profile:
     column: 'Oszlop'
     opinions:
         header: 'Legend/opinions'
-        description: 'Leírás…'
+        description: 'Leírás'
+        colour: 'Betűtípus színe'
         colours:
-            _: '(Betűtípus színe…)'
             pink: 'Rózsaszín'
             red: 'Piros'
             orange: 'Narancssárga'
@@ -673,8 +673,8 @@ profile:
             purple: 'Lila'
             brown: 'Barna'
             grey: 'Szürke'
+        style: 'Stílus'
         styles:
-            _: '(Stílus…)'
             bold-italics: 'Félkövér és dőlt'
             bold: 'Félkövér'
             italics: 'Dőlt'

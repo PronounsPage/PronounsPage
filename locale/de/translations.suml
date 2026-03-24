@@ -944,9 +944,21 @@ profile:
     column: 'Spalte'
     opinions:
         header: 'Legende/Optionen'
-        description: 'Beschreibung…'
+        info: >
+            Du kannst die unterschiedlichen Einträge auf deiner Visitenkarte
+            wie {#icon name=signature /} Namen, {#icon name=tags /} Pronomen und {#icon name=scroll /} Wörter
+            in unterschiedliche Optionen kategorisieren.
+            Standardmäßig gibt es fünf verfügbare Optionen, du kannst allerdings auch eigene hinzufügen.
+            {#break /}
+            Der Wert bei Empfindung hilft der Anwendung die menschenlesbare Beschreibung
+            auf eine maschinenauswertbare Zahl abzubilden.
+            Beispielsweise werden die drei ersten Pronomen mit dem besten Empfindungswert
+            in der Vorschau deiner Visitenkarte gezeigt.
+        icon: 'Symbol'
+        description: 'Beschreibung'
+        colour: 'Schriftfarbe'
         colours:
-            _: '(Schriftfarbe…)'
+            _: 'Standard'
             pink: 'Rosa'
             red: 'Rot'
             orange: 'Orange'
@@ -957,13 +969,20 @@ profile:
             purple: 'Violett'
             brown: 'Braun'
             grey: 'Grau'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
+            _: 'Normal'
             bold: 'Fett'
             bold-italics: 'Fett & kursiv'
             italics: 'Kursiv'
             small: 'Klein'
             spoiler: 'Versteckt (Spoiler, Content-/Triggerwarnung)'
+        sentiment: 'Empfinden'
+        sentiments:
+            2: 'Bevorzugt'
+            1: 'Positiv'
+            0: 'Neutral'
+            -1: 'Negativ'
         validation:
             missingIcon: 'Symbol ist erforderlich'
             missingDescription: 'Beschreibung ist erforderlich'
@@ -1181,6 +1200,7 @@ crud:
     filter: 'Filter'
     filterLong: 'Liste filtern…'
     resetFilter: 'Filter zurücksetzen'
+    select: 'Auswählen…'
     search: 'Suchen…'
     all: 'Alle'
     author: 'Hinzugefügt von'

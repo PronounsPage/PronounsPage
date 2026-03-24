@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import opinions from '#shared/opinions.ts';
+import opinions, { colours, sentiments, styles } from '#shared/opinions.ts';
 import type { Opinion } from '#shared/opinions.ts';
-import { colours, styles } from '#shared/styling.ts';
 
 const props = defineProps<{
     readonly?: boolean;
@@ -12,8 +11,8 @@ const modelValue = defineModel<Opinion[]>({ required: true });
 
 const showIconSelector = ref(false);
 
-const prototype = () => {
-    return { icon: '', description: '', colour: '', style: '' };
+const prototype = (): Opinion => {
+    return { icon: '', description: '', colour: undefined, style: undefined, sentiment: undefined };
 };
 
 const skipIcons = [...Object.values(opinions).map((op) => op.icon), 'ad', 'helicopter', 'meh'];
@@ -44,12 +43,13 @@ const validation = (v: Opinion) => {
 </script>
 
 <template>
-    <ListInput v-model="modelValue" :prototype="prototype()" :readonly="readonly" :maxitems="maxitems">
+    <ListInput v-model="modelValue" :prototype="prototype()" :readonly :maxitems item-class="d-grid grid-opinion-list-input">
         <template #default="s">
             <button
                 type="button"
                 :class="['btn', props.readonly ? 'btn-light border' : 'btn-outline-secondary', showIconSelector === s.i ? 'btn-secondary text-white border' : '']"
                 :disabled="readonly"
+                aria-labelledby="label-opinion-icon"
                 @click="showIconSelector = showIconSelector === s.i ? false : s.i"
             >
                 <Icon :v="s.val.icon" />
@@ -60,19 +60,46 @@ const validation = (v: Opinion) => {
                 :disabled="readonly"
                 required
                 maxlength="36"
-                :placeholder="$t('profile.opinions.description')"
+                aria-labelledby="label-opinion-description"
                 @keyup="s.update(s.val)"
                 @paste="$nextTick(() => s.update(s.val))"
                 @change="s.update(s.val)"
             >
-            <select v-model="s.val.colour" :class="['form-control', s.val.colour ? `colour-${s.val.colour}` : 'text-muted']" :disabled="readonly" @change="s.update(s.val)">
+            <select
+                v-model="s.val.colour"
+                :class="['form-control', s.val.colour ? `colour-${s.val.colour}` : '']"
+                :disabled="readonly"
+                aria-labelledby="label-opinion-colour"
+                @change="s.update(s.val)"
+            >
                 <option v-for="colour in colours" :key="colour" :value="colour">
                     {{ $t(`profile.opinions.colours.${colour || '_'}`) }}
                 </option>
             </select>
-            <select v-model="s.val.style" :class="['form-control', s.val.style || 'text-muted']" :disabled="readonly" @change="s.update(s.val)">
+            <select
+                v-model="s.val.style"
+                :class="['form-control', 'col-start-3 col-start-md-auto', s.val.style]"
+                :disabled="readonly"
+                aria-labelledby="label-opinion-style"
+                @change="s.update(s.val)"
+            >
                 <option v-for="st in styles" :key="st" :value="st">
                     {{ $t(`profile.opinions.styles.${st || '_'}`) }}
+                </option>
+            </select>
+            <select
+                v-model="s.val.sentiment"
+                class="form-control"
+                :class="s.val.sentiment !== undefined ? '' : 'text-muted'"
+                :disabled="readonly"
+                aria-labelledby="label-opinion-sentiment"
+                @change="s.update(s.val)"
+            >
+                <option :value="undefined" disabled>
+                    {{ $t('crud.select') }}
+                </option>
+                <option v-for="sentiment of sentiments" :key="sentiment ?? '_'" :value="sentiment">
+                    {{ $t(`profile.opinions.sentiments.${sentiment}`) }}
                 </option>
             </select>
 

@@ -1,45 +1,23 @@
 <script setup lang="ts">
-import opinions from '#shared/opinions.ts';
-import type { Opinion } from '#shared/opinions.ts';
+import type { OpinionWithDescription } from '#shared/opinions.ts';
 
-const props = withDefaults(defineProps<{
+withDefaults(defineProps<{
     word: string;
-    opinion: string;
+    opinion: OpinionWithDescription | undefined;
     link?: unknown;
     escape?: boolean;
-    customOpinions?: Record<string, Opinion & { description: string }>;
     markdown?: boolean;
 }>(), {
     escape: true,
-    customOpinions: () => ({}),
-});
-
-const { $translator: translator } = useNuxtApp();
-
-const op = computed((): (Opinion & { description: string }) | null => {
-    if (Object.hasOwn(opinions, props.opinion)) {
-        return {
-            ...opinions[props.opinion],
-            description: translator.translate(`profile.opinion.${props.opinion}`),
-        };
-    }
-
-    for (const op of Object.values(props.customOpinions)) {
-        if (op.icon === props.opinion) {
-            return op;
-        }
-    }
-
-    return null;
 });
 </script>
 
 <template>
-    <span v-if="op" :class="[op.style, `colour-${op.colour}`]">
-        <Tooltip :text="op.description">
-            <Icon :v="op.icon" />
+    <span v-if="opinion" :class="[opinion.style, `colour-${opinion.colour}`]">
+        <Tooltip :text="opinion.description">
+            <Icon :v="opinion.icon" />
         </Tooltip>
-        <nuxt-link v-if="link" :to="link" :class="`colour-${op.colour || 'default'}`"><Spelling :escape="escape" :text="word" /></nuxt-link>
+        <nuxt-link v-if="link" :to="link" :class="`colour-${opinion.colour || 'default'}`"><Spelling :escape="escape" :text="word" /></nuxt-link>
         <Spelling v-else :escape="escape" :markdown="markdown" :text="word" class="d-inline-block" />
         <slot></slot>
     </span>
