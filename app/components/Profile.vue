@@ -215,7 +215,7 @@ const usedOpinions = computed(() => {
                             <Opinion
                                 :word="s.el.short.options.join(s.el.short.glue)"
                                 :opinion="s.el.opinion"
-                                :link="`${config.pronouns.prefix || ''}/${s.el.link}`"
+                                :link="`${config.pronouns.prefix || ''}/${s.el.path}`"
                             />
                         </template>
                     </ExpandableList>

@@ -13,6 +13,21 @@ export const normaliseKey = (key: string): string => {
     return key.toLowerCase();
 };
 
+export const normalisePronounPath = (path: string, baseUrl: string): string => {
+    path = path
+        .trim()
+        .toLowerCase()
+        .replace(new RegExp(`^${baseUrl}`), '')
+        .replace(new RegExp(`^${baseUrl.replace(/^https?:\/\//, '')}`), '')
+        .replace(new RegExp('^/'), '');
+
+    try {
+        return decodeURIComponent(path);
+    } catch {
+        return path;
+    }
+};
+
 export const getPronounsByNormalisedAlias = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
     const pronounsByNormalisedAlias: Record<string, Pronoun> = {};
     for (const [base, pronoun] of Object.entries(pronouns)) {

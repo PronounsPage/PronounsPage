@@ -2,7 +2,7 @@ import { computed } from 'vue';
 
 import useConfig from './useConfig.ts';
 
-import { buildPronoun, buildPronounUsage } from '#shared/buildPronoun.ts';
+import { buildPronoun, buildPronounUsage, normalisePronounPath } from '#shared/buildPronoun.ts';
 import type { Pronoun, PronounLibrary, PronounUsage } from '#shared/classes.ts';
 import { resolveOpinion } from '#shared/opinions.ts';
 import type { OpinionWithDescription } from '#shared/opinions.ts';
@@ -11,7 +11,7 @@ import type { Translator } from '#shared/translations/translator.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 
 export interface PronounOpinion extends PronounUsage {
-    link: string;
+    path: string;
     opinion: OpinionWithDescription;
 }
 
@@ -29,24 +29,13 @@ export default (
         }
         return (profile.value.pronouns ?? [])
             .map(({ value: pronoun, opinion: opinionKey }): PronounOpinion | undefined => {
-                let link = pronoun
-                    .trim()
-                    .replace(new RegExp(`^${baseUrl}`), '')
-                    .replace(new RegExp(`^${baseUrl.replace(/^https?:\/\//, '')}`), '')
-                    .replace(new RegExp('^/'), '');
-
-                try {
-                    link = decodeURIComponent(link);
-                } catch {
-                    return;
-                }
-
-                const usage = buildPronounUsage(pronounLibrary, link, config, translator);
+                const path = normalisePronounPath(pronoun, baseUrl);
+                const usage = buildPronounUsage(pronounLibrary, path, config, translator);
                 const opinion = resolveOpinion(opinionKey, profile.value?.opinions, translator);
                 if (usage && opinion) {
                     return {
                         ...usage,
-                        link,
+                        path,
                         opinion,
                     };
                 }

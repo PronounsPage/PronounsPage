@@ -3,7 +3,7 @@ import datepicker from '@vuepic/vue-datepicker';
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
-import { buildPronounUsage } from '#shared/buildPronoun.ts';
+import { buildPronounUsage, normalisePronounPath } from '#shared/buildPronoun.ts';
 import { isValidLink, PermissionAreas } from '#shared/helpers.ts';
 import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
 import opinions, { addDescriptionToDefaultOpinion } from '#shared/opinions.ts';
@@ -268,26 +268,12 @@ const save = async (): Promise<void> => {
     }
 };
 
-const normalisePronoun = (pronoun: string): string | null => {
-    const baseUrl = getUrlForLocale(config.locale);
-    try {
-        return decodeURIComponent(pronoun
-            .toLowerCase()
-            .trim()
-            .replace(new RegExp(`^${baseUrl}`), '')
-            .replace(new RegExp(`^${baseUrl.replace(/^https?:\/\//, '')}`), '')
-            .replace(new RegExp('^/'), ''));
-    } catch {
-        return null;
-    }
-};
-
-const validatePronoun = (pronoun: string): string | null => {
-    const normalisedPronoun = normalisePronoun(pronoun);
-    if (!normalisedPronoun) {
+const validatePronoun = (path: string): string | null => {
+    const normalisedPath = normalisePronounPath(path, getUrlForLocale(config.locale));
+    if (!normalisedPath) {
         return 'profile.pronounsNotFound';
     }
-    return buildPronounUsage(pronounLibrary, normalisedPronoun, config, translator) !== null
+    return buildPronounUsage(pronounLibrary, normalisedPath, config, translator) !== null
         ? null
         : 'profile.pronounsNotFound';
 };
