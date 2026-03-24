@@ -972,9 +972,9 @@ profile:
     column: 'Kolonne'
     opinions:
         header: 'Meninger'
-        description: 'Beskrivelse…'
+        description: 'Beskrivelse'
+        colour: 'Farge til skrifttype'
         colours:
-            _: '(Farge til skrifttype…)'
             pink: 'Rosa'
             red: 'Rød'
             orange: 'Oransje'
@@ -985,8 +985,8 @@ profile:
             purple: 'Lilla'
             brown: 'Brunn'
             grey: 'Grå'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
             bold-italics: 'Fet kursiv'
             bold: 'Fet'
             italics: 'Kursiv'

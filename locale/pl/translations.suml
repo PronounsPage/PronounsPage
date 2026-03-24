@@ -1652,9 +1652,9 @@ profile:
     column: 'Kolumna'
     opinions:
         header: 'Legenda/opinie'
-        description: 'Opis…'
+        description: 'Opis'
+        colour: 'Kolor fontu'
         colours:
-            _: '(Kolor fontu…)'
             pink: 'Różowy'
             red: 'Czerwony'
             orange: 'Pomarańczowy'
@@ -1665,8 +1665,8 @@ profile:
             purple: 'Fioletowy'
             brown: 'Brązowy'
             grey: 'Szary'
+        style: 'Styl tekstu'
         styles:
-            _: '(Styl tekstu…)'
             bold-italics: 'Pogrubiony & kursywa'
             bold: 'Pogrubiony'
             italics: 'Kursywa'

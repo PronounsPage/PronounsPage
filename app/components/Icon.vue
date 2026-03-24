@@ -2,7 +2,7 @@
     <!-- eslint-disable vue/no-v-html -->
     <span
         v-if="v && svgs[v as string] !== undefined"
-        v-html="svgs[v as string].replace('<svg ', `<svg style='height: ${size}em; width: ${size}em;' `)"
+        v-html="svgs[v as string].replace('<svg ', `<svg style='height: ${size}em; width: ${size * 1.25}em;' `)"
     >
     </span>
     <!-- eslint-enable vue/no-v-html -->

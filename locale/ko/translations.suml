@@ -637,17 +637,17 @@ profile:
     wordsColumnHeader: '열 헤더'
     opinions:
         header: '범례/의견'
-        description: '설명…'
+        description: '설명'
+        colour: '글꼴 색깔'
         colours:
-            _: '(글꼴 색깔…)'
             pink: '분홍'
             red: '빨강'
             orange: '주황'
             green: '초록'
             blue: '파랑'
             grey: '회색'
+        style: '스타일'
         styles:
-            _: '(스타일…)'
             bold: '볼드체'
             italics: '이탤릭체'
             small: '작은체'

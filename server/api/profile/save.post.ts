@@ -47,7 +47,7 @@ export default defineEventHandler(async (event) => {
     const profile: SaveProfilePayload = body;
 
     if (
-        profile.opinions.length > 10 ||
+        Object.keys(profile.opinions).length > 10 ||
         profile.names.length > 128 ||
         profile.pronouns.length > 128 ||
         profile.links.length > 128 ||

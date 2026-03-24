@@ -713,9 +713,9 @@ profile:
     opinions:
         header: 'Legenda/opiniões'
         custom: 'customizados, adicionados por usuárie:'
-        description: 'Descrição…'
+        description: 'Descrição'
+        colour: 'Cor da fonte'
         colours:
-            _: '(Cor da fonte…)'
             pink: 'Rosa'
             red: 'Vermelho'
             orange: 'Laranja'
@@ -726,8 +726,8 @@ profile:
             purple: 'Roxo'
             brown: 'Marrom'
             grey: 'Cinza'
+        style: 'Estilo'
         styles:
-            _: '(Estilo…)'
             bold-italics: 'Negrito e itálico'
             bold: 'Negrito'
             italics: 'Itálico'

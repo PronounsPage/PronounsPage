@@ -7,20 +7,12 @@ import { ulid } from 'ulid';
 import avatar from '#server/avatar.ts';
 import type { Database } from '#server/db.ts';
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
-import { now, newDate, sha256 } from '#shared/helpers.ts';
+import { newDate, now, sha256 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
-import type { Opinion } from '#shared/opinions.ts';
+import { colours, sentiments, styles } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
-import type {
-    LinkMetadata,
-    OpinionFormValue,
-    Profile,
-    RelatedPerson,
-    ValueOpinion,
-    ProfileVisibility,
-} from '#shared/profile.ts';
+import type { LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
-import { colours, styles } from '#shared/styling.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
@@ -647,26 +639,18 @@ export const cleanupBirthday = (
     return formatDate(date);
 };
 
-export const cleanupOpinions = (opinions: OpinionFormValue[]) => {
-    const cleanOpinions: Record<string, Opinion & { description: string }> = {};
-    for (const opinion of opinions) {
-        if (!opinion.icon || !opinion.description) {
-            continue;
-        }
-        cleanOpinions[opinion.icon] = {
+export const cleanupOpinions = (opinions: Profile['opinions']) => {
+    return Object.fromEntries(Object.entries(opinions)
+        .filter(([_, opinion]) => {
+            return opinion.icon && opinion.description && (opinion.sentiment === undefined || sentiments.includes(opinion.sentiment));
+        })
+        .map(([key, opinion]) => [key, {
+            sentiment: opinion.sentiment,
             icon: opinion.icon,
             description: opinion.description.substring(0, 36),
-            colour:
-        opinion.colour && colours.includes(opinion.colour)
-            ? opinion.colour
-            : undefined,
-            style:
-        opinion.style && styles.includes(opinion.style)
-            ? opinion.style
-            : undefined,
-        };
-    }
-    return cleanOpinions;
+            colour: opinion.colour && colours.includes(opinion.colour) ? opinion.colour : undefined,
+            style: opinion.style && styles.includes(opinion.style) ? opinion.style : undefined,
+        }]));
 };
 
 export type SaveProfile = Omit<

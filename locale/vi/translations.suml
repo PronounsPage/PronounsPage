@@ -723,9 +723,9 @@ profile:
     column: 'Cột'
     opinions:
         header: 'Chú thích/ý kiến'
-        description: 'Mô tả…'
+        description: 'Mô tả'
+        colour: 'Màu chữ'
         colours:
-            _: '(Màu chữ…)'
             pink: 'Hồng'
             red: 'Đỏ'
             orange: 'Cam'
@@ -736,8 +736,8 @@ profile:
             purple: 'Màu tím'
             brown: 'Màu nâu'
             grey: 'Xám'
+        style: 'Kiểu chữ'
         styles:
-            _: '(Kiểu chữ…)'
             bold-italics: 'In đậm & nghiêng'
             bold: 'In đậm'
             italics: 'In nghiêng'
