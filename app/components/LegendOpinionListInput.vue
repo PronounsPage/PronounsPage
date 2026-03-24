@@ -78,7 +78,8 @@ const validation = (v: Opinion) => {
             </select>
             <select
                 v-model="s.val.style"
-                :class="['form-control', 'col-start-3 col-start-md-auto', s.val.style]"
+                class="form-control col-start-3 col-start-md-auto"
+                :class="s.val.style !== 'spoiler' ? s.val.style : ''"
                 :disabled="readonly"
                 aria-labelledby="label-opinion-style"
                 @change="s.update(s.val)"
