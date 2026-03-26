@@ -88,7 +88,7 @@
         "@types/twitter": "^1.7.4",
         "@types/yargs": "^17.0.33",
         "@vite-pwa/nuxt": "^1.1.1",
-        "@vitest/coverage-v8": "^4.1.0",
+        "@vitest/coverage-v8": "^4.1.1",
         "@vue/test-utils": "^2.4.6",
         "@vuepic/vue-datepicker": "^11.0.3",
         "@vueuse/core": "^14.1.0",
@@ -120,7 +120,7 @@
         "tree-kill": "^1.2.2",
         "ts-json-schema-generator": "^2.5.0",
         "typescript": "^5.9.3",
-        "vitest": "^4.1.0",
+        "vitest": "^4.1.1",
         "vue-component-type-helpers": "^3.0.3",
         "vue-tsc": "^3.2.6",
         "vuedraggable": "^4.1.0"
