@@ -4,7 +4,7 @@ import { getLocale } from '#server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    let email = getRouterParam(event, 'email')!;
+    let email = decodeURIComponent(getRouterParam(event, 'email')!);
 
     const canImpersonateEveryone = isGranted([PermissionAreas.Superuser, PermissionAreas.Impersonate]);
     const canImpersonateExample = isGranted([PermissionAreas.Users, PermissionAreas.Community]);
