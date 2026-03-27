@@ -24,10 +24,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
 
     if (!getRouterParam(event, 'id')?.endsWith('.png')) {
-        throw createError({
-            status: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
 
     const id = getRouterParam(event, 'id')!.replace(/\.png$/, '');
@@ -41,10 +38,7 @@ export default defineEventHandler(async (event) => {
     `);
 
     if (!nounRow) {
-        throw createError({
-            status: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
 
     const noun = buildNoun(parseNounRow(nounRow), config, nounsData);

@@ -27,10 +27,7 @@ export default defineEventHandler(async (event) => {
         `);
 
     if (!user) {
-        throw createError({
-            statusCode: 404,
-            statusText: 'User not found',
-        });
+        throw notFound();
     }
 
     return await fetchProfilesRoute(

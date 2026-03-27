@@ -4,10 +4,7 @@ import { getLocale, loadConfig } from '#server/data.ts';
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
     if (!config.links.enabled || !config.links.blog) {
-        throw createError({
-            status: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
 
     const db = useDatabase(event);

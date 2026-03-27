@@ -22,10 +22,7 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
     const statsAll = await fetchStats(db);
     if (statsAll === null) {
-        throw createError({
-            status: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
 
     const stats: PublicStats = {

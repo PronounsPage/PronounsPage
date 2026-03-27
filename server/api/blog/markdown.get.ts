@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
 
     const ast = await loadParseEnrichMarkdown(`${rootDir}/${path.slice(3)}`);
     if (!ast) {
-        throw createError({ status: 404, statusText: 'Not Found' });
+        throw notFound();
     }
 
     return ast;

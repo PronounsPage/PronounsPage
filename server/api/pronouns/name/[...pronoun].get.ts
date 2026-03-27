@@ -12,10 +12,7 @@ export default defineEventHandler(async (event) => {
         .join('/');
     const usage = buildPronounUsage(pronounLibrary, path, config, translator);
     if (usage === null) {
-        throw createError({
-            status: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
     return usage.short.options.join(usage.short.glue);
 });

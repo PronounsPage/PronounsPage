@@ -18,10 +18,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const filepath = path.resolve(baseDir, filename ?? '');
 
     if (!filepath.startsWith(baseDir + path.sep) || !fs.existsSync(filepath)) {
-        throw createError({
-            statusCode: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
 
     await db.get(SQL`INSERT INTO downloads (id, locale, filename) VALUES (${ulid()}, ${locale}, ${filename});`);

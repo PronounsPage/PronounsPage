@@ -36,10 +36,7 @@ export const renderEvents = (
     }
 
     if (events.length === 0) {
-        throw createError({
-            status: 404,
-            statusText: 'Not found',
-        });
+        throw notFound();
     }
 
     const { error, value } = createEvents(events);

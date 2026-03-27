@@ -22,9 +22,6 @@ export default defineEventHandler(async (event) => {
         event.node.res.setHeader('Cache-Control', 'public, max-age=86400');
         return await fs.readFile(path);
     } catch (err) {
-        throw createError({
-            statusCode: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
 });
