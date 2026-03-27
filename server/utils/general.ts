@@ -24,3 +24,10 @@ export class Normalise {
         return s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), '');
     }
 }
+
+export const notFound = () => {
+    throw createError({
+        status: 404,
+        statusText: 'Not found',
+    });
+};

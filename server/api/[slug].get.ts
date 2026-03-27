@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3';
 import SQL from 'sql-template-strings';
+import { validate } from 'uuid';
 
 import { loadCalendar, loadTranslator } from '#server/data.ts';
 import { Calendar } from '#shared/calendar/helpers.ts';
@@ -12,17 +13,14 @@ import type { LocaleCode } from '~~/locale/locales.ts';
  */
 const threeSegmentRequest = (
     event: H3Event,
+    uuid: string,
     parts: string[],
     translator: Translator,
     calendar: Calendar,
 ) => {
-    const uuid = parts.slice(2).join('-');
     const year = calendar.getYear(parseInt(parts[1]));
     if (!year) {
-        throw createError({
-            status: 404,
-            statusText: 'Not found',
-        });
+        throw notFound();
     }
 
     return renderEvents(event, { [year.year]: [year.eventsByUuid[uuid]] }, translator);
@@ -52,10 +50,7 @@ const usernameRequest = async (
     `);
 
     if (!profiles.length) {
-        throw createError({
-            status: 404,
-            statusText: 'Not found',
-        });
+        throw notFound();
     }
 
     const events = Calendar.generatePersonalCalendarEvents([
@@ -88,10 +83,7 @@ const twoSegmentRequest = (
 ) => {
     const year = calendar.getYear(parseInt(parts[1]));
     if (!year) {
-        throw createError({
-            status: 404,
-            statusText: 'Not found',
-        });
+        throw notFound();
     }
 
     return renderEvents(event, { [year.year]: year.events }, translator);
@@ -121,10 +113,7 @@ export default defineEventHandler(async (event) => {
 
     const slug = getRouterParam(event, 'slug')!;
     if (!slug.startsWith('queer-calendar-')) {
-        throw createError({
-            status: 404,
-            statusText: 'Not found',
-        });
+        throw notFound();
     }
 
     // fix uri-encoded `@` symbol, remove prefix, and file extension
@@ -140,12 +129,6 @@ export default defineEventHandler(async (event) => {
     const onlyFirstDays = getQuery(event).only_first_days !== undefined;
 
     switch (parts.length) {
-        // :locale-:year-:uuid
-        case 3: {
-            calendarContent = threeSegmentRequest(event, parts, translator, calendar);
-            break;
-        }
-
         // Option 1: :locale-@:username (Username Version)
         // Option 2: :locale-:year (Year Version)
         case 2: {
@@ -171,6 +154,15 @@ export default defineEventHandler(async (event) => {
         }
 
         default: {
+            // Due to how UUIDs are formatted, they get split up meaning we have to catch it in here
+            // :locale-:year-:uuid
+            if (parts.length > 3) {
+                const uuid = parts.slice(2).join('-');
+                if (validate(uuid)) {
+                    calendarContent = threeSegmentRequest(event, uuid, parts, translator, calendar);
+                }
+            }
+
             throw createError({
                 status: 400,
                 statusText: 'Malformed request',
