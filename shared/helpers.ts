@@ -271,6 +271,8 @@ export const isGrantedForUser = (
     const Restricted = [
         PermissionAreas.Code,
         PermissionAreas.Org,
+        PermissionAreas.Impersonate,
+        PermissionAreas.Community,
     ];
 
     if (requestedArea === PermissionAreas.Superuser) {
