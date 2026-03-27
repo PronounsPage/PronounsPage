@@ -44,9 +44,6 @@ const expressManagedRoutes = [
     '/api/user/social/**',
     '/api/user/social-redirect/**',
     '/api/connect/**',
-    '/api/calendar/**',
-    // actually /api/queer-calendar-*, but the stricter route does not match
-    '/api/*',
 ];
 
 export default defineNuxtConfig({
