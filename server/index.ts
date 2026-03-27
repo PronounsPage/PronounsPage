@@ -9,7 +9,6 @@ import './dotenv.ts';
 
 import { MainDatabase, AuditDatabase } from './db.ts';
 import grantOverridesRoute from './express/grantOverrides.ts';
-import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
@@ -68,7 +67,6 @@ router
     })
     .use(grantOverridesRoute)
     .use(grant.express()(config))
-    .use(userRoute)
     .use((err: Error, req: Request, res: Response, _next: NextFunction) => {
         console.error(formatError(err, req));
         req.db.close();
