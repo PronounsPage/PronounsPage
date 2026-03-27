@@ -160,6 +160,7 @@ export default defineEventHandler(async (event) => {
                 const uuid = parts.slice(2).join('-');
                 if (validate(uuid)) {
                     calendarContent = threeSegmentRequest(event, uuid, parts, translator, calendar);
+                    break;
                 }
             }
 
