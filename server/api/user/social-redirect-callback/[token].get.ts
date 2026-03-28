@@ -10,5 +10,5 @@ export default defineEventHandler(async (event) => {
         token!,
         longtimeCookieSetting,
     );
-    sendRedirect(event, `/${config.user.route}`);
+    return await sendRedirect(event, `/${config.user.route}`);
 });
