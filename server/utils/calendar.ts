@@ -1,5 +1,4 @@
 import * as Sentry from '@sentry/node';
-import type { H3Event } from 'h3';
 import { createEvents } from 'ics';
 
 import type { Event, Day } from '#shared/calendar/helpers.ts';
@@ -11,7 +10,6 @@ import { loadCalendar, loadTranslator } from '~~/server/data.ts';
 // TODO caching? // import { caches } from "../../src/cache";
 
 export const renderEvents = (
-    event: H3Event,
     yearEvents: Record<number, Event[]>,
     translator: Translator,
     onlyFirstDays: boolean = false,

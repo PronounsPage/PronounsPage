@@ -1,8 +1,8 @@
-import type { H3Event } from 'h3';
 import SQL from 'sql-template-strings';
 import { validate } from 'uuid';
 
 import { loadCalendar, loadTranslator } from '#server/data.ts';
+import type { Database } from '#server/db.ts';
 import { Calendar } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
@@ -12,7 +12,6 @@ import type { LocaleCode } from '~~/locale/locales.ts';
  * Handles requests made to the `:locale-:year-:uuid` syntax
  */
 const threeSegmentRequest = (
-    event: H3Event,
     uuid: string,
     parts: string[],
     translator: Translator,
@@ -23,21 +22,20 @@ const threeSegmentRequest = (
         throw notFound();
     }
 
-    return renderEvents(event, { [year.year]: [year.eventsByUuid[uuid]] }, translator);
+    return renderEvents({ [year.year]: [year.eventsByUuid[uuid]] }, translator);
 };
 
 /**
  * Handles requests made to the `:locale-@:username` syntax
 */
 const usernameRequest = async (
-    event: H3Event,
+    db: Database,
     parts: string[],
     locale: LocaleCode,
     translator: Translator,
     calendar: Calendar,
     onlyFirstDays: boolean,
 ) => {
-    const db = useDatabase(event);
     const username = parts[1].substring(1); // remove @
     const profiles = await db.all<{
         events: string;
@@ -63,20 +61,13 @@ const usernameRequest = async (
         groupedEvents[year.year] = events;
     }
 
-    return renderEvents(
-        event,
-        groupedEvents,
-        translator,
-        onlyFirstDays,
-        ` (@${username})`,
-    );
+    return renderEvents(groupedEvents, translator, onlyFirstDays, ` (@${username})`);
 };
 
 /**
  * Handles requests made to the `:locale-:year` syntax
 */
 const twoSegmentRequest = (
-    event: H3Event,
     parts: string[],
     translator: Translator,
     calendar: Calendar,
@@ -86,14 +77,13 @@ const twoSegmentRequest = (
         throw notFound();
     }
 
-    return renderEvents(event, { [year.year]: year.events }, translator);
+    return renderEvents({ [year.year]: year.events }, translator);
 };
 
 /**
  * Handles requests made to the `:locale` syntax
 */
 const oneSegmentRequest = (
-    event: H3Event,
     translator: Translator,
     calendar: Calendar,
     onlyFirstDays: boolean,
@@ -103,7 +93,7 @@ const oneSegmentRequest = (
         events[year.year] = year.events;
     }
 
-    return renderEvents(event, events, translator, onlyFirstDays);
+    return renderEvents(events, translator, onlyFirstDays);
 };
 
 export default defineEventHandler(async (event) => {
@@ -135,7 +125,7 @@ export default defineEventHandler(async (event) => {
             calendarContent = /@/g.test(reducedSlug)
                 // Username version
                 ? await usernameRequest(
-                        event,
+                        useDatabase(event),
                         parts,
                         locale,
                         translator,
@@ -143,13 +133,13 @@ export default defineEventHandler(async (event) => {
                         onlyFirstDays,
                     )
                 // Year version
-                : twoSegmentRequest(event, parts, translator, calendar);
+                : twoSegmentRequest(parts, translator, calendar);
             break;
         }
 
         // :locale
         case 1: {
-            calendarContent = oneSegmentRequest(event, translator, calendar, onlyFirstDays);
+            calendarContent = oneSegmentRequest(translator, calendar, onlyFirstDays);
             break;
         }
 
@@ -159,7 +149,7 @@ export default defineEventHandler(async (event) => {
             if (parts.length > 3) {
                 const uuid = parts.slice(2).join('-');
                 if (validate(uuid)) {
-                    calendarContent = threeSegmentRequest(event, uuid, parts, translator, calendar);
+                    calendarContent = threeSegmentRequest(uuid, parts, translator, calendar);
                     break;
                 }
             }
