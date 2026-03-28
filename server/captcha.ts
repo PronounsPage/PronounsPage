@@ -1,11 +1,4 @@
-import { env } from './env.ts';
-
 export const validateCaptcha = async (token: string): Promise<boolean> => {
-    // In development, we want to allow bypassing captcha for testing purposes
-    if (env === 'development') {
-        return true;
-    }
-
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
         headers: {
