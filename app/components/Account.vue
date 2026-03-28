@@ -8,7 +8,6 @@ import useDialogue from '../composables/useDialogue.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
-import type { Profile } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
 import { usernameRegex } from '#shared/username.ts';
 import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
@@ -31,7 +30,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator');
 const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-const { data: profilesData } = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
+const profilesAsyncData = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
     lazy: true,
 });
 const { data: socialConnections } = useFetch('/api/user/social-connections', {
@@ -66,11 +65,7 @@ const logoutInProgress = ref(false);
 
 const showTermsUpdate = ref(newDate() < new Date(2023, 3, 6) && !termsUpdateDismissed3Cookie.value);
 
-const profiles = computed(() => profilesData.value?.profiles);
-const setProfiles = (profiles: Record<string, Partial<Profile>>) => {
-    // @ts-expect-error There seems to be a type checking issue here
-    profilesData.value!.profiles = profiles;
-};
+const profiles = computed(() => profilesAsyncData.data.value?.profiles);
 
 const impersonationActive = computed(() => {
     return !!impersonatorCookie.value;
@@ -514,7 +509,7 @@ const addBrackets = (str: string): string => {
                             :key="locale.code"
                             :class="['list-group-item', locale.code === config.locale ? 'profile-current' : '']"
                         >
-                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @update="setProfiles" />
+                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @updated="profilesAsyncData.refresh()" />
                         </li>
                     </ul>
                 </Loading>

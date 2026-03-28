@@ -1,7 +1,5 @@
 import SQL from 'sql-template-strings';
 
-import type { LocaleCode } from '~~/locale/locales.ts';
-
 export default defineEventHandler(async (event) => {
     const { user } = await useAuthentication(event);
     const db = useDatabase(event);
@@ -20,6 +18,4 @@ export default defineEventHandler(async (event) => {
     );
 
     await auditLog(event, 'profile/deleted', { locale });
-
-    return await fetchProfiles(db, locale as LocaleCode, user.username, true);
 });
