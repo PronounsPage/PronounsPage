@@ -10,6 +10,7 @@ import { getLocale } from '#server/data.ts';
 import type { Database } from '#server/db.ts';
 import mailer from '#server/mailer.ts';
 import { config as socialLoginConfig } from '#server/social.ts';
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { now, newDate } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { User } from '#shared/user.ts';
@@ -222,12 +223,7 @@ export const loadCurrentUser = async (event: H3Event) => {
     const token = await issueAuthentication(db, locale, dbUser, false);
 
     if (no_cookie === undefined) {
-        setCookie(event, 'token', token, {
-            httpOnly: true,
-            secure: true,
-            sameSite: 'lax',
-            maxAge: 60 * 60 * 24 * 365, // 1 year
-        });
+        setCookie(event, 'token', token, longtimeCookieSetting);
     }
 
     return { ...user, token };
