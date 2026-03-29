@@ -75,18 +75,12 @@ export default defineEventHandler(async (event) => {
     const text = Base64.decode(getRouterParam(event, 'pronunciation')!);
 
     if (!text || text.length > 256) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     const voiceKey = getRouterParam(event, 'voice');
     if (voiceKey === undefined || !(voiceKey in voices)) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     const voice = voices[voiceKey as VoiceKey];

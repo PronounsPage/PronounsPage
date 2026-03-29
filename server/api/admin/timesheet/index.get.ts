@@ -4,12 +4,7 @@ import type { TimesheetData } from '#shared/timesheets.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user } = await useAuthentication(event);
-    if (!isGranted([PermissionAreas.Panel, PermissionAreas.External])) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Panel, PermissionAreas.External]);
 
     const db = useDatabase(event);
 

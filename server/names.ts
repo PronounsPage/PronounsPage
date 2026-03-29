@@ -1,8 +1,9 @@
 import SQL from 'sql-template-strings';
 
+import type { Database } from './db.ts';
+
 import { PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
-import type { Database } from '~~/server/db.ts';
 
 interface NameRow {
     id: string;

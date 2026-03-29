@@ -2,14 +2,14 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
+import { loadTranslator } from './data.ts';
 import { MainDatabase } from './db.ts';
-import type { UserRow } from './express/user.ts';
 import mailer from './mailer.ts';
+import type { UserRow } from './utils/user.ts';
 
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-import { loadTranslator } from '~~/server/data.ts';
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {

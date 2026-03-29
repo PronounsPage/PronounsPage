@@ -1,11 +1,9 @@
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
-import { deduplicateEmailPreset } from '#server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
-    const { isGranted, user } = await useAuthentication(event);
+    const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, PermissionAreas.Translations);
 
     const locale = getLocale(event);
@@ -17,5 +15,5 @@ export default defineEventHandler(async (event) => {
         await deduplicateEmailPreset(db, email, 'translationToMerge', await loadTranslator(locale), { locale });
     }
 
-    await auditLog(event.context.auditDb, { user }, 'translations/accepted', { locale, id: body.id });
+    await auditLog(event, 'translations/accepted', { locale, id: body.id });
 });

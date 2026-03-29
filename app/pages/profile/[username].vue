@@ -179,7 +179,7 @@ const selectMainPronouns = (profile: Partial<Profile>) => {
 };
 const impersonate = async () => {
     // For some reason, nitro is having issues pulling the return type here
-    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`) as { token: string };
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
     await router.push(`/${config.user.route}`);
@@ -205,7 +205,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     if (!config.blog) {
         return [];
     }
-    return (await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
+    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
 }, {
     lazy: true,
 });
@@ -285,7 +285,7 @@ const embedCode = computed(() => {
                                 <T>links.blogLatest</T>
                             </h2>
                         </template>
-                        <BlogEntriesList :posts="latestPosts!" :col="6" />
+                        <BlogEntriesList :posts="latestPosts! as MarkdownPostData[]" :col="6" />
                     </Loading>
                 </div>
             </section>

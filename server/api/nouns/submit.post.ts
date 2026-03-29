@@ -1,8 +1,6 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
-import type { Payload } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import { approveNounEntry } from '#server/nouns.ts';
 import type { NounClassInstance, NounFormValue, NounWordRaw, NounWordsRaw } from '#shared/nouns.ts';
@@ -53,7 +51,7 @@ export default defineEventHandler(async (event) => {
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -74,11 +72,11 @@ export default defineEventHandler(async (event) => {
             0, ${body.base}, ${locale}, ${user.id}
         )
     `);
-    await auditLog(event.context.auditDb, { user }, 'nouns/submitted', body as unknown as Payload);
+    await auditLog(event, 'nouns/submitted', body as unknown as Payload);
 
     if (isGranted(PermissionAreas.Nouns)) {
         await approveNounEntry(db, id, locale);
-        await auditLog(event.context.auditDb, { user }, 'nouns/approved', { id });
+        await auditLog(event, 'nouns/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

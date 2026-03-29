@@ -10,12 +10,7 @@ interface TimesheetRow {
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted([PermissionAreas.Panel, PermissionAreas.External])) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Panel, PermissionAreas.External]);
 
     const db = useDatabase(event);
 

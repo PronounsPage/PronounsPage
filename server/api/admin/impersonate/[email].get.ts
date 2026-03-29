@@ -1,12 +1,9 @@
 import SQL from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale } from '#server/data.ts';
-import { issueAuthentication } from '#server/express/user.ts';
-import type { UserRow } from '#server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
-    const { isGranted, user, rawUser } = await useAuthentication(event);
+    const { isGranted } = await useAuthentication(event);
     let email = decodeURIComponent(getRouterParam(event, 'email')!);
 
     const canImpersonateEveryone = isGranted([PermissionAreas.Superuser, PermissionAreas.Impersonate]);
@@ -21,17 +18,15 @@ export default defineEventHandler(async (event) => {
     }
 
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
 
     if (!email.includes('@')) {
         email = (await db.get<Pick<UserRow, 'email'>>(SQL`
-            SELECT email FROM users WHERE usernameNorm = ${normaliseUsername(email)}
+            SELECT email FROM users WHERE usernameNorm = ${Normalise.username(email)}
         `))!.email;
     }
 
     await auditLog(
-        auditDb,
-        { user, rawUser },
+        event,
         'auth/impersonated',
         {
             email,

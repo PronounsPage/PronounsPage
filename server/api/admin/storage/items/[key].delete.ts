@@ -4,10 +4,7 @@ export default defineEventHandler(async (event) => {
 
     const key = getRouterParam(event, 'key');
     if (key === undefined) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
     await useStorage().removeItem(key);
 });

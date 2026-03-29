@@ -259,8 +259,6 @@ export enum PermissionAreas {
     Null = '',
 }
 
-const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
-
 export const isPermissionArea = (value: string): value is PermissionAreas => {
     return Object.values(PermissionAreas).includes(value as PermissionAreas);
 };
@@ -270,6 +268,13 @@ export const isGrantedForUser = (
     requestedLocale: LocaleCode | '*' | null,
     requestedArea: PermissionAreas = PermissionAreas.Null,
 ): boolean => {
+    const Restricted = [
+        PermissionAreas.Code,
+        PermissionAreas.Org,
+        PermissionAreas.Impersonate,
+        PermissionAreas.Community,
+    ];
+
     if (requestedArea === PermissionAreas.Superuser) {
         // only super-admin
         return user.roles.split('|').includes('*');
@@ -280,7 +285,7 @@ export const isGrantedForUser = (
     }
 
     for (const permission of user.roles.split('|')) {
-        if (permission === PermissionAreas.Superuser && !RESTRICTED_AREAS.includes(requestedArea)) {
+        if (permission === PermissionAreas.Superuser && !Restricted.includes(requestedArea)) {
             return true;
         }
 
@@ -298,7 +303,7 @@ export const isGrantedForUser = (
             continue;
         }
 
-        if (givenArea === PermissionAreas.Superuser && !RESTRICTED_AREAS.includes(requestedArea)) {
+        if (givenArea === PermissionAreas.Superuser && !Restricted.includes(requestedArea)) {
             return true;
         }
 

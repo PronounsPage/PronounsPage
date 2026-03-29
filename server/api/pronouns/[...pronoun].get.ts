@@ -14,10 +14,7 @@ export default defineEventHandler(async (event) => {
 
     const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronoun') ?? null, config, translator);
     if (!pronoun) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
     return makePublicPronoun(pronoun, await getPronounExamples(event));
 });

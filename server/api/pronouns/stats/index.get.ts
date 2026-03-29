@@ -1,7 +1,6 @@
 import SQL from 'sql-template-strings';
 
 import { getLocale, loadPronouns, loadTranslator } from '#server/data.ts';
-import type { ProfileRow } from '#server/express/profile.ts';
 import { checkPermission } from '#server/utils/auth.ts';
 import { getPronounsByNormalisedAlias, normalisePronounPath } from '#shared/buildPronoun.ts';
 import { PermissionAreas } from '#shared/helpers.ts';

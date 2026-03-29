@@ -1,13 +1,16 @@
+import fs from 'node:fs';
+
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
-import type { UserRow } from '#server/express/user.ts';
+import type { LocaleStatsData, OverallStatsData } from '#server/buildStats.ts';
+import type { Database } from '#server/db.ts';
+import { rootDir } from '#server/paths';
 import type { BanProposal, ModMessage } from '#shared/admin.ts';
 import { isGrantedForUser, PermissionAreas } from '#shared/helpers.ts';
+import type { SaveProfilePayload } from '#shared/profile.ts';
 import type { User } from '#shared/user.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-import type { LocaleStatsData, OverallStatsData } from '~~/server/buildStats.ts';
-import type { Database } from '~~/server/db.ts';
 
 export interface StatRow {
     id: string;
@@ -76,5 +79,33 @@ export const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) 
         WHERE m.userId = ${user.id}
     `);
 };
+
+export const mildSus = ['fag', 'faggot', 'tranny', 'phobic', 'kys'];
+
+export const susRegexes = fs
+    .readFileSync(`${rootDir}/moderation/sus.txt`)
+    .toString('utf-8')
+    .split('\n')
+    .filter((x) => !!x);
+
+export function* isSuspicious(profile: SaveProfilePayload) {
+    for (let s of [
+        profile.description,
+        JSON.stringify(profile.customFlags),
+        JSON.stringify(profile.pronouns),
+        JSON.stringify(profile.names),
+        JSON.stringify(profile.words),
+        JSON.stringify(profile.opinions),
+        JSON.stringify(profile.circle),
+    ]) {
+        s = s.toLowerCase().replace(/\s+/g, ' ');
+        for (const sus of susRegexes) {
+            const m = s.match(new RegExp(sus, 'ig'));
+            if (m) {
+                yield `${m[0]} (${sus})`;
+            }
+        }
+    }
+}
 
 export { PermissionAreas };

@@ -1,3 +1,48 @@
+<script setup lang="ts">
+import type { GeneratedSecret } from 'speakeasy';
+
+const { $translator: translator } = useNuxtApp();
+
+const secret = ref<GeneratedSecret | null>(null);
+const code = ref('');
+const recoveryCodes = ref<string[] | null>(null);
+const requesting = ref(false);
+
+const dialogue = useDialogue();
+const getLink = async () => {
+    requesting.value = true;
+    secret.value = await $fetch('/api/mfa/get-url');
+    requesting.value = false;
+};
+
+const init = async () => {
+    if (secret.value === null) {
+        return;
+    }
+    requesting.value = true;
+    try {
+        recoveryCodes.value = await $fetch('/api/mfa/init', {
+            method: 'POST',
+            body: {
+                secret: secret.value.base32,
+                token: code.value,
+            },
+        });
+    } catch {
+        await dialogue.alert(translator.translate('user.code.invalid'), 'danger');
+    } finally {
+        requesting.value = false;
+        code.value = '';
+    }
+};
+
+const disable = async () => {
+    await dialogue.confirm(translator.translate('user.mfa.disableConfirm'), 'danger');
+    await dialogue.postWithAlertOnError('/api/mfa/disable');
+    window.location.reload();
+};
+</script>
+
 <template>
     <div class="d-md-flex justify-content-between align-items-center">
         <h4 class="my-md-0">
@@ -6,7 +51,7 @@
         </h4>
         <Spinner v-if="requesting" size="2rem" />
         <template v-else>
-            <div v-if="$user().mfa">
+            <div v-if="$user()!.mfa">
                 <span class="badge bg-success fs-6">
                     <Icon v="shield-check" />
                     <T>user.mfa.enabled</T>
@@ -28,13 +73,16 @@
                     <T>user.mfa.init</T>
                 </div>
                 <p>
-                    <QrCode :url="secret.otpauth_url" style="max-width: 200px; margin: 0 auto;" />
+                    <QrCode
+                        v-if="secret.otpauth_url !== undefined"
+                        :url="secret.otpauth_url"
+                        style="max-width: 200px; margin: 0 auto;"
+                    />
                     <br>
                     <small>{{ secret.base32 }}</small>
                 </p>
                 <form class="input-group mb-3" @submit.prevent="init">
                     <input
-                        ref="code"
                         v-model="code"
                         type="text"
                         class="form-control text-center"
@@ -64,7 +112,7 @@
                     </li>
                 </ul>
                 <p>
-                    <button type="button" class="btn btn-primary" @click="$user().mfa = true">
+                    <button type="button" class="btn btn-primary" @click="$user()!.mfa = true">
                         <Icon v="shield-check" />
                         <T>user.mfa.recovery.saved</T>
                     </button>
@@ -73,53 +121,3 @@
         </template>
     </div>
 </template>
-
-<script>
-import useDialogue from '../composables/useDialogue.ts';
-
-export default {
-    setup() {
-        return {
-            dialogue: useDialogue(),
-        };
-    },
-    data() {
-        return {
-            secret: null,
-            code: '',
-            validation: null,
-            recoveryCodes: null,
-            requesting: false,
-        };
-    },
-    methods: {
-        async getLink() {
-            this.requesting = true;
-            this.secret = await $fetch('/api/mfa/get-url');
-            this.requesting = false;
-        },
-        async init() {
-            this.requesting = true;
-            try {
-                this.recoveryCodes = await $fetch('/api/mfa/init', {
-                    method: 'POST',
-                    body: {
-                        secret: this.secret.base32,
-                        token: this.code,
-                    },
-                });
-            } catch {
-                await this.dialogue.alert(this.$t('user.code.invalid'), 'danger');
-            } finally {
-                this.requesting = false;
-                this.code = '';
-            }
-        },
-        async disable() {
-            await this.dialogue.confirm(this.$t('user.mfa.disableConfirm'), 'danger');
-            await this.dialogue.postWithAlertOnError('/api/mfa/disable');
-            window.location.reload();
-        },
-    },
-};
-</script>

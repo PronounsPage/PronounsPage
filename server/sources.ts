@@ -1,9 +1,10 @@
 import SQL from 'sql-template-strings';
 
+import type { Database } from './db.ts';
+
 import type { SourceType } from '#shared/classes.ts';
 import { clearKey, PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-import type { Database } from '~~/server/db.ts';
 
 export interface SourceRow {
     id: string;

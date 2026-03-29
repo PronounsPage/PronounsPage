@@ -1,15 +1,14 @@
 import { promises as fs } from 'node:fs';
 
-import { rootDir } from '../../paths.ts';
-
 import { getLocale } from '#server/data.ts';
+import { rootDir } from '#server/paths.ts';
 
 export default defineEventHandler(async (event) => {
     const filename = getRouterParam(event, 'filename');
     if (!filename || filename.includes('..')) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
+            statusText: 'Bad Request',
         });
     }
 
@@ -23,9 +22,6 @@ export default defineEventHandler(async (event) => {
         event.node.res.setHeader('Cache-Control', 'public, max-age=86400');
         return await fs.readFile(path);
     } catch (err) {
-        throw createError({
-            statusCode: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 });

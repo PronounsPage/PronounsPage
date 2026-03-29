@@ -40,6 +40,12 @@ const esBuildOptions = {
     },
 };
 
+const expressManagedRoutes = [
+    '/api/user/social/**',
+    '/api/user/social-redirect/**',
+    '/api/connect/**',
+];
+
 export default defineNuxtConfig({
     modules: [
         '@pinia/nuxt',
@@ -131,12 +137,10 @@ export default defineNuxtConfig({
             },
         },
     },
-    serverHandlers: [
-        {
-            route: '/api/**',
-            handler: '~~/server/index.ts',
-        },
-    ],
+    serverHandlers: expressManagedRoutes.map((route) => ({
+        route,
+        handler: './server/index.ts',
+    })),
     vite: {
         plugins: [
             sumlPlugin(),

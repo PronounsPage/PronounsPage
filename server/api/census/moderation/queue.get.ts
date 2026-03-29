@@ -7,12 +7,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const { isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
 
-    if (!isGranted(PermissionAreas.Census)) {
-        throw createError({
-            statusCode: 401,
-            data: 'Unauthorized',
-        });
-    }
+    checkPermission(isGranted, PermissionAreas.Census);
 
     const config = await loadConfig(getLocale(event));
 
