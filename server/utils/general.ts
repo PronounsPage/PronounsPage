@@ -21,7 +21,7 @@ export class Normalise {
     }
 
     static profileWithLinks(s: string) {
-        return s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), '');
+        return this.profile(s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), ''));
     }
 }
 
