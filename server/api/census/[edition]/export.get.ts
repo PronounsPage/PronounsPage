@@ -38,10 +38,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const config = await loadConfig(getLocale(event));
 
     if (!config.census?.enabled || !(edition in config.census.editions)) {
-        throw createError({
-            statusCode: 404,
-            statusText: 'Unknown edition',
-        });
+        throw notFound();
     }
 
     const report: Answer[] = [];

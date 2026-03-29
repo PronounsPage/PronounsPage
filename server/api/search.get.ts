@@ -903,7 +903,7 @@ export default defineEventHandler(async (event) => {
     if (queryValidation !== undefined) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
+            statusText: 'Bad Request',
         });
     }
 

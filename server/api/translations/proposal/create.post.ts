@@ -1,16 +1,14 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
-import { deduplicateEmailPreset } from '#server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { user, isGranted } = await useAuthentication(event);
     if (!user) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -25,7 +23,7 @@ export default defineEventHandler(async (event) => {
                                      ${TranslationStatus.Awaiting}, ${user.id})`);
     }
 
-    await auditLog(event.context.auditDb, { user }, 'translations/proposed', {
+    await auditLog(event, 'translations/proposed', {
         locale,
         autoApproved: isGranted(PermissionAreas.Translations),
         changes: body.changes,

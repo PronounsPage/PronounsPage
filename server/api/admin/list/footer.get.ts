@@ -20,7 +20,7 @@ const getAdminsFooter = defineCachedFunction(async (db: Database, config: Config
     return [...fromDb, ...fromConfig];
 }, {
     name: 'admin-footer',
-    getKey: (db, config) => config.locale,
+    getKey: (_db, config) => config.locale,
     maxAge: 24 * 60 * 60,
 });
 

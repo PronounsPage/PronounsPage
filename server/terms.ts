@@ -1,9 +1,10 @@
 import SQL from 'sql-template-strings';
 
+import type { Database } from './db.ts';
+
 import { clearKey, PermissionAreas, sortClearedEntryKeys } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-import type { Database } from '~~/server/db.ts';
 
 export interface TermRow {
     id: string;

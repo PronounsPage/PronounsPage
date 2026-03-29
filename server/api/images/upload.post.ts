@@ -4,7 +4,6 @@ import type { H3Event } from 'h3';
 import sharp from 'sharp';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { s3, s3BucketParams } from '#server/cloudServices.ts';
 
 export const sizes = {
@@ -52,8 +51,6 @@ export const scaleDownTo = (image: Canvas, size: number): Canvas => {
 export default defineEventHandler(async (event: H3Event) => {
     const files = await readMultipartFormData(event);
     const query = getQuery(event);
-    const auditDb = useAuditDatabase(event);
-    const { user, rawUser } = await useAuthentication(event);
 
     if (!files) {
         throw createError({
@@ -74,7 +71,7 @@ export default defineEventHandler(async (event: H3Event) => {
         } catch {
             throw createError({
                 statusCode: 400,
-                message: 'error.invalidImage',
+                statusText: 'error.invalidImage',
             });
         }
 
@@ -105,8 +102,7 @@ export default defineEventHandler(async (event: H3Event) => {
     }
 
     await auditLog(
-        auditDb,
-        { user, rawUser },
+        event,
         'images/uploaded',
         { ids },
     );

@@ -7,10 +7,7 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
     const stats = await fetchStats(db);
     if (stats === null) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     for (const locale of Object.keys(stats.locales)) {

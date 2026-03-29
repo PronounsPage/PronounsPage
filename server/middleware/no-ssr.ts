@@ -1,14 +1,14 @@
 import { getHeader } from 'h3';
 
-const USER_AGENT_BOTS = /bot|crawler|baiduspider|80legs|ia_archiver|voyager|curl|wget|yahoo! slurp|mediapartners-google|facebookexternalhit|twitterbot|whatsapp|php|python|mastodon/;
-const USER_AGENT_BROWSERS = /mozilla|msie|gecko|firefox|edge|opera|safari|netscape|konqueror|android/;
+const USER_AGENT_BOTS = /bot|crawler|baiduspider|80legs|ia_archiver|voyager|curl|wget|yahoo! slurp|mediapartners-google|facebookexternalhit|twitterbot|whatsapp|php|python|mastodon/gmi;
+const USER_AGENT_BROWSERS = /mozilla|msie|gecko|firefox|edge|opera|safari|netscape|konqueror|android/gmi;
 
 const isBrowser = (userAgent: string | undefined): boolean => {
     if (!userAgent) {
         return false;
     }
-    const isProbablyBot = !!userAgent.toLowerCase().match(USER_AGENT_BOTS);
-    const isProbablyBrowser = !!userAgent.toLowerCase().match(USER_AGENT_BROWSERS);
+    const isProbablyBot = !!userAgent.match(USER_AGENT_BOTS);
+    const isProbablyBrowser = !!userAgent.match(USER_AGENT_BROWSERS);
 
     return isProbablyBrowser && !isProbablyBot;
 };

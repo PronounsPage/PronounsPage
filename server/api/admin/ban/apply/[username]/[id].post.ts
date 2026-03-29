@@ -1,9 +1,7 @@
 import { SQL } from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
 import { archiveBan, liftBan } from '#server/ban.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
-import { profilesSnapshot } from '#server/express/profile.ts';
 import mailer from '#server/mailer.ts';
 
 interface BanProposalRow {
@@ -15,16 +13,10 @@ interface BanProposalRow {
 }
 
 export default defineEventHandler(async (event) => {
-    const { isGranted, user: authenticatedUser, rawUser } = await useAuthentication(event);
-    if (!isGranted([PermissionAreas.Users, PermissionAreas.Community])) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    const { isGranted, user: authenticatedUser } = await useAuthentication(event);
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const username = getRouterParam(event, 'username')!;
     const id = getRouterParam(event, 'id')!;
     const user = await fetchUserByUsername(db, username);
@@ -61,17 +53,16 @@ export default defineEventHandler(async (event) => {
                 SET bannedReason = ${proposal.bannedReason},
                     bannedTerms = ${proposal.bannedTerms},
                     bannedBy = ${authenticatedUser!.id},
-                    banSnapshot = ${await profilesSnapshot(db, locale, normaliseUsername(username))}
+                    banSnapshot = ${await profilesSnapshot(db, locale, Normalise.username(username))}
                 WHERE id = ${user.id}
             `);
         await archiveBan(db, user);
         await mailer(user.email, 'ban', await loadTranslator(locale), {
             reason: proposal.bannedReason,
-            username: normaliseUsername(username),
+            username: Normalise.username(username),
         });
         await auditLog(
-            auditDb,
-            { user: authenticatedUser, rawUser },
+            event,
             'mod/banned',
             {
                 userId: user.id,
@@ -87,8 +78,7 @@ export default defineEventHandler(async (event) => {
                 WHERE id = ${user.id}
             `);
         await auditLog(
-            auditDb,
-            { user: authenticatedUser, rawUser },
+            event,
             'mod/unbanned',
             {
                 userId: user.id,

@@ -9,17 +9,12 @@ const gunzip = promisify(zlib.gunzip);
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Superuser)) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Superuser]);
 
     const username = getRouterParam(event, 'username');
     const id = getRouterParam(event, 'id');
 
-    const auditDb = useAuditDatabase(event);
+    const auditDb = event.context.auditDb;
 
     const entries = await auditDb.all<AuditLogEntry>(SQL`
             SELECT * FROM audit_log

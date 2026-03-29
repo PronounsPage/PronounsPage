@@ -1,19 +1,11 @@
 import { SQL } from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
-
 export default defineEventHandler(async (event) => {
-    const { isGranted, user: authenticatedUser, rawUser } = await useAuthentication(event);
-    if (!isGranted([PermissionAreas.Users, PermissionAreas.Community])) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    const { isGranted, user: authenticatedUser } = await useAuthentication(event);
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const username = getRouterParam(event, 'username')!;
     const user = await fetchUserByUsername(db, username);
 
@@ -43,8 +35,7 @@ export default defineEventHandler(async (event) => {
                     ${authenticatedUser!.id}, ${body.terms.join(',')}, ${body.reason}
                 )`);
         await auditLog(
-            auditDb,
-            { user: authenticatedUser, rawUser },
+            event,
             'mod/proposed_ban',
             {
                 userId: user.id,
@@ -58,8 +49,7 @@ export default defineEventHandler(async (event) => {
                 WHERE userId = ${user.id} AND bannedBy = ${authenticatedUser!.id}
             `);
         await auditLog(
-            auditDb,
-            { user: authenticatedUser, rawUser },
+            event,
             'mod/cancelled_ban_proposal',
             {
                 userId: user.id,
