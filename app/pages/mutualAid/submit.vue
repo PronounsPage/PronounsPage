@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useFetch, useNuxtApp, useRoute } from 'nuxt/app';
 
+import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
 import type { UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { useMainStore } from '~/store/index.ts';
-import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.mutualAid, 'submit-:category'),
@@ -29,10 +29,10 @@ const { user, token } = storeToRefs(useMainStore());
 
 const { data: profileData } = user.value
     ? await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(user.value.username)}`, {
-        params: { version: 2, props: '' },
-        headers: { authorization: `Bearer ${token.value}` },
-    })
-    : { data: ref(null) };
+            params: { version: 2, props: '' },
+            headers: { authorization: `Bearer ${token.value}` },
+        })
+    : { data: ref<UserWithProfiles | null>(null) };
 
 const hasProfile = computed(() => !!profileData.value?.profiles[config.locale]);
 
@@ -63,7 +63,7 @@ const submit = async () => {
 
 <template>
     <Page v-if="config.mutualAid?.enabled">
-        <CommunityNav/>
+        <CommunityNav />
 
         <h2>
             <Icon v="hand-holding-heart" />
@@ -102,7 +102,7 @@ const submit = async () => {
 
             <div class="form-group">
                 <label><strong><T>mutualAid.submit.content</T><T>quotation.colon</T></strong></label>
-                <textarea v-model="form.content" class="form-control" rows="5" required maxlength="4096" />
+                <textarea v-model="form.content" class="form-control" rows="5" required maxlength="4096"></textarea>
             </div>
 
             <div class="form-group">
@@ -116,7 +116,7 @@ const submit = async () => {
             </div>
 
             <button type="submit" class="btn btn-primary w-100 mt-2" :disabled="submitting">
-                <Icon v="circle-notch fa-spin" v-if="submitting" />
+                <Icon v-if="submitting" v="circle-notch fa-spin" />
                 <template v-else>
                     <Icon v="plus-circle" />
                     <T>mutualAid.submit.action</T>

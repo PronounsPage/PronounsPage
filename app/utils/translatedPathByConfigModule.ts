@@ -2,7 +2,7 @@ import type { Toggable } from '~~/locale/config.ts';
 
 export default (
     configModule: Toggable<{ route: string }> | undefined,
-    subpage: string | null = null
+    subpage: string | null = null,
 ): string[] => {
     if (!configModule?.enabled) {
         return [];

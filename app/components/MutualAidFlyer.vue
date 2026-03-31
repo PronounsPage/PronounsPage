@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { clearUrl } from '#shared/helpers.ts';
-import type { MutualAidFlyer } from '#shared/mutualAid.ts';
-
 import { MUTUAL_AID_CATEGORIES, MUTUAL_AID_REACTIONS } from '#shared/mutualAid.ts';
+import type { MutualAidFlyer } from '#shared/mutualAid.ts';
 
 const props = defineProps<{
     flyer: MutualAidFlyer;
@@ -11,8 +10,8 @@ const props = defineProps<{
 const reactions = computed(() => {
     return Object.fromEntries(
         MUTUAL_AID_CATEGORIES[props.flyer.category].reactions
-            .map(r => [r, props.flyer.reactions[r] || 0])
-    )
+            .map((r) => [r, props.flyer.reactions[r] || 0]),
+    );
 });
 </script>
 
@@ -50,8 +49,9 @@ const reactions = computed(() => {
                             <T :params="{ count: `${count}` }">mutualAid.reactions.{{ reaction }}.display</T>
                             <!-- TODO allow numbers as params -->
                         </span>
-                        <button type="button"
-                                :class="['btn', 'btn-sm', MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary']"
+                        <button
+                            type="button"
+                            :class="['btn', 'btn-sm', MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary']"
                         >
                             <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
                             <T>mutualAid.reactions.{{ reaction }}.action</T>

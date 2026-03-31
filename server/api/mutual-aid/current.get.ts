@@ -2,7 +2,7 @@ import SQL from 'sql-template-strings';
 
 import avatar from '#server/avatar.ts';
 import { getLocale } from '#server/data.ts';
-import type { AidFlyerRow, AidFlyerReactionCountRow,  } from '#server/utils/mutualAid.ts';
+import type { AidFlyerRow, AidFlyerReactionCountRow } from '#server/utils/mutualAid.ts';
 import { now } from '#shared/helpers.ts';
 import type { MutualAidFlyer, MutualAidCategory, MutualAidReactionCategory } from '#shared/mutualAid.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';

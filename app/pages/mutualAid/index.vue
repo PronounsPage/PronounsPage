@@ -22,7 +22,7 @@ const { data: flyers } = await useFetch('/api/mutual-aid/current', {
     lazy: true,
     transform: (data: MutualAidFlyer[]) => data.map((f) => ({
         ...f,
-        link: new URL(f.link as unknown as string),  // TODO
+        link: new URL(f.link as unknown as string), // TODO
         expiresAt: new Date(f.expiresAt as unknown as string),
     })),
 });
@@ -39,7 +39,7 @@ const flyersByCategory = computed(() => {
 <template>
     <Page v-if="config.mutualAid?.enabled" wide>
         <div class="container">
-            <CommunityNav/>
+            <CommunityNav />
         </div>
 
         <h2>
