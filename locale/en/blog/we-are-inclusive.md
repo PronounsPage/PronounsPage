@@ -1,6 +1,13 @@
 # Yup, we are inclusive
 
-<small>2021-08-31 | Collective</small>
+::imprint
+---
+published: '2021-08-31'
+authors:
+- "Collective „Neutral Language Council”": "/team"
+---
+::
+
 
 We are a queer collective. All of us know perfectly well what it's like to have our identities
 questioned, ridiculed and invalidated. And we definitely don't want to make our queer siblings suffer the same.

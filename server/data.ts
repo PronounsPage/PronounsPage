@@ -1,19 +1,37 @@
+import fs from 'node:fs/promises';
+import path from 'path';
+
+import * as Sentry from '@sentry/nuxt';
 import type { H3Event } from 'h3';
+
+import { loadSuml, loadTsv } from './loader.ts';
+import { getLocaleForUrl, getUrlForLocale } from './src/domain.ts';
 
 import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
+import { parseEnrichMarkdown } from '#shared/mdc.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import { Translator } from '#shared/translations/translator.ts';
+import type { MarkdownPost } from '#shared/types/blog.ts';
 import { calendarEventsByLocale } from '~~/locale/calendar.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import { loadSuml, loadTsv } from '~~/server/loader.ts';
-import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
+
+export const loadParseEnrichMarkdown = async (filepath: string): Promise<MarkdownPost | null> => {
+    try {
+        const rawMarkdown = await fs.readFile(filepath, 'utf-8');
+        return parseEnrichMarkdown(rawMarkdown, path.basename(filepath, path.extname(filepath)));
+    } catch (error) {
+        Sentry.captureException(error);
+        console.error(error);
+        return null;
+    }
+};
 
 const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<V>): Promise<V> => {
     const value = map.get(key);

@@ -1,23 +1,21 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveSourceEntry } from '#server/sources.ts';
 import { clearKey, PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveSourceEntry } from '~~/server/sources.ts';
-import { isAllowedToPost } from '~~/server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'sources');
 
     const { user, isGranted } = await useAuthentication(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -36,11 +34,11 @@ export default defineEventHandler(async (event) => {
             ${user.id}, ${body.base}
         )
     `);
-    await auditLog({ user }, 'sources/submitted', body);
+    await auditLog(event, 'sources/submitted', body);
 
     if (isGranted(PermissionAreas.Sources)) {
         await approveSourceEntry(db, id, locale);
-        await auditLog({ user }, 'sources/approved', { id });
+        await auditLog(event, 'sources/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

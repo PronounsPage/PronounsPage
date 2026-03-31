@@ -1,6 +1,11 @@
 <template>
-    <!-- eslint-disable-next-line vue/no-v-html -->
-    <span v-if="v && svgs[v as string] !== undefined" v-html="svgs[v as string]"></span>
+    <!-- eslint-disable vue/no-v-html -->
+    <span
+        v-if="v && svgs[v as string] !== undefined"
+        v-html="svgs[v as string].replace('<svg ', `<svg style='height: ${size}em; width: ${size * 1.25}em;' `)"
+    >
+    </span>
+    <!-- eslint-enable vue/no-v-html -->
     <img
         v-else-if="iconSource"
         :src="iconSource"
@@ -9,16 +14,17 @@
         :class="['icon', $attrs.class]"
         @error="fallBack"
     >
-    <span v-else aria-hidden="true" :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style></span>
+    <span v-else aria-hidden="true" :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '', $attrs.class]" :style></span>
 </template>
 
 <script lang="ts">
+import { siBluesky } from 'simple-icons';
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-import blueSkySvg from '~~/public/img/bluesky.svg?raw';
-
-const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ');
+const postprocessSvg = (svg: string): string => svg
+    .replace('<svg ', '<svg class="icon" ')
+    .replaceAll('<path ', '<path fill="currentColor" ');
 
 const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, string> } => {
     const rawValues = Array.isArray(v) ? v : [v];
@@ -32,7 +38,7 @@ const buildQueue = (v: string | (string | undefined)[] | null): { value: string;
         value: values.shift()!,
         fallbacks: values,
         svgs: {
-            bluesky: postprocessSvg(blueSkySvg),
+            bluesky: postprocessSvg(siBluesky.svg),
         },
     };
 };

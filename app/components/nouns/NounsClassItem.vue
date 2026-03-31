@@ -1,22 +1,36 @@
 <script setup lang="ts">
-import { availableNumeri } from '#shared/nouns.ts';
+import { availableNumeri, buildNounWordForNounClassExample, hasDeclension } from '#shared/nouns.ts';
 import type { NounClass, NounConvention } from '#shared/nouns.ts';
+import { loadNounsData } from '~/src/data.ts';
 
-defineProps<{
+const props = defineProps<{
     nounClass: WithKey<NounClass>;
     nounConvention: WithKey<NounConvention>;
 }>();
 
 const config = useConfig();
+
+const nounsData = await loadNounsData();
+
+if (nounsData === undefined) {
+    throw new Error('nounsData is undefined');
+}
+
+const word = computed(() => buildNounWordForNounClassExample(props.nounClass, props.nounConvention));
 </script>
 
 <template>
-    <div class="col-6 col-md-3 ">
+    <div
+        v-if="word && (hasDeclension(word, 'singular', nounsData) || hasDeclension(word, 'plural', nounsData))"
+        class="col-6 col-md-3 "
+    >
+        <h4 class="h5">
+            {{ nounClass.name }}
+        </h4>
         <NounsClassExample
             v-for="numerus of availableNumeri(config)"
             :key="numerus"
-            :noun-class
-            :noun-convention
+            :word
             :numerus
         />
     </div>

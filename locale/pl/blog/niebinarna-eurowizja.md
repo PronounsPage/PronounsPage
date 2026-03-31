@@ -1,6 +1,6 @@
 # Niebinarna Eurowizja
 
-<small>2024-03-06 | [@andrea](/@andrea), [@T_Vos](/@T_Vos)</small>
+:imprint{published='2024-03-06' :authors='["@andrea", "@T_Vos"]'}
 
 ![](/img/pl/blog/eurovision-2024.png)
 
@@ -35,7 +35,7 @@ Olly napisał swoją Eurowizyjną piosenkę razem z Dannym L. Harle, znanym prod
 Dizzy to piosenka o zatracaniu się w miłości. Usłyszeć ją będzie można zarówno podczas pierwszego półfinału Eurowizji
 (ten sam co Polska), jak i podczas sobotniego finału.
 
-{embed=//youtube.com/embed/mvs92WfR8lM=Olly Alexander – Dizzy}
+:video-embed{source='https://youtube.com/embed/mvs92WfR8lM' title='Olly Alexander – Dizzy'}
 
 ## 🇮🇪 Bambie Thug – Doomsday Blue
 
@@ -50,7 +50,7 @@ Piosenka zawiera liczne odniesienia do zaklęć, w tym słynnej Avada Kedavry. T
 bliskiej osobie, która dopuściła się gwałtu na Bambie w maju 2023 –
 a napisanie piosenki i wykonanie jej na Eurowizji w maju mają na celu „przeklęcie” tych wspomnień i oprawcy.
 
-{embed=//youtube.com/embed/eA2fKlT8Khw=Bambie Thug – Doomsday Blue}
+:video-embed{source='https://youtube.com/embed/eA2fKlT8Khw' title='Bambie Thug – Doomsday Blue'}
 
 ## 🇨🇭Nemo – The Code
 
@@ -66,7 +66,7 @@ Nemo mówi, jak coming out dał Nemo poczucie wolności do złamania „kodu” 
 Nemo będzie można usłyszeć podczas czwartkowego półfinału oraz pewnie podczas sobotniego finału. 
 W momencie pisania tego artykułu Nemo wymienia się wśród osób faworyckich do wygrania konkursu.
 
-{embed=//youtube.com/embed/kiGDvM14Kwg=Nemo – The Code}
+:video-embed{source='https://youtube.com/embed/kiGDvM14Kwg' title='Nemo – The Code'}
 
 ## 🇦🇺 Electric Fields - One Milkali (One Blood)
 
@@ -87,4 +87,4 @@ One Mikali to piosenka promująca dialog międzyludzki i rozwiązywanie konflikt
 chwaląca kulturę Australijskich Osób Aborygeńskich (z której pochodzi Zaachariaha). 
 Tekst jest po angielsku oraz w języku Yankunytjatjara. 
 
-{embed=//youtube.com/embed/tJ2IaHxCvdw=Electric Fields - One Milkali}
+:video-embed{source='https://youtube.com/embed/tJ2IaHxCvdw' title='Electric Fields - One Milkali'}

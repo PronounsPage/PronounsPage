@@ -1,1 +1,0 @@
-export const LOGO_COLOR = "#C71585";

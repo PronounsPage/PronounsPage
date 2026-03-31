@@ -1,18 +1,16 @@
 import SQL from 'sql-template-strings';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
-    const { user, isGranted } = await useAuthentication(event);
+    const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, PermissionAreas.Nouns);
 
     const id = getRouterParam(event, 'id');
-    const db = useDatabase();
+    const db = useDatabase(event);
     await db.get(SQL`
         UPDATE nouns
         SET approved = 0
@@ -21,5 +19,5 @@ export default defineEventHandler(async (event) => {
 
     await invalidateCacheKind('nouns', locale);
 
-    await auditLog({ user }, 'nouns/hidden', { id });
+    await auditLog(event, 'nouns/hidden', { id });
 });

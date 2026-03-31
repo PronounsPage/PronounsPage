@@ -31,9 +31,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'terminoloji'
-
 inclusive:
     enabled: true
     categories:
@@ -202,7 +199,7 @@ api:
         terms_search: ['/api/terms/search/cinsiyetsiz']
 
         profile_get: ['/api/profile/get/andrea?version=2']
-        user_socialLookup: ['/api/user/social-lookup/twitter/AvrisIT']
+        user_socialLookup: ['/api/user/social-lookup/twitter/neutratywy']
 
         calendar_today: ['/api/calendar/today']
         calendar_day: ['/api/calendar/2022-11-23']

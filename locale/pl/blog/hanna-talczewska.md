@@ -1,6 +1,6 @@
 # Kobiece dane mimo „M” w dowodzie – wywiad z Hanną Talczewską o odważnych wyborach tranzycyjnych
 
-<small>2024-04-29 | [@Tess](/@Tess)</small>
+:imprint{published='2024-04-29' :authors='["@Tess"]'}
 
 ![Zdjęcie profilowe Hanny](/img/pl/blog/hanna-talczewska.png)
 
@@ -85,16 +85,14 @@ Z bardzo pozytywnym odbiorem! Wiadomości częściej wskazywały chęć, żeby m
 
 Hanna Talczewska przygotowała poradnik, w jaki sposób można zmienić imię i nazwisko na używane, w załącznikach do niego znajdziecie zarówno jej wniosek do USC, jak i uzasadnienie wniosku wskazujące, które elementy okazały się kluczowe.
 
-<a href="/blog/poradnik-imie" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-    <span class="fal fa-file-signature"></span>
-    Poradnik: Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci
-</a>
+::large-button{link='/blog/poradnik-imie' variant='outline-primary'}
+:prose-icon{v='file-signature'} Poradnik: Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci
+::
 
 ---
 
 Tranzycję Hanny Talczewskiej możecie wesprzeć, wpłacając środki na jej zbiórkę [„A żebym ocipiała!”](https://www.facebook.com/hezort/posts/pfbid0UaPiKQkf4GzYcaXYihWeWpNXjroojp3PrYFrqk33fXSuScK2C4u84wd8nWaDhCfal).
 
-<a href="https://zrzutka.pl/cz42tk" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
-    <span class="fal fa-donate"></span>
-    Wesprzyj na Zrzutka.pl
-</a>
+::large-button{link='https://zrzutka.pl/cz42tk' variant='outline-primary'}
+:prose-icon{v='donate'} Wesprzyj na Zrzutka.pl
+::

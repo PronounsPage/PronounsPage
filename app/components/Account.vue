@@ -8,7 +8,6 @@ import useDialogue from '../composables/useDialogue.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
-import type { Profile } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
 import { usernameRegex } from '#shared/username.ts';
 import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
@@ -31,7 +30,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator');
 const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-const { data: profilesData } = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
+const profilesAsyncData = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
     lazy: true,
 });
 const { data: socialConnections } = useFetch('/api/user/social-connections', {
@@ -66,10 +65,7 @@ const logoutInProgress = ref(false);
 
 const showTermsUpdate = ref(newDate() < new Date(2023, 3, 6) && !termsUpdateDismissed3Cookie.value);
 
-const profiles = computed(() => profilesData.value?.profiles);
-const setProfiles = (profiles: Record<string, Partial<Profile>>) => {
-    profilesData.value.profiles = profiles;
-};
+const profiles = computed(() => profilesAsyncData.data.value?.profiles);
 
 const impersonationActive = computed(() => {
     return !!impersonatorCookie.value;
@@ -128,7 +124,7 @@ onMounted(async () => {
     }
 
     const redirectTo = window.sessionStorage.getItem('after-login');
-    if (user.value && redirectTo) {
+    if (user && redirectTo) {
         window.sessionStorage.removeItem('after-login');
         await router.push(redirectTo);
     }
@@ -285,8 +281,8 @@ const addBrackets = (str: string): string => {
                 <T>terms.update.intro</T>
             </p>
             <ul>
-                <li v-for="change in $t('terms.update.changes')" :key="change">
-                    <LinkedText :text="change" />
+                <li v-for="change in $tl('terms.update.changes')" :key="change">
+                    <Spelling :text="change" />
                 </li>
             </ul>
             <p class="text-center">
@@ -513,7 +509,7 @@ const addBrackets = (str: string): string => {
                             :key="locale.code"
                             :class="['list-group-item', locale.code === config.locale ? 'profile-current' : '']"
                         >
-                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @update="setProfiles" />
+                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @updated="profilesAsyncData.refresh()" />
                         </li>
                     </ul>
                 </Loading>
@@ -549,7 +545,7 @@ const addBrackets = (str: string): string => {
                             </label>
                         </div>
                     </template>
-                    <ul v-if="socialConnections !== null" class="list-group">
+                    <ul v-if="socialConnections !== undefined" class="list-group">
                         <li :class="['list-group-item', hasEmail ? 'profile-current' : '']">
                             <div class="d-md-flex justify-content-between align-items-center">
                                 <h4 class="my-md-0 d-flex align-items-center gap-2">
@@ -585,7 +581,7 @@ const addBrackets = (str: string): string => {
                                 :provider="provider"
                                 :provider-options="providerOptions"
                                 :connection="socialConnections[provider]"
-                                @disconnected="socialConnections[provider] = undefined"
+                                @disconnected="socialConnections[provider] = {}"
                                 @set-avatar="setAvatar"
                             />
                         </li>

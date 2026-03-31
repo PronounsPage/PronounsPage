@@ -1,6 +1,15 @@
 # Wystarczyło zapytać…
 
-<small>2021-03-29 | [@Sybil](/@Sybil) | [Facebook](https://www.facebook.com/neutratywy/posts/252705383203921) | [Twitter](https://twitter.com/neutratywy/status/1376518731774500873)</small>
+::imprint
+---
+published: '2021-03-29'
+authors:
+    - "@Sybil"
+links:
+    - "Facebook": "https://www.facebook.com/neutratywy/posts/252705383203921"
+    - "Twitter": "https://twitter.com/neutratywy/status/1376518731774500873"
+---
+::
 
 ![](/img/pl/blog/masha-gessen.jpg)
 

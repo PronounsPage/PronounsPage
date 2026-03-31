@@ -239,10 +239,10 @@ pronouns:
                 header: 'Usare nomi o cognomi invece che pronomi'
                 normative: true
                 examples:
-                    - ['Gli ho parlato ieri', 'Ho parlato con {/:Celeste=Celeste} ieri']
-                    - ['Lei ha pubblicato un libro', '{/:Andrea=Andrea} ha pubblicato un libro']
-                    - ['Potresti chiamarlo?', 'Potresti chiamare {/:Miriam=Miriam}?']
-                    - ['La laurea di mio figlio è tra poco', 'La laurea di {/:Lina=Lina} è tra poco']
+                    - ['Gli ho parlato ieri', 'Ho parlato con {#link to=|/:Celeste|}Celeste{/link} ieri']
+                    - ['Lei ha pubblicato un libro', '{#link to=|/:Andrea|}Andrea{/link} ha pubblicato un libro']
+                    - ['Potresti chiamarlo?', 'Potresti chiamare {#link to=|/:Miriam|}Miriam{/link}?']
+                    - ['La laurea di mio figlio è tra poco', 'La laurea di {#link to=|/:Lina|}Lina{/link} è tra poco']
             -
                 header: 'Usare epiteti per evitare gli aggettivi'
                 normative: true
@@ -286,7 +286,7 @@ pronouns:
                     - ['Professoressa, non può fare così!', 'Prof, non può fare così!']
     emoji:
         description: 'Pronomi con le emoji'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojiself{/link} pronouns are intended for online communication and not supposed to be pronounced.'
         morphemes:
             pronoun_n: '#'
             pronoun_d: '#'
@@ -349,9 +349,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'terminologia'
-
 inclusive:
     enabled: false
 
@@ -406,7 +403,7 @@ english:
             description:
                 - >
                     A causa delle limitazioni della grammatica in  <language>, o semplicemente perché preferiscono,
-                    molte persone non binarie usano “lui” ({/on=„on”}) o “lei” ({/ona=„ona”})
+                    molte persone non binarie usano “lui” ({#link to=|/on|}„on”{/link}) o “lei” ({#link to=|/ona|}„ona”{/link})
                     – possono usare i pronomi che combaciano col genere assegnato alla nascita oppure del genere opposto.
                     Questo però non rende loro meno non-binary! Pronomi ≠ genere.
             table: { on: 'Masculine', ona: 'Feminine' }

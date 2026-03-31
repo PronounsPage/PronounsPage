@@ -1,3 +1,62 @@
+<script setup lang="ts">
+import { useMainStore } from '~/store/index.ts';
+
+const { $setToken: setToken } = useNuxtApp();
+const { cancelMfa } = useMainStore();
+const { preToken } = storeToRefs(useMainStore());
+
+const code = ref('');
+const recoveryCode = ref('');
+const recovery = ref(false);
+const saving = ref(false);
+const error = ref('');
+
+const validate = async () => {
+    if (saving.value) {
+        return;
+    }
+    error.value = '';
+    saving.value = true;
+    try {
+        const res = await $fetch('/api/mfa/validate', {
+            method: 'POST',
+            body: {
+                code: recovery.value ? recoveryCode.value : code.value,
+                recovery: recovery.value,
+            },
+            headers: {
+                authorization: `Bearer ${preToken.value}`,
+            },
+        });
+        if ('error' in res) {
+            error.value = res.error;
+            return;
+        }
+        await setToken(res.token);
+    } finally {
+        saving.value = false;
+        code.value = '';
+        recoveryCode.value = '';
+        recovery.value = false;
+        focus();
+    }
+};
+
+const recoverySwitch = () => {
+    recovery.value = !recovery.value;
+    code.value = '';
+    recoveryCode.value = '';
+    focus();
+};
+
+const input = useTemplateRef('input');
+const focus = () => {
+    nextTick(() => input.value?.focus());
+};
+
+onMounted(focus);
+</script>
+
 <template>
     <section>
         <Alert type="danger" :message="error" />
@@ -12,6 +71,7 @@
                     <div class="input-group mb-3">
                         <input
                             v-if="!recovery"
+                            ref="input"
                             v-model="code"
                             type="text"
                             class="form-control text-center"
@@ -48,7 +108,7 @@
                     <Icon v="ambulance" />
                     <T>user.mfa.recovery.enter</T>
                 </a>
-                <a href="#" @click.prevent="cancel">
+                <a href="#" @click.prevent="cancelMfa">
                     <Icon v="sign-out" />
                     <T>user.mfa.cancel</T>
                 </a>
@@ -56,78 +116,3 @@
         </div>
     </section>
 </template>
-
-<script>
-import { mapState } from 'pinia';
-
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    setup() {
-        return {
-            store: useMainStore(),
-        };
-    },
-    data() {
-        return {
-            code: '',
-            recoveryCode: '',
-            recovery: false,
-            saving: false,
-            error: '',
-        };
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'preToken',
-        ]),
-    },
-    mounted() {
-        this.focus();
-    },
-    methods: {
-        async validate() {
-            if (this.saving) {
-                return;
-            }
-            this.error = '';
-            this.saving = true;
-            try {
-                const res = await $fetch('/api/mfa/validate', {
-                    method: 'POST',
-                    body: {
-                        code: this.recovery ? this.recoveryCode : this.code,
-                        recovery: this.recovery,
-                    },
-                    headers: {
-                        authorization: `Bearer ${this.preToken}`,
-                    },
-                });
-                if (res.error) {
-                    this.error = res.error;
-                    return;
-                }
-                await this.$setToken(res.token);
-            } finally {
-                this.saving = false;
-                this.code = '';
-                this.recoveryCode = '';
-                this.recovery = false;
-                this.focus();
-            }
-        },
-        cancel() {
-            this.store.cancelMfa();
-        },
-        recoverySwitch() {
-            this.recovery = !this.recovery;
-            this.code = '';
-            this.recoveryCode = '';
-            this.focus();
-        },
-        focus() {
-            this.$nextTick(() => this.$el.querySelector('input').focus());
-        },
-    },
-};
-</script>

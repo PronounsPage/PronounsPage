@@ -5,12 +5,12 @@ import type { LocaleDescription } from '~~/locale/locales.ts';
 
 const props = defineProps<{
     username: string;
-    profile: Profile;
+    profile?: Profile | undefined;
     locale: LocaleDescription;
 }>();
 
 const emit = defineEmits<{
-    update: [Record<string, Partial<Profile>>];
+    updated: [];
 }>();
 
 const { $translator: translator } = useNuxtApp();
@@ -23,8 +23,8 @@ const removeProfile = async () => {
 
     deleting.value = true;
     try {
-        const response = await dialogue.postWithAlertOnError<Record<string, Partial<Profile>>>(`/api/profile/delete/${props.locale.code}`);
-        emit('update', response);
+        await dialogue.postWithAlertOnError(`/api/profile/delete/${props.locale.code}`);
+        emit('updated');
     } finally {
         deleting.value = false;
     }

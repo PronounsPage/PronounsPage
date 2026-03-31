@@ -15,7 +15,7 @@ const abbreviations = await loadNounAbbreviations();
 
 const dissectedWord = computed((): { abbrs: Record<string, string | null>; mainWord: NounWord } => {
     const abbrs: Record<string, string | null> = {};
-    let spelling = props.word.spelling.trim();
+    let spelling = props.word.stems.default.trim();
     let m = null;
     while ((m = spelling.match(/^(\w+\.?) /)) !== null) {
         const abbr = m[1];
@@ -23,7 +23,7 @@ const dissectedWord = computed((): { abbrs: Record<string, string | null>; mainW
         spelling = spelling.substring(abbr.length + 1).trim();
     }
 
-    return { abbrs, mainWord: { ...props.word, spelling } };
+    return { abbrs, mainWord: { ...props.word, stems: { ...props.word.stems, default: spelling } } };
 });
 
 const abbrs = computed((): Record<string, string | null> => dissectedWord.value.abbrs);

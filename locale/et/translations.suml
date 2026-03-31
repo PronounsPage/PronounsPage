@@ -600,9 +600,9 @@ profile:
         ipa: 'Hääldus IPA-tähestikus'
     opinions:
         header: 'Legend/arvamused'
-        description: 'Kirjeldus…'
+        description: 'Kirjeldus'
+        colour: 'Fondi värv'
         colours:
-            _: '(Fondi värv…)'
             pink: 'Roosa'
             red: 'Punane'
             orange: 'Oranž'
@@ -613,8 +613,8 @@ profile:
             teal: 'Sinakasroheline'
             purple: 'Lilla'
             brown: 'Pruun'
+        style: 'Stiil'
         styles:
-            _: '(Stiil…)'
             bold-italics: 'Rasvane ja kursiivis'
             bold: 'Rasvane'
             italics: 'Kursiiv'

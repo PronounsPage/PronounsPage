@@ -3,7 +3,7 @@ import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
-import { ENABLED_ADS_PROVIDERS } from '#shared/ads';
+import { ENABLED_ADS_PROVIDERS, prepareAdsInternal } from '#shared/ads.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
@@ -122,7 +122,7 @@ const confirmAge = async (): Promise<void> => {
 
 const provider = useStorage<string | null>('ads-provider', null);
 
-if (provider.value === null || !(provider.value in ENABLED_ADS_PROVIDERS)) {
+if (provider.value === null || !Object.values(ENABLED_ADS_PROVIDERS).includes(provider.value)) {
     provider.value = 'publift';
 }
 
@@ -179,6 +179,13 @@ const loadAds = async (): Promise<void> => {
         return;
     }
 
+    store.setAdsInternal(
+        prepareAdsInternal(
+            config.locale,
+            await $fetch('/api/admin/adsinternal'),
+        ),
+    );
+
     try {
         const key = provider.value as keyof typeof loadAdsForProvider;
         if (!Object.hasOwn(loadAdsForProvider, key)) {
@@ -230,7 +237,7 @@ const loadAds = async (): Promise<void> => {
 
 <style lang="scss">
     @import "~/assets/variables";
-    @import "../../node_modules/.pnpm/avris-sorter@0.0.3/node_modules/avris-sorter/dist/Sorter.min.css";
+    @import "avris-sorter/css";
 
     .vh {
         min-height: calc(100vh - #{$header-height});

@@ -1,6 +1,6 @@
 # Instagram and Facebook ban pronouns.page links 🙄
 
-<small>2023-03-27 | [@andrea](/@andrea)</small>
+:imprint{published='2023-03-27' :authors='["@andrea"]'}
 
 ![Screenshot of the ban message with text: Links to be removed: pronouns.page. We remove links with: – spam; – Support or praise of terrorism, organised crime, or hate groups; – solicitation of sexual services; – sale of firearms and drugs](/img/en/blog/instagram-ban.png)
 

@@ -1,9 +1,12 @@
 # Rekomendacja Rady w sprawie pytania o płeć w formularzach
 
-<small>2020-01-24 | [@andrea](/@andrea), [@szymon](/@szymon)</small>
+:imprint{published='2020-01-24' :authors='["@andrea", "@szymon"]'}
+
+:translations{:v='{"en": "/forms", "de": "/formulare"}'}
 
 Formularze, czy to online czy papierowe, najczęściej są bardzo nieprzyjazne osobom niebinarnym.
 Narzucają nam wybór, w którym żadna opcja nie jest prawdą. Mężczyzna czy kobieta? Pan czy Pani?
+
 Poniżej prezentujemy najważniejsze, naszym zdaniem, punkty, które warto brać pod uwagę projektując formularze.
 
 ## Pytaj tylko o to, czego serio potrzebujesz
@@ -11,7 +14,7 @@ Poniżej prezentujemy najważniejsze, naszym zdaniem, punkty, które warto brać
 Na pytanie „co by można poprawić w formularzach pytających o płeć?”
 chyba najczęstszą odpowiedzią wśród osób niebinarnych jest „żeby wcale nie pytały”.
 
-Zastanów się, czy aby na pewno musisz wiedzieć.
+Zastanów się, czy aby na pewno musisz znać czyjąś płeć.
 Jeśli zbierasz dane do wysyłki zamówienia, to czy osoba kurierska będzie miała problemy z dostarczeniem paczki
 tylko dlatego, że jest zaadresowana „Ariel Nowak” zamiast „_Pan_ Ariel Nowak”?
 Czy twój newsletter tak bardzo ucierpi, jeśli zamiast „Szanowna Pani Kowalska” zacznie się od „Szanowni Klienci”?
@@ -48,7 +51,8 @@ Tożsamość płciową?
 Płeć prawną?
 
  - M/F/X (niektóre kraje mają trzecie oznaczenie; w różnym stopniu dostępne dla różnych osób)
- - nie każda osoba trans zmienia oznaczenie płci w dokumentach, mimo że funkcjonuje na co dzień jako osoba innej płci niż jej przypisano
+ - nie każda osoba trans zmienia oznaczenie płci w dokumentach,
+   mimo że funkcjonuje na co dzień jako osoba innej płci niż jej przypisano
 
 Płeć metrykalną? (tę oznaczoną przy urodzeniu)
 
@@ -65,31 +69,139 @@ Więcej na ten temat piszemy też w poście: [Ile jest płci?](/blog/ile-jest-p�
 
 Pamiętaj też, że **płeć ≠ zaimki**. Jeśli chcesz wiedzieć, jak się do kogoś zwracać, to spytaj… jak się najlepiej zwracać – a nie o płeć.
 Osoby trans często są pytane o płeć w bardzo negatywny sposób, implikujący wręcz niezdrową ciekawość „ale co masz w gaciach?”.
-Dlatego jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest po prostu spytać o zaimki, nie płeć.
+Dlatego **jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest po prostu spytać o zaimki, nie płeć**.
 
 ## Podstawy
 
 <div class="forms-grid">
     <figure>
-        <img src="/img/pl/forms/basics-binary.png" alt="Płeć: Mężczyzna, Kobieta">
+        <div class="card">
+              <div class="card-header bg-danger text-white">
+                  ✘ Źle
+              </div>
+              <div class="card-body">
+                  <fieldset class="p-2">
+                      <label><strong>Płeć:</strong></label>
+                      <div class="form-check">
+                          <label class="form-check-label">
+                              <input type="radio" class="form-check-input" name="optionsRadios1" value="option1">
+                              Mężczyzna
+                          </label>
+                      </div>
+                      <div class="form-check">
+                          <label class="form-check-label">
+                              <input type="radio" class="form-check-input" name="optionsRadios1" value="option1">
+                              Kobieta
+                          </label>
+                      </div>
+                  </fieldset>
+              </div>
+          </div>
         <figcaption>Nie wszystkie osoby, które będą wypełniały twój formularz to mężczyźni i kobiety.</figcaption>
     </figure>
     <figure>
-        <img src="/img/pl/forms/basics-trans.png" alt="Płeć: Mężczyzna, Kobieta, Trans">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                ✘ Źle
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios2" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios2" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios2" value="option1">
+                            Trans
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <figcaption>
             „Trans” to nie określenie „trzeciej płci”.
             „Trans” oznacza wyłącznie niezgodność płci z metryką przypisaną przy urodzeniu – nie mówi nic o tym, jaka ta płeć naprawdę jest.
         </figcaption>
     </figure>
     <figure>
-        <img src="/img/pl/forms/basics-trans2.png" alt="Płeć: Mężczyzna, Kobieta, Trans mężczyzna, Trans kobieta">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                ✘ Źle
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios3" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios3" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios3" value="option1">
+                            Trans mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios3" value="option1">
+                            Trans kobieta
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <figcaption>
             Trans kobiety są kobietami, trans mężczyźni są mężczyznami.
             Nie formułujmy pytań tak, jakby nie byli.
         </figcaption>
     </figure>
     <figure>
-        <img src="/img/pl/forms/basics-other.png" alt="Płeć: Mężczyzna, Kobieta, Inna">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                ✘ Słabo
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios4" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios4" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios4" value="option1">
+                            Inna
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <figcaption>
             Wychodząc z binarności, nie popadajmy w trynarność.
             Osoby niebinarne to bardzo różnorodna grupa, nie wrzucajmy ich do jednego wora.
@@ -98,16 +210,83 @@ Dlatego jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest p
         </figcaption>
     </figure>
     <figure>
-            <img src="/img/pl/forms/basics-prefer-not.png" alt="Płeć: Mężczyzna, Kobieta, Wolę nie odpowiadać">
-            <figcaption>
-                Wiele osób niebinarnych, jeśli mogą się w danej sytuacji bezpiecznie wyoutować,
-                <em>chciałoby</em> odpowiedzieć na to pytanie. Chcemy być widoczne, brane pod uwagę,
-                chcemy by o nas pamiętano.
-                Opcję „wolę nie odpowiadać” warto dodać, ale <em>oprócz</em>, a nie <em>zamiast</em> faktycznych płci.
-            </figcaption>
-        </figure>
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                ✘ Słabo
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios5" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios5" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios5" value="option1">
+                            Wolę nie odpowiadać
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <figcaption>
+            Wiele osób niebinarnych, jeśli mogą się w danej sytuacji bezpiecznie wyoutować,
+            <em>chciałoby</em> odpowiedzieć na to pytanie. Chcemy być widoczne, brane pod uwagę,
+            chcemy by o nas pamiętano.
+            Opcję „wolę nie odpowiadać” warto dodać, ale <em>oprócz</em>, a nie <em>zamiast</em> faktycznych płci.
+        </figcaption>
+    </figure>
     <figure>
-        <img src="/img/pl/forms/basics-good.png" alt="Płeć: Mężczyzna, Kobieta, Osoba niebinarna, Żadna z powyższych, [Pole wolnego tekstu]">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                ✔︎ Dobrze
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios6" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios6" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios6" value="option1">
+                            Osoba niebinarna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios6" value="option1">
+                            Żadna z powyższych:
+                            <input type="text" class="form-control"/>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios6" value="option1">
+                            Wolę nie odpowiadać
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <figcaption>
             Płeć jest skomplikowana. Ilu byśmy opcji spod parasola niebinarności nie wymieniły, nie obejmiemy ich wszystkich.
             Możesz wymienić kilka „najpopularniejszych” tożsamości
@@ -124,14 +303,82 @@ Dlatego jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest p
 
 <div class="forms-grid">
     <figure>
-        <img src="/img/pl/forms/better-multiple.png" alt="Płeć: Mężczyzna, Kobieta, Osoba niebinarna, Żadna z powyższych, [Pole wolnego tekstu]">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                ✔︎ Jeszcze lepiej
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios7" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios7" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios7" value="option1">
+                            Osoba niebinarna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios7" value="option1">
+                            Żadna z powyższych:
+                            <input type="text" class="form-control"/>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <figcaption>
             Niektóre osoby mogą chcieć zaznaczyć więcej niż jedną opcję.
             Jeśli nie skomplikuje ci to za bardzo analizy danych, rozważ umożliwienie im takiej opcji
         </figcaption>
     </figure>
     <figure>
-        <img src="/img/pl/forms/better-random.png" alt="Płeć: Kobieta, Osoba niebinarna, Mężczyzna, Żadna z powyższych, [Pole wolnego tekstu]">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                ✔︎ Jeszcze lepiej
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios8" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios8" value="option1">
+                            Osoba niebinarna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios8" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios8" value="option1">
+                            Żadna z powyższych:
+                            <input type="text" class="form-control"/>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <figcaption>
             Utarło się, że mężczyźni i rodzaj męski są zawsze wymieniane jako pierwsze,
             kobiety po nich, a wszystko, co nie pasuje do binarnego modelu można wcisnać gdzieś na koniec.
@@ -141,7 +388,45 @@ Dlatego jeśli jest możliwość uniknięcia tego pytania w ogóle, milej jest p
         </figcaption>
     </figure>
     <figure>
-        <img src="/img/pl/forms/better-reason.png" alt="Płeć: (i) Potrzebujemy znać Twoją tożsamość płciową, by móc zbadać zależność między płcią osób respondenckich a badanymi zmiennymi, Kobieta, Osoba niebinarna, Mężczyzna, [Pole wolnego tekstu]">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                ✔︎ Najlepiej
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Płeć:</strong></label>
+                    <p><small>
+                        <i class="fal fa-info-circle"></i>
+                        Potrzebujemy znać Twoją tożsamość płciową, by móc zbadać zależność między płcią osób respondenckich
+                        a badanymi zmiennymi.
+                    </small></p>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios9" value="option1">
+                            Kobieta
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios9" value="option1">
+                            Osoba niebinarna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios9" value="option1">
+                            Mężczyzna
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="optionsRadios9" value="option1">
+                            <input type="text" class="form-control"/>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
         <figcaption>
             Sprecyzuj, co rozumiesz przez „płeć” i wyjaśnij, dlaczego chcesz ją znać.
         </figcaption>
@@ -160,16 +445,116 @@ może to pomóc osobom respondenckim zapoznać się z tematem.
 
 <div class="forms-grid">
     <figure>
-        <img src="/img/pl/forms/honorifics.png" alt="Zwrot grzecznościowy: Państwo, Pani, Panu, Pan, Pań, per „Ty”, Żaden z powyższych: [Pole wolnego tekstu]">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                ✔︎ Dobrze
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Zwrot grzecznościowy:</strong></label>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
+                            Państwo
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
+                            Pani
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
+                            Panu
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
+                            Pan
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
+                            Pań
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
+                            per „Ty”
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios10" value="option1">
+                            Żaden z powyższych:
+                            <input type="text" class="form-control"/>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
     </figure>
     <figure>
-        <img src="/img/pl/forms/pronouns.png" class="hero" alt="Jak mamy się do Ciebie zwracać? (i) Więcej informacji znajdziesz na stronie zaimki.pl; ono (np. zrobiłoś, poszłoś), on (np. zrobiłeś, poszedłeś), onu (np. zrobiłuś, poszłuś), ona (np. zrobiłaś, poszłaś), oni (np. zrobiliście, poszliście), Żadna z powyższych: [Pole wolnego tekstu]">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                ✔︎ Dobrze
+            </div>
+            <div class="card-body">
+                <fieldset class="p-2">
+                    <label><strong>Jak mamy się do Ciebie zwracać?</strong></label>
+                    <p><small>
+                        <i class="fal fa-info-circle"></i>
+                        Więcej informacji znajdziesz na stronie
+                        <a href="https://zaimki.pl" target="_blank" rel="noopener" style="text-decoration: underline; white-space: nowrap">zaimki.pl</a>
+                    </small></p>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios11" value="option1">
+                            ono/jego <small class="text-muted">(np. zrobiłoś, poszłoś)</small>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios11" value="option1">
+                            on/jego <small class="text-muted">(np. zrobiłeś, poszedłeś)</small>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios11" value="option1">
+                            onu/jenu <small class="text-muted">(np. zrobiłuś, poszłuś)</small>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios11" value="option1">
+                            ona/jej <small class="text-muted">(np. zrobiłaś, poszłaś)</small>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios11" value="option1">
+                            oni/ich <small class="text-muted">(np. zrobiliście, poszliście)</small>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="optionsRadios11" value="option1">
+                            Żadna z powyższych:
+                            <input type="text" class="form-control"/>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
     </figure>
 </div>
 
-<div class="alert alert-info">
-    <span class="fal fa-info-circle"></span>
-    Polecamy również
-    <a href="/docs/pl/Praca Magisterska Magdalena Daniec.pdf" target="_blank" rel="noopener">pracę dyplomową Magdaleny Daniec</a>
-    na ten temat.
-</div>
+::prose-alert{variant='info'}
+  :prose-icon{v='info-circle'} Polecamy również [pracę dyplomową Magdaleny Daniec](https://zaimki.pl/docs/pl/Praca%20Magisterska%20Magdalena%20Daniec.pdf) na ten temat.
+::

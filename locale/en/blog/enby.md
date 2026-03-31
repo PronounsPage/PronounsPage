@@ -1,6 +1,6 @@
 # Does the word “enby” imply young age?
 
-<small>2022-08-09 | [@andrea](/@andrea)</small>
+:imprint{published='2022-08-09' :authors='["@andrea"]'}
 
 ![Screenshot of the poll results mentioned in the post](/img/en/blog/enby-age-poll.png)
 

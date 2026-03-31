@@ -3,7 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
-import { colours } from '#shared/styling.ts';
+import { colours } from '#shared/opinions.ts';
 import PropertyDisplay from '~/components/PropertyDisplay.vue';
 
 const fonts = [
@@ -117,6 +117,13 @@ const getPrimaryUri = (links: Record<string, string>) => {
                 <a href="https://fonts.google.com/noto/specimen/Noto+Color+Emoji" target="_blank" rel="noopener">
                     Noto Color Emoji
                 </a>
+            </li>
+            <li>
+                <a href="https://simpleicons.org/?q=pronounspage" target="_blank" rel="noopener">
+                    <Icon v="external-link-alt" class="small" />
+                    Simple Icons
+                </a>
+                – a brand icon library that includes our logo
             </li>
         </ul>
 

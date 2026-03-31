@@ -1,22 +1,9 @@
-import fs from 'node:fs/promises';
-
 import { JSDOM } from 'jsdom';
-import marked from 'marked';
 import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
-import { Day } from '#shared/calendar/helpers.ts';
-import forbidden from '#shared/forbidden.ts';
-import { clearLinkedText, buildImageUrl } from '#shared/helpers.ts';
-import { resolveFirstDeclension } from '#shared/nouns.ts';
-import type { Numerus } from '#shared/nouns.ts';
-import parseMarkdown from '#shared/parseMarkdown.ts';
-import { normaliseQuery, validateQuery } from '#shared/search.ts';
-import type { SearchDocument } from '#shared/search.ts';
-import type { Config } from '~~/locale/config.ts';
-import localeDescriptions from '~~/locale/locales.ts';
-import { getPosts } from '~~/server/blog.ts';
+import { renderPost, getPosts } from '#server/blog.ts';
 import {
     getLocale,
     loadCalendar,
@@ -24,18 +11,27 @@ import {
     loadNounsData,
     loadPronounLibrary,
     loadTranslator,
-} from '~~/server/data.ts';
-import { getInclusiveEntries } from '~~/server/inclusive.ts';
-import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
-import { rootDir } from '~~/server/paths.ts';
-import { getSourcesEntries } from '~~/server/sources.ts';
-import { getUrlForLocale } from '~~/server/src/domain.ts';
-import { getTermsEntries } from '~~/server/terms.ts';
+} from '#server/data.ts';
+import type { Database } from '#server/db.ts';
+import { getInclusiveEntries } from '#server/inclusive.ts';
+import { buildNoun, getNounEntries } from '#server/nouns.ts';
+import { getSourcesEntries } from '#server/sources.ts';
+import { getUrlForLocale } from '#server/src/domain.ts';
+import { getTermsEntries } from '#server/terms.ts';
+import { Day } from '#shared/calendar/helpers.ts';
+import forbidden from '#shared/forbidden.ts';
+import { clearMF2, clearMD, buildImageUrl } from '#shared/helpers.ts';
+import { resolveFirstDeclension } from '#shared/nouns.ts';
+import type { Numerus } from '#shared/nouns.ts';
+import { normaliseQuery, validateQuery } from '#shared/search.ts';
+import type { SearchDocument } from '#shared/search.ts';
+import type { Config } from '~~/locale/config.ts';
+import localeDescriptions from '~~/locale/locales.ts';
 
 interface SearchKind {
     kind: SearchDocument['kind'];
     options?: Partial<Options<SearchDocument>>;
-    getDocuments(config: Config, runtimeConfig: RuntimeConfig): Promise<SearchDocument[]>;
+    getDocuments(config: Config, runtimeConfig: RuntimeConfig, db: Database): Promise<SearchDocument[]>;
     transformDocument?(transformed: SearchDocument, termsByField: Record<string, string[]>): void;
 }
 
@@ -54,8 +50,9 @@ const getSearchDocumentsAndIndex = defineCachedFunction(async (
     kind: SearchKind,
     config: Config,
     runtimeConfig: RuntimeConfig,
+    db: Database,
 ): Promise<{ documents: SearchDocument[]; index: MiniSearch<SearchDocument> | AsPlainObject }> => {
-    const documents = await kind.getDocuments(config, runtimeConfig);
+    const documents = await kind.getDocuments(config, runtimeConfig, db);
     const index = new MiniSearch<SearchDocument>({ ...kind.options, ...DEFAULT_OPTIONS });
     index.addAll(documents);
     return { documents, index };
@@ -69,8 +66,9 @@ const loadSearchDocumentsAndIndex = async (
     kind: SearchKind,
     config: Config,
     runtimeConfig: RuntimeConfig,
+    db: Database,
 ): Promise<LoadedSearchKind> => {
-    const { documents, index } = await getSearchDocumentsAndIndex(kind, config, runtimeConfig);
+    const { documents, index } = await getSearchDocumentsAndIndex(kind, config, runtimeConfig, db);
     if (!(index instanceof MiniSearch)) {
         return { kind, documents, index: MiniSearch.loadJS(index, { ...kind.options, ...DEFAULT_OPTIONS }) };
     }
@@ -81,8 +79,9 @@ const loadIndices = async (
     kinds: SearchKind[],
     config: Config,
     runtimeConfig: RuntimeConfig,
+    db: Database,
 ): Promise<Map<SearchDocument['kind'], LoadedSearchKind>> => {
-    const promises = kinds.map((kind) => loadSearchDocumentsAndIndex(kind, config, runtimeConfig));
+    const promises = kinds.map((kind) => loadSearchDocumentsAndIndex(kind, config, runtimeConfig, db));
     const indices = await Promise.all(promises);
     return new Map(indices.map((loadedKind) => [loadedKind.kind.kind, loadedKind]));
 };
@@ -364,7 +363,7 @@ const kinds: SearchKind[] = [
                         ...['entries', 'translations', 'version', 'technical'].map((area) => {
                             const header = translator.translate(`contact.contribute.${area}.header`);
                             const description = translator.translate(`contact.contribute.${area}.description`);
-                            return `${header}: ${clearLinkedText(description, false)}`;
+                            return `${header}: ${clearMF2(description)}`;
                         }),
                     ].join(' '),
                 });
@@ -462,17 +461,15 @@ const kinds: SearchKind[] = [
             }
 
             {
-                const content = await fs.readFile(`${rootDir}/LICENSE.md`, 'utf-8');
-                const title = content.match(/^# (.*)\n/)?.[1];
-                // exclude title, date and author from searchable content
-                const trimmed = content.replace(/^(.+\n+){2}/, '');
-                const markdown = marked(trimmed);
-                const parsed = await parseMarkdown(markdown, translator);
-                const text = JSDOM.fragment(parsed.content ?? '').textContent?.replaceAll(/\s+/g, ' ');
+                const dom = new JSDOM(await $fetch('/license'));
+                const blogPost = dom.window.document.querySelector('.blog-post');
+                const title = blogPost?.querySelector('h1')?.textContent?.trim() ?? '';
+                blogPost?.querySelector('h1')?.remove();
+                const text = blogPost?.textContent?.replaceAll(/\s+/g, ' ').trim() ?? '';
                 addDocument({
                     url: '/license',
-                    title: title ?? '',
-                    content: text ?? '',
+                    title,
+                    content: text,
                 });
             }
 
@@ -499,7 +496,7 @@ const kinds: SearchKind[] = [
                 const description = Array.isArray(pronoun.description)
                     ? pronoun.description.join()
                     : pronoun.description;
-                const history = clearLinkedText(pronoun.history.replaceAll('@', ' '), false);
+                const history = clearMF2(pronoun.history.replaceAll('@', ' '));
                 const morphemes = Object.values(pronoun.morphemes)
                     .filter((value) => value !== null)
                     .flatMap((value) => value.split('&'))
@@ -528,7 +525,7 @@ const kinds: SearchKind[] = [
                     kind: this.kind,
                     url: `/${encodeURIComponent(config.pronouns.route)}#multiple`,
                     title: config.pronouns.multiple.name,
-                    content: clearLinkedText(config.pronouns.multiple.description, false),
+                    content: clearMF2(config.pronouns.multiple.description),
                 });
                 if (config.pronouns.null !== false) {
                     for (const variant of config.pronouns.null.routes) {
@@ -537,7 +534,7 @@ const kinds: SearchKind[] = [
                             kind: this.kind,
                             url: `/${encodeURIComponent(variant)}`,
                             title: translator.translate('pronouns.null.short', { variant }),
-                            content: clearLinkedText(translator.translate('pronouns.null.description'), false),
+                            content: clearMF2(translator.translate('pronouns.null.description')),
                         });
                     }
                 }
@@ -547,7 +544,7 @@ const kinds: SearchKind[] = [
                         kind: this.kind,
                         url: `/${encodeURIComponent(config.pronouns.route)}#emoji`,
                         title: config.pronouns.emoji.description,
-                        content: clearLinkedText(config.pronouns.emoji.history, false),
+                        content: clearMF2(config.pronouns.emoji.history),
                     });
                 }
                 if (config.pronouns.mirror) {
@@ -567,7 +564,7 @@ const kinds: SearchKind[] = [
                         kind: this.kind,
                         url: `/${encodeURIComponent(config.pronouns.any)}`,
                         title: translator.translate('pronouns.any.short'),
-                        content: clearLinkedText(translator.translate('pronouns.any.description'), false),
+                        content: clearMF2(translator.translate('pronouns.any.description')),
                     });
                     for (const group of Object.keys(pronounLibrary.byKey())) {
                         documents.push({
@@ -575,7 +572,7 @@ const kinds: SearchKind[] = [
                             kind: this.kind,
                             url: `/${encodeURIComponent(config.pronouns.any)}:${encodeURIComponent(group)}`,
                             title: translator.translate('pronouns.any.group.short', { group }),
-                            content: clearLinkedText(translator.translate('pronouns.any.description'), false),
+                            content: clearMF2(translator.translate('pronouns.any.description')),
                         });
                     }
                 }
@@ -586,7 +583,7 @@ const kinds: SearchKind[] = [
                             kind: this.kind,
                             url: `/${encodeURIComponent(variant)}`,
                             title: translator.translate('pronouns.ask.short', { variant }),
-                            content: clearLinkedText(translator.translate('pronouns.ask.description'), false),
+                            content: clearMF2(translator.translate('pronouns.ask.description')),
                         });
                     }
                 }
@@ -605,7 +602,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'noun',
-        async getDocuments(config) {
+        async getDocuments(config, _runtimeConfig, db) {
             if (!config.nouns.enabled) {
                 return [];
             }
@@ -614,7 +611,6 @@ const kinds: SearchKind[] = [
 
             const base = encodeURIComponent(config.nouns.route);
 
-            const db = useDatabase();
             const nouns = (await getNounEntries(db, () => false, config.locale))
                 .map((nounRaw) => buildNoun(nounRaw, config, nounsData));
             return nouns.map((noun, id): SearchDocument => {
@@ -653,21 +649,20 @@ const kinds: SearchKind[] = [
                     kind: this.kind,
                     url: `/${encodeURIComponent(nounConvention.key)}`,
                     title: nounConvention.name,
-                    content: (nounConvention.description ?? []).map((text) => clearLinkedText(text, false)).join(' '),
+                    content: (nounConvention.description ?? []).map((text) => clearMF2(text)).join(' '),
                 };
             });
         },
     },
     {
         kind: 'source',
-        async getDocuments(config, runtimeConfig) {
+        async getDocuments(config, runtimeConfig, db) {
             if (!config.sources.enabled) {
                 return [];
             }
 
             const base = encodeURIComponent(config.sources.route);
 
-            const db = useDatabase();
             const sources = await getSourcesEntries(db, () => false, config.locale, undefined);
             return sources.map((source, id): SearchDocument => {
                 let title = '';
@@ -747,7 +742,7 @@ const kinds: SearchKind[] = [
                     kind: this.kind,
                     url: `/${config.faq.route}#${key}`,
                     title: question,
-                    content: answer.map((text) => clearLinkedText(text, false)).join(' '),
+                    content: answer.map((text) => clearMF2(text)).join(' '),
                 };
             });
         },
@@ -759,23 +754,19 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
-            const translator = await loadTranslator(config.locale);
             const documents: SearchDocument[] = [];
             for (const post of (await getPosts(config))) {
-                // exclude title, date and author from searchable content
-                const trimmed = post.content.replace(/^(.+\n+){2}/, '');
-                const markdown = marked(trimmed);
-                const parsed = await parseMarkdown(markdown, translator);
-                const text = JSDOM.fragment(parsed.content ?? '').textContent;
+                const content = await renderPost(config.locale, post.data.slug);
+                const text = JSDOM.fragment(content ?? '').textContent;
                 if (text !== null && config.links.enabled && config.links.blog) {
                     documents.push({
                         id: documents.length,
                         kind: this.kind,
-                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.slug}`,
-                        title: post.title,
-                        date: post.date,
-                        authors: post.authors,
-                        image: post.hero,
+                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.data.slug}`,
+                        title: post.data.title,
+                        date: post.data.publishedDate,
+                        authors: post.data.authors,
+                        image: post.data.heroImg,
                         content: text,
                     });
                 }
@@ -785,23 +776,22 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'term',
-        async getDocuments(config, runtimeConfig) {
+        async getDocuments(config, runtimeConfig, db) {
             if (!config.terminology.enabled) {
                 return [];
             }
 
             const base = encodeURIComponent(config.terminology.route);
 
-            const db = useDatabase();
             const terms = await getTermsEntries(db, () => false, config.locale);
             return terms.map((term, id): SearchDocument => {
-                const title = term.term.replaceAll('|', ', ');
+                const title = clearMD(term.term.replaceAll('|', ', '));
 
                 let content = '';
                 if (term.original) {
-                    content += `${clearLinkedText(term.original.replaceAll('|', ';'), false)}`;
+                    content += `${clearMD(term.original.replaceAll('|', ';'))}`;
                 }
-                content += ` ${clearLinkedText(term.definition, false)}`;
+                content += ` ${clearMD(term.definition)}`;
 
                 let image = undefined;
                 const flags = JSON.parse(term.flags);
@@ -824,7 +814,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'inclusive',
-        async getDocuments(config) {
+        async getDocuments(config, _runtimeConfig, db) {
             if (!config.inclusive.enabled) {
                 return [];
             }
@@ -832,7 +822,6 @@ const kinds: SearchKind[] = [
             const base = encodeURIComponent(config.inclusive.route);
             const translator = await loadTranslator(config.locale);
 
-            const db = useDatabase();
             const inclusiveEntries = await getInclusiveEntries(db, () => false, config.locale);
             return inclusiveEntries.map((inclusiveEntry, id): SearchDocument => {
                 const insteadOf = inclusiveEntry.insteadOf.split('|');
@@ -875,7 +864,7 @@ const kinds: SearchKind[] = [
                     if (translator.has(translationKey)) {
                         eventName = translator.translate(translationKey);
                     }
-                    eventName = clearLinkedText(eventName, false);
+                    eventName = clearMF2(eventName);
 
                     const date = translator.translate(
                         `calendar.dates.${firstEventDay.month}`,
@@ -914,12 +903,12 @@ export default defineEventHandler(async (event) => {
     if (queryValidation !== undefined) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
+            statusText: 'Bad Request',
         });
     }
 
     const config = await loadConfig(getLocale(event));
-    const indices = await loadIndices(kinds, config, useRuntimeConfig(event));
+    const indices = await loadIndices(kinds, config, useRuntimeConfig(event), useDatabase(event));
     return searchIndices(indices, normalisedQuery)
         .slice(0, SEARCH_LIMIT)
         .map((result) => transformResult(indices, result));

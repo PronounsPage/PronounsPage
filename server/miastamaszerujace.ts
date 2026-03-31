@@ -6,11 +6,11 @@ import * as Sentry from '@sentry/node';
 import { createEvents } from 'ics';
 import { JSDOM } from 'jsdom';
 
+import { loadTranslator } from './data.ts';
 import mailer from './mailer.ts';
 
 import { Day } from '#shared/calendar/helpers.ts';
 import type { MiastamaszerujaceEvent } from '#shared/calendar/helpers.ts';
-import { loadTranslator } from '~~/server/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -23,6 +23,8 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     // browser and curl accepts the certificate, but node seems more picky
     process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
     const html = await (await fetch('https://miastamaszerujace.pl/')).text();
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED = '1';
+
     const dom = new JSDOM(html
         // manual fixes for irregular HTML
         .replace(new RegExp('ref=newsfeed</a><br /><b>', 'g'), '</a></p><p><b>')

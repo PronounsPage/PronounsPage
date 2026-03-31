@@ -1,6 +1,6 @@
 #  Oświadczenie kolektywu „Rada Języka Neutralnego” i Wojciecha Dragana
 
-<small>2024-02-13 | Kolektyw RJN & Wojciech Dragan</small>
+:imprint{published='2024-02-13' :authors='["Kolektyw RJN & Wojciech Dragan"]'}
 
 ![](/img/pl/blog/dragan-statement.png)
 

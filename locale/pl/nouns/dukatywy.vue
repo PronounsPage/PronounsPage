@@ -7,7 +7,7 @@ import templates from './dukatywy.tsv';
 import { Noun, SourceLibrary } from '#shared/classes.ts';
 import type { Source } from '#shared/classes.ts';
 import { neutralGenderNameInjectionKey } from '#shared/injectionKeys.ts';
-import { availableGenders, genders, numeri, symbolsByNumeri } from '#shared/nouns.ts';
+import { availableGenders, normaliseDeclensionByCase, numeri, symbolsByNumeri } from '#shared/nouns.ts';
 import type { NounDeclension, NounWords } from '#shared/nouns.ts';
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
@@ -93,16 +93,16 @@ const dukajNouns = [
         id: 'astronauta',
         words: {
             masc: {
-                singular: [{ spelling: 'astronauta' }],
-                plural: [{ spelling: 'astronauci' }],
+                singular: [{ stems: { default: 'astronauta' } }],
+                plural: [{ stems: { default: 'astronauci' } }],
             },
             fem: {
-                singular: [{ spelling: 'astronautka' }],
-                plural: [{ spelling: 'astronautki' }],
+                singular: [{ stems: { default: 'astronautka' } }],
+                plural: [{ stems: { default: 'astronautki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'astronaut', declension: dukajDeclension }],
-                plural: [{ spelling: 'astronaut', declension: dukajDeclension }],
+                singular: [{ stems: { default: 'astronaut' }, declension: dukajDeclension }],
+                plural: [{ stems: { default: 'astronaut' }, declension: dukajDeclension }],
             },
         },
     }),
@@ -110,16 +110,16 @@ const dukajNouns = [
         id: 'przyjaciel',
         words: {
             masc: {
-                singular: [{ spelling: 'przyjaciel' }],
-                plural: [{ spelling: 'przyjaciele' }],
+                singular: [{ stems: { default: 'przyjaciel' } }],
+                plural: [{ stems: { default: 'przyjaciele' } }],
             },
             fem: {
-                singular: [{ spelling: 'przyjaciółka' }],
-                plural: [{ spelling: 'przyjaciółki' }],
+                singular: [{ stems: { default: 'przyjaciółka' } }],
+                plural: [{ stems: { default: 'przyjaciółki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'przyjacioł', declension: dukajDeclension }],
-                plural: [{ spelling: 'przyjacioł', declension: dukajDeclension }],
+                singular: [{ stems: { default: 'przyjacioł' }, declension: dukajDeclension }],
+                plural: [{ stems: { default: 'przyjacioł' }, declension: dukajDeclension }],
             },
         },
     }),
@@ -127,16 +127,16 @@ const dukajNouns = [
         id: 'twórca',
         words: {
             masc: {
-                singular: [{ spelling: 'twórca' }],
-                plural: [{ spelling: 'twórcy' }],
+                singular: [{ stems: { default: 'twórca' } }],
+                plural: [{ stems: { default: 'twórcy' } }],
             },
             fem: {
-                singular: [{ spelling: 'twórczyni' }],
-                plural: [{ spelling: 'twórczynie' }],
+                singular: [{ stems: { default: 'twórczyni' } }],
+                plural: [{ stems: { default: 'twórczynie' } }],
             },
             neutr: {
-                singular: [{ spelling: 'twórc', declension: dukajDeclension }],
-                plural: [{ spelling: 'twórc', declension: dukajDeclension }],
+                singular: [{ stems: { default: 'twórc' }, declension: dukajDeclension }],
+                plural: [{ stems: { default: 'twórc' }, declension: dukajDeclension }],
             },
         },
     }),
@@ -144,16 +144,16 @@ const dukajNouns = [
         id: 'radny',
         words: {
             masc: {
-                singular: [{ spelling: 'radny' }],
-                plural: [{ spelling: 'radni' }],
+                singular: [{ stems: { default: 'radny' } }],
+                plural: [{ stems: { default: 'radni' } }],
             },
             fem: {
-                singular: [{ spelling: 'radna' }],
-                plural: [{ spelling: 'radne' }],
+                singular: [{ stems: { default: 'radna' } }],
+                plural: [{ stems: { default: 'radne' } }],
             },
             neutr: {
-                singular: [{ spelling: 'radn', declension: dukajAdjectiveDeclension }],
-                plural: [{ spelling: 'radn', declension: dukajAdjectiveDeclension }],
+                singular: [{ stems: { default: 'radn' }, declension: dukajAdjectiveDeclension }],
+                plural: [{ stems: { default: 'radn' }, declension: dukajAdjectiveDeclension }],
             },
         },
     }),
@@ -161,16 +161,16 @@ const dukajNouns = [
         id: 'jegomość',
         words: {
             masc: {
-                singular: [{ spelling: 'jegomość' }],
-                plural: [{ spelling: 'ichmoście' }],
+                singular: [{ stems: { default: 'jegomość' } }],
+                plural: [{ stems: { default: 'ichmoście' } }],
             },
             fem: {
-                singular: [{ spelling: 'jejmość' }],
-                plural: [{ spelling: 'ichmoście' }],
+                singular: [{ stems: { default: 'jejmość' } }],
+                plural: [{ stems: { default: 'ichmoście' } }],
             },
             neutr: {
-                singular: [{ spelling: 'jenu', declension: 'mość' }],
-                plural: [{ spelling: 'ich', declension: 'mość' }],
+                singular: [{ stems: { default: 'jenu' }, declension: 'mość' }],
+                plural: [{ stems: { default: 'ich' }, declension: 'mość' }],
             },
         },
         // declension: new NounDeclension({
@@ -232,22 +232,28 @@ const generatorResult = computed(() => {
     const root = generatorWord.value.substring(0, generatorWord.value.length - (template.value.masc?.length ?? 0));
 
     const words: NounWords = {};
-    for (const gender of genders) {
+    for (const gender of availableGenders(config)) {
         for (const numerus of numeri) {
             const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
-            words[gender] ??= {};
-            words[gender][numerus] = (template.value[genderWithNumerus] ?? '').split('/').map((ending) => {
-                let declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
+            let spelling = root + template.value[genderWithNumerus];
+            let declension: NounDeclension | undefined = undefined;
+            if (gender === 'neutr') {
+                declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
                     ? dukajAdjectiveDeclension
                     : dukajDeclension;
                 if (template.value?.neutrPl?.endsWith('i')) {
                     declension = dukajIDeclension;
                 }
-                return {
-                    spelling: root + ending,
-                    declension,
-                };
-            });
+                const normalisedDeclension = normaliseDeclensionByCase(declension[numerus]!);
+                const firstDeclension = Object.values(normalisedDeclension)[0].suffixes[0];
+                spelling = spelling.substring(0, spelling.length - firstDeclension.length);
+            }
+
+            words[gender] ??= {};
+            words[gender][numerus] = [{
+                stems: { default: spelling },
+                declension,
+            }];
         }
     }
 
@@ -275,7 +281,7 @@ onMounted(async () => {
         <div class="d-flex flex-column flex-md-row">
             <div>
                 <T>nouns.dukajNouns.info</T>
-                <CensusStat type="nouns" item="dukatywy" colour="info" />
+                <CensusStat :types="['nouns']" :items="['dukatywy']" colour="info" />
                 <Share :title="$t('nouns.dukajNouns.header')" />
             </div>
             <figure>
@@ -331,7 +337,7 @@ onMounted(async () => {
                 <div class="d-flex flex-column flex-md-row">
                     <div v-for="numerus of numeri" :key="numerus" class="p-3">
                         <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: dukajExtendedDeclension }" :numerus />
+                        <NounsDeclension :word="{ stems: { default: '' }, declension: dukajExtendedDeclension }" :numerus />
                     </div>
                 </div>
             </div>

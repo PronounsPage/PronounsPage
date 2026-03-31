@@ -1,21 +1,15 @@
 <script setup lang="ts">
-import type { Noun, NounRaw } from '#shared/classes.ts';
+import type { Noun } from '#shared/classes.ts';
 import { fromUnionEntries, PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
-import { filterIrregularWords, genders } from '#shared/nouns.ts';
-import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '#shared/nouns.ts';
-import { loadNounAbbreviations } from '~/src/data.ts';
+import { availableGenders, availableNumeri, filterIrregularWords, resolveDeclensionByCase } from '#shared/nouns.ts';
+import type { NounFormValue, NounWords } from '#shared/nouns.ts';
+import { loadNounAbbreviations, loadNounsData } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
-
-interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
-    words: Record<Gender, Record<Numerus, NounWord[]>>;
-    classInstance: NounClassInstance | null;
-    categories: NonNullable<NounRaw['categories']>;
-}
 
 const emptyForm = (config: Config): NounFormValue => {
     return {
-        words: fromUnionEntries(genders.map((gender) => {
+        words: fromUnionEntries(availableGenders(config).map((gender) => {
             return [gender, {
                 singular: !config.nouns.conventions?.enabled ? [{ spelling: '' }] : [],
                 plural: config.nouns.pluralsRequired ? [{ spelling: '' }] : [],
@@ -29,11 +23,17 @@ const emptyForm = (config: Config): NounFormValue => {
 };
 
 const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
-    return fromUnionEntries(genders.map((gender) => {
-        return [gender, {
-            singular: words[gender]?.singular ?? [],
-            plural: words[gender]?.plural ?? [],
-        }];
+    return fromUnionEntries(availableGenders(config).map((gender) => {
+        return [gender, fromUnionEntries(availableNumeri(config).map((numerus) => {
+            return [numerus, words[gender]?.[numerus]?.map((word) => {
+                let spelling = word.stems.default;
+                if (config.nouns.declension?.detect) {
+                    const declensionByCase = resolveDeclensionByCase(word, numerus, nounsData);
+                    spelling += declensionByCase?.[firstCaseAbbreviation].suffixes[0] ?? '';
+                }
+                return { spelling };
+            }) ?? []];
+        }))];
     }));
 };
 
@@ -66,9 +66,9 @@ const applyTemplate = async (template: Noun): Promise<void> => {
     form.value = {
         words: fillMissingVariants(template.words),
         classInstance: null,
-        categories: template.categories ?? [],
-        sources: template.sources,
-        base: template.id,
+        categories: form.value.categories ?? [],
+        sources: form.value.sources,
+        base: form.value.base,
     };
     templateVisible.value = false;
     await nextTick();
@@ -108,7 +108,8 @@ const focus = (editable = true): void => {
 
 defineExpose({ edit, focus });
 
-const abbreviations = await loadNounAbbreviations();
+const [nounsData, abbreviations] = await Promise.all([loadNounsData(), loadNounAbbreviations()]);
+const firstCaseAbbreviation = Object.keys(nounsData.cases ?? {})[0];
 const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => ({}) });
 </script>
 
@@ -132,7 +133,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                     <T>nouns.submit.regular.header</T>
                 </h5>
                 <div class="p-3 border border-top-0 mb-3">
-                    <NounsRegularWordsSubform v-model="form.classInstance" class="mb-2" />
+                    <NounsRegularWordsSubform v-model="form.classInstance" />
                 </div>
                 <h5 class="border mb-0 p-3 bg-light">
                     <Icon v="stream" />

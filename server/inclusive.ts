@@ -1,8 +1,9 @@
 import SQL from 'sql-template-strings';
 
-import { PermissionAreas, sortClearedLinkedText } from '#shared/helpers.ts';
+import type { Database } from './db.ts';
+
+import { PermissionAreas, sortClearedEntryKeys } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
-import type { Database } from '~~/server/db.ts';
 
 interface InclusiveRow {
     id: string;
@@ -26,7 +27,7 @@ export const getInclusiveEntries = defineCachedFunction(async (
     isGranted: IsGrantedFn,
     locale: string,
 ) => {
-    return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
+    return sortClearedEntryKeys(await db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
             LEFT JOIN users u ON i.author_id = u.id
             WHERE i.locale = ${locale}

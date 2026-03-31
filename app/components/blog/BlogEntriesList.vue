@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import Columnist from 'avris-columnist';
-
-import type { Post } from '#shared/blog/metadata.ts';
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 
 const props = withDefaults(defineProps<{
-    posts: string[] | Post[];
+    posts: string[] | MarkdownPostData[];
     details?: boolean;
     col?: number;
 }>(), {
@@ -18,37 +16,29 @@ const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`,
         return [];
     }
     if (typeof props.posts[0] === 'object') {
-        return props.posts as Post[];
+        // already loaded
+        return props.posts as MarkdownPostData[];
     }
-    return await $fetch('/api/blog', {
+    return await $fetch<MarkdownPostData[]>('/api/blog', {
         query: {
             locale: config.locale,
             slugs: props.posts,
         },
     });
-});
-
-const entries = useTemplateRef<HTMLDivElement>('entries');
-onMounted(async () => {
-    if (entries.value) {
-        const columnist = new Columnist(entries.value);
-        columnist.start();
-    }
+}, {
+    default: () => [],
 });
 </script>
 
 <template>
-    <div ref="entries" class="columnist-wall row">
-        <div v-for="post in postsFull" :key="post.slug" :class="`columnist-column col-12 col-sm-6 col-md-${col} mb-3`">
+    <Columnist :items="postsFull" item-key="slug" :column-class="`col-12 col-sm-6 col-md-${col} mb-3`">
+        <template #default="{ item: post }">
             <BlogEntry :post :details />
-        </div>
-    </div>
+        </template>
+    </Columnist>
 </template>
 
 <style lang="scss" scoped>
-    .columnist-wall > .columnist-column {
-        transition: margin-top .2s ease-in-out;
-    }
     .post-title {
         text-wrap: balance;
     }

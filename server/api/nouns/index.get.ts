@@ -1,8 +1,8 @@
+import { getLocale, loadConfig, loadNounsData } from '#server/data.ts';
+import { buildNoun, getNounEntries } from '#server/nouns.ts';
 import type { Noun } from '#shared/classes.ts';
 import { genders, numeri, resolveFirstDeclension } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
-import { getLocale, loadConfig, loadNounsData } from '~~/server/data.ts';
-import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
 
 const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
     const downgradedNoun: Record<string, unknown> = {
@@ -22,13 +22,14 @@ const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
 };
 
 export default defineEventHandler(async (event) => {
+    // TODO: tag as public
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const query = getQuery(event);
 
     const { isGranted } = await useAuthentication(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
     const nouns = await getNounEntries(db, isGranted, locale);
     if (query.version !== '2') {
         const config = await loadConfig(locale);

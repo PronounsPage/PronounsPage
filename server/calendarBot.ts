@@ -5,9 +5,7 @@ import type { ReadStream } from 'node:fs';
 
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
-// @ts-expect-error Mastodon doesn't have type declarations
-import Mastodon from 'mastodon';
-import Twitter from 'twitter';
+import { createRestAPIClient as Mastodon } from 'masto';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
@@ -20,7 +18,6 @@ const locales = buildLocaleList('_');
 type BlueskyId = { uri: string; cid: string };
 
 type PublisherIds = {
-    twitter: string;
     mastodon: string;
     bluesky: BlueskyId;
 };
@@ -35,33 +32,6 @@ type Publishers = {
 };
 
 const publishers: Publishers = {
-    async twitter(
-        tweet: string,
-        _image: ReadStream | null,
-        _rootId: string | undefined,
-        previousId: string | undefined,
-        _locale: string,
-    ) {
-        const client = new Twitter({
-            consumer_key: process.env.TWITTER_CALENDAR_CONSUMER_KEY!,
-            consumer_secret: process.env.TWITTER_CALENDAR_CONSUMER_SECRET!,
-            access_token_key: process.env.TWITTER_CALENDAR_ACCESS_TOKEN_KEY!,
-            access_token_secret: process.env.TWITTER_CALENDAR_ACCESS_TOKEN_SECRET!,
-        });
-
-        try {
-            const tweetResponse = await client.post('statuses/update', {
-                status: tweet,
-                ...previousId ? { in_reply_to_status_id: previousId } : {},
-            });
-            console.log(tweetResponse);
-
-            return tweetResponse.id_str;
-        } catch (error) {
-            console.error(error);
-            Sentry.captureException(error);
-        }
-    },
     async mastodon(
         tweet: string,
         image: ReadStream | null,
@@ -69,20 +39,25 @@ const publishers: Publishers = {
         previousId: string | undefined,
         locale: string,
     ) {
-        const client = new Mastodon({
-            access_token: process.env.MASTODON_CALENDAR_ACCESS_TOKEN,
-            api_url: `https://${process.env.MASTODON_CALENDAR_INSTANCE}/api/v1/`,
+        const client = Mastodon({
+            url: `https://${process.env.MASTODON_CALENDAR_INSTANCE}`,
+            accessToken: process.env.MASTODON_CALENDAR_ACCESS_TOKEN,
         });
 
         const mediaIds = [];
         if (image) {
             try {
-                const mediaResponse = await client.post('media', {
-                    file: image,
+                const chunks = [];
+                for await (const chunk of image) {
+                    chunks.push(chunk);
+                }
+
+                const mediaResponse = await client.v1.media.create({
+                    file: new Blob(chunks, { type: 'image/png' }),
                     description: 'Screenshot of the link above',
                 });
                 console.log(mediaResponse);
-                mediaIds.push(mediaResponse.data.id);
+                mediaIds.push(mediaResponse.id);
             } catch (error) {
                 console.error(error);
                 Sentry.captureException(error);
@@ -92,20 +67,20 @@ const publishers: Publishers = {
         const language = tweet.match(/^\[(.*)]/)![1];
 
         try {
-            const tweetResponse = await client.post('statuses', {
+            const tweetResponse = await client.v1.statuses.create({
                 status: tweet,
-                media_ids: mediaIds,
+                mediaIds,
                 visibility: 'unlisted',
                 ...previousId
                     ? {
-                            in_reply_to_id: previousId,
-                            spoiler_text: language,
+                            inReplyToId: previousId,
+                            spoilerText: language,
                         }
                     : {},
                 language: locale,
             });
-            console.log(tweetResponse.data);
-            return tweetResponse.data.id;
+            console.log(tweetResponse);
+            return tweetResponse.id;
         } catch (error) {
             console.error(error);
             Sentry.captureException(error);

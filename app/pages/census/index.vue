@@ -25,7 +25,16 @@ if (!config.census.enabled) {
 }
 
 const finishedAsyncData = useFetch('/api/census/finished');
-const countResponsesAsyncData = useFetch('/api/census/count');
+const countResponsesAsyncData = useFetch('/api/census/count', {
+    default: () => ({
+        all: 0,
+        nonbinary: 0,
+        usable: 0,
+        awaiting: 0,
+        graphs: {},
+    }),
+});
+
 await Promise.all([finishedAsyncData, countResponsesAsyncData]);
 
 const finished = finishedAsyncData.data;
@@ -47,15 +56,20 @@ onBeforeRouteLeave(async (to, from, next) => {
 const store = useMainStore();
 const user = store.user;
 
-type SortedCensusQuestion =
-    CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion;
+const latestEdition = config.census.editions![config.census.latestEdition!];
+const editions = Object.keys(config.census.editions!).sort().reverse();
+const selectedEdition = ref(config.census.latestEdition!);
 
-const questions = config.census.questions.map((question): SortedCensusQuestion => {
+type SortedCensusQuestion =
+    (CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion) & { _key: string };
+
+const questions = Object.entries(latestEdition.questions).map(([key, question]): SortedCensusQuestion => {
     switch (question.type) {
         case 'radio':
         case 'checkbox':
             return {
                 ...question,
+                _key: key,
                 optionsSorted: question.randomise
                     ? [
                             ...question.optionsFirst || [],
@@ -65,24 +79,20 @@ const questions = config.census.questions.map((question): SortedCensusQuestion =
                     : question.options,
             };
         default:
-            return question;
+            return { ...question, _key: key };
     }
 });
 
 const agreement = ref(false);
 const q = ref<number | null>(null);
-const answers = ref<Record<number, string | string[] | null>>(buildDict(function* () {
-    let i = 0;
+const answers = ref<Record<string, string | string[] | null>>(buildDict(function* () {
     for (const question of questions) {
-        yield [i, question.type === 'checkbox' ? [] : null];
-        i++;
+        yield [question._key, question.type === 'checkbox' ? [] : null];
     }
 }));
-const writins = ref<Record<number, string>>(buildDict(function* () {
-    let i = 0;
-    for (const _question of questions) {
-        yield [i, ''];
-        i++;
+const writins = ref<Record<string, string>>(buildDict(function* () {
+    for (const question of questions) {
+        yield [question._key, ''];
     }
 }));
 const cw = ref(false);
@@ -97,13 +107,14 @@ const stepValid = computed((): boolean => {
     if (q.value === null || question.value === null) {
         return false;
     }
-    if (writins.value[q.value] !== '') {
+    const qKey = question.value._key;
+    if (writins.value[qKey] !== '') {
         return true;
     }
     if (question.value.optional) {
         return true;
     }
-    const answer = answers.value[q.value];
+    const answer = answers.value[qKey];
     if (question.value.type === 'radio') {
         return answer !== undefined && answer !== null;
     }
@@ -120,8 +131,8 @@ const stepValid = computed((): boolean => {
     return true;
 });
 
-const start = DateTime.fromISO(config.census.start).toLocal();
-const end = DateTime.fromISO(config.census.end).toLocal();
+const start = DateTime.fromISO(latestEdition.start).toLocal();
+const end = DateTime.fromISO(latestEdition.end).toLocal();
 
 const open = computed(() => {
     const now = DateTime.utc();
@@ -131,7 +142,7 @@ const open = computed(() => {
     return now >= start && now <= end;
 });
 
-const finishedEditionKey = `census-${config.census.edition}-finished`;
+const finishedEditionKey = `census-${config.census.latestEdition}-finished`;
 
 const questionform = useTemplateRef('questionform');
 watch(q, async (newValue, oldValue) => {
@@ -157,7 +168,7 @@ watch(q, async (newValue, oldValue) => {
             writins: JSON.stringify(writins.value),
         });
         finished.value = true;
-        window.localStorage.setItem(finishedEditionKey, `${config.census.edition}`);
+        window.localStorage.setItem(finishedEditionKey, `${config.census.latestEdition}`);
     }
     await nextTick();
     if (questionform.value) {
@@ -168,7 +179,7 @@ watch(q, async (newValue, oldValue) => {
 onMounted(async () => {
     if (import.meta.client && !user) {
         const finishedEdition = window.localStorage.getItem(finishedEditionKey) ?? '0';
-        finished.value = config.census.edition && parseInt(finishedEdition) === parseInt(config.census.edition);
+        finished.value = !!(config.census.latestEdition && parseInt(finishedEdition) === parseInt(config.census.latestEdition));
         if (!finished.value) {
             finished.value = await $fetch('/api/census/finished');
         }
@@ -191,9 +202,16 @@ const startSurvey = () => {
         <template v-if="q === null || question === null">
             <section v-if="$isGranted(PermissionAreas.Census)">
                 <div class="alert alert-info">
-                    <a href="/api/census/export" class="btn btn-outline-secondary btn-sm float-end">
-                        <Icon v="download" />
-                    </a>
+                    <div class="float-end d-flex gap-1">
+                        <select v-model="selectedEdition" class="form-select form-select-sm">
+                            <option v-for="edition in editions" :key="edition" :value="edition">
+                                {{ edition }}
+                            </option>
+                        </select>
+                        <a :href="`/api/census/${selectedEdition}/export`" class="btn btn-outline-secondary btn-sm">
+                            <Icon v="download" />
+                        </a>
+                    </div>
 
                     <p>{{ countResponses.all }} <T>census.replies</T></p>
                     <ul>
@@ -225,9 +243,9 @@ const startSurvey = () => {
                     <T v-else>census.descriptionClosed</T>
                 </div>
                 <div class="col-12 col-lg-6">
-                    <div v-if="Object.keys(config.census.results).length > 0" class="alert alert-info">
+                    <div v-if="Object.keys(latestEdition.results ?? {}).length > 0" class="alert alert-info">
                         <ul class="list-unstyled mb-0">
-                            <li v-for="(text, link) in config.census.results" :key="link" class="h5 m-3">
+                            <li v-for="(text, link) in latestEdition.results" :key="link" class="h5 m-3">
                                 <router-link v-if="typeof text === 'string'" :to="`/blog/${link}`">
                                     <Icon v="file-chart-line" />
                                     {{ text }}
@@ -302,7 +320,7 @@ const startSurvey = () => {
             </p>
             <div v-if="question.instruction" class="alert alert-info small">
                 <p v-for="(line, i) in question.instruction" :key="i" :class="i === question.instruction.length - 1 ? 'mb-0' : ''">
-                    <LinkedText :text="line" />
+                    <RenderMF2 :text="line" />
                 </p>
             </div>
             <div v-if="question.cw" class="form-check form-switch my-2">
@@ -317,7 +335,7 @@ const startSurvey = () => {
                     <div v-for="[option, help] in question.optionsSorted" :key="option" class="form-check mb-2">
                         <label class="form-check-label small">
                             <input
-                                v-model="answers[q]"
+                                v-model="answers[question._key]"
                                 type="radio"
                                 class="form-check-input"
                                 :name="`question${q}`"
@@ -325,13 +343,13 @@ const startSurvey = () => {
                                 required
                             >
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
-                            <span v-else><LinkedText :text="option" /></span>
+                            <span v-else><RenderMF2 :text="option" /></span>
                             <template v-if="help">
                                 <template v-if="question.expandedHelp">
                                     <br>
-                                    <span class="text-muted"><LinkedText :text="help" /></span>
+                                    <span class="text-muted"><RenderMF2 :text="help" /></span>
                                 </template>
-                                <span v-else class="text-muted">(<LinkedText :text="help" />)</span>
+                                <span v-else class="text-muted">(<RenderMF2 :text="help" />)</span>
                             </template>
                         </label>
                     </div>
@@ -339,25 +357,25 @@ const startSurvey = () => {
                 <div v-else-if="question.type === 'checkbox'" :class="['form-group', question.optionsSorted.length > 10 ? 'multi-column' : '']">
                     <div v-for="[option, help] in question.optionsSorted" :key="option" class="form-check mb-2">
                         <label class="form-check-label small">
-                            <input v-model="answers[q]" type="checkbox" class="form-check-input" :value="option">
+                            <input v-model="answers[question._key]" type="checkbox" class="form-check-input" :value="option">
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
-                            <span v-else><LinkedText :text="option" /></span>
+                            <span v-else><RenderMF2 :text="option" /></span>
                             <template v-if="help">
                                 <template v-if="question.expandedHelp">
                                     <br>
-                                    <span class="text-muted"><LinkedText :text="option" /></span>
+                                    <span class="text-muted"><RenderMF2 :text="option" /></span>
                                 </template>
-                                <span v-else class="text-muted">(<LinkedText :text="help" />)</span>
+                                <span v-else class="text-muted">(<RenderMF2 :text="help" />)</span>
                             </template>
                         </label>
                     </div>
                 </div>
                 <div v-else-if="question.type === 'text'" class="form-group">
-                    <input v-model="answers[q]" type="text" class="form-control" required>
+                    <input v-model="answers[question._key]" type="text" class="form-control" required>
                 </div>
                 <div v-else-if="question.type === 'number'" class="form-group">
                     <input
-                        v-model="answers[q]"
+                        v-model="answers[question._key]"
                         type="number"
                         class="form-control"
                         :min="question.min"
@@ -366,11 +384,11 @@ const startSurvey = () => {
                     >
                 </div>
                 <div v-else-if="question.type === 'textarea'" class="form-group">
-                    <textarea v-model="answers[q]" class="form-control"></textarea>
+                    <textarea v-model="answers[question._key]" class="form-control"></textarea>
                 </div>
 
                 <div v-if="question.writein" class="form-group">
-                    <input v-model="writins[q]" type="text" class="form-control form-control-sm" :placeholder="$t('census.writein')">
+                    <input v-model="writins[question._key]" type="text" class="form-control form-control-sm" :placeholder="$t('census.writein')">
                 </div>
             </form>
 

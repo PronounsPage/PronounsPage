@@ -1,9 +1,17 @@
 # Naprawmy buga w programach sprawdzających pisownię – rodzaj neutralny jest poprawny!
 
-<small>2021-11-04 | [Kolektyw „Rada Języka Neutralnego”](/kolektyw-rjn)</small>
+::imprint
+---
+published: '2021-11-04'
+authors:
+    - "Kolektyw „Rada Języka Neutralnego”": "/kolektyw-rjn"
+----
+::
 
-{details=<span class="badge bg-dark">English version</span> Let’s fix a bug in spellcheckers – Polish has a neutral grammatical gender!}
+::prose-details
+<span class="badge bg-dark">English version</span> Let’s fix a bug in spellcheckers – Polish has a neutral grammatical gender!
 
+#content
 Polish has three grammatical genders (in singular): masculine, feminine and neuter.
 Unfortunately, spellcheckers and autocorrects are completely ignoring the existence of the latter
 when it comes to 1st and 2nd person of the past tense.
@@ -37,10 +45,9 @@ and asking them to implement the fix.
 For more information about neuter in Polish, examples of its usage in cultural texts,
 academic papers about nonbinary language in Polish, and other materials,
 please check out the website [zaimki.pl](https://zaimki.pl) and don’t hesitate to contact us at [kontakt@zaimki.pl](mailto:kontakt@zaimki.pl).
+::
 
-{/details}
-
-<p class="text-center"><img src="/img/pl/blog/autokorekta.png" class="hero border" alt="Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”"></p>
+![Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”](/img/pl/blog/autokorekta.png){.hero .border}
 
 Język polski ma w liczbie pojedynczej trzy normatywne rodzaje gramatyczne: męski, żeński i ~~nijaki~~ [neutralny](/pytania#nijaki).
 Niestety, programy sprawdzające i autokorygujące pisownię zdają się ten fakt zupełnie ignorować,
@@ -77,20 +84,17 @@ zapraszamy na [zaimki.pl](https://zaimki.pl) oraz do kontaktu mailowego na adres
 
 — [Rada Języka Neutralnego](/kolektyw-rjn)
 
-<section class="alert alert-success d-flex">
-    <img src="/img/isjp.svg" alt="Logo ISJP: biało-czerwone serce" class="mx-3" style="height: 3em">
-    <p class="mb-0">
-        <strong>Aktualizacja</strong>: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.<br>
-        Zapraszamy na <a href="https://isjp.zaimki.pl" target="_blank" rel="noopener"><strong>isjp.zaimki.pl</strong></a>!
-    </p>
-</section>
+::prose-alert{variant='success' .d-flex}
+![Logo ISJP: biało-czerwone serce](/img/isjp.svg){.mx-3 .no-prose style="height: 3em"}
+:::p{.mb-0}
+**Aktualizacja**: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.  
+Zapraszamy na [**isjp.zaimki.pl**](https://isjp.zaimki.pl)!
+:::
+::
 
-<section>
-    <a href="https://chng.it/gFxppJDc" target="_blank" class="btn btn-primary btn-lg d-block-force">
-        <span class="fal fa-signature"></span>
-        Podpisz petycję na change.org
-    </a>
-</section>
+::large-button{link='https://chng.it/gFxppJDc'}
+:prose-icon{v='signature'} Podpisz petycję na change.org
+::
 
 ## Instrukcje zgłaszania błędów w oprogramowaniu:
 
@@ -102,8 +106,13 @@ W komentarzu lub wiadomości dobrze jest podać źródła,
 powołać się na osoby z autorytetem w dziedzinie językoznawstwa,
 artykuły, wywiady, teksty kultury etc. – lub załączyć link do powyższej petycji.
 
-{details={favicon=sjp.pl/favicon.ico} SJP.pl: {favicon=libreoffice.org/themes/libreofficenew/favicon.ico} LibreOffice, {favicon=mozilla.org/media/img/favicons/firefox/browser/apple-touch-icon.79c2abeb4e35.png} Firefox, {favicon=google.com/chrome/static/images/favicons/favicon-32x32.png} Chrome}
+::prose-details
+![Favicon](https://sjp.pl/favicon.ico){.favicon .no-prose} SJP.pl: 
+![Favicon](https://libreoffice.org/themes/libreofficenew/favicon.ico){.favicon .no-prose} LibreOffice,
+![Favicon](https://mozilla.org/media/img/favicons/firefox/browser/apple-touch-icon.79c2abeb4e35.png){.favicon .no-prose} Firefox,
+![Favicon](https://google.com/chrome/static/images/favicons/favicon-32x32.png){.favicon .no-prose} Chrome
 
+#content
 Wiele programów open source, jak
 [LibreOffice](https://github.com/LibreOffice/dictionaries/blob/master/pl_PL/README_pl.txt),
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/polish-spellchecker-dictionary/)
@@ -123,11 +132,12 @@ bo użytkownicy myśleli że są błędne (więc zamiast edukować, słownik wol
 bo nie wszystkie słowa muszą być w słowniku…
 Nie planują ich przywrócić. Zmisgenderyzowali też osobę, z którą pisali.
 [(Watek z treścią konwersacji)](https://twitter.com/neutratywy/status/1458110112292298759)
+::
 
-{/details}
+::prose-details
+![Favicon](https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico){.favicon .no-prose} Google Docs
 
-{details={favicon=ssl.gstatic.com/docs/documents/images/kix-favicon7.ico} Google Docs}
-
+#content
 Po kliknięciu na podkreślone na czerwono słowo wybierz ikonę okienka dialogowego z wykrzyknikiem. Potem wybierz „Podaj więcej informacji”.
 
 Pojawi się okienko „Komentarze dotyczące sugestii”. Zarówno przy „Mój pierwotny tekst…” jak i „Sugestia to…” zaznacz opcję „Poprawnie” –
@@ -139,33 +149,36 @@ by program nie zaznaczał słów z końcówkami dla rodzaju neutralnego w 1. i 2
 ---
 
 `Google Docs` → `Pomoc` → `Pomóż w ulepszaniu`
+::
 
-{/details}
+::prose-details
+![Favicon](https://ssl.gstatic.com/translate/favicon.ico){.favicon .no-prose} Google Translate
 
-{details={favicon=ssl.gstatic.com/translate/favicon.ico} Google Translate}
-
+#content
 W okienku z polskim tłumaczeniem obcego tekstu kliknij na przycisk „Zaproponuj zmianę” i wpisz wersję neutralną.
 
 Możesz również kliknąć na „Send feedback” w prawym dolnym rogu, by wpisać wiadomość do ekipy Google Translate.
 
 ![Screenshoty procesu opisanego powyżej](/img/pl/blog/spellcheck-google-translate.png)
+::
 
-{/details}
+::prose-details
+![Favicon](https://c.s-microsoft.com/favicon.ico?v2){.favicon .no-prose} Microsoft Office, Microsoft Word
 
-{details={favicon=c.s-microsoft.com/favicon.ico?v2} Microsoft Office, Microsoft Word}
-
+#content
 W menu „Pomoc” kliknij na „Feedback”, a następnie „Coś mi się nie podoba”.
+::
 
-{/details}
+::prose-details
+![Favicon](https://apple.com/favicon.ico){.favicon .no-prose} Apple, iPhone keyboard
 
-{details={favicon=apple.com/favicon.ico} Apple, iPhone keyboard}
-
+#content
 Wypełnij formularz na stronie [Apple](https://www.apple.com/feedback/iphone/).
+::
 
-{/details}
+::prose-details
+![Favicon](https://android.com/favicon.ico){.favicon .no-prose} Android keyboard (GBoard)
 
-{details={favicon=android.com/favicon.ico} Android keyboard (GBoard)}
-
+#content
 Podążaj za [instrukcją ze strony Google](https://support.google.com/gboard/answer/9430776?hl=en&ref_topic=9023899).
-
-{/details}
+::

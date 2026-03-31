@@ -1,6 +1,6 @@
 # Graphical representation of languages?
 
-<small>2024-08-18 | [@andrea](/@andrea)</small>
+:imprint{published='2024-08-18' :authors='["@andrea"]'}
 
 ![A collage of a bunch of methods mentioned later in the article (list of languages with graphemes, a map, Duolingo's flags, combined flags…)](/img/en/blog/graphical-languages/graphical-languages.png)
 
@@ -35,7 +35,7 @@ but embedding an Esperanto or Basque flag in a text would require way more effor
 People have been designing flags that would represent languages better than country flags – for example
 by combining elements of flags of countries where the language is spoken. Here's a fun video exploring a bunch of ideas:
 
-{embed=//youtube.com/embed/2I3UJkDmMco=What are "Language Flags?" (And Should They Exist?)}
+:video-embed{source='https://youtube.com/embed/2I3UJkDmMco' title='What are "Language Flags?" (And Should They Exist?)'}
 
 As the number of language versions of our project grows, we've been discussing ideas to make it easier to find the one people are looking for 
 – without using country flags.

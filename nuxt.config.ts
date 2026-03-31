@@ -1,17 +1,13 @@
 import childProcess from 'node:child_process';
 import { promisify } from 'node:util';
-import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
-import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
-import adsInternal from './moderation/adsInternal.js';
-import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
@@ -33,12 +29,6 @@ const configByLocale: Record<string, Config> = Object.fromEntries(await Promise.
     return [localeCode, await loadSuml<Config>(`locale/${localeCode}/config.suml`)];
 })));
 
-let __dirname = new URL('.', import.meta.url).pathname;
-if (process.platform === 'win32') {
-    // A small hack, for Windows can't have nice things.
-    __dirname = __dirname.slice(1);
-}
-
 const compilerOptions = {
     allowImportingTsExtensions: true,
     noUncheckedIndexedAccess: false,
@@ -50,13 +40,21 @@ const esBuildOptions = {
     },
 };
 
+const expressManagedRoutes = [
+    '/api/user/social/**',
+    '/api/user/social-redirect/**',
+    '/api/connect/**',
+];
+
 export default defineNuxtConfig({
     modules: [
         '@pinia/nuxt',
+        '@nuxtjs/mdc',
         '@nuxtjs/plausible',
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
         '@nuxt/eslint',
+        '@sentry/nuxt/module',
     ],
     devtools: {
         enabled: true,
@@ -67,6 +65,11 @@ export default defineNuxtConfig({
     vue: {
         compilerOptions: {
             whitespace: 'preserve',
+        },
+    },
+    mdc: {
+        components: {
+            prose: true,
         },
     },
     runtimeConfig: {
@@ -87,17 +90,27 @@ export default defineNuxtConfig({
             sentry: {
                 dsn: '',
             },
-            adsInternal,
+            discord: {
+                clientId: '',
+                redirectUri: '',
+            },
+        },
+        discord: {
+            token: '',
+            clientSecret: '',
         },
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
-    sourcemap: true,
+    sourcemap: {
+        client: 'hidden',
+    },
     compatibilityDate: '2024-07-06',
     nitro: {
         typescript: {
             tsConfig: {
                 compilerOptions,
+                include: ['../sentry.server.config.ts'],
             },
         },
         rollupConfig: {
@@ -124,26 +137,15 @@ export default defineNuxtConfig({
             },
         },
     },
-    serverHandlers: [
-        {
-            route: '/api/**',
-            handler: '~~/server/index.ts',
-        },
-    ],
+    serverHandlers: expressManagedRoutes.map((route) => ({
+        route,
+        handler: './server/index.ts',
+    })),
     vite: {
         plugins: [
-            mdPlugin(),
             sumlPlugin(),
             tsvPlugin(),
             yamlPlugin(),
-            sentryVitePlugin({
-                disable: !process.env.SENTRY_AUTH_TOKEN,
-                telemetry: false,
-                org: process.env.SENTRY_ORG,
-                project: process.env.SENTRY_PROJECT,
-                authToken: process.env.SENTRY_AUTH_TOKEN,
-                applicationKey: 'pronounspageapp',
-            }),
         ],
         css: {
             preprocessorOptions: {
@@ -160,10 +162,10 @@ export default defineNuxtConfig({
         },
         resolve: {
             alias: {
-                '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
-                '~@vuepic': path.resolve(__dirname, 'node_modules/@vuepic'),
-                '~avris-sorter': path.resolve(__dirname, 'node_modules/avris-sorter'),
-                '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
+                '~@fortawesome': await resolvePath('node_modules/@fortawesome'),
+                '~@vuepic': await resolvePath('node_modules/@vuepic'),
+                '~avris-sorter': await resolvePath('node_modules/avris-sorter'),
+                '~bootstrap': await resolvePath('node_modules/bootstrap'),
             },
         },
         esbuild: esBuildOptions,
@@ -172,25 +174,35 @@ export default defineNuxtConfig({
                 // list dependencies which trigger “optimized dependencies changed. reloading”
                 // https://github.com/nuxt/nuxt/discussions/27700
                 '@floating-ui/vue',
+                '@sentry/browser',
+                '@vue/devtools-core',
+                '@vue/devtools-kit',
                 '@vuepic/vue-datepicker',
                 '@vueuse/core',
-                'avris-columnist',
+                'avris-columnist', // CJS
                 'avris-futurus',
                 'avris-sorter',
                 'chart.js/auto',
                 'clipboard',
-                'generic-diff',
+                'generic-diff', // CJS
                 'html2canvas',
+                'jose',
+                'js-base64',
+                'luxon',
                 'markdown-it',
                 'markdown-it-mark',
                 'markdown-it-sub',
                 'markdown-it-sup',
-                'nepali-calendar-js',
-                'qr-code-styling',
-                'suml',
+                'messageformat',
+                'nepali-calendar-js', // CJS
+                'qr-code-styling', // CJS
+                'sha1', // CJS
+                'simple-icons',
+                'suml', // CJS
+                'ulid',
                 'uuid',
-                'vuedraggable',
-                'zh_cn_zh_tw',
+                'vuedraggable', // CJS
+                'zh_cn_zh_tw', // CJS
             ],
         },
         server: {
@@ -211,9 +223,16 @@ export default defineNuxtConfig({
                 ...compilerOptions,
                 paths: {
                     '~~/*': ['../*'],
+                    '#shared/*': ['../shared/*'],
                 },
             },
-            include: ['../eslint.config.ts', '../vitest.config.ts', '../shared/types/*.d.ts', '../helpers/**/*'],
+            include: [
+                '../eslint.config.ts',
+                '../sentry.scripts.config.ts',
+                '../vitest.config.ts',
+                '../shared/types/*.d.ts',
+                '../helpers/**/*',
+            ],
         },
         sharedTsConfig: {
             compilerOptions,
@@ -306,5 +325,15 @@ export default defineNuxtConfig({
                 },
             ],
         },
+    },
+    sentry: {
+        telemetry: false,
+        org: process.env.SENTRY_ORG,
+        project: process.env.SENTRY_PROJECT,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        unstable_sentryBundlerPluginOptions: {
+            applicationKey: 'pronounspageapp',
+        },
+        silent: true,
     },
 });

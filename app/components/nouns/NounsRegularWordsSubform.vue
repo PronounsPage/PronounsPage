@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { watchIgnorable } from '@vueuse/core';
+
 import type { NounClassInstance } from '#shared/nouns.ts';
 import { loadNounsData } from '~/src/data.ts';
 
@@ -7,19 +9,22 @@ const modelValue = defineModel<NounClassInstance | null>({ required: true });
 const stemValues = ref<NounClassInstance['stems']>({});
 const classKey = ref<NounClassInstance['classKey'] | undefined>();
 
-watch(modelValue, () => {
+const { ignoreUpdates } = watchIgnorable(modelValue, () => {
+    console.log('update!', modelValue.value);
     stemValues.value = modelValue.value?.stems ?? {};
     classKey.value = modelValue.value?.classKey;
-});
+}, { deep: true });
 
 const hasStems = computed(() => {
     return Object.values(stemValues.value).some((stem) => stem);
 });
 
 watch([classKey, hasStems], () => {
-    if (hasStems.value && classKey.value !== undefined) {
-        modelValue.value = { classKey: classKey.value, stems: stemValues.value };
-    }
+    ignoreUpdates(() => {
+        if (hasStems.value && classKey.value !== undefined) {
+            modelValue.value = { classKey: classKey.value, stems: stemValues.value };
+        }
+    });
 });
 
 const nounsData = await loadNounsData();

@@ -11,7 +11,7 @@ const details = ref(false);
 <template>
     <div>
         <p class="reference">
-            <LinkedText :text="entry.reference" />
+            <RenderMF2 :text="entry.reference" />
             <span v-for="lang in entry.lang || []" :key="lang" class="badge bg-light text-dark border">{{ lang }}</span>
             <a v-if="!details" href="#" class="badge text-bg-light border ms-2" @click.prevent="details = true">
                 <Icon v="angle-right" /> <T>links.translinguistics.details</T>
@@ -22,7 +22,7 @@ const details = ref(false);
         </p>
         <div v-if="details" class="my-2">
             <p v-for="p in entry.abstract" :key="p" class="abstract">
-                <LinkedText :text="p" />
+                <RenderMF2 :text="p" />
             </p>
         </div>
         <ul v-if="details" class="list-inline abstract">

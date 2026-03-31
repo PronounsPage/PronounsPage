@@ -32,7 +32,6 @@ export interface Config {
     pronunciation?: Toggable<PronunciationConfig>;
     sources: Toggable<SourcesConfig>;
     nouns: Toggable<NounsConfig>;
-    community?: CommunityConfig;
     inclusive: Toggable<InclusiveConfig>;
     terminology: Toggable<TerminologyConfig>;
     names: Toggable<NamesConfig>;
@@ -485,13 +484,6 @@ interface NounTemplatesConfig {
     filter?: boolean;
 }
 
-interface CommunityConfig {
-    /**
-     * route path for community (translated)
-     */
-    route: string;
-}
-
 interface InclusiveConfig {
     /**
      * route path for inclusive terms (translated)
@@ -893,15 +885,7 @@ interface CalendarConfig {
     sources?: string[];
 }
 
-interface CensusConfig {
-    /**
-     * route path for census (translated)
-     */
-    route: string;
-    /**
-     * key for the census run, typically the year
-     */
-    edition: string;
+interface CensusEditionConfig {
     /**
      * date when the census opens for submissions
      * @format date-time
@@ -913,21 +897,36 @@ interface CensusConfig {
      */
     end: string;
     /**
-     * which json file to use for fetching in-page stats
-     */
-    latestResults: string;
-    /**
      * which answers for the first question are considered to be relevant for the census
      */
-    relevant: string[];
+    relevant?: string[];
     /**
      * questions of the census
      */
-    questions: CensusQuestion[];
+    questions: Record<string, CensusQuestion>;
     /**
      * result pages of past census (key is a valid blog slug, value is its title)
      */
-    results: Record<string, string | Record<string, string>>;
+    results?: Record<string, string | Record<string, string>>;
+}
+
+interface CensusConfig {
+    /**
+     * route path for census (translated)
+     */
+    route: string;
+    /**
+     * key of the latest census edition, typically the year
+     */
+    latestEdition: string;
+    /**
+     * which json file to use for fetching in-page stats
+     */
+    latestResults?: string;
+    /**
+     * all census editions keyed by year (or other edition identifier)
+     */
+    editions: Record<string, CensusEditionConfig>;
 }
 
 interface CensusBaseQuestion {
@@ -937,9 +936,9 @@ interface CensusBaseQuestion {
     question: string;
     /**
      * whether this questions only shows depending on the answers of another question
-     * (referenced by its 0-indexed number)
+     * (referenced by its key in the questions dict)
      */
-    conditionalOn?: number;
+    conditionalOn?: string;
     /**
      * which value of the referenced question will show this question
      */
@@ -967,6 +966,15 @@ interface CensusBaseQuestion {
      */
     optional?: boolean;
     aggregates?: Record<string, Aggregate>;
+    /**
+     * configuration for how this question appears in census reports
+     */
+    report?: boolean | {
+        also_aggregates?: boolean;
+        remove_underscores?: boolean;
+        transition_only?: boolean;
+        sentiment?: boolean;
+    };
 }
 
 export interface CensusOptionsQuestion extends CensusBaseQuestion {

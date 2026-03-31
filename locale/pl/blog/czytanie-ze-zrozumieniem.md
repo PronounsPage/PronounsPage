@@ -1,6 +1,6 @@
 # Czytanie ze zrozumieniem
 
-<small>2021-02-13 | [@andrea](/@andrea)</small>
+:imprint{published='2021-02-13' :authors='["@andrea"]'}
 
 ![](/img/pl/blog/wpolityce.png)
 

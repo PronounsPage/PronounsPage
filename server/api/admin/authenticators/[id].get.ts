@@ -2,18 +2,12 @@ import SQL from 'sql-template-strings';
 
 import { filterObjectKeys, PermissionAreas } from '#shared/helpers.ts';
 import type { Authenticator } from '#shared/user.ts';
-import type { AuthenticatorRow } from '~~/server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Community) && !isGranted(PermissionAreas.Superuser)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Community, PermissionAreas.Superuser]);
 
-    const db = useDatabase();
+    const db = useDatabase(event);
     const id = getRouterParam(event, 'id');
     return (await db.all<AuthenticatorRow>(SQL`
         SELECT * FROM authenticators

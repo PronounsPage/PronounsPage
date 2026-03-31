@@ -91,6 +91,7 @@
             <p class="small text-muted mt-1">
                 <T>nouns.submit.moderation</T>
             </p>
+            <InlineMarkdownInstructions links />
         </form>
     </section>
     <section v-else ref="section" class="text-center">

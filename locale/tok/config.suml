@@ -29,7 +29,6 @@ pronouns:
 pronunciation:
     enabled: false
     ipa: true
-    voices: ['es-us']
 
 sources:
     enabled: false
@@ -44,9 +43,6 @@ nouns:
     submit: true
     templates:
         enabled: false
-
-community:
-    route: 'kulupu-pi-nasin-toki'
 
 inclusive:
     enabled: false

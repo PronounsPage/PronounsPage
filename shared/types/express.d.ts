@@ -1,14 +1,15 @@
+import type { Database } from '#server/db.ts';
 import type { LocaleCode, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
-import type { Database } from '~~/server/db.ts';
 
 declare global {
     namespace Express {
         interface Request {
             rawUser: User | undefined;
             user: User | null;
-            isGranted: (area?: PermissionAreas, locale?: LocaleCode) => boolean;
+            isGranted: (area?: PermissionAreas | PermissionAreas[], locale?: LocaleCode) => boolean;
             db: Database;
+            auditDb: Database;
             // TODO: this is redundant to @types/express-session, but somehow Typescript does not pick it up
             session: session.Session & Partial<session.SessionData>;
         }

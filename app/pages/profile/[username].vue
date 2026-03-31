@@ -2,13 +2,14 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import type { TermsEntryRaw } from '#shared/classes.ts';
+import type { TermsEntryBasics } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { sleep, PermissionAreas } from '#shared/helpers.ts';
-import opinions from '#shared/opinions.ts';
+import { resolveOpinion } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
 import type { UserWithProfiles, Profile } from '#shared/profile.ts';
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 import type { Authenticator } from '#shared/user.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
@@ -36,7 +37,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 const usernameFromRoute = route.params.username as string;
-const userAsyncData = useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(usernameFromRoute)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
+const userAsyncData = await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(usernameFromRoute)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
 const profile = ref<Partial<Profile> | null>(null);
 watchEffect(() => {
     if (!userAsyncData.data.value) {
@@ -85,7 +86,7 @@ await userAsyncData;
 
 const user = userAsyncData.data;
 
-const terms = ref<TermsEntryRaw[]>([]);
+const terms = ref<TermsEntryBasics[]>([]);
 const cardMenuVisible = ref(false);
 const embedMenuVisible = ref(false);
 const icsMenuVisible = ref(false);
@@ -117,7 +118,7 @@ onMounted(async () => {
         if (isSafari()) {
             await sleep(500); // spread out less important requests, it seems to cause issues on safari
         }
-        terms.value = await $fetch('/api/terms');
+        terms.value = await $fetch('/api/terms/basics');
     }
     if (user.value && multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])) {
         authenticators.value = await $fetch(`/api/admin/authenticators/${user.value.id}`);
@@ -166,29 +167,18 @@ const selectMainPronouns = (profile: Partial<Profile>) => {
         return [];
     }
 
-    const best = [];
-    for (const { value: pronoun, opinion } of profile.pronouns) {
-        const opinionValue = opinions[opinion]?.value;
-        if (opinionValue !== undefined) {
-            if (opinionValue >= 0) {
-                best.push(pronoun);
-            }
-        } else {
-            const customOpinion = profile.opinions?.[opinion];
-            if (customOpinion !== undefined &&
-                customOpinion.colour !== 'grey' &&
-                customOpinion.style !== 'small' &&
-                !['ban', 'slash'].includes(customOpinion.icon) &&
-                !(customOpinion.icon || '').endsWith('-slash')
-            ) {
-                best.push(pronoun);
-            }
-        }
-    }
-
-    return best.slice(0, 3);
+    return profile.pronouns
+        .map(({ value: pronoun, opinion: opinionKey }) => ({
+            pronoun,
+            opinion: resolveOpinion(opinionKey, profile.opinions, translator),
+        }))
+        .filter(({ opinion }) => opinion !== undefined && (opinion.sentiment ?? 0) >= 0)
+        .toSorted((a, b) => (b.opinion!.sentiment ?? 0) - (a.opinion!.sentiment ?? 0))
+        .map(({ pronoun }) => pronoun)
+        .slice(0, 3);
 };
 const impersonate = async () => {
+    // For some reason, nitro is having issues pulling the return type here
     const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
@@ -227,83 +217,86 @@ const embedCode = computed(() => {
 
 <template>
     <Page v-if="user && profile">
-        <section
-            v-if="$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community]) &&
-                user.bannedReason"
-        >
-            <div class="alert alert-warning">
-                <p class="h4">
-                    <Icon v="ban" />
-                    {{ $t('ban.banned') }}
-                </p>
-                <p>{{ user.bannedReason }}</p>
-                <p class="mb-0 small">
-                    <T>ban.appeal</T>
-                </p>
-            </div>
-        </section>
-
-        <AdPlaceholder :phkey="['header', null]" />
-
-        <div class="position-relative">
-            <div
-                v-if="profile.sensitive && profile.sensitive.length && !contentWarningDismissed"
-                class="content-warning text-center"
+        <template #default>
+            <section
+                v-if="$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community]) &&
+                    user.bannedReason"
             >
-                <ContentWarning
-                    :warnings="profile.sensitive"
-                    @dismiss="contentWarningDismissed = true"
-                />
-            </div>
-            <!--
-            <MarkSus @hasSus="hasSus = true">
-                <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
-            </MarkSus>
-            -->
+                <div class="alert alert-warning">
+                    <p class="h4">
+                        <Icon v="ban" />
+                        {{ $t('ban.banned') }}
+                    </p>
+                    <p>{{ user.bannedReason }}</p>
+                    <p class="mb-0 small">
+                        <T>ban.appeal</T>
+                    </p>
+                </div>
+            </section>
 
-            <!-- <ClientOnly> -->
-            <Profile :user="user" :profile="profile" :terms="terms" />
-            <!-- <template #placeholder>
-                    <div class="text-center" style="min-height: 400px">
-                        <Spinner size="5rem" />
-                    </div>
-                </template>
-            </ClientOnly> -->
+            <AdPlaceholder :phkey="['header', null]" />
 
-            <div v-if="profile.sensitive && profile.sensitive.length && contentWarningDismissed" class="text-center">
-                <ContentWarning
-                    :warnings="profile.sensitive"
-                    dismissed
-                    class="small d-inline-block"
-                    @blur="contentWarningDismissed = false"
-                />
-            </div>
-        </div>
+            <div class="position-relative">
+                <div
+                    v-if="profile.sensitive && profile.sensitive.length && !contentWarningDismissed"
+                    class="content-warning text-center"
+                >
+                    <ContentWarning
+                        :warnings="profile.sensitive"
+                        @dismiss="contentWarningDismissed = true"
+                    />
+                </div>
 
-        <Separator icon="heart" />
-        <section v-if="config.blog" class="row">
-            <div class="col-12 col-lg-6">
-                <ShopifyEmbed :col="6" />
-            </div>
-            <div class="col-12 col-lg-6">
-                <Loading :value="latestPosts">
-                    <template #header>
-                        <h2 class="mb-3">
-                            <Icon v="pen-nib" />
-                            <T>links.blogLatest</T>
-                        </h2>
+                <!--
+                <MarkSus @hasSus="hasSus = true">
+                    <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
+                </MarkSus>
+                -->
+
+                <!-- <ClientOnly> -->
+                <Profile :user="user" :profile="profile" :terms="terms" />
+                <!-- <template #placeholder>
+                        <div class="d-flex align-items-center justify-content-center" style="min-height: 400px">
+                            <Spinner size="5rem" />
+                        </div>
                     </template>
-                    <BlogEntriesList :posts="latestPosts!" :col="6" />
-                </Loading>
+                </ClientOnly> -->
+
+                <div v-if="profile.sensitive && profile.sensitive.length && contentWarningDismissed" class="text-center">
+                    <ContentWarning
+                        :warnings="profile.sensitive"
+                        dismissed
+                        class="small d-inline-block"
+                        @blur="contentWarningDismissed = false"
+                    />
+                </div>
             </div>
-        </section>
-        <section v-else>
-            <ShopifyEmbed />
-        </section>
 
-        <CardsBanner />
+            <Separator icon="heart" />
+            <section v-if="config.blog" class="row">
+                <div class="col-12 col-lg-6">
+                    <ShopifyEmbed :col="6" />
+                </div>
+                <div class="col-12 col-lg-6">
+                    <Loading :value="latestPosts">
+                        <template #header>
+                            <h2 class="mb-3">
+                                <Icon v="pen-nib" />
+                                <T>links.blogLatest</T>
+                            </h2>
+                        </template>
+                        <BlogEntriesList :posts="latestPosts! as MarkdownPostData[]" :col="6" />
+                    </Loading>
+                </div>
+            </section>
+            <section v-else>
+                <ShopifyEmbed />
+            </section>
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+            <CardsBanner />
+
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+        </template>
 
         <template #aside-left>
             <ProfileShare :user="user" class="d-none d-xxl-block" :main-pronoun="mainPronoun" />

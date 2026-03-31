@@ -2,14 +2,14 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
-import { LazyDatabase } from './db.ts';
-import type { UserRow } from './express/user.ts';
+import { loadTranslator } from './data.ts';
+import { MainDatabase } from './db.ts';
 import mailer from './mailer.ts';
+import type { UserRow } from './utils/user.ts';
 
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-import { loadTranslator } from '~~/server/data.ts';
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {
@@ -24,7 +24,7 @@ const shouldNotify = (frequency: number) => {
 };
 
 async function notify() {
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
 
     const awaitingModeration = [
         ...await db.all<{ type: 'nouns'; locale: LocaleCode; c: number }>(SQL`

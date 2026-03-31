@@ -1,19 +1,16 @@
 import { sendRedirect } from 'h3';
 
+import { getLocale, loadConfig } from '#server/data.ts';
 import locales from '~~/locale/locales.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import type { LazyDatabase } from '~~/server/db.ts';
 
 /**
  * When the current locale represents a macrolanguage, redirects the user to the
  * appropriate sublanguage based on the Accept-Language header.
  */
 export default defineEventHandler(async (event) => {
-    const { node: { req }, path } = event;
-
-    const locale = getLocale(event);
-    const config = await loadConfig(locale);
+    const { path } = event;
+    const config = await loadConfig(getLocale(event));
 
     if (
         !config.macrolanguage?.enabled ||
@@ -26,7 +23,7 @@ export default defineEventHandler(async (event) => {
     const langswitchPath = path !== '/'
         ? `/langswitch?return=${encodeURIComponent(path)}`
         : '/langswitch';
-    const acceptLanguage = req.headers['accept-language'];
+    const acceptLanguage = getHeader(event, 'accept-language');
 
     // Map individual languages to their locales
     const individualLanguages = config.macrolanguage?.languages || [];
@@ -66,7 +63,7 @@ export default defineEventHandler(async (event) => {
     // If the requested route is for a user profile, get which individual
     // languages the user has a profile for
     if (path.startsWith('/@') && event.context.db) {
-        const db = event.context.db as LazyDatabase;
+        const db = useDatabase(event);
         const username = /^\/@([^/?#]+)/.exec(path)?.[1];
 
         if (!username) {
@@ -91,7 +88,7 @@ export default defineEventHandler(async (event) => {
         const foundLocale = subLocales.get(profiles[0].locale);
 
         if (foundLocale) {
-            return sendRedirect(event, `${foundLocale.url}${req.url}`);
+            return sendRedirect(event, `${foundLocale.url}${path}`);
         }
 
         return sendRedirect(event, langswitchPath);
@@ -124,5 +121,5 @@ export default defineEventHandler(async (event) => {
         return sendRedirect(event, langswitchPath);
     }
 
-    return sendRedirect(event, `${localeDescription.url}${req.url}`);
+    return sendRedirect(event, `${localeDescription.url}${path}`);
 });

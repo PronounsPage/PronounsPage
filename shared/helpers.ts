@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { Base64 } from 'js-base64';
 
+import { safeInlineMarkdown } from './simpleMarkdown.ts';
 import type { User } from './user.ts';
 
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -258,8 +259,6 @@ export enum PermissionAreas {
     Null = '',
 }
 
-const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
-
 export const isPermissionArea = (value: string): value is PermissionAreas => {
     return Object.values(PermissionAreas).includes(value as PermissionAreas);
 };
@@ -269,6 +268,13 @@ export const isGrantedForUser = (
     requestedLocale: LocaleCode | '*' | null,
     requestedArea: PermissionAreas = PermissionAreas.Null,
 ): boolean => {
+    const Restricted = [
+        PermissionAreas.Code,
+        PermissionAreas.Org,
+        PermissionAreas.Impersonate,
+        PermissionAreas.Community,
+    ];
+
     if (requestedArea === PermissionAreas.Superuser) {
         // only super-admin
         return user.roles.split('|').includes('*');
@@ -279,7 +285,7 @@ export const isGrantedForUser = (
     }
 
     for (const permission of user.roles.split('|')) {
-        if (permission === PermissionAreas.Superuser && !RESTRICTED_AREAS.includes(requestedArea)) {
+        if (permission === PermissionAreas.Superuser && !Restricted.includes(requestedArea)) {
             return true;
         }
 
@@ -297,7 +303,7 @@ export const isGrantedForUser = (
             continue;
         }
 
-        if (givenArea === PermissionAreas.Superuser && !RESTRICTED_AREAS.includes(requestedArea)) {
+        if (givenArea === PermissionAreas.Superuser && !Restricted.includes(requestedArea)) {
             return true;
         }
 
@@ -320,30 +326,38 @@ export const handleErrorAsync = (func: ErrorAsyncFunction) => {
     };
 };
 
-export const clearLinkedText = (text: string, quotes: boolean = true): string => {
-    // MessageFormat2
-    text = text.replace(/{#.*?}|{\/.*?}/g, '');
-
-    // legacy translation formatting
-    text = text
-        .replace(/{[^}]+=([^}=]+)}/g, '$1')
-        .replace(/{([^}]+)}/g, '$1');
-
-    if (quotes) {
-        text = text.replace(/[„”"']/g, '');
-    }
-
-    text = text.replace(/\s+/g, ' ');
-
-    return text;
+export const clearWhitespaces = (text: string): string => {
+    return text.replace(/\s+/g, ' ');
 };
 
-export const sortClearedLinkedText = <T extends Record<K, string>, K extends string>(
+export const clearHtml = (text: string): string => {
+    return text.replace(/<\/?[^>]+(>|$)/g, '');
+};
+
+export const clearMF2 = (text: string): string => {
+    return clearWhitespaces(
+        text.replace(/{#.*?}|{\/.*?}/g, ''),
+    );
+};
+
+export const clearMD = (text: string): string => {
+    return clearWhitespaces(
+        clearHtml(
+            safeInlineMarkdown(text, true),
+        ),
+    );
+};
+
+export const clearQuotes = (text: string): string => {
+    return text.replace(/[„”"']/g, '');
+};
+
+export const sortClearedEntryKeys = <T extends Record<K, string>, K extends string>(
     items: T[],
     key: K,
 ): T[] => items.sort(
-    (a, b) => clearLinkedText(a[key].toLowerCase())
-        .localeCompare(clearLinkedText(b[key].toLowerCase())),
+    (a, b) => clearQuotes(clearMD(a[key].toLowerCase()))
+        .localeCompare(clearQuotes(clearMD(b[key].toLowerCase()))),
 );
 
 export const clearKey = (key: string | null): string | null => key

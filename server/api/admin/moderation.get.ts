@@ -2,8 +2,7 @@ import fs from 'node:fs/promises';
 
 import markdownit from 'markdown-it';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-import { rootDir } from '~~/server/paths.ts';
+import { rootDir } from '#server/paths.ts';
 
 const md = markdownit({ html: true });
 
@@ -22,6 +21,5 @@ export default defineEventHandler(async (event) => {
         rulesSources: md.render(await fs.readFile(`${dir}/rules-sources.md`, 'utf-8')),
         timesheets: md.render(await fs.readFile(`${dir}/timesheets.md`, 'utf-8')),
         expenses: md.render(await fs.readFile(`${dir}/expenses.md`, 'utf-8')),
-        blog: md.render(await fs.readFile(`${dir}/blog.md`, 'utf-8')),
     };
 });

@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
     <div class="main-asides d-flex flex-column flex-xxl-row justify-content-center align-items-center align-items-xxl-stretch">
-        <aside v-if="!wide" class="aside-left p-0 p-xxl-3">
+        <aside v-if="!wide" class="aside-left p-0 p-xxl-2">
             <slot name="aside-left">
                 <AdPlaceholder :phkey="['aside-left', null]" class="d-none d-xxl-block" />
             </slot>

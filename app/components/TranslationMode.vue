@@ -28,7 +28,7 @@ const startTranslating = () => {
 };
 const commitChanges = async () => {
     await dialogue.confirm(`Do you want to commit ${changesCount.value} changes?`, 'success');
-    await dialogue.postWithAlertOnError('/api/translations/propose', {
+    await dialogue.postWithAlertOnError('/api/translations/proposal/create', {
         changes: store.translationChanges,
     });
     store.translationCommit();

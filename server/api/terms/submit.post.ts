@@ -1,23 +1,21 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveTermEntry } from '#server/terms.ts';
 import { clearKey, PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveTermEntry } from '~~/server/terms.ts';
-import { isAllowedToPost } from '~~/server/user.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'terminology');
 
     const { user, isGranted } = await useAuthentication(event);
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -36,11 +34,11 @@ export default defineEventHandler(async (event) => {
             ${body.categories.join(',')}, ${JSON.stringify(body.flags)}, ${body.images ? body.images.join(',') : null}
         )
     `);
-    await auditLog({ user }, 'terms/submitted', body);
+    await auditLog(event, 'terms/submitted', body);
 
     if (isGranted(PermissionAreas.Terms)) {
         await approveTermEntry(db, id, locale);
-        await auditLog({ user }, 'terms/approved', { id });
+        await auditLog(event, 'terms/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

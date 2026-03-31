@@ -41,7 +41,8 @@ const profilesByLocale = computed(() => {
 
 const router = useRouter();
 const impersonate = async (email: string) => {
-    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
+    // For some reason, nitro is having issues pulling the return type here
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`) as { token: string };
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
     await router.push(`/${config.user.route}`);

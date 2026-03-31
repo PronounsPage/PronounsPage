@@ -1,19 +1,11 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
-import { buildDict, buildList, escapeControlSymbols, removeSuffix } from './helpers.ts';
+import { buildDict, buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '#shared/language/morphemes.ts';
-import type {
-    NounWords,
-    NounWordsRaw,
-    NounWord,
-    NounDeclensionsByFirstCase,
-    NounClassInstance,
-    NounConvention,
-    Gender,
-    Numerus,
-} from '#shared/nouns.ts';
+import { genders, numeri } from '#shared/nouns.ts';
+import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase, NounClassInstance, NounConvention, Gender, Numerus, NounWordRaw } from '#shared/nouns.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
@@ -326,7 +318,7 @@ export class SourceLibrary {
             source.sortString = `${source.sortString.substring(index + 1)} ${source.sortString.substring(0, index)}`;
         }
 
-        source.index = [
+        source.index = clearHtml([
             (source.author || '').replace('^', ''),
             source.title,
             source.extra,
@@ -334,8 +326,7 @@ export class SourceLibrary {
             ...source.fragments,
             source.comment,
             source.link,
-        ].join(' ').toLowerCase()
-            .replace(/<\/?[^>]+(>|$)/g, '');
+        ].join(' ').toLowerCase());
 
         return source;
     }
@@ -854,23 +845,23 @@ export interface NounRaw {
 const loadWord = (
     config: Config,
     declensionsByFirstCase: NounDeclensionsByFirstCase,
-    wordRaw: string | NounWord,
+    wordRaw: string | NounWordRaw,
     numerus: Numerus,
 ): NounWord => {
-    if (typeof wordRaw === 'string') {
-        wordRaw = { spelling: wordRaw };
-    }
+    const word = typeof wordRaw === 'string'
+        ? { stems: { default: wordRaw } }
+        : { stems: { default: wordRaw.spelling }, ...wordRaw };
     if (config.nouns.declension?.enabled && config.nouns.declension.detect) {
         for (const [declensionSuffix, declensionKey] of Object.entries(declensionsByFirstCase[numerus])) {
-            if (wordRaw.spelling.endsWith(declensionSuffix)) {
+            if (word.stems.default.endsWith(declensionSuffix)) {
                 return {
-                    spelling: removeSuffix(wordRaw.spelling, declensionSuffix),
+                    stems: { default: removeSuffix(word.stems.default, declensionSuffix) },
                     declension: declensionKey,
                 };
             }
         }
     }
-    return wordRaw;
+    return word;
 };
 
 export interface NounRawWithLoadedWords extends Omit<NounRaw, 'words'> {
@@ -945,7 +936,7 @@ export class Noun implements Entry {
         return Object.values(this.words)
             .map((wordsByNumerus) => wordsByNumerus.singular?.[0])
             .filter((word) => word !== undefined)
-            .map((word) => word.spelling);
+            .map((word) => word.stems.default);
     }
 
     matches(filter: Filter | string) {
@@ -964,7 +955,7 @@ export class Noun implements Entry {
             .flatMap((wordsByNumerus) => Object.values(wordsByNumerus))
             .flatMap((words) => words);
         for (const word of words) {
-            const value = word.spelling.toLowerCase();
+            const value = word.stems.default.toLowerCase();
             if (filter.startsWith('-') && value.endsWith(filter.substring(1))) {
                 return true;
             } else if (filter.endsWith('-') && value.startsWith(filter.substring(0, filter.length - 1))) {
@@ -1037,24 +1028,14 @@ export class NounTemplate {
     fill(stem: string): Omit<NounRawWithLoadedWords, 'id'> {
         return {
             key: stem,
-            words: {
-                masc: {
-                    singular: this.masc.map((e) => ({ spelling: e.replace('-', stem) })),
-                    plural: this.mascPl.map((e) => ({ spelling: e.replace('-', stem) })),
-                },
-                fem: {
-                    singular: this.fem.map((e) => ({ spelling: e.replace('-', stem) })),
-                    plural: this.femPl.map((e) => ({ spelling: e.replace('-', stem) })),
-                },
-                neutr: {
-                    singular: this.neutr.map((e) => ({ spelling: e.replace('-', stem) })),
-                    plural: this.neutrPl.map((e) => ({ spelling: e.replace('-', stem) })),
-                },
-                nb: {
-                    singular: this.nb.map((e) => ({ spelling: e.replace('-', stem) })),
-                    plural: this.nbPl.map((e) => ({ spelling: e.replace('-', stem) })),
-                },
-            },
+            words: fromUnionEntries(genders.map((gender) => {
+                return [gender, fromUnionEntries(numeri.map((numerus) => {
+                    const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
+                    return [numerus, this[genderWithNumerus].map((word) => ({
+                        stems: { default: word.replace('-', stem) },
+                    }))];
+                }))];
+            })),
             categories: [],
             sources: [],
             base: null,
@@ -1160,6 +1141,13 @@ export interface TermsEntryRaw {
     base_id?: string | null;
     locale: LocaleCode;
     versions?: TermsEntryRaw[];
+}
+
+export interface TermsEntryBasics {
+    id: string;
+    term: string;
+    original: string | null;
+    key?: string | null;
 }
 
 export class TermsEntry implements Entry {
@@ -1341,6 +1329,7 @@ export interface AbuseReport {
     comment: string;
     isAutomatic: 0 | 1;
     isHandled: 0 | 1;
+    snapshot: string;
 }
 
 export interface AuditLogEntry {

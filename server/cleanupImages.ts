@@ -3,13 +3,13 @@ import './setup.ts';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
-import { LazyDatabase } from './db.ts';
+import { MainDatabase } from './db.ts';
+import type { SourceRow } from './sources.ts';
+import type { TermRow } from './terms.ts';
+import type { ProfileRow } from './utils/profile.ts';
+import type { UserRow } from './utils/user.ts';
 
 import type { Profile } from '#shared/profile.ts';
-import type { ProfileRow } from '~~/server/express/profile.ts';
-import type { UserRow } from '~~/server/express/user.ts';
-import type { SourceRow } from '~~/server/sources.ts';
-import type { TermRow } from '~~/server/terms.ts';
 
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
 
@@ -41,7 +41,7 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
 
 async function cleanup(): Promise<void> {
     console.log('--- Fetching ids expected to stay ---');
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
 
     const avatars: Record<string, true> = {};
     for (const row of await db.all<Pick<UserRow, 'avatarSource'>>(`

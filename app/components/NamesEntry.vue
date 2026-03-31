@@ -40,7 +40,7 @@ const namedaysString = (name: Name) => {
                 <li v-if="name.meaning" class="mb-2">
                     <Icon v="comment-exclamation" />
                     <strong><T>names.meaning</T><T>quotation.colon</T></strong>
-                    <LinkedText :text="name.meaning" />
+                    <Spelling :text="name.meaning" escape markdown links />
                 </li>
                 <li v-if="name.usage" class="mb-2">
                     <Icon v="user-friends" />
@@ -62,22 +62,22 @@ const namedaysString = (name: Name) => {
                     <strong><T>names.namedays</T><T>quotation.colon</T></strong>
                     {{ namedaysString(name) }}
                     <p v-if="name.namedaysComment" class="small">
-                        (<LinkedText :text="name.namedaysComment" />)
+                        (<Spelling :text="name.namedaysComment" escape markdown links />)
                     </p>
                 </li>
             </ul>
             <ul class="list-unstyled w-md-50">
                 <li v-for="pro in name.pros" :key="pro" class="mb-2">
                     <Icon v="plus-circle" />
-                    <LinkedText :text="pro" />
+                    <Spelling :text="pro" escape markdown links />
                 </li>
                 <li v-for="con in name.cons" :key="con" class="mb-2">
                     <Icon v="minus-circle" />
-                    <LinkedText :text="con" />
+                    <Spelling :text="con" escape markdown links />
                 </li>
                 <li v-for="person in name.notablePeople" :key="person" class="mb-2">
                     <Icon v="user" />
-                    <LinkedText :text="person" />
+                    <Spelling :text="person" escape markdown links />
                 </li>
                 <li v-for="link in name.links" :key="link" class="mb-2">
                     <Icon v="external-link" />

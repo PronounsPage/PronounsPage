@@ -2,19 +2,20 @@ import './setup.ts';
 
 import SQL from 'sql-template-strings';
 
-import { LazyDatabase } from './db.ts';
+import { MainDatabase } from './db.ts';
 import copyImage from './imageCopy.ts';
+import { printMemoryUsage } from './memory.ts';
 
 import { newDate, random } from '#shared/helpers.ts';
 import { LinkAnalyser } from '#shared/links.ts';
-import type { LinkRow } from '~~/server/express/profile.ts';
 
 const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 (async () => {
     const analyser = new LinkAnalyser();
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
     while (true) {
+        printMemoryUsage();
         const chunk = await db.all<Pick<LinkRow, 'url'>>(
             SQL`SELECT url
             FROM links

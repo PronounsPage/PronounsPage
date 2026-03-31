@@ -1,9 +1,9 @@
 import SQL from 'sql-template-strings';
 
-import { sortClearedLinkedText, PermissionAreas } from '#shared/helpers.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { linkOtherVersions } from '~~/server/terms.ts';
-import type { TermRowWithAuthor } from '~~/server/terms.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { linkOtherVersions } from '#server/terms.ts';
+import type { TermRowWithAuthor } from '#server/terms.ts';
+import { sortClearedEntryKeys, PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -12,12 +12,12 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
 
     const term = `%${getRouterParam(event, 'term')}%`;
-    const db = useDatabase();
+    const db = useDatabase(event);
     return await linkOtherVersions(
         db,
         isGranted,
         locale,
-        sortClearedLinkedText(await db.all<TermRowWithAuthor>(SQL`
+        sortClearedEntryKeys(await db.all<TermRowWithAuthor>(SQL`
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
                 WHERE i.locale = ${locale}

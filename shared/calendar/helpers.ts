@@ -3,7 +3,7 @@ import nepali from 'nepali-calendar-js';
 import sha1 from 'sha1';
 import { v5 as uuid5 } from 'uuid';
 
-import { newDate, sha256, clearLinkedText } from '#shared/helpers.ts';
+import { newDate, sha256, clearMF2, clearQuotes } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 
 export class Day {
@@ -184,7 +184,7 @@ export class Event {
         }
 
         let name = translator.get<string | undefined>(`calendar.events.${this.name}`) ?? this.name;
-        name = clearLinkedText(name);
+        name = clearQuotes(clearMF2(name));
 
         const first = days[0];
         let last = days[days.length - 1];

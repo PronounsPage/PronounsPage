@@ -1,0 +1,775 @@
+title: 'Pronouns.page'
+domain: 'ga.pronouns.page'
+description: 'Samplaí úsáide de fhorainmneacha pearsanta agus béarlagair inscne neodracha'
+
+home:
+    link: 'Leathanach baile'
+    header: 'Forainmneacha'
+    headerLong: 'Liosta de fhorainmneacha'
+    welcome: 'Fáilte go pronouns.page!'
+    skipToContent: 'Léim go ábhar'
+    intro: >
+        Tá muid ag cruthú foinse eolais faoi bhéarlagair neamh-dhéanartha agus inscne neodracha.
+    why: 'Céard é an scéal le forainmneacha'
+    about:
+        - >
+            Is iad forainmneacha na focail a úsáideann muid in áit ainm an duine gach uair a luann muid iad. Úsáideann
+            cuid is mó de dhaoine {#link to=|sé|}“sé/é”{/link} agus {#link to=|/sí|}“sí/í”{/link}, mar sin glacann muid
+            le cibé ceann bunaithe ar an gcuma atá orthu gan fhios dúinn féin. Ach níl sé chomh simplí le sin…
+        - >
+            Is rud casta é inscne. Ní bhraithníonn cuid daoine “cosúil lena” n-inscne. B’fhearr le cuid dóibh rudaí
+            difriúla ó na rudaí a ghlacann tú le. Ní théann cuid daoine sna boscaí de “fireannach” agus “baineann” agus
+            taitníonn béarlagair níos neodraí leo.
+        - >
+            Ligeann an uirlis seo duit nasc chuig d’fhorainmneacha a roinnt, le habairtí samplacha, ionas go bhfuil tú in
+            ann an bealach go mb’fhearr leat tú féin a léiriú a thaispeáint.
+        - >
+            Cén fáth go mbactar leis? Mar gheall ar bhéasaíocht do dhaoine . Ní ghlaofá “Gráinne” ar Sinéad mar go
+            mb’fhearr leat an t-ainm sin. nó mar go “mbraithníonn sí cosúil le Gráinne duit”. Nó má
+            {#italics}tá{/italics} an t-ainm “Gráinne” ar a teastas breithe aici ach tá gráin aici dó agus b’fhearr lei
+            “Sinéad”. Agus is ionann an scéal le forainmneacha – mura bhfuil tú ag iarraidh a bheith drochbhéasach le
+            duine, úsáid na téarmaí cearta. An t-aon difríocht eatarthu ná go mbíonn ainmneacha ar eolas againn, de
+            ghnáth, ach ní forainmneacha. Cuireann muid muid fhéin in aithne le hainm, ach ní forainmneacha. Athraimís
+            sin!
+    pronouns: 'Liosta de fhorainmneacha coitianta'
+    generator:
+        header: 'Gineadóir'
+        description: >
+            D’fhéadfá an uirlis seo a úsáid nuair a líonann tú na spásanna in abairtí
+            agus nasc a ghiniúint, réidh le roinnt le daoine eile.
+        button: 'Taispeáin an gineadóir dom'
+        header2: 'Gin nasc'
+        base: 'Bunaithe ar'
+        alt: 'Is féidir leat foirmeacha inmhalartaithe i ngach spás ceann i ndiaidh ceann, msh. {#code}é&í{/code} = “é” nó “í”.'
+        pronunciation: 'Is féidir leat an fuaimniú a shonrú i ndiaidh carachtar pioba, ag úsáid an AFI, eg. {#code}siú|ˈʃuː{/code} = “siú” pronounced as /ˈʃuː/.'
+        compressedAlternative: 'Úsáid an rogha foirme comhbhrúite'
+    whatisit: 'Céard í an fhadhb le forainmneacha?'
+    mission:
+        header: 'Ár Sprioc'
+        summary: 'Troideann muid ar son na saoirse, meas, agus uileghabháileacht sa teanga.'
+        freedom: >
+            {#bold}Saoirse{/bold}
+            – ionas go mbeidh gach duine in ann cibé forainmneacha {#italics}dóibh féin{/italics}
+            a dhéanann an cur síos is fearr orthu.
+        respect: >
+            {#bold}Meas{/bold}
+            – ionas go léirítear meas ar fhorainmneacha {#italics}daoine eile{/italics}
+        inclusivity: >
+            {#bold}Uileghabháileacht{/bold}
+            – ionas nuair a luann muid duine nach bhfuil aithne againn orthu, nó grúpa de dhaoine,
+            nach nglacann muid leis a n-inscne agus nach bhfágtar amach iad ar chús ar bith.
+
+    million: 'Táimid ag ceiliúradh 1 milliún cúntas clárathaithe! Go raibh maith agaibh!'
+pronouns:
+    header: 'Forainmneacha'
+    headerLong: 'Forainmneacha'
+    examples:
+        header: 'Sampla den tslí a úsáidtear iad in abairtí'
+        shuffle: 'Taispeáin sampla eile'
+        shuffleNamed: 'Taispeáin sampla eile i gcomhair {$category}'
+    plural: 'Iolra'
+    intro: 'Is iad m’fhorainmneacha ná'
+    normative: 'Gnáthach'
+    alt:
+        button: 'Cruthaigh nasc chuig foirmeacha inmhalartaithe'
+        header: 'Foirmeacha inmhalartaithe'
+        raw: 'Inmhalartaithe'
+    null:
+        header: '{$variant}'
+        short: '{$variant}'
+        description: >
+            Is fearr le roinnt daoine gan forainm a úsáid in aon chor, ina ionad sin,
+            úsáideann siad a ainm nó giorrúchán de,
+            uaireanta á seachaint trí úsáid an tsaorbhriathair, an caint indíreach,
+            nó an abairt ar fad a athrú.
+            See: {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}treoir lypomania {/link},
+            {#link to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nullpronominal on LGBTA Wiki{/link}
+        button: 'Gin nasc le h-ainm nó giorriúchán'
+        base: 'Ainm nó giorriúchán'
+    emoji:
+        button: 'Gin nasc le h-emoji'
+        base: 'Emoji (ná déan dearmad méarchlár emoji do ghléis a athrú)'
+    generated: 'Gineadóir a rinne na forainmneacha sin. Níl an foireann Pronouns.page freagrach dóibh.'
+    mirror:
+        header: '{$variant}'
+        short: '{$variant}'
+        description: >
+            Is é atá i gceist le h-úsáidóir forainmeacha scáthánacha ná duine ab fearr leo na forainmeacha céanna atá á n-úsáid ag an duine lena bhfuil siad ag caint, a úsáid dóibh féin.
+        example:
+            - 'Úsáideann Duine A forainmeacha scáthánacha.'
+            - 'Úsáideann Duine B {#link to=|/sí|}sí/í{/link}, mar sin, agus í ag caint faoi Duine A, úsáidtear "sí/í" chun tagairt a dhéanamh uirthi.'
+            - 'Úsáideann Duine C {#link to=|/siú|}siú/iú{/link} agus {#link to=|/sed|}sed/ed{/link}, mar sin nuair a labhraíonn sed fuithiú, úsáideann siú siú/iú nó sed/ed chun tagairt a dhéanamh oirthiú.'
+    any:
+        header: 'Forainm ar bith'
+        short: 'Cibé'
+        group:
+            short: 'cibé {$group}'
+        description: >
+            Fiú nuair a bhíonn sé tábhachtach do cuid mhaith de daoine go n-úsáidtear na forainmeacha cearta dóibh,
+            is cuma le roinnt daoine eile cén forainmneacha atá á n-úsáid - chomh fada is atá sé soiléir cé atá i gceist ag an duine atá ag caint.
+        options: 'féach ar na roghanna {#icon name=share/}{#link to=|/forainmeacha|}here{/link}.'
+    ask:
+        header: '{$variant}'
+        short: '{$variant}'
+        description: >
+            Ba mhaith le roinnt daoine dá n-iarrfaí a n-ainmeacha go minic, 
+            toisc gur féidir leo athrú mar gheall ar an am, áit, nó solúbthacht a n-inscne.
+        examples:
+            - >
+                Ba mhaith le Duine A dá n-iarrafaí a n-ainmeacha.
+            - >
+                Buaileann Duine B le Duine A.
+                Sula n-úsáidtear foirmeacha a bhaineann leis an inscne i gcomhair Duine A, cuireann Duine B an cheist “Cad iad d'fhorainmeacha?” orthu.
+            - >
+                Freagraíonn Duine A le “{#link to=|/siad|}siad/iad{/link}, ach cuir ceist orm arís amárach le do thoil.”
+    comprehensive:
+        simple: 'simplí'
+        comprehensive: 'mionsonraithe'
+    slashes:
+        plural: 'iolra'
+        pluralHonorific: 'teideal iolra'
+        description: 'cur síos'
+    others: 'Foirmeacha eile'
+    othersRaw: 'eile'
+    or: 'nó'
+    grammarTable: 'Tábla'
+
+pronunciation:
+    play: 'Cuir sampla fuaime ar siúl'
+
+sources:
+    header: 'Foinsí'
+    headerLong: 'Samplaí ó foinsí scríofa.'
+    headerLonger: 'Tearmaíocht neamh-dhéanartha agus neodracah i bhfoinsí scríofa'
+    subheader: 'Corpas thearmaíocht neamh-dhéanartha agus neodrach'
+    toc: 'Taispeáin clár ábhair'
+    type:
+        Book: 'Leabhair'
+        Article: 'Ailt'
+        Movie: 'Scannáin'
+        Series: 'Cláir'
+        Song: 'Ceol'
+        Poetry: 'Fillíocht'
+        Comics: 'Greannáin'
+        Game: 'Cluichí'
+        Other: 'Cinn eile'
+    submit:
+        header: 'Seol iarratas chun sampla eile a bheith á úsáid'
+        action: 'Seol'
+        pronouns: 'Cén forainmeacha a bhí á n-úsáid?'
+        pronounsInfo: 'Scríobh an leagan is simplí dena forainmneacha, sa tslí ina bhfuil siad sa nasc, “siad”, “sé/é”, “siú/ú”'
+        type: 'Saghas foinse'
+        author: 'Údar'
+        title: 'Teideal'
+        extra: 'Eolas breise (aistritheoir, ainm dialainne, …)'
+        year: 'Bliain a tháinig sé amach (an leagan Gaeilge)'
+        fragments: 'Sleachta'
+        fragmentsInfo: 'Is féidir lúibíní cearnacha a úsáid chun na forainmneacha tábhachtacha a mharcáil: “Agus thug [[siad]] faoi deara go raibh an lucht [[orthu]] féin.”'
+        comment: 'Trácht'
+        link: 'Nasc chuig an t-ábhar'
+        thanks: 'Go raibh maith agat as do chuidiú!'
+        another: 'Cuir ceann eile isteach'
+        moderation: 'Caithfimid glacadh le hiarratais sula bhfoilseofar iad.'
+        key: 'Eochair'
+        keyInfo: 'Sainaithinteoir a úsáidtear chun nascanna a chur idir foinsí i leaganacha teangacha difriúla agus leis an bhfoclóir.'
+        keyInfoConvention: 'Más féidir, bunfhoirm an téarma, sa Ghaeilge, i litreacha beaga.'
+        images: 'Íomhánna'
+        spoiler: 'Milleadh scéil'
+    otherVersions: 'I dteangacha eile'
+    referenced: 'Samplaí dena úsáid'
+
+nouns:
+    header: 'Foclóir'
+    headerLong: 'Foclóir de ainmfhocail ilinscne'
+    headerLonger: 'Foclóir Bhéarlagair Ilinscne'
+    description: 'Ní hea forainmneacha amháin! Breathnaigí ar ár bhfoclóir de ainmfhocail ilinscne.'
+    intro:
+        - >
+            Le bheith uileghabháileach agus ilinscneach, bíonn níos mó i gceist ná meas a léiriú ar fhorainmneacha daoine eile.
+            Baineann sé le cur síos a dhéanamh ar a bpost, a bhfeidhmeannas, a gcaidreamh srl.
+            i mbealach nach ndéanann tomhas ar a n-inscne.
+            Ní ionann gach comhraiceoirí dóiteáin le “fir dóiteáin”. Ní ionann gach céile le “fear céile” nó “bean chéile”.
+        - >
+            Nuair a luaitear go duine éigint nach bhfuil a n-inscne ar eolas agat,
+            Go grúpa de dhaoine le hinscneacha meascaithe,
+            agus do dhaoine neamh-dhénártha ab’fhearr leo iad ach go áirithe,
+            úsáid na foirmeacha neodracha.
+        - >
+            Anseo léiríonn muid foclóir de na focail tábhachtacha.
+            Is féidir leat níos mó a chur ann le bhur moltaí.
+        - >
+            Coinnigh ar d’intinn gur fhoclóir de {#italics}smaointe,moltaí{/italics} é seo.
+            Ní dhéanfaidh gach foirm a leanfaidh ciall i ngach comhthéacs, níl gach ceann ilinscne {#italics}ina n-iomláin{/italics}
+            (ach úsáideann cupla daoine neamh-dhénártha iad leo a léiriú leasmuigh do na roghanna dénártha de inscne),
+            agus ní féidir gach focal anseo a úsáid le haghaidh gach duine neamh-dhénártha – fiafraigh cén téarmaíocht ab’fhearr leo.
+
+    approved: 'glactha'
+    pending: 'ag feitheamh le athbhreithniú air'
+    edit: 'Mol athrú'
+    edited: 'Athrú molta'
+    editing: 'Tá iarratas reatha á athrú agat'
+    empty: 'Ní bhfuarthas aon rud a leanann do slat tomhais.'
+
+    submit:
+        action: 'Áitiú'
+        actionLong: 'Focal a Áitiú'
+        regular:
+            header: 'Gnáthfhoirmeacha'
+            stems:
+                header: 'Fréamhacha'
+                description: >
+                    Cuirtear "fréamhacha" ar na cuideann comhchoiteanna d'fhocail.
+                    Is féidir fórmhór na ngnásanna ainmfhocail a fháil astu.
+            class:
+                header: 'Aicme'
+                description: >
+                    Tugtar "aicme" ar na rialacha a úsáidtear chun focal a chruthú as fréamh anseo.
+                    Roghnaigh an aicme a bhaineann leis na focail atá tú ag iarraidh a chruthú.
+                apply: 'Roghnaigh aicme'
+                change: 'Athraigh aicme'
+        irregular:
+            header: 'Foirmeacha neamhrialta'
+        thanks: 'Go raibh maith agat as ucht an cabhair!'
+        another: 'Áitigh ceann eile'
+        moderation: 'Beidh ar na suimisin a bheith ceadaithe sula bhfoilseofar é.'
+
+    template:
+        header: 'Úsáid teimpléad'
+        root: 'Fréamh'
+        apply: 'Cuir teimpléad i bhfeidhm'
+        overwrite: 'An bhfuil tú cinnte go bhfuil tú ag iarraidh an teimpléad seo a chur i bhfeidhm? Scriosfar gach ionchur roimhe seo.'
+    conventions:
+        header: 'Gnásanna an ainmfhocail'
+        intro: 'Úsáid dom'
+        none: '(Gan gnás)'
+        expand: 'taispeáin an/na {$count} g(h)náthfhoirm'
+    declension:
+        edit: 'cuir díochlaontaí in eagar'
+        none: '(Gan díochlaonadh)'
+    masculine: 'firinscneach'
+    masculineShort: 'fir.'
+    feminine: 'baininscneach'
+    feminineShort: 'bain.'
+    neuter: 'neodrach'
+    neuterShort: 'neod.'
+    nonbinary: 'neamh-dhénárthach'
+
+    singular: 'uatha'
+    singularShort: 'u.'
+    plural: 'iolra'
+    pluralShort: 'iol.'
+
+    categories: 'Catagóir'
+
+    image: 'Pictiúr'
+
+community:
+    header: 'Comhphobal'
+    headerLong: 'Comhphobal Aiteach'
+
+terminology:
+    header: 'Béarlagair'
+    headerLong: 'Foclóir de bhéarlagair aiteach'
+    info:
+        - >
+            Úsáidtear go leor de na téarmaí agus frásaí bainnte leis an gcomhphobal LADTA+
+            mar ionsáiteáin Bhéarla i dtéacsanna Gaeilge.
+            Ba mhaith linn de na téarmaí sin a léiriú, iad a mhíniú,
+            agus a n-aistriúcháin as Gaeilge a mholadh.
+        - >
+            Ná déan dearmad go bhfuil leipéid féiniúlachta suibiachtúil agus solúbtha.
+            Is é an foclóir seo ná iarracht pobail chun na sainmhínithe is coitianta de téarmaí aiteacha a fháil,
+            ach níl údarás ag an bhfoclóir seo ar an t-ábhar.
+            An t-aon rud nó duine a bhfuil údarás acu maidir leis an tslí a cheapann duine éigin gur cheart iad féin a mhíniú, ná iad féin.
+    term: 'Tearma'
+    original: 'Sanasaíocht'
+    category: 'Catagóir'
+    images: 'Íomhánna breise, leasmuigh don chatalóg brat'
+    definition: 'Sainmhíniú'
+
+faq:
+    header: 'CCanna'
+    headerLong: 'Ceisteanna Coitianta'
+    questions:
+        nonbinary:
+            question: 'Cad is brí le “neamh-dhénártha”?'
+            answer:
+                - >
+                    Tá an t-inscne i bhfad níos casta ná an difríocht idir fir agus mná.
+                    Fiú as dearcadh bitheolach déanann muid idirdhealú idir insnce chrómasómach,
+                    inscne géiniteach, inscne hormónach, inscne féinitíopach, srl…
+                    Ní gá dóibh a bheith in iomchuí dá cheile, is ní gá dóibh a bheith dénártha.
+                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(níos mó eolais anseo){/link}.
+                    Agus nuair a thagann muid ar an ngné cultúrtha, is tógan sóisialta í “inscne”..
+                    Is feidir le a bheith mar “bean” nó “fear” ciallanna an-éagsúil a bheith acu ag braith ar an am agus áit,
+                    cearta, dualgais, normáltacht, srl… Bhíodh fir san Eoraip ag caitheamh sáilí arda is stocaí,
+                    agus tá daoine dúchais de Tuaisceart Mheiriceá tar éis a bheith ag aithint triú inscne le céadta blianta,
+                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(dé-anamúil){/link}, srl.
+                - >
+                    Is scáth-théarma í neamh-dhénártha a déanann cur síos ar féiniúlachtaí
+                    daoine nach feileann sa idirdhealúchán dénártha de fear/bean.
+                    San aireamh tá mar shampla daoine atá:
+                    {#link to=|https://gender.wikia.org/wiki/Agender|}éi-inscneach{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}solúbtha ó thaobh inscne de{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}leathbhaineannach{/link},
+                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}leathfhireannach{/link},
+                    and {#link to=|https://gender.wikia.org/wiki/Non-binary|}neart daoine eile{/link}.
+                - >
+                    Níl neamh-dhénárthas “idir” fireannacht agus baineannacht. Níos mó cosúil le “tharstu”.
+                    Ní gá do daoine neamh-dhénártha a bheith andraigíneach, ní gá dóibh forainmneacha neodreach a úsáid, srl.
+                    Tá sé faoi a bheith saor ó rólanna inscne, ní faoi cinn nua a chruthú.
+        why-respect:
+            question: 'Cén fáth gur cheart meas a léiriú ar fhorainmeacha {#italics}áisteacha{/italics}?'
+            answer:
+                - >
+                    Toisc gurb ionann tagairt a dhéanamh do dhaoine sa tslí gur mhaith leo, agus bunús chaidrimh
+                    shósialta. Ní thabharfá “Grainne” ar Sinéad, agus ní dhéanfá dearúd “máistir” nó “máistreás” a
+                    thabhairt ar do mhúinteoir, srl is tusa ag caint leo. Agus tá daoine ann nach bhfuil ag iarraidh go
+                    dtugtar “{#link to=|/sé|}sé{/link}” nó “{#link to=|/sí|}sí{/link}” orthu freisin. Mura nglacann tú
+                    leis sin, ní chuirtear droch-cháil ach {#italics}ortsa{/italics} amháin.
+                - 'Níl i gceist le “fhorainmeacha áisteacha” ach ceist taithí.'
+        made-up:
+            question: 'Ach níl na forainmeacha sin ach ráiméis a rinneadh suas!'
+            answer:
+                - >
+                    Sea. Tá an ceart agat. Ach is amhlaidh an scéal i gcomhair gach focal eile i ngach teanga.
+                    Ní hé ach go bhfuil roinnt focail níos sine ná focail eile.
+        how-to-know:
+            question: 'Conas is féidir a bheith ar an eolas conas tagairt a dhéanamh ar dhuine?'
+            answer:
+                - >
+                    Is féidir ceist a chur orthu! Mhuise, b’fhéidir go mbeadh sé saghas ait ceist a chur orthu, ach éiríonn sé níos éascaí agus muidne á dhéanamh níos minice.
+                    Más féidir iarraidh ar ainm, cén fáth nach féidir an amhlaidh a dhéanamh do forainmeacha?
+                - >
+                    (Ach le do thoil, ná habair é mar “an buachaill nó cailín thú?”.
+                    Glacann an cheist seo leis nach bhfuil ach dhá rogha ann,
+                    agus cuireann sé an cuma ort go bhfuil tú fiosrach, ar bhealach ait, faoi ball giniúna duine éigin.
+                    Ina ionad sin, abair, “Cad é d’fhorainmeacha?” nó “Conas gur cheart dom tagairt a dhéanamh ort?”)
+                - >
+                    Is tábhachtach an rud é leis é a chur ina ghnáthrud do chuid forainmeacha a insint do dhaoine nuair a bhuaileann tú leo.
+                    “Haigh, is mise Seán, {#link to=|/sé|}sé{/link}”. Ní dheacair an rud é - ach do dhaoine tras agus neamh-dhénártha tá tábhacht ag baint leis.
+                    Is éascaí é a dhéanamh ar líne fiú: cuir d’fhorainmeacha (nó nasc do shamplaí ónár suíomh) i do bhio.
+                - >
+                    Ná déan dearúd freisin go mbraitheann na forainmeacha agus an t-ainm a bhíonn á n-úsáid ag duine ar an gcomhthéacs.
+                    Tá seans ann nach bhfuil siad tagtha amach do chairde leo nó a gcomhoibrithe, ach bheidís ina gcompóird agus iad á n-úsáid i measc cúpla daoine.
+                    Bíodh comhbhá agat. Is féidir, m.sh, ceist mar “cad ba cheart dom a úsáid duit um do bhainisteoir?”, srl.
+                - >
+                    Glacann roinnt daoine le níos mó ná forainm amháin, m.sh. “{#link to=|/sé&sí|}sé/sí{/link}” nó “{#link to=|/siad&sé|}siad/sé{/link}”.
+                    Caillíonn sé sin go bhfuil siad sásta leo ar fad. De ghnáth, is ionann an chéad fhorainm agus an ceann is oiriúnaí dóibh.
+        who-uses-it:
+            question: 'An úsáideann aon duine iad fiú?'
+            answer:
+                - >
+                    Cinnte! Tá na milliúin daoine ann a úsáideann iad. Tá ar a laghad duine amháin ann a úsáideann ceann
+                    de gach ceann de na forainmneacha seo go laethúil.
+        authority:
+            question: 'An bhfuil na forainmneacha neamh-dhénártha sin faofa ag údarás éigin?'
+            answer:
+                - >
+                    Ní sean-dhraíocht atá cuirthe i gcloch í teanga.
+                    Ní ann ach uirlis a úsáidimid chun cumarsáid.
+                    Nuair a athráionn muidine mar phobal, is nuair a athraíonn an domhain thart orainn,
+                    athráionn muid ár dteanga chun míniú níos fearr a thabhairt air.
+                    Is muidne na úsáideoirí, mar sin {#italics}is muidne an t-údarás{/italics} ar conas ar mhaith linn í a úsáid.
+                - >
+                    Tógann foclóirí am chun na aithruithe sin a chuir san aireamh,
+                    ní dhéanann sin iad mícheart in aon slí.
+                    Ach má úsáidtear iad go leor cuirtear na aithruithe nua sin sna foclóirí.
+                    Mar shampla glacann {#link to=|https://www.focloir.ie/en/dictionary/nid/siad|}Foclóir.ie{/link},
+                    le húsáid {#link to=|/siad|}"siad" uatha{/link} mar fhorainm neamh-dhénártha.
+                - >
+                    Chomh maith le sin is feidir leat {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}páipéirí acadúil{/link}
+                    ar nua-forainmneacha a léamh.
+        bio:
+            question: 'Cén fáth gur chomhair dom forainmneacha a chuir i m''fhéinaisnéis?'
+            answer:
+                - >
+                    Má tá tú cis (= ní tras) agus úsáideann tú “{#link to=|/sé|}sé{/link}” nó “{#link to=|/sí|}sí{/link}” mar an gcéanna le d’inscne,
+                    seans go gceapainn tú go bhfuil d'fhorainmneacha {#italics}soléir{/italics}.
+                    Agus mhuise, seans go bhfuil sin fíor – chomh fada is go bhfuil d’ainm luaite sa prófíl (agus go bhfuil sé go tradisiúnta firinscneach nó baininscneach)
+                    nó má tá do phictiúr agat mar d’abhatár.
+                    Ní dhéanann a lán daoine – mar gheall ar sin tá sé deacair a bheith a fhios agat cén forainm a úsáideann siad.
+                - >
+                    Ach don chuid is mó tá sé faoi rud éigin níos mó ná sin: tá seans ann go bhfuil d'fhorainmneacha “soléir”,
+                    ach tá daoine ann nach bhfuil.
+                    Ba mhaith leo a bheith ainmnithe i gceart, má "glactar leo" mar a inscne nó nach "glactar",
+                    má tá siad tar éis aistriú nó nach bhfuil (nó muna bhfuil siad ag iarraigh aistriú ar chor ar bith).
+                    De ghnáth “ní bhraithníonn daoine neamh-dhénártha neamh-dhénártha”, ní dhlímid andraigíneacht do aon duine.
+                - >
+                    Tá roinnt ár forainmneacha tábhachtach do daoine trasinscneach, daoine neamh-dhénártha agus daoine neamh-chomhréireach ó thaobh inscne de.
+                    Áfach, freisin cuireann sé aird ar leith orainn.
+                    Ach má ndéanann daoine cis an rud céanna, is ollmhór an buíochas a bheadh againn.
+                    Cuireann sé muid ag mothú níos sábháilte, compóirteach, agus fáiltithe,
+                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(níos mó fáthanna anseo).{/link}
+        change:
+            question: 'An féidir liom m’fhorainmeacha a athrú?'
+            answer:
+                - >
+                    Ar ndóigh is féidir! Ní chuireann sé iontas ar éinne nuair a athraíonn duine éigin a ndearcadh, a stíl, a gcathimh aimsire…
+                    Mar san, cén fáth go mbeadh sé ait dá bhfoghlaimeoidís cuid nua dena bhfhéiniúlacht,
+                    nár mhaith leo a n-ainm a thuilleadh, dá bhfaighidís amach faoi lipéad eile atá níos oiriúnaí dóibh, srl?
+        get-used-to:
+            question: 'An bhfuil sé ait nach bhfuilim in ann dul i dtaithí ar forainmeacha nua de {#italics}mo chuid fhéin{/italics}?'
+            answer:
+                - >
+                    Níl in aon chor! Tar éis blianta ag úsáid na forainmeacha a bhí curtha ort nuair a rugadh thú
+                    is éasca an rud é dearúd a dhéanamh ar d’fhorainmeacha fhéin agus tú á n-athrú.
+                - >
+                    Forainmeacha ≠ Inscne.
+                    Ní athreofar d’inscne toisc gur chuir mearbhall ort uair amháin nuair a tugadh “siad” ort.
+                    Na bíodh buartha ort. Bain triail as rudaí nua. Faigh amach cad atá ceart duitse.
+        preferred-pronouns:
+            question: 'Cén fáth nár cheart “forainmeacha is fearr liom/le dhuine srl” a rá?'
+            answer:
+                - >
+                    Toisc go gcuireann sé an cuma ar an scéal nach i bhforainmeacha ach rogha.
+                    Más “fearr” le duine “sí”, ní chuirfeadh isteach orthu {#italics}i ndáiríre{/italics} dá gcuirfí “sé” air, an gcuirfeadh?
+                    Muise, tá cuma an fhir air mar sin bheadh sé níos éascaí dom!
+                - >
+                    Chuirfeadh! Is iad ár bhforainmeacha. Ní hamháin “na forainmeacha is fearr linn”. Is iad ár n-ainmeacha, ní amháin “na hainmeacha is fearr linn”.
+                    Má tá meas agat ar do chairde tras agus neamh-dhénártha, cuir na focail cearta orthu.
+        gender-pronouns:
+            question: 'Cén fáth nár cheart dom “forainmeacha inscne” a rá?'
+            answer:
+                - >
+                    Mar inscne ≠ forainmeacha. Níl iontu ach cuid den ghramadach.
+                    Is féidir le dhaoine neamh-dhénártha forainmeacha dénártha a úsáid, úsáideann roinnt leispaigh {#link to=|/sé|}sé/é{/link} i gcomhair cúiseanna cultúrtha srl.
+                - >
+                    Níl ort ach “forainmeacha” a rá.
+        bigger-problems:
+            question: 'ANach bhfuil fadhbanna níos mó ann? Nár chomhair dul in aghaidh ocras domhanda in ionad forainmneacha?'
+            answer:
+                - >
+                    Tá an fadhb ceanna in ann a bheith mionchúiseach do chuid daoine ach tábhachtach do daoine eile.
+                    Sabhlaigh go bhfuil beagnach gach uile abairt faoi do shaol tógtha ar bréag faoi do fhéiniúlacht féin.
+                    Go feidir le fiú comhránna bunúsacha tú a dhéanamh diosfóireach, agus gur cuma cad atá siad faoi…
+                - >
+                    TTá saghasanna éagsúla de fadhbanna ann sa domhain seo,
+                    ach ní chomhair dúinn a bheith á gcomporáid mar léiscéal chun na cinn {#italics}nach bhfuil muid ag iarraidh a réiteach{/italics}, a réiteach.
+                    Tá 8 billiún duine ar an domhain seo – is feidir linn obair ar níos mó ná ceann amháin ag an am!
+                    Tá riachtanais agus abháir eagsúla ar fáil ag gach duine.
+                - >
+                    Níl go leor ábhair againn chun an domhain a bheathú ná chun cogadh ná athrú aeráide a athrú.
+                    Mar sin féin cad atá againn ná, na scileanna agus an foinneamh chun teanga níos ionchuimsitheach a chruthú –
+                    agus is sin atá muid ag déanamh, in ionad tabhairt suas agus faic a dhéanamh.
+                - >
+                    Ní thógann sé mórán iarracht chun meas a bheith agat ar forainmneacha daoine eile.
+                    Fiú más duine thú atá ag troid in aghaidh na fadhbanna is mó atá an daonra ag dul in aghaidh,
+                    is feidir leat go héasca gan a bheith trasfóibeach sa phróiseas.
+        flags:
+            question: 'An féidir libh an bratach seo a chur leis? An féidir libh fáil réidh leis an mbratach seo?'
+            answer:
+                - >
+                    Ní féidir.
+                - >
+                    Tá sé thar a bheith deacair agus caithtear a lán ama ag coiméad an liosta brataí agus lipéid donár bhfoireann.
+                    Tá deacrachtaí ag baint le fíorfhéiniúlachtaí a scaradh ó turscar a chuirtear isteach le droch-rúin freisin.
+                    Ní haon póilíní féiniúlachta muid. Agus nílimid ag iarraidh ár n-am a thabhairt ag déileáil le bhratacha ach an oiread.
+                    Is tionscadal a bhaineann le fhorainmeacha agus téarmaí inscine é seo, ní bratacha, ní hiontu ach buntáiste sa bhreis don suíomh seo.
+                - >
+                    Tá ár ndícheall déanta againn liosta a chruthú de na bratacha is aitheanta,
+                    agus de réir an eolas atá againn, a nglactar leo don chuid is mó.
+                    Níl sé ar intinn again an liosta sin a mhéadú ná a laghdú.
+                - >
+                    Tá a fhios againn nach maith le roinnt daoine roinnt brait
+                    (m.sh mar gheall ar iarrachtaí de chuid TERFeanna téarmaí a athrú ina rud trasfhóbach,
+                    mar gheall ar sainmhínithe a bhíonn deacair a thuiscint,
+                    nó fiú mar gheall ar gnéithe shaol carachtair mhiotasaigh).
+                    Táimid féin aiteach agus trasiscneach, ba mhaith linn aire agus grá a thabhairt donár siblíní trasa.
+                    Faraor, tá sé an-dheacair na cinntí sin a dhéanamh,
+                    nuair a fhaighimid teacháireachtaí ó daoine tras ag iarraidh go mbeadh brat a bhaineann i ndáiríre lena bhféiniúlacht,
+                    ach teachtáireachtaí eile ó daoine tras eile ag impí orainn fáil réidh leis an mbrat céanna sin toisc go ngortaíonn sé, mar gheall ar chúis éigin, daoine trasa.
+                    Níl sé ar nós go bhfuil stáir gach uile lipéid so-aimsithe ar líne, ná go bhfuil foinse a bhfuil údarás aici le húsáid ann.
+                    Agus fiú má dhéantar iarrachtaí téarmaí áirithe a athrú ina rud biogóideach,
+                    creidimid go bhfuil an pobal in ann na téarmaí sin a fháil ar ais.
+                - >
+                    Mura maith leat brat, ná úsáid é.
+                    Má tá brat ar iarraidh, uaslódáil é.
+                    (Marcálfar é mar cruithe ag úsáideoir chun baol na loitiméireachta a laghdú).
+        custom-pronouns:
+            question: 'Níl mo forainmneacha liostáilte'
+            answer:
+                - >
+                    Tá gineadóir ar an leathanach baile, is feidir leat é a úsáid chun nasc a chur chuig aon forainm gur mhaith leat.
+                - >
+                    D’fhéadfá chomh maith díreach na foirmeacha ar fad a líonadh amach ag úsáid slaiseanna.
+                    Cuimhnigh go bhfuil {#bold}gach ceann de na cúig foirm{/bold} de dhith sa chás sin, nó ní feidir leis an aip ach meastúchán a dhéanamh faoi cad a raibh i gceist agat.
+
+links:
+    header: 'Naisc'
+    headerLong: 'Naisc breise'
+    recommended: 'Mollann muid'
+    blog: 'Blag'
+    blogLatest: 'Ailt blaig is déanaí'
+    blogFeed: 'Fotha'
+    blogReact: 'Freagair'
+    blogReactAuthRequired: 'Caithfidh tú logáil isteach chun freagairt a thabhairt.'
+    mediaShort: 'Meáin'
+    media: 'Pronouns.page sa mheáin'
+
+    social: 'Meáin sóisialta'
+
+    languageVersions: 'Leaganacha teangaí eile'
+
+# this section is a short English-language explanation of how gendered and gender-neutral forms work in your language
+# see for example: https://zaimki.pl/english
+# it's optional, but would be nice to have
+english:
+    header: 'English'
+    headerLong: 'An overview in English'
+    headerLonger: 'An overview of <language> nonbinary pronouns'
+    description: 'If you don''t speak <language>, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
+    intro:
+        - >
+            A summary in English…
+
+contact:
+    header: 'Dul i dteagmháil'
+    authors: 'Cruthaitheoirí an tsuímh'
+    groups:
+        calendar: 'Róbat Féilire Aiteach'
+        shop: 'Earraí'
+    faq: >
+        Sula scríobhfaidh tú, {#bold}déan seic ar na {/bold}{#link to=|/ccanna|}{#bold}CCanna{/bold}{/link} – Tá seans ann go bhfuil an freagairt do do cheist ann cheanna fhéin.
+    support: >
+        Má tá tacaíocht uait maidir le do chuntas, ná déan dearúd {#bold}d'ainm úsáideora{/bold} a chur i do theachtaireacht.
+    technical: >
+        An bhfuil {#bold}fabht{/bold} faighte agat? Nó an bhfuil ceist theicniúil agat?
+        {#bold}Le do thoil, chuir d'aimn úsáideora agus gach mionsonraí is féidir a thabhairt dúinn{/bold} i do theachtaireacht
+        (Cad a deireann an teachtaireacht don earráid? An bhfuil d'fhón nó do ríomhaire á úsáid agat? Cén brabhsálaí a úsáideann tú?
+        Conas is féidir an fadhb seo a athdhéanamh? An bhfuil seat nó taifeadadh scáileáin agat? srl.)
+        Please also {#bold}try disabling extensions{/bold} that might be breaking the page
+        (eg. ad blockers mistakenly removing something that isn't an ad) and see if that helps.
+
+    language: >
+        Is foireann idirnáisiunta muid – tá seans ann nach iad na daoine a chruthaigh leagan ar leith na daoine a
+        léighfidh do theachtareacht. Más feidir, déan teagmháil linn i {#bold}mBéarla nó Polainnis{/bold}
+    team:
+        nameShort: 'Comhchoiste'
+        description: >
+            Is eagraíocht aiteach muid a bhfuil sé mar sprioc aige téarmaíocht neodracht agus neamhdhénártha a chur chun
+            cinn, a bhailliú, agus taighde a dhéanamh ar an téarmaíocht seo. Tacaímíd freisin le gníomhachtaí in aghaidh
+            idirdhealaithe ar bhonn inscne, agus ar son cheartas sóisialta.
+        logo: >
+            Is é lógó an chomhchoiste ná meascán idir an siombail trasinscneacha, agus bolgán cainte i gcomhair an
+            labhairt.
+        name: 'Comhchoiste an "Chomhairle Teanga Neodrach"'
+        members: 'Baill reatha'
+        member: 'Ball den chomhchoiste'
+        upcoming: 'Teangacha atá á n-aistriú'
+    contribute:
+        header: 'Cuir leis'
+        translations:
+            header: 'Cuir le nó ceartaigh aistriúcháin'
+        technical:
+            footer: 'Tascanna Teicniúla'
+        design:
+            header: 'Treoirlínte & tairbhí dearúcháin'
+support:
+    header: 'Tacaíocht'
+    bankAccount: 'Aistriú Bainc'
+user:
+    header: 'Cuntas'
+    headerLong: 'Do chuntas'
+    login:
+        broken: 'Briste 😢'
+    account:
+        changeUsername:
+            header: 'Ainm úsáideora'
+            action: 'Athraigh d''ainm úsáideora'
+        changeEmail:
+            action: 'Athraigh do ríomhphost'
+            header: 'Seoladh Ríomhphoist'
+    logout: 'Logáil amach as @{$username}'
+    avatar:
+        change: 'Athraigh d''abhatár'
+        social: 'Is féidir leat abhatáir ó cuntais nasctha a úsáid anseo freisin – níl ort ach brú air sa liosta thíos.'
+    deleteAccount: 'Scrios an cuntas @{$username}'
+    socialConnection:
+        header: 'Bealaí Logáil Isteach'
+    accountSwitch:
+        add: 'Cuir cuntas leis'
+        helper: >
+            Ní féidir ach cárta amháin i gcomhair gach teanga a bheith ag cuntas. Tá na cartaí sin nasctha ceangailte trí
+            do {#bold}@ainm úsáideora{/bold}. Is féidir áfach, níos mó ná cuntas amháin a chruthú, m.sh ceann i gcomhair
+            do ríomhpost oibre, agus ceann eile i gcomhair do dhlúthchairde. Má chuirtear anseo iad, is féidir athrú go
+            héasca eatarthu anseo.
+profile:
+    list: 'Do chártaí'
+    circles:
+        header: 'Mo chiorcal'
+    blocks:
+        header: 'Cuntais bhactha'
+    backup:
+        headerShort: 'Cúltacú cártaí'
+    birthday: 'Aois'
+    timezone:
+        approximate: 'Garshuíomh'
+        areas:
+            Africa: 'An Afraic'
+            America: 'Meiriceá'
+            Asia: 'An Áis'
+            Australia: 'An Astráil'
+            Europe: 'An Eoraip'
+            Indian: 'Indiach'
+            Antarctica: 'An tAntartach'
+            Arctic: 'An tArtach'
+            Atlantic: 'An tAtlantach'
+            Pacific: 'An tAigéan Ciúin'
+        header: 'Amchrios'
+        placeholder: 'Roghnaigh d''amchrios'
+        detect: 'Aimsigh'
+        time: 'Is {$time} é ar an {$weekday} i m''amchrios'
+        publishArea: 'Foilsigh do mhór-roinn i do chárta'
+        publishLocation: 'Foilsigh an limistéar i do chárta'
+        info: >
+            Má líonann tú an réimse seo, inseoidh do chárta do dhaoine {#bold}cén t-am é san áit ina gcónaíonn tú{/bold}.
+            Chomh maith le sin, tá an rogha agat do gharshíomh a fhoilsiú.
+    flags: 'Brait'
+    description: 'Cur síos'
+    words: 'Focail'
+    pronouns: 'Forainmeacha'
+    names: 'Ainmfhocail'
+    opinions:
+        header: 'Eochar/Tuairimí'
+    links: 'Nascanna'
+    calendar:
+        header: 'Féilire'
+share: 'Roinnt'
+crud:
+    remove: 'Bain'
+search:
+    header: 'Cuardaigh'
+footer:
+    links: 'Dul i dteagmháil, meáin shóisialta'
+    legal: 'Dlí'
+    technical: 'Teicniúil'
+    version: 'Leagan:'
+    stats:
+        header: 'Staitisticí'
+        overall: 'gach leagan teanga'
+        keys:
+            users: 'Úsáideoirí chláraithe'
+            cards: 'Cartaí'
+            visitors: 'Cuairteoirí uathúil'
+            pageviews: 'Amhairc leathanaigh'
+            realTimeVisitors: 'Ar líne'
+        month: 'mí'
+        current: 'an leagan seo amháin'
+admin:
+    header: 'Painéal foirne'
+localise:
+    shorter: 'Cuir leo'
+images:
+    upload:
+        instruction: 'Brú air seo nó tarraing d''íomhánna anseo'
+        instructionShort: 'Uaslódáil'
+mode:
+    light: 'Mód geal'
+    dark: 'Mód dorcha'
+    automatic: 'Uathoibríoch'
+translationMode:
+    changes: 'Athruithe'
+calendar:
+    header: 'Féilire'
+    headerLong: 'An Féilire Aiteach'
+    date: '{$date} {$year}'
+    months:
+        1: 'Eanáir'
+        2: 'Feabhra'
+        3: 'Márta'
+        4: 'Aibreán'
+        5: 'Bealtaine'
+        6: 'Meitheamh'
+        7: 'Iúil'
+        8: 'Lúnasa'
+        9: 'Méan Fómhair'
+        10: 'Deireadh Fómhair'
+        11: 'Samhain'
+        12: 'Nollaig'
+    dates:
+        1: '{$day} Eanáir'
+        2: '{$day} Feabhra'
+        3: '{$day} Márta'
+        4: '{$day} Aibreán'
+        5: '{$day} Bealtaine'
+        6: '{$day} Meitheamh'
+        7: '{$day} Iúil'
+        8: '{$day} Lúnasa'
+        9: '{$day} Meán Fómhair'
+        10: '{$day} Deireadh Fómhair'
+        11: '{$day} Samhain'
+        12: '{$day} Nollaig'
+    events:
+        pride_month: 'Mí Bróid'
+        trans_month: 'Mí Idirnáisiunta Aithne Tras'
+        zaimki_birthday: 'Lá Breithe Pronouns.page'
+        agender_day: 'Lá Bróid Éi-Inscneachas'
+        asexuality_day: '{#link to=|https://internationalasexualityday.org/en/|}Lá Idirnáisiunta Éighnéasachas{/link}'
+        bisexuality_day: 'Ceiliúr Lá Déghnéasachas'
+        drag_day: 'Lá Draig'
+        idahobit: 'Lá Idirnáisiunta In Aghaidh Homafóibe, Trasfóibe agus Défóibe'
+        intersex_day: 'Lá Aithne Idirghnéasachas'
+        intersex_remembrance_day: 'Lá Cuimhne Idirghnéasachas'
+        lesbian_day: 'Lá Idirnáisiunta Leispiachas'
+        lesbian_visibility_day: 'Lá Idirnáisiunta Feicáileachas Leispiachas'
+        coming_out_day: 'Lá Teacht Amach'
+        nonbinary_day: 'Lá Idirnáisiunta Daoine Neamh-Dhénártha'
+        pan_day: 'Lá Aithne Panghnéasachas Agus Panrómansúil'
+        trans_remembrance_day: 'Lá Cuimhne Trasinscne'
+        trans_visibility_day: 'Lá Idirnáisiunta Feiceálachas Tras'
+        zero_discrimination_day: 'Lá Gan Leithcheal'
+        arospec_week: 'Seachtain Speictream Éaromansúlachas'
+        asexual_week: '{#link to=|https://aceweek.org/stories/the-history-of-ace-week|}Seachtain Éighnéasachas{/link}'
+        bisexual_week: 'Seachtain Aithne Déghnéasachas'
+        pronouns_day: 'Lá Forainmneacha'
+        trans_week: 'Seachtain Aithne Tras'
+        trans_parent_day: 'Lá Tuismitheoir Tras'
+        nonbinary_week: 'Seachtain Neamh-Dhénártha'
+        nonbinary_week___timeDescription: 'sa seachtain (Luan-Domh) thart ar Iúil 14'
+        polyamory_day: 'Lá Il-Leannánachtachais'
+        homophobia_sport: 'Lá Idirnáisiunta In Aghaidh Homafóibe sa Spóirt'
+        gay_uncles_day: 'Lá na nUncail Aeracha'
+        lgbtq_stem: 'Lá ETIM LADT+'
+        trans_depathologization: 'Lá Idirnáisiunta de Gníomhaíocht ar son Dí-Phaiteolaíochtú Tras'
+        lgbti_book_day: 'Lá Idirnáisiunta Leabhar LADT+'
+        human_rights_day: 'Lá Cearta Daona'
+        nonbinary_parents_day: 'Lá Tuismitheorí Neamh-Dhénártha'
+        trans_prisoner: 'Lá Príosúnaigh Trasinscneach de Gníomhaíocht agus Dlúthpháirtíocht'
+        xenogender_day: 'Lá Infheictheacht Xéininscneachta'
+        genderqueer_day: 'Lá Infheictheacht Daoine Aiteach ó Thaobh Inscne de'
+        genderfluid_day: 'Lá Infheictheacht Daoine Solúbtha ó Thaobh Inscne de'
+        aids_day: 'Lá Domhanda SEIF'
+        tolerance_day: 'Lá Idirnáisiunta de Caoinfhulaingt'
+        social_justice_day: 'Lá Domhanda de Ceartas Sóisialta'
+    banner: 'Táimid ag ceilúiradh'
+    celebrating_custom: 'is celebrated'
+    celebrating_day: 'is celebrated on'
+    celebrating_week: 'is celebrated on'
+    celebrating_month: 'is celebrated in'
+    image:
+        header: 'Íoslódáil pictiúr'
+    view:
+        grid: 'Amharc greille'
+        list: 'Liosta ócáidí'
+    link: 'Nasc'
+    full: 'Féilire iomlán'
+    onlyFirstDays: 'Leagan gan ach an chéad lá de ócáidí fada marcáilte'
+    start: 'tosaigh'
+
+supportBanner:
+    statement: 'Cáinimid coireanna cogaidh.'
+    links: >
+        Seo conas gur feidir leatsa cabhrú le daoine neamhchiontach {#link to=|https://supportukrainenow.org|}san Úcráin{/link},
+        {#link to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}i Gaza{/link}
+        agus {#link to=|https://donate.unhcr.org/int/en/general|}in áiteanna eile de triod míleata{/link}.
+
+form:
+    persistent:
+        present:
+            question: >
+                Breathnaíonn sé cosúil le go bhfuil athruithe nach bhfuil sábhailte agat. Tá dréacht sábháilte ar do
+                ghléas {$time}. Ar mhaith leat é a athshlánú?
+            load: 'Athshlánaigh dréacht'
+            abandon: 'Tréig dréacht'
+        saved: 'Dréacht sábháilte i do bhrabhsálaí ag {$time}'

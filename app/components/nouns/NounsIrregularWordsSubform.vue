@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { availableGenders, availableNumeri, symbolsByNumeri } from '#shared/nouns.ts';
-import type { Gender, NounWord, Numerus } from '#shared/nouns.ts';
+import type { NounWordRaw, Gender, Numerus } from '#shared/nouns.ts';
 
-const modelValue = defineModel<Record<Gender, Record<Numerus, NounWord[]>>>({ required: true });
+const modelValue = defineModel<Record<Gender, Record<Numerus, NounWordRaw[]>>>({ required: true });
 
 const config = useConfig();
 

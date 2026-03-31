@@ -2,9 +2,10 @@
 import { useNuxtApp } from 'nuxt/app';
 import { computed } from 'vue';
 
-import type { TermsEntryRaw } from '#shared/classes.ts';
+import type { TermsEntryBasics } from '#shared/classes.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { buildImageUrl } from '#shared/helpers.ts';
+import { resolveOpinion } from '#shared/opinions.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
@@ -15,7 +16,7 @@ import { useSpellingStore } from '~/store/spelling.ts';
 const props = withDefaults(defineProps<{
     user: UserWithProfiles;
     profile: Partial<Profile>;
-    terms?: TermsEntryRaw[] | null;
+    terms?: TermsEntryBasics[] | null;
     isStatic?: boolean;
     expandLinks?: boolean;
 }>(), {
@@ -185,11 +186,10 @@ const usedOpinions = computed(() => {
                         <template #default="s">
                             <Opinion
                                 :word="convertName(s.el.value)"
-                                :opinion="s.el.opinion"
+                                :opinion="resolveOpinion(s.el.opinion, profile.opinions, translator)"
                                 :escape="false"
                                 :markdown="profile.markdown"
                                 :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null"
-                                :custom-opinions="profile.opinions"
                             >
                                 <Pronunciation
                                     v-if="s.el.pronunciation"
@@ -215,8 +215,7 @@ const usedOpinions = computed(() => {
                             <Opinion
                                 :word="s.el.short.options.join(s.el.short.glue)"
                                 :opinion="s.el.opinion"
-                                :link="`${config.pronouns.prefix || ''}/${s.el.link}`"
-                                :custom-opinions="profile.opinions"
+                                :link="`${config.pronouns.prefix || ''}/${s.el.path}`"
                             />
                         </template>
                     </ExpandableList>
@@ -263,8 +262,7 @@ const usedOpinions = computed(() => {
                                 <template #default="s">
                                     <Opinion
                                         :word="s.el.value"
-                                        :opinion="s.el.opinion"
-                                        :custom-opinions="profile.opinions"
+                                        :opinion="resolveOpinion(s.el.opinion, profile.opinions, translator)"
                                         :markdown="profile.markdown"
                                     />
                                 </template>

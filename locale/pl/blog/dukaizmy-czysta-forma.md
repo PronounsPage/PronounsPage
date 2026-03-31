@@ -1,6 +1,6 @@
 # Czy dukaizmy to „czysta forma”?
 
-<small>2022-07-28 | [@andrea](/@andrea)</small>
+:imprint{published='2022-07-28' :authors='["@andrea"]'}
 
 W najnowszej _Polityce_ pojawił się niezmiernie ciekawy i potrzebny artykuł
 [„Niebinarni: kim są, jak żyją. Tekst, którego nie zrozumie Jarosław Kaczyński”](https://www.polityka.pl/tygodnikpolityka/spoleczenstwo/2175043,1,niebinarni-kim-sa-jak-zyja-tekst-ktorego-nie-zrozumie-jaroslaw-kaczynski.read),

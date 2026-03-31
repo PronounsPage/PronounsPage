@@ -1,3 +1,48 @@
+<script setup lang="ts">
+import type { AbuseReport } from '#shared/classes.js';
+import { getUrlForLocale } from '~/src/domain.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
+
+const props = defineProps<{
+    abuseReports: AbuseReport[];
+    allowResolving?: boolean;
+    allowQueue?: boolean;
+}>();
+
+const config = useConfig();
+
+const formatComment = (comment: string) => {
+    return comment
+        .split(', ')
+        .map((x) => x.replace(/^(.*) \((.*)\)$/, '<dfn title="$2">$1</dfn>'))
+        .join(', ');
+};
+
+const dialogue = useDialogue();
+const handleReport = async (id: AbuseReport['id']) => {
+    // await this.dialogue.confirm('Are you sure you want to mark this report as handled?', 'success');
+    await dialogue.postWithAlertOnError(`/api/admin/reports/handle/${id}`);
+    const report = props.abuseReports.find((report) => report.id === id);
+    if (report) {
+        report.isHandled = 1;
+    }
+};
+
+const canBeInQueue = (report: AbuseReport) => {
+    return report.profiles && report.profiles.split(',').includes(config.locale);
+};
+
+const router = useRouter();
+const startQueue = (report: AbuseReport) => {
+    localStorage.setItem(
+        'moderationQueue',
+        [...new Set(props.abuseReports.filter((report) => canBeInQueue(report)).map((report) => report.susUsername))].join(','),
+    );
+    localStorage.setItem('moderationQueueCaret', report.susUsername);
+    router.push(`/@${report.susUsername}`);
+};
+</script>
+
 <template>
     <Table :data="abuseReports">
         <template #header>
@@ -25,7 +70,7 @@
                         @{{ s.el.susUsername }}
                     </a>
                     <ul v-if="s.el.profiles" class="small list-inline">
-                        <li v-for="locale in s.el.profiles.split(',')" :key="locale" class="list-inline-item mt-2">
+                        <li v-for="locale in s.el.profiles.split(',') as LocaleCode[]" :key="locale" class="list-inline-item mt-2">
                             <LocaleLink :locale="locale" :link="`/@${s.el.susUsername}`">
                                 {{ $locales[locale]?.fullName || locale }}
                             </LocaleLink>
@@ -82,60 +127,6 @@
         </template>
     </Table>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-
-// TODO import type { AbuseReport } from '#shared/classes.js';
-import { getUrlForLocale } from '~/src/domain.ts';
-
-export default {
-    props: {
-        abuseReports: { type: Array, required: true },
-        allowResolving: { type: Boolean },
-        allowQueue: { type: Boolean },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-        };
-    },
-    data() {
-        return {
-            reports: this.abuseReports, // TODO as AbuseReport[],
-        };
-    },
-    methods: {
-        getUrlForLocale,
-        formatComment(comment) {
-            return comment
-                .split(', ')
-                .map((x) => x.replace(/^(.*) \((.*)\)$/, '<dfn title="$2">$1</dfn>'))
-                .join(', ');
-        },
-        async handleReport(id) {
-            // await this.dialogue.confirm('Are you sure you want to mark this report as handled?', 'success');
-            await this.dialogue.postWithAlertOnError(`/api/admin/reports/handle/${id}`);
-            this.reports = this.reports.map((r) => {
-                if (r.id === id) {
-                    r.isHandled = true;
-                }
-                return r;
-            });
-        },
-        canBeInQueue(report) {
-            return report.profiles && report.profiles.split(',').includes(this.config.locale);
-        },
-        startQueue(report) {
-            localStorage.setItem('moderationQueue', [...new Set(this.reports.filter((r) => this.canBeInQueue(r)).map((r) => r.susUsername))].join(','));
-            localStorage.setItem('moderationQueueCaret', report.susUsername);
-            this.$router.push(`/@${report.susUsername}`);
-        },
-    },
-};
-</script>
 
 <style scoped lang="scss">
     :deep(.row-header), :deep(.row-content) {

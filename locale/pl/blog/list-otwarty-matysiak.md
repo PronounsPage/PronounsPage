@@ -1,6 +1,12 @@
 # List otwarty do posłanki Pauliny Matysiak 
 
-<small>2025-02-05 | [Zoë Ziemskie](https://bsky.app/profile/zoezed.bsky.social)</small>
+::imprint
+---
+published: '2025-02-05'
+authors:
+   - "Zoë Ziemskie": "https://bsky.app/profile/zoezed.bsky.social"
+---
+::
 
 W związku z wypowiedzią Pani Posłanki [Pauliny Matysiak](https://bsky.app/profile/polamatysiak.bsky.social)
 na łamach podcastu [“Dwie Lewe Ręce”](https://www.youtube.com/@dwielewerece)

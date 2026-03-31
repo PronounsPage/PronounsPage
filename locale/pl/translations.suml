@@ -1652,9 +1652,9 @@ profile:
     column: 'Kolumna'
     opinions:
         header: 'Legenda/opinie'
-        description: 'Opis…'
+        description: 'Opis'
+        colour: 'Kolor fontu'
         colours:
-            _: '(Kolor fontu…)'
             pink: 'Różowy'
             red: 'Czerwony'
             orange: 'Pomarańczowy'
@@ -1665,8 +1665,8 @@ profile:
             purple: 'Fioletowy'
             brown: 'Brązowy'
             grey: 'Szary'
+        style: 'Styl tekstu'
         styles:
-            _: '(Styl tekstu…)'
             bold-italics: 'Pogrubiony & kursywa'
             bold: 'Pogrubiony'
             italics: 'Kursywa'
@@ -1676,7 +1676,7 @@ profile:
             missingIcon: 'Ikona jest wymagana'
             missingDescription: 'Opis jest wymagany'
             duplicateIcon: 'Ikony muszą być unikalne'
-            duplicateDescription: 'Opishy muszą być unikalne'
+            duplicateDescription: 'Opisy muszą być unikalne'
             invalidOpinion: 'Wybrana ikona nie jest dostępna w legendzie powyżej'
         custom: 'dodane ręcznie:'
     expendableList:
@@ -1786,7 +1786,7 @@ profile:
             signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
     markdown:
         enable: 'Włącz składnię Markdown w swojej wizytówce.'
-        features: 'Kliknij, aby pokazać listę wspieranych elementów.'
+        features: 'Kliknij, aby pokazać listę wspieranych elementów Markdown.'
         examples:
             - '**pogrubiony** tekst'
             - 'tekst _kursywą_'
@@ -1796,6 +1796,8 @@ profile:
             - 'tekst z indeksem ^górnym^'
             - 'tekst z indeksem ~dolnym~'
             - 'użyj wstecznego ukośnika żeby \\_wyłączyć\\_ tę składnię'
+        examplesLinks:
+            - '[link](https://example.com)'
     calendar:
         header: 'Kalendarz'
         info:
@@ -1842,6 +1844,7 @@ pronunciation:
 census:
     header: 'Spis'
     headerLong: 'Niebinarny Spis Powszechny'
+    bannerAlt: 'Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis'
     banner: >
         Trwa Niebinarny Spis Powszechny!
         Jeśli jesteś osobą niebinarną i chcesz nam pomóc zbadać, jakiego języka używamy by się wyrażać,
@@ -2125,6 +2128,11 @@ privacy:
         gdpr: >
             Twoje dane osobowe są chronione przez RODO, co oznacza, że masz prawo
             do wglądu, poprawy, aktualizacji i usunięcia Twoich danych, które przechowujemy.
+
+
+ai-policy:
+    header: 'Polityka dotycząca AI'
+
 admin:
     header: 'Panel kolektywu'
     user:

@@ -280,6 +280,12 @@ body[data-theme="dark"] {
         }
     }
 
+    @include media-breakpoint-up('lg', $grid-breakpoints) {
+        header {
+            background-color: rgba($dark, .9);
+        }
+    }
+
     @include media-breakpoint-down('lg', $grid-breakpoints) {
         .nav-custom {
             .btn {
@@ -287,6 +293,12 @@ body[data-theme="dark"] {
                     border-inline-start: 3px solid $primary-dark !important;
                 }
             }
+        }
+    }
+
+    .hamburger-menu {
+        .bg {
+            background-color: rgba($dark, .9);
         }
     }
 
@@ -361,7 +373,7 @@ body[data-theme="dark"] {
 
     &:not(.reduced-colours) {
         @each $name, $value in $colours {
-            .colour-#{$name} {
+            .colour-#{$name}:not(.spoiler:not(:hover)) {
                 color: map.get($value, 'dark') !important;
             }
         }
@@ -369,9 +381,8 @@ body[data-theme="dark"] {
 
     .spoiler {
         background-color: $primary-bg-subtle-dark;
-        color: $primary-bg-subtle-dark;
-        &:hover {
-            color: $white;
+        &:not(:hover) {
+            color: $primary-bg-subtle-dark;
         }
     }
 

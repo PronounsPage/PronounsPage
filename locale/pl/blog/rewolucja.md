@@ -1,6 +1,6 @@
 # (r)ewolucja językowa na naszych oczach
 
-<small>2021-12-26 | [@andrea](/@andrea)</small>
+:imprint{published='2021-12-26' :authors='["@andrea"]'}
 
 ![Wykres liczby tekstów kultury używających niebinarnego języka w zależności od roku wydania; poniżej dziesięciu tekstów rocznie przed 2019 rokiem, 20 tekstów w 2019, 78 w 2020 i 132 w 2021](/img/pl/blog/korpus-wykres-2021.png)
 
@@ -33,9 +33,9 @@ Nauczone rozumienia języka przez preskryptywistyczną polską edukację, nie my
 czy powstanie i zapomnienie paru generacji slangu młodzieżowego. A jednak! 
 Nie tylko dane mi jest obserwować kształtowanie się polskiego języka niebinarnego, ale też aktywnie w tym procesie współuczestniczyć!
 
-A dzieje się w tej kwestii dużo. Wystarczy zajrzeć do <span class="fal fa-books"></span> [Korpusu Niebinarnej Polszczyzny](/korpus),
-do sekcji <span class="fal fa-tv"></span> [Media](/media), <span class="fal fa-vial"></span> [Nauka](/nauka),
-czy na nasze <span class="fab fa-twitter"></span> [social media](https://twitter.com/neutratywy).
+A dzieje się w tej kwestii dużo. Wystarczy zajrzeć do :prose-icon{v='books'}  [Korpusu Niebinarnej Polszczyzny](/korpus),
+do sekcji :prose-icon{v='tv'}  [Media](/media), :prose-icon{v='vial'}  [Nauka](/nauka),
+czy na nasze :prose-icon{v='twitter' set='b'} [social media](https://twitter.com/neutratywy).
 Oczywiście, wciąż jeszcze długa droga przed nami, zanim zarówno sama niebinarność, jak i wyrażający ją język
 staną się powszechnie akceptowane i respektowane – ale po półtora roku działalności [Rady Języka Neutralnego](/kolektyw-rjn)
 chyba można zaryzykować stwierdzenie, że język jak najbardziej _może_ zmieniać się szybciej niż się wielu z nas wydaje –

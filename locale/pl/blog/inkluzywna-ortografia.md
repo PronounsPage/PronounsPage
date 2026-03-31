@@ -1,6 +1,6 @@
 # Inkluzywna ortografia
 
-<small>2024-04-25 | [@tymk](/@tymk)</small>
+:imprint{published='2024-04-25' :authors='["@tymk"]'}
 
 Brak inkluzywności w języku objawia się to nie tylko w mowie, ale też w sposobie jego zapisywania.
 Nie lękaj się jednak, bo mam zamiar pokazać Ci, jak można temu zaradzić!

@@ -1,6 +1,6 @@
 # Cielesność, miłość, seksualność – Charline Vermont
 
-<small>2024-03-19 | [@andrea](/@andrea)</small>
+:imprint{published='2024-03-19' :authors='["@andrea"]'}
 
 ![Okładka recenzowanej książki](/img/pl/blog/cielesnosc-milosc-seksualnosc.png)
 
@@ -87,7 +87,6 @@ to jednak przede wszystkim się cieszę z tego, jak wiele problemów zmyślonych
 ich już w dużej części nie bedzie dotykało. A książka Charline Vermont jest zdecydowanie istotnym elementem
 tej pożytecznej zmiany społecznej.
 
-<a href="https://purana.com.pl/ebook-cielesnosc-milosc-seksualnosc-120-pytan-ktore-zada-ci-twoje-dziecko-charline-vermont-kopia/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
-    <span class="fal fa-shopping-basket"></span>
-    Zamów na stronie Wydawnictwa Purana
-</a>
+::large-button{link='https://purana.com.pl/ebook-cielesnosc-milosc-seksualnosc-120-pytan-ktore-zada-ci-twoje-dziecko-charline-vermont-kopia/' variant='outline-primary'}
+:prose-icon{v='shopping-basket'} Zamów na stronie Wydawnictwa Purana
+::

@@ -8,76 +8,45 @@ workflow:
         - if: $CI_COMMIT_BRANCH
         - if: $CI_COMMIT_TAG
 
-check:
+.test: &test
     stage: test
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
     image: node:22.16.0
-    before_script:
+    before_script: &test_before_script
         - set -o pipefail
         - export NODE_ENV=development
         - >
             start_section () {
                 current_section=$1;
-                echo -e "\e[0Ksection_start:`date +%s`:${current_section//[^a-zA-Z0-9]/-}\r\e[0K$current_section";
+                echo -e "\e[0Ksection_start:`date +%s`:${current_section//[^a-zA-Z0-9]/-}[collapsed=true]\r\e[0K$current_section";
             };
             end_section () {
                 echo -e "\e[0Ksection_end:`date +%s`:${current_section//[^a-zA-Z0-9]/-}\r\e[0K";
-            };
-            failures=();
-            record_failure () {
-                exit_code=$?;
-                name=${1:-$current_section};
-                echo -e "\033[0;31m$name failed with exit code $exit_code\033[0m"; failures+=("$name");
             };
         - >
             if [ $INSTALL_BUILD_DEPENDENCIES ]; then
                 apt-get update -y
                 apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
             fi
-    script:
-        - start_section "Install Dependencies & Setup Environment"
-        - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
-        - git config --global credential.helper store
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
         - corepack enable pnpm
-        - make install || record_failure
-        - end_section
 
-        - start_section "Type checking"
-        - pnpm nuxt typecheck || record_failure
+        - start_section "Install"
+        - make install
         - end_section
+    timeout: 20m
 
-        - start_section "Unit Tests"
-        - pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage --silent || record_failure
-        - end_section
+typecheck:
+    <<: *test
+    script:
+        - pnpm typecheck
 
-        - start_section "Check linting rules"
-        - pnpm lint || record_failure
-        - end_section
-
-        - start_section "Check for fixable problems"
-        - git diff --stat --exit-code || record_failure
-        - end_section
-
-        # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
-        # some scripts are left out because they need special configuration or are not safe to smoke test
-        - start_section "Smoke test server scripts"
-        - pnpm run-file server/migrate.ts || record_failure "Smoke test migrate"
-        - pnpm run-file server/calendarBot.ts en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
-        - pnpm run-file server/cleanupAccounts.ts || record_failure "Smoke test cleanupAccounts"
-        - pnpm run-file server/notify.ts || record_failure "Smoke test notify"
-        - pnpm run-file server/stats.ts || record_failure "Smoke test stats"
-        - pnpm run-file server/subscriptions.ts || record_failure "Smoke test subscriptions"
-        - end_section
-
-        - >
-            if [[ ${failures[@]} ]]; then
-                echo -e "\033[0;31mSome checks have failed:";
-                printf -- "- %s\n" "${failures[@]}";
-                echo -en "\033[0m";
-                false;
-            fi
+test:
+    <<: *test
+    script:
+        - pnpm vitest --run --coverage --silent
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
         reports:
@@ -85,8 +54,57 @@ check:
             coverage_report:
                 coverage_format: cobertura
                 path: coverage/cobertura-coverage.xml
+
+lint:
+    <<: *test
+    script:
+        - pnpm lint
+
+        - start_section "Check for fixable problems"
+        - git diff --stat --exit-code
+        - end_section
+    artifacts:
+        reports:
             codequality: gl-codequality.json
-    timeout: 20m
+
+# calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
+# some scripts are left out because they need special configuration or are not safe to smoke test
+.smoketest script: &smoketest_script
+    <<: *test
+    before_script:
+        - *test_before_script
+        # on production, no dev dependencies are installed
+        - pnpm install -P
+
+smoketest script 1/6:
+    <<: *smoketest_script
+    script:
+        - pnpm run-file server/migrate.ts
+
+smoketest script 2/6:
+    <<: *smoketest_script
+    script:
+        - pnpm run-file server/calendarBot.ts en,pl ""
+
+smoketest script 3/6:
+    <<: *smoketest_script
+    script:
+        - pnpm run-file server/cleanupAccounts.ts
+
+smoketest script 4/6:
+    <<: *smoketest_script
+    script:
+        - pnpm run-file server/notify.ts
+
+smoketest script 5/6:
+    <<: *smoketest_script
+    script:
+        - pnpm run-file server/stats.ts
+
+smoketest script 6/6:
+    <<: *smoketest_script
+    script:
+        - pnpm run-file server/subscriptions.ts
 
 build:
     stage: build
@@ -96,22 +114,19 @@ build:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
     image: node:22.16.0
     variables:
-        # calendar can be mounted to supply its containing build-time sources
-        GIT_CLEAN_FLAGS: '-fx -e calendar'
+        # those files are mounted in /etc/gitlab-runner/config.toml
+        # to supply their resources during build time
+        # tell the runner not to clean them up
+        GIT_CLEAN_FLAGS: '-fx -e .env'
     script:
-        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
-        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
-        - eval $(ssh-agent -s)
-        - ssh-add
-        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
-        - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
-        - chmod 644 ~/.ssh/known_hosts
+        - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "git@gitlab.com:"
 
         - corepack enable pnpm
         - make build
     artifacts:
         access: developer
         paths:
+            - '.nuxt/tsconfig.server.json'
             - '.output'
             - 'locale'
             - 'migrations'
@@ -127,9 +142,11 @@ build:
             - 'package.json'
             - 'pnpm-lock.yaml'
             - 'run-wrapper.sh'
+            - 'sentry.scripts.config.ts'
         exclude:
             - 'locale/*/docs/*'
             - 'locale/*/img/*'
+        expire_in: 1 week
     timeout: 20m
 
 .deploy: &deploy

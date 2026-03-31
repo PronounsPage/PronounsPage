@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const config = useConfig();
+</script>
+
 <template>
     <section v-if="config.links.endorsements && Object.keys(config.links.endorsements).length">
         <h2 class="mb-3">
@@ -24,7 +28,7 @@
                         {{ book.publisher }}
                     </p>
                     <p v-for="p in book.description" :key="p" class="small">
-                        <LinkedText :text="p" />
+                        <RenderMF2 :text="p" />
                     </p>
                     <p v-if="book.review">
                         <nuxt-link
@@ -46,17 +50,3 @@
         </div>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-
-export default defineComponent({
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>

@@ -59,7 +59,7 @@ pronouns:
         examples: [':Andrea', ':S']
     emoji:
         description: 'Emojizelf voornaamwoorden'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojizelf} voornaamwoorden zijn bedoeld voor online communicatie en niet bedoeld om uitgesproken te worden.'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojizelf{/link} voornaamwoorden zijn bedoeld voor online communicatie en niet bedoeld om uitgesproken te worden.'
         morphemes:
             nominative: '#'
             accusative: '#'
@@ -90,9 +90,6 @@ nouns:
     submit: true
     templates:
         enabled: false
-
-community:
-    route: 'terminologie'
 
 inclusive:
     enabled: false
@@ -147,10 +144,16 @@ faq:
     route: 'faq'
 
 links:
-    enabled: false
+    enabled: true
     route: 'links'
     blogRoute: 'blog'
-    links: []
+    links:
+        -
+            icon: 'book'
+            url: 'https://taaladvies.net/taal-en-gender/'
+            headline: 'Taal en gender'
+            extra: '– advies van de Taalunie'
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended: []

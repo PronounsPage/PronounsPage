@@ -7,12 +7,12 @@ import Pageres from 'pageres';
 
 import type { Config } from '../locale/config.ts';
 
-import { LazyDatabase } from './db.ts';
+import { loadConfig } from './data.ts';
+import { MainDatabase } from './db.ts';
 
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import { getLocaleUrls } from '#shared/domain.ts';
 import localeDescriptions from '~~/locale/locales.ts';
-import { loadConfig } from '~~/server/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -36,7 +36,7 @@ const dumpNameDays = async (config: Config): Promise<void> => {
     if (!config.names || !config.names.enabled || !config.names.namedays) {
         return;
     }
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
     const names = await db.all<{ name: string; namedays: string }>(`
         SELECT n.name, n.namedays
         FROM names n

@@ -1,10 +1,8 @@
 import { Feed } from 'feed';
-import marked from 'marked';
 
-import parseMarkdown from '#shared/parseMarkdown.ts';
-import { getPosts } from '~~/server/blog.ts';
-import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
-import { getUrlForLocale } from '~~/server/src/domain.ts';
+import { getPosts, renderPost } from '#server/blog.ts';
+import { getLocale, loadConfig, loadTranslator } from '#server/data.ts';
+import { getUrlForLocale } from '#server/src/domain.ts';
 
 // TODO restore caching with defineCachedEventHandler: be mindful of which locale gets cached!
 
@@ -23,32 +21,29 @@ export default defineEventHandler(async (event) => {
         language: config.locale,
         image: `${baseUrl}/icon.png`,
         favicon: `${baseUrl}/icon.png`,
-        updated: new Date(posts[0].date),
+        updated: new Date(posts[0].data.publishedDate),
         copyright: '',
     });
 
     for (const post of posts) {
-        const markdown = marked(post.content);
-        const parsed = await parseMarkdown(markdown, translator);
+        const url = `${baseUrl}/${config.links.blogRoute}/${post.data.slug}`;
 
         feed.addItem({
-            title: post.title,
-            id: `${baseUrl}/${config.links.blogRoute}/${post.slug}`,
-            link: `${baseUrl}/${config.links.blogRoute}/${post.slug}`,
-            description: parsed.intro ?? undefined,
-            content: parsed.content ?? undefined,
-            author: post.authors.map((author) => ({
+            title: post.data.title,
+            id: url,
+            link: url,
+            description: post.data.description,
+            content: await renderPost(locale, post.data.slug),
+            author: post.data.authors.map((author) => ({
                 name: author,
                 link: author.startsWith('@') ? `${baseUrl}/${author}` : undefined,
             })),
-            date: new Date(post.date),
-            image: post.hero ? `${baseUrl}${post.hero.src}` : undefined,
+            date: new Date(post.data.publishedDate),
+            image: post.data.heroImg ? `${baseUrl}${post.data.heroImg?.src}` : undefined,
         });
     }
 
-    return new Response(feed.atom1(), {
-        headers: {
-            'Content-Type': 'application/rss+xml; charset=utf-8',
-        },
-    });
+    setHeader(event, 'Content-Type', 'application/rss+xml; charset=utf-8');
+
+    return feed.atom1();
 });

@@ -28,16 +28,16 @@ const personNouns = [
         id: 'kandydat',
         words: {
             masc: {
-                singular: [{ spelling: 'kandydat' }],
-                plural: [{ spelling: 'kandydaci' }],
+                singular: [{ stems: { default: 'kandydat' } }],
+                plural: [{ stems: { default: 'kandydaci' } }],
             },
             fem: {
-                singular: [{ spelling: 'kandydatka' }],
-                plural: [{ spelling: 'kandydatki' }],
+                singular: [{ stems: { default: 'kandydatka' } }],
+                plural: [{ stems: { default: 'kandydatki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'osoba kandydująca' }],
-                plural: [{ spelling: 'osoby kandydujące' }],
+                singular: [{ stems: { default: 'osoba kandydująca' } }],
+                plural: [{ stems: { default: 'osoby kandydujące' } }],
             },
         },
     }),
@@ -45,16 +45,16 @@ const personNouns = [
         id: 'kucharz',
         words: {
             masc: {
-                singular: [{ spelling: 'kucharz' }],
-                plural: [{ spelling: 'kucharze' }],
+                singular: [{ stems: { default: 'kucharz' } }],
+                plural: [{ stems: { default: 'kucharze' } }],
             },
             fem: {
-                singular: [{ spelling: 'kucharka' }],
-                plural: [{ spelling: 'kucharki' }],
+                singular: [{ stems: { default: 'kucharka' } }],
+                plural: [{ stems: { default: 'kucharki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'osoba gotująca' }, { spelling: 'osoba kucharska' }],
-                plural: [{ spelling: 'osoby gotujące' }, { spelling: 'osoby kucharskie' }],
+                singular: [{ stems: { default: 'osoba gotująca' } }, { stems: { default: 'osoba kucharska' } }],
+                plural: [{ stems: { default: 'osoby gotujące' } }, { stems: { default: 'osoby kucharskie' } }],
             },
         },
     }),
@@ -62,16 +62,16 @@ const personNouns = [
         id: 'mężczyzna',
         words: {
             masc: {
-                singular: [{ spelling: 'mężczyzna' }],
-                plural: [{ spelling: 'mężczyźni' }],
+                singular: [{ stems: { default: 'mężczyzna' } }],
+                plural: [{ stems: { default: 'mężczyźni' } }],
             },
             fem: {
-                singular: [{ spelling: 'kobieta' }],
-                plural: [{ spelling: 'kobiety' }],
+                singular: [{ stems: { default: 'kobieta' } }],
+                plural: [{ stems: { default: 'kobiety' } }],
             },
             neutr: {
-                singular: [{ spelling: 'osoba' }, { spelling: 'osoba niebinarna' }],
-                plural: [{ spelling: 'osoby' }, { spelling: 'osoby niebinarne' }],
+                singular: [{ stems: { default: 'osoba' } }, { stems: { default: 'osoba niebinarna' } }],
+                plural: [{ stems: { default: 'osoby' } }, { stems: { default: 'osoby niebinarne' } }],
             },
         },
     }),
@@ -79,16 +79,16 @@ const personNouns = [
         id: 'partner',
         words: {
             masc: {
-                singular: [{ spelling: 'partner' }],
-                plural: [{ spelling: 'partnerzy' }],
+                singular: [{ stems: { default: 'partner' } }],
+                plural: [{ stems: { default: 'partnerzy' } }],
             },
             fem: {
-                singular: [{ spelling: 'partnerka' }],
-                plural: [{ spelling: 'partnerki' }],
+                singular: [{ stems: { default: 'partnerka' } }],
+                plural: [{ stems: { default: 'partnerki' } }],
             },
             neutr: {
-                singular: [{ spelling: 'osoba partnerska' }],
-                plural: [{ spelling: 'osoby partnerskie' }],
+                singular: [{ stems: { default: 'osoba partnerska' } }],
+                plural: [{ stems: { default: 'osoby partnerskie' } }],
             },
         },
     }),
@@ -96,16 +96,16 @@ const personNouns = [
         id: 'prezes',
         words: {
             masc: {
-                singular: [{ spelling: 'prezes' }],
-                plural: [{ spelling: 'prezesi' }],
+                singular: [{ stems: { default: 'prezes' } }],
+                plural: [{ stems: { default: 'prezesi' } }],
             },
             fem: {
-                singular: [{ spelling: 'prezeska' }],
-                plural: [{ spelling: 'prezeski' }],
+                singular: [{ stems: { default: 'prezeska' } }],
+                plural: [{ stems: { default: 'prezeski' } }],
             },
             neutr: {
-                singular: [{ spelling: 'osoba prezesująca' }],
-                plural: [{ spelling: 'osoby prezesujące' }],
+                singular: [{ stems: { default: 'osoba prezesująca' } }],
+                plural: [{ stems: { default: 'osoby prezesujące' } }],
             },
         },
     }),
@@ -132,12 +132,12 @@ onMounted(async () => {
 
         <div>
             <T>nouns.personNouns.info</T>
-            <CensusStat type="nouns" item="osobatywy" colour="info" />
+            <CensusStat :types="['nouns']" :items="['osobatywy']" colour="info" />
             <Share :title="$t('nouns.personNouns.header')" />
         </div>
 
         <section>
-            <BlogEntriesList :posts="['krótka-notka-o-osobatywach', 'osobatywy-nie-takie-straszne', 'osoby-polskie']" />
+            <BlogEntriesList :posts="['krótka-notka-o-osobatywach', 'osobatywy-nie-takie-straszne', 'osoby-polskie', 'język-neutralny-studium-przypadku']" />
         </section>
 
         <details open class="border mb-3">

@@ -1,12 +1,18 @@
 # Rodzaj żeńskoosobowy
 
-<small>2021-05-12 | [Julia Brodowska](mailto:kontaktjuliabrodowska@gmail.com)</small>
+::imprint
+---
+published: '2021-05-12'
+authors:
+ - "Julia Brodowska": "mailto:kontaktjuliabrodowska@gmail.com"
+note: To jest wpis gościnny
+---
+::
 
-<div class="alert alert-info">
-    <span class="fal fa-info-circle"></span>
-    To jest wpis gościnny.
-    <a href="/kolektyw-rjn">Rada Języka Neutralnego</a> go nie stworzyła, ale popiera 😉
-</div>
+::prose-alert{variant="info"}
+:prose-icon{v='info-circle'} To jest wpis gościnny.
+[Rada Języka Neutralnego](/kolektyw-rjn) go nie stworzyła, ale popiera 😉
+::
 
 Nazywam się Julia Brodowska. Jestem artystką interdyscyplinarną,
 twórczynią prac wideo, fotografii i organizatorką akcji o charakterze społecznym.

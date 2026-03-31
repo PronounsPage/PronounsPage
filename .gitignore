@@ -33,6 +33,12 @@ dedup-*
 
 /merge.suml
 
+/public/banners
+
+/data-pipelines/data
+__marimo__
+__pycache__
+
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
 # Logs
@@ -42,6 +48,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.yarn/
+junit.xml
 
 # Runtime data
 pids
@@ -109,6 +116,7 @@ tsconfig.tsbuildinfo
 .data
 .nuxt
 .output
+.nuxtrc
 
 # Nuxt generate
 dist
@@ -133,3 +141,8 @@ sw.*
 *.swp
 
 .editorconfig
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+.claude

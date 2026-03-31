@@ -42,7 +42,7 @@ home:
         base: 'Ausgehend von'
         alt: 'Du kannst auch austauschbare Formen in jedes Feld eintragen, z.B. {#code}er&sie{/code} = „er“ oder „sie“.'
         pronunciation: >
-            Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination {#kbd}Alt Gr+&lt;{/kbd}) hinzufügst.
+            Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination {#kbd}Alt Gr+<{/kbd}) hinzufügst.
             Benutze dafür die {#link to=|https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen|}Lautschrift IPA (Internationales Phonetisches Alphabet){/link}.
             Ein Beispiel wäre: {#code}sier|zi:ɐ̯{/code} = „sier“, ausgesprochen wie /zi:ɐ̯/.
         compressedAlternative: 'komprimierte Formatierung verwenden'
@@ -657,6 +657,10 @@ links:
         header: 'Fachliteratur'
     links: 'Links'
     blog: 'Blog'
+    blogLatest: 'Neueste Blogposts'
+    blogFeed: 'Feed'
+    blogReact: 'Reagieren'
+    blogReactAuthRequired: 'Du musst eingeloggt sein, um eine Reaktion zu hinterlassen'
 
     mediaShort: 'Medien'
     media: 'Pronouns.page in den Medien'
@@ -940,9 +944,21 @@ profile:
     column: 'Spalte'
     opinions:
         header: 'Legende/Optionen'
-        description: 'Beschreibung…'
+        info: >
+            Du kannst die unterschiedlichen Einträge auf deiner Visitenkarte
+            wie {#icon name=signature /} Namen, {#icon name=tags /} Pronomen und {#icon name=scroll /} Wörter
+            in unterschiedliche Optionen kategorisieren.
+            Standardmäßig gibt es fünf verfügbare Optionen, du kannst allerdings auch eigene hinzufügen.
+            {#break /}
+            Der Wert bei Empfindung hilft der Anwendung die menschenlesbare Beschreibung
+            auf eine maschinenauswertbare Zahl abzubilden.
+            Beispielsweise werden die drei ersten Pronomen mit dem besten Empfindungswert
+            in der Vorschau deiner Visitenkarte gezeigt.
+        icon: 'Symbol'
+        description: 'Beschreibung'
+        colour: 'Schriftfarbe'
         colours:
-            _: '(Schriftfarbe…)'
+            _: 'Standard'
             pink: 'Rosa'
             red: 'Rot'
             orange: 'Orange'
@@ -953,13 +969,20 @@ profile:
             purple: 'Violett'
             brown: 'Braun'
             grey: 'Grau'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
+            _: 'Normal'
             bold: 'Fett'
             bold-italics: 'Fett & kursiv'
             italics: 'Kursiv'
             small: 'Klein'
             spoiler: 'Versteckt (Spoiler, Content-/Triggerwarnung)'
+        sentiment: 'Empfinden'
+        sentiments:
+            2: 'Bevorzugt'
+            1: 'Positiv'
+            0: 'Neutral'
+            -1: 'Negativ'
         validation:
             missingIcon: 'Symbol ist erforderlich'
             missingDescription: 'Beschreibung ist erforderlich'
@@ -1119,6 +1142,8 @@ profile:
             - >
                 benutze einen umgedrehten Schrägstrich `\\`, um \\_Formatierungszeichen\\_ \\*\\*abzuschalten\\*\\*,
                 insbesondere bei Gendersternen (wie Autor\\*in)
+        examplesLinks:
+            - '[Link](https://example.com)'
     calendar:
         header: 'Kalender'
         info:
@@ -1175,6 +1200,7 @@ crud:
     filter: 'Filter'
     filterLong: 'Liste filtern…'
     resetFilter: 'Filter zurücksetzen'
+    select: 'Auswählen…'
     search: 'Suchen…'
     all: 'Alle'
     author: 'Hinzugefügt von'
@@ -1247,6 +1273,10 @@ terms:
 
 privacy:
     header: 'Datenschutzbestimmung'
+
+
+ai-policy:
+    header: 'KI-Richtlinie'
 
 admin:
     header: 'Verwaltungsbereich'

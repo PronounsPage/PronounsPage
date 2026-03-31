@@ -315,7 +315,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
         <div class="d-flex flex-column flex-md-row">
             <div>
                 <T>nouns.neuterNouns.info</T>
-                <CensusStat type="nouns" item="neutratywy" colour="info" />
+                <CensusStat :types="['nouns']" :items="['neutratywy']" colour="info" />
                 <Share :title="$t('nouns.neuterNouns.header')" />
             </div>
             <figure>
@@ -353,7 +353,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                 <div class="d-flex flex-column flex-md-row">
                     <div v-for="numerus of numeri" :key="numerus" class="p-3">
                         <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" :numerus />
+                        <NounsDeclension :word="{ stems: { default: '' }, declension: neuterExtendedDeclension }" :numerus />
                     </div>
                 </div>
             </div>
@@ -387,7 +387,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                         <tbody>
                             <tr v-for="(declensions, spelling) in neuterAltDeclension" :key="spelling">
                                 <td v-for="declension in declensions" :key="JSON.stringify(declension)">
-                                    <NounsDeclension :word="{ spelling: removeSuffix(spelling, declension.singular!.m[0]), declension }" condense />
+                                    <NounsDeclension :word="{ stems: { default: removeSuffix(spelling, (declension.singular!.m as string[])[0]) }, declension }" condense />
                                 </td>
                             </tr>
                         </tbody>

@@ -1,15 +1,16 @@
+import { getLocale, loadConfig } from '#server/data.ts';
+import { getNounEntries } from '#server/nouns.ts';
 import type { NounWord } from '#shared/nouns.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { getNounEntries } from '~~/server/nouns.ts';
 
 export default defineEventHandler(async (event) => {
+    // TODO: tag as public
     const locale = getLocale(event);
     const config = await loadConfig(locale);
     checkIsConfigEnabled(config, 'nouns');
 
     const { isGranted } = await useAuthentication(event);
 
-    const db = useDatabase();
+    const db = useDatabase(event);
 
     const term = getRouterParam(event, 'term')!;
     return (await getNounEntries(db, isGranted, locale))
@@ -17,7 +18,7 @@ export default defineEventHandler(async (event) => {
             return Object.entries(nounRaw.words)
                 .flatMap(([_, wordsOfNumerus]) => Object.values(wordsOfNumerus))
                 .flatMap((words) => words)
-                .map((word): NounWord => typeof word === 'string' ? { spelling: word } : word)
-                .some((word) => word.spelling.includes(term));
+                .map((word): NounWord => ({ stems: { default: typeof word === 'string' ? word : word.spelling } }))
+                .some((word) => word.stems.default.includes(term));
         });
 });

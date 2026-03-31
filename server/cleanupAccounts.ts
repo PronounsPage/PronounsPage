@@ -4,13 +4,13 @@ import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { LazyDatabase } from './db.ts';
+import { loadTranslator } from './data.ts';
+import { MainDatabase } from './db.ts';
 import type { Database } from './db.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
-import { loadTranslator } from '~~/server/data.ts';
 
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');
@@ -140,7 +140,7 @@ async function removeWarned(db: Database) {
 }
 
 async function cleanup() {
-    const db = new LazyDatabase();
+    const db = new MainDatabase();
 
     await db.get('PRAGMA foreign_keys = ON');
 

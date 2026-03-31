@@ -1,8 +1,8 @@
 # Osobatywy nie takie straszne
 
-<small>2022-03-29 | [@tymk](/@tymk)</small>
+:imprint{published='2022-03-29' :authors='["@tymk"]'}
 
-![Obraz akwarelowy, przerażona osoba stoi w polu, za nią czai się strach na wróble; wygenerowany przez AI Dall-e](/img/pl/blog/dall-e-scarecrow.png)
+![Zdjęcie autorstrwa Robina Mikalsena na Unsplash przedstawiające stracha na wróble pośrodku pogrążonego w ciemności pola](/img/pl/blog/scarecrow.jpg)
 
 Konstrukcje takie jak „osoba partnerska” czy „osoba towarzysząca”
 są łatwym i normatywnym sposobem na neutralne płciowo opisanie człowieka lub grupy.

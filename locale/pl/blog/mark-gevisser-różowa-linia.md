@@ -1,6 +1,6 @@
 # Mark Gevisser – Różowa linia
 
-<small>2022-06-08 | [@andrea](/@andrea)</small>
+:imprint{published='2022-06-08' :authors='["@andrea"]'}
 
 ![Okładka recenzowanej książki](/img/pl/blog/gevisser-różowa-linia.png)
 
@@ -89,7 +89,6 @@ czyli w tym samym metaforycznym miejscu, co <span class="text-nowrap">zaimki.pl<
 To również chyba najobszerniejszy geograficznie opis obecnych zmagań społeczności queerowej – nieocenione źródło wiedzy i doświadczenia.
 To reportaż niewątpliwie warty przeczytania, warty zrozumienia, i warty polecenia.
 
-<a href="https://wydawnictwopoznanskie.pl/produkt/rozowa-linia/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
-    <span class="fal fa-shopping-basket"></span>
-    Zamów na stronie Wydawnictwa Poznańskiego
-</a>
+::large-button{link='https://wydawnictwopoznanskie.pl/produkt/rozowa-linia/' variant='outline-primary'}
+:prose-icon{v='shopping-basket'} Zamów na stronie Wydawnictwa Poznańskiego
+::

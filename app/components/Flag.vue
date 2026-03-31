@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
 
-import type { TermsEntryRaw } from '#shared/classes.ts';
+import type { TermsEntryBasics } from '#shared/classes.ts';
 import { randomNumber, sleep, PermissionAreas } from '#shared/helpers.ts';
 
 const props = defineProps<{
@@ -11,7 +11,7 @@ const props = defineProps<{
     img: string;
     description?: string;
     customlink?: string;
-    terms?: TermsEntryRaw[];
+    terms?: TermsEntryBasics[];
     custom?: boolean;
     asterisk?: boolean;
     style?: string;
@@ -78,7 +78,7 @@ onMounted(async () => {
     imgSrc.value = props.img;
 });
 
-function* termKeys(term: TermsEntryRaw) {
+function* termKeys(term: TermsEntryBasics) {
     if (term.key) {
         yield term.key;
     }

@@ -1,6 +1,6 @@
 # Beyond Labels – relacja z Inkluzywnych Targów Pracy, Kraków 2024
 
-<small>2024-10-13 | [@Tess](/@Tess)</small>
+:imprint{published='2024-10-13' :authors='["@Tess"]'}
 
 ![](/img/pl/blog/beyond-labels/beyond-labels-0.jpg)
 
@@ -10,7 +10,7 @@ Słowem wstępu: Beyond Labels to pierwsze w Polsce Inkluzywne Targi Pracy, któ
 
 Targi trwały dwa dni, ale niestety udało mi się pojawić tylko w sobotę – szczerze żałuję, ponieważ ominęło mnie wiele interesujących rzeczy. Atmosfera wydarzenia była niesamowita – z jednej strony niezwykły profesjonalizm, z drugiej przytulność i poczucie przynależności.
 
-{embed=//youtube.com/embed/dTZbXWaM2Tg=Beyond Labels WSPÓLNOŚĆ - trzecia edycja włączających targów pracy już 11 i 12/10 w Krakowie!}
+:video-embed{source='https://youtube.com/embed/dTZbXWaM2Tg' title='Beyond Labels WSPÓLNOŚĆ - trzecia edycja włączających targów pracy już 11 i 12/10 w Krakowie!'}
 
 Wydarzenie zostało podzielone na trzy bloki: strefę rozmów, w której odbywały się panele dyskusyjne oraz wykłady, strefę wystawową, na której w piątek prezentowały się inkluzywne firmy, a w sobotę – queerowe i sojusznicze organizacje, oraz strefę wytchnieniową, na której można było złapać oddech czy odprężyć się po przebodźcowaniu. Ponadto wszystkie osoby obecne na targach mogły zgłosić się na anonimowe, bezpłatne badania. Przy wejściu każda osoba otrzymywała wklepkę z miejscem na wpisanie imienia i zaimków; ponadto znajdował się tam plakat zachęcający do przedstawiania się z ich użyciem.
 
@@ -40,14 +40,17 @@ Wspomnę też jeszcze o lokalizacji. Klaster Innowacji Społeczno-Gospodarczych 
 
 — Anna Tess Gołębiowska
 
-{gallery={
-    "/img/pl/blog/beyond-labels/beyond-labels-1.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-2.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-3.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-4.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-5.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-6.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-7.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-8.jpg": "",
-    "/img/pl/blog/beyond-labels/beyond-labels-9.jpg": "",
-}}
+::gallery
+---
+images:
+    "/img/pl/blog/beyond-labels/beyond-labels-1.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-2.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-3.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-4.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-5.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-6.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-7.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-8.jpg": ""
+    "/img/pl/blog/beyond-labels/beyond-labels-9.jpg": ""
+---
+::

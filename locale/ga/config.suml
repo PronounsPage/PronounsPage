@@ -1,0 +1,245 @@
+locale: 'ga'
+
+style:
+    # dir: 'rtl'
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive_determiner'
+        - 'possessive_pronoun'
+        - 'reflexive'
+    enabled: true
+    route: 'forainmeacha'
+    any: 'any'
+    plurals: true
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'sé'
+        slashes: true
+    multiple:
+        name: 'Foirmeacha Inmhalartaithe'
+        description: >
+            Tá a lán daoine neamh-dhénártha ann a úsáideann níos mó ná forainm amháin,
+            agus nach cuma má chuirtear aon cheann acu orthu.
+            Uaireanta, is maith le roinnt daoine nuair a athraítear go minic na forainmeacha a úsáidtear dó.
+        examples: ['sé&sí', 'sé&siad', 'sí&siad']
+    null:
+        routes: ['á-seachaint', 'gan-forainmeacha','m''ainm']
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive_determiner: '#''s'
+            possessive_pronoun: '#''s'
+            reflexive: '#self'
+        examples: [':Tine', ':J']
+        ideas:
+            -
+                header: 'Úsáid ainmeacha nó giorrúcháin in áit forainmeacha'
+                normative: true
+                examples:
+                    - ['Bhí mé ag caint leis inné', 'Bhí mé ag caint le {#link to=|/:Spéir|}Spéir{/link} inné']
+                    - ['Tá sí thar a bheith álainn', 'Tá {#link to=|/:Caoilfhionn|}Caoilfhionn{/link} thar a bheith álainn']
+                    -
+                        - 'Tosnaíonn a bronnadh céime go luath'
+                        - 'Tosnaíonn bronnadh céime {#link to=|/:J|}J{/link} go luath'
+            -
+                header: 'An saorbhriathar'
+                normative: true
+                examples:
+                    - ['D''fhreagair sé an fón', 'Freagraíodh an fón']
+                    -
+                        - 'Tugann Tine aire dona gcat'
+                        - 'Tugtar aire do cat Tine'
+            -
+                header: 'Athrú structúr na habairte'
+                normative: true
+                examples:
+                    - ['Rinne Bríd é ina haonar', 'Rinne Bríd é gan cabhair ar bith']
+                    - ['Thosaigh Seán a obair bhaile', 'Bhí obair bhaile tosaithe ag Seán']
+            -
+                header: 'Ag athrú forainm go hainmfhocal nó cur síos'
+                normative: true
+                examples:
+                    - ['Thug sí go cúramach an t-eitleán go talamh', 'Thug an píolóta go cúramach an t-eitleán go talamh']
+                    - ['Seo Ciarra, is aoibhinn léi an péintéireacht', 'Seo Ciarra. is aoibinn le mo chara anseo an péintéireacht']
+                    - ['Creideann sí…', 'Creideann an duine a thosnaigh an diospóireacht seo…']
+            -
+                header: 'Ag fail réidh le forainmeacha'
+                normative: true
+                examples:
+                    - ['Ar thug tú a bhronntanas do Gearóid?', 'Ar thug tú bronntanas do Gearóid?']
+                    - ['Thug. Tá Gearóid sásta lena bhronntanas.', 'Thug. Tá Gearóid sásta leis an mbronntanas.']
+    emoji:
+        description: 'Forainmeacha Emoji'
+        history: 'Tá {#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}forainmeacha emoji{/link} ann i gcomhair cumarsáid ar líne, ní fhuaimnítear iad in aon chor.'
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive_determiner: '#''s'
+            possessive_pronoun: '#''s'
+            reflexive: '#self'
+        examples: ['💫', '💙']
+    mirror:
+        routes: ['scáthán', 'forainmneach-go-scáthánach']
+    others: 'Forainmeacha eile'
+
+pronunciation:
+    enabled: true
+    voices: ['gb']
+
+sources:
+    enabled: true
+    route: 'foinsí'
+    submit: true
+    mergePronouns: {}
+    extraTypes: ['á seachaint', 'ainmfhocal']
+
+nouns:
+    enabled: true
+    route: 'foclóir'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'gnéaschlaonadh'
+            text: 'gnéaschlaonadh'
+        -
+            key: 'claonadh rómánsúil'
+            text: 'claonadh rómánsúil'
+        -
+            key: 'claonadh treasach'
+            text: 'claonadh treasach'
+        -
+            key: 'inscne'
+            text: 'inscne'
+        -
+            key: 'léiriú inscne'
+            text: 'léiriú inscne'
+        -
+            key: 'cinéal caidrimh'
+            text: 'cinéal caidrimh'
+        -
+            key: 'téarmaíocht'
+            text: 'téarmaíocht'
+        -
+            key: 'tarraingt'
+            text: 'tarraingt'
+        -
+            key: 'polaitíocht'
+            text: 'polaitíocht'
+        -
+            key: 'réamhchlaonadh'
+            text: 'réamhchlaonadh'
+    route: 'téarmaíocht'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+# optional, but would be nice to have
+english:
+    enabled: true
+    route: 'béarla/english'
+    pronounGroups:
+        -
+            name: 'Normative forms'
+            description:
+                - >
+                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
+                    many nonbinary people decide to simply use “sé” ({#link to=|/sé|}„sé”{/link}) or “sí” ({#link to=|/sí|}„sí”{/link})
+                    – either the same as their gender assigned at birth or the opposite.
+                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
+            table: { sé: 'Masculine', sí: 'Feminine' }
+
+faq:
+    enabled: true
+    route: 'ccanna'
+
+links:
+    enabled: true
+    split: false
+    route: 'nascanna'
+    blogRoute: 'blag'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspioráid don suíomh seo.'
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+    zine:
+        enabled: false
+
+contact:
+    enabled: true
+    route: 'dul-i-dteagmháil'
+    team:
+        enabled: true
+        route: 'foireann'
+
+workshops:
+    enabled: false
+    route: 'ceardlanna'
+    email: 'workshops@pronouns.page'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'cuntas'
+    termsRoute: 'téarmaí'
+    privacyRoute: 'príobháideacht'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'Teidil'
+            values: ['[gan teideal]', 'fear uasal', 'bean uasal', 'duine uasal', 'comrádaí']
+        -
+            header: 'Cur síos pearsanta agus teaghlaigh'
+            values: ['duine', 'fear', 'bean', 'mac/mic', 'buachaill', 'cailín', 'cara', 'deartháir', 'deirfiúr', 'siblín', 'stócach']
+        -
+            header: 'Molta'
+            values: ['álainn', 'dathúil', 'gleoite', 'te', 'gnéasúil', 'stumpa']
+        -
+            header: 'Cur síos caidrimh'
+            values: ['cara', 'céile', 'páirtí', 'buachaill', 'cailín', 'fear céile', 'bean chéile', 'grá', 'stór', 'beloved', 'rún']
+    flags:
+        defaultPronoun: 'siad'
+
+calendar:
+    enabled: true
+    route: 'féilire'
+
+census:
+    enabled: false
+
+redirects: []

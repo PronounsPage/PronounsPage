@@ -28,7 +28,7 @@ pronouns:
     null: false
     emoji:
         description: '絵文字代名詞'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=絵文字自己}の三人称代名詞は、オンラインでの使用を目的としていて、発音することを意図していません。'
+        history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}絵文字自己{/link}の三人称代名詞は、オンラインでの使用を目的としていて、発音することを意図していません。'
         morphemes:
             base_pronoun: '#'
         examples: ['💫', '💙']
@@ -56,9 +56,6 @@ nouns:
     submit: true
     templates:
         enabled: false
-
-community:
-    route: '用語'
 
 inclusive:
     enabled: false
@@ -114,17 +111,17 @@ english:
                     “that person” or “this person”, many of which are commonly used in place of gendered pronouns,
                     even for those who don't regularly use gender-neutral pronouns.
                     The most common forms of “that person” are split into three sections:
-                    far, near to listener, near to speaker, and the question marker, represented by あ/そ/こ/ど \[a/so/ko/do] respectively.
-                    So, while the gendered pronouns He {/彼=彼} \[kaɾe/kare] and She {/彼女=彼女} \[kanodʑo/kanojo]
+                    far, near to listener, near to speaker, and the question marker, represented by あ/そ/こ/ど [a/so/ko/do] respectively.
+                    So, while the gendered pronouns He {#link to=|/彼|}彼{/link} [kaɾe/kare] and She {#link to=|/彼女|}彼女{/link} [kanodʑo/kanojo]
                     do not require any changes dependant on position of the subject,
                     all of the gender-neutral animate pronouns and inanimate pronouns require that distinction to be made.
                 - >
                     For example, a common gender-neutral third-person pronoun
-                    {/あの人=あの人} \[anoçito/anohito] literally meaning “That person over there”,
+                    {#link to=|/あの人|}あの人{/link} [anoçito/anohito] literally meaning “That person over there”,
                     the kana あ is replaced within context to show the positional relationship between
                     the speaker, listener, and subject.
             table:
-                - { pronoun: '{/あの人=あの人}', romanised: 'anohito', ipa: 'anoçito', meaning: 'That person over there' }
+                - { pronoun: '{#link to=|/あの人|}あの人{/link}', romanised: 'anohito', ipa: 'anoçito', meaning: 'That person over there' }
                 - { pronoun: 'その人', romanised: 'sonohito', ipa: 'sonoçito', meaning: 'That person/The person' }
                 - { pronoun: 'この人', romanised: 'konohito', ipa: 'konoçito', meaning: 'This person' }
                 - { pronoun: 'どの人', romanised: 'donohito', ipa: 'donoçito', meaning: 'Which person?' }
@@ -133,9 +130,9 @@ english:
             description:
                 - >
                     Another common thing with Japanese pronouns is that they're separated by familiarity,
-                    for example, the pronoun {/あの方=あの方} \[anokata] has the same meaning
-                    as {/あの人=あの人}, but is much more formal, and may sound weird within informal contexts.
-                    On the other hand {/あやつ=あやつ} \[ajatsɯ̥/ayatsu] has a similar meaning to “That guy”
+                    for example, the pronoun {#link to=|/あの方|}あの方{/link} [anokata] has the same meaning
+                    as {#link to=|/あの人|}あの人{/link}, but is much more formal, and may sound weird within informal contexts.
+                    On the other hand {#link to=|/あやつ|}あやつ{/link} [ajatsɯ̥/ayatsu] has a similar meaning to “That guy”
                     or even in some cases “That thing”, and therefore the pronoun used should be considered based
                     on the context of politeness or social status (such as talking to your boss).
         -
@@ -143,19 +140,19 @@ english:
             description:
                 - >
                     Plural and possessive pronouns in Japanese are very simple to create, with a few nuances to look out for, however.
-                    Possessive pronouns are the easiest ones to make, simply add the particle の \[no] onto the end of the pronoun,
+                    Possessive pronouns are the easiest ones to make, simply add the particle の [no] onto the end of the pronoun,
                     followed by the thing that is possessed.
-                    For example, “That person's (over there) shirt” would be あの人<strong>の</strong>シャーツ \[anoçito no ɕaatsɯ̥/anohito no shaatsu].
+                    For example, “That person's (over there) shirt” would be あの人{#bold}の{/bold}シャーツ [anoçito no ɕaatsɯ̥/anohito no shaatsu].
                 - >
                     Plurality is slightly different however, as the particle used is determined once again by familiarity and politeness.
-                    There are two main ones used (though there are a few others), those being ら \[ɾa/ra] and 達 \[tatɕi・i̥/tachi]
+                    There are two main ones used (though there are a few others), those being ら [ɾa/ra] and 達 [tatɕi・i̥/tachi]
                     (often written in kana たち).
                     Like the possessive particle, this is attached at the end of the pronoun (if plural and possessive, before the の).
                     The difference in usage is that ら is a solely informal particle, whilst 達 is used within and outside of formal contexts.
                     This does mean that there are masculine, feminine, and gender-neutral plural third-person pronouns,
                     and groups of people can be perceived as gendered.
             table:
-                - { pronoun: '{/彼ら=彼ら}', formal: false, romanised: 'karera', ipa: 'kaɾeɾa', meaning: 'Those guys' }
+                - { pronoun: '{#link to=|/彼ら|}彼ら{/link}', formal: false, romanised: 'karera', ipa: 'kaɾeɾa', meaning: 'Those guys' }
                 - { pronoun: '彼女たち', formal: true, romanised: 'kanojotachi', ipa: 'kanodʑotatɕi', meaning: 'Those women' }
                 - { pronoun: 'あの人ら', formal: false, romanised: 'anohitora', ipa: 'anoçitoɾa', meaning: 'Those people over there' }
                 - { pronoun: 'この方たち', formal: true, romanised: 'konokatatachi', ipa: 'konokatatatɕi', meaning: 'These individuals' }
@@ -163,10 +160,10 @@ english:
             name: 'A note on the feminine pronoun'
             description:
                 - >
-                    The feminine pronoun {/彼女=彼女} doesn't just have one meaning. While both {/彼女=彼女} and {/彼=彼} are used as
-                    third-person pronouns, {/彼女=彼女} is often also used to refer to one's partner (usually of a feminine gender
-                    identity). The usual masculine counterpart for this is 彼氏 \[kaɾeɕi/kareshi], where 氏 is used to
-                    make the word respectful, or 尊敬語 \[sonkeigo]. This doesn't mean that {/彼=彼} can't be used to mean a
+                    The feminine pronoun {#link to=|/彼女|}彼女{/link} doesn't just have one meaning. While both {#link to=|/彼女|}彼女{/link} and {#link to=|/彼|}彼{/link} are used as
+                    third-person pronouns, {#link to=|/彼女|}彼女{/link} is often also used to refer to one's partner (usually of a feminine gender
+                    identity). The usual masculine counterpart for this is 彼氏 [kaɾeɕi/kareshi], where 氏 is used to
+                    make the word respectful, or 尊敬語 [sonkeigo]. This doesn't mean that {#link to=|/彼|}彼{/link} can't be used to mean a
                     masculine-identifying partner, but it is used less commonly.
 
 faq:

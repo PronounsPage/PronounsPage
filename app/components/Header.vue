@@ -36,6 +36,8 @@ const censusDismissed = ref(false);
 
 const today = newDate();
 
+const communityRoutes = useCommunityRoutes();
+
 const { user } = storeToRefs(useMainStore());
 const links = computed((): HeaderLink[] => {
     // remember to modify ~~/server/api/search.get.ts, page kind too
@@ -141,42 +143,14 @@ const links = computed((): HeaderLink[] => {
         }
     }
 
-    if ((config.terminology.enabled && config.terminology.published) ||
-        config.calendar?.enabled ||
-        config.census?.enabled ||
-        config.inclusive?.enabled ||
-        config.people?.enabled ||
-        (config.contact && config.contact.team?.enabled)
-    ) {
-        const extra = [
-            config.terminology.enabled && config.terminology.published ? 'terminology' : '',
-            config.calendar?.enabled ? 'calendar' : '',
-            config.calendar?.enabled ? 'calendarDay' : '',
-            config.census.enabled ? 'census' : '',
-            config.inclusive.enabled ? 'inclusive' : '',
-            config.names.enabled && config.names.published ? 'names' : '',
-            config.people.enabled ? 'people' : '',
-            config.contact.enabled ? 'team' : '',
-            config.workshops?.enabled ? 'workshops' : '',
-        ];
-
-        if (config.community) {
-            links.push({
-                link: `/${encodeURIComponent(config.community.route)}`,
-                icon: 'users',
-                text: translator.translate('community.header'),
-                textLong: translator.translate('community.headerLong'),
-                extra,
-            });
-        } else if (config.calendar && config.calendar.enabled) {
-            links.push({
-                name: 'calendar',
-                icon: 'calendar-star',
-                text: translator.translate('calendar.header'),
-                textLong: translator.translate('calendar.headerLong'),
-                extra,
-            });
-        }
+    if (communityRoutes.value.length > 0) {
+        links.push({
+            name: communityRoutes.value[0],
+            icon: 'users',
+            text: translator.translate('community.header'),
+            textLong: translator.translate('community.headerLong'),
+            extra: communityRoutes.value.slice(1),
+        });
     }
 
     if (config.contact.enabled) {
@@ -230,15 +204,16 @@ const showCensus = computed((): boolean => {
     if (!import.meta.client) {
         return false;
     }
-    const finished = !!parseInt(window.localStorage.getItem(`census-${config.census.edition}-finished`) || '0');
-    const dismissed = !!parseInt(window.localStorage.getItem(`census-${config.census.edition}-dismissed`) || '0');
+    const finished = !!parseInt(window.localStorage.getItem(`census-${config.census.latestEdition}-finished`) || '0');
+    const dismissed = !!parseInt(window.localStorage.getItem(`census-${config.census.latestEdition}-dismissed`) || '0');
     const alreadyIn = route.name === 'census';
     const isHomepage = route.name === 'index';
     if (!config.census.enabled || (!isHomepage && (finished || dismissed)) || censusDismissed.value || alreadyIn) {
         return false;
     }
-    const start = DateTime.fromISO(config.census.start).toLocal();
-    const end = DateTime.fromISO(config.census.end).toLocal();
+    const latestEdition = config.census.editions[config.census.latestEdition];
+    const start = DateTime.fromISO(latestEdition.start).toLocal();
+    const end = DateTime.fromISO(latestEdition.end).toLocal();
     const now = DateTime.utc().setZone(config.format?.timezone ?? 'utc');
     return now >= start && now <= end;
 });
@@ -269,7 +244,12 @@ onUnmounted(() => {
     document.removeEventListener('scroll', updateShown);
 });
 
-const documentClicked = (): void => {
+const hamburgerMenu = useTemplateRef<HTMLElement>('hamburgerMenu');
+
+const documentClicked = (e: MouseEvent): void => {
+    if (hamburgerMenu.value?.contains(e.target as Node)) {
+        return;
+    }
     if (hamburgerActive.value) {
         hamburgerActive.value = false;
     }
@@ -279,7 +259,7 @@ const updateShown = (): void => {
     hamburgerShown.value = st > 300;
 };
 const dismissCensus = (): void => {
-    window.localStorage.setItem(`census-${config.census.edition}-dismissed`, '1');
+    window.localStorage.setItem(`census-${config.census.latestEdition}-dismissed`, '1');
     censusDismissed.value = true;
 };
 </script>
@@ -352,7 +332,7 @@ const dismissCensus = (): void => {
                     </span>
                 </div>
             </div>
-            <div :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
+            <div ref="hamburgerMenu" :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
                 <button
                     type="button"
                     :class="['btn btn-outline-secondary', hamburgerActive ? 'text-bg-secondary' : 'text-bg-light']"
@@ -390,7 +370,7 @@ const dismissCensus = (): void => {
                 class="mb-0 container py-5 hide-if-empty"
             />
             <CommunityNav
-                v-if="config.community && hoverItem?.link === `/${encodeURIComponent(config.community.route)}`"
+                v-if="hoverItem?.name === communityRoutes[0]"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <AccountSwitch
@@ -460,12 +440,12 @@ const dismissCensus = (): void => {
             <nuxt-link :to="{ name: 'census' }">
                 <img
                     :src="`/img/${config.locale}/census/census-banner-horizontal.png`"
-                    alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
+                    :alt="$t('census.bannerAlt')"
                     class="w-100 shadow d-none d-md-block"
                 >
                 <img
                     :src="`/img/${config.locale}/census/census-banner-horizontal-mobile.png`"
-                    alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
+                    :alt="$t('census.bannerAlt')"
                     class="w-100 shadow d-md-none"
                 >
             </nuxt-link>
@@ -496,9 +476,6 @@ const dismissCensus = (): void => {
                 >
             </nuxt-link>
         </div>
-        <!-- <div class="container">
-            <SafariWarning dismissable />
-        </div> -->
         <div v-if="$user() && $user()!.bannedReason" class="alert alert-danger mb-0 container">
             <p class="h4 mb-2">
                 <Icon v="ban" />
@@ -538,6 +515,7 @@ const dismissCensus = (): void => {
 </template>
 
 <style lang="scss" scoped>
+    @use "sass:math";
     @import "~/assets/variables";
 
     header {
@@ -568,7 +546,7 @@ const dismissCensus = (): void => {
 
         .hamburger-menu {
             position: fixed;
-            top: 0;
+            top: math.div($spacer, 2);
             left: $spacer;
             z-index: 1030;
             transition: all .5s ease-in-out;

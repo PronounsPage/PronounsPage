@@ -140,9 +140,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'terminologia'
-
 inclusive:
     enabled: false
 
@@ -204,7 +201,7 @@ links:
             icon: 'comment-alt-edit'
             url: 'https://www.aacademica.org/1.congreso.internacional.de.ciencias.humanas/1500'
             headline: 'Fenómenos de convergencia y divergencia en el uso del lenguaje no binario'
-            extra: ' – Descripción lingüística del uso de formas no binarias, en especial {/elle=elle/le}'
+            extra: ' – Descripción lingüística del uso de formas no binarias, en especial {#link to=|/elle|}elle/le{/link}'
         -
             icon: 'comment-alt-edit'
             url: 'https://accedacris.ulpgc.es/handle/10553/73757'
@@ -237,16 +234,16 @@ links:
                     extra: 'Kraków.'
                     quote: >
                         Es conveniente indicar también que elle no es la única propuesta.
-                        En la página <em>pronouns.page</em>, creada por un colectivo multinacional de personas LGBT
+                        En la página {#italics}pronouns.page{/italics}, creada por un colectivo multinacional de personas LGBT
                         con el fin de promover el lenguaje no binario, en cuanto a la lengua española,
-                        salvo el pronombre <em>elle</em> se proponen también otros neopronombres, como:
-                        <em>ellu, elli, elloa, il, ól, xelle</em> \[CLN, 2021].
+                        salvo el pronombre {#italics}elle{/italics} se proponen también otros neopronombres, como:
+                        {#italics}ellu, elli, elloa, il, ól, xelle{/italics} [CLN, 2021].
                         Con todo, el conocimiento de estas formas no es tan difundido.
                 -
                     icon: 'comment-alt-edit'
                     url: '/docs/es/Michał Koźmiński – Los neutrativos en estadística.pdf'
                     headline: 'Koźmiński, M. (2022) Los neutrativos en estadística: ¿cómo se habla de las personas no binarias?'
-                    extra: 'Kraków. {https://www.umcs.pl/pl/nowy-numer,20408.htm=Reflections. Students'' Scientific Papers UMCS}'
+                    extra: 'Kraków. {#link to=|https://www.umcs.pl/pl/nowy-numer,20408.htm|}Reflections. Students'' Scientific Papers UMCS{/link}'
                     quote: >
                         El estudio presentado revela dos conclusiones principales. La primera, quizás un tanto
                         sorprendente, es la prevalencia del nuevo paradigma morfológico con x, cuyo uso supera la
@@ -262,7 +259,7 @@ links:
         -
             icon: 'play-circle'
             url: 'https://open.spotify.com/episode/286zTXBHA0ChWNaWSwgFa0'
-            headline: 'El lenguaje inclusivo de lxs polacxs – Ausir y Dante en un podcast <strong>Proyecto Polonia</strong>'
+            headline: 'El lenguaje inclusivo de lxs polacxs – Ausir y Dante en un podcast {#bold}Proyecto Polonia{/bold}'
     mediaMentions: []
     recommended: []
     blog: true

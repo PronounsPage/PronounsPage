@@ -1,8 +1,8 @@
 # Rada Języka Neutralnego? Skąd taka nazwa?
 
-<small>2021-08-15 | [@andrea](/@andrea)</small>
+:imprint{published='2021-08-15' :authors='["@andrea"]'}
 
-<img src="/img/pl/logo/logo-full.png" class="hero invertible my-4" alt="Logo RJN">
+![Logo RJN](/img/pl/logo/logo-full.png){.hero .invertible .my-4}
 
 Nie jest tajemnicą ani zagadką, że nazwa [naszego kolektywu](/kolektyw-rjn) nawiązuje do
 [Rady Języka Polskiego przy Polskiej Akademii Nauk](https://pl.wikipedia.org/wiki/Rada_J%C4%99zyka_Polskiego).
@@ -77,7 +77,7 @@ ale dają pojęcie, jak bardzo urosła w społeczeństwie świadomość niebinar
 Pojedyncze wpisy pojawiają się już od 1795 roku, natomiast w ostatnich latach liczba tekstów drastycznie szybuje w górę,
 do niemal stu rocznie w 2021!
 
-![Wykres opisany powyżej](/img/pl/blog/korpus-wykres.png)
+![Wykres opisany powyżej](/img/pl/blog/korpus-wykres.png){.hero}
 
 Osoby niebinarne mają potrzebę dostosować swój język do swojej tożsamości.
 A społeczeństwo zaskakująco szybko zdaje się tę potrzebę zaczynać dostrzegać i respektować.

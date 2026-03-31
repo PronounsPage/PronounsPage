@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const config = useConfig();
+</script>
+
 <template>
     <section v-if="config.links.enabled && Object.keys(config.links.academic).length">
         <h2 class="mb-3">
@@ -24,17 +28,3 @@
         </section>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-
-export default defineComponent({
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>

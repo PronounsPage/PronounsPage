@@ -8,8 +8,7 @@
     "dependencyDashboardApproval": true,
     "dependencyDashboardOSVVulnerabilitySummary": "all",
     "ignorePaths": [
-        "census/**",
-        "new/**"
+        "census/**"
     ],
     "labels": [
         "Updates/Upgrades"
@@ -22,8 +21,6 @@
                 "eslint**",
                 "@nuxt/eslint"
             ],
-            "automerge": true,
-            "automergeType": "branch",
             "dependencyDashboardApproval": false
         },
         {
@@ -34,8 +31,6 @@
                 "@playwright/test",
                 "@vitest/coverage-v8"
             ],
-            "automerge": true,
-            "automergeType": "branch",
             "dependencyDashboardApproval": false
         },
         {
@@ -44,8 +39,6 @@
                 "typescript",
                 "vue-tsc"
             ],
-            "automerge": true,
-            "automergeType": "branch",
             "dependencyDashboardApproval": false
         },
         {
@@ -69,6 +62,7 @@
         "pnpmDedupe"
     ],
     "rangeStrategy": "bump",
+    "semanticCommits": "enabled",
     "vulnerabilityAlerts": {
         "dependencyDashboardApproval": false
     }

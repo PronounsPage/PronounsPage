@@ -91,11 +91,12 @@ export default {
             if (this.validateUserHandle) {
                 clearTimeout(this.validateUserHandle);
             }
-            if (!v || Object.hasOwn(this.validateUserCache, v)) {
+            const vv = normaliseWithLink(v);
+            if (!v || !vv || Object.hasOwn(this.validateUserCache, v)) {
                 return;
             }
             this.validateUserHandle = setTimeout(async () => {
-                let res = await $fetch(`/api/profile/versions/${encodeURIComponent(normaliseWithLink(v))}`);
+                let res = await $fetch(`/api/profile/versions/${encodeURIComponent(vv)}`);
                 if (!Array.isArray(res)) {
                     console.error(res);
                     res = [];

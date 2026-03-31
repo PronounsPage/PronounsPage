@@ -7,39 +7,42 @@ home:
     header: 'Pronume'
     headerLong: 'Listă cu pronume'
     welcome: 'Bine ai venit la pronouns.page!'
+    skipToContent: 'Sari la conținut'
     intro: >
         Noi creăm o sursă de informații despre limbajul neutru și non-binar.
     why: 'Care-i treaba cu pronumele?'
     about:
         - >
-            Cu toții avem pronume. Sunt acele cuvinte pe care le folosim atunci când ne referim la cineva, fără a-i
-            menționa numele de fiecare dată. Cei mai mulți oameni folosesc {#link to=|/el|}„el/lui”{/link} și {#link to=|/ea|}„ea/ei”{/link}, așadar
-            deseori presupunem pe care dintre acestea să le folosim, bazându-ne pe înfățișarea persoanei respective.
-            Însă, nu este întocmai așa de simplu…
+            Cu toții avem pronume. Sunt acele cuvinte pe care le folosim în momentul când ne referim la cineva, fără a-i
+            repeta numele de fiecare dată. Majoritatea oamenilor folosesc {#link to=|/el|}„el/lui”{/link} sau {#link
+            to=|/ea|}„ea/ei”{/link}, așadar deseori avem tendința să presupunem pe care dintre acestea să le utilizăm,
+            bazându-ne mai ales pe înfățișarea persoanei respective. Însă, nu este întotdeauna așa de simplu…
         - >
-            Genul este complicat. Nu toți „arată” ca genul cu care se identifică. Unele persoane preferă să li se spună
-            în alte feluri decât ai presupune. Alții pur și simplu nu intră în categoria de „masculin” sau „feminin” și
-            preferă un limbaj mai neutru.
+            Genul este un lucru complicat. Nu toți „arată” ca genul prin care se identifică. Anumite persoane doresc să
+            li se spună în moduri complet diferite decât cele pe care le-ai presupune. Alții pur și simplu nu intră în
+            categoria de „masculin” sau „feminin” și preferă un limbaj mai neutru.
         - >
-            Acest website te ajută să-ți distribui un link care le arată celorlalți pronumele tale, folosite în exemple
-            contextuale, pentru a le putea prezenta oamenilor cum dorești să ți se adreseze.
+            Acest website te ajută să-ți poți distribui un link prin care le poți arăta celorlalți pronumele tale,
+            împreună cu exemple contextuale, pentru a le putea indica oamenilor cum ți-ai dori să fii adresat.
         - >
             „De ce contează?” Din simplă decență umană. Nu i-ai zice Anei „Ștefania” doar pentru că ție îți place mai
             mult acel nume sau pentru că „are față de Ștefania”. Sau chiar dacă {#italics}ar avea{/italics} „Ștefania” pe
             certificatul său de naștere, dar îl urăște nespus de mult și îi place mai degrabă numele de „Ana”. Este
             aceeași poveste și cu pronumele – dacă dorești să fii politicos, adresează-te cum se cuvine. Singura
-            diferență este că, de obicei, le cunoaștem numele, dar nu și pronumele. Ne introducem altora folosindu-ne
-            doar numele, nu și pronumele. A venit vremea să schimbăm acest lucru!
+            diferență este că, de obicei, le cunoaștem numele persoanelor, dar nu și pronumele. Ne prezentăm altora
+            folosindu-ne doar numele, nu și pronumele. A venit vremea să schimbăm acest lucru!
     pronouns: 'Listă de pronume populare'
     generator:
         header: 'Generator'
         description: >
-            Poți folosi acest instrument pentru a-ți genera un link cu exemple contextuale
-            în care pronumele tale sunt folosite corect.
-        button: 'Arată'
+            Poți folosi acest instrument pentru a-ți genera un link în care pronumele tale sunt folosite corect în
+            diverse exemple contextuale.
+        button: 'Deschide'
         header2: 'Generează un link'
         base: 'Bazat pe'
-        alt: 'De asemenea poți introduce formele substituibile în câmpuri diferite, de ex.: {#code}el&ea{/code} = „el” sau „ea”.'
+        alt: >
+            De asemenea, poți introduce și forme substituibile în aceste câmpuri, de ex: {#code}el&ea{/code} = „el” sau
+            „ea”.
         pronunciation: 'Poți specifica și pronunția dupa un caracter-conductor, folosind IPA, ex.: {#code}faer|fɛɹ{/code} = „faer” pronunțat ca /fɛɹ/.'
         compressedAlternative: 'Folosește formatul mai scurt'
     whatisit: 'Care-i treaba cu pronumele?'
@@ -54,15 +57,15 @@ home:
             {#bold}Respect{/bold}
             – pentru ca pronumele {#italics}altora{/italics} să fie respectate.
         inclusivity: >
-            {#bold}Incluziune{/bold}
-            – pentru ca atunci când ne referim la o persoană pe care nu o cunoaștem sau la un grup de oameni,
-            să nu le asumăm genul și să nu-i excludem sub absolut niciun motiv.
-
+            {#bold}Incluziune{/bold} – pentru ca atunci când ne referim la o persoană pe care nu o cunoaștem sau la un
+            grup de oameni, să nu le asumăm genul și să nu-i excludem sub absolut niciun caz.
+    million: 'Sărbătorim peste 1 milion de conturi înregistrate! Vă muțumim! <3'
 pronouns:
     header: 'Pronume'
     headerLong: 'Listă cu pronume'
     examples:
-        header: 'Utilizarea pronumelor în propoziții'
+        header: 'Exemple de utilizare a pronumelor în propoziții'
+        shuffle: 'Arată un alt exemplu'
     plural: 'Plural'
     intro: 'Pronumele mele sunt'
     normative: 'Normativ'
@@ -79,7 +82,8 @@ pronouns:
                 * {{{$variant}}}
         short: '{$variant}'
         description: >
-            O persoană ce folosește pronume-oglindă dorește să fie adresată cu aceleași pronume pe care le folosește persoana ce vorbește.
+            O persoană ce folosește pronume-oglindă dorește să fie adresată cu aceleași pronume pe care le utilizează
+            persoana ce vorbește.
         example:
             - 'Persoana A folosește pronume-oglindă.'
             - 'Persoana B folosește {#link to=|/ea|}ea/ei{/link}, deci când ea vorbește despre persoana A, ea folosește „ea/ei” să se refere la ea.'
@@ -90,9 +94,9 @@ pronouns:
         group:
             short: 'oricare {$group}'
         description: >
-            Chiar dacă pentru majoritatea persoanelor este foarte important ca oamenii să folosească pronumele potrivite
-            pentru ei, pe alții nu îi deranjează să le fie adresați în orice fel – atâta timp cât îți poți da seama din
-            context despre cine se vorbește.
+            Deși pentru majoritatea persoanelor folosirea pronumelor potrivite este un aspect foarte important, pe alții
+            nu îi deranjează să li se fie adresați în orice fel – atâta timp cât îți poți da seama din context despre
+            cine se vorbește.
         options: 'vezi pronumele {#icon name=share/}{#link to=|/pronume|}aici{/link}.'
     null:
         header: |
@@ -108,21 +112,31 @@ pronouns:
                 fara-pronume {{fără pronume}}
                 * {{{$variant}}}
         description: >
-            Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, după inițială sau
-            evitând pronumele folosind voce pasivă sau restructurând propozițiile.
-            Vezi: {#link to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}ghidul lui lypomania (în lb. engleză){/link},
-            {#link to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nul-pronominal pe LGBTA Wiki (în lb. engleză){/link}
+            Unele persoane preferă să nu-și folosească niciun pronume, fiind astfel menționați după nume, după inițială
+            sau evitând pronumele prin utilizarea limbajului pasiv sau prin restructurarea propozițiilor. Vezi: {#link
+            to=|https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128|}ghidul
+            lui lypomania (în lb. engleză){/link}, {#link
+            to=|https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal|}Nul-pronominal
+            pe LGBTA Wiki (în lb. engleză){/link}
+        button: 'Generează un link cu un nume sau o inițială'
+        base: 'Nume sau inițială'
+    emoji:
+        button: 'Generează un link cu emoji'
+        base: 'Emoji (ține minte să-ți schimbi tastatura de pe dispozitiv într-una ce suportă emoji)'
     others: 'Alte forme'
     othersRaw: 'altele'
     or: 'sau'
     grammarTable: 'Tabel'
     slashes:
+        plural: 'plural'
         description: 'descriere'
+pronunciation:
+    play: 'Redă exemplul audio'
 
 sources:
     header: 'Surse'
     headerLong: 'Exemple din texte culturale'
-    headerLonger: 'Limbajul neutru în textele culturale'
+    headerLonger: 'Limbajul neutru în texte culturale'
     subheader: 'Corpus de texte al limbajului neutru'
     toc: 'Cuprins'
     type:
@@ -156,6 +170,7 @@ sources:
         moderation: 'Propunerile vor trebui să fie aprobate înainte de a apărea.'
         key: 'Cheie'
         keyInfo: 'Identificator pentru a lega această sugestie cu celelalte variante lingvistice ale ei.'
+        keyInfoConvention: 'Ideal: cea mai simplă formă a termenului, în Engleză sau Română (fără diacritice), în litere mici.'
     otherVersions: 'În alte limbi'
     referenced: 'Exemple de utilizări'
 
@@ -166,19 +181,15 @@ nouns:
     description: 'Nu contează doar pronumele! Verifică și dicționarul nostru al limbajului neutru.'
     intro:
         - >
-            Incluziunea și limbajul neutru nu înseamnă doar să respecți pronumele cuiva.
-            Sunt și descrierea serviciului, poziției, relației sale etc.
-            într-un mod în care nu asumă genul lor.
-            Nu toți profesorix sunt „profesori/profesoare”. Nu fiecare soțix este un „soț” sau o „soție”.
+            Incluziunea și limbajul neutru nu înseamnă doar să respecți pronumele cuiva. Implică și descrierea
+            serviciului, poziției sociale, relației sale etc. într-un mod care nu asumă genul lor. Nu toți profesorix
+            sunt „profesori/profesoare”. Nu fiecare soțix este un „soț” sau o „soție”.
         - >
-            Când te referi la o persoană al cărei gen nu îl ști,
-            unui grup de persoane de genuri mixte,
-            sau mai ales unei persoane non-binare ce preferă neutralitatea,
-            folosește formele neutre.
+            Atunci când te referi la o persoană al cărei gen nu îl cunoști, unui grup de persoane de genuri mixte, sau
+            mai ales unei persoane non-binare ce preferă neutralitatea, folosește formele neutre.
         - >
-            Mai jos este prezentat un dicționar cu unele cuvinte de care să ai grijă.
-            Poți contribui la el și să-ți adaugi sugestiile.
-
+            Mai jos îți este prezentat un dicționar cu unele cuvinte la care să ai grijă, și versiuni neutre pe care
+            le-ai putea folosi în schimbul lor. Poți contribui și tu la el, adăugându-ți sugestiile.
     approved: 'intrări aprobate'
     pending: 'în curs de moderare'
     edit: 'Propune o schimbare'
@@ -191,11 +202,13 @@ nouns:
         actionLong: 'Trimite un cuvânt'
         thanks: 'Mulțumim pentru contribuție!'
         another: 'Trimite încă unul'
-        moderation: 'Contribuțiile trebuie să fie aprobate înainte de a apărea.'
+        moderation: 'Contribuțiile vor trebui să fie aprobate înainte de a apărea.'
 
     template:
         header: 'Folosește un șablon'
         root: 'Rădăcină'
+        apply: 'Aplică șablonul'
+        overwrite: 'Ești de acord să aplici acest șablon? Acesta va înlocui valorile trecute'
 
     masculine: 'masculin'
     masculineShort: 'masc.'
@@ -217,13 +230,16 @@ community:
 
 terminology:
     header: 'Terminologie'
-    headerLong: 'Dicționar despre terminologia queer'
+    headerLong: 'Dicționar al terminologiei queer'
     info:
         - >
-            Majoritatea termenilor și frazelor legate de comunitatea LGBTQ+
-            sunt folosite ca inserții englezești în textele românești.
-            Dorim să prezentăm un glosar al acestor termeni, să îi definim
-            și să propunem traduceri românești acestora.
+            Majoritatea termenilor și frazelor legate de comunitatea LGBTQ+ sunt folosiți ca inserții englezești în
+            textele românești. Dorim să prezentăm un glosar al acestor termeni, să îi definim și să propunem traduceri
+            românești acestora.
+        - >
+            Ține minte că etichetele acestea sunt complet subiective și flexibile. Acest dicționar este un efort colectiv
+            pentru a găsi cele mai acceptate definiții ale termenilor queer, dar nu ar trebui să fie considerat vreun fel
+            de autoritate. Singura autoritate asupra identității cuiva este... doar persoana în sine.
     term: 'Termen'
     original: 'Etimologie'
     category: 'Categorie'
@@ -267,38 +283,40 @@ faq:
             question: 'Ce este termenul „non-binar”?'
             answer:
                 - >
-                    Genul este mult mai complicat decât o simplă diferență dintre bărbat și femeie. Chiar și dintr-un
+                    Genul este mult mai complicat decât o simplă distincție dintre bărbat și femeie. Chiar și dintr-un
                     punct de vedere biologic, putem diferenția sexul cromozomial, sexul genetic, sexul hormonal, sexul
-                    fenotipic… Ele nu sunt necesar egale între ele și nu trebuie să fie binare.
-                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(mai multe informații (în lb. Engleză)
-                    aici){/link}. Și când ajungem la aspectul cultural, „genul” este o construcție socială. În funcție de timp
-                    și locație, a fi „o femeie” sau „un bărbat” poate însemna a avea diferite drepturi, sarcini, norme….
-                    În Europa, bărbații purtau tocuri și ștrampi/dres, iar persoanele native din America de Nord au
-                    recunoscut al treilea gen de secole {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(două-spirite){/link} etc.,
-                    etc.
+                    fenotipic… Nu este necesar ca acestea să fie egale între ele și nu trebuie să fie neapărat binare.
+                    {#link
+                    to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(mai
+                    multe informații (în lb. Engleză) aici){/link}. Iar atunci când ajungem la aspectul cultural, „genul”
+                    este doar o construcție socială. În funcție de spațiu și timp, a fi „o femeie” sau „un bărbat” poate
+                    însemna a avea diferite drepturi, sarcini, norme…. În Europa, bărbații purtau tocuri și ștrampi /
+                    dres, iar persoanele native din America de Nord au recunoscut al treilea gen cu secole în urmă {#link
+                    to=|https://gender.wikia.org/wiki/Two-Spirit|}(două-spirite){/link} etc., etc.
                 - >
-                    Termenul de „non-binar” este un termen-umbrelă ce cuprinde identitățile oamenilor ce nu cuprind
-                    diferențierii binare bărbat/femeie. El include persoanele care sunt
-                    {#link to=|https://gender.wikia.org/wiki/Agender|}agen{/link}, {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}gen fluid{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demi-fete{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demi-băieți{/link}, și
-                    {#link to=|https://gender.wikia.org/wiki/Non-binary|}multe, multe altele{/link}.
+                    Termenul de „non-binar” este un termen-umbrelă ce cuprinde identitățile oamenilor care nu fac parte
+                    din diferențierea binară bărbat / femeie. Acesta include și persoanele care sunt {#link
+                    to=|https://gender.wikia.org/wiki/Agender|}agen{/link}, {#link
+                    to=|https://gender.wikia.org/wiki/Gender_Fluid|}gen fluid{/link}, {#link
+                    to=|https://gender.wikia.org/wiki/Demigirl|}demi-fete{/link}, {#link
+                    to=|https://gender.wikia.org/wiki/Demiboy|}demi-băieți{/link}, și {#link
+                    to=|https://gender.wikia.org/wiki/Non-binary|}multe, multe altele{/link}.
                 - >
-                    Termenul non-binar nu este chiar ceva „între” masculinitate și feminitate. Mai de grabă „după”.
-                    Persoanele non-binare nu trebuie să fie androgine, nu trebuie să folosească pronume neutre etc.. Este
-                    vorba de a fi liber de genuri, nu de a crea altele.
+                    Termenul de non-binar nu este chiar ceva „între” masculinitate și feminitate. Mai de grabă ceva
+                    „după”. Persoanele non-binare nu trebuie să fie androgine, nu trebuie să folosească pronume neutre
+                    etc. Este vorba de a fi liber de genuri, nu de a inventa altele.
         why-respect:
             question: 'De ce ar trebui să respect unele pronume {#italics}ciudate{/italics}?'
             answer:
                 - >
-                    Pentru că adresarea persoanelor în felul în care vor să fie adresate este baza relațiilor sociale.
-                    Nu ai striga-o pe Ana „Ștefania”, nu ai lăsa „domnule”/„doamnă” când te-ai adresa șefului tău etc.
-                    Și sunt anumite persoane ce nu vor să fie adresate nici ca „{#link to=|/el|}el{/link}” și nici ca „{#link to=|/ea|}ea{/link}”.
-                    Dacă nu accepți asta, te pune pe {#italics}tine{/italics} într-un statut rău.
-                - >
-                    „Pronumele ciudate” sunt doar o chestiune cu care trebuie să te obișnuiești.
+                    Pentru că adresarea persoanelor în felul în care acestea își doresc să fie adresate este baza
+                    relațiilor sociale. Nu ai striga-o pe Ana „Ștefania”, nu ai lăsa onorificele „domnule” / „doamnă”
+                    când te-ai adresa șefului tău etc. Și există anumite persoane ce nu doresc să fie adresate nici ca
+                    „{#link to=|/el|}el{/link}” și nici ca „{#link to=|/ea|}ea{/link}”. Dacă nu poți accepta asta, nu
+                    face decât să te pună pe {#italics}tine{/italics} într-o lumină proastă.
+                - '„Pronumele ciudate” sunt doar o chestiune cu care va trebui să te obișnuiești.'
         made-up:
-            question: 'Pronumele astea sunt făcute!'
+            question: 'Pronumele astea sunt inventate!'
             answer:
                 - >
                     Da. Chiar sunt. La fel ca orice alt cuvânt din fiecare limbă.
@@ -307,73 +325,75 @@ faq:
             question: 'Cum aflu felul în care să mă adresez cuiva?'
             answer:
                 - >
-                    Poți întreba! Da, poate fi un pic jenant, dar cu cât o facem mai mult, cu atât devine mai obișnuit.
-                    Dacă putem întreba pe cineva de numele său, de ce nu și pronumele?
+                    Poți întreba! Da, poate fi un pic jenant la început, dar cu cât o facem mai mult, cu atât devine mai
+                    obișnuit. Dacă putem întreba pe cineva numele său, de ce nu și pronumele?
                 - >
-                    (Doar, te rugăm, nu pune întrebarea ca „ești băiat sau fată?”. Întrebarea asta impune că există doar
-                    două răspunsuri corecte, și sugerează curiozitate nesănătoasă despre genitalele cuiva. În schimb, ai
-                    putea întreba „care sunt pronumele tale?” sau „cum ar trebui să mă refer la tine?”)
+                    (Doar, te rugăm, nu adresa întrebarea ca „ești băiat sau fată?”. Întrebarea asta impune existența a
+                    doar două răspunsuri corecte, și sugerează o curiozitate nesănătoasă despre genitalele cuiva. În
+                    schimb, ai putea întreba „care îți sunt pronumele tale?” sau „cum ar trebui să mă refer la tine?”)
                 - >
-                    Este important să normalizăm și spunerea pronumelor când ne introducem cuiva. „Bună, sunt Mihai,
-                    {#link to=|/el|}el/lui{/link}”. Nu-i așa de greu - dar pentru persoanele trans și non-binare înseamnă foarte mult!
-                    Este și mai ușor online: doar pune-ți pronumele tale (sau un link către exemplele de pe website-ul
-                    nostru) în biografie.
+                    Este important să normalizăm și spunerea pronumelor atunci când ne prezentăm cuiva. „Bună, sunt
+                    Mihai, {#link to=|/el|}el/lui{/link}”. Nu-i așa de greu - însă pentru persoanele trans și non-binare
+                    înseamnă foarte mult! Este și mai ușor online: doar pune-ți pronumele tale (sau un link către
+                    exemplele de pe website-ul nostru) în biografie.
                 - >
-                    Ține minte că multe persoane pot folosi un nume diferit și un set de pronume diferite în funcție de
-                    situație. Poate nu sunt încă {#link to=|/terminologie#coming out|}„ieșiți”{/link} la prieteni sau la colegii de muncă,
-                    dar poate sunt mai confortabili în jurul prietenilor, trăind adevărul lor. Gândește-te bine, poate ar
-                    trebui să îi întrebi „ce pronume ar trebui să folosesc în fața șefului tău?” etc.
+                    Ține minte că mulți oameni își pot folosi un nume diferit și un set de pronume diferit în funcție de
+                    situație. Poate nu sunt încă {#link to=|/terminologie#coming out|}„ieșiți”{/link} la prieteni sau la
+                    colegii de muncă, dar sunt mai confortabili în jurul prietenilor, trăind adevărul lor. Gândește-te
+                    bine, poate ar trebui să îi întrebi „ce pronume ar trebui să folosesc în prezența șefului tău?” etc.
                 - >
-                    Unele persoane dau mai multe pronume, de ex: „{#link to=|/el&ea|}el/ea{/link}” sau „{#link to=|/ei&el|}ei/el{/link}”. Asta înseamnă că
-                    le plac toate formele acestea. De obicei, primul este cel preferat.
+                    Unele persoane au mai multe pronume, de ex: „{#link to=|/el&ea|}el/ea{/link}” sau „{#link
+                    to=|/ei&el|}ei/el{/link}”. Asta înseamnă că sunt de acord cu toate aceste forme. De obicei, primul
+                    este cel preferat.
         who-uses-it:
             question: 'Măcar folosește cineva astea?'
             answer:
                 - >
-                    Da! Milioane de persoane non-binare de peste tot din lume. Fiecare pronume listat aici are pe cineva
+                    Da! Milioane de persoane non-binare de pretutindeni. Fiecare pronume listat aici are măcar pe cineva
                     care chiar îl folosește în viața de zi cu zi.
         authority:
-            question: 'Sunt aceste pronume non-binare aprobate de vreo autoritate?'
+            question: 'Există vreo autoritate ce să aprobe aceste pronume non-binare?'
             answer:
                 - >
-                    Limbajul nu este vreo magie antică, dată de Dumnezeu, pusă în piatră. E doar un lucru pe care îl
-                    folosim pentru a comunica. Când îl schimbăm ca o societate, și când lumea din jurul nostru se
-                    schimbă, ajustăm limba pe care o folosim pentru a putea descrie mai bine. Noi suntem utilizatorii ei,
-                    deci {#italics}noi suntem autoritatea{/italics}
+                    Limbajul nu este vreo magie antică, pusă în piatră, dată de Dumnezeu. Este doar un lucru pe care îl
+                    folosim pentru a comunica cu cei din jur. Atunci când îl schimbăm ca o societate, și când lumea din
+                    jurul nostru se schimbă și ea, ajustăm limbajul pe care îl folosim pentru a putea descrie lucrurile
+                    mai bine. Noi suntem utilizatorii ei, deci {#italics}noi suntem autoritatea{/italics}.
                 - >
-                    Dicționarele nu se grăbesc să adauge aceste schimbări, dar asta nu înseamnă că schimbările respective
-                    sunt false în vreun fel. Dar eventual formele noi, dacă folosite destul de des, vor fi incluse în
-                    dicționare. De exemplu,
-                    {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link}, acceptă
-                    folosința lui {#link to=|https://en.pronouns.page/they|}„they” la singular{/link} ca un pronume non-binar în limba
-                    Engleză
+                    Dicționarele nu se grăbesc să adauge asemenea schimbări, însă asta nu înseamnă că acestea sunt false
+                    sau greșite în vreun fel. Formele noi, dacă sunt folosite destul de des, vor ajunge eventual să fie
+                    incluse în dicționare. De exemplu, {#link
+                    to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}Merriam Webster{/link},
+                    acceptă folosința lui {#link to=|https://en.pronouns.page/they|}„they” la singular{/link} ca un
+                    pronume non-binar în limba Engleză.
                 - >
-                    Poți citi câteva {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}lucrări academice{/link} despre
-                    neo-pronume în lb. Engleză.
+                    Poți citi câteva {#link to=|https://scholar.google.com/scholar?hl=en&q=neopronouns|}lucrări
+                    academice{/link} despre neo-pronume în lb. Engleză.
         bio:
             question: 'De ce mi-aș pune pronumele în biografie pe rețelele de socializare?'
             answer:
                 - >
-                    Dacă ești cis (= nu trans) și folosești „{#link to=|/el|}el{/link}” sau „{#link to=|/ea|}ea{/link}” potrivit genului tău, ai crede că
-                    pronumele tale sunt {#italics}evidente{/italics}. Și da, poate e adevărat - cât timp numele tău este menționat
-                    în profil (și e tradițional masculin sau feminin) sau dacă ai o poză cu tine ca avatar. Majoritatea
-                    oamenilor nu au - deci e greu să ghicești cum doresc să fie adresați.
+                    Dacă ești cis (= nu trans) și folosești „{#link to=|/el|}el{/link}” sau „{#link to=|/ea|}ea{/link}”
+                    potrivit genului tău, ai crede că pronumele tale sunt {#italics}evidente{/italics}. Și da, poate e
+                    adevărat - cât timp numele tău este menționat în profil (și e tradițional masculin sau feminin) sau
+                    dacă ai o poză cu tine ca și avatar. Majoritatea oamenilor nu au - deci este greu să ghicești cum
+                    și-ar dori să fie adresați.
                 - >
-                    Dar de obicei e mai mult de-atât: pronumele tale pot fi „evidente”, dar există oameni ale căror
-                    pronume nu sunt. Ei vor să fie adresați corect, chiar și dacă nu „trec” drept genul lor, chiar și
-                    dacă nu sunt tranziționați (sau chiar dacă nu vor să se tranziționeze în general). Persoanele
-                    non-binare, de obicei, „nu arată non-binar” - nu cerem nimănui androginie.
+                    Dar de obicei înseamnă mai mult decât atât: pronumele tale pot fi „evidente”, însă există oameni ale
+                    căror pronume nu sunt. Ei doresc să li se fie adresați corect, chiar și dacă nu „trec” drept genul
+                    lor, chiar și dacă nu sunt tranziționați (sau chiar dacă nu vor să se tranziționeze în general).
+                    Persoanele non-binare, de obicei, „nu arată non-binar” - nu cerem nimănui androginie.
                 - >
                     Distribuirea pronumelor noastre e foarte importantă pentru persoanele trans, non-binare sau
-                    non-conformate de gen. Din păcate, asta ne evidențiază, dar dacă și persoanele cis fac la fel,
-                    înseamnă foarte mult pentru noi. Ne face să ne simțim mai confortabili, siguri și bine veniți
-                    {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(mai multe motive (în lb.
-                    Engleză) aici).{/link}
+                    non-conformate de gen. Din păcate, asta ne scoate în evidență, dar dacă și persoanele cis încep să
+                    facă la fel, ar însemna foarte mult pentru noi. Ne face să ne simțim mai confortabili, siguri și bine
+                    veniți {#link to=|https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio|}(mai multe
+                    motive (în lb. Engleză) aici).{/link}
         change:
             question: 'Îmi pot schimba pronumele?'
             answer:
                 - >
-                    Normal! Nimeni nu trebuie să fie surpins când cineva își schimbă viziunile, stilul, hobby-urile…
+                    Normal! Nimeni nu este uimit atunci când cineva își schimbă viziunile, stilul de viață, hobby-urile…
                     Deci, de ce ar fi ciudat că cineva și-a descoperit o parte a identității sale, a început să nu-i mai
                     placă numele său, și-a descoperit o etichetă care i se potrivește mai bine etc.?
         get-used-to:
@@ -383,15 +403,15 @@ faq:
                     Chiar deloc! După atâția ani în care ai folosit pronumele genului atribuit la naștere, este greu să
                     te adaptezi la cele noi.
                 - >
-                    Pronumele ≠ genul. Genul tău nu se va schimba drastic doar din cauza că ai devenit confuz când cineva
+                    Pronumele ≠ genul. Genul tău nu se va schimba drastic doar pentru că ai devenit confuz când cineva
                     te-a strigat „ei”. Nu-ți face griji, experimentează. Vezi ce ți se potrivește cel mai bine.
         preferred-pronouns:
             question: 'De ce n-aș putea spune „pronume preferate”?'
             answer:
                 - >
                     Pentru că fraza asta sugerează că pronumele cuiva sunt doar o fiță. Dacă cineva doar „preferă” să fie
-                    strigată „ea”, nu s-ar simți _foarte_ rău dacă o strigăm „el”, nu? Arată a bărbat până la urmă, deci
-                    va fi mai ușor pentru mine!
+                    strigată „ea”, nu s-ar simți _foarte_ rău dacă am striga-o „el”, nu? Arată a bărbat până la urmă,
+                    deci ar fi mai ușor pentru mine!
                 - >
                     Nu! Sunt pronumele noastre, nu „pronumele noastre preferate”. Sunt numele nostru, nu „numele nostru
                     preferat”. Dacă îți pasă de prietenii tăi trans, non-binari și de cei dragi, adresează-te corect.
@@ -403,50 +423,52 @@ faq:
                     binare. Unele lesbiene folosesc {#link to=|/el|}el/lui{/link} din motive culturale etc.
                 - 'Doar spune „pronume”.'
         bigger-problems:
-            question: 'Nu există probleme mai importante de rezolvat? Nu ar trebui să ne concentrăm pe foametea globală în loc de niște pronume?'
+            question: >
+                Nu există alte lucruri mai importante? Nu ar trebui să ne concentrăm asupra foametei globale în loc de
+                niște simple pronume?
             answer:
                 - >
-                    Aceeași problemă poate fi banală pentru unii, dar foarte importantă pentru alții.
-                    Imaginează-ți că aproape fiecare propoziție pe care o auzi despre tine, este construită gramatical pe o falsă realitate a identității tale,
-                    încât până și conversațiile simple te fac să te simți disforic, indiferent despre ce este vorba…
+                    O problemă poate părea banală pentru unii, însă foarte importantă pentru alții. Imaginează-ți dacă
+                    aproape fiecare propoziție pe care ai auzi-o despre tine ar fi construită pe o falsă realitate a
+                    identității tale, încât până și conversațiile simple te-ar face să te simți disforic, indiferent
+                    despre ce ar fi vorba…
                 - >
-                    Există tot felul de probleme în lumea aceasta, dar nu ar trebui să le comparăm între ele
-                    pentru a le elimina pe cele pe care {#italics}nu prea vrem{/italics} să le rezolvăm.
-                    Suntem opt miliarde de oameni pe această planetă – putem reuși să reparăm mai multe probleme simultan!
-                    Fiecare persoană are nevoi și resurse diferite.
+                    Există tot felul de probleme în lumea aceasta, dar nu ar trebui să le comparăm între ele pentru a le
+                    elimina pe cele pe care {#italics}nu dorim în mod deosebit{/italics} să le rezolvăm. Suntem opt
+                    miliarde de oameni pe această planetă – putem reuși să reparăm mai multe probleme simultan! Fiecare
+                    persoană are nevoi și resurse diferite.
                 - >
-                    Colectivul nostru nu are destule resurse pentru a hrăni toată lumea, pentru a opri războaie
-                    sau pentru a înceta încălzirea globală. Ce avem, totuși, sunt abilitățile și energia pentru a forma și
-                    promova un limbaj mult mai inclus – așadar asta facem, în loc să ne dăm bătuți și să nu facem nimic
+                    Colectivul nostru nu are destule resurse pentru a hrăni toată lumea, pentru a opri războaie sau
+                    pentru a înceta încălzirea globală. Ce avem, totuși, sunt abilitățile și energia pentru a forma și
+                    promova un limbaj mult mai inclusiv – așadar asta facem, în loc să ne dăm bătuți și să nu facem nimic
                 - >
-                    Respectarea pronumelor și identităților altor persoane nu necesită mult efort.
-                    Chiar dacă ești o persoană ce rezolvă cele mai mari provocări ale umanității,
-                    poți ușor să nu fi transfobic.
+                    Respectarea pronumelor și a identităților altor persoane nu necesită mult efort. Chiar dacă ești o
+                    persoană ce rezolvă cele mai mari provocări ale umanității, nu este greu să nu fi transfobic.
         why-two-forms:
             question: 'De ce sunt pronumele date de obicei în două forme, precum „ea/ei”, în loc să zică doar „ea” sau în loc să listeze toate formele?'
             answer:
                 - >
-                    În română sunt trei forme ale pronumelor personale ce au gen (+ articolele lor), așadar dacă dorim să fim preciși,
-                    ar trebui să le listăm pe toate, de ex: „el/lui/însuși/l-” sau „ea/ei/însăși/-o”.
+                    În română există trei forme ale pronumelor personale ce au gen (+ articolele lor), așadar dacă dorim
+                    să fim mai preciși, ar trebui să le listăm pe toate, de ex: „el/lui/însuși/l-” sau „ea/ei/însăși/-o”.
                     Deja complicăm lucrurile, iar alte limbi străine necesită chiar și mai multe informații decât atât
-                    (de ex: în poloneză {#link to=|https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki|}sunt până la 12 forme ale pronumelor personale legate de gen{/link},
-                    plus sufixele diferite pentru substantive, adjective și verbe).
-                    Dar, de obicei, nu sunt necesare toate informațiile acestea pentru o simplă introducere,
-                    așadar tot setul de pronume poate fi „compresat” în doar „el”, „ea”, „ei” etc.
+                    (de ex: în poloneză {#link to=|https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki|}sunt până la 12 forme
+                    ale pronumelor personale{/link}, plus sufixele diferite pentru substantive, adjective și verbe). Dar,
+                    de obicei, nu sunt necesare toate informațiile acestea pentru o simplă prezentare, așadar tot setul
+                    de pronume poate fi „compresat” în doar „el”, „ea”, „ei” etc.
                 - >
-                    Pe de-o altă parte, reducând la doar o singură formă nu va avea avantajul de a adăuga context în plus.
-                    Dacă o persoană vede doar „xe” în biografia cuiva și nu sunt întocmai familiarizați cu neo-pronumele „{#link to=|/xe|}xe/său{/link}”,
-                    le va fi greu să înțeleagă acel „xe” pus la întâmplare.
-                    Dar a devenit o convenție standard ca „xxx/yyy” să fie un „set de pronume” –
-                    deci există o șansă mai mare ca, văzând „xe/său”, să se înțeleagă imediat că acestea sunt pronume.
+                    Pe de-o altă parte, reducând la doar o singură formă nu ar avea avantajul de a adăuga și context.
+                    Dacă cineva ar vedea doar „xe” în biografia cuiva și nu sunt întocmai familiarizați cu neo-pronumele
+                    „{#link to=|/xe|}xe/său{/link}”, le-ar fi greu să înțeleagă că acel „xe” nu este pus la întâmplare.
+                    Dar a devenit o convenție standard ca „xxx/yyy” să fie un „set de pronume” – deci există o șansă mai
+                    mare ca, văzând „xe/său”, să se înțeleagă imediat că acestea sunt pronume.
                 - >
-                    Adăugarea unei a doua (sau, uneori, a treia) formă, poate, de asemenea, să scape de anumite ambiguități,
-                    de ex: între {#link to=|/ze/hir/însuși|}ze/hir{/link} și {#link to=|/ze/zir/însuși|}ze/zir{/link}.
+                    Adăugarea unei a doua (sau, uneori, a treia) formă, poate, de asemenea, să scape de anumite
+                    ambiguități, de ex: între {#link to=|/ze/hir/însuși|}ze/hir{/link} și {#link
+                    to=|/ze/zir/însuși|}ze/zir{/link}.
                 - >
-                    Pe scurt, convenția de două forme a fost un compromis pentru a face pronumele
-                    mai scurte și pentru a le face mai evidente că un șir de litere la întâmplare este un
-                    set de pronume.
-                    Convenția aceasta a devenit atât de populară încât am incorporat „/”-ul chiar și în logoul nostru
+                    Pe scurt, convenția setului de două forme a fost un compromis pentru a face pronumele mai scurte și
+                    pentru a le face mai evidente decât un șir de litere puse la întâmplare. Convenția aceasta a devenit
+                    atât de populară încât am incorporat „/”-ul chiar și în logoul nostru.
         flags:
             question: 'Poți adăuga steagul ăsta? Poți scoate steagul ăla?'
             answer:
@@ -454,21 +476,21 @@ faq:
                 - >
                     Menținerea unei liste de steaguri și de etichete este o sarcină epuizantă pentru echipa noastră. Este
                     și provocătoare din punctul de vedere a filtrării trollilor și a vandalizatorilor. Nu vrem să fim
-                    poliția identității și nu vrem nici să pierdem tot timpul având grijă de steaguri. Acesta este un
+                    „poliția identității” și nici nu vrem să pierdem tot timpul având grijă de steaguri. Acesta este un
                     proiect legat de limbaj și pronume până la urmă, nu de steaguri. Ele sunt doar un bonus.
                 - >
-                    Am făcut cât am putut să creăm o listă cu steagurile cele mai populare și, din câte știm, cele mai
-                    acceptate. Nu plănuim să extindem sau să micșorăm lista aceea.
+                    Am făcut cât de mult am putut să creăm o listă cu steagurile cele mai populare și, din câte știm,
+                    cele mai acceptate. Nu plănuim să extindem sau să micșorăm această listă.
                 - >
-                    Suntem conștienți că anumite steaguri poate nu sunt plăcute de unii (ex: din cauza unei istorii ale
-                    TERF-ilor încercând să preia un termen și să-l facă transfobic, din cauza multiplelor definiții
-                    derutante sau chiar din cauza aspectelor de viață ale caracterelor mitice). Suntem și noi înșiși
-                    queer și trans, ne pasă de frații noștri trans. Din păcate, este foarte greu să faci asemenea decizii
-                    când primim mesaje de la persoane trans care doresc să adauge un steag cu care se identifică și de la
-                    alte persoane trans care cer să îl scoată, deoarece cumva dăunează. Nu e de parcă istoria fiecărei
-                    etichete este clară sau de parcă există vreo sursă autoritară pentru a căuta. Și chiar și dacă
-                    queerfobicii încearcă să facă unii termeni jignitori, noi credem în puterea comunității să revendicăm
-                    acești termeni.
+                    Suntem conștienți că anumite steaguri poate nu sunt plăcute de unii (ex: din cauza istoriei TERF-ilor
+                    care încercau să preia un termen și să-l facă transfobic, din cauza multiplelor definiții derutante
+                    sau chiar din cauza aspectelor de viață ale caracterelor mitice). Suntem și noi înșiși queer și
+                    trans, ne pasă de frații noștri trans. Din păcate, este foarte greu să faci asemenea decizii atunci
+                    când primim mesaje de la persoane trans care doresc să-și adauge un steag cu care se identifică și de
+                    la alte persoane trans care cer să îl scoată, deoarece cumva dăunează. Nu e ca și cum istoria
+                    fiecărei etichete este clară sau de parcă există vreo sursă autoritară pentru a căuta. Și chiar și
+                    dacă queerfobicii încearcă să transforme unii termeni în unii jignitori, noi credem în puterea
+                    comunității să-i revendicăm înapoi.
                 - >
                     Dacă nu-ți place un steag, nu-l folosi. Dacă steagul tău nu există, încarcă-l (va fi marcat ca
                     „generat de utilizator” pentru a mitiga vandalismul).
@@ -476,22 +498,23 @@ faq:
             question: 'Pronumele mele nu sunt listate'
             answer:
                 - >
-                    Avem un generator pe pagina de pornire, îl poți folosi pentru a crea un link către orice pronume care
-                    îți place.
+                    Avem un generator pe pagina de pornire pe care îl poți folosi pentru a crea un link către orice
+                    combinație de pronume care îți place.
                 - >
-                    Poți să listezi cele trei forme folosind slash-uri, de ex: {#link to=|/el/lui/însuși|}el/lui/însuși{/link}. Ține minte
-                    că {#bold}toate cele trei forme{/bold} trebuie să se afle în acest caz, altfel aplicația poate
-                    doar să ghicească ce vrei să spui.
+                    Poți să listezi cele trei forme folosind slash-uri, de ex: {#link
+                    to=|/el/lui/însuși|}el/lui/însuși{/link}. Ține minte că {#bold}toate cele trei forme{/bold} trebuie
+                    să fie prezente în acest caz, altfel aplicația poate doar să încerce să ghicească ce ai dori să spui.
         app:
             question: 'Există vreo aplicație de mobil pentru pronouns.page?'
             answer:
                 - >
-                    Crearea aplicațiilor de mobil pentru mai multe platforme necesită efort în plus,
-                    iar, în momentul de față, ne-am decis să ne concentrăm pe alte obiective.
+                    Crearea aplicațiilor de mobil pentru mai multe platforme necesită un efort în plus, iar, în momentul
+                    de față, ne-am decis să ne concentrăm pe alte obiective.
                 - >
-                    Dar acest website este o {#link to=|https://web.dev/learn/pwa/progressive-web-apps/|}aplicație web progresivă{/link},
-                    ceea ce înseamnă că îl poți {#link to=|https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#add_to_home_screen|}adăuga pe ecranul de pornire{/link}
-                    în browserul tău și va apărea ca orice altă aplicație 😉
+                    Dar acest website este o {#link to=|https://web.dev/learn/pwa/progressive-web-apps/|}aplicație web
+                    progresivă{/link}, ceea ce înseamnă că îl poți {#link
+                    to=|https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#add_to_home_screen|}adăuga
+                    pe ecranul de pornire{/link} din browserul tău și va apărea ca orice altă aplicație 😉
         unlisted-cards:
             question: 'E posibil ca cineva să-mi caute cardul?'
             answer:
@@ -545,25 +568,24 @@ faq:
                     deoarece am dori să le alegem noi pentru a fi siguri că au destul contrast, pot fi distinse
                     și au o versiune întunecată – pentru ca și cardurile să fie mai lizibile și accesibile
         deletion-bug:
-            question: 'Când apăs pe „șterge” nimic nu se întâmplă'
+            question: 'Când apăs pe „șterge” nu se întâmplă nimic'
             answer:
                 - >
-                    Câteva butoane de pe website-ul nostru, de obicei legate de lucruri ireversibile,
-                    arată un pop-up care te întreabă „ești sigurix că vrei să faci XYZ?”.
-                    Sțim deja că anumite extensii de browser au impresia că aceste pop-upuri sunt
-                    o reclamă sau o cerere de cookies, așadar le ascund.
+                    Câteva butoane de pe website-ul nostru, de obicei legate de lucruri ireversibile, arată un pop-up
+                    care te întreabă „ești de acord să faci XYZ?”. Știm deja că anumite extensii de browser au impresia
+                    că aceste pop-upuri sunt o reclamă sau o cerere de cookies, așadar le ascund.
                 - >
-                    Încercăm să fim cât mai expliciți care element e care în HTML-ul nostru, pentru
-                    a ajuta asemenea extensii să le distingă, dar e foarte dificil să acomodăm
-                    acest lucru pentru absolut toate extensiile care există.
+                    Încercăm să fim cât mai expliciți care element e care în HTML-ul nostru, pentru a putea ajuta
+                    asemenea extensii să le distingă, dar este foarte dificil să acomodăm acest lucru pentru absolut
+                    toate extensiile care există.
                 - >
-                    Înainte de a raporta o eroare, te rog verifică dacă dezactivarea unor asemenea extensii îți rezolvă problema.
-
+                    Înainte de a raporta o eroare, te rog verifică dacă dezactivarea unor astfel de extensii îți rezolvă
+                    problema.
 links:
     header: 'Linkuri'
     headerLong: 'Linkuri extra'
     links: 'Linkuri extra'
-    recommended: 'Noi recomandăm și'
+    recommended: 'Recomandăm și'
     blog: 'Blog'
     mediaShort: 'Media'
     media: 'Pronouns.page în media'
@@ -577,27 +599,27 @@ english: # TODO
     description: 'If you don''t speak Romanian, yet are still interested in how this language tries to cope with the omnipresent binaries and the gendered structure, we''ve prepared a short overview of those ideas in English.'
     intro:
         - >
-            Although Romanian doesn't gramatically have a neutral pronoun to describe a person,
-            that doesn't stop us from using any other pronoun as neutral, or inventing new ones.
-            The most popular one of them all is the plural masculine „ei/lor”,
-            though some may use the plural feminine „ele/lor” instead.
-            That doesn't make them any less non-binary! As we all know, pronouns ≠ gender.
-            Some non-binary people also tend to use neo-pronouns like „elx/lux” or any other english neo-pronoun.
+            Although Romanian isn't considered to have a grammatically correct neutral pronoun to describe a person, that
+            doesn't stop us from using any other pronoun as neutral, or even inventing new ones. The most popular of them
+            all is the plural masculine „ei/lor”, though some may use the plural feminine „ele/lor” instead. That doesn't
+            make them any less non-binary! As we all know, pronouns ≠ gender. Some non-binary people also tend to use
+            neo-pronouns like „elx/lux” or any other english neo-pronoun.
         - >
-            As for the gendered words (adjectives and nouns), we try to append an „-ix” to
-            the masculine forms of the specific adjective/noun. Therefore, „frumos/frumoasă” transforms
-            into „frumosix”, and many other words follow this path as well.
-
+            As for the gendered words (adjectives and nouns), we try to either use passive voice in order to avoid
+            assuming the gender, or append an „-ix” to the masculine forms of the specific adjective/noun. Therefore,
+            „frumos/frumoasă” becomes „frumosix”, and so on.
 contact:
     header: 'Contact'
     authors: 'Autorii site-ului'
     faq: >
-        Înainte de a ne scrie, citește {#link to=|/intrebari|}întrebările adresate frecvent{/link} - răspunsul întrebării tale se poate afla
-        deja acolo.
+        Înainte de a ne scrie, citește {#link to=|/intrebari|}întrebările adresate frecvent{/link} - răspunsul pe care îl
+        cauți se poate afla deja acolo.
     technical: >
-        Ai vreo problemă tehnică sau vreo întrebare? Te rog include-ți numele tău de utilizator și cât mai multe detalii posibile
-        (ce spune eroarea? ești pe telefon sau pe calculator? ce browser folosești?
-        ce pași putem urmări pentru a reproduce problema? poți atașa o captură sau o înregistrare a ecranului? etc.).
+        Ai vreo problemă tehnică sau vreo întrebare? Te rugăm să îți incluzi numele de utilizator și cât mai multe
+        detalii posibile (ce spune eroarea? ești pe telefon sau pe calculator? ce browser folosești? ce pași am putea
+        urmări pentru a reproduce problema? poți atașa o captură sau o înregistrare a ecranului? etc.) Te rugăm să
+        încerci să {#bold}dezactivezi extensii ale browserului{/bold} ce ar putea strica pagina (de ex: ad-blockerele pot
+        să șteargă ceva ce nu este o reclamă) și să verifici dacă se repară.
     hate: >
         Vrei să ne trimiți emailuri queerfobice?
         Lasă-te baltă, nu discutăm cu trolli.
@@ -655,25 +677,26 @@ contact:
     contribute:
         header: 'Contribuie'
         intro: >
-            Pronouns.page este un proiect cu sursă publică, creat de către voluntari.
-            Îți poți adăuga și tu contribuția! Aici sunt câteva locuri unde ți-am aprecia ajutorul.
-            Contribuitorii activi vor fi invitați in echipă.
+            Pronouns.page este un proiect cu sursă publică, creat de către voluntari. Poți contribui și tu! Iată câteva
+            locuri unde ți-am aprecia niște ajutor. Contribuitorii activi vor fi invitați să ni se alăture în echipă.
         entries:
             header: 'Adaugă intrări'
             description: >
-                Multe secțiuni ale site-ului (cuvinte, terminologia queer, dicționarul inclusiv…) au o opțiune cu care poți adăuga sau modifica intrări.
-                Dacă tu consideri că ceva lipsește sau este incorect, nu ezita să-ți trimiți intrarea.
+                Multe secțiuni ale site-ului (cuvinte, terminologia queer, dicționarul inclusiv, …) au o opțiune prin
+                care poți adăuga sau modifica intrări. Dacă tu consideri că ceva lipsește sau este incorect, nu ezita
+                să-ți trimiți intrarea.
         translations:
             header: 'Adaugă sau corectează traduceri'
             description: >
-                Este vreo traducere greșită sau lipsă?
-                Apasă pe butonul „Propune o traducere” din footer și urmărește instrucțiunile.
+                Există vreo traducere greșită sau lipsă? Apasă pe butonul „Propune o traducere” din footer și urmărește
+                instrucțiunile.
         version:
             header: 'Creează o nouă versiune lingvistică'
             description: >
-                Instrucțiunile pentru crearea unei noi versiuni lingvistice se află
-                {#link to=|https://en.pronouns.page/new-version|}aici{/link} (în lb. Engleză). Înainte de a te apuca, te rog
-                {#link to=|/contact|}contactează-ne{/link} pentru a te coordona cu alte persoane ce lucrează la aceeași traducere.
+                Instrucțiunile pentru crearea unei noi versiuni lingvistice se află {#link
+                to=|https://en.pronouns.page/new-version|}aici{/link} (în lb. Engleză). Înainte de a te apuca, te rog
+                {#link to=|/contact|}contactează-ne{/link} pentru a te putea coordona cu alte persoane ce lucrează la
+                aceeași traducere.
         technical:
             header: 'Trimite un pull request'
             description: >
@@ -684,6 +707,8 @@ contact:
         design:
             header: 'Instrucțiuni și resurse pentru design'
     groups:
+        calendar: 'Robotul Queer Calendar'
+        shop: 'Merch'
         description: >
             Noi suntem un colectiv queer dedicat să asambleze, să cerceteze, să formeze și să promoveze limbajul neutru
             și non-binar. Noi suportăm și acțiunile îndreptate către egalitate și justiție socială.
@@ -720,6 +745,17 @@ user:
         instancePlaceholder: 'Instanță'
         domainPlaceholder: 'Domeniu'
         deprecated: 'Nesigur'
+        deprecationNotice: >
+            Nu mai oferim suport pentru acest furnizor de autentificare și cel mai probabil va fi scos pe viitor.
+            Asigură-te că mai ai și alte metode disponibile pentru logarea în cont. Verifică acest link pentru mai multe
+            detalii:
+        broken: 'Stricat 😢'
+        brokenNotice: >
+            Avem probleme tehnice cu această metodă de autentificare… Dacă nu-ți funcționează, te rugăm să încerci cu
+            emailul tău (sau cu vreo altă metodă).
+        oauthError: >
+            A apărut o eroare încercând să te autentificăm… Te rugăm încearcă din nou sau utilizează o altă metodă de
+            logare.
     code:
         action: 'Validează'
         invalid: 'Codul nu este valid.'
@@ -738,19 +774,25 @@ user:
             action: 'Schimbă emailul'
             invalid: 'Adresa de email nu este validă.'
             taken: 'Această adresă de email este deja folosită.'
-    logout: 'Deconectează-te @{$username}'
+            confirm: 'Confirmă emailul'
+    logout: 'Deconectează contul @{$username}'
+    logoutAll: 'Deconectează-te din toate conturile'
     avatar:
         header: 'Avatar'
         change: 'Schimbă'
         failed: 'Te rog reconectează-ți contul de social media pentru a-ți repara avatarul.'
-    deleteAccount: 'Șterge-ți contul @{$username}'
-    deleteAccountConfirm: 'Ești sigurix că dorești să îți ștergi contul definitiv? Această acțiune este ireversibilă!'
+        social: >
+            Poți și să copiezi un avatar din conturile tale social media – doar apasă pe unul dintre cele conectate de
+            mai jos.
+    deleteAccount: 'Șterge contul @{$username}'
+    deleteAccountConfirm: 'Ești de acord să îți ștergi contul definitiv? Această acțiune este ireversibilă!'
     socialConnection:
+        header: 'Metode de logare'
         list: 'Conexiuni cu rețele de socializare'
         connect: 'Conectează-te'
         refresh: 'Reîmprospătează'
         disconnect: 'Deconectează-te'
-        disconnectConfirm: 'Ești sigurix că dorești să ștergi această conexiune? (Poți intra în cont cu ajutorul adresei tale de email {$email})'
+        disconnectConfirm: 'Ești de acord să ștergi această conexiune? (Poți intra în cont cu ajutorul adresei tale de email {$email})'
     mfa:
         header: 'Autentificare în mai mulți factori'
         init: >
@@ -767,7 +809,7 @@ user:
         enabled: 'Activat'
         enable: 'Activează AMMF'
         disable: 'Dezactivează AMMF'
-        disableConfirm: 'Ești sigurix că dorești să dezactivezi AMMF?'
+        disableConfirm: 'Ești de acord să dezactivezi AMMF?'
     removeInactive:
         email:
             subject: 'Contul tău Pronouns.page este inactiv și va fi șters'
@@ -790,18 +832,29 @@ user:
         intro: 'Salut! Unul dintre moderatorii noștri ți-a trimis următorul mesaj:'
         respond: 'Dacă dorești să răspunzi, poți pur și simplu să răspunzi acestui email.'
     socialLookup: 'Permite ca profilul meu să fie căutat cu ajutorul identificatorilor social-media (precum @)'
-    socialLookupWhy: '(este util pentru integrări, boți de Discord, extensii de browser, …)'
+    socialLookupWhy: '(poate fi util pentru integrări, boți de Discord, extensii de browser, …)'
     accountSwitch:
         add: 'Adaugă un cont'
         helper: >
-            Pe un cont poți avea doar un card pentru fiecare limbă, iar acestea sunt legate printr-un nume de utilizator comun (@).
-            Dar poate dorești să ai mai multe conturi independente, de exemplu unul pentru footerul adresei de email de serviciu
-            și să ai unul separat pentru prietenii buni. Dacă le adaugi aici, vei putea comuta ușor între aceste conturi.
+            Pe un cont poți avea maxim un card pentru fiecare limbă, iar acestea sunt legate printr-un nume de utilizator
+            comun (@). Dar poate îți dorești să ai mai multe conturi independente, de exemplu unul pentru footerul
+            adresei de email de serviciu și unul separat pentru prietenii buni. Dacă le adaugi aici, vei putea comuta
+            ușor între aceste conturi.
+    emailMissing: >
+        Contul tău a fost creat folosind o metodă ce nu ne-a oferit un email verificat. Te rugăm să completezi câmpul de
+        mai jos cu emailul tău și să-l confirmi printr-un cod – astfel vei avea o metodă de autentificare, în cazul în
+        care vei pierde accesul la cea pe care ai utilizat-o.
     tooManyAttempts: 'Prea multe încercări greșite. Contul tău va fi blocat temporar. Te rog reîncearcă mai târziu.'
+    tooFewAuthMethods: 'Recomandăm să-ți conectezi măcar două metode de autentificare, pentru a te asigura că nu-ți vei pierde contul.'
 
 profile:
     description: 'Descriere'
     names: 'Nume'
+    namesInfo: >
+        Îți poți introduce {#bold}numele{/bold} sau {#bold}inițialele{/bold} împreună cu scrierea lor ortografică,
+        opțional și pronunția lor. Ține minte că va trebui să specifici pronunția în AFI (Alfabetul Fonetic Internațional
+        / IPA) pentru a fi într-un format recunoscut universal. Dacă sintetizatoarele de voce nu produc pronunția
+        corectă, poți selecta un altul sau poți dezactiva vocea complet în cazul în care este complet aiurea.
     pronouns: 'Pronume'
     pronounsInfo: >
         Poți introduce un {#bold}pronume{/bold} (de ex: „ei” sau „ea”), un {#bold}link{/bold} (ex:
@@ -854,9 +907,9 @@ profile:
     column: 'Coloana'
     opinions:
         header: 'Legendă/opinii'
-        description: 'Descriere…'
+        description: 'Descriere'
+        colour: 'Culoarea fontului'
         colours:
-            _: '(Culoarea fontului…)'
             pink: 'Roz'
             red: 'Roșu'
             orange: 'Portocaliu'
@@ -867,12 +920,13 @@ profile:
             teal: 'Albastru-verzui'
             purple: 'Mov'
             brown: 'Maro'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
             bold-italics: 'Îngroșat italic'
             bold: 'Îngroșat'
             italics: 'Italic'
             small: 'Mic'
+            spoiler: 'Ascuns (spoiler, avertisment privind conținutul)'
         validation:
             missingIcon: 'Iconița este obligatorie'
             missingDescription: 'Descrierea este obligatorie'
@@ -890,10 +944,10 @@ profile:
     show: 'Arată'
     edit: 'Editează'
     delete: 'Șterge'
-    deleteConfirm: 'Ești sigurix că vrei să ștergi acest card?'
+    deleteConfirm: 'Ești de acord să ștergi acest card?'
     editor:
         header: 'Editor de card'
-        save: 'Salvează-ți cardul'
+        save: 'Salvează cardul'
         defaults: 'Restaurează la setările implicite'
         propagate: 'Împrăștie această schimbare în fiecare limbă'
     opinion:
@@ -920,7 +974,7 @@ profile:
         header: 'Limbă'
         description: 'Cardul lui @{$username} este valabil și în următoarele limbi'
     circles:
-        header: 'Cercul meu'
+        header: 'Cercul tău'
         info: >
             În acest câmp îți poți menționa {#bold}persoanele cele mai apropiate{/bold}
             cu tot cu informații despre ce cuvinte folosești pentru a-i descrie
@@ -935,14 +989,28 @@ profile:
         yourMentions:
             header: 'Mențiunile cercului tău'
             description: >
-                Aceasta-i o listă cu persoanele ce te-au adăugat în cercul lor. Dacă le adaugi înapoi, o bifă
-                {#icon name=|s:shield-check|/} va apărea pe cardurile voastre.
+                Iată o listă cu persoanele ce te-au adăugat în cercul lor. Dacă le adaugi înapoi, o bifă {#icon
+                name=|s:shield-check|/} va apărea pe cardurile amândurora.
         validation:
             userNotFound: 'Acest utilizator nu există'
             required: 'Câmpul pentru relație este obligatoriu'
         removeSelf:
             action: 'Scoate-te'
-            confirm: 'Ești sigurix că dorești să-ți scoți profilul din cercul lui @{$username}?'
+            confirm: 'Ești de acord să-ți scoți profilul din cercul lui @{$username}?'
+        add: 'Adaugă persoane în cercul tău'
+    blocks:
+        header: 'Conturi blocate'
+        action: 'Blochează această persoană'
+        confirm: >
+            Ești de acord să blochezi pe @{$username}? Nici tu, nici @{$username} nu vă veți putea vedea cardurile sau
+            adăuga în cercurile voastre. Această acțiune poate fi anulată din pagina Contului tău.
+        unblock:
+            action: 'Deblochează această persoană'
+            confirm: >
+                Ești de acord să deblochezi pe @{$username}? Vă veți putea vedea cardurile fiecăruia, și vă veți putea
+                adăuga în cercurile voastre.
+        empty: 'Momentan nu ai blocat niciun cont.'
+        instruction: 'Poți bloca o persoană vizitându-i profilul.'
     sensitive:
         header: 'Avertizare despre conținut'
         info: >
@@ -980,6 +1048,8 @@ profile:
             signature: 'Semnătură invalidă! Nu se poate verifica integritatea fișierului'
     pronunciation:
         ipa: 'Pronunție folosind IPA'
+        voice:
+            without: '(fără voce)'
     markdown:
         enable: 'Activează sintaxa Markdown pentru cardul tău.'
         features: 'Apasă pentru a vedea funcțiile Markdown suportate'
@@ -992,7 +1062,10 @@ profile:
             - 'text sub formă de ^superscript^'
             - 'text sub formă de ~subscript~'
             - 'folosește bara inversă (backslash) pentru a \\_scăpa\\_ de această sintaxă'
+        examplesLinks:
+            - '[link](https://example.com)'
     calendar:
+        header: 'Calendar'
         info:
             - 'În secțiunea aceasta îți poți crea propriul tău calendar ce va apărea pe cardul tău.'
             - >
@@ -1009,6 +1082,28 @@ profile:
                 invalidDate: 'Data aleasă nu este validă'
         publicEvents:
             header: 'Evenimente din calendarul Queer'
+    creation: 'Card creat'
+    lastUpdate: 'Ultima actualizare'
+    visibility:
+        header: 'Vizibilitate'
+        options:
+            Public:
+                header: 'Public'
+                description: 'Oricine îți poate vedea întregul card cu un link.'
+            InternalBots:
+                header: 'Intern + roboți'
+                description: >
+                    Doar persoanele autentificate îți pot vedea cardul întreg pe site, iar roboții și alte integrări îți
+                    pot prelua datele prin API.
+            Internal:
+                header: 'Intern'
+                description: 'Doar utilizatorii autentificați pot să-ți vadă cardul'
+        always: >
+            Numele tău de utilizator, avatarul și pronumele vor rămâne publice indiferent de setările tale de
+            vizibilitate.
+        accessDenied: 'Acest card este vizibil doar pentru utilizatorii autentificați.'
+    embed:
+        header: 'Cod de includere'
 
 share: 'Distribuie'
 
@@ -1016,11 +1111,12 @@ crud:
     approve: 'Aprobă'
     hide: 'Ascunde'
     remove: 'Șterge'
-    removeConfirm: 'Ești sigurix că dorești să stergi acest lucru?'
+    removeConfirm: 'Ești de acord să stergi acest lucru?'
     edit: 'Editează'
     add: 'Adaugă'
     filter: 'Filtrează'
     filterLong: 'Filtrează lista…'
+    resetFilter: 'Resetează filtrele'
     search: 'Caută…'
     all: 'Toate'
     author: 'Adăugat de'
@@ -1035,6 +1131,11 @@ crud:
         listMaxLength: 'Numărul maxim de elemente din lista aceasta este de: {$maxlength}.'
         invalidLink: 'Format URL invalid'
     alt: 'Text alternativ'
+search:
+    header: 'Caută'
+    tooShort: 'Introdu un minim de trei caractere pentru a începe o căutare'
+    tooLong: 'O căutare nu poate avea mai mult de 256 de caractere.'
+    noResults: 'Niciun rezultat găsit pentru „{$query}”'
 
 footer:
     license: >
@@ -1049,9 +1150,9 @@ footer:
         overall: 'toate versiunile lingvistice'
         current: 'doar această versiune'
         keys:
-            users: 'Utilizatorix înregistrațix'
+            users: 'Conturi înregistrate'
             cards: 'Carduri'
-            visitors: 'Vizitatorix unicix'
+            visitors: 'Vizite unice'
             pageviews: 'Vizualizări ale paginii'
             realTimeVisitors: 'Persoane online'
             visitDuration: 'Media duratei vizitării'
@@ -1073,8 +1174,8 @@ authRequired:
     go: 'Către pagina de conectare'
 
 confirm:
-    header: 'Ești sigurix?'
-    yes: 'Da, sunt sigurix'
+    header: 'Ești de acord?'
+    yes: 'Da, sunt de acord'
     no: 'Nu, anulează'
     ok: 'OK'
     save: 'Salvează'
@@ -1267,7 +1368,7 @@ admin:
         email: 'E-mail'
         roles: 'Permisiuni'
         profiles: 'Profiluri'
-        confirmRole: 'Ești sigurix că dorești să schimbi rolul lui @{$username} în "{$role}"?'
+        confirmRole: 'Ești de acord să schimbi rolul lui @{$username} în "{$role}"?'
 
 table:
     empty: 'Gol…'
@@ -1306,9 +1407,9 @@ captcha:
     invalid: 'CAPTCHA nu este valid, te rog reîncearcă'
 
 mode:
-    light: 'Modul luminos'
+    light: 'Luminos'
     automatic: 'Automat'
-    dark: 'Modul întunecat'
+    dark: 'Întunecat'
     reducedColours: 'Culori reduse'
     accessibility: 'Accesibilitate'
     reducedItems: 'Număr redus de itemi vizibili'
@@ -1318,7 +1419,7 @@ ban:
     visible: '(acesta va fi vizibil utilizatorului)'
     terms: 'Regulile încălcate (necesar)'
     action: 'Suspendă această persoană'
-    confirm: 'Ești sigurix că dorești să suspendezi @{$username}?'
+    confirm: 'Ești de acord să suspendezi @{$username}?'
     header: 'Profilul tău nu va fi arătat nimănui.'
     banned: 'Profilul tău nu va fi arătat nimănui.'
     termsIntro: 'Conform {#link to=|/termeni|}Termenilor{/link} noștri'
@@ -1342,7 +1443,7 @@ ban:
 report:
     action: 'Raportează abuz'
     comment: 'Te rog explică puțin ce ți se pare greșit cu acest profil'
-    confirm: 'Ești sigurix că vrei să raportezi pe @{$username}?'
+    confirm: 'Ești de acord să raportezi pe @{$username}?'
     sent: 'Raportul tău a fost trimis. Mulțumim pentru ajutorul tău!'
     terms: 'Ține minte ce este interzis conform {#link to=|/termeni|}Termenilor{/link} noștri'
     hoarding: 'Te rugăm, nu raporta pentru „furarea numelui de utilizator”. Ștergem automat conturile fără carduri după o perioadă de inactivitate. Raportul tău nu o va face mai rapid.'
@@ -1357,7 +1458,11 @@ translationMode:
         în care poți modifica și compara cu textul din lb. engleză.
         Ține minte să apeși pe „Trimite schimbările” după ce termini.
     logIn: 'Trebuie să fi logat pentru a propune traduceri'
-    changes: 'Schimbări'
+    translate: 'Tradu {$key}'
+    base: 'Text sursă'
+    translation: 'Traducere'
+    preview: 'Previzualizare'
+    changes: 'Modificări'
     commit: 'Trimite schimbările'
     revert: 'Anulează schimbările'
     pause: 'Întrerupe Modul Traducere'
@@ -1453,6 +1558,7 @@ flags:
     Trigender: 'Trigen'
     Trixic: 'Trixic'
     Two_Spirit: 'Bispiritual'
+    Unlabeled: 'Neetichetat'
     Xenogender: 'Xenogen'
 
 flags_alt:
@@ -1615,7 +1721,7 @@ calendar:
         12: '{$day} Decembrie'
     events:
         pride_month: 'Luna {#link to=|/terminologie#pride|}Pride-ului{/link}'
-        trans_month: 'Luna Internațională a {#link to=|/terminologie#transgender|}Conștientizării persoanelor Transgender{/link}'
+        trans_month: 'Luna Internațională a {#link to=|/terminologie#transgender|}Conștientizării persoanelor Transgen{/link}'
         zaimki_birthday: 'Ziua Înființării Pronouns.page'
         agender_day: 'Ziua Pride-ului {#link to=|/terminologie#agen|}Agen{/link}'
         asexuality_day: 'Ziua Internațională a {#link to=|/terminologie#asexual|}Asexualității{/link}'
@@ -1655,14 +1761,15 @@ calendar:
         nonbinary_parents_day: 'Ziua Părinților {#link to=|/terminologie#non-binar|}Non-binari{/link}'
         trans_prisoner: 'Ziua Prizonierilor {#link to=|/terminologie#transgen|}Transgender{/link} pentru Acțiune și Solidaritate'
         xenogender_day: 'Ziua Vizibilității persoanelor {#link to=|https://nonbinary.wiki/wiki/Xenogender|}Xenogender{/link}'
-        genderqueer_day: 'Ziua vizibilității persoanelor {#link to=|/terminologie#gen queer|}Gen queer{/link}'
+        genderqueer_day: 'Ziua vizibilității persoanelor de {#link to=|/terminologie#gen queer|}Gen queer{/link}'
         genderfluid_day: 'Ziua vizibilității persoanelor {#link to=|/terminologie#gen fluid|}Gen fluid{/link}'
-        aids_day: 'Ziua Lumii a lui SIDA'
+        aids_day: 'Ziua Mondială a SIDA'
         tolerance_day: 'Ziua Internațională a Toleranței'
-        social_justice_day: 'Ziua Lumii pentru Justiție Socială'
+        social_justice_day: 'Ziua Mondială a Justiției Sociale'
         stonewall_day: 'Aniversarea Revoltelor Stonwall'
         domestic_violence: 'Ziua Conștientizării Violenței Domestice LGBTQ'
         polysexual_day: 'Ziua Vizibilității a {#link to=|/terminologie#polysexual|}Polysexualității{/link} & a {#link to=|/terminologie#polyromantic|}Polyromantismului{/link}'
+        orlando_day: 'Noaptea de Comemorare a Pulse'
         aids_memorial: 'Ziua Internațională Memorială a Luminii Lumânorilor SIDA'
         aids_memorial___timeDescription: 'în a treia Duminică din Mai'
         health_week: 'Săptămâna Conștientizării Sănătății LGBT'
@@ -1684,10 +1791,10 @@ calendar:
         hate_crime_awareness_week: 'Săptămâna Conștientizării Crimei de Ură'
         hate_crime_awareness_week___timeDescription: 'de la a doua Sâmbătă până la a treia din Octombrie (inclusiv amândouă Sâmbete)'
         deaf_awareness_week: 'Săptămâna Conștientizării Surzilor LGBTQ'
-        suicide_prevention_day: 'Ziua Lumii a Prevenirii Sinuciderii'
+        suicide_prevention_day: 'Ziua Mondială de Prevenirie a Sinuciderii'
         suicide_prevention_month: 'Luna Prevenirii Sinuciderii'
         aids_awareness_month: 'Luna Conștientizării SIDA'
-        genderfluid_week: 'Săptămâna Conștientizării persoanelor {#link to=|/terminologie#gen fluid|}Gen fluid{/link}'
+        genderfluid_week: 'Săptămâna Conștientizării persoanelor de {#link to=|/terminologie#gen fluid|}Gen fluid{/link}'
         pan_week: '{#link to=|https://posi-pan.tumblr.com/panweek|}Săptămâna Pan{/link}'
         parents_day: 'Ziua Părinților cu Expansivă de Gen'
         parents_day___timeDescription: 'în prima Duminică din Decembrie'
@@ -1735,6 +1842,7 @@ calendar:
         lesbian_aunts_day: 'Ziua Mătușei {#link to=|/terminologie#lesbiană|}Lesbiene{/link}'
         aplatonic_visibility_day: 'Ziua Vizibilității persoanelor Aplatonice'
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Ziua Vizibilității{/link} persoanelor {#link to=|/terminologie#aromantic|}Aromantice{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Ziua Vizibilității Spectrului Aromantic{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Ziua Vizibilității Non-monogamiei{/link}'
         omnisexual_day: 'Ziua Vizibilității Omnisexualității'
     banner: 'Celebrăm/Comemorăm'
@@ -1745,12 +1853,27 @@ calendar:
     image:
         header: 'Descarcă o imagine'
     view:
-        grid: 'Vizualizează ca grid'
-        list: 'Vezi lista cu evenimente'
+        grid: 'Grid'
+        list: 'Listă'
     link: 'Link'
     full: 'Calendar complet'
-    onlyFirstDays: 'versiune doar cu primele zile ale evenimentelor lungi marcate'
+    onlyFirstDays: 'versiune doar cu primele zile ale evenimentelor lungi'
     start: 'început'
+supportBanner:
+    statement: 'Noi condamnăm crimele de război.'
+    links: >
+        Iată cum poți ajuta oamenii nevinovați {#link to=|https://supportukrainenow.org|}din Ucraina{/link}, {#link
+        to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}din Gaza{/link} și
+        {#link to=|https://donate.unhcr.org/int/en/general|}din alte zone cu conflicte militare{/link}.
+form:
+    persistent:
+        present:
+            question: >
+                Se pare că ai modificări nesalvate. Există o schiță salvată pe dispozitivul tău la {$time}. Ți-ai dori să
+                o restaurezi?
+            load: 'Restaurează schița'
+            abandon: 'Abandonează schița'
+        saved: 'Schiță salvată în browserul tău la {$time}'
 
 seo:
     keywords:

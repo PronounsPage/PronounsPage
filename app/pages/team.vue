@@ -28,7 +28,7 @@ useSimpleHead({
 }, translator);
 const { convertName } = useSpellingStore();
 
-const teamAsyncData = useAsyncData(async () => {
+const teamAsyncData = useAsyncData('team', async () => {
     const membersByLocaleRaw = await $fetch('/api/admin/list');
     const membersByLocale: Partial<Record<LocaleCode | '', Admin[]>> = Object.fromEntries(Object.entries(membersByLocaleRaw)
         .filter(([_, members]) => {
@@ -111,7 +111,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                     <ul>
                         <li v-for="item in credential.credentials" :key="item">
                             <ProfileLink v-if="item.startsWith('https://') || item.startsWith('http://')" :link="item" />
-                            <LinkedText v-else :text="item" />
+                            <Spelling v-else :text="item" escape markdown links />
                         </li>
                     </ul>
                 </li>

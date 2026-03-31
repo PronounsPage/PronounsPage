@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import type { MarkdownPostData } from '#shared/types/blog.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -15,11 +16,11 @@ useSimpleHead({
 }, translator);
 
 const blogShown = config.links.blog && !config.links.splitBlog;
-const { data: posts } = useAsyncData(async () => {
+const { data: posts } = useAsyncData('blog-posts', async () => {
     if (!blogShown) {
         return [];
     }
-    return await $fetch('/api/blog', { query: { locale: config.locale } });
+    return await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } });
 }, {
     lazy: true,
 });
@@ -28,7 +29,6 @@ const { data: posts } = useAsyncData(async () => {
 <template>
     <Page v-if="config.links.enabled">
         <LinksNav />
-
         <Loading v-if="blogShown" :value="posts">
             <template #header>
                 <h2 class="mb-3">
