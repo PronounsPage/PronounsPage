@@ -35,7 +35,10 @@ defineProps<{
             <ul class="list-unstyled">
                 <li class="mb-2">
                     <Icon v="info-circle" />
-                    Wrzucone {{ $date($ulidTime(flyer.id)) }} przez <NuxtLink :to="`/@${flyer.user.username}`">@{{ flyer.user.username }}</NuxtLink>
+                    Wrzucone {{ $date($ulidTime(flyer.id)) }}
+                    przez
+                    <Avatar :user="flyer.user" dsize="2rem" />
+                    <NuxtLink :to="`/@${flyer.user.username}`">@{{ flyer.user.username }}</NuxtLink>
                     <!-- TODO translation -->
                 </li>
                 <li v-for="(count, category) in flyer.reactions" :key="category" class="mb-2">
