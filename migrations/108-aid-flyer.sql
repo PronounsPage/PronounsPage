@@ -2,6 +2,7 @@
 
 CREATE TABLE aid_flyer (
     id TEXT NOT NULL PRIMARY KEY,
+    locale TEXT NOT NULL,
     userId TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
     category TEXT NOT NULL,
     title TEXT NOT NULL,

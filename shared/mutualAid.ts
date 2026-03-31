@@ -1,11 +1,18 @@
-import type { User } from "./user";
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export type MutualAidCategory = 'crowdfunding' | 'research' | 'bulletin';
 export type MutualAidReactionCategory = 'known' | 'gave' | 'filled' | 'like' | 'suspicious';
 
+export interface MutualAidFlyerUser {
+    id: string;
+    username: string;
+    avatar: string;
+}
+
 export interface MutualAidFlyer {
     id: string;
-    user: User,
+    locale: LocaleCode;
+    user: MutualAidFlyerUser,
     category: MutualAidCategory;
     title: string;
     content: string;
