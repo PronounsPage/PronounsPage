@@ -30,7 +30,7 @@ const darkMode = store.darkMode;
             header: 'mutualAid.header',
             name: 'mutualAid',
             icon: 'hand-holding-heart',
-            condition: config.mutualAid && config.mutualAid.enabled,
+            condition: communityRoutes.includes('mutualAid'),
         }, {
             header: 'names.header',
             name: 'names',
