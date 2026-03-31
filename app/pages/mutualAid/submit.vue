@@ -1,0 +1,132 @@
+<script setup lang="ts">
+import { useFetch, useNuxtApp, useRoute } from 'nuxt/app';
+
+import type { UserWithProfiles } from '#shared/profile.ts';
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { useMainStore } from '~/store/index.ts';
+import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.mutualAid, 'submit-:category'),
+});
+
+const route = useRoute();
+const category = route.params.category as string;
+
+if (!Object.hasOwn(MUTUAL_AID_CATEGORIES, category)) {
+    throw createError({ status: 404, statusText: 'Not Found' });
+}
+
+const config = useConfig();
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate(`mutualAid.${category}.header`),
+}, translator);
+
+const { user, token } = storeToRefs(useMainStore());
+
+const { data: profileData } = user.value
+    ? await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(user.value.username)}`, {
+        params: { version: 2, props: '' },
+        headers: { authorization: `Bearer ${token.value}` },
+    })
+    : { data: ref(null) };
+
+const hasProfile = computed(() => !!profileData.value?.profiles[config.locale]);
+
+const form = ref({
+    title: '',
+    content: '',
+    link: '',
+    expiresAt: '',
+});
+const submitting = ref(false);
+const submitted = ref(false);
+
+const dialogue = useDialogue();
+
+const submit = async () => {
+    submitting.value = true;
+    try {
+        await dialogue.postWithAlertOnError('/api/mutual-aid/submit', {
+            category,
+            ...form.value,
+        });
+        submitted.value = true;
+    } finally {
+        submitting.value = false;
+    }
+};
+</script>
+
+<template>
+    <Page v-if="config.mutualAid?.enabled">
+        <CommunityNav/>
+
+        <h2>
+            <Icon v="hand-holding-heart" />
+            <T>mutualAid.header</T><T>quotation.colon</T> <T>mutualAid.submit.action</T>
+        </h2>
+
+        <div class="alert alert-info my-5">
+            <h3>
+                <Icon :v="MUTUAL_AID_CATEGORIES[category].icon" />
+                <T>mutualAid.{{ category }}.header</T>
+            </h3>
+            <p>
+                <T>mutualAid.{{ category }}.description</T>
+            </p>
+        </div>
+
+        <MustLogin v-if="!user" />
+
+        <div v-else-if="!hasProfile" class="alert alert-warning">
+            <Icon v="exclamation-triangle" />
+            <T>profile.noProfile</T>
+            <!-- TODO translation -->
+        </div>
+
+        <div v-else-if="submitted" class="alert alert-success text-center">
+            <Icon v="check-circle" />
+            <T>mutualAid.submit.submitted</T>
+            <!-- TODO translation -->
+        </div>
+
+        <form v-else @submit.prevent="submit">
+            <div class="form-group">
+                <label><strong><T>mutualAid.submit.title</T><T>quotation.colon</T></strong></label>
+                <input v-model="form.title" class="form-control" required maxlength="256">
+            </div>
+
+            <div class="form-group">
+                <label><strong><T>mutualAid.submit.content</T><T>quotation.colon</T></strong></label>
+                <textarea v-model="form.content" class="form-control" rows="5" required maxlength="4096" />
+            </div>
+
+            <div class="form-group">
+                <label><strong><T>mutualAid.submit.link</T><T>quotation.colon</T></strong></label>
+                <input v-model="form.link" type="url" class="form-control" required maxlength="512">
+            </div>
+
+            <div class="form-group">
+                <label><strong><T>mutualAid.submit.expiresAt</T><T>quotation.colon</T></strong></label>
+                <input v-model="form.expiresAt" type="date" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2" :disabled="submitting">
+                <Icon v="circle-notch fa-spin" v-if="submitting" />
+                <template v-else>
+                    <Icon v="plus-circle" />
+                    <T>mutualAid.submit.action</T>
+                </template>
+            </button>
+
+            <p class="small text-muted mt-1">
+                <T>mutualAid.submit.moderation</T>
+                <!-- TODO translation -->
+            </p>
+        </form>
+    </Page>
+</template>

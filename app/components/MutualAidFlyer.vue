@@ -1,22 +1,24 @@
 <script setup lang="ts">
-import { clearUrl } from '#shared/helpers';
-import type { MutualAidFlyer, MutualAidReactionCategory } from '#shared/mutualAid';
+import { clearUrl } from '#shared/helpers.ts';
+import type { MutualAidFlyer } from '#shared/mutualAid.ts';
 
-const REACTION_ICONS: Record<MutualAidReactionCategory, string> = {
-    known: 'user-friends',
-    gave: 'gift',
-    filled: 'pencil',
-    like: 'thumbs-up',
-    suspicious: 'flag',
-};
+import { MUTUAL_AID_CATEGORIES, MUTUAL_AID_REACTIONS } from '#shared/mutualAid.ts';
 
-defineProps<{
+const props = defineProps<{
     flyer: MutualAidFlyer;
 }>();
+
+const reactions = computed(() => {
+    return Object.fromEntries(
+        MUTUAL_AID_CATEGORIES[props.flyer.category].reactions
+            .map(r => [r, props.flyer.reactions[r] || 0])
+    )
+});
 </script>
 
 <template>
-    <div class="card mb-3">
+    <!-- TODO approval buttons and messages -->
+    <div :class="['card', 'mb-3', flyer.approved ? '' : 'border-danger']">
         <div class="card-body">
             <h4 class="h6">
                 <strong>{{ flyer.title }}</strong>
@@ -37,21 +39,22 @@ defineProps<{
                     <Icon v="info-circle" />
                     Wrzucone {{ $date($ulidTime(flyer.id)) }}
                     przez
-                    <Avatar :user="flyer.user" dsize="2rem" />
-                    <NuxtLink :to="`/@${flyer.user.username}`">@{{ flyer.user.username }}</NuxtLink>
+                    <NuxtLink :to="`/@${flyer.user.username}`"><Avatar :user="flyer.user" dsize="2rem" /> @{{ flyer.user.username }}</NuxtLink>
                     <!-- TODO translation -->
                 </li>
-                <li v-for="(count, category) in flyer.reactions" :key="category" class="mb-2">
+                <li v-for="(count, reaction) in reactions" :key="reaction" class="mb-2">
                     <span class="d-flex justify-content-between">
                         <!-- TODO show comments -->
-                        <span :class="['pt-2', category === 'suspicious' && count! > 0 ? 'text-danger' : '']">
-                            <Icon :v="REACTION_ICONS[category]" />
-                            <T :params="{ count: `${count}` }">mutualAid.reactions.{{ category }}.display</T>
+                        <span :class="['pt-2', MUTUAL_AID_REACTIONS[reaction].isNegative && count! > 0 ? 'text-danger' : '']">
+                            <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
+                            <T :params="{ count: `${count}` }">mutualAid.reactions.{{ reaction }}.display</T>
                             <!-- TODO allow numbers as params -->
                         </span>
-                        <button type="button" :class="['btn', 'btn-sm', category === 'suspicious' ? 'btn-outline-danger' : 'btn-outline-primary']">
-                            <Icon :v="REACTION_ICONS[category]" />
-                            <T>mutualAid.reactions.{{ category }}.action</T>
+                        <button type="button"
+                                :class="['btn', 'btn-sm', MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary']"
+                        >
+                            <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
+                            <T>mutualAid.reactions.{{ reaction }}.action</T>
                         </button>
                     </span>
                 </li>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
+import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
 import type { MutualAidFlyer, MutualAidCategory } from '#shared/mutualAid.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -16,12 +17,6 @@ useSimpleHead({
 }, translator);
 
 const config = useConfig();
-
-const SECTION_ICONS = {
-    crowdfunding: 'piggy-bank',
-    research: 'poll-people',
-    bulletin: 'thumbtack',
-};
 
 const { data: flyers } = await useFetch('/api/mutual-aid/current', {
     lazy: true,
@@ -57,20 +52,20 @@ const flyersByCategory = computed(() => {
         </section>
 
         <section class="row">
-            <div v-for="(sectionIcon, section) in SECTION_ICONS" :key="section" class="col-12 col-lg-4">
+            <div v-for="({ icon }, category) in MUTUAL_AID_CATEGORIES" :key="category" class="col-12 col-lg-4">
                 <h3>
-                    <Icon :v="sectionIcon" />
-                    <T>mutualAid.{{ section }}.header</T>
+                    <Icon :v="icon" />
+                    <T>mutualAid.{{ category }}.header</T>
                 </h3>
                 <p>
-                    <T>mutualAid.{{ section }}.description</T>
+                    <T>mutualAid.{{ category }}.description</T>
                 </p>
-                <MutualAidFlyer v-for="flyer in flyersByCategory[section]" :key="flyer.id" :flyer="flyer" />
+                <MutualAidFlyer v-for="flyer in flyersByCategory[category]" :key="flyer.id" :flyer="flyer" />
                 <p class="text-center">
-                    <button type="button" class="btn btn-primary">
+                    <NuxtLink :to="`/${encodeURIComponent(config.mutualAid!.route)}/submit-${category}`" class="btn btn-primary">
                         <Icon v="plus-circle" />
-                        <T>mutualAid.add.action</T>
-                    </button>
+                        <T>mutualAid.submit.action</T>
+                    </NuxtLink>
                 </p>
             </div>
         </section>

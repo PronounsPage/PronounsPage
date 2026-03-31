@@ -116,7 +116,7 @@ export interface IndividualLanguageConfig {
 
 export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'
     | 'people' | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
-    | 'census' | 'ads';
+    | 'census' | 'ads' | 'mutualAid';
 
 export type ConfigWithEnabled<M extends ConfigModule> = Config & {
     [K in M]: { enabled: true };

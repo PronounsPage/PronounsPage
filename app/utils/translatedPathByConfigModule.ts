@@ -1,8 +1,15 @@
 import type { Toggable } from '~~/locale/config.ts';
 
-export default (configModule: Toggable<{ route: string }> | undefined): string[] => {
+export default (
+    configModule: Toggable<{ route: string }> | undefined,
+    subpage: string | null = null
+): string[] => {
     if (!configModule?.enabled) {
         return [];
     }
-    return [`/${encodeURIComponent(configModule.route)}`];
+    let path = `/${encodeURIComponent(configModule.route)}`;
+    if (subpage) {
+        path += `/${subpage}`;
+    }
+    return [path];
 };

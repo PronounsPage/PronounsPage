@@ -2550,7 +2550,8 @@ mutualAid:
         description: >
             Proces {#link to=|https://tranzycja.pl|}tranzycji{/link} – choć jest naszym najlepszym narzędziem
             w walce z dysforią płciową, a nierzadko ratuje życie – niestety nie jest tani.
-            Praca aktywistyczna, choć niezmiernie ważna dla całej społeczności, nie jest sposobem na zarabianie kokosów.
+            Praca aktywistyczna, choć niezmiernie ważna dla całej społeczności,
+            nie jest stabilnym sposobem na zarabianie na życie.
             Dlatego wiele osób potrzebuje wsparcia finansowego, by móc zrealizować swoje cele.
             (Zrzutki na inne cele powiązane z queerowością również mogą być tu zgłaszane.)
     research:
@@ -2609,5 +2610,11 @@ mutualAid:
                 few  {{{#bold}{$count} osoby{/bold} są podejrzliwe}}
                 many {{{#bold}{$count} osób{/bold} jest podejrzliwych}}
                 *    {{{#bold}{$count} osób{/bold} jest podejrzliwych}}
-    add:
+    submit:
         action: 'Dodaj swoje ogłoszenie'
+        title: 'Tytuł'
+        content: 'Opis'
+        link: 'Link'
+        expiresAt: 'Data wygaśnięcia'
+        submitted: 'Ogłoszenie zostało wysłane do moderacji. Dziękujemy!'
+        moderation: 'Ogłoszenie zostanie opublikowane po zatwierdzeniu przez moderatorkę.'

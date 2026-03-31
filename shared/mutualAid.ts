@@ -1,23 +1,68 @@
 import type { LocaleCode } from '~~/locale/locales.ts';
+import type { User } from "#shared/user.ts";
 
-export type MutualAidCategory = 'crowdfunding' | 'research' | 'bulletin';
-export type MutualAidReactionCategory = 'known' | 'gave' | 'filled' | 'like' | 'suspicious';
-
-export interface MutualAidFlyerUser {
-    id: string;
-    username: string;
-    avatar: string;
+type MutualAidReactionDefinition = {
+    icon: string;
+    isNegative: boolean;
 }
+
+export const MUTUAL_AID_REACTIONS: Record<string, MutualAidReactionDefinition> = {
+    known: {
+        icon: 'user-friends',
+        isNegative: false,
+    },
+    gave: {
+        icon: 'gift',
+        isNegative: false,
+    },
+    filled: {
+        icon: 'pencil',
+        isNegative: false,
+    },
+    like: {
+        icon: 'thumbs-up',
+        isNegative: false,
+    },
+    suspicious: {
+        icon: 'flag',
+        isNegative: true,
+    },
+}
+
+export type MutualAidReactionCategory = keyof typeof MUTUAL_AID_REACTIONS;
+
+type MutualAidCategoryDefinition = {
+    icon: string;
+    reactions: MutualAidReactionCategory[];
+}
+
+export const MUTUAL_AID_CATEGORIES: Record<string, MutualAidCategoryDefinition> = {
+    crowdfunding: {
+        icon: 'piggy-bank',
+        reactions: ['known', 'gave', 'suspicious'],
+    },
+    research: {
+        icon: 'poll-people',
+        reactions: ['filled', 'suspicious'],
+    },
+    bulletin: {
+        icon: 'thumbtack',
+        reactions: ['like', 'suspicious'],
+    },
+}
+
+export type MutualAidCategory = keyof typeof MUTUAL_AID_CATEGORIES;
 
 export interface MutualAidFlyer {
     id: string;
     locale: LocaleCode;
-    user: MutualAidFlyerUser,
+    user: Pick<User, 'id' | 'username'> & { avatar: string },
     category: MutualAidCategory;
     title: string;
     content: string;
     link: URL;
     expiresAt: Date;
+    approved: boolean;
     reactions: Partial<Record<MutualAidReactionCategory, number>>;
 }
 

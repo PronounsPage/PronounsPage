@@ -11,15 +11,21 @@ export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const db = useDatabase(event);
 
+    const { isGranted, user: authenticatedUser } = await useAuthentication(event);
+
+    const isAdmin =
+        isGranted(PermissionAreas.Users) ||
+        isGranted(PermissionAreas.Community);
+
     // TODO single query?
 
     const rows = await db.all<AidFlyerRow>(SQL`
-        SELECT f.id, f.locale, f.category, f.title, f.content, f.link, f.expiresAt,
+        SELECT f.id, f.locale, f.category, f.title, f.content, f.link, f.expiresAt, f.approved,
                u.id AS userId, u.username, u.email, u.avatarSource
         FROM aid_flyer f
         LEFT JOIN users u ON f.userId = u.id
         WHERE f.locale = ${locale}
-          AND f.approved = 1
+          AND (f.approved >= ${isAdmin ? 0 : 1} OR u.id == ${authenticatedUser?.id})
           AND f.expiresAt > ${now()}
         ORDER BY f.id DESC
     `);
@@ -53,6 +59,7 @@ export default defineEventHandler(async (event) => {
         content: row.content,
         link: new URL(row.link),
         expiresAt: new Date(row.expiresAt * 1000),
+        approved: row.approved >= 1,
         user: {
             id: row.userId,
             username: row.username,
