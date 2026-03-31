@@ -2541,7 +2541,7 @@ mutualAid:
             w bardziej zorganizowany sposób.
         - >
             Choć nie jest to łatwe do zweryfikowania, chcemy dbać o wiarygodność ogłoszeń, dlatego:
-            1) aby dodać ogłoszenie, musisz się zalogować,
+            1) aby dodać ogłoszenie, musisz się zalogować i wypełnić wizytówkę,
             2) przed publikacją, ogłoszenia są moderowane przez {#link to=|/kolektyw-rjn|}kolektyw{/link},
             3) zalogowane osoby użytkownicze mogą zostawiać publiczne reakcje,
             4) ogłoszenia są archiwizowane po trzech miesiącach od dodania, z możliwością odnowienia.
@@ -2583,7 +2583,7 @@ mutualAid:
                 many {{{#bold}{$count} osób{/bold} wsparło tę zbiórkę}}
                 *    {{{#bold}{$count} osób{/bold} wsparło tę zbiórkę}}
         filled:
-            action: 'Wypełniłx ankietę'
+            action: 'Wypełniłxm ankietę'
             display: |
                 .input {$count :number}
                 .match $count
