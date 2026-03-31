@@ -3,7 +3,7 @@ import { MessageFormat } from 'messageformat';
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
-import type { NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
+import type { NounStemKey, NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
@@ -35,6 +35,16 @@ export type ExampleSource = string | {
     text: string;
     categories?: string[];
     isHonorific?: boolean;
+};
+
+export const parseStems = (stems: string): Record<NounStemKey, string> => {
+    return Object.fromEntries((stems).split(',')
+        .map((chunk) => {
+            if (chunk.includes(':')) {
+                return chunk.split(':', 2);
+            }
+            return ['default', chunk];
+        }));
 };
 
 export class Example {
@@ -77,7 +87,7 @@ export class Example {
                 } else if (part.name === 'noun') {
                     return {
                         type: 'noun',
-                        stems: part.options!.stems as Record<string, string>,
+                        stems: parseStems(part.options!.stems as string),
                         nounClass: part.options!.class as NounClassKey,
                         caseAbbreviation: part.options!.case as NounCaseKey,
                         numerus: part.options!.numerus as Numerus | undefined,

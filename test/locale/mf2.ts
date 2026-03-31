@@ -4,6 +4,9 @@ import { createMemoryHistory, createRouter } from 'vue-router';
 
 import { loadSuml, loadTsv } from '#server/loader.ts';
 import { parsePronouns } from '#shared/buildPronoun.ts';
+import { parseStems } from '#shared/language/examples.ts';
+import { availableNumeri } from '#shared/nouns';
+import type { NounsData } from '#shared/nouns';
 import { Translator } from '#shared/translations/translator.ts';
 import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
@@ -11,7 +14,6 @@ import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import type { NounsData } from '~~/shared/nouns';
 
 interface MarkupOptions {
     required?: string[];
@@ -71,6 +73,7 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
             break: {},
             icon: { required: ['name'] },
             morpheme: { required: ['name'], optional: ['capitalise'] },
+            noun: { required: ['stems', 'class', 'case', 'numerus'] },
         };
 
         const nestingMarkups: Record<string, MarkupOptions> = {
@@ -128,6 +131,41 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
                             return;
                         }
                         expect(morphemes, `unknown morpheme in ${key}`).toContain(markup.options.name.value);
+                    }
+                },
+            });
+        }
+    });
+
+    test('contain valid nouns', async () => {
+        for (const { key, value } of iterate()) {
+            const message = parseMessage(value);
+            visit(message, {
+                markup(markup) {
+                    if (markup.kind === 'standalone' && markup.name === 'noun') {
+                        if (markup.options?.stems?.type !== 'literal') {
+                            throw new Error(`${key}: stems option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(Object.keys(nounsData?.stems ?? {}), `unknown stems in ${key}`)
+                            .toEqual(expect.arrayContaining(Object.keys(parseStems(markup.options.stems.value))));
+
+                        if (markup.options?.class?.type !== 'literal') {
+                            throw new Error(`${key}: class option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(Object.keys(nounsData?.classes ?? {}), `unknown class in ${key}`)
+                            .toContain(markup.options.class.value);
+
+                        if (markup.options?.case?.type !== 'literal') {
+                            throw new Error(`${key}: case option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(Object.keys(nounsData?.cases ?? {}), `unknown case in ${key}`)
+                            .toContain(markup.options.case.value);
+
+                        if (markup.options?.numerus?.type !== 'literal') {
+                            throw new Error(`${key}: numerus option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(availableNumeri(config), `unknown numerus in ${key}`)
+                            .toContain(markup.options.numerus.value);
                     }
                 },
             });
