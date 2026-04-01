@@ -3,14 +3,12 @@ import datepicker from '@vuepic/vue-datepicker';
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
-import { buildPronounUsage } from '#shared/buildPronoun.ts';
-import { buildList, isValidLink, PermissionAreas } from '#shared/helpers.ts';
+import { buildPronounUsage, normalisePronounPath } from '#shared/buildPronoun.ts';
+import { isValidLink, PermissionAreas } from '#shared/helpers.ts';
 import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
-import opinions from '#shared/opinions.ts';
-import type { Opinion } from '#shared/opinions.ts';
+import opinions, { addDescriptionToDefaultOpinion } from '#shared/opinions.ts';
 import { ProfileVisibility } from '#shared/profile.ts';
-import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '#shared/profile.ts';
-import type { Translator } from '#shared/translations/translator.ts';
+import type { Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
@@ -22,10 +20,9 @@ import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
 
-interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions'
+interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks'
     | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
     birthday: Date | null;
-    opinions: OpinionFormValue[];
 }
 
 const defaultWords = (config: Config): WordCategory[] => {
@@ -56,26 +53,7 @@ function fixArrayObject<T>(arrayObject: Record<string, T> | T[]): T[] {
     return Array.isArray(arrayObject) ? arrayObject : Object.values(arrayObject);
 }
 
-const opinionsToForm = (
-    opinions: Record<string, Opinion>,
-    translator: Translator,
-): OpinionFormValue[] => buildList(function* () {
-    for (const [key, options] of Object.entries(opinions)) {
-        yield {
-            key,
-            icon: options.icon,
-            description: options.description || translator.get(`profile.opinion.${key}`),
-            colour: options.colour || '',
-            style: options.style || '',
-        };
-    }
-});
-
-const buildProfile = (
-    profiles: Record<string, Profile>,
-    config: Config,
-    translator: Translator,
-): ProfileFormData => {
+const buildProfile = (profiles: Record<string, Profile>, config: Config): ProfileFormData => {
     // card in this locale exists
     for (const locale in profiles) {
         if (!Object.hasOwn(profiles, locale)) {
@@ -99,7 +77,7 @@ const buildProfile = (
                 credentials: profile.credentials,
                 credentialsLevel: profile.credentialsLevel,
                 credentialsName: profile.credentialsName,
-                opinions: opinionsToForm(profile.opinions || {}, translator),
+                opinions: profile.opinions,
                 circle: profile.circle,
                 sensitive: profile.sensitive,
                 markdown: profile.markdown,
@@ -132,7 +110,7 @@ const buildProfile = (
             credentials: [],
             credentialsLevel: null,
             credentialsName: null,
-            opinions: opinionsToForm(profile.opinions || {}, translator),
+            opinions: profile.opinions,
             circle: profile.circle,
             sensitive: [],
             markdown: profile.markdown,
@@ -159,7 +137,7 @@ const buildProfile = (
         credentials: [],
         credentialsLevel: null,
         credentialsName: null,
-        opinions: [],
+        opinions: {},
         circle: [],
         sensitive: [],
         markdown: false,
@@ -211,7 +189,7 @@ if (user.value) {
 } else {
     profilesData = ref({ profiles: {} });
 }
-const formData = ref(buildProfile(profilesData.value!.profiles, config, translator));
+const formData = ref(buildProfile(profilesData.value!.profiles, config));
 const otherProfiles = Object.keys(profilesData.value!.profiles)
     .filter((locale) => locale !== config.locale).length;
 
@@ -229,7 +207,16 @@ const { mainPronoun } = useMainPronoun(pronounLibrary, formData, translator);
 
 const saving = ref(false);
 const propagate = ref([] as string[]);
-const defaultOpinions = ref(opinionsToForm(opinions, translator));
+const defaultOpinions = Object.keys(opinions).map((opinionKey) => addDescriptionToDefaultOpinion(opinionKey, translator)!);
+
+const customOpinions = computed({
+    get() {
+        return Object.values(formData.value.opinions);
+    },
+    set(customOpinions) {
+        formData.value.opinions = Object.fromEntries(customOpinions.map((opinion) => [opinion.icon, opinion]));
+    },
+});
 
 const router = useRouter();
 onMounted(() => {
@@ -281,26 +268,12 @@ const save = async (): Promise<void> => {
     }
 };
 
-const normalisePronoun = (pronoun: string): string | null => {
-    const baseUrl = getUrlForLocale(config.locale);
-    try {
-        return decodeURIComponent(pronoun
-            .toLowerCase()
-            .trim()
-            .replace(new RegExp(`^${baseUrl}`), '')
-            .replace(new RegExp(`^${baseUrl.replace(/^https?:\/\//, '')}`), '')
-            .replace(new RegExp('^/'), ''));
-    } catch {
-        return null;
-    }
-};
-
-const validatePronoun = (pronoun: string): string | null => {
-    const normalisedPronoun = normalisePronoun(pronoun);
-    if (!normalisedPronoun) {
+const validatePronoun = (path: string): string | null => {
+    const normalisedPath = normalisePronounPath(path, getUrlForLocale(config.locale));
+    if (!normalisedPath) {
         return 'profile.pronounsNotFound';
     }
-    return buildPronounUsage(pronounLibrary, normalisedPronoun, config, translator) !== null
+    return buildPronounUsage(pronounLibrary, normalisedPath, config, translator) !== null
         ? null
         : 'profile.pronounsNotFound';
 };
@@ -451,8 +424,31 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.opinions.header</T>
                     </template>
                     <template #opinions>
+                        <div class="alert alert-info">
+                            <p class="small mb-0">
+                                <Icon v="info-circle" />
+                                <T>profile.opinions.info</T>
+                            </p>
+                        </div>
+                        <div class="d-grid grid-opinion-list-input input-group input-group-sm sticky-top bg-white mb-1">
+                            <label id="label-opinion-icon" class="form-control text-end col-span-2">
+                                <T>profile.opinions.icon</T>
+                            </label>
+                            <label id="label-opinion-description" class="form-control">
+                                <T>profile.opinions.description</T>
+                            </label>
+                            <label id="label-opinion-colour" class="form-control">
+                                <T>profile.opinions.colour</T>
+                            </label>
+                            <label id="label-opinion-style" class="form-control col-start-3 col-start-md-auto">
+                                <T>profile.opinions.style</T>
+                            </label>
+                            <label id="label-opinion-sentiment" class="form-control">
+                                <T>profile.opinions.sentiment</T>
+                            </label>
+                        </div>
                         <LegendOpinionListInput v-model="defaultOpinions" readonly class="mb-0" />
-                        <LegendOpinionListInput v-model="formData.opinions" :maxitems="10" />
+                        <LegendOpinionListInput v-model="customOpinions" :maxitems="10" />
                     </template>
 
                     <template #names-header>
@@ -495,7 +491,14 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 <T>profile.pronounsInfo</T>
                             </p>
                         </div>
-                        <OpinionListInput v-model="formData.pronouns" :validation="validatePronoun" :custom-opinions="formData.opinions" :maxitems="128" :maxlength="192" />
+                        <OpinionListInput
+                            v-model="formData.pronouns"
+                            :prototype="{ value: '', opinion: 'meh' }"
+                            :validation="validatePronoun"
+                            :custom-opinions="formData.opinions"
+                            :maxitems="128"
+                            :maxlength="192"
+                        />
                         <PronounsIndex />
                     </template>
 
@@ -583,9 +586,12 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.birthday</T>
                     </template>
                     <template #birthday>
-                        <p class="small text-muted">
-                            <T>profile.birthdayInfo</T>
-                        </p>
+                        <div class="alert alert-info">
+                            <p class="small mb-0">
+                                <Icon v="info-circle" />
+                                <T>profile.birthdayInfo</T>
+                            </p>
+                        </div>
                         <div class="input-group mb-3">
                             <datepicker
                                 v-model="formData.birthday"
@@ -615,9 +621,12 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.timezone.header</T>
                     </template>
                     <template #timezone>
-                        <p class="small text-muted">
-                            <T>profile.timezone.info</T>
-                        </p>
+                        <div class="alert alert-info">
+                            <p class="small mb-0">
+                                <Icon v="info-circle" />
+                                <T>profile.timezone.info</T>
+                            </p>
+                        </div>
                         <TimezoneSelect v-model="formData.timezone" />
                         <PropagateCheckbox v-if="otherProfiles > 0" field="timezone" :before="beforeChanges.timezone" :after="formData.timezone" @change="propagateChanged" />
                     </template>
@@ -632,7 +641,13 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 <T>profile.column</T> {{ i + 1 }}
                             </h4>
                             <input v-model="formData.words[i].header" class="form-control form-control-sm mb-2" :placeholder="$t('profile.wordsColumnHeader')" maxlength="36">
-                            <OpinionListInput v-model="formData.words[i].values" group="words" :custom-opinions="formData.opinions" :maxitems="128" />
+                            <OpinionListInput
+                                v-model="formData.words[i].values"
+                                :prototype="{ value: '', opinion: 'meh' }"
+                                group="words"
+                                :custom-opinions="formData.opinions"
+                                :maxitems="128"
+                            />
                         </template>
                         <button type="button" class="btn btn-outline-warning btn-sm" @click.prevent="resetWords">
                             <T>profile.editor.defaults</T>

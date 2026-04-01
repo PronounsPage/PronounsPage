@@ -179,9 +179,6 @@ nouns:
     templates:
         enabled: true
 
-community:
-    route: 'terminology'
-
 inclusive:
     enabled: true
     categories:
@@ -588,6 +585,7 @@ blog:
         new-version: 'creating-new-language-version'
         polish-revolution: 'polish-revolution'
         forms: 'forms-recommendation'
+        ai-policy: 'ai-policy'
 
 ads:
     enabled: true

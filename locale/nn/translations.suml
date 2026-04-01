@@ -974,9 +974,9 @@ profile:
     column: 'Kolonne'
     opinions:
         header: 'Meiningar'
-        description: 'Skildring…'
+        description: 'Skildring'
+        colour: 'Farge til skrifttype'
         colours:
-            _: '(Farge til skrifttype…)'
             pink: 'Rosa'
             red: 'Raud'
             orange: 'Oransje'
@@ -987,8 +987,8 @@ profile:
             purple: 'Lilla'
             brown: 'Brun'
             grey: 'Grå'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
             bold-italics: 'Feit kursiv'
             bold: 'Feit'
             italics: 'Kursiv'

@@ -562,17 +562,17 @@ profile:
 
     wordsColumnHeader: 'kolomkop'
     opinions:
-        description: 'beschrijving…'
+        description: 'beschrijving'
+        colour: 'tekstkleur'
         colours:
-            _: '(tekstkleur…)'
             pink: 'roze'
             red: 'rood'
             orange: 'oranje'
             green: 'groen'
             blue: 'blauw'
             grey: 'grijs'
+        style: 'stijl'
         styles:
-            _: '(stijl…)'
             bold: 'vet'
             italics: 'cursief'
             small: 'klein'

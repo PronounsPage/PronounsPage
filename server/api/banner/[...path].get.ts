@@ -5,16 +5,15 @@ import type { CanvasRenderingContext2D, Image } from 'canvas';
 import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 
-import avatar from '../../avatar.ts';
-import { registerLocaleFont } from '../../localeFont.ts';
-
+import avatar from '#server/avatar.ts';
+import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '#server/data.ts';
+import type { Database } from '#server/db.ts';
+import { registerLocaleFont } from '#server/localeFont.ts';
 import { buildPronounUsage } from '#shared/buildPronoun.ts';
 import type { PronounLibrary, PronounUsage } from '#shared/classes.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
-import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~~/server/data.ts';
-import type { Database } from '~~/server/db.ts';
 
 const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, y: number, size: number): void => {
     context.save();

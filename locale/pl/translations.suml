@@ -1652,9 +1652,9 @@ profile:
     column: 'Kolumna'
     opinions:
         header: 'Legenda/opinie'
-        description: 'Opis…'
+        description: 'Opis'
+        colour: 'Kolor fontu'
         colours:
-            _: '(Kolor fontu…)'
             pink: 'Różowy'
             red: 'Czerwony'
             orange: 'Pomarańczowy'
@@ -1665,8 +1665,8 @@ profile:
             purple: 'Fioletowy'
             brown: 'Brązowy'
             grey: 'Szary'
+        style: 'Styl tekstu'
         styles:
-            _: '(Styl tekstu…)'
             bold-italics: 'Pogrubiony & kursywa'
             bold: 'Pogrubiony'
             italics: 'Kursywa'
@@ -2128,6 +2128,11 @@ privacy:
         gdpr: >
             Twoje dane osobowe są chronione przez RODO, co oznacza, że masz prawo
             do wglądu, poprawy, aktualizacji i usunięcia Twoich danych, które przechowujemy.
+
+
+ai-policy:
+    header: 'Polityka dotycząca AI'
+
 admin:
     header: 'Panel kolektywu'
     user:

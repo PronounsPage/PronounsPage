@@ -1,5 +1,3 @@
-import { PermissionAreas } from '#shared/helpers.ts';
-
 const byteLength = async (key: string): Promise<number> => {
     const value = await useStorage().getItemRaw(key);
     try {

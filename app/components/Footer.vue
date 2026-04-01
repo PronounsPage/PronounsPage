@@ -166,6 +166,12 @@ const translationMode = async () => {
                             </nuxt-link>
                         </li>
                         <li class="mb-2">
+                            <nuxt-link to="https://en.pronouns.page/ai-policy">
+                                <Icon v="robot" />
+                                <T>ai-policy.header</T>
+                            </nuxt-link>
+                        </li>
+                        <li class="mb-2">
                             <Icon v="gavel" />
                             <T>footer.license</T>
                         </li>

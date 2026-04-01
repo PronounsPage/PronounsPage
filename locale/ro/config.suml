@@ -126,9 +126,6 @@ nouns:
     templates:
         enabled: true
 
-community:
-    route: 'terminologie'
-
 inclusive:
     enabled: false
 

@@ -1,111 +1,18 @@
-import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 import { parseMessage, visit } from 'messageformat';
-import { beforeAll, describe, expect, test, vi } from 'vitest';
-import { createMemoryHistory, createRouter } from 'vue-router';
-import type { Router } from 'vue-router';
+import { describe, expect, test, vi } from 'vitest';
 
-import { buildPronoun, parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
-import type { Pronoun } from '#shared/classes.ts';
+import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
-import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
+import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
-const typeFlexibleKeys = new Set(['home.generator.alt']);
-
-interface CustomMatchers<R> {
-    toMatchBaseTranslationSchema(): R;
-    toBeValidPath(
-        router: Router,
-        config: Config,
-        translator: Translator,
-        pronouns: Record<string, Pronoun>,
-        key: string
-    ): R;
-}
-
-declare module 'vitest' {
-    interface Assertion<T> extends CustomMatchers<T> {}
-}
-
-function specificTypeOf(value: unknown): string | null {
-    if (typeof value === 'object') {
-        if (value === null) {
-            return null;
-        } else if (Array.isArray(value)) {
-            return 'array';
-        } else {
-            return 'object';
-        }
-    } else {
-        return typeof value;
-    }
-}
-
-function toMatchBaseTranslationSchema(actual: Translations): SyncExpectationResult {
-    const messages = recursivelyValidateSchema(actual, baseTranslations);
-    if (messages.length > 0) {
-        return {
-            message: () => `expected translations to match schema of base translations\n\n${messages.join('\n')}`,
-            pass: false,
-        };
-    } else {
-        return {
-            message: () => 'expected translations to mismatch schema of base translations',
-            pass: true,
-        };
-    }
-}
-
-function recursivelyValidateSchema(actual: Translations, base: Translations, parentKey: string = ''): string[] {
-    const messages = [];
-    for (const [property, value] of Object.entries(actual)) {
-        const key = parentKey ? `${parentKey}.${property}` : property;
-        const baseValue = base[property];
-        if (baseValue === undefined || baseValue === null || value === null) {
-            continue;
-        }
-        if (!typeFlexibleKeys.has(key) && specificTypeOf(value) !== specificTypeOf(baseValue)) {
-            messages.push(`${key} has type ${specificTypeOf(value)}, expected ${specificTypeOf(baseValue)}`);
-        }
-        if (typeof value === 'object' && !Array.isArray(value) && typeof baseValue === 'object' && !Array.isArray(baseValue)) {
-            messages.push(...recursivelyValidateSchema(value, baseValue, key));
-        }
-    }
-    return messages;
-}
-
-function toBeValidPath(
-    this: MatcherState,
-    actual: string,
-    router: Router,
-    config: Config,
-    translator: Translator,
-    pronouns: Record<string, Pronoun>,
-    key: string,
-): SyncExpectationResult {
-    const location = router.resolve(actual);
-    const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
-    if (pass) {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
-                'to not be a known internal link',
-            pass: true,
-        };
-    } else {
-        return {
-            message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
-                'to be a known internal link',
-            pass: false,
-        };
-    }
-}
 
 function listTranslations(translator: Translator): { key: string; value: string }[] {
     return deepListKeys(translator.translations)
@@ -141,45 +48,11 @@ describe.each(codes)('translations for $0', async (code) => {
     const pronouns = parsePronouns(config, await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`));
     const pronounGroups = parsePronounGroups(await loadTsv(`locale/${code}/pronouns/pronounGroups.tsv`));
 
-    beforeAll(() => {
-        // for router.options.ts
-        vi.mocked(loadConfig).mockImplementation(async () => config);
-    });
-
     test('match schema of base translations', () => {
         expect(translations).toMatchBaseTranslationSchema();
     });
 
-    test('contain valid MessageFormat 2 syntax', () => {
-        for (const { key, value } of listTranslations(translator)) {
-            expect(value).toBeValidMessageFormat2Syntax(key);
-        }
-    });
-
-    test('contain valid internal links', async () => {
-        const routes = await routerOptions.routes!(global.originalRoutes);
-        const router = createRouter({ routes, history: createMemoryHistory() });
-
-        for (const { key, value } of listTranslations(translator)) {
-            const message = parseMessage(value);
-            visit(message, {
-                markup(markup) {
-                    if (markup.kind === 'open' && markup.name === 'link') {
-                        if (markup.options?.to === undefined) {
-                            throw new Error(`${key}: to option of ${JSON.stringify(markup)} must be defined`);
-                        }
-                        if (markup.options.to.type === 'variable') {
-                            return;
-                        }
-                        const match = markup.options.to.value.match(/^(\/.+?)(?:\?.+)?(?:#.+)?$/);
-                        if (match) {
-                            expect(match[1]).toBeValidPath(router, config, translator, pronouns, key);
-                        }
-                    }
-                },
-            });
-        }
-    });
+    testValidMessageFormat2(listTranslations(translator), ['value'], config, translator, pronouns, false);
 
     test('pronouns.any.group.short contains variants for pronoun groups', () => {
         if (config.pronouns.any) {
@@ -224,5 +97,3 @@ describe.each(codes)('translations for $0', async (code) => {
         }
     });
 });
-
-expect.extend({ toMatchBaseTranslationSchema, toBeValidPath });

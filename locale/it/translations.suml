@@ -955,6 +955,7 @@ profile:
         publishLocation: 'Rendi visibile sulla tul''area sulla tua card'
         approximate: 'È solo una posizione approssimativa'
     opinions:
+        colour: 'Colore del font'
         colours:
             pink: 'Rosa'
             red: 'Rosso'
@@ -966,9 +967,8 @@ profile:
             yellow: 'Giallo'
             brown: 'Marrone'
             teal: 'Verde acqua'
-            _: '(Colore del font…)'
+        style: 'Stile'
         styles:
-            _: '(Stile…)'
             bold: 'Grassetto'
             italics: 'Corsivo'
             small: 'Piccolo'
@@ -980,7 +980,7 @@ profile:
             duplicateDescription: 'La descrizione deve essere unica'
             invalidOpinion: 'L''icona selezionata non è presente nella lista sovrastante'
         custom: 'custom, aggiunta dall''utente:'
-        description: 'Descrizione…'
+        description: 'Descrizione'
         header: 'Legenda/opinioni'
     circles:
         header: 'La mia cerchia'

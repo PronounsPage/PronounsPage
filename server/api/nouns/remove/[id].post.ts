@@ -1,14 +1,12 @@
 import SQL from 'sql-template-strings';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
-    const { user, isGranted } = await useAuthentication(event);
+    const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, PermissionAreas.Nouns);
 
     const id = getRouterParam(event, 'id');
@@ -21,5 +19,5 @@ export default defineEventHandler(async (event) => {
 
     await invalidateCacheKind('nouns', locale);
 
-    await auditLog(event.context.auditDb, { user }, 'nouns/removed', { id });
+    await auditLog(event, 'nouns/removed', { id });
 });

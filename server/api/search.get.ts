@@ -3,6 +3,21 @@ import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
+import { renderPost, getPosts } from '#server/blog.ts';
+import {
+    getLocale,
+    loadCalendar,
+    loadConfig,
+    loadNounsData,
+    loadPronounLibrary,
+    loadTranslator,
+} from '#server/data.ts';
+import type { Database } from '#server/db.ts';
+import { getInclusiveEntries } from '#server/inclusive.ts';
+import { buildNoun, getNounEntries } from '#server/nouns.ts';
+import { getSourcesEntries } from '#server/sources.ts';
+import { getUrlForLocale } from '#server/src/domain.ts';
+import { getTermsEntries } from '#server/terms.ts';
 import { Day } from '#shared/calendar/helpers.ts';
 import forbidden from '#shared/forbidden.ts';
 import { clearMF2, clearMD, buildImageUrl } from '#shared/helpers.ts';
@@ -12,21 +27,6 @@ import { normaliseQuery, validateQuery } from '#shared/search.ts';
 import type { SearchDocument } from '#shared/search.ts';
 import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
-import { renderPost, getPosts } from '~~/server/blog.ts';
-import {
-    getLocale,
-    loadCalendar,
-    loadConfig,
-    loadNounsData,
-    loadPronounLibrary,
-    loadTranslator,
-} from '~~/server/data.ts';
-import type { Database } from '~~/server/db.ts';
-import { getInclusiveEntries } from '~~/server/inclusive.ts';
-import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
-import { getSourcesEntries } from '~~/server/sources.ts';
-import { getUrlForLocale } from '~~/server/src/domain.ts';
-import { getTermsEntries } from '~~/server/terms.ts';
 
 interface SearchKind {
     kind: SearchDocument['kind'];
@@ -903,7 +903,7 @@ export default defineEventHandler(async (event) => {
     if (queryValidation !== undefined) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
+            statusText: 'Bad Request',
         });
     }
 

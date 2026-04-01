@@ -8,16 +8,7 @@ import { defineExpressHandler, getH3Event } from 'h3-express';
 import './dotenv.ts';
 
 import { MainDatabase, AuditDatabase } from './db.ts';
-import adminRoute from './express/admin.ts';
-import calendarRoute from './express/calendar.ts';
-import censusRoute from './express/census.ts';
-import discord from './express/discord.ts';
 import grantOverridesRoute from './express/grantOverrides.ts';
-import imagesRoute from './express/images.ts';
-import mfaRoute from './express/mfa.ts';
-import profileRoute from './express/profile.ts';
-import subscriptionRoute from './express/subscription.ts';
-import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
@@ -46,55 +37,42 @@ class StorageStore extends session.Store {
 
 const router = express.Router();
 
-router.use(session({
-    secret: process.env.SECRET!,
-    cookie: { ...longtimeCookieSetting, sameSite: undefined }, // somehow, sameSite=lax breaks sign-in with apple 🙄
-    resave: false,
-    saveUninitialized: false,
-    store: new StorageStore(),
-}));
-
-router.use(async function (req, res, next) {
-    try {
-        const authentication = await useAuthentication(getH3Event(req));
-        req.rawUser = authentication.rawUser;
-        req.user = authentication.user;
-        req.isGranted = authentication.isGranted;
-        req.db = new MainDatabase(true);
-        req.auditDb = new AuditDatabase(true);
-        res.on('finish', async () => {
-            await req.db.close();
-            await req.auditDb.close();
-        });
-        res.set('Access-Control-Allow-Headers', 'authorization,content-type');
-        // necessary for grant and not added by h3-express
-        res.locals ??= {};
-        next();
-    } catch (err) {
-        next(err);
-    }
-});
-
-router.use(grantOverridesRoute);
-router.use(grant.express()(config));
-
-router.use(userRoute);
-router.use(profileRoute);
-router.use(adminRoute);
-router.use(mfaRoute);
-router.use(censusRoute);
-router.use(imagesRoute);
-router.use(calendarRoute);
-router.use(subscriptionRoute);
-router.use(discord);
-
-router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
-    console.error(formatError(err, req));
-    req.db.close();
-    req.auditDb.close();
-    res.status(500).send('Unexpected server error');
-});
-
-router.use((_req, res) => res.status(404).send('Not found'));
+router
+    .use(session({
+        secret: process.env.SECRET!,
+        cookie: { ...longtimeCookieSetting, sameSite: undefined }, // somehow, sameSite=lax breaks sign-in with apple 🙄
+        resave: false,
+        saveUninitialized: false,
+        store: new StorageStore(),
+    }))
+    .use(async function (req, res, next) {
+        try {
+            const authentication = await useAuthentication(getH3Event(req));
+            req.rawUser = authentication.rawUser;
+            req.user = authentication.user;
+            req.isGranted = authentication.isGranted;
+            req.db = new MainDatabase(true);
+            req.auditDb = new AuditDatabase(true);
+            res.on('finish', async () => {
+                await req.db.close();
+                await req.auditDb.close();
+            });
+            res.set('Access-Control-Allow-Headers', 'authorization,content-type');
+            // necessary for grant and not added by h3-express
+            res.locals ??= {};
+            next();
+        } catch (err) {
+            next(err);
+        }
+    })
+    .use(grantOverridesRoute)
+    .use(grant.express()(config))
+    .use((err: Error, req: Request, res: Response, _next: NextFunction) => {
+        console.error(formatError(err, req));
+        req.db.close();
+        req.auditDb.close();
+        res.status(500).send('Unexpected server error');
+    })
+    .use((_req, res) => res.status(404).send('Not found'));
 
 export default useBase('/api', defineExpressHandler(router));

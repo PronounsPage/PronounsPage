@@ -1,11 +1,8 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveNameEntry } from '~~/server/names.ts';
-import { isAllowedToPost } from '~~/server/user.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveNameEntry } from '#server/names.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -17,7 +14,7 @@ export default defineEventHandler(async (event) => {
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -41,11 +38,11 @@ export default defineEventHandler(async (event) => {
             0, 0, ${body.base}, ${user.id}
         )
     `);
-    await auditLog(event.context.auditDb, { user }, 'names/submitted', body);
+    await auditLog(event, 'names/submitted', body);
 
     if (isGranted(PermissionAreas.Names)) {
         await approveNameEntry(db, id, locale);
-        await auditLog(event.context.auditDb, { user }, 'names/approved', { id });
+        await auditLog(event, 'names/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

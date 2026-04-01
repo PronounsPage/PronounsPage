@@ -70,9 +70,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'terminologi'
-
 inclusive:
     enabled: false
 

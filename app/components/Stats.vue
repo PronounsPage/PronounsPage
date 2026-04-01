@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PermissionAreas } from '#shared/helpers.ts';
 
-const { data: stats } = useFetch('/api/admin/stats-public', { lazy: true });
+const { data: stats } = useFetch('/api/admin/stats/public', { lazy: true });
 
 const runtimeConfig = useRuntimeConfig();
 const plausibleHost = runtimeConfig.public.plausible.apiHost;

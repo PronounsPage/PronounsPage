@@ -1,18 +1,16 @@
-import { PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveTermEntry } from '~~/server/terms.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveTermEntry } from '#server/terms.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'terminology');
 
-    const { user, isGranted } = await useAuthentication(event);
+    const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, PermissionAreas.Terms);
 
     const id = getRouterParam(event, 'id')!;
     const db = useDatabase(event);
     await approveTermEntry(db, id, locale);
 
-    await auditLog(event.context.auditDb, { user }, 'terms/approved', { id });
+    await auditLog(event, 'terms/approved', { id });
 });

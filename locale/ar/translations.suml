@@ -671,9 +671,9 @@ profile:
     column: 'العمود'
     opinions:
         header: 'الآراء'
-        description: 'الوصف...'
+        description: 'الوصف'
+        colour: 'لون الكتابة'
         colours:
-            _: '(لون الكتابة...)'
             pink: 'وردي'
             red: 'أحمر'
             orange: 'برتقالي'
@@ -684,8 +684,8 @@ profile:
             teal: 'أزرق مخضر'
             purple: 'أرجواني'
             brown: 'بني'
+        style: 'طريقة الكتابة'
         styles:
-            _: '(طريقة الكتابة...)'
             bold-italics: 'الكتابة الغامقة والمائلة'
             bold: 'الكتابة الغامقة'
             italics: 'الكتابة المائلة'

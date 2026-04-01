@@ -1,0 +1,35 @@
+import SQL from 'sql-template-strings';
+import { ulid } from 'ulid';
+
+import { getLocale, loadTranslator } from '#server/data.ts';
+
+export default defineEventHandler(async (event) => {
+    const { user, isGranted } = await useAuthentication(event);
+    if (!user) {
+        throw createError({
+            status: 401,
+            statusText: 'Unauthorised',
+        });
+    }
+
+    const locale = getLocale(event);
+    const body = await readBody(event);
+    const db = useDatabase(event);
+    for (const [tKey, tValue] of Object.entries(body.changes)) {
+        // TODO single insert
+        await db.get(SQL`INSERT INTO translations (id, locale, tKey, tValue, status, author_id)
+                             VALUES (${ulid()}, ${locale},
+                                     ${tKey}, ${JSON.stringify(tValue)},
+                                     ${TranslationStatus.Awaiting}, ${user.id})`);
+    }
+
+    await auditLog(event, 'translations/proposed', {
+        locale,
+        autoApproved: isGranted(PermissionAreas.Translations),
+        changes: body.changes,
+    });
+
+    for (const { email } of await findAdmins(db, locale, PermissionAreas.Translations)) {
+        await deduplicateEmailPreset(db, email, 'translationProposed', await loadTranslator(locale), { locale });
+    }
+});

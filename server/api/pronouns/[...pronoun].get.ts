@@ -1,6 +1,6 @@
+import { getLocale, loadConfig, loadPronouns, loadTranslator } from '#server/data.ts';
+import { getPronounExamples, makePublicPronoun } from '#server/pronouns.ts';
 import { buildPronoun } from '#shared/buildPronoun.ts';
-import { getLocale, loadConfig, loadPronouns, loadTranslator } from '~~/server/data.ts';
-import { getPronounExamples, makePublicPronoun } from '~~/server/pronouns.ts';
 
 export default defineEventHandler(async (event) => {
     // TODO: tag as public
@@ -14,10 +14,7 @@ export default defineEventHandler(async (event) => {
 
     const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronoun') ?? null, config, translator);
     if (!pronoun) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
     return makePublicPronoun(pronoun, await getPronounExamples(event));
 });

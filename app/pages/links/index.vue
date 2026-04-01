@@ -29,7 +29,6 @@ const { data: posts } = useAsyncData('blog-posts', async () => {
 <template>
     <Page v-if="config.links.enabled">
         <LinksNav />
-
         <Loading v-if="blogShown" :value="posts">
             <template #header>
                 <h2 class="mb-3">

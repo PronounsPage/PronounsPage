@@ -1,0 +1,18 @@
+import { SQL } from 'sql-template-strings';
+
+import type { TimesheetData } from '#shared/timesheets.ts';
+
+export default defineEventHandler(async (event) => {
+    const { isGranted, user } = await useAuthentication(event);
+    checkPermission(isGranted, [PermissionAreas.Panel, PermissionAreas.External]);
+
+    const db = useDatabase(event);
+
+    const ts = (
+        await db.get<{ timesheets: string }>(
+            SQL`SELECT timesheets FROM users WHERE id = ${user!.id}`,
+        )
+    )!.timesheets;
+
+    return ts ? JSON.parse(ts) as TimesheetData : null;
+});

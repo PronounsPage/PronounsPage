@@ -322,12 +322,12 @@ faq:
             question: 'Cén fáth gur cheart meas a léiriú ar fhorainmeacha {#italics}áisteacha{/italics}?'
             answer:
                 - >
-                    Toisc gurb ionann tagairt a dhéanamh do dhaoine sa tslí gur mhaith leo, agus bunús chaidrimh shósialta.
-                    Ní thabharfá “Grainne” ar Sinéad, agus ní dhéanfá dearúd “máistir” nó “máistreás” a thabhair ar do mhúinteoir, srl is tusa ag caint leo.
-                    Agus tá daoine ann nach bhfuil ag iarraidh go dtugtar “{#link to=|/sé|}sé{/link}” nó “{#link to=|/sí|}sí{/link}” orthu freisin.
-                    Mura nglacann tú leis sin, ní chuirtear droch-cháil ach {#italics}ortsa{/italics} amháin.
-                - >
-                    Níl i gceist le “fhorainmeacha áisteacha” ach ceist taithí.
+                    Toisc gurb ionann tagairt a dhéanamh do dhaoine sa tslí gur mhaith leo, agus bunús chaidrimh
+                    shósialta. Ní thabharfá “Grainne” ar Sinéad, agus ní dhéanfá dearúd “máistir” nó “máistreás” a
+                    thabhairt ar do mhúinteoir, srl is tusa ag caint leo. Agus tá daoine ann nach bhfuil ag iarraidh go
+                    dtugtar “{#link to=|/sé|}sé{/link}” nó “{#link to=|/sí|}sí{/link}” orthu freisin. Mura nglacann tú
+                    leis sin, ní chuirtear droch-cháil ach {#italics}ortsa{/italics} amháin.
+                - 'Níl i gceist le “fhorainmeacha áisteacha” ach ceist taithí.'
         made-up:
             question: 'Ach níl na forainmeacha sin ach ráiméis a rinneadh suas!'
             answer:
@@ -546,11 +546,21 @@ contact:
         léighfidh do theachtareacht. Más feidir, déan teagmháil linn i {#bold}mBéarla nó Polainnis{/bold}
     team:
         nameShort: 'Comhchoiste'
+        description: >
+            Is eagraíocht aiteach muid a bhfuil sé mar sprioc aige téarmaíocht neodracht agus neamhdhénártha a chur chun
+            cinn, a bhailliú, agus taighde a dhéanamh ar an téarmaíocht seo. Tacaímíd freisin le gníomhachtaí in aghaidh
+            idirdhealaithe ar bhonn inscne, agus ar son cheartas sóisialta.
+        logo: >
+            Is é lógó an chomhchoiste ná meascán idir an siombail trasinscneacha, agus bolgán cainte i gcomhair an
+            labhairt.
         name: 'Comhchoiste an "Chomhairle Teanga Neodrach"'
         members: 'Baill reatha'
         member: 'Ball den chomhchoiste'
+        upcoming: 'Teangacha atá á n-aistriú'
     contribute:
         header: 'Cuir leis'
+        translations:
+            header: 'Cuir le nó ceartaigh aistriúcháin'
         technical:
             footer: 'Tascanna Teicniúla'
         design:
@@ -561,6 +571,8 @@ support:
 user:
     header: 'Cuntas'
     headerLong: 'Do chuntas'
+    login:
+        broken: 'Briste 😢'
     account:
         changeUsername:
             header: 'Ainm úsáideora'

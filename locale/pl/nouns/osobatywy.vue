@@ -137,7 +137,7 @@ onMounted(async () => {
         </div>
 
         <section>
-            <BlogEntriesList :posts="['krótka-notka-o-osobatywach', 'osobatywy-nie-takie-straszne', 'osoby-polskie']" />
+            <BlogEntriesList :posts="['krótka-notka-o-osobatywach', 'osobatywy-nie-takie-straszne', 'osoby-polskie', 'język-neutralny-studium-przypadku']" />
         </section>
 
         <details open class="border mb-3">

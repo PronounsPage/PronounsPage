@@ -112,9 +112,6 @@ nouns:
     templates:
         enabled: true
 
-community:
-    route: 'terminology'
-
 inclusive:
     enabled: false
 

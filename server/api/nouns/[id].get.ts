@@ -1,7 +1,10 @@
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import SQL from 'sql-template-strings';
 
-import { PermissionAreas } from '#shared/helpers.ts';
+import { getLocale, loadConfig, loadNounsData, loadTranslator } from '#server/data.ts';
+import { registerLocaleFont } from '#server/localeFont.ts';
+import { buildNoun, parseNounRow } from '#server/nouns.ts';
+import type { NounRow } from '#server/nouns.ts';
 import {
     availableGenders,
     availableNumeri,
@@ -11,10 +14,6 @@ import {
     numeri,
     symbolsByNumeri,
 } from '#shared/nouns.ts';
-import { getLocale, loadConfig, loadNounsData, loadTranslator } from '~~/server/data.ts';
-import { registerLocaleFont } from '~~/server/localeFont.ts';
-import { buildNoun, parseNounRow } from '~~/server/nouns.ts';
-import type { NounRow } from '~~/server/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -25,10 +24,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
 
     if (!getRouterParam(event, 'id')?.endsWith('.png')) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     const id = getRouterParam(event, 'id')!.replace(/\.png$/, '');
@@ -42,10 +38,7 @@ export default defineEventHandler(async (event) => {
     `);
 
     if (!nounRow) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     const noun = buildNoun(parseNounRow(nounRow), config, nounsData);

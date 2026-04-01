@@ -1,14 +1,11 @@
+import { getPosts } from '#server/blog.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
 import type { MarkdownPost, MarkdownPostData } from '#shared/types/blog.ts';
-import { getPosts } from '~~/server/blog.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
     if (!config.links.enabled || !config.links.blog) {
-        throw createError({
-            status: 404,
-            statusText: 'Not Found',
-        });
+        throw notFound();
     }
 
     const query = getQuery(event);

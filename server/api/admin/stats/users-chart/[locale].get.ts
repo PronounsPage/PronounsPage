@@ -1,0 +1,37 @@
+import SQL from 'sql-template-strings';
+import { decodeTime } from 'ulid';
+
+export default defineEventHandler(async (event) => {
+    const { isGranted } = await useAuthentication(event);
+    const locale = getRouterParam(event, 'locale');
+
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
+
+    const formatDate = Intl.DateTimeFormat('en-GB', {
+        dateStyle: 'short',
+        timeZone: 'UTC',
+    }).format;
+
+    const db = useDatabase(event);
+
+    const stats: Record<string, number> = {};
+    await db.each<Pick<StatRow, 'id' | 'users'>>(
+        SQL`SELECT id, users FROM stats WHERE locale = ${locale} ORDER BY id ASC`,
+        (_err, { id, users }) => {
+            const date = formatDate(new Date(decodeTime(id)));
+            stats[date] = users; // overwrite with the latest one for the day
+        },
+    );
+
+    const incrementsChart: Record<string, number> = {};
+    let prevUsers = null;
+    for (const [date, users] of Object.entries(stats)) {
+        incrementsChart[date] = prevUsers === null
+            ? users
+            : users - prevUsers;
+
+        prevUsers = users;
+    }
+
+    return incrementsChart;
+});

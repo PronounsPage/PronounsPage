@@ -510,7 +510,6 @@ groups:
             Diese Formen benutzen Sonderzeichen, die der Trennung der Bestandteile dienen
             und vor einem Vokal als {#link to=|https://de.wikipedia.org/wiki/Glottaler_Plosiv|}Glottisschlag{/link} ausgesprochen werden.
 
-# Anwalt, Koch, Barista
 conventions:
     maskulinum:
         name: 'Maskulinum'
@@ -528,7 +527,7 @@ conventions:
             adjective_weak_n: 'e'
             adjective_weak_g: 'en'
             adjective_weak_d: 'en'
-            adjective_weak_a: 'e'
+            adjective_weak_a: 'en'
             adjective_mixed_n: 'er'
             adjective_mixed_g: 'en'
             adjective_mixed_d: 'en'
@@ -1464,7 +1463,7 @@ conventions:
                 suffix: '*in'
                 declension: '∅,nen'
             erer,erer,erin:
-                suffix: 'erer*in'
+                suffix: 'er*in'
                 declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier*in'
@@ -1543,7 +1542,7 @@ conventions:
                 suffix: ':in'
                 declension: '∅,nen'
             erer,erer,erin:
-                suffix: 'erer:in'
+                suffix: 'er:in'
                 declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier:in'
@@ -1622,7 +1621,7 @@ conventions:
                 suffix: '_in'
                 declension: '∅,nen'
             erer,erer,erin:
-                suffix: 'erer_in'
+                suffix: 'er_in'
                 declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier_in'
@@ -1701,7 +1700,7 @@ conventions:
                 suffix: '*in'
                 declension: '∅,nen'
             erer,erer,erin:
-                suffix: 'erer*in'
+                suffix: 'er*in'
                 declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier*in'
@@ -1780,7 +1779,7 @@ conventions:
                 suffix: '·in'
                 declension: '∅,nen'
             erer,erer,erin:
-                suffix: 'erer·in'
+                suffix: 'er·in'
                 declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier·in'
@@ -1863,7 +1862,7 @@ conventions:
                 suffix: 'In'
                 declension: '∅,nen'
             erer,erer,erin:
-                suffix: 'ererIn'
+                suffix: 'erIn'
                 declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ierIn'

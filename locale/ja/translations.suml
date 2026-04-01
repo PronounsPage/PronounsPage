@@ -560,6 +560,7 @@ profile:
             他のサイトは認証するのに使える。
     column: '欄'
     opinions:
+        colour: 'フォントの色'
         colours:
             pink: 'ピンク色'
             red: '赤色'
@@ -567,14 +568,13 @@ profile:
             green: '緑色'
             blue: '青色'
             grey: '灰色'
-            _: '(フォントの色...)'
+        style: 'フォントのスタイル'
         styles:
             bold-italics: '太字斜体'
             bold: '太字'
             italics: '斜体'
             small: '細字'
-            _: '(フォントのスタイル...)'
-        description: '説明...'
+        description: '説明'
         validation:
             missingDescription: '説明が必要です'
             invalidOpinion: '選んだアイコンは上の凡例にありません'

@@ -142,9 +142,6 @@ nouns:
     templates:
         enabled: false
 
-community:
-    route: 'orð'
-
 inclusive:
     enabled: true
     categories:

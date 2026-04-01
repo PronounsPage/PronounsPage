@@ -32,7 +32,6 @@ export interface Config {
     pronunciation?: Toggable<PronunciationConfig>;
     sources: Toggable<SourcesConfig>;
     nouns: Toggable<NounsConfig>;
-    community?: CommunityConfig;
     inclusive: Toggable<InclusiveConfig>;
     terminology: Toggable<TerminologyConfig>;
     names: Toggable<NamesConfig>;
@@ -482,13 +481,6 @@ interface NounTemplatesConfig {
      * @default false
      */
     filter?: boolean;
-}
-
-interface CommunityConfig {
-    /**
-     * route path for community (translated)
-     */
-    route: string;
 }
 
 interface InclusiveConfig {

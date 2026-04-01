@@ -1,8 +1,8 @@
+import { getLocale, loadConfig, loadNounsData } from '#server/data.ts';
+import { buildNoun, getNounEntries } from '#server/nouns.ts';
 import type { Noun } from '#shared/classes.ts';
 import { genders, numeri, resolveFirstDeclension } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
-import { getLocale, loadConfig, loadNounsData } from '~~/server/data.ts';
-import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
 
 const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
     const downgradedNoun: Record<string, unknown> = {

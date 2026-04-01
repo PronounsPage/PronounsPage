@@ -1,31 +1,33 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { PermissionAreas } from '#shared/helpers.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveNounEntry } from '#server/nouns.ts';
 import type { NounClassInstance, NounFormValue, NounWordRaw, NounWordsRaw } from '#shared/nouns.ts';
-import { auditLog } from '~~/server/audit.ts';
-import type { Payload } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveNounEntry } from '~~/server/nouns.ts';
-import { isAllowedToPost } from '~~/server/user.ts';
 
 const minimizeWords = (words: NounFormValue['words']): NounWordsRaw => {
     return Object.fromEntries(Object.entries(words)
         .map(([gender, wordsOfGender]) => {
             return [gender, Object.fromEntries(Object.entries(wordsOfGender)
                 .map(([numerus, wordsOfNumerus]) => {
-                    return [numerus, wordsOfNumerus.map((word): NounWordRaw | string => {
-                        if (!word.convention && !word.declension) {
-                            return word.spelling;
-                        }
-                        return word;
-                    })] as const;
+                    return [numerus, minimizeWordsList(wordsOfNumerus)] as const;
                 })
                 .filter(([_, wordsOfNumerus]) => wordsOfNumerus.length > 0))] as const;
         })
         .filter(([_, wordsOfGender]) => {
             return Object.keys(wordsOfGender).length > 0;
         }));
+};
+
+const minimizeWordsList = (words: NounWordRaw[]): (NounWordRaw | string)[] => {
+    return words
+        .filter((word) => word.spelling.length > 0)
+        .map((word): NounWordRaw | string => {
+            if (!word.convention && !word.declension) {
+                return word.spelling;
+            }
+            return word;
+        });
 };
 
 const generateKey = (words: NounFormValue['words'], classInstance: NounClassInstance | null): string => {
@@ -49,7 +51,7 @@ export default defineEventHandler(async (event) => {
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -70,11 +72,11 @@ export default defineEventHandler(async (event) => {
             0, ${body.base}, ${locale}, ${user.id}
         )
     `);
-    await auditLog(event.context.auditDb, { user }, 'nouns/submitted', body as unknown as Payload);
+    await auditLog(event, 'nouns/submitted', body as unknown as Payload);
 
     if (isGranted(PermissionAreas.Nouns)) {
         await approveNounEntry(db, id, locale);
-        await auditLog(event.context.auditDb, { user }, 'nouns/approved', { id });
+        await auditLog(event, 'nouns/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

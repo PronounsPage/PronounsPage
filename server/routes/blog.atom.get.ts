@@ -1,8 +1,8 @@
 import { Feed } from 'feed';
 
-import { getPosts, renderPost } from '~~/server/blog.ts';
-import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
-import { getUrlForLocale } from '~~/server/src/domain.ts';
+import { getPosts, renderPost } from '#server/blog.ts';
+import { getLocale, loadConfig, loadTranslator } from '#server/data.ts';
+import { getUrlForLocale } from '#server/src/domain.ts';
 
 // TODO restore caching with defineCachedEventHandler: be mindful of which locale gets cached!
 
@@ -43,9 +43,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    return new Response(feed.atom1(), {
-        headers: {
-            'Content-Type': 'application/rss+xml; charset=utf-8',
-        },
-    });
+    setHeader(event, 'Content-Type', 'application/rss+xml; charset=utf-8');
+
+    return feed.atom1();
 });

@@ -713,6 +713,7 @@ profile:
         no: 'No'
     opinions:
         header: 'Leyenda/opiniones'
+        colour: 'Color de fuente'
         colours:
             pink: 'Rosa'
             red: 'Rojo'
@@ -724,12 +725,11 @@ profile:
             purple: 'Purpura'
             teal: 'Verde azulado'
             yellow: 'Amarillo'
-            _: '(Color de fuente…)'
-        description: 'Descripción…'
+        description: 'Descripción'
+        style: 'Estilo'
         styles:
             bold: 'Negritas'
             italics: 'Itálica'
-            _: '(Estilo…)'
             small: 'Pequeño'
             bold-italics: 'Negritas y cursiva'
         validation:

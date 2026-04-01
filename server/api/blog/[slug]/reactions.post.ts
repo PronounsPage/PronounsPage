@@ -1,25 +1,21 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
+import { getPostReactions } from '#server/blog.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
 import { reactionOptions } from '#shared/blog/reactions.ts';
-import { getPostReactions } from '~~/server/blog.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import useAuthentication from '~~/server/utils/useAuthentication.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
     if (!config.links.enabled || !config.links.blog) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     const { user } = await useAuthentication(event);
     if (!user) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -30,7 +26,7 @@ export default defineEventHandler(async (event) => {
     if (!reactionOptions.includes(emoji)) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
+            statusText: 'Bad Request',
             message: 'Invalid emoji',
         });
     }

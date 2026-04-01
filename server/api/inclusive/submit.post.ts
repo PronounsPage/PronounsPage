@@ -1,11 +1,8 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-import { auditLog } from '~~/server/audit.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { approveInclusiveEntry } from '~~/server/inclusive.ts';
-import { isAllowedToPost } from '~~/server/user.ts';
+import { getLocale, loadConfig } from '#server/data.ts';
+import { approveInclusiveEntry } from '#server/inclusive.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -17,7 +14,7 @@ export default defineEventHandler(async (event) => {
     if (!user || !await isAllowedToPost(db, user)) {
         throw createError({
             status: 401,
-            statusMessage: 'Unauthorised',
+            statusText: 'Unauthorised',
         });
     }
 
@@ -35,11 +32,11 @@ export default defineEventHandler(async (event) => {
             ${body.categories.join(',')}, ${JSON.stringify(body.links)}, ${body.clarification || null}
         )
     `);
-    await auditLog(event.context.auditDb, { user }, 'inclusive/submitted', { ...body });
+    await auditLog(event, 'inclusive/submitted', { ...body });
 
     if (isGranted(PermissionAreas.Inclusive)) {
         await approveInclusiveEntry(db, id, locale);
-        await auditLog(event.context.auditDb, { user }, 'inclusive/approved', { id });
+        await auditLog(event, 'inclusive/approved', { id });
     }
 
     setResponseStatus(event, 201, 'Created');

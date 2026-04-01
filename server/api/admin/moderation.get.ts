@@ -2,8 +2,7 @@ import fs from 'node:fs/promises';
 
 import markdownit from 'markdown-it';
 
-import { PermissionAreas } from '#shared/helpers.ts';
-import { rootDir } from '~~/server/paths.ts';
+import { rootDir } from '#server/paths.ts';
 
 const md = markdownit({ html: true });
 

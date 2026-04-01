@@ -1,6 +1,11 @@
 <template>
-    <!-- eslint-disable-next-line vue/no-v-html -->
-    <span v-if="v && svgs[v as string] !== undefined" v-html="svgs[v as string]"></span>
+    <!-- eslint-disable vue/no-v-html -->
+    <span
+        v-if="v && svgs[v as string] !== undefined"
+        v-html="svgs[v as string].replace('<svg ', `<svg style='height: ${size}em; width: ${size * 1.25}em;' `)"
+    >
+    </span>
+    <!-- eslint-enable vue/no-v-html -->
     <img
         v-else-if="iconSource"
         :src="iconSource"
@@ -17,7 +22,9 @@ import { siBluesky } from 'simple-icons';
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ').replaceAll('<path ', '<path fill="currentColor" ');
+const postprocessSvg = (svg: string): string => svg
+    .replace('<svg ', '<svg class="icon" ')
+    .replaceAll('<path ', '<path fill="currentColor" ');
 
 const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, string> } => {
     const rawValues = Array.isArray(v) ? v : [v];
