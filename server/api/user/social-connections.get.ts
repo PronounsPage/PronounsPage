@@ -13,11 +13,11 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const availableSocialLogins = Object.keys(socialLoginConfig).map((k) => `'${k}'`).join(', ');
+    const socialLoginTypes = Object.keys(socialLoginConfig).filter((k) => k !== 'defaults');
 
     const authenticators = await db.all<Pick<AuthenticatorRow, 'type' | 'payload'>>(SQL`
         SELECT type, payload FROM authenticators
-        WHERE type IN (${availableSocialLogins})
+        WHERE type IN (SELECT value FROM json_each(${JSON.stringify(socialLoginTypes)}))
         AND userId = ${user.id}
         AND (validUntil IS NULL OR validUntil > ${now()})
     `);
