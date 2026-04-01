@@ -15,10 +15,7 @@ const normaliseCensusGraph = (graph: Record<string, number>): Record<string, num
     const newGraph: Record<string, number> = {};
     Object.entries(graph).forEach(([date, count]) => {
         date = date.substring(5); // remove year
-        // only accept February (other months might appear because of a timezone bug, dismiss them)
-        if (date.startsWith('02')) {
-            newGraph[date] = count;
-        }
+        newGraph[date] = count;
     });
     return newGraph;
 };
