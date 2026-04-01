@@ -32,8 +32,8 @@ def _():
 
 @app.cell
 def _(ds):
-    LOCALE = 'fo'
-    EDITION = 2026
+    LOCALE = 'pl'
+    EDITION = 2025
     DIFFS_YEARS: list[int] = []
 
     pipeline = ds.Pipeline(__file__)
@@ -73,22 +73,29 @@ def _():
 
 
 @app.cell
-def _(pl):
+def _(pl, questions: dict[str, dict]):
     GROUPS = {
         'general': True,
-        'location_fo': pl.col('location_') == 'í Føroyum',
-        'location_dk': pl.col('location_') == 'í Danmark',
-        'location_abroad': pl.col('location_') == 'uttanlands, men ikki í Danmark',
-        'agab_f': pl.col('agab_') == 'kvinna',
-        'agab_m': pl.col('agab_') == 'maður',
-        'younger': pl.col('age') < 25,
-        'older': pl.col('age') >= 25,
-        'name_f': pl.col('namesGender_') == 'kvinna',
-        'name_m': pl.col('namesGender_') == 'maður',
-        'name_n': pl.col('namesGender_') == 'kynsnevtralt',
-        'native': pl.col('nativeSpeaker_') == 'ja',
-        'non_native': pl.col('nativeSpeaker_') == 'nei',
     }
+
+    for question_key, question_config in questions.items():
+        if (
+            'report' not in question_config
+            or not isinstance(question_config['report'], dict)
+            or 'groups' not in question_config['report']
+       ):
+            continue
+
+        groups_config = question_config['report']['groups']
+
+        if 'split' in groups_config:
+            for group_name, filter_value in groups_config['split'].items():
+                GROUPS[group_name] = pl.col(question_key + '_') == filter_value
+        elif 'splitAgeCutoff' in groups_config:
+            GROUPS['younger'] = pl.col('age') < groups_config['splitAgeCutoff']
+            GROUPS['older'] = pl.col('age') >= groups_config['splitAgeCutoff']
+
+    GROUPS
     return (GROUPS,)
 
 

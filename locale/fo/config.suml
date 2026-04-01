@@ -429,6 +429,16 @@ census:
                         - ['maður']
                         - ['annað (í landi har tað er møguligt)']
                         - ['vil ikki svara']
+                    report:
+                        groups:
+                            split:
+                                agab_f: 'kvinna'
+                                agab_m: 'maður'
+                            comparisonKey: 'by_agab'
+                            comparison:
+                                general: 'Allir'
+                                agab_f: 'AFAB'
+                                agab_m: 'AMAB'
                 legalGender:
                     type: 'radio'
                     question: 'Títt núverandi løgfrøðiliga kyn er … (valfrítt)'
@@ -448,6 +458,14 @@ census:
                     min: 1900
                     max: 2013 # min. 13 ár, o.a. Dátuverndarlógin (https://www.logir.fo/Logtingslog/80-fra-07-06-2020-um-vernd-av-personupplysingum)
                     question: 'Føðiár'
+                    report:
+                        groups:
+                            splitAgeCutoff: 25
+                        comparisonKey: 'by_age'
+                        comparison:
+                            general: 'Allir'
+                            younger: 'Yngri (<25)'
+                            older: 'Eldri (≥25)'
                 location:
                     type: 'radio'
                     question: 'Hvar býrt tú nú? (valfrítt)'
@@ -460,12 +478,29 @@ census:
                         - ['í Danmark']
                         - ['uttanlands, men ikki í Danmark']
                         - ['vil ikki svara']
+                    report:
+                        groups:
+                            split:
+                                location_fo: 'í Føroyum'
+                                location_dk: 'í Danmark'
+                                location_abroad: 'uttanlands, men ikki í Danmark'
+                            comparisonKey: 'by_location'
+                            comparison:
+                                general: 'Allir'
+                                location_fo: 'Føroyar'
+                                location_dk: 'Danmark'
+                                location_abroad: 'Útlond'
                 nativeSpeaker:
                     type: 'radio'
                     question: 'Er føroyskt tað málið, tú hevur lært sum barn og ert vaksin upp við?'
                     options:
                         - ['ja']
                         - ['nei']
+                    report:
+                        groups:
+                            split:
+                                native: 'ja'
+                                non_native: 'nei'
                 pronouns:
                     type: 'checkbox'
                     question: 'Hvørji persónsfornøvn brúkar tú?'
@@ -638,6 +673,17 @@ census:
                             values: ['kvinna', 'maður']
                     report:
                         aggregates: 'separate'
+                        groups:
+                            split:
+                                name_f: 'kvinna'
+                                name_m: 'maður'
+                                name_n: 'kynsnevtralt'
+                            comparisonKey: 'by_name'
+                            comparison:
+                                general: 'Allir'
+                                name_f: 'Kvinnunavn'
+                                name_m: 'Karlanavn'
+                                name_n: 'Kynsnevtralt'
                 names:
                     type: 'radio'
                     question: 'Hvat ávirkaði títt val av navni?'

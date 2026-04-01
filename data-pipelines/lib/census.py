@@ -89,6 +89,6 @@ class CensusExtractor:
             ages_hist[int(age)] += 1
         s = len(ages)
 
-        return {age: CensusExtractor.percent(count, s, 3) for age, count in ages_hist.items()}
+        return {age: self.percent(count, s, 3) for age, count in ages_hist.items()}
 
 census_extractor = CensusExtractor()

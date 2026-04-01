@@ -3731,6 +3731,16 @@ census:
                         - ['męską']
                         - ['inną (w jurysdykcjach, gdzie to możliwe)']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                agab_f: 'żeńską'
+                                agab_m: 'męską'
+                            comparisonKey: 'by_agab'
+                            comparison:
+                                general: 'Ogół'
+                                agab_f: 'AFAB'
+                                agab_m: 'AMAB'
                 legalGender:
                     type: 'radio'
                     question: 'W dokumentach masz obecnie płeć… (nieobowiązkowe)'
@@ -3750,6 +3760,14 @@ census:
                     min: 1900
                     max: 2012 # min. 13 lat, GDPR
                     question: 'Twój rok urodzenia'
+                    report:
+                        groups:
+                            splitAgeCutoff: 25
+                        comparisonKey: 'by_age'
+                        comparison:
+                            general: 'Ogół'
+                            younger: 'Grupa młodsza'
+                            older: 'Grupa starsza'
                 location:
                     type: 'radio'
                     question: 'Gdzie obecnie mieszkasz?'
@@ -3760,6 +3778,16 @@ census:
                         - ['w Polsce']
                         - ['za granicą']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                location_poland: 'w Polsce'
+                                location_abroad: 'za granicą'
+                            comparisonKey: 'by_location'
+                            comparison:
+                                general: 'Ogół'
+                                location_poland: 'Polska'
+                                location_abroad: 'Zagranica'
                 nativeSpeaker:
                     type: 'radio'
                     question: 'Język polski jest dla Ciebie…'
@@ -4095,6 +4123,16 @@ census:
                             values: ['żeńskie', 'męskie']
                     report:
                         aggregates: 'separate'
+                        groups:
+                            split:
+                                name_f: 'żeńskie'
+                                name_m: 'męskie'
+                                name_n: 'neutralne płciowo'
+                            comparisonKey: 'by_name'
+                            comparison:
+                                name_f: 'Imię żeńskie'
+                                name_m: 'Imię męskie'
+                                name_n: 'Imię neutralne płciowo'
                 names:
                     type: 'radio'
                     question: 'Co wpłynęło na Twój wybór imienia?'
@@ -4700,6 +4738,16 @@ census:
                         - ['męską']
                         - ['inną (w jurysdykcjach, gdzie to możliwe)']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                agab_f: 'żeńską'
+                                agab_m: 'męską'
+                            comparisonKey: 'by_agab'
+                            comparison:
+                                general: 'Ogół'
+                                agab_f: 'AFAB'
+                                agab_m: 'AMAB'
                 legalGender:
                     type: 'radio'
                     question: 'W dokumentach masz obecnie płeć… (nieobowiązkowe)'
@@ -4719,6 +4767,14 @@ census:
                     min: 1900
                     max: 2011 # min. 13 lat, GDPR
                     question: 'Twój rok urodzenia'
+                    report:
+                        groups:
+                            splitAgeCutoff: 25
+                        comparisonKey: 'by_age'
+                        comparison:
+                            general: 'Ogół'
+                            younger: 'Grupa młodsza'
+                            older: 'Grupa starsza'
                 location:
                     type: 'radio'
                     question: 'Gdzie obecnie mieszkasz?'
@@ -4729,6 +4785,16 @@ census:
                         - ['w Polsce']
                         - ['za granicą']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                location_poland: 'w Polsce'
+                                location_abroad: 'za granicą'
+                            comparisonKey: 'by_location'
+                            comparison:
+                                general: 'Ogół'
+                                location_poland: 'Polska'
+                                location_abroad: 'Zagranica'
                 nativeSpeaker:
                     type: 'radio'
                     question: 'Język polski jest dla Ciebie…'
@@ -5585,6 +5651,16 @@ census:
                         - ['męską']
                         - ['inną (w jurysdykcjach, gdzie to możliwe)']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                agab_f: 'żeńską'
+                                agab_m: 'męską'
+                            comparisonKey: 'by_agab'
+                            comparison:
+                                general: 'Ogół'
+                                agab_f: 'AFAB'
+                                agab_m: 'AMAB'
                 legalGender:
                     type: 'radio'
                     question: 'W dokumentach masz obecnie płeć… (nieobowiązkowe)'
@@ -5614,6 +5690,16 @@ census:
                         - ['w Polsce']
                         - ['za granicą']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                location_poland: 'w Polsce'
+                                location_abroad: 'za granicą'
+                            comparisonKey: 'by_location'
+                            comparison:
+                                general: 'Ogół'
+                                location_poland: 'Polska'
+                                location_abroad: 'Zagranica'
                 nativeSpeaker:
                     type: 'radio'
                     question: 'Język polski jest dla Ciebie…'
@@ -6174,6 +6260,16 @@ census:
                         - ['męską']
                         - ['inną (w jurysdykcjach, gdzie to możliwe)']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                agab_f: 'żeńską'
+                                agab_m: 'męską'
+                            comparisonKey: 'by_agab'
+                            comparison:
+                                general: 'Ogół'
+                                agab_f: 'AFAB'
+                                agab_m: 'AMAB'
                 legalGender:
                     type: 'radio'
                     question: 'W dokumentach masz obecnie płeć… (nieobowiązkowe)'
@@ -6203,6 +6299,16 @@ census:
                         - ['w Polsce']
                         - ['za granicą']
                         - ['nie chcę odpowiadać']
+                    report:
+                        groups:
+                            split:
+                                location_poland: 'w Polsce'
+                                location_abroad: 'za granicą'
+                            comparisonKey: 'by_location'
+                            comparison:
+                                general: 'Ogół'
+                                location_poland: 'Polska'
+                                location_abroad: 'Zagranica'
                 nativeSpeaker:
                     type: 'radio'
                     question: 'Język polski jest dla Ciebie…'
