@@ -21,26 +21,29 @@ app = marimo.App(width="columns")
 def _():
     import marimo as mo
     import polars as pl
-    import dsdp as ds
     import plotly.express as plx
     import re
+    import json
+
+    import dsdp as ds
     from census import CensusConfig, census_extractor
 
-    return CensusConfig, census_extractor, ds, mo, pl
+    return CensusConfig, census_extractor, ds, json, mo, pl
 
 
 @app.cell
 def _(CensusConfig, ds):
     pipeline = ds.Pipeline(__file__)
-    raw_answers = ds.Dataset(pipeline, "raw", "answers")
-    extracted_stats = ds.Dataset(pipeline, "extracted", "stats")
 
     config = CensusConfig(
         'pl',
         2025,
         pipeline.project_path.parent,
     )
-    return config, raw_answers
+
+    raw_answers = ds.Dataset(pipeline, "raw", "answers")
+    extracted_stats = ds.Dataset(pipeline, "extracted", f"{config.locale}-{config.edition}")
+    return config, extracted_stats, raw_answers
 
 
 @app.cell
@@ -151,7 +154,7 @@ def _(census_extractor, config, pl):
 def _(config, mo, pl, raw_answers):
     _raw_answers_path = raw_answers.get_dir() / f"census-{config.locale}-{config.edition}.csv"
     if not _raw_answers_path.exists():
-        raise FileNotFoundError(f"Please download the latest export.csv file and place it in {_raw_answers_path}")
+        raise FileNotFoundError(f"Please download the latest export csv file and place it in {_raw_answers_path}")
 
     answers_df = (
         pl.read_csv(_raw_answers_path)
@@ -167,7 +170,7 @@ def _(config, mo, pl, raw_answers):
     # Clean HTML underline tags from transition answer columns
     for q_key in ['transitionSocial', 'transitionName', 'transitionMarker', 'transitionPhysical', 'transitionHormonal', 'transitionSurgical']:
         answers_df = answers_df.with_columns(
-            pl.col(f'{q_key}_').str.replace_all('<u>', '').str.replace_all('</u>', '')
+            pl.col(f'{q_key}_').str.replace_all('{#underline}', '').str.replace_all('{/underline}', '')
         )
 
 
@@ -206,6 +209,16 @@ def _(mo, stats):
 @app.cell
 def _(group_dropdown, stats):
     stats[group_dropdown.value]
+    return
+
+
+@app.cell
+def _(extracted_stats, json, mo, stats):
+    for group, group_stats in mo.status.progress_bar(stats.items()):
+        with open(extracted_stats.get_dir() / f"{group}.json", "w+") as f:
+            f.write(json.dumps(group_stats, indent=4))
+
+    mo.md(f"Saved stats to {extracted_stats.get_dir()}")
     return
 
 
