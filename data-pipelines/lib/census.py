@@ -1,5 +1,49 @@
 import polars as pl
 import re
+import yaml
+from pathlib import Path
+
+
+class CensusConfig:
+    def __init__(self, locale: str, edition: int, root_dir: Path):
+        self.locale = locale
+        self.edition = edition
+
+        with open(root_dir / "locale" / locale / "config.suml", 'r', encoding='utf-8') as _f:
+            self._config = yaml.safe_load(_f)
+
+        self.edition_config = self._config['census']['editions'][self.edition]  # TODO private?
+        self.questions: dict[str, dict] = self.edition_config['questions']
+        self.relevant_genders = self.edition_config['relevant']
+
+        # TODO DIFFS_YEARS: list[int] = []
+
+        self.groups = self._prepare_groups(self.questions)
+
+    def _prepare_groups(self, questions):
+        groups = {
+            'general': True,
+        }
+
+        for question_key, question_config in questions.items():
+            if (
+                'report' not in question_config
+                or not isinstance(question_config['report'], dict)
+                or 'groups' not in question_config['report']
+            ):
+                continue
+
+            groups_config = question_config['report']['groups']
+
+            if 'split' in groups_config:
+                for group_name, filter_value in groups_config['split'].items():
+                    groups[group_name] = pl.col(question_key + '_') == filter_value
+            elif 'splitAgeCutoff' in groups_config:
+                groups['younger'] = pl.col('age') < groups_config['splitAgeCutoff']
+                groups['older'] = pl.col('age') >= groups_config['splitAgeCutoff']
+
+        return groups
+
 
 class CensusExtractor:
     def extract_question(
@@ -92,3 +136,16 @@ class CensusExtractor:
         return {age: self.percent(count, s, 3) for age, count in ages_hist.items()}
 
 census_extractor = CensusExtractor()
+
+
+class CensusGraphBuilder:
+    colours = ['#c71585']
+    colours_multi = ['#c71585', '#8b0f7a', '#15c79c', '#20a0d7']
+
+    font_family = 'Nunito, "Open Sans", sans-serif'
+
+    graph_head = '''
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap" rel="stylesheet">
+    '''

@@ -23,91 +23,35 @@ def _():
     import polars as pl
     import dsdp as ds
     import plotly.express as plx
-    import yaml
     import re
-    from census import census_extractor
+    from census import CensusConfig, census_extractor
 
-    return census_extractor, ds, mo, pl, yaml
+    return CensusConfig, census_extractor, ds, mo, pl
 
 
 @app.cell
-def _(ds):
-    LOCALE = 'pl'
-    EDITION = 2025
-    DIFFS_YEARS: list[int] = []
-
+def _(CensusConfig, ds):
     pipeline = ds.Pipeline(__file__)
     raw_answers = ds.Dataset(pipeline, "raw", "answers")
     extracted_stats = ds.Dataset(pipeline, "extracted", "stats")
-    return EDITION, LOCALE, pipeline, raw_answers
+
+    config = CensusConfig(
+        'pl',
+        2025,
+        pipeline.project_path.parent,
+    )
+    return config, raw_answers
 
 
 @app.cell
-def _(EDITION, LOCALE, pipeline, yaml):
-    with open(pipeline.project_path.parent / "locale" / LOCALE / "config.suml", 'r', encoding='utf-8') as _f:
-        _config = yaml.safe_load(_f)
-
-    edition = _config['census']['editions'][EDITION]
-    questions: dict[str, dict] = edition['questions']
-    relevant_genders = edition['relevant']
-
-    # {k: q['question'] for k, q in questions.items()}
-    return questions, relevant_genders
-
-
-@app.cell
-def _():
-    # TODO graphs only
-
-    colours = ['#c71585']
-    colours_multi = ['#c71585', '#8b0f7a', '#15c79c', '#20a0d7']
-
-    font_family = 'Nunito, "Open Sans", sans-serif'
-
-    graph_head = '''
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap" rel="stylesheet">
-    '''
-    return
-
-
-@app.cell
-def _(pl, questions: dict[str, dict]):
-    GROUPS = {
-        'general': True,
-    }
-
-    for question_key, question_config in questions.items():
-        if (
-            'report' not in question_config
-            or not isinstance(question_config['report'], dict)
-            or 'groups' not in question_config['report']
-       ):
-            continue
-
-        groups_config = question_config['report']['groups']
-
-        if 'split' in groups_config:
-            for group_name, filter_value in groups_config['split'].items():
-                GROUPS[group_name] = pl.col(question_key + '_') == filter_value
-        elif 'splitAgeCutoff' in groups_config:
-            GROUPS['younger'] = pl.col('age') < groups_config['splitAgeCutoff']
-            GROUPS['older'] = pl.col('age') >= groups_config['splitAgeCutoff']
-
-    GROUPS
-    return (GROUPS,)
-
-
-@app.cell
-def _(census_extractor, pl, questions: dict[str, dict]):
+def _(census_extractor, config, pl):
     def analyse(group: str, df: pl.DataFrame, full_df: pl.DataFrame):
         if not len(df):
             return {}
 
         # Derive the transition filter value from whichever sub-question is conditional on transitionAnswered
         transition_value = next(
-            (q['conditionalValue'] for q in questions.values()
+            (q['conditionalValue'] for q in config.questions.values()
              if q.get('conditionalOn') == 'transitionAnswered'
              and isinstance(q.get('conditionalValue'), str)),
             None,
@@ -138,7 +82,7 @@ def _(census_extractor, pl, questions: dict[str, dict]):
             },
         }
 
-        for key, q in questions.items():
+        for key, q in config.questions.items():
             report = q.get('report')
             if not report:
                 continue
@@ -204,16 +148,16 @@ def _(census_extractor, pl, questions: dict[str, dict]):
 
 
 @app.cell(column=1)
-def _(EDITION, LOCALE, mo, pl, raw_answers, relevant_genders):
-    _raw_answers_path = raw_answers.get_dir() / f"census-{LOCALE}-{EDITION}.csv"
+def _(config, mo, pl, raw_answers):
+    _raw_answers_path = raw_answers.get_dir() / f"census-{config.locale}-{config.edition}.csv"
     if not _raw_answers_path.exists():
         raise FileNotFoundError(f"Please download the latest export.csv file and place it in {_raw_answers_path}")
 
     answers_df = (
         pl.read_csv(_raw_answers_path)
-        .filter(pl.col('genderIdentity_').is_in(relevant_genders))
+        .filter(pl.col('genderIdentity_').is_in(config.relevant_genders))
         .with_columns(
-            (pl.lit(EDITION) - pl.col('birthYear_')).alias('age')
+            (pl.lit(config.edition) - pl.col('birthYear_')).alias('age')
         )
         .with_columns(
             pl.when(pl.col('age') > 100).then(None).otherwise(pl.col('age')).alias('age')
@@ -235,10 +179,10 @@ def _(EDITION, LOCALE, mo, pl, raw_answers, relevant_genders):
 
 
 @app.cell
-def _(GROUPS, analyse, answers_df, mo):
+def _(analyse, answers_df, config, mo):
     stats = {
         group: analyse(group, answers_df.filter(group_filter), answers_df)
-        for group, group_filter in mo.status.progress_bar(GROUPS.items())
+        for group, group_filter in mo.status.progress_bar(config.groups.items())
     }
 
     # stats
