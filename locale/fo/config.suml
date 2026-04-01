@@ -851,13 +851,13 @@ census:
                     report:
                         transition_only: true
                         sentiment:
-                            eg fari ikki ígjøgnum tað: -1
-                            eg ætli mær í framtíðini: 1
-                            eg eri í gongd upp á allar mátar: 1
-                            summastaðni ja, summastaðni nei: 1
-                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
-                            eg veit ikki enn: 0
-                            eg vil ikki svara: 0
+                            eg-fari-ikki-ígjøgnum-tað: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-eri-í-gongd-upp-á-allar-mátar: 1
+                            summastaðni-ja,-summastaðni-nei: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionName:
                     type: 'radio'
                     question: >
@@ -876,13 +876,13 @@ census:
                     report:
                         transition_only: true
                         sentiment:
-                            eg ætli mær ikki ígjøgnum tað: -1
-                            eg ætli mær í framtíðini: 1
-                            eg eri í gongd við at savna inn skjøl ella bíði eftir einari avgerð frá viðkomandi stovni (Fólkakirkjuni/Umhvørvisstovuni/Navnanevndini): 1
-                            eg havi longu fingið løgfrøðiliga navnabroyting: 1
-                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
-                            eg veit ikki enn: 0
-                            eg vil ikki svara: 0
+                            eg-ætli-mær-ikki-ígjøgnum-tað: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-eri-í-gongd-við-at-savna-inn-skjøl-ella-bíði-eftir-einari-avgerð-frá-viðkomandi-stovni-(Fólkakirkjuni/Umhvørvisstovuni/Navnanevndini): 1
+                            eg-havi-longu-fingið-løgfrøðiliga-navnabroyting: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionMarker:
                     type: 'radio'
                     question: >
@@ -904,16 +904,16 @@ census:
                     report:
                         transition_only: true
                         sentiment:
-                            eg ætli mær ikki: -1
-                            eg ætli mær at skifta til eitt binert kyn í framtíðini: 1
-                            eg ætli mær at skifta í framtíðini, men bert um ein nevtralur møguleiki verður tøkur í Føroyum: 1
-                            eg eri í gongd við at broyta til eitt annað binert kyn: 1
-                            eg eri í gongd við at broyta til ein nevtralan møguleika: 1
-                            eg havi longu broytt til eitt annað binert kyn: 1
-                            eg havi longu broytt til nevtralt kyn: 1
-                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
-                            eg veit ikki enn: 0
-                            eg vil ikki svara: 0
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-at-skifta-til-eitt-binert-kyn-í-framtíðini: 1
+                            eg-ætli-mær-at-skifta-í-framtíðini,-men-bert-um-ein-nevtralur-møguleiki-verður-tøkur-í-Føroyum: 1
+                            eg-eri-í-gongd-við-at-broyta-til-eitt-annað-binert-kyn: 1
+                            eg-eri-í-gongd-við-at-broyta-til-ein-nevtralan-møguleika: 1
+                            eg-havi-longu-broytt-til-eitt-annað-binert-kyn: 1
+                            eg-havi-longu-broytt-til-nevtralt-kyn: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionPhysical:
                     type: 'radio'
                     question: >
@@ -935,12 +935,12 @@ census:
                     report:
                         transition_only: true
                         sentiment:
-                            eg ætli mær ikki: -1
-                            eg ætli mær í framtíðini: 1
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-í-framtíðini: 1
                             ja: 1
-                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
-                            eg veit ikki enn: 0
-                            eg vil ikki svara: 0
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionHormonal:
                     type: 'radio'
                     question: >
@@ -959,13 +959,13 @@ census:
                     report:
                         transition_only: true
                         sentiment:
-                            eg ætli mær ikki: -1
-                            eg ætli mær í framtíðini: 1
-                            eg taki hormonir: 1
-                            eg brúki mikroskamtan (microdosing): 1
-                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
-                            eg veit ikki enn: 0
-                            eg vil ikki svara: 0
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-taki-hormonir: 1
+                            eg-brúki-mikroskamtan-(microdosing): 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionSurgical:
                     type: 'radio'
                     question: >
@@ -984,13 +984,13 @@ census:
                     report:
                         transition_only: true
                         sentiment:
-                            eg ætli mær ikki: -1
-                            eg ætli mær í framtíðini: 1
-                            eg havi framt nakrar av teimum viðgerðum, sum eg ætli: 1
-                            eg havi longu verið ígjøgnum allar tær viðgerðirnar, sum eg vil fremja: 1
-                            eg fari ígjøgnum/havi verið ígjøgnum eina detransitión: -1
-                            eg veit ikki enn: 0
-                            eg vil ikki svara: 0
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-havi-framt-nakrar-av-teimum-viðgerðum,-sum-eg-ætli: 1
+                            eg-havi-longu-verið-ígjøgnum-allar-tær-viðgerðirnar,-sum-eg-vil-fremja: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 comments:
                     type: 'textarea'
                     question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'

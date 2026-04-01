@@ -13,7 +13,7 @@
 
 import marimo
 
-__generated_with = "0.20.4"
+__generated_with = "0.22.0"
 app = marimo.App(width="columns")
 
 
@@ -164,6 +164,7 @@ def _(census_extractor, pl, questions: dict[str, dict]):
                 )
 
             if sentiment_map := report.get('sentiment', None):
+                sentiment_map = { k.replace('-', ' '): v for k, v in sentiment_map.items() }
                 stats[f'{key}Sentiment'] = census_extractor.extract_sentiment(
                     target_df,
                     stats[key],
@@ -196,8 +197,8 @@ def _(census_extractor, pl, questions: dict[str, dict]):
 
 
 @app.cell(column=1)
-def _(EDITION, mo, pl, raw_answers, relevant_genders):
-    _raw_answers_path = raw_answers.get_dir() / "export.csv"
+def _(EDITION, LOCALE, mo, pl, raw_answers, relevant_genders):
+    _raw_answers_path = raw_answers.get_dir() / f"census-{LOCALE}-{EDITION}.csv"
     if not _raw_answers_path.exists():
         raise FileNotFoundError(f"Please download the latest export.csv file and place it in {_raw_answers_path}")
 

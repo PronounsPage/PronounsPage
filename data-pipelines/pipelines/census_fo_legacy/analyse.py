@@ -20,7 +20,7 @@ outputDir = projectDir.parent.parent.parent / 'locale' / 'fo' / 'docs' / f'spurn
 
 with open(projectDir.parent.parent.parent / 'locale' / 'fo' / 'config.suml', 'r', encoding='utf-8') as _f:
     _config = yaml.safe_load(_f)
-questions: List[Dict] = _config['census']['questions']
+questions: List[Dict] = _config['census']['editions'][2026]['questions']
 openFigs = False
 
 colours = ['#c71585']
