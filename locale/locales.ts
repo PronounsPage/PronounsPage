@@ -1,42 +1,367 @@
+interface LocaleData<C extends string> {
+    code: C;
+    walsCode: string | null;
+    name: string;
+    nameEnglish: string;
+    url: string;
+    published: boolean;
+    symbol: string;
+    family: string;
+    extra?: string | null;
+}
+
+const parseLocaleData = <C extends string>(
+    data: LocaleData<C>,
+): LocaleDescription<C> => {
+    return new LocaleDescription(
+        data.code,
+        data.walsCode,
+        data.name,
+        data.nameEnglish,
+        data.url,
+        data.published,
+        data.symbol,
+        data.family,
+        data.extra ?? null,
+    );
+};
+
 const localeData = [
-    ['_', null, 'Base', 'Base', 'https://pronouns.page', false, '_', 'germanic'],
-    ['de', 'ger', 'Deutsch', 'German', 'https://pronomen.net', true, 'ß', 'germanic'],
-    ['es', 'spa', 'Español', 'Spanish', 'https://pronombr.es', true, 'ñ', 'romance'],
-    ['eo', null, 'Esperanto', 'Esperanto', 'https://pronomejo.net', true, 'ĥ', 'constructed'],
-    ['en', 'eng', 'English', 'English', 'https://en.pronouns.page', true, 'þ', 'germanic'],
-    ['et', 'est', 'Eesti keel', 'Estoanian', 'https://et.pronouns.page', true, 'õ', 'finnish'],
-    ['fo', 'far', 'Føroyskt', 'Faroese', 'https://fornovn.fo', true, 'ð', 'germanic'],
-    ['fr', 'fre', 'Français', 'French', 'https://pronoms.fr', true, 'ç', 'romance'],
-    ['ga', 'gle', 'Gaeilge', 'Irish', 'https://ga.pronouns.page', false, 'á', 'celtic'],
-    ['gl', 'glc', 'Galego', 'Galician', 'https://gl.pronouns.page', false, 'ñ', 'romance'],
-    ['he', 'heb', 'עברית', 'Hebrew', 'https://he.pronouns.page', false, 'ע', 'semitic'],
-    ['hu', 'hun', 'Magyar', 'Hungarian', 'https://hu.pronouns.page', false, 'ő', 'uralic'],
-    ['it', 'ita', 'Italiano', 'Italian', 'https://pronom.it', true, 'à', 'romance'],
-    ['lad', 'lno', 'Ladino', 'Ladin', 'https://lad.pronouns.page', true, 'ny', 'romance', 'Djudezmo'],
-    ['hbs', 'hbs', 'Naški', 'BCMS', 'https://hbs.pronouns.page', false, 'ć', 'slavic', 'BCMS'],
-    ['nl', 'dut', 'Nederlands', 'Dutch', 'https://nl.pronouns.page', true, 'ĳ', 'germanic'],
-    ['nb', 'nor', 'Norsk', 'Norwegian', 'https://nb.pronouns.page', true, 'æ', 'germanic', 'Bokmål'],
-    ['nn', 'nor', 'Norsk', 'Norwegian', 'https://nn.pronouns.page', true, 'æ', 'germanic', 'Nynorsk'],
-    ['pl', 'pol', 'Polski', 'Polish', 'https://zaimki.pl', true, 'ą', 'slavic'],
-    ['pt', 'por', 'Português', 'Portuguese', 'https://pt.pronouns.page', true, 'ã', 'romance'],
-    ['ro', 'rom', 'Română', 'Romanian', 'https://ro.pronouns.page', true, 'ă', 'romance'],
-    ['sv', 'swe', 'Svenska', 'Swedish', 'https://sv.pronouns.page', true, 'å', 'germanic'],
-    ['tr', 'tur', 'Türkçe', 'Turkish', 'https://tr.pronouns.page', true, 'ğ', 'turkic'],
-    ['vi', 'vie', 'Tiếng Việt', 'Vietnamese', 'https://vi.pronouns.page', true, 'ớ', 'vietic'],
-    ['ar', 'ams', 'العربية', 'Arabic', 'https://ar.pronouns.page', true, 'ش', 'semitic', 'الفصحى'],
-    ['ru', 'rus', 'Русский', 'Russian', 'https://ru.pronouns.page', true, 'й', 'slavic'],
-    ['ua', 'ukr', 'Українська', 'Ukrainian', 'https://ua.pronouns.page', true, 'ї', 'slavic'],
-    ['ja', 'jpn', '日本語', 'Japanese', 'https://ja.pronouns.page', true, 'の', 'japonic'],
-    ['ko', 'kor', '한국어', 'Korean', 'https://ko.pronouns.page', false, '인', 'koreanic'],
-    ['yi', 'ydd', 'ייִדיש', 'Yiddish', 'https://yi.pronouns.page', false, 'ש', 'germanic'],
-    ['zh', 'mnd', '中文', 'Mandarin Chinese', 'https://zh.pronouns.page', true, '人', ''],
-    ['tok', null, 'toki pona', 'Toki Pona', 'https://tok.pronouns.page', false, '⊡', 'constructed'],
-] as const;
+    {
+        code: '_',
+        walsCode: null,
+        name: 'Base',
+        nameEnglish: 'Base',
+        url: 'https://pronouns.page',
+        published: false,
+        symbol: '_',
+        family: 'germanic',
+    },
+    {
+        code: 'de',
+        walsCode: 'ger',
+        name: 'Deutsch',
+        nameEnglish: 'German',
+        url: 'https://pronomen.net',
+        published: true,
+        symbol: 'ß',
+        family: 'germanic',
+    },
+    {
+        code: 'es',
+        walsCode: 'spa',
+        name: 'Español',
+        nameEnglish: 'Spanish',
+        url: 'https://pronombr.es',
+        published: true,
+        symbol: 'ñ',
+        family: 'romance',
+    },
+    {
+        code: 'eo',
+        walsCode: null,
+        name: 'Esperanto',
+        nameEnglish: 'Esperanto',
+        url: 'https://pronomejo.net',
+        published: true,
+        symbol: 'ĥ',
+        family: 'constructed',
+    },
+    {
+        code: 'en',
+        walsCode: 'eng',
+        name: 'English',
+        nameEnglish: 'English',
+        url: 'https://en.pronouns.page',
+        published: true,
+        symbol: 'þ',
+        family: 'germanic',
+    },
+    {
+        code: 'et',
+        walsCode: 'est',
+        name: 'Eesti keel',
+        nameEnglish: 'Estoanian',
+        url: 'https://et.pronouns.page',
+        published: true,
+        symbol: 'õ',
+        family: 'finnish',
+    },
+    {
+        code: 'fo',
+        walsCode: 'far',
+        name: 'Føroyskt',
+        nameEnglish: 'Faroese',
+        url: 'https://fornovn.fo',
+        published: true,
+        symbol: 'ð',
+        family: 'germanic',
+    },
+    {
+        code: 'fr',
+        walsCode: 'fre',
+        name: 'Français',
+        nameEnglish: 'French',
+        url: 'https://pronoms.fr',
+        published: true,
+        symbol: 'ç',
+        family: 'romance',
+    },
+    {
+        code: 'ga',
+        walsCode: 'gle',
+        name: 'Gaeilge',
+        nameEnglish: 'Irish',
+        url: 'https://ga.pronouns.page',
+        published: false,
+        symbol: 'á',
+        family: 'celtic',
+    },
+    {
+        code: 'gl',
+        walsCode: 'glc',
+        name: 'Galego',
+        nameEnglish: 'Galician',
+        url: 'https://gl.pronouns.page',
+        published: false,
+        symbol: 'ñ',
+        family: 'romance',
+    },
+    {
+        code: 'he',
+        walsCode: 'heb',
+        name: 'עברית',
+        nameEnglish: 'Hebrew',
+        url: 'https://he.pronouns.page',
+        published: false,
+        symbol: 'ע',
+        family: 'semitic',
+    },
+    {
+        code: 'hu',
+        walsCode: 'hun',
+        name: 'Magyar',
+        nameEnglish: 'Hungarian',
+        url: 'https://hu.pronouns.page',
+        published: false,
+        symbol: 'ő',
+        family: 'uralic',
+    },
+    {
+        code: 'it',
+        walsCode: 'ita',
+        name: 'Italiano',
+        nameEnglish: 'Italian',
+        url: 'https://pronom.it',
+        published: true,
+        symbol: 'à',
+        family: 'romance',
+    },
+    {
+        code: 'lad',
+        walsCode: 'lno',
+        name: 'Ladino',
+        nameEnglish: 'Ladin',
+        url: 'https://lad.pronouns.page',
+        published: true,
+        symbol: 'ny',
+        family: 'romance',
+        extra: 'Djudezmo',
+    },
+    {
+        code: 'hbs',
+        walsCode: 'hbs',
+        name: 'Naški',
+        nameEnglish: 'BCMS',
+        url: 'https://hbs.pronouns.page',
+        published: false,
+        symbol: 'ć',
+        family: 'slavic',
+        extra: 'BCMS',
+    },
+    {
+        code: 'nl',
+        walsCode: 'dut',
+        name: 'Nederlands',
+        nameEnglish: 'Dutch',
+        url: 'https://nl.pronouns.page',
+        published: true,
+        symbol: 'ĳ',
+        family: 'germanic',
+    },
+    {
+        code: 'nb',
+        walsCode: 'nor',
+        name: 'Norsk',
+        nameEnglish: 'Norwegian',
+        url: 'https://nb.pronouns.page',
+        published: true,
+        symbol: 'æ',
+        family: 'germanic',
+        extra: 'Bokmål',
+    },
+    {
+        code: 'nn',
+        walsCode: 'nor',
+        name: 'Norsk',
+        nameEnglish: 'Norwegian',
+        url: 'https://nn.pronouns.page',
+        published: true,
+        symbol: 'æ',
+        family: 'germanic',
+        extra: 'Nynorsk',
+    },
+    {
+        code: 'pl',
+        walsCode: 'pol',
+        name: 'Polski',
+        nameEnglish: 'Polish',
+        url: 'https://zaimki.pl',
+        published: true,
+        symbol: 'ą',
+        family: 'slavic',
+    },
+    {
+        code: 'pt',
+        walsCode: 'por',
+        name: 'Português',
+        nameEnglish: 'Portuguese',
+        url: 'https://pt.pronouns.page',
+        published: true,
+        symbol: 'ã',
+        family: 'romance',
+    },
+    {
+        code: 'ro',
+        walsCode: 'rom',
+        name: 'Română',
+        nameEnglish: 'Romanian',
+        url: 'https://ro.pronouns.page',
+        published: true,
+        symbol: 'ă',
+        family: 'romance',
+    },
+    {
+        code: 'sv',
+        walsCode: 'swe',
+        name: 'Svenska',
+        nameEnglish: 'Swedish',
+        url: 'https://sv.pronouns.page',
+        published: true,
+        symbol: 'å',
+        family: 'germanic',
+    },
+    {
+        code: 'tr',
+        walsCode: 'tur',
+        name: 'Türkçe',
+        nameEnglish: 'Turkish',
+        url: 'https://tr.pronouns.page',
+        published: true,
+        symbol: 'ğ',
+        family: 'turkic',
+    },
+    {
+        code: 'vi',
+        walsCode: 'vie',
+        name: 'Tiếng Việt',
+        nameEnglish: 'Vietnamese',
+        url: 'https://vi.pronouns.page',
+        published: true,
+        symbol: 'ớ',
+        family: 'vietic',
+    },
+    {
+        code: 'ar',
+        walsCode: 'ams',
+        name: 'العربية',
+        nameEnglish: 'Arabic',
+        url: 'https://ar.pronouns.page',
+        published: true,
+        symbol: 'ش',
+        family: 'semitic',
+        extra: 'الفصحى',
+    },
+    {
+        code: 'ru',
+        walsCode: 'rus',
+        name: 'Русский',
+        nameEnglish: 'Russian',
+        url: 'https://ru.pronouns.page',
+        published: true,
+        symbol: 'й',
+        family: 'slavic',
+    },
+    {
+        code: 'ua',
+        walsCode: 'ukr',
+        name: 'Українська',
+        nameEnglish: 'Ukrainian',
+        url: 'https://ua.pronouns.page',
+        published: true,
+        symbol: 'ї',
+        family: 'slavic',
+    },
+    {
+        code: 'ja',
+        walsCode: 'jpn',
+        name: '日本語',
+        nameEnglish: 'Japanese',
+        url: 'https://ja.pronouns.page',
+        published: true,
+        symbol: 'の',
+        family: 'japonic',
+    },
+    {
+        code: 'ko',
+        walsCode: 'kor',
+        name: '한국어',
+        nameEnglish: 'Korean',
+        url: 'https://ko.pronouns.page',
+        published: false,
+        symbol: '인',
+        family: 'koreanic',
+    },
+    {
+        code: 'yi',
+        walsCode: 'ydd',
+        name: 'ייִדיש',
+        nameEnglish: 'Yiddish',
+        url: 'https://yi.pronouns.page',
+        published: false,
+        symbol: 'ש',
+        family: 'germanic',
+    },
+    {
+        code: 'zh',
+        walsCode: 'mnd',
+        name: '中文',
+        nameEnglish: 'Mandarin Chinese',
+        url: 'https://zh.pronouns.page',
+        published: true,
+        symbol: '人',
+        family: '',
+    },
+    {
+        code: 'tok',
+        walsCode: null,
+        name: 'toki pona',
+        nameEnglish: 'Toki Pona',
+        url: 'https://tok.pronouns.page',
+        published: false,
+        symbol: '⊡',
+        family: 'constructed',
+    },
+] as const satisfies readonly LocaleData<string>[];
 
 // 'no' is a macrolanguage
-export type LocaleCode = typeof localeData[number][0] | 'no';
+export type LocaleCode = typeof localeData[number]['code'] | 'no';
 
-export class LocaleDescription<Code extends string = LocaleCode> {
+// The specific values used in the generic are needed to ensure that internally, the class knows that the `code` is a string,
+// and externally, that the code will always be a LocaleCode.
+export class LocaleDescription<
+    Code extends string = LocaleCode,
+> {
     constructor(
         public readonly code: Code,
         public readonly walsCode: string | null,
@@ -58,7 +383,7 @@ export class LocaleDescription<Code extends string = LocaleCode> {
     * console.log(locale.fullName); // 'Norsk (Nynorsk)'
     * ```
     */
-    get fullName(): string {
+    get fullName(): `${string} (${string})` | string {
         return this.extra ? `${this.name} (${this.extra})` : this.name;
     }
 
@@ -70,12 +395,7 @@ export class LocaleDescription<Code extends string = LocaleCode> {
     }
 }
 
-const locales = localeData
-    .map(
-        (data) => new LocaleDescription<typeof data[0]>(
-            ...(data as [typeof data[0], string | null, string, string, string, boolean, string, string, string | null]),
-        ),
-    );
+const locales = localeData.map((data) => parseLocaleData(data));
 
 export default locales;
 
