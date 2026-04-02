@@ -10,7 +10,7 @@ const { $translator, $user } = useNuxtApp();
 const props = defineProps<{
     providerOptions: SocialProvider;
     provider: string;
-    connection: Record<string, string>;
+    connection: Record<string, string> | undefined;
 }>();
 
 const emit = defineEmits<{
@@ -23,7 +23,6 @@ const config = useConfig();
 const dialogue = useDialogue();
 
 const disconnecting = ref(false);
-const connected = ref(!!props.connection);
 const formShown = ref(false);
 
 async function disconnect() {
@@ -39,7 +38,6 @@ async function disconnect() {
         `/api/user/social-connection/${props.provider}/disconnect`,
     )
         .then(() => {
-            connected.value = false;
             formShown.value = false;
             emit('disconnected');
         })
@@ -90,7 +88,7 @@ async function brokenNotice() {
                 <T>user.login.broken</T>
             </button>
         </h4>
-        <span v-if="!connected">
+        <span v-if="connection === undefined">
             <template v-if="providerOptions.instanceRequired">
                 <form
                     v-if="formShown"

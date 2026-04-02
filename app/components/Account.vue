@@ -35,6 +35,7 @@ const profilesAsyncData = useFetch(`/api/profile/get/${user.value.username}?vers
 });
 const { data: socialConnections } = useFetch('/api/user/social-connections', {
     lazy: true,
+    deep: true,
 });
 
 const baseUrl = getUrlForLocale(config.locale);
@@ -581,7 +582,7 @@ const addBrackets = (str: string): string => {
                                 :provider="provider"
                                 :provider-options="providerOptions"
                                 :connection="socialConnections[provider]"
-                                @disconnected="socialConnections[provider] = {}"
+                                @disconnected="delete socialConnections[provider]"
                                 @set-avatar="setAvatar"
                             />
                         </li>
