@@ -1,0 +1,2004 @@
+openapi: 3.2.0
+info:
+  version: 1.0.0
+  title: Pronouns.Page API
+  description: |
+    The Pronouns.Page API allows you to retrieve and manage pronoun data for users.
+    
+    Most of the routes listed here are considered to be public as they do not require authentication.
+    However, some routes may require an API key for access to private or user-specific data.
+    
+    In addition, some routes may take an optional `version` query parameter.
+    This parameter allows you to specify the version of the pronoun data you want to retrieve.
+    If not specified, version 1 will be used by default.
+    
+    > info
+    > We highly recommend using version 2 as that will be are LTS version.
+    > We may remove version 1 entirely in the future.
+    
+    ## Routes
+    Routing standards may be altered in the future as well. We may make a `/v1/` or `/v2/` prefix to the routes.
+    Please check back here for the most up-to-date information.
+  termsOfService: https://en.pronouns.page/terms/
+  contact:
+    name: Support
+    url: https://en.pronouns.page/contact/
+    email: contact@pronouns.page
+  license:
+    name: Opinionated Queer License (OQL) v1.1
+    url: https://oql.avris.it/license/v1.1
+servers:
+  - url: https://pronouns.page/api
+    description: Main (production) server
+  - url: https://{region}.pronouns.page/api
+    description: Language-specific server
+    variables:
+      region:
+        default: en
+        enum:
+          - en
+          - es
+          - fr
+          - de
+          - it
+          - pt
+        description: The language/region of the server to use.
+tags:
+  - name: Pronouns
+    description: Operations related to pronoun data
+  - name: Users
+    description: Operations related to user data
+  - name: Sources
+    description: Operations related to pronoun data sources
+  - name: Dictionary
+    description: Operations related to the pronoun dictionary
+  - name: Inclusivity
+    description: Operations related to inclusivity features
+  - name: Terminology
+    description: Operations related to terminology and definitions
+  - name: Calendar
+    description: Operations related to pronoun-related events and calendar
+paths:
+  /pronouns:
+    get:
+      tags:
+        - Pronouns
+      x-beta: true
+      summary: Retrieve a list of pronouns
+      description: Get a list of all available pronouns.
+      responses:
+        '200':
+          description: A JSON array of pronouns
+          content:
+            application/json:
+              schema:
+                type: object
+                patternProperties:
+                  "^[a-zA-Z]+$":
+                    $ref: '#/components/schemas/Pronoun'
+              example:
+                - canonicalName: he
+                  description: Normative “he/him”
+                  normative: true
+                  morphemes:
+                    pronoun_subject: he
+                    pronoun_object: him
+                    possessive_determiner: his
+                    possessive_pronoun: his
+                    reflexive: himself
+                  pronunciations: { }
+                  plural: false
+                  pluralHonorific: false
+                  aliases:
+                    - he/him
+                  history: ""
+                  pronounceable: true
+                  thirdForm: null
+                  smallForm: null
+                  sourcesInfo: null
+                  nullPronoun: false
+                  examples:
+                    - I think he is very nice.
+                    - I met him recently.
+                    - Is this his dog?
+                    - He told me that the house is his.
+                    - He said he would rather do it himself.
+                    - He is really beautiful.
+                    - He answered the phone.
+                    - He takes good care of his cat.
+                    - He did it all by himself.
+                    - He talks in his sleep.
+                    - He landed the plane safely.
+                    - He argues that…
+                    - Did you buy him his gift?
+                    - I asked him if I can borrow his pencil.
+                    - I talked to him yesterday.
+                    - Would you like to go to the movies with him?
+                    - Can you call him when his cat awakes?
+                    - His graduation starts soon.
+                    - My favorite color is purple, his is yellow.
+                  name: he/him
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /pronouns/{pronoun}:
+    get:
+      x-beta: true
+      tags:
+        - Pronouns
+      summary: Retrieve a specific pronoun set
+      description: Get details of a specific pronoun set by its canonical name.
+      parameters:
+        - name: pronoun
+          in: path
+          required: true
+          description: The canonical name of the pronoun set (e.g., "they/them").
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A JSON object representing the pronoun set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pronoun'
+              example:
+                canonicalName: they/them
+                description: Normative “they/them”
+                normative: true
+                morphemes:
+                  pronoun_subject: they
+                  pronoun_object: them
+                  possessive_determiner: their
+                  possessive_pronoun: theirs
+                  reflexive: themself
+                pronunciations: { }
+                plural: true
+                pluralHonorific: false
+                aliases:
+                  - they/them
+                  - singular they
+                history: ""
+                pronounceable: true
+                thirdForm: null
+                smallForm: null
+                sourcesInfo: null
+                nullPronoun: false
+                examples:
+                  - I think they are very nice.
+                  - I met them recently.
+                  - Is this their dog?
+                  - They told me that the house is theirs.
+                  - They said they would rather do it themself.
+                  - They are really beautiful.
+                  - They answered the phone.
+                  - They take good care of their cat.
+                  - They did it all by themself.
+                  - They talk in their sleep.
+                  - They landed the plane safely.
+                  - They argue that…
+                  - Did you buy them their gift?
+                  - I asked them if I can borrow their pencil.
+                  - I talked to them yesterday.
+                  - Would you like to go to the movies with them?
+                  - Can you call them when their cat awakes?
+                  - Their graduation starts soon.
+                  - My favorite color is purple, theirs is yellow.
+                name: they/them
+        '404':
+          description: Pronoun set not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Pronoun set not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /banner/{pronoun}.png:
+    get:
+      x-beta: true
+      tags:
+        - Pronouns
+      summary: Retrieve a pronoun badge image
+      description: Get a PNG image badge for a specific pronoun set by its canonical name.
+      parameters:
+        - name: pronoun
+          in: path
+          required: true
+          description: The canonical name of the pronoun set (e.g., "they/them").
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A PNG image badge representing the pronoun set
+          content:
+            image/png:
+              schema:
+                contentMediaType: image/png
+        '404':
+          description: Pronoun set not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Pronoun set not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /sources:
+    get:
+      tags:
+        - Sources
+      summary: Retrieve a list of pronoun data sources
+      description: Get a list of all sources used for pronoun data.
+      responses:
+        '200':
+          description: A JSON array of sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  $ref: '#/components/schemas/Source'
+              example:
+                - id: 01ERQRCV0TW0E5SEGTKJ7KKE18
+                  locale: en
+                  pronouns: ze
+                  type: Book
+                  author: K. A. ^Cook
+                  title: The Differently Animated and Queer Society
+                  extra: A short story from a collection called “Crooked Words” by K. A. Cook
+                  year: 2013
+                  fragments: >-
+                    Pat couldn’t help a slight frown as ze got out of hir car. It wasn’t likely
+                    that someone was going to try and mug a zombie, but even so, the neighbourhood didn’t
+                    seem all that prosperous. There weren’t even too many cars around, just one down
+                    the other end of the street and a rusty bike chained to a light post.|Maybe ze shouldn’t
+                    have waited until ze’d be the last to arrive. What if everyone had come, decided
+                    that nobody was coming, and gone home already? What if ze was the only one to come
+                    at all?@This will be fine, Pat told hirself, in what felt like a ridiculous attempt
+                    to bolster hir courage. If ze had summoned up the courage for hir last job interview—and
+                    Pat thought ze would have gotten it despite being undead if ze felt remotely inclined
+                    to try and pass, something that annoyed hir job seeker support officer no end—then
+                    ze could summon up the courage to do this. This should be easier than a job interview!
+                  comment:
+                  link:
+                  submitter_id: 01EP5KZNBCCAD2024012HFMCR3
+                  approved: 1
+                  deleted: 0
+                  base_id:
+                  key:
+                  images:
+                  spoiler: 0
+                  submitter: szymon
+                  versions:
+                    -
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /sources/{id}:
+    get:
+      tags:
+        - Sources
+      summary: Retrieve a specific pronoun data source
+      description: Get details of a specific pronoun data source by its ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the pronoun data source.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A JSON object representing the pronoun data source
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Source'
+              example:
+                id: 01ERQRCV0TW0E5SEGTKJ7KKE18
+                locale: en
+                pronouns: ze
+                type: Book
+                author: K. A. ^Cook
+                title: The Differently Animated and Queer Society
+                extra: A short story from a collection called “Crooked Words” by K. A. Cook
+                year: 2013
+                fragments: >
+                  Pat couldn’t help a slight frown as ze got out of hir car. It wasn’t likely
+                  that someone was going to try and mug a zombie, but even so, the neighbourhood didn’t
+                  seem all that prosperous. There weren’t even too many cars around, just one down
+                  the other end of the street and a rusty bike chained to a light post.|Maybe ze shouldn’t
+                  have waited until ze’d be the last to arrive. What if everyone had come, decided
+                  that nobody was coming, and gone home already? What if ze was the only one to come
+                  at all? This will be fine, Pat told hirself, in what felt like a ridiculous attempt
+                  to bolster hir courage. If ze had summoned up the courage for hir last job interview—and
+                  Pat thought ze would have gotten it despite being undead if ze felt remotely inclined
+                  to try and pass, something that annoyed hir job seeker support officer no end—then
+                  ze could summon up the courage to do this. This should be easier than a job interview!
+                comment:
+                link:
+                submitter_id: 01EP5KZNBCCAD2024012HFMCR3
+                approved: 1
+                deleted: 0
+                base_id:
+                key:
+                images:
+                spoiler: 0
+                submitter: szymon
+                versions:
+                  -
+        '404':
+          description: Source not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Source not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /nouns:
+    get:
+      tags:
+        - Dictionary
+      summary: Retrieve a list of gendered nouns
+      description: Get a list of all available gendered nouns.
+      responses:
+        '200':
+          description: A JSON array of gendered nouns
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  $ref: '#/components/schemas/Noun'
+              example:
+                - id: 01JBXS13H8311MFPJYEXCPFZZJ
+                  key: "(un)manned"
+                  words:
+                    masc:
+                      singular:
+                        - "(un)manned"
+                    fem:
+                      singular:
+                        - "(un)womanned"
+                    neutr:
+                      singular:
+                        - "(un)attended"
+                        - "(un)crewed"
+                        - "(un)piloted"
+                        - "(un)armed"
+                        - "(un)staffed"
+                        - "(un)occupied"
+                  classInstance:
+                  categories:
+                    - adjective
+                  sources:
+                    -
+                  approved: true
+                  base:
+                  author: tymk
+                  sourcesData:
+                    -
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /nouns/search/{id}:
+    get:
+      tags:
+        - Dictionary
+      summary: Retrieve a specific gendered noun
+      description: Get details of a specific gendered noun by its ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the gendered noun.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A JSON object representing the gendered noun
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Noun'
+              example:
+                id: 01JBXS13H8311MFPJYEXCPFZZJ
+                key: "(un)manned"
+                words:
+                  masc:
+                    singular:
+                      - "(un)manned"
+                  fem:
+                    singular:
+                      - "(un)womanned"
+                  neutr:
+                    singular:
+                      - "(un)attended"
+                      - "(un)crewed"
+                      - "(un)piloted"
+                      - "(un)armed"
+                      - "(un)staffed"
+                      - "(un)occupied"
+                classInstance:
+                categories:
+                  - adjective
+                sources:
+                  -
+                approved: true
+                base:
+                author: tymk
+                sourcesData:
+                  -
+        '404':
+          description: Noun not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Noun not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /inclusive:
+    get:
+      tags:
+        - Inclusivity
+      summary: Retrieve inclusivity features
+      description: Get a list of inclusivity features.
+      responses:
+        '200':
+          description: A JSON array of inclusivity features
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  $ref: '#/components/schemas/Inclusive'
+              example:
+                - id: "01GYEG2T9H00PSTX8B0N7EWG6Z"
+                  insteadOf: '"he/she"|"he or she"'
+                  say: "he/she/they (formal)|he, she, or they (formal)|they (formal)"
+                  because: >
+                    Putting “he/she” or “him/her” in a sentence where the person is hypothetical
+                    or the gender of the person is unknown assumes that the person it's referring to
+                    uses either he/him or she/her pronouns, which some people do not.
+                  locale: en
+                  approved: 1
+                  base_id:
+                  author_id:
+                  categories: transgender,intersex
+                  links:
+                    -
+                  deleted: 0
+                  clarification:
+                  author:
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Not implemented
+              example:
+                error: Not implemented
+  /inclusive/search/{id}:
+    get:
+      tags:
+        - Inclusivity
+      summary: Retrieve a specific inclusivity feature
+      description: Get details of a specific inclusivity feature by its ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the inclusivity feature.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A JSON object representing the inclusivity feature
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Inclusive'
+              example:
+                id: "01GYEG2T9H00PSTX8B0N7EWG6Z"
+                insteadOf: '"he/she"|"he or she"'
+                say: "he/she/they (formal)|he, she, or they (formal)|they (formal)"
+                because: >
+                  Putting “he/she” or “him/her” in a sentence where the person is hypothetical
+                  or the gender of the person is unknown assumes that the person it's referring to
+                  uses either he/him or she/her pronouns, which some people do not.
+                locale: en
+                approved: 1
+                base_id:
+                author_id:
+                categories: transgender,intersex
+                links:
+                  -
+                deleted: 0
+                clarification:
+                author:
+        '404':
+          description: Feature not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Feature not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /terms:
+    get:
+      tags:
+        - Terminology
+      summary: Retrieve a list of terminology definitions
+      description: Get a list of all terminology definitions.
+      responses:
+        '200':
+          description: A JSON array of terminology definitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  $ref: '#/components/schemas/Term'
+              example:
+                - id: 01K2FVW0TRKB02HB3JQJZTG5G4
+                  term: A-spectrum|aspec
+                  original: "{Asexual}|{Aromantic}"
+                  definition: an umbrella term referring to the {aromantic spectrum} and the {asexual
+                    spectrum} as well as other types of anattractional identities such as aplatonic
+                    or nonaesthetic. It may also sometimes be used to refer to other spectrums that
+                    begin with A such as agender. Using it only with reference to asexuality is mistaken
+                    and leads to {aromantic erasure}.
+                  locale: en
+                  approved: 1
+                  base_id:
+                  author_id: 01GFNSEW85S3M7YBQGZ4CGF8YF
+                  deleted: 0
+                  flags:
+                    -
+                  category: sexual orientation,romantic orientation,tertiary orientation
+                  images: 01HKEAQJME4R6S7KBSRYJ00ASC,01F8JVNH9FH9DKCJDW1R5J7B0E,01K2FVVR8BQF6S2A2TV4GG68B6,01K2FVVSBGTBNZH85FR7TPDB2S,01K2FVVSWJ2A96WHHSBKSBECXB,01K2FVVWNT1W830F172W996RCG,01K2FVVWV6H91ZDDJ2C9S1J8V6,01K2FVVX0AJ1XERT6F4032P23S,01K2FVVX3K6EMW5C5D6Q06BATP,01K2FVVX6VDEV7PPSQMB8K0G3Z
+                  key: aspec
+                  author: Annastarlight
+                  versions:
+                    - id: 01FCTYYEYASZ6WJHXQ25S4Q5J5
+                      term: A-spektrum, aspek
+                      original: ang. a-spectrum, aspec
+                      definition: |-
+                        termin zbiorczy obejmujący {#Spektrum aromantyczności=spektrum aromantyczności} i {#Spektrum aseksualności=spektrum aseksualności}.
+                        Używanie go do opisywania wyłącznie spektrum aseksualności jest błędne i prowadzi do {#Wymazywanie aromantyczności=wymazywania aromantyczności}.
+                        Na {https://sapphic-squirrel.tumblr.com/post/189130109062/hello-everyone-i-want-to-present-a-community-flag=alternatywnej wersji flagi} znajduje się aloes.
+                      locale: pl
+                      approved: 1
+                      base_id:
+                      author_id: 01EP5KZNBCCAD2024012HFMCR3
+                      deleted: 0
+                      flags:
+                        -
+                      category: orientacja seksualna,orientacja romantyczna
+                      images: 01EX5FA37QHQCEEBBC0W889ZEH,01F8JVNH9FH9DKCJDW1R5J7B0E
+                      key: aspec
+                      author: szymon
+  /terms/search/{id}:
+    get:
+      tags:
+        - Terminology
+      summary: Retrieve a specific terminology definition
+      description: Get details of a specific terminology definition by its ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the terminology definition.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A JSON object representing the terminology definition
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Term'
+              example:
+                id: 01K2FVW0TRKB02HB3JQJZTG5G4
+                term: A-spectrum|aspec
+                original: "{Asexual}|{Aromantic}"
+                definition: an umbrella term referring to the {aromantic spectrum} and the {asexual
+                  spectrum} as well as other types of anattractional identities such as aplatonic
+                  or nonaesthetic. It may also sometimes be used to refer to other spectrums that
+                  begin with A such as agender. Using it only with reference to asexuality is mistaken
+                  and leads to {aromantic erasure}.
+                locale: en
+                approved: 1
+                base_id:
+                author_id: 01GFNSEW85S3M7YBQGZ4CGF8YF
+                deleted: 0
+                flags:
+                  -
+                category: sexual orientation,romantic orientation,tertiary orientation
+                images: 01HKEAQJME4R6S7KBSRYJ00ASC,01F8JVNH9FH9DKCJDW1R5J7B0E,01K2FVVR8BQF6S2A2TV4GG68B6,01K2FVVSBGTBNZH85FR7TPDB2S,01K2FVVSWJ2A96WHHSBKSBECXB,01K2FVVWNT1W830F172W996RCG,01K2FVVWV6H91ZDDJ2C9S1J8V6,01K2FVVX0AJ1XERT6F4032P23S,01K2FVVX3K6EMW5C5D6Q06BATP,01K2FVVX6VDEV7PPSQMB8K0G3Z
+                key: aspec
+                author: Annastarlight
+                versions:
+                  - id: 01FCTYYEYASZ6WJHXQ25S4Q5J5
+                    term: A-spektrum, aspek
+                    original: ang. a-spectrum, aspec
+                    definition: |-
+                      termin zbiorczy obejmujący {#Spektrum aromantyczności=spektrum aromantyczności} i {#Spektrum aseksualności=spektrum aseksualności}.
+                      Używanie go do opisywania wyłącznie spektrum aseksualności jest błędne i prowadzi do {#Wymazywanie aromantyczności=wymazywania aromantyczności}.
+                      Na {https://sapphic-squirrel.tumblr.com/post/189130109062/hello-everyone-i-want-to-present-a-community-flag=alternatywnej wersji flagi} znajduje się aloes.
+                    locale: pl
+                    approved: 1
+                    base_id:
+                    author_id: 01EP5KZNBCCAD2024012HFMCR3
+                    deleted: 0
+                    flags:
+                      -
+                    category: orientacja seksualna,orientacja romantyczna
+                    images: 01EX5FA37QHQCEEBBC0W889ZEH,01F8JVNH9FH9DKCJDW1R5J7B0E
+                    key: aspec
+                    author: szymon
+        '404':
+          description: Term not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Term not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /profile/get/{username}:
+    get:
+      tags:
+        - Users
+      summary: Retrieve pronouns for a specific user
+      description: Get the pronouns associated with a specific username.
+      parameters:
+        - name: username
+          in: path
+          required: true
+          description: The username of the user whose pronouns are to be retrieved.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A JSON object representing the user's pronouns
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/User'
+              example:
+                username: johndoe
+                pronouns: they/them
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /profile/get-id/{id}:
+    get:
+      tags:
+        - Users
+      summary: Retrieve pronouns for a specific user by ID
+      description: Get the pronouns associated with a specific user ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the user whose pronouns are to be retrieved.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A JSON object representing the user's pronouns
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/User'
+              example:
+                id: 1
+                pronouns: they/them
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /user/social-lookup/{provider}/{identifier}:
+    get:
+      tags:
+        - Users
+      summary: Retrieve pronouns for a user by social media identifier
+      description: Get the pronouns associated with a user based on their social media provider and identifier.
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          description: The social media provider (e.g., "twitter", "github").
+          schema:
+            type: string
+        - name: identifier
+          in: path
+          required: true
+          description: The unique identifier for the user on the specified social media platform.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The external identifier of the user
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: 'therealbenpai'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /calendar/today:
+    get:
+      tags:
+        - Calendar
+      summary: Retrieve today's pronoun-related events
+      description: Get a list of pronoun-related events happening today.
+      responses:
+        '200':
+          description: A JSON array of today's pronoun-related events
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Calendar'
+              example:
+                day: '2025-09-18'
+                link: https://en.pronouns.page/calendar/2025-09-18
+                image: https://en.pronouns.page/calendar/en/2025-09-18.png
+                message: |-
+                  [English] 2025-09-18
+
+                  We're celebrating/commemorating:
+                   - HIV/AIDS and Aging Awareness Day
+                   - Bisexual Awareness Week
+                   - Suicide Prevention Month
+                   - Diversity Month (Uruguay)
+
+                  https://en.pronouns.page/calendar/2025-09-18
+                events:
+                  - HIV/AIDS and Aging Awareness Day
+                  - Bisexual Awareness Week
+                  - Suicide Prevention Month
+                  - Diversity Month (Uruguay)
+                eventsRaw:
+                  - name: hiv_aging_awareness_day
+                    display:
+                      type: flag
+                      name: _red-ribbon
+                    month: 9
+                    level: 3
+                    terms:
+                      - aids
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+                  - name: bisexual_week
+                    display:
+                      type: flag
+                      name: Bisexual
+                    month: 9
+                    level: 1
+                    terms:
+                      - bisexual
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+                  - name: suicide_prevention_month
+                    display:
+                      type: flag
+                      name: _yellow-ribbon
+                    month: 9
+                    level: 0
+                    terms: [ ]
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+                  - name: Diversity Month (Uruguay)
+                    display:
+                      type: flag
+                      name: LGBTQ
+                    month: 9
+                    level: 0
+                    terms: [ ]
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+  /calendar/{date}:
+    get:
+      tags:
+        - Calendar
+      summary: Retrieve pronoun-related events for a specific date
+      description: Get a list of pronoun-related events happening on a specific date.
+      parameters:
+        - name: date
+          in: path
+          required: true
+          description: "The date for which to retrieve pronoun-related events (format: YYYY-MM-DD)."
+          schema:
+            type: string
+            format: date
+            example: 2024-06-01
+      responses:
+        '200':
+          description: A JSON array of pronoun-related events for the specified date
+          content:
+            application/json:
+              schema:
+                type: object
+                $ref: '#/components/schemas/Calendar'
+              example:
+                day: '2025-09-18'
+                link: https://en.pronouns.page/calendar/2025-09-18
+                image: https://en.pronouns.page/calendar/en/2025-09-18.png
+                message: |-
+                  [English] 2025-09-18
+
+                  We're celebrating/commemorating:
+                   - HIV/AIDS and Aging Awareness Day
+                   - Bisexual Awareness Week
+                   - Suicide Prevention Month
+                   - Diversity Month (Uruguay)
+
+                  https://en.pronouns.page/calendar/2025-09-18
+                events:
+                  - HIV/AIDS and Aging Awareness Day
+                  - Bisexual Awareness Week
+                  - Suicide Prevention Month
+                  - Diversity Month (Uruguay)
+                eventsRaw:
+                  - name: hiv_aging_awareness_day
+                    display:
+                      type: flag
+                      name: _red-ribbon
+                    month: 9
+                    level: 3
+                    terms:
+                      - aids
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+                  - name: bisexual_week
+                    display:
+                      type: flag
+                      name: Bisexual
+                    month: 9
+                    level: 1
+                    terms:
+                      - bisexual
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+                  - name: suicide_prevention_month
+                    display:
+                      type: flag
+                      name: _yellow-ribbon
+                    month: 9
+                    level: 0
+                    terms: [ ]
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+                  - name: Diversity Month (Uruguay)
+                    display:
+                      type: flag
+                      name: LGBTQ
+                    month: 9
+                    level: 0
+                    terms: [ ]
+                    timeDescription:
+                    localCalendar:
+                    yearCondition:
+                    comment:
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Internal server error
+components:
+  securitySchemes:
+    APIKeyHeader:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        The API key used to authenticate requests.
+
+        > info
+        > Note: This key is only required for requests that access private or user-specific data.
+  schemas:
+    MorphemeData:
+      type: object
+      title: Morpheme Data
+      required:
+        - pronoun_subject
+        - pronoun_object
+        - possessive_determiner
+        - possessive_pronoun
+        - reflexive
+      properties:
+        pronoun_subject:
+          type: string
+          description: Subject pronoun (e.g., "they").
+          example: they
+        pronoun_object:
+          type: string
+          description: Object pronoun (e.g., "them").
+          example: them
+        possessive_determiner:
+          type: string
+          description: Possessive determiner (e.g., "their").
+          example: their
+        possessive_pronoun:
+          type: string
+          description: Possessive pronoun (e.g., "theirs").
+          example: theirs
+        reflexive:
+          type: string
+          description: Reflexive pronoun (e.g., "themself").
+          example: themself
+    Pronoun:
+      type: object
+      title: Pronoun Data
+      required:
+        - canonicalName
+        - description
+        - normative
+        - morphemes
+        - pronunciations
+        - plural
+        - pluralHonorific
+        - pronounceable
+        - nullPronoun
+        - name
+      properties:
+        canonicalName:
+          type: string
+          description: The canonical name of the pronoun set (e.g., "they/them").
+          example: they/them
+        description:
+          type: string
+          description: A brief description of the pronoun set.
+        normative:
+          type: boolean
+          description: Indicates if the pronoun set is considered normative.
+          example: true
+        morphemes:
+          type: object
+          description: The morpheme data for the pronoun set.
+          $ref: '#/components/schemas/MorphemeData'
+        pronunciations:
+          type: object
+          description: Pronunciation guides for the pronoun set.
+        plural:
+          type: boolean
+          description: Indicates if the pronoun set is plural.
+          example: true
+        pluralHonorific:
+          type: boolean
+          description: Indicates if the pronoun set is a plural honorific.
+          example: false
+        aliases:
+          type: array
+          description: Alternative names or aliases for the pronoun set.
+          items:
+            type: string
+        history:
+          type: string
+          description: Historical context or notes about the pronoun set.
+        pronounceable:
+          type: boolean
+          description: Indicates if the pronoun set is easily pronounceable.
+          example: true
+        thirdForm:
+          type: string
+          description: A third form of the pronoun set, if applicable.
+        smallForm:
+          type: string
+          description: A smaller or abbreviated form of the pronoun set, if applicable.
+        sourcesInfo:
+          type: string
+          description: Information about the sources of the pronoun set.
+        nullPronoun:
+          type: boolean
+          description: Indicates if the pronoun set is a null pronoun.
+          example: false
+        examples:
+          type: array
+          description: Example sentences or phrases using the pronoun set.
+          items:
+            type: string
+        name:
+          type: string
+          description: A human-readable name for the pronoun set.
+          example: They/Them
+    Source:
+      type: object
+      required:
+        - id
+        - locale
+        - pronouns
+        - type
+        - author
+        - title
+        - extra
+        - year
+        - fragments
+        - link
+        - submitter_id
+        - approved
+        - deleted
+        - submitter
+      properties:
+        id:
+          type: string
+          example: 01EP5KZNBCCAD2024012HFMCR3
+        locale:
+          type: string
+          example: en
+        pronouns:
+          type: string
+          example: they
+        type:
+          type: string
+          example: Book
+          enum:
+            - Book
+            - Article
+            - Website
+        author:
+          type: string
+          example: K. A. Cook
+        title:
+          type: string
+          example: Crooked Words
+        extra:
+          type: string
+          example: A short story from a collection called “Crooked Words” by K. A. Cook
+        year:
+          type: integer
+          example: 2019
+        fragments:
+          type: string
+          example: >
+            Pat couldn’t help a slight frown as ze got out of hir car. It wasn’t likely
+            that someone was going to try and mug a zombie, but even so, the neighbourhood didn’t
+            seem all that prosperous. There weren’t even too many cars around, just one down
+            the other end of the street and a rusty bike chained to a light post.|Maybe ze shouldn’t
+            have waited until ze’d be the last to arrive. What if everyone had come, decided
+            that nobody was coming, and gone home already? What if ze was the only one to come
+            at all?@This will be fine, Pat told hirself, in what felt like a ridiculous attempt
+            to bolster hir courage. If ze had summoned up the courage for hir last job interview—and
+            Pat thought ze would have gotten it despite being undead if ze felt remotely inclined
+            to try and pass, something that annoyed hir job seeker support officer no end—then
+            ze could summon up the courage to do this. This should be easier than a job interview!
+        comment:
+          type: string
+          example: First known non-normative use of singular they in published fiction.
+          nullable: true
+        link:
+          type: string
+          example: https://www.kacook.com/crooked-words
+          nullable: true
+        submitter_id:
+          type: string
+          example: 01EP5KZNBCCAD2024012HFMCR3
+        approved:
+          type: integer
+          example: 1
+          enum:
+            - 0
+            - 1
+        deleted:
+          type: integer
+          example: 0
+          enum:
+            - 0
+            - 1
+        base_id:
+          type: string
+          example: null
+          nullable: true
+        key:
+          type: string
+          example: 2024/01/01/they-crooked-words
+          nullable: true
+        images:
+          type: string
+          example: null
+          nullable: true
+        spoiler:
+          type: integer
+          example: 0
+          enum:
+            - 0
+            - 1
+        submitter:
+          type: string
+          example: Jane Doe
+        versions:
+          type: array
+          items:
+            type: string
+            example: 01EP5KZNBCCAD2024012HFMCR3
+            nullable: true
+    NounGenderValues:
+      type: object
+      properties:
+        plural:
+          type: array
+          items:
+            type: string
+            example: "(un)manned"
+        singular:
+          type: array
+          items:
+            type: string
+            example: "(un)manned"
+    Noun:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 01JBXS13H8311MFPJYEXCPFZZJ
+        key:
+          type: string
+          example: "(un)manned"
+        words:
+          type: object
+          properties:
+            masc:
+              type: object
+              $ref: '#/components/schemas/NounGenderValues'
+            fem:
+              type: object
+              $ref: '#/components/schemas/NounGenderValues'
+            neutr:
+              type: object
+              $ref: '#/components/schemas/NounGenderValues'
+        classInstance:
+          type: string
+          example:
+          nullable: true
+        categories:
+          type: array
+          items:
+            type: string
+            example: adjective
+            enum:
+              - noun
+              - verb
+              - adverb
+              - adjective
+              - preposition
+              - conjunction
+              - interjection
+              - determiner
+              - pronoun
+              - article
+              - other
+        sources:
+          type: array
+          items:
+            type: string
+            example: 01ERQRCV0TW
+        approved:
+          type: boolean
+          example: true
+        base:
+          type: string
+          example: null
+          nullable: true
+        author:
+          type: string
+          example: Jane Doe
+        sourcesData:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/Source'
+      required:
+        - id
+        - key
+        - words
+        - categories
+        - sources
+        - approved
+        - author
+    Inclusive:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 01GYEG2T9H00PSTX8B0N7EWG6Z
+        insteadOf:
+          type: string
+          example: "“he/she”|“he or she”"
+        say:
+          type: string
+          example: "he/she/they (formal)|he, she, or they (formal)|they (formal)"
+        because:
+          type: string
+          example: >
+            Putting “he/she” or “him/her” in a sentence where the person is hypothetical
+            or the gender of the person is unknown assumes that the person it's referring to
+            uses either he/him or she/her pronouns, which some people do not.
+        locale:
+          type: string
+          example: en
+        approved:
+          type: integer
+          example: 1
+          enum:
+            - 0
+            - 1
+        base_id:
+          type: string
+          example: null
+          nullable: true
+        author_id:
+          type: string
+          example: null
+          nullable: true
+        categories:
+          type: string
+          example: transgender,intersex
+        links:
+          type: array
+          items:
+            type: string
+            example: null
+            nullable: true
+        deleted:
+          type: integer
+          example: 1
+          enum:
+            - 0
+            - 1
+        clarification:
+          type: string
+          example: null
+          nullable: true
+        author:
+          type: string
+          example: null
+          nullable: true
+      required:
+        - id
+        - insteadOf
+        - say
+        - because
+        - locale
+        - approved
+        - categories
+        - deleted
+    TermVersion:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 01FCTYYEYASZ6WJHXQ25S4Q5J5
+        term:
+          type: string
+          example: A-spektrum, aspek
+        original:
+          type: string
+          example: ang. a-spectrum, aspec
+        definition:
+          type: string
+          example: |-
+            termin zbiorczy obejmujący {#Spektrum aromantyczności=spektrum aromantyczności} i {#Spektrum aseksualności=spektrum aseksualności}.
+            Używanie go do opisywania wyłącznie spektrum aseksualności jest błędne i prowadzi do {#Wymazywanie aromantyczności=wymazywania aromantyczności}.
+            Na {https://sapphic-squirrel.tumblr.com/post/189130109062/hello-everyone-i-want-to-present-a-community-flag=alternatywnej wersji flagi} znajduje się aloes.
+        locale:
+          type: string
+          example: pl
+        approved:
+          type: integer
+          example: 1
+          enum:
+            - 0
+            - 1
+        base_id:
+          type: string
+          example: null
+          nullable: true
+        author_id:
+          type: string
+          example: 01EP5KZNBCCAD2024012HFMCR3
+        deleted:
+          type: integer
+          example: 0
+          enum:
+            - 0
+            - 1
+        flags:
+          type: array
+          items:
+            type: string
+            example:
+        category:
+          type: string
+          example: orientacja seksualna,orientacja romantyczna
+        images:
+          type: string
+          example: 01EX5FA37QHQCEEBBC0W889ZEH,01F8JVNH9FH9DKCJDW1R5J7B0E
+        key:
+          type: string
+          example: aspec
+        author:
+          type: string
+          example: szymon
+      required:
+        - id
+        - term
+        - original
+        - definition
+        - locale
+        - approved
+        - base_id
+        - author_id
+        - deleted
+        - flags
+        - category
+        - images
+        - key
+        - author
+    Term:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/TermVersion'
+        - type: object
+          properties:
+            versions:
+              type: array
+              items:
+                type: object
+                $ref: '#/components/schemas/TermVersion'
+    ProfileOption:
+      type: object
+      properties:
+        icon:
+          type: string
+          example: keyboard
+        description:
+          type: string
+          example: Online
+        colour:
+          type: string
+          example: blue
+        style:
+          type: string
+          example: italics
+      required:
+        - icon
+        - description
+        - colour
+        - style
+    ProfileName:
+      type: object
+      properties:
+        pronunciation:
+          type: string
+          example: /ˈbɛnʤəmən/
+        voice:
+          type: string
+          example: gb
+        value:
+          type: string
+          example: Benjamin
+        opinion:
+          type: string
+          example: yes
+      required:
+        - pronunciation
+        - voice
+        - value
+        - opinion
+    ProfilePronoun:
+      type: object
+      properties:
+        value:
+          type: string
+          example: they/them
+        opinion:
+          type: string
+          example: yes
+      required:
+        - value
+        - opinion
+    ProfileLinkMetadata:
+      type: object
+      properties:
+        favicon:
+          type: string
+          example: https://cdn.pronouns.page/favicon-cache/e9ee534650d78e4fe2afdafd2b223102c9c78b5f6488187c0a1dc40dd58068c8.png
+        relMe:
+          type: array
+          items:
+            type: string
+            example: null
+            nullable: true
+        nodeinfo:
+          type: object
+          example: null
+          nullable: true
+      required:
+        - favicon
+        - relMe
+        - nodeinfo
+    ProfileWord:
+      type: object
+      properties:
+        value:
+          type: string
+          example: Developer
+        opinion:
+          type: string
+          example: yes
+      required:
+        - value
+        - opinion
+    ProfileWordSection:
+      properties:
+        header:
+          type: string
+          example: Occupation
+        words:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfileWord'
+      required:
+        - header
+        - words
+    ProfileTimezone:
+      type: object
+      properties: 
+        tz:
+          type: string
+          example: America/New_York
+        area:
+          type: boolean
+          example: true
+        loc:
+          type: boolean
+          example: false
+    ProfileCircle:
+      type: object
+      properties:
+        username:
+          type: string
+          example: Jai-Fern
+        avatar:
+          type: string
+          example: https://cdn.pronouns.page/images/01GYZD29DF3TQ09AXWDWXFW6M2-avatar.png
+        circleMutual:
+          type: boolean
+          example: true
+        locale:
+          type: string
+          example: en
+        relationship:
+          type: string
+          example: Best friend
+      required:
+        - username
+        - avatar
+        - circleMutual
+        - locale
+        - relationship
+    ProfileCustomEvent:
+      type: object
+      properties:
+        icon:
+          type: string
+          example: user
+        name:
+          type: string
+          example: Birthday
+        month:
+          type: integer
+          example: 12
+        day:
+          type: integer
+          example: 18
+        comment:
+          type: string
+          example: ""
+      required:
+        - icon
+        - name
+        - month
+        - day
+        - comment
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 01GXD9R0GJKVJGKT393H379QF0
+        opinions:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfileOption'
+        names:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfileName'
+        pronouns:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfilePronoun'
+        description:
+          type: string
+          example: I am an avid reader and writer.
+        age:
+          type: integer
+          example: 17
+          nullable: true
+        links:
+          type: array
+          items:
+            type: string
+            example: https://cake.avris.it/gA1
+        linksMetadata:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfileLinkMetadata'
+        verifiedLinks:
+          type: array
+          items:
+            type: object
+            example: {}
+        flags:
+          type: array
+          items:
+            type: string
+            example: Asexual
+        customFlags:
+          type: array
+          items:
+            type: string
+            example: null
+            nullable: true
+        words:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfileWordSection'
+        birthday:
+          type: string
+          example: 2001-05-15
+          format: date
+          nullable: true
+        timezone:
+          type: object
+          $ref: '#/components/schemas/ProfileTimezone'
+          nullable: true
+        teamName:
+          type: string
+          example: Benjamin
+          nullable: true
+        footerName:
+          type: string
+          example: Benjamin
+          nullable: true
+        footerAreas:
+          type: array
+          items:
+            type: string
+            example: Moderation
+        credentials:
+          type: array
+          items:
+            type: string
+            example: null
+            nullable: true
+        credentialsLevel:
+          type: string
+          example: null
+          nullable: true
+        credentialsName:
+          type: string
+          example: null
+          nullable: true
+        card:
+          type: string
+          example: https://cdn.pronouns.page/card/en/therealbenpai-01JYF9P18ZFZVEXVY6K96CA0TC.png
+          nullable: true
+        cardDark:
+          type: string
+          example: https://cdn.pronouns.page/card/en/therealbenpai-01JYF950M2CYBBP2F0902PDNP3-dark.png
+          nullable: true
+        circle:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfileCircle'
+        sensitive:
+          type: array
+          items:
+            type: string
+            example: null
+            nullable: true
+        events:
+          type: array
+          items:
+            type: string
+            example: holocaust_remembrance_day
+        customEvents:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/ProfileCustomEvent'
+        visibility:
+          type: integer
+          example: 0
+          enum:
+            - 0
+            - 1
+            - 2
+        access:
+          type: boolean
+          example: true
+        lastUpdate:
+          type: string
+          example: 01JY7W5WRKKKGK9WW8AQ6ZKZDX
+      required:
+        - id
+        - options
+        - names
+        - pronouns
+        - description
+        - age
+        - links
+        - linksMetadata
+        - verifiedLinks
+        - flags
+        - customFlags
+        - words
+        - birthday
+        - timezone
+        - teamName
+        - footerName
+        - footerAreas
+        - credentials
+        - credentialsLevel
+        - credentialsName
+        - card
+        - cardDark
+        - circle
+        - sensitive
+        - events
+        - customEvents
+        - visibility
+        - access
+        - lastUpdate
+    User:
+      type: object
+      properties: 
+        username:
+          type: string
+          example: therealbenpai
+        id:
+          type: string
+          example: 01GXD9NBMKM6B5867WDRZF4XNZ
+        avatarSource:
+          type: string
+          example: gravatar
+        bannedReason:
+          type: string
+          example: null
+          nullable: true
+        bannedTerms:
+          type: array
+          items:
+            type: string
+            example: null
+        bannedBy:
+          type: string
+          example: null
+          nullable: true
+        team:
+          type: integer
+          example: 1
+          enum:
+            - 0
+            - 1
+        personally:
+          type: string
+          example: null
+          nullable: true
+        emailHash:
+          type: string
+          example: d09269fb5d35013fc68864abaeb3cd3eeecb9e7224463e2b9b7f25d6657d7b2e
+        avatar:
+          type: string
+          example: https://gravatar.com/avatar/d09269fb5d35013fc68864abaeb3cd3eeecb9e7224463e2b9b7f25d6657d7b2e?d=https%3A%2F%2Favi.avris.it%2Fshape-240%2FdGhlcmVhbGJlbnBhaQ%3D%3D.png&s=240
+        profiles:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/Profile'
+      required:
+        - username
+        - id
+        - avatarSource
+        - bannedReason
+        - bannedTerms
+        - bannedBy
+        - team
+        - personally
+        - emailHash
+        - avatar
+        - profiles
+    CalendarEventDisplay:
+      type: object
+      properties:
+        type:
+          type: string
+          example: flag
+        name:
+          type: string
+          example: _red-ribbon
+      required:
+        - type
+        - name
+    CalendarEvent:
+      type: object
+      properties:
+        name:
+          type: string
+          example: hiv_aging_awareness_day
+        display:
+          type: object
+          $ref: '#/components/schemas/CalendarEventDisplay'
+        month:
+          type: integer
+          example: 9
+        level:
+          type: integer
+          example: 3
+        terms:
+          type: array
+          items:
+            type: string
+            example: aids
+        timeDescription:
+          type: string
+          nullable: true
+        localCalendar:
+          type: string
+          nullable: true
+        yearCondition:
+          type: string
+          nullable: true
+        comment:
+          type: string
+          nullable: true
+      required:
+        - name
+        - display
+        - month
+        - level
+        - terms
+        - timeDescription
+        - localCalendar
+        - yearCondition
+        - comment
+    Calendar:
+      type: object
+      properties:
+        day:
+          type: string
+          example: 2025-09-19
+          format: date
+        link:
+          type: string
+          example: https://en.pronouns.page/calendar/2025-09-18
+        image:
+          type: string
+          example: https://en.pronouns.page/calendar/en/2025-09-18.png
+        message:
+          type: string
+          example: ''
+        events:
+          type: array
+          items:
+            type: string
+            example: HIV/AIDS and Aging Awareness Day
+        eventsRaw:
+          type: array
+          items:
+            type: object
+            $ref: '#/components/schemas/CalendarEvent'
+      required:
+        - day
+        - link
+        - image
+        - message
+        - events
+        - eventsRaw
