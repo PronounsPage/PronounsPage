@@ -33,7 +33,8 @@ const localeData = [
     ['tok', null, 'toki pona', 'Toki Pona', 'https://tok.pronouns.page', false, '⊡', 'constructed'],
 ] as const;
 
-export type LocaleCode = typeof localeData[number][0];
+// 'no' is a macrolanguage
+export type LocaleCode = typeof localeData[number][0] | 'no';
 
 export class LocaleDescription<Code extends string = LocaleCode> {
     constructor(
