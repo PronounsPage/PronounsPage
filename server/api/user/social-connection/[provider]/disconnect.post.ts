@@ -25,10 +25,10 @@ export default defineEventHandler(async (event) => {
     await invalidateAuthenticator(db, auth!.id);
 
     await db.get(SQL`
-            DELETE FROM social_lookup
-            WHERE userId = ${user.id}
-            AND provider = ${provider}
-        `);
+        DELETE FROM social_lookup
+        WHERE userId = ${user.id}
+        AND provider = ${provider}
+    `);
 
     await auditLog(event, 'auth/disconnected', { type: provider });
 
