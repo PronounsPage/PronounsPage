@@ -85,7 +85,7 @@ async function brokenNotice() {
                 <T>user.login.broken</T>
             </button>
         </h4>
-        <span v-if="!connected" class="text-center">
+        <span v-if="!connected">
             <template v-if="providerOptions.instanceRequired">
                 <form
                     v-if="formShown"
