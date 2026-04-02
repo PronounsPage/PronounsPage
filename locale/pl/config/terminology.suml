@@ -1,0 +1,35 @@
+enabled: true
+published: true
+categories:
+    -
+        key: 'orientacja seksualna'
+        text: 'orientacja seksualna'
+    -
+        key: 'orientacja romantyczna'
+        text: 'orientacja romantyczna'
+    -
+        key: 'orientacja tertiarna'
+        text: 'orientacja tertiarna'
+    -
+        key: 'płeć'
+        text: 'płeć'
+    -
+        key: 'ekspresja płciowa'
+        text: 'ekspresja płciowa'
+    -
+        key: 'model relacji'
+        text: 'model relacji'
+    -
+        key: 'język'
+        text: 'język'
+    -
+        key: 'pociąg'
+        text: 'pociąg'
+    -
+        key: 'polityka'
+        text: 'polityka'
+    -
+        key: 'uprzedzenia'
+        text: 'uprzedzenia'
+route: 'terminologia'
+

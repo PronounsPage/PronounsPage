@@ -1,0 +1,104 @@
+header: 'Kontakt'
+authors: '{#link to=|/neutratywy#autor|}Autorza{/link} strony'
+groups:
+    polish: 'Polskojęzyczne'
+    calendar: 'Bot kalendarza'
+    shop: 'Mercz'
+faq: >
+    Zanim napiszesz, zajrzyj do naszego {#link to=|/pytania|}FAQ{/link} – być może odpowiedź na Twoje pytanie już się tam znajduje.
+quote: >
+    Tworzysz jakiś materiał o języku neutralnym? Piszesz lub tłumaczysz na polski postać niebinarną?
+    Cudownie! Prosimy, daj nam znać. Chętnie doradzimy i chętnie udostępnimy u siebie linka.
+hate: >
+    Chcesz wysłać nam hejty? Daruj sobie, nie dyskutujemy z trollami.
+    Wrzucenie wiadomości do spamu zajmie nam mniej czasu niż tobie naskrobanie jej.
+language: >
+    Jesteśmy międzynarodowym zespołem – osoby, które stworzyły daną wersję językową,
+    niekoniecznie będą tymi samymi osobami, które zobaczą Twoją wiadomość.
+    W miarę możliwości prosimy o kontakt w języku {#bold}polskim lub angielskim.{/bold}
+team:
+    name: 'Kolektyw „Rada Języka Neutralnego”'
+    nameShort: 'Kolektyw'
+    description: >
+        Jesteśmy kolektywem queerowym zajmującym się
+        zbieraniem, badaniem, kształtowaniem i promowaniem języka niebinarnego i języka neutralnego płciowo.
+        Wspieramy również działania na rzecz równości i sprawiedliwości społecznej.
+    extra:
+        - '{#link to=|/blog/skąd-nazwa-kolektywu|}Skąd nazwa kolektywu?{/link}'
+        - 'Formy używane przez nas jako grupę: {#link to=|/ona/ich|}ona/ich/-łośmy{/link}{#break/}(np. „zrobiłośmy”, „ogłosiłoście”)'
+    logo: 'Logo kolektywu to połączenie symbolu transpłciowości z chmurką dialogową symbolizującą język.'
+    members: 'Obecny skład'
+    member: 'Osoba członkowska kolektywu'
+    upcoming: 'Nadchodzące wersje językowe'
+    credentials:
+        header: 'Kwalifikacje'
+        description:
+            - >
+                Promujemy postrzeganie kształtowania języka jako procesu oddolnego,
+                w którym uczestniczy każda używająca go osoba, dlatego „legitymizując” naszą działalność
+                wolimy skupiać się raczej na fakcie bycia po prostu
+                1) osobami używającymi języka polskiego, 2) osobami niebinarnymi i sojuszniczymi.
+                Wszystkie mamy prawo kształtować nasz język!
+            - >
+                Rozumiemy też jednak, że aby niektóre osoby brały nas na poważnie,
+                chciałyby poznać nasze formalne wykształcenie i doświadczenie zawodowe.
+                Oto zatem lista osób członkowskich chcących się tymi informacjami podzielić:
+    join:
+        header: 'Dołącz do nas!'
+        encouragement: >
+            Zależy Ci na rozwoju języka niebinarnego i neutralnego płciowo?
+            Bliska jest Ci działalność naszego kolektywu i chcesz nam w niej pomóc? Super!
+            Dodatkowe ręce do pracy są bardzo mile widziane!
+        areasIntro: 'Obszary, w których możesz pomóc, to na przykład:'
+        areas:
+            - 'uzupełnianie i moderowanie słowników,'
+            - 'uzupełnianie i moderowanie korpusu,'
+            - 'tworzenie grafik i postów na social media,'
+            - 'odpowiadanie na wiadomości,'
+            - 'moderacja wizytówek,'
+            - 'tłumaczenie,'
+            - 'koordynacja tworzenia nowych wersji językowych,'
+            - 'teksty na bloga,'
+            - 'programowanie,'
+            - '…'
+        allies: >
+            Niektóre z tych rzeczy wymagają perspektywy osoby niebinarnej, ale inne niekoniecznie,
+            dlatego zapraszamy do współpracy również binarne osoby sojusznicze.
+        how: 'Jak dołączyć? Przyślij nam maila na {#link to=|mailto:kontakt@zaimki.pl|}kontakt@zaimki.pl{/link}, a w nim:'
+        application:
+            - 'przedstaw się,'
+            - 'podlinkuj do swojego profilu na portalu zaimki.pl,'
+            - 'podlinkuj do swoich mediów społecznościowych,'
+            - 'napisz, czy masz jakieś doświadczenie aktywistyczne,'
+            - 'napisz, czym chcesz się zajmować w kolektywie.'
+contribute:
+    header: 'Wkład w projekt'
+    intro: >
+        Zaimki.pl to projekt o publicznym kodzie źródłowym tworzony przez osoby wolontariackie.
+        Też możesz być jego częścią! Poniżej przedstawiamy niektóre sposoby na pomoc przy tworzeniu Zaimków.
+        Osoby aktywnie współtworzące stronę zaprosimy do kolektywu.
+    entries:
+        header: 'Dodaj wpisy'
+        description: >
+            WIele części strony (jak słownik neutratywów, terminologii, inkluzywny…) pozwala na dodawanie i edytowanie wpisów.
+            Jeśli sądzisz, że czegoś w nich brakuje lub nie jest poprawne, możesz zgłosić swoją propozycję.
+    translations:
+        header: 'Dodaj lub popraw tłumaczenia'
+        description: >
+            Brakuje jakiegoś tekstu tłumaczenia albo są w nim błędy?
+            Kliknij „Zaproponuj tłumaczenie” w stopce i podążaj za instrukcjami.
+    version:
+        header: 'Stwórz nową wersję językową'
+        description: >
+            Instrukcje tworzenia nowej wersji językowej strony dostępne są {#link to=|https://en.pronouns.page/new-version|}tutaj{/link}.
+            Zanim zaczniesz pracę, {#link to=|/kontakt|}skontaktuj się z nami{/link}, by skoordynować z innymi osobami.
+    technical:
+        header: 'Zgłoś pull requesta'
+        description: >
+            Technicznymi zadaniami zarządzamy poprzez {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ten kanban board{/link}.
+            Wybierz nieprzypisanego do nikogo taska z kolumny „To Do”, przypisz go do siebie i zacznij pracę.
+            Nie bój się zadawać pytań.
+        footer: 'Zadania techniczne'
+    design:
+        header: 'Wytyczne i zasoby projektowe'
+

@@ -1,0 +1,71 @@
+link: 'Strona główna'
+header: 'Zaimki'
+headerLong: 'Lista zaimków'
+welcome: 'Witamy na stronie zaimki.pl!'
+intro: >
+    Tworzymy tu wszechstronne kompendium wiedzy o języku niebinarnym, neutralnym płciowo i inkluzywnym.
+why: 'Skąd potrzeba niebinarnych zaimków?'
+about:
+    - >
+        Polska gramatyka jest skomplikowana i silnie zgenderyzowana.
+        Nie oznacza to jednak, że niemożliwe jest używanie innych form niż „{#link to=|/on|}on{/link}” i „{#link to=|/ona|}ona{/link}”.
+    - >
+        Udostępniamy tutaj linki do przykładów użycia
+        (w prostych zdaniach oraz w tekstach kultury: literaturze, prasie, filmach, serialach, muzyce)
+        zaimków i innych form płciowych – nie tylko normatywnych „{#link to=|/on|}on{/link}” i „{#link to=|/ona|}ona{/link}”,
+        lecz także form niebinarnych, takich jak {#link to=|/ono|}rodzaj neutralny{/link} czy {#link to=|/onu|}postpłciowy{/link}.
+    - >
+        Dlaczego należy je respektować?
+        Bo zwracanie się do kogoś tak, jak sobie życzy, jest podstawą relacji społecznych.
+        Nie powiesz do Ani „Franku”, nie powiesz „na ty” do osoby, z którą jesteś „na pan”, itp.
+        A są osoby, które nie chcą, by im mówić „{#link to=|/on|}on{/link}” ani „{#link to=|/ona|}ona{/link}”.
+        Czy to uszanujesz, świadczy wyłącznie o Tobie.
+    - >
+        Warto wrzucić link do swoich zaimków na swoje profile na portalach społecznościowych
+        – nawet jeśli jesteś cis (= nie trans) i używasz
+        „{#link to=|/on|}on{/link}” lub „{#link to=|/ona|}ona{/link}”.
+        – ponieważ dzięki temu pokazujesz wsparcie dla społeczności trans
+        i normalizujesz podawanie zaimków przez osoby, których zaimki nie są oczywiste
+        {#link to=|https://avris.it/blog/czemu-każdy-powinien-mieć-zaimki-w-bio|}(więcej powodów tutaj).{/link}
+    - >
+        Formy neutralne płciowo – jak np. „{#link to=|/on/a|}moi drodzy/drogie{/link}”,
+        „drogie osoby”, „{#link to=|/on*|}wszys* chętn*{/link}”, „{#link to=|/onx|}jesteś wspaniałx{/link}”, itp. –
+        są też przydatne, gdy zwracasz się do grupy ludzi lub do osoby, której płci nie znasz.
+    - >
+        Już teraz w codziennej polszczyźnie używamy {#link to=|/unikanie|}wielu form neutralnych płciowo{/link}:
+        „moje {#link to=|/neutratywy#kochanie|}kochanie{/link} {#link to=|/ono|}zrobiło{/link} mi niespodziankę”,
+        „proszę przyjść do szkoły z {#link to=|/neutratywy#rodzic|}rodzic{/link}em”,
+        „w urzędzie powiedziano mi, że...”,
+        „{#link to=|/oni|}dzwonili{/link} z gazowni”,
+        „będę robić”, itp.
+        Tutaj idziemy po prostu o krok dalej.
+pronouns: 'Inne propozycje form'
+generator:
+    header: 'Generator form'
+    description: >
+        Możesz także użyć poniższego narzędzia, w którym uzupełnisz luki w zdaniach
+        zgodnie z formami, których używasz, by wygenerować gotowy do udostępniania innym link.
+    button: 'Pokaż generator'
+    header2: 'Wygeneruj link'
+    base: 'Na podstawie'
+    alt: 'Możesz tu również wpisać formy wymienne w każdym polu z osobna, np. {#code}jego&jej{/code} = „jego” lub „jej”.'
+    pronunciation: 'Możesz tu również podać wymowę używając pionowej kreski i IPA, np. {#code}onø|ˈɔ̃nø{/code} = „onø” z wymową /ˈɔ̃nø/.'
+    compressedAlternative: 'Użyj alternatywnego, skondensowanego formatowania'
+whatisit: 'O co chodzi w tej stronie?'
+mission:
+    header: 'Nasza misja'
+    summary: 'Walczymy o wolność, szacunek i inkluzywność w języku.'
+    freedom: >
+        {#bold}Wolność{/bold}
+        – by każde mogło używać {#italics}wobec siebie{/italics} takich zaimków i innych form,
+        jakie uważa, że najlepiej je opisują.
+    respect: >
+        {#bold}Szacunek{/bold}
+        – by formy używane {#italics}przez inne osoby{/italics} były respektowane.
+    inclusivity: >
+        {#bold}Inkluzywność{/bold}
+        – by mówiąc o osobie nieznanej lub o grupie osób,
+        nie zakładać ich płci i {#link to=|/inkluzywny|}nie wykluczać{/link}.
+million: 'Świętujemy milion zarejestrowanych kont! Dziękujemy!'
+skipToContent: 'Przejdź do treści'
+

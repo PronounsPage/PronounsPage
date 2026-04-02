@@ -1,0 +1,253 @@
+description: 'Opis'
+names: 'Imiona'
+namesInfo: >
+    Możesz wpisać tu swoje {#bold} imiona {/bold} lub {#bold} inicjały {/bold} oraz opcjonalnie ich wymowę. Pamiętaj,
+    że wymowa powinna być zapisana w MAF (międzynarodowym alfabecie fonetycznym), który jest uniwersalnie
+    rozpoznawanym formatem. Jeśli syntezator mowy nie odzwierciedla właściwej wymowy, można spróbować użyć innego
+    głosu lub, jeśli to nie pomaga, całkowicie wyłączyć syntezę mowy.
+pronunciation:
+    ipa: 'Wymowa w IPA'
+    voice:
+        without: '(bez głosu)'
+pronouns: 'Zaimki'
+pronounsInfo: >
+    Możesz tu wpisać {#bold}zaimek{/bold} (np. „onu”, „on/jego”) lub wkleić {#bold}linka{/bold} do niego (np. „https://zaimki.pl/ona/ich”).
+    Użyj {#link to=|/zaimki#generator|}{#bold}generatora{/bold}{/link} by wypełnić luki w zdaniach niestandardowymi formami.
+pronounsNotFound: 'Niepoprawny format. Szczegóły w instrukcji powyżej'
+words: 'Słowa'
+wordsColumnHeader: 'Nagłówek kolumny'
+birthday: 'Wiek'
+birthdayInfo: 'Nie pokazujemy publicznie pełnej daty urodzenia, jedynie obliczony wiek.'
+timezone:
+    header: 'Strefa czasowa'
+    placeholder: 'Wybierz swoją strefę czasową'
+    info: >
+        Jeśli wypełnisz to pole, to Twoja wizytówka będzie pokazywać {#bold}która jest u Ciebie godzina{/bold}.
+        Opcjonalnie możesz też wprost wyświetlić swoją przybliżoną lokalizację.
+    detect: 'Automatycznie'
+    publishArea: 'Opublikuj kontynent w wizytówce'
+    publishLocation: 'Opublikuj obszar w wizytówce'
+    time: 'W mojej strefie czasowej jest teraz {$time} ({$weekday})'
+    approximate: 'Przybliżona lokalizacja'
+    areas:
+        Africa: 'Afryka'
+        America: 'Ameryka'
+        Antarctica: 'Antarktyka'
+        Arctic: 'Arktyka'
+        Asia: 'Azja'
+        Atlantic: 'Atlantyk'
+        Australia: 'Australia'
+        Europe: 'Europa'
+        Indian: 'Ocean Indyjski'
+        Pacific: 'Pacyfik'
+flags: 'Flagi'
+flagsInfo: >
+    Przeciągnij swoje pride'owe flagi do poniższej ramki.
+    Więcej informacji o etykietkach znajdziesz w naszym {#link to=|/terminologia|}Słowniku Terminologii Queerowej{/link}.
+flagsCustom: 'Dodaj inne flagi'
+flagsCustomWarning: 'Ta flaga została wgrana przez osobę użytkującą. Ekipa zaimki.pl nie jest za nią odpowiedzialna.'
+flagsAsterisk: 'To nie jest queerowa tożsamość, ale uwględniamy ją tutaj przez wzgląd na osoby, które są queerowe na inne sposoby (np. hetero osoby trans).'
+flagsCustomForm:
+    label: 'Nazwa etykietki'
+    description: '(nieobowiązkowe) Krótki opis etykietki'
+    link: '(nieobowiązkowe) Link do strony z informacjami o etykietce'
+    alt: '(nieobowiązkowe) Opis obrazka dla czytników ekranowych'
+    altExample: 'Przykładowy opis obrazka dla czytników ekranowych'
+links: 'Linki'
+linksRecommended: 'Polecamy dodać link do'
+verifiedLinks:
+    header: 'Potwierdzone linki'
+    info: >
+        Linki umieszczone publicznie w profilu otrzymują znaczek tarczy,
+        jeśli zostały zweryfikowane za pomocą logowania przez danego dostawcę uwierzytelniania,
+        albo poprzez umieszczenie tagu {#code}rel="me"{/code} wskazującego z powrotem na wizytówkę.
+        Nasze linki również umieszczają {#code}rel="me"{/code}, aby zewnętrzne strony mogły potwierdzić wizytówkę również w odwrotną stronę.
+column: 'Kolumna'
+opinions:
+    header: 'Legenda/opinie'
+    description: 'Opis'
+    colour: 'Kolor fontu'
+    colours:
+        pink: 'Różowy'
+        red: 'Czerwony'
+        orange: 'Pomarańczowy'
+        yellow: 'Żółty'
+        green: 'Zielony'
+        teal: 'Seledynowy'
+        blue: 'Niebieski'
+        purple: 'Fioletowy'
+        brown: 'Brązowy'
+        grey: 'Szary'
+    style: 'Styl tekstu'
+    styles:
+        bold-italics: 'Pogrubiony & kursywa'
+        bold: 'Pogrubiony'
+        italics: 'Kursywa'
+        small: 'Mały'
+        spoiler: 'Schowany (spoiler, ostrzeżenie)'
+    validation:
+        missingIcon: 'Ikona jest wymagana'
+        missingDescription: 'Opis jest wymagany'
+        duplicateIcon: 'Ikony muszą być unikalne'
+        duplicateDescription: 'Opisy muszą być unikalne'
+        invalidOpinion: 'Wybrana ikona nie jest dostępna w legendzie powyżej'
+    custom: 'dodane ręcznie:'
+expendableList:
+    more: '… i {$count} więcej'
+    show: '(klijnij, by rozwinąć)'
+header: 'Wizytówki'
+list: 'Twoje wizytówki'
+init: 'Stwórz wizytówkę'
+show: 'Pokaż'
+edit: 'Edytuj'
+delete: 'Usuń'
+deleteConfirm: 'Czy na pewno chcesz usunąć tę wizytówkę?'
+editor:
+    header: 'Edytor wizytówki'
+    save: 'Zapisz wizytówkę'
+    defaults: 'Przywróć domyślne'
+    propagate: 'Zapisz tę zmianę we wszystkich swoich wizytówkach, w każdym języku'
+opinion:
+    yes: 'Tak'
+    jokingly: 'Żartobliwie'
+    close: 'Tylko jeśli jesteśmy blisko'
+    meh: 'Spoko'
+    no: 'Nie'
+bannerButton: 'Stwórz wizytówkę'
+card:
+    link: 'Obrazek'
+    generate: 'Wygeneruj'
+    generating: 'Trwa generowanie obrazka…'
+empty: 'Ta osoba nie stworzyła jeszcze żadnych wizytówek.'
+personal:
+    header: 'Osobiste'
+    description: 'Tylko Ty widzisz tę sekcję'
+language:
+    header: 'Język'
+    description: 'Ta wizytówka jest dostępna w następujących językach'
+circles:
+    header: 'Mój krąg'
+    info: >
+        W tym polu możesz oznaczyć {#bold}najbliższe osoby{/bold} wraz z informacją,
+        jakich słów używasz, by opisać Waszą relację (np. „partnerze”, „dziewczyna”, „mąż”).
+        Nie jesteśmy medium społecznościowym, {#bold}to nie jest lista znajomych/followersów{/bold},
+        dlatego maksymalna długość tego pola jest dość ograniczona.
+        Pamiętaj, że osoby, które oznaczysz {#bold}będą to widziały{/bold}
+        – i mogą zgłosić Cię za nękanie jeśli umieścisz tu negatywne rzeczy na ich temat.
+        Jeśli macie siebie nawzajem w swoich kręgach, zostanie to oznaczone symbolem {#icon name=|s:shield-check|/}.
+    relationship: 'Relacja (np. „partnerze”, „najlepsza przyjaciółka”)'
+    mutual: 'Połączenie wzajemne'
+    yourMentions:
+        header: 'Oznaczono Cię w następujących kręgach'
+        description: >
+            Oto lista osób, które dodały Cię do swoich kręgów.
+            Jeśli dodasz je do swojego, to symbol {#icon name=|s:shield-check|/} pojawi się na obu Waszych wizytówkach.
+    validation:
+        userNotFound: 'Konto nie istnieje'
+        required: 'Relacja jest polem wymaganym'
+    removeSelf:
+        action: 'Usuń się'
+        confirm: 'Czy na pewno chcesz usunąć link do swojej wizytówki z kręgów osoby @{$username}?'
+    add: 'Dodaj osoby do swojego kręgu'
+blocks:
+    header: 'Zablokowane konta'
+    action: 'Zablokuj tę osobę'
+    confirm: >
+        Czy na pewno chcesz zablokować @{$username}?
+        Nie będziecie mogły widzieć swoich wizytówek ani dodawać się nawzajem do kręgów.
+        Możesz cofnąć blokadę na stronie „Twoje konto”.
+    unblock:
+        action: 'Unblock this person'
+        confirm: >
+            Czy na pewno chcesz odblokować @{$username}?
+            Będziecie mogły znowu widzieć swoje wizytówki oraz dodawać się nawzajem do kręgów.
+    empty: 'You currently do not have any accounts blocked.'
+    instruction: 'You can block a person by visiting their profile.'
+sensitive:
+    header: 'Ostrzeżenie o zawartości'
+    info: >
+        Niektóre treści, choć zgodne z {#link to=|/regulamin|}naszym Regulaminem{/link},
+        mogą być nieodpowiednie dla nieletnich, potencjalnie triggerujące dla osób z traumami, itp.
+        Okaż szacunek osobom odwiedzającym Twoją wizytówkę, ostrzegając je zawczasu.
+        Przykładowe ostrzeżenia o zawartości: “wspomnienie o alkoholu”, “podteksty seksualne”, “wspomnienie o queerfobicznej sytuacji”…
+    display: 'Przejdź do wizytówki'
+    hide: 'Schowaj wizytówkę'
+    email:
+        subject: 'Ostrzeżenie o zawartości zostało dodane do Twojej wizytówki'
+        content: 'Osoba moderująca dodała do Twojej wizytówki następujące ostrzeżenia o zawartości:'
+banner: >
+    Na naszej stronie możesz stworzyć osobistą, wielojęzyczną stronę-wizytówkę
+    ze swoimi zaimkami, imionami, flagami dumy itp. –
+    i wrzucić linka do bio albo stopki maila.
+    To prosty sposób, by przekazać innym, jak chcesz, by się do Ciebie zwracali!
+example: 'Obczaj przykładową wizytówkę'
+share:
+    customise: 'Dostosuj linka'
+    local: 'Podlinkuj do tej wersji językowej'
+    atAlternative: 'Użyj notacji z /u/'
+    pronouns: 'Zamieść zaimki bezpośrednio w linku'
+backup:
+    header: 'Kopia zapasowa wizytówek'
+    headerShort: 'Kopia zapasowa'
+    export:
+        action: 'Ściągnij kopię'
+        success: 'Plik kopii zapasowej jest generowany, zaraz zacznie się ściąganie pliku'
+    import:
+        action: 'Przywróć kopię'
+        success: 'Kopia zapasowa została przywrócona! Strona zostanie teraz odświeżona.'
+    error:
+        signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
+markdown:
+    enable: 'Włącz składnię Markdown w swojej wizytówce.'
+    features: 'Kliknij, aby pokazać listę wspieranych elementów Markdown.'
+    examples:
+        - '**pogrubiony** tekst'
+        - 'tekst _kursywą_'
+        - 'fragment `kodu`'
+        - 'tekst ~~przekreślony~~'
+        - 'tekst ==wyróżniony=='
+        - 'tekst z indeksem ^górnym^'
+        - 'tekst z indeksem ~dolnym~'
+        - 'użyj wstecznego ukośnika żeby \\_wyłączyć\\_ tę składnię'
+    examplesLinks:
+        - '[link](https://example.com)'
+calendar:
+    header: 'Kalendarz'
+    info:
+        - >
+            W tej sekcji możesz stworzyć swój własny kalendarz, który będzie częścią Twojej wizytówki,
+            i który możesz dodać do swojej apki kalendarza.
+        - >
+            Wybierz z listy publicznie świętowanych/​wspominanych wydarzeń z Kalendarza Queerowego,
+            lub dodaj swoje własne wydarzenia godne celebracji:
+            rzeczy jak rocznica coming outu, związków, zmiany imienia, rozpoczęcia hormonów itp.
+    customEvents:
+        header: 'Osobiste wydarzenia'
+        disclaimer: 'To wydarzenie zostało dodane przez osobę, do której należy ta wizytówka'
+        name: 'Nazwa wydarzenia (np. „zaczęcie hormonów”)'
+        comment: 'Komentarz (nieobowiązkowe)'
+        validation:
+            missingName: 'Nazwa wydarzenia jest wymagana'
+            missingDate: 'Data jest wymagana'
+            invalidDate: 'Podana data nie jest poprawna'
+    publicEvents:
+        header: 'Wydarzenia z Kalendarza Queerowego'
+creation: 'Wizytówka stworzona'
+lastUpdate: 'Ostatnia modyfikacja wizytówki'
+visibility:
+    header: 'Widoczność profilu'
+    options:
+        Public:
+            header: 'Publiczny'
+            description: 'Każda osoba znająca link może zobaczyć Twoją pełną wizytówkę.'
+        InternalBots:
+            header: 'Wewnętrzny + boty'
+            description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę na stronie, ale boty i inne integracje mogą pobrać dane przez API.'
+        Internal:
+            header: 'Wewnętrzny'
+            description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę.'
+    always: 'Twoja nazwa użytkownicza, awatar i zaimki pozostaną widoczne niezależnie od ustawień widoczności.'
+    accessDenied: 'Ta wizytówka jest widoczna wyłącznie dla zalogowanych osób.'
+embed:
+    header: 'Kod osadzania'
+

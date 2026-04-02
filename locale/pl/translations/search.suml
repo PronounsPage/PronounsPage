@@ -1,0 +1,5 @@
+header: 'Szukaj'
+tooShort: 'Wpisz co najmniej trzy znaki, by zacząć wyszukiwanie'
+tooLong: 'Wyszukiwana fraza nie może być dłuższa niż 256 znaków'
+noResults: 'Brak wyników dla “{$query}”'
+

@@ -1,0 +1,288 @@
+start: '2021-02-01T00:00:00+01:00'
+end: '2021-02-28T23:59:59+02:00'
+questions:
+    genderIdentity:
+        type: 'radio'
+        question: 'Jesteś…'
+        options:
+            - ['osobą niebinarną']
+            - ['osobą cispłciową']
+            - ['binarną osobą transpłciową']
+            - ['nie wiem']
+    birthYear:
+        type: 'number'
+        min: 1900
+        max: 2010
+        question: 'Twój rok urodzenia'
+    location:
+        type: 'radio'
+        question: 'Gdzie obecnie mieszkasz?'
+        instruction:
+            - >
+                Chcemy porównać, jak różni się język używany w kraju od języka używanego na emigracji.
+        options:
+            - ['w Polsce']
+            - ['za granicą']
+            - ['nie chcę odpowiadać']
+    nativeSpeaker:
+        type: 'radio'
+        question: 'Język polski jest dla Ciebie…'
+        options:
+            - ['językiem rodzimym']
+            - ['kolejnym językiem']
+    pronounGroups:
+        type: 'checkbox'
+        question: 'Jakimi formami mówisz o sobie?'
+        randomise: true
+        writein: true
+        instruction:
+            - >
+                Więcej informacji <a href="/" target="_blank">w zakładce „Zaimki”</a>.
+            - >
+                Interesują nas preferencje, więc nawet jeśli chcesz używać danych form,
+                ale nie możesz tego bezpiecznie robić, to je zaznacz.
+            - >
+                Przy formach liczby mnogiej nie chodzi nam o grupę Ty + inne osoby,
+                lecz o używanie gramatycznej mnogości dla opisania jednej osoby (podobnie do angielskiego they/them)
+        options:
+            - ['rodzaj męski', '„byłem zmęczony”']
+            - ['rodzaj żeński', '„byłam zmęczona”']
+            - ['rodzaj neutralny', '„byłom zmęczone”']
+            - ['rodzaj postpłciowy', '„byłum zmęczonu”']
+            - ['liczba mnoga, rodzaj męskoosobowy', '„byliśmy zmęczeni”']
+            - ['liczba mnoga, rodzaj niemęskoosobowy', '„byłyśmy zmęczone”']
+            - ['liczba mnoga, rodzaj neutralny', '„byłośmy zmęczone”']
+            - ['liczba mnoga, rodzaj postpłciowy', '„byłuśmy zmęczone”']
+            - ['unikanie form nacechowanych płciowo', '„dopadło mnie zmęczenie”']
+        report: true
+    obstacles:
+        type: 'checkbox'
+        question: 'Jeśli chcesz używać wobec siebie nienormatywnych (neologicznych) form językowych w codziennym życiu, ale (w niektórych sytuacjach) nie możesz, co stoi Ci na przeszkodzie?'
+        randomise: false
+        writein: true
+        options:
+            - ['pasują mi normatywne, binarne formy']
+            - ['nic, używam form neologicznych']
+            - ['strach przed stygmatyzacją z powodu „niepoprawnego” języka']
+            - ['strach przed transfobią/enbyfobią']
+            - ['ciężko mi się przyzwyczaić']
+    pronouns:
+        type: 'checkbox'
+        question: 'Jak chcesz, by mówiono/pisano o Tobie?'
+        randomise: true
+        writein: true
+        instruction:
+            - >
+                Więcej informacji <a href="/" target="_blank">w zakładce „Zaimki”</a>.
+        options:
+            - ['on/jego', '„on jest fajny”, „lubię jego zwierzątko”']
+            - ['ona/jej', '„ona jest fajna”, „lubię jej zwierzątko”']
+
+            - ['ono/jego', '„ono jest fajne”, „lubię jego zwierzątko”']
+            - ['ono/jej', '„ono jest fajne”, „lubię jej zwierzątko”']
+            - ['ono/jejgo', '„ono jest fajne”, „lubię jejgo zwierzątko”']
+            - ['ono/jeno', '„ono jest fajne”, „lubię jeno zwierzątko”']
+            - ['ono/jenu', '„ono jest fajne”, „lubię jenu zwierzątko”']
+            - ['vono/vego', '„vono jest fajne”, „lubię vego zwierzątko”']
+            - ['ono/eno', '„ono jest fajne”, „lubię eno zwierzątko”']
+
+            - ['onu/jenu', '„onu jest fajnu”, „lubię jenu zwierzątko”']
+            - ['onu/jejo', '„onu jest fajnu”, „lubię jejgo zwierzątko”']
+            - ['ne/nego', '„ne jest fajnu”, „lubię nego zwierzątko”']
+
+            - ['oni/ich', '„oni są fajni”, „lubię ich zwierzątko”']
+            - ['one/ich', '„one są fajne”, „lubię ich zwierzątko”']
+            - ['oni/e/ich', '„oni/e są fajni/e”, „lubię ich zwierzątko”']
+            - ['ona/ich', '„ona są fajne”, „lubię ich zwierzątko”']
+            - ['ony/ich', '„ony są fajne”, „lubię ich zwierzątko”']
+            - ['onie/ich', '„onie są fajne”, „lubię ich zwierzątko”']
+
+            - ['onæ/jæ', '„onæ jest fajnæ”, „lubię jæ zwierzątko”']
+            - ['on/a/jego/jej', '„on/a jest fajny/a”, „lubię jego/jej zwierzątko”']
+            - ['onx/jex', '„onx jest fajnx”, „lubię jx zwierzątko”']
+            - ['on_/je_', '„on_ jest fajn_”, „lubię j_ zwierzątko”']
+            - ['on*/je*', '„on* jest fajn*”, „lubię j* zwierzątko”']
+            - ['onø/jenø', '„onø jest fajnø”, „lubię jø zwierzątko”']
+
+            - ['ony/jegy', '„ony jest fajny”, „lubię jegy zwierzątko”']
+            -
+                - >
+                    'n'/je'
+                - >
+                    „'n' jest fajn'”, „lubię je' zwierzątko”
+        report: true
+    nouns:
+        type: 'checkbox'
+        question: 'Jakich form rzeczownikowych używasz wobec siebie?'
+        randomise: true
+        writein: true
+        instruction:
+            - >
+                Więcej informacji <a href="/rzeczowniki" target="_blank">w zakładce „Słowniki”</a>.
+            - >
+                Interesują nas preferencje, więc nawet jeśli chcesz używać danych form,
+                ale nie możesz tego bezpiecznie robić, to je zaznacz.
+        options:
+            - ['maskulatywy', 'nauczyciel, partner, pracownik']
+            - ['feminatywy', 'nauczycielka, partnerka, pracowniczka']
+            - ['neutratywy', 'nauczyciełło, partnerze, pracownicze']
+            - ['dukatywy', 'nauczycielu, partneru, pracowniku']
+            - ['osobatywy', 'osoba nauczająca, osoba partnerska, osoba pracująca']
+        report: true
+    honorifics:
+        type: 'checkbox'
+        question: 'Jakich form grzecznościowych i tytułów chcesz, by używano wobec Ciebie?'
+        randomise: true
+        writein: true
+        options:
+            - ['„per ty”', '= można „per ty” nawet w oficjalnych sytuacjach']
+            - ['„per wy”', '„skądeście przyszli”']
+            - ['pan']
+            - ['pani']
+            - ['państwo (l. poj.)', '„czy chce państwo…”']
+            - ['państwo (l. mn.)', '„czy chcą państwo…”']
+            - ['pań']
+            - ['panu']
+        report: true
+    english:
+        type: 'checkbox'
+        question: 'Jakich zaimków chcesz, by używano wobec Ciebie po angielsku?'
+        randomise: true
+        writein: true
+        instruction:
+            - >
+                Więcej informacji <a href="https://en.pronouns.page" target="_blank">na naszej anglojęzycznej stronie</a>.
+        options:
+            - ['he/him']
+            - ['she/her']
+
+            - ['they/them/themselves']
+            - ['they/them/themself']
+            - ['it/its']
+            -
+                - >
+                    one/one's
+
+            - ['ae/aer']
+            - ['co/cos']
+            - ['e/em/eir']
+            - ['e/em/es']
+            - ['ey/em']
+            - ['fae/faer']
+            - ['hu/hum']
+            - ['ne/nem']
+            - ['ne/nir']
+            - ['per/per']
+            - ['s/he/hir']
+            - ['thon/thons']
+            - ['ve/ver']
+            - ['vi/vir']
+            - ['xe/xem']
+            - ['ze/hir']
+            - ['ze/zir']
+            - ['zhe/zher']
+        optionsLast:
+            - ['nie znam / nie używam angielskiego']
+            - ['nie mam preferencji po angielsku']
+            - ['bez użycia zaimków (nounself, emojiself, …)']
+        report: true
+    labelsGender:
+        type: 'checkbox'
+        question: 'Jakimi słowami opisujesz swoją płeć?'
+        randomise: true
+        writein: true
+        instruction:
+            - >
+                Przepraszamy, że liczba opcji w tym pytaniu jest tak przytłaczająca…
+                Chcemy zbadać wiele rzeczy.
+            - >
+                Zamiast próbować szukać konkretnych etykietek, prosimy przeczytać wszystkie po kolei i przy każdej zaznaczyć,
+                czy się z nią identyfikujesz, czy nie.
+            - >
+                Znaczenie etykietek możesz znaleźć w naszym <a href="/terminologia" target="_blank">Słowniku Terminologii Queerowej</a>.
+
+            - >
+                Używamy form z podkreślnikami, by uniknąć odmiany przymiotników. Przykładowo słowo „niebinarn_”
+                czytaj jako „niebinarna”, „niebinarne”, itp. w zależności, którą opcję wolisz.
+            - >
+                Wiele etykietek jest zduplikowanych (np. „agender”, „agenderow_”, „apłciow_”)
+                – chcemy zobaczyć które z możliwych form opisujących to samo zjawisko są popularniejsze.
+        options:
+            - ['niebinarn_']
+            - ['niebinie']
+            - ['apłciow_']
+            - ['agenderow_']
+            - ['bigenderow_']
+            - ['kłir']
+            - ['androgyniczn_']
+            - ['aporapłciow_']
+            - ['aporagenderow_']
+            - ['autypłciow_']
+            - ['autygenderow_']
+            - ['demipłciow_']
+            - ['demigenderow_']
+            - ['demidziewczę']
+            - ['demichłopię']
+            - ['maweryczn_']
+            - ['ksenopłciow_']
+            - ['ksenogenderow_']
+            - ['neutralnopłciow_']
+            - ['neutralnogenderow_']
+            - ['nienormatywn_ płciowo']
+            - ['panpłciow_']
+            - ['pangenderow_']
+            - ['płynnopłciow_']
+            - ['płynnogenderow_']
+            - ['zmiennopłciow_']
+            - ['zmiennogenderow_']
+            - ['rozważając_ swoją płeć']
+            - ['transkobiec_']
+            - ['trans kobieta']
+            - ['transmęsk_']
+            - ['trans mężczyzna']
+            - ['transgenderow_']
+            - ['transpłciow_']
+            - ['transneutraln_']
+            - ['tripłciow_']
+            - ['trigenderow_']
+            - ['kobiec_']
+            - ['kobieta']
+            - ['męsk_']
+            - ['mężczyzna']
+            # - ['osoba'] ?
+
+            - ['nonbinary']
+            - ['enby']
+            - ['nb']
+            - ['agender']
+            - ['bigender']
+            - ['queer']
+            - ['androgyne']
+            - ['aporagender']
+            - ['autygender']
+            - ['demigender']
+            - ['demigirl']
+            - ['demiboy']
+            - ['maverique']
+            - ['xenogender']
+            - ['neutrois']
+            - ['genderqueer']
+            - ['pangender']
+            - ['genderfluid']
+            - ['genderflux']
+            - ['gender questioning']
+            - ['transfeminine']
+            - ['transmasculine']
+            - ['transgender']
+            - ['trans']
+            - ['transneutral']
+            - ['trigender']
+        report:
+            remove_underscores: false
+    comments:
+        type: 'textarea'
+        question: 'Czy masz jakieś dodatkowe uwagi? (nieobowiązkowe)'
+        optional: true
+results:
+    spis-2021: 'Raport ze Spisu 2021'
+

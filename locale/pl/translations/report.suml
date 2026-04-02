@@ -1,0 +1,7 @@
+action: 'Zgłoś profil'
+comment: 'Opisz krótko, w czym problem'
+confirm: 'Czy na pewno chcesz zgłosić profil @{$username}?'
+sent: 'Twoje zgłoszenie zostało wysłane. Dziękujemy za pomoc!'
+terms: 'Pamiętaj, czego zabrania nasz {#link to=|/regulamin|}Regulamin{/link}'
+hoarding: 'Prosimy, nie zgłaszaj profilów za „zajmowanie nazwy użytkownicza”. Automatycznie usuwamy konta bez wizytówek po okresie nieaktywności. Twoje zgłoszenie nie przyśpieszy tego procesu.'
+

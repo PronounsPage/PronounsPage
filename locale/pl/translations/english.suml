@@ -1,0 +1,26 @@
+header: 'English'
+headerLong: 'An overview in English'
+headerLonger: 'An overview of Polish nonbinary pronouns'
+description: >
+    If you don’t speak Polish,
+    yet still are interested in how this language tries to cope with the omnipresent binaries,
+    we’ve prepared a short overview of those ideas in English.
+intro:
+    - >
+        Polish is a strongly gendered language:
+        even saying something as simple as “I did” or “I’m hungry” requires specifying which gender you are.
+    - >
+        It’s problematic for nonbinary people,
+        because we cannot simply switch one set of pronouns for another to express our identity.
+        We need to come up with a system that also includes
+        neutral forms for adjectives, conjugated forms of verbs and declined forms of pronouns.
+        (also: nouns like “painter”, “politician”, “journalist” etc. are gendered as well,
+        but that’s {#icon name=book/} {#link to=|/rzeczowniki|}a story for another time{/link}).
+    - >
+        This website is an effort to put together in a structured and accessible way
+        the existing ideas for less gendered pronouns and other forms.
+        We create it in Polish (see: {#icon name=tags/} {#link to=|/zaimki|}Zaimki{/link}),
+        but if you don’t speak it, yet still are interested in
+        how this language tries to cope with the omnipresent binaries,
+        we’ve prepared a short overview of those ideas in English.
+

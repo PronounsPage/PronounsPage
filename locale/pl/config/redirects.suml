@@ -1,0 +1,20 @@
+- { from: '^/slowniki/neutratywy$', to: '/neutratywy' }
+- { from: '^/slowniki/dukatywy$', to: '/dukatywy' }
+- { from: '^/slowniki/osobatywy$', to: '/osobatywy' }
+- { from: '^/slowniki/iksatywy$', to: '/iksatywy' }
+- { from: '^/slowniki/inkluzywny', to: '/inkluzywny' }
+- { from: '^/slowniki/inkluzywnosc', to: '/inkluzywny' }
+- { from: '^/slowniki/terminologia', to: '/terminologia' }
+- { from: '^/slowniki', to: '/rzeczowniki' }
+- { from: '^/slownik$', to: '/rzeczowniki' }
+- { from: '^/s%C5%82ownik$', to: '/rzeczowniki' }
+- { from: '^/s%C5%82owniki$', to: '/rzeczowniki' }
+- { from: '^/słownik$', to: '/rzeczowniki' }
+- { from: '^/rzeczowniki/terminologia', to: '/terminologia' }
+- { from: '^/literatura$', to: '/korpus' }
+- { from: '^/cenzus', to: '/spis' }
+- { from: '^/blog/rada-j%C4%99zyka-neutralnego$', to: '/kolektyw-rjn' }
+- { from: '^/blog/rada-języka-neutralnego$', to: '/kolektyw-rjn' }
+- { from: '^/blog/accelerationizm-genderowy$', to: '/blog/akceleracjonizm-genderowy' }
+- { from: '^/faq', to: '/pytania' }
+

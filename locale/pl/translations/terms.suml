@@ -1,0 +1,86 @@
+header: 'Regulamin'
+lastUpdate: 'Ostatnia aktualizacja'
+consent: 'Zakładając konto, akceptujesz {#link to=|/regulamin|}Regulamin{/link}.'
+translationDisclaimer: >
+    Poniższy tekst jest wyłącznie pomocniczym tłumaczeniem.
+    Jedyną prawnie wiążącą wersją Regulaminu jest wersja anglojęzyczna dostępna
+    {#link to=|https://en.pronouns.page/terms|}tutaj{/link}.
+content:
+    intro: >
+        Poniższy Regulamin reguluje Twój dostęp do oraz warunki użytkowania Usług dostępnych poprzez stronę
+        {#bold}pronouns.page / zaimki.pl{/bold} administrowaną przez kolektyw „Rada Języka Neutralnego”
+        oraz Nero Network (NL, KVK 88409120),
+        z którymi możesz skontaktować się drogą mailową:
+    consent: >
+        Używając Usług wyrażasz zgodę na warunki Regulaminu
+        oraz na to, byśmy zbierały i przetwarzały Twoje dane zgodnie z naszą {#link to=|/prywatnosc|}Polityką Prywatności{/link}.
+    accounts:
+        header: 'Osoby użytkujące oraz konta'
+        age: >
+            Nie możesz założyć konta, jeśli zabrania Ci tego prawo w Twojej jurysdykcji.
+            Nie możesz założyć konta, jeśli nie masz ukończonych 13 lat.
+            Jeśli nie masz ukończonych 16 lat, potrzebujesz zgody osoby posiadającej prawa rodzicielskie.
+        authentication: >
+            Zakładając u nas konto, ponosisz odpowiedzialność za zabezpieczanie metod autentykacji,
+            których używasz, by zalogować się do Usług (czyli: hasło do Twojego konta mailowego i/lub platformy mediów społecznościowych).
+            Zgadzasz się nie udostępniać ich osobom trzecim.
+            Musisz poinformować nas niezwłocznie po zauważeniu jakiegokolwiek naruszenia środków bezpieczeństwa
+            albo nieautoryzowanego dostępu do Twojego konta.
+        termination: >
+            Zastrzegamy sobie prawo do zawieszenia lub usunięcia Twojego konta niezwłocznie,
+            bez uprzedniego ostrzeżenia ani odpowiedzialności,
+            z dowolnego powodu, w tym bez ograniczeń jeśli złamiesz zasady Regulaminu.
+        inactivity: >
+            Konta bez wizytówek ani aktywności w ciągu poprzednich 30 dni zostaną usunięte, a ich nazwy użytkownicza oddane do puli wolnych nazw.
+    content:
+        header: 'Treść'
+        ownership: >
+            Treść, którą umieszczasz w Usługach należy do Ciebie.
+            Umieszczając ją, udzielasz nam globalnej, darmowej licencji
+            do używania, kopiowania, reprodukcji, przetwarzania, adaptowania, modyfikowania, publikowania, transmitowania, wyświetlania i dystrybucji
+            tej Treści w dowolny sposób.
+        liability: >
+            Nie popieramy ani nie gwarantujemy prawdziwości ani bezpieczeństwa Treści umieszczanej przez inne osoby używające Usług,
+            a w szczególności linków do zewnętrznych stron.
+        violations: >
+            Zabronione jest umieszczanie w Usługach Treści, które mogą łamać prawo albo normy społeczne,
+            w tym, lecz nie wyłącznie:
+        violationsExamples:
+            totalitarian: 'propagowanie reżimów totalitarnych'
+            hateSpeech: 'mowa nienawiści'
+            racism: 'rasizm'
+            xenophobia: 'ksenofobia'
+            homophobia: 'homofobia'
+            transphobia: 'transfobia'
+            enbyphobia: 'enbyfobia'
+            queerphobia: 'queerfobia'
+            exclusionism: 'queerowy ekskluzjonizm'
+            sexism: 'seksizm'
+            misogyny: 'mizoginia'
+            ableism: 'ableizm'
+            harassment: 'nekanie'
+            impersonation: 'podszywanie się pod inne osoby'
+            selfHarm: 'podżeganie do samookaleczania i/lub samobójstwa'
+            childPornography: 'pornografia dziecięca'
+            pedophilia: 'wspieranie szeroko rozumianej pedofilii'
+            unlawfulConduct: 'działanie w sposób bezprawny'
+            misinformation: 'dezinformacja'
+            doxxing: 'udostępnianie cudzych danych osobowych'
+            spam: 'spam'
+            trolling: 'trolowanie'
+            advertisement: 'reklamy'
+            copyright: 'naruszenia praw autorskich i znaków towarowych'
+            miscellaneous: 'inne'
+        responsibility: >
+            Ponosisz odpowiedzialność za Treść, którą umieszczasz w Usługach.
+            Jeśli złamiesz ten Regulamin, usuniemy Twoje Treści bez uprzedniego powiadomienia,
+            możemy też wycofać Twoją licencję na dostęp do Usług.
+            Jeśli złamiesz prawo, przekażemy Twoje dane organom ścigania.
+    closing:
+        header: 'Postanowienia końcowe'
+        jurisdiction: >
+            Prawem właściwym jest prawo Królestwa Niderlandów.
+        changes: >
+            Zastrzegamy sobie prawo do zmiany niniejszego Regulaminu w dowolnym momencie.
+            Jeśli zmiany będą istotne, poinformujemy o nich na przynajmniej 30 dni przed ich wejściem w życie.
+

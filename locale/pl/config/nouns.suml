@@ -1,0 +1,20 @@
+enabled: true
+route: 'rzeczowniki'
+routeMain: 'neutratywy'
+collapsable: false
+plurals: true
+pluralsRequired: true
+categories: []
+declension:
+    enabled: true
+    detect: true
+submit: true
+templates:
+    enabled: true
+    filter: true
+subroutes:
+    - 'neutratywy'
+    - 'dukatywy'
+    - 'osobatywy'
+    - 'iksatywy'
+

@@ -1,0 +1,9 @@
+header: 'Panel kolektywu'
+user:
+    user: 'Użytkownicze'
+    createdAt: 'Data rejestracji'
+    email: 'Email'
+    roles: 'Uprawnienia'
+    profiles: 'Profile'
+    confirmRole: 'Czy na pewno chcesz zmienić rolę osoby @{$username} na "{$role}"?'
+

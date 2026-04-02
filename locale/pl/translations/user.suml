@@ -1,0 +1,114 @@
+header: 'Konto'
+headerLong: 'Twoje konto'
+tokenExpired: 'Sesja wygasła. Odśwież stronę i spróbuj ponownie.'
+tooManyAttempts: 'Zbyt wiele prób. Dostęp do Twojego konta został tymczasowo zablokowany. Spróbuj później.'
+tooFewAuthMethods: 'Zalecamy podpięcie co najmniej dwóch metod logowania, aby mieć opcję zapasową.'
+login:
+    help: 'Aby zalogować się lub założyć konto, użyj opcji logowania za pomocą mediów społecznościowych lub wpisz swój email w polu poniżej, a następnie potwierdź kod, który otrzymasz na swoją skrzynkę.'
+    placeholder: 'Email (lub nazwa użytkownicza, jeśli już posiadasz konto)'
+    action: 'Zaloguj / załóż konto'
+    emailSent: 'Na Twój adres {#bold}{$email}{/bold} wysłałośmy email z sześciocyfrowym kodem. Wpisz go poniżej. Kod jest jednorazowy i ważny przez 15 minut.'
+    userNotFound: 'Konto nie zostało znalezione.'
+    email:
+        subject: 'Twój kod logowania to \{\{code\}\}'
+        instruction: 'Aby potwierdzić swój adres email, wpisz na stronie następujący jednorazowy kod:'
+        extra: 'Jeśli nie zamawiałxś tego kodu, po prostu zignoruj tę wiadomość.'
+    why: >
+        Założenie konta pozwala na zarządzanie swoimi wizytówkami ({#link to=|/@example|}takimi jak ta{/link}).
+    passwordless: 'Strona nie zapisuje żadnych haseł. {#link to=|https://avris.it/blog/passwords-are-passé|}Więcej info.{/link}'
+    instancePlaceholder: 'Instancja'
+    domainPlaceholder: 'Domena'
+    deprecated: 'Odradzane'
+    depreciationNotice: >
+        Ten dostawca uwierzytelniania nie jest godny zaufania.
+        {#link to=$link}Więcej szczegółów pod tym linkiem{/link}.
+        Mocno polecamy włączenie innej metody uwierzytelniania.
+
+    deprecationNotice: >
+        Nie wspieramy już tego dostawcy uwierzytelniania, w przyszłości może zostać usunięty.
+        Upewnij się, że masz inną metodę logowania ustawioną na swoim koncie.
+        Więcej informacji znajdziesz pod tym linkiem:
+    broken: 'Popsute 😢'
+    brokenNotice: >
+        Mamy problemy techniczne z tym sposobem uwierzytelniania… Jeśli w Twoim przypadku ona nie działa, spróbuj
+        użyć zamiast niej loginu przez maila (lub innej metody).
+    oauthError: 'Wystąpił błąd podczas uwierzytelniania… Prosimy, spróbuj ponownie lub użyj innej metody.'
+code:
+    action: 'Sprawdź'
+    invalid: 'Kod nieprawidłowy.'
+account:
+    changeUsername:
+        header: 'Nazwa użytkownicza'
+        action: 'Zmień nazwę'
+        invalid: 'Nazwa użytkownicza musi mieć od 4 do 16 znaków i zawierać wyłącznie cyfry, litery, kropkę, myślnik i podłogę.'
+        taken: 'Ta nazwa użytkownicza jest zajęta.'
+        nonascii: >
+            Uwaga: jeśli zdecydujesz się na nazwę użytkownicza zawierającą znaki spoza standardu ASCII, pamiętaj że
+            Twój link może być wyświetlany w mniej przyjazny sposób: “@{$encoded}”.
+    changeEmail:
+        header: 'Adres email'
+        action: 'Zmień email'
+        invalid: 'Nieprawidłowy adres email.'
+        taken: 'Ten adres jest zajęty.'
+        confirm: 'Potwierdź swój adres'
+logout: 'Wyloguj @{$username}'
+logoutAll: 'Wyloguj ze wszystkich kont'
+avatar:
+    header: 'Avatar'
+    change: 'Zmień avatar'
+    failed: 'Odśwież połączenie z social media, by naprawić brakujący avatar.'
+    social: 'Możesz też przekopiować avatar z połączonego konta – po prostu kliknij na niego na liście socialek poniżej.'
+deleteAccount: 'Usuń konto @{$username}'
+deleteAccountConfirm: 'Czy na pewno chcesz usunąć swoje konto? Ta operacja jest nieodwracalna!'
+socialConnection:
+    header: 'Metody logowania'
+    list: 'Połączenia z social mediami'
+    connect: 'Połącz'
+    refresh: 'Odśwież'
+    disconnect: 'Rozłącz'
+    disconnectConfirm: 'Czy na pewno chcesz usunąć to połączenie? (Zawsze możesz logować się przez maila {$email})'
+mfa:
+    header: 'Uwierzytelnianie wieloskładnikowe (MFA)'
+    init: >
+        Zeskanuj poniższy kod QR (lub wklej kod tekstowy pod spodem) do swojej apki TOTP (np. {#link to=|https://authy.com/|}Authy{/link}),
+        a następnie wpisz wstępny token, jaki zostanie wygenerowany.
+    recovery:
+        header: 'Kod odzyskiwania'
+        save: >
+            Zapisz poniższe kody odzyskiwania w bezpiecznym miejscu.
+            Będziesz mogłx ich użyć, aby obejść MFA na wypadek utraty urządzenia uwierzytelniającego.
+        saved: 'OK, zapisane!'
+        enter: 'Wpisz kod odzyskiwania'
+    cancel: 'Anuluj logowanie'
+    enabled: 'Włączone'
+    enable: 'Włącz MFA'
+    disable: 'Wyłącz MFA'
+    disableConfirm: 'Czy na pewno chcesz wyłączyć MFA?'
+qr:
+    header: 'Kod QR'
+    download: 'Pobierz kod QR'
+modMessage:
+    subject: 'Wiadomość od osoby moderującej'
+    intro: 'Hej! Jedna z naszych osób moderujących wysłała Ci następującą wiadomość:'
+    respond: 'Jeśli chcesz odpowiedzieć, możesz po prostu odpisać na tego maila.'
+socialLookup: >
+    Zezwól na wyszukiwanie mojego profilu poprzez identyfikatory z mediów społecznościowych
+socialLookupWhy: >
+    (jest to użyteczne dla zewnętrznych integracji, botów discordowych, rozszerzeń przeglądarki, …)
+accountSwitch:
+    add: 'Połącz konto'
+    helper: >
+        W ramach jednego konta możesz stworzyć po jednej wizytówce na język, będą one wtedy ze sobą związane poprzez wspólną @nazwę_użytkownicza.
+        Ale możesz też chcieć założyć niezależne konta, na przykład jedno do stopki służbowego maila,
+        a drugie dla bliskich znajomych. Jeśli dodasz je tutaj, będzie można szybko się między tymi kontami przełączać.
+emailMissing: >
+    Twoje konto zostało utworzone z użyciem metody logowania, która nie udostępniła nam zweryfikowanego adresu email.
+    Aby mieć dostępny zapasowy sposób logowania, gdybyś straciłx dostęp do obecnego,
+    wpisz swój adres email poniżej i potwierdź go kodem.
+personally:
+    badge: 'Widziałośmy się'
+    description: >
+        Jeśli jako ekipa zaimki.pl widziałośmy się z Tobą na wydarzeniu pridowym albo warsztatach,
+        i chcesz taki znaczek na profil, to daj nam znać przez maila, fb albo discorda,
+        podając nazwę użytkowicza i nazwę eventu 😉
+

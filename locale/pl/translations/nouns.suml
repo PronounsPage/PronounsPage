@@ -1,0 +1,192 @@
+header: 'Rzeczowniki'
+headerLong: 'Neutralne rzeczowniki'
+headerLonger: 'Słowniki neutralnego i niebinarnego języka'
+description: 'Feminatywy feminatywami, ale prawdziwe wyzwanie to tworzenie neutratywów! Przedstawiamy tworzony przez społeczność słownik rzeczowników z wyszczególnieniem ich formy męskiej, żeńskiej i neutralnej.'
+intro:
+    - >
+        Rodzaj męski {#link to=|https://pl.wikipedia.org/wiki/Męska_dominacja_językowa|}jest wyraźnie uprzywilejowany{/link}
+        w polskim słownictwie, słowotwórstwie, gramatyce oraz frazeologii.
+        W większości przypadków nazwy zawodów, relacji rodzinnych, itp. są domyślnie męskie,
+        co wpływa negatywnie na reprezentację osób innych płci
+        oraz {#link to=|https://journals.sagepub.com/doi/10.1177/0261927X12463008|}zniekształca nasze postrzeganie świata{/link}.
+
+    - >
+        Wszystkie chyba wiemy, czym są {#link to=|https://pl.wikipedia.org/wiki/Feminatywum|}feminatywy{/link}.
+        Mimo oporów niektórych środowisk, powoli przyjmują się one w codziennej polszczyźnie.
+        „Reżyserka”, „prawniczka”, „psycholożka” czy nawet „gościni” już coraz mniej nas dziwią.
+        I bardzo dobrze!
+
+    - >
+        Płeć człowieka wymyka się jednak prostemu podziałowi kobieta/mężczyzna.
+        Jakimi rzeczownikami mogą się opisywać {#link to=|/pytania#niebinarnosc|}osoby niebinarne{/link}?
+        Jeśli używają {#link to=|/ono|}rodzaju neutralnego{/link}, {#link to=|/onu|}postpłciowego{/link} czy {#link to=|/zaimki|}innych nienormatywnych form{/link},
+        to które formy rzeczowników pasują do nich gramatycznie?
+        Jak przetłumaczyć z angielskiego zawód osoby używającej zaimków {#italics}they/them{/italics}?
+        Jak opisywać grupy mieszane?
+
+    - >
+        Dla rozwiązania tych problemów proponujemy cztery opcje, które {#link to=|/ona/ich|}nazwałośmy{/link} analogicznie do feminatywów:
+        {#link to=|/neutratywy|}{#bold}neutratywami{/bold}{/link} (formy zgodne z rodzajem neutralnym),
+        {#link to=|/dukatywy|}{#bold}dukatywami{/bold}{/link} (formy zgodne z dukaizmami)
+        {#link to=|/osobatywy|}{#bold}osobatywami{/bold}{/link} (formy neutralne, niewskazujące na płeć)
+        i {#link to=|/iksatywy|}{#bold}iksatywami{/bold}{/link} (formy neutralne, używające znaków zastępujacych).
+
+personNouns:
+    header: 'Osobatywy'
+    label: 'osobatyw'
+    info:
+        - >
+            Gdy ogólnouczelniany mail zaczyna się od słów „drodzy studenci”,
+            to użyty tam język włącza jedynie mężczyzn (i inne osoby używające form męskich).
+            Można by ulepszyć ten zwrot, pisząc „drogie studentki, drodzy studenci”,
+            ale wciąż wykluczamy tym osoby, które nie identyfikują się ani z formami męskimi, ani żeńskimi.
+            Bardzo prostym rozwiązaniem jest zastąpienie tych słów zwrotem „drogie osoby studiujące”
+            – jest to jak najbardziej poprawne gramatycznie i włącza wszystkie osoby.
+            Wszystkie jesteśmy osobami!
+        - >
+            Osobatywy to konstrukcje typu: „osoba” + imiesłów, „osoba” + przymiotnik, itp.
+            Zupełnie nie wskazują na płeć, są więc idealne do opisu grup czy też pojedynczych osób, których płci nie znamy.
+        - >
+            Już teraz używamy wielu osobatywów i nie widzimy w nich nic złego:
+            np. „zaproszenie z osobą towarzyszącą” albo „osoba niebinarna”.
+        - >
+            Osobatywy są normatywne i łatwe do tworzenia i odmiany. Można je łączyć z formami {#link to=|/ta|}ta/tej{/link}.
+        - >
+            Zwróćmy uwagę, że rodzaj gramatyczny to niekoniecznie to samo co nacechowanie płciowe.
+            Na przykład słowo „rodzic”, choć gramatycznie rodzaju męskiego, jest neutralne płciowo
+            (w odróżnieniu od nacechowanych płciowo „ojciec” i „matka”).
+            Na tej samej zasadzie słowo „osoba”, choć gramatycznie żeńskie, może opisywać każdego, bez względu na płeć.
+dukajNouns:
+    header: 'Dukatywy'
+    label: 'dukatyw'
+    flag:
+        alt: 'Flaga osób niebinarnych z naniesionym duszkiem krzyczącym „-łu”.'
+        caption: 'Ze względu na końcówki „-łum”, „-łuś” i „-łu”, flaga dukazimów i dukatywów przedstawia duszka krzyczącego „łu!”.'
+    info:
+        - >
+            Analogicznie do {#link to=|/onu|}rodzaju postpłciowego (dukaizmów){/link} („zrobiłum”, „poszłuś”)
+            można też tworzyć postpłciowe rzeczowniki.
+        - >
+            Sam Dukaj w {#link to=|https://pl.wikipedia.org/wiki/Perfekcyjna_niedoskonałość|}„Perfekcyjnej niedoskonałości”{/link}
+            nie tworzył rzeczownikowych odpowiedników rodzaju postpłciowego,
+            lecz używał słów męskich („ambasador”) i męsko brzmiących imion („Maximillian”, „Michał”, „Słowiński”),
+            które odmieniał postpłciowymi lub męskoosobowymi końcówkami.
+            Nie powstrzymuje nas to jednak przed wymyśleniem brakujących form, by system był spójny i kompletny.
+        - >
+            Dukatywy pasują gramatycznie do {#link to=|/onu|}dukaizmów{/link}, np. „moju pięknu partneru przyszłu do domu”.
+            Odmiana jest prosta, wg podanego niżej schematu.
+    extended:
+        header: 'Przykład odmiany'
+
+xNouns:
+    header: 'Iksatywy'
+    label: 'iksatyw'
+    flag:
+        alt: 'Flaga osób niebinarnych z naniesioną literą „x”.'
+    info:
+        - >
+            Formy graficzne, takie jak {#link to=|/onx|}onx{/link}, {#link to=|/on*|}on*{/link} czy {#link to=|/on_|}on_{/link} używają placeholderów / znaków zastępujących
+            w miejscu różnic między wersją męską a żeńską.
+            Są przydatne w piśmie, ale ciężkie lub niemożliwe do wymówienia (mogą też sprawiać problemy czytnikom ekranowym).
+            Intencja jest łatwa do zrozumienia. Często są też używane w zwrotach do grupy osób lub osoby o nieznanej płci.
+        - >
+            Znaków zastępujących można używać również dla rzeczowników.
+            Ze względu na popularność form z iksem, prezentujemy je tutaj na przykładzie iksatywów,
+            ale można wymienić „x” na inny placeholder (jak podłoga „_” czy gwiazdka „*”).
+        - >
+            Daje to ciekawe możliwości stylizacji, np.
+            „z zapatyst☆ami”, „z komunist☭ami”, „z anarchistⒶami”, „z kapitalist💲ami”…
+        - >
+            Iksatywy pasują gramatycznie do {#link to=|/onx|}form z iksem{/link}, np. „mojx pięknx partnerx przyszłx do domu”.
+            Są nieodmienne.
+            Liczbę mnogą proponujemy zaznaczać za pomocą podwójnego iksa, np. „partnerx” → „partnerxx”.
+        - >
+            Pamiętajmy, że {#bold}inkluzywność to też dostępność{/bold}.
+            Choć formy graficzne są świetne np. na plakat, to już w przypadku dłuższych tekstów zaczynają sprawiać problemy:
+            słabo sobie z nimi radzą czytniki głosowe dla osób niewidomych i niedowidzących,
+            mogą też być trudniejsze dla osób z dysleksją lub słabiej mówiących po polsku.
+        - >
+            Polska morfologia jest skomplikowana. Nie da się {#italics}obiektywnie{/italics} wybrać, na przykład, czy lepszym
+            iksatywem jest „pracownix” (bardziej neutralnie) czy „pracownikx” (bardziej czytelnie).
+            Proponowane przez nas formy są tylko propozycjami.
+    extended:
+        header: 'Przykład odmiany'
+
+neuterNouns:
+    header: 'Neutratywy'
+    label: 'neutratyw'
+    flag:
+        alt: 'Flaga osób niebinarnych z naniesionym łosiem trzymającym łom.'
+        caption: 'Ze względu na końcówki „-łom”, „-łoś” i „-ło”, flaga rodzaju neutralnego i neutratywów przedstawia łosia z łomem.'
+    info:
+        - >
+            Są to słowa ukute na neutralne wersje słów nacechowanych płciowo, analogicznie do feminatywów.
+            Używają obecnych w normatywnej polszczyźnie końcówek neutralnych,
+            takich jak „-rze”, „-cze”, „-o”, czy zapożyczonej z łaciny „-um”.
+        - >
+            Formy te pasują gramatycznie do {#link to=|/ono|}form rodzaju neutralnego{/link}, np. „moje piękne partnerze przyszło do domu”.
+        - >
+            Poniżej przedstawiamy tworzony przez społeczność słownik rzeczowników
+            z wyszczególnieniem ich formy męskiej, żeńskiej i neutralnej.
+            Podane wzory odmiany są normatywne, na podstawie słów z tymi samymi końcówkami.
+        - >
+            Jest to {#italics}słownik form potencjalnych{/italics}.
+            Niektóre są używane względnie często w społeczności osób niebinarnych
+            (przy paru podajemy nawet przykłady użycia w tekstach kultury),
+            podczas gdy inne – rzadko, o ile wcale.
+            Poniższy słownik nie jest źródłem preskryptywnym ani nawet deskryptywnym –
+            prosimy traktować go raczej jako zbiór propozycji (źródło {#italics}prospektywne{/italics}).
+            {#link to=|/blog/etymologia-odmiana-neutratywów|}Tworzymy je poprzez analogię do normatywnych słów w rodzaju nijakim.{/link}
+    extended:
+        header: 'Przykład odmiany'
+    alt:
+        header: 'Alternatywne wzory odmiany'
+        info:
+            - >
+                Choć zaimek {#link to=|/ono|}„ono”{/link} jest neutralny, to poza mianownikiem przybiera formy identyczne z męskimi.
+                Dlatego też wiele osób niebinarnych używa „ono” z alternatywną odmianą.
+            - >
+                Słownik Neutratywów podaje odmianę pasującą do {#link to=|/ono|}„ono/jego”{/link}, lecz możliwa jest też odmiana
+                zgodna z pozostałymi opcjami:
+
+examples: 'Przykłady'
+dictionary: 'Słownik Neutratywów'
+
+approved: 'wpisów zatwierdzonych'
+pending: 'oczekuje na moderację'
+edit: 'Zaproponuj zmianę'
+edited: 'Propozycja zmiany z'
+editing: 'Edytujesz istniejący wpis'
+empty: 'Nie znaleziono słów spełniających podane kryterium.'
+
+submit:
+    action: 'Zgłoś'
+    actionLong: 'Zgłoś propozycję'
+    thanks: 'Dziękujemy za zgłoszenie!'
+    another: 'Zgłoś kolejne słowo'
+    moderation: 'Propozycje będą musiały zostać zatwierdzone przed opublikowaniem.'
+
+template:
+    header: 'Użyj szablonu'
+    root: 'Rdzeń rzeczownika'
+    apply: 'Zastosuj szablon'
+    overwrite: 'Czy na pewno chcesz zastosować ten szablon? Nadpisze to obecne dane w formularzu.'
+
+masculine: 'maskulatyw'
+masculineShort: 'mask.'
+feminine: 'feminatyw'
+feminineShort: 'fem.'
+neuter: 'neutratyw'
+neuterShort: 'neutr.'
+
+singular: 'liczba pojedyncza'
+singularShort: 'l. poj.'
+plural: 'liczba mnoga'
+pluralShort: 'l. mn.'
+
+image: 'Obrazek'
+
+declension:
+    edit: 'edytuj odmianę'
+    none: '(bez odmiany)'
+

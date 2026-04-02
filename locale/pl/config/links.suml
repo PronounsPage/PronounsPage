@@ -1,0 +1,24 @@
+enabled: true
+split: true
+splitBlog: true
+route: 'linki'
+blogRoute: 'blog'
+academicRoute: 'nauka'
+mediaRoute: 'media'
+
+blog: true
+zine: !!include links/zine.suml
+
+academic: !!include links/academic.suml
+
+links: !!include links/links.suml
+
+translinguisticsRoute: 'trans-lingwistyka'
+translinguistics: !!include links/translinguistics.suml
+
+mediaGuests: !!include links/mediaGuests.suml
+mediaMentions: !!include links/mediaMentions.suml
+recommended: !!include links/recommended.suml
+names: !!include links/names.suml
+endorsements: !!include links/endorsements.suml
+

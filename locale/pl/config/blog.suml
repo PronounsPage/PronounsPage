@@ -1,0 +1,21 @@
+shortcuts:
+    manifest: 'manifest'
+    grupy: 'jak-zwracać-się-do-grup'
+    formularze: 'rekomendacja-formularze'
+    rodzaj-neutralny: 'rodzaj-neutralny'
+    jak-działają-zaimki: 'jak-działają-polskie-zaimki'
+    ktosio: 'zaimki-nie-tylko-osobowe'
+    ile-jest-płci: 'ile-jest-płci'
+    autokorekta: 'autokorekta'
+    tłumaczenie: 'ściągawka-tłumaczenie'
+    neologizmy: 'skąd-się-biorą-słowa'
+    tworzenie-neutratywów: 'etymologia-odmiana-neutratywów'
+    podzbiory: 'podzbiory'
+    liczebniki: 'inkluzywne-liczebniki'
+    zaimki-postpłciowe: 'zaimki-postpłciowe'
+    rodzicielstwo: 'niebinarne-rodzicielstwo-ciąża'
+    poradnik-lekarski: 'poradnik-lekarski-1'
+    ile: 'ile-jest-osob-niebinarnych'
+keepFullPath:
+    - 'ile-jest-płci'
+

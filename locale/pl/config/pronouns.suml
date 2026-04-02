@@ -1,0 +1,302 @@
+enabled: true
+morphemes:
+    - 'pronoun_n'
+    - 'pronoun_possessive'
+    - 'pronoun_g'
+    - 'pronoun_g_acc'
+    - 'pronoun_g_prep'
+    - 'pronoun_d'
+    - 'pronoun_d_acc'
+    - 'pronoun_d_prep'
+    - 'pronoun_a'
+    - 'pronoun_a_acc'
+    - 'pronoun_a_prep'
+    - 'pronoun_i'
+    - 'pronoun_l'
+    - 'pronoun_all'
+    - 'adjective_n'
+    - 'adjective_n_c'
+    - 'adjective_n_k'
+    - 'adjective_ll'
+    - 'adjective_middle'
+    - 'verb_end_inter'
+    - 'verb_end_about'
+    - 'verb_middle_inter'
+    - 'verb_middle_inter_soft'
+    - 'verb_middle_about'
+    - 'verb_nasal'
+    - 'verb_go'
+    - 'verb_o'
+    - 'honorific'
+grammarTables:
+    -
+        columnHeader:
+            -
+                name: 'Mianownik'
+            -
+                name: 'Dopełniacz'
+            -
+                name: 'Celownik'
+            -
+                name: 'Biernik'
+            -
+                name: 'Narzędnik'
+            -
+                name: 'Miejscownik'
+        sections:
+            -
+                variants:
+                    -
+                        cells:
+                            - 'pronoun_n'
+                            -
+                                -
+                                    morpheme: 'pronoun_g'
+                                -
+                                    morpheme: 'pronoun_g_acc'
+                                -
+                                    morpheme: 'pronoun_g_prep'
+                            -
+                                -
+                                    morpheme: 'pronoun_d'
+                                -
+                                    morpheme: 'pronoun_d_acc'
+                                -
+                                    morpheme: 'pronoun_d_prep'
+                            -
+                                -
+                                    morpheme: 'pronoun_a'
+                                -
+                                    morpheme: 'pronoun_a_acc'
+                                -
+                                    morpheme: 'pronoun_a_prep'
+                            - 'pronoun_i'
+                            - 'pronoun_l'
+    - >
+        Skąd w polszczyźnie tyle różnych form zaimków? Zapraszamy do lektury artykułu:
+        {#link to=|/jak-dzia%C5%82aj%C4%85-zaimki|}Co warto wiedzieć o używaniu (i tworzeniu) zaimków?{/link}
+    -
+        columnHeader:
+            -
+                name: '1 os.'
+            -
+                name: '2 os.'
+            -
+                name: '3 os.'
+            -
+                name: 'Przymiotniki'
+        sections:
+            -
+                variants:
+                    -
+                        cells:
+                            -
+                                singular:
+                                    morpheme: 'verb_middle_inter'
+                                    prefix: '–'
+                                    suffix: 'm'
+                                plural:
+                                    morpheme: 'verb_middle_inter'
+                                    prefix: '–'
+                                    suffix:
+                                        spelling: 'śmy'
+                                        pronunciation: 'ɕmɨ'
+                            -
+                                singular:
+                                    morpheme: 'verb_middle_inter'
+                                    prefix: '–'
+                                    suffix:
+                                        spelling: 'ś'
+                                        pronunciation: 'ɕ'
+                                plural:
+                                    morpheme: 'verb_middle_inter'
+                                    prefix: '–'
+                                    suffix:
+                                        spelling: 'ście'
+                                        pronunciation: 'ɕʨ̑ɛ'
+                            -
+                                morpheme: 'verb_end_about'
+                                prefix: '–'
+                            -
+                                morpheme: 'adjective_n'
+                                prefix: '–'
+route: 'zaimki'
+any: 'dowolne'
+plurals: true
+honorifics: true
+generator:
+    enabled: true
+    startPronoun: 'on'
+    slashes: false
+multiple:
+    name: 'Formy wymienne'
+    description: >
+        Wiele osób niebinarnych używa zamiennie więcej niż jednej formy
+        (np. męskich i żeńskich albo żeńskich i neutralnych)
+        i albo można się do nich zwracać w dowolnej z nich.
+        Niektóre lubią gdy używa się wobec nich na zmianę różnych form.
+    examples: ['on&ona', 'on&ono', 'ona&ono', 'on&onu', 'ona&onu', 'ono/jego&ono/jej']
+emoji:
+    description: 'Emojiself'
+    history: '{#link to=|https://lgbta.wikia.org/wiki/Emojiself_Pronouns|}Emojiself{/link} to formy stworzone dla komunikacji online, nie są wymawialne.'
+    morphemes:
+        pronoun_n: '#'
+        pronoun_possessive: '#'
+        pronoun_g: '#'
+        pronoun_g_acc: '#'
+        pronoun_g_prep: '#'
+        pronoun_d: '#'
+        pronoun_d_acc: '#'
+        pronoun_d_prep: '#'
+        pronoun_a: '#'
+        pronoun_a_acc: '#'
+        pronoun_a_prep: '#'
+        pronoun_i: '#'
+        pronoun_l: '#'
+        pronoun_all: ''
+        adjective_n: '#'
+        adjective_n_c: '#'
+        adjective_n_k: '#'
+        adjective_ll: ''
+        adjective_middle: ''
+        verb_end_inter: '#'
+        verb_end_about: '#'
+        verb_middle_inter: '#'
+        verb_middle_inter_soft: '#'
+        verb_middle_about: '#'
+        verb_nasal: 'ą'
+        verb_go: 'szł'
+        verb_o: 'o'
+        honorific: '#'
+    examples: ['💫', '💙', '🐿']
+null:
+    routes: ['unikanie']
+    ideas:
+        -
+            header: 'Zmiana podmiotu zdania'
+            normative: true
+            examples:
+                - ['usłyszałam dzwonek telefonu', 'zadzwonił telefon']
+                - ['przestraszyłem się nagłego hałasu', 'jakiś nagły hałas mnie przestraszył']
+        -
+            header: 'Użycie czasowników niewłaściwych'
+            normative: true
+            examples:
+                - ['powinieneś skoczyć do sklepu', 'trzeba by skoczyć do sklepu']
+                - ['widziałem fajerwerki', 'widać było fajerwerki']
+        -
+            header: 'Strona bierna'
+            normative: true
+            examples:
+                - ['zgubił telefon', 'telefon został zgubiony']
+                - ['znalazłam telefon', 'telefon został znaleziony']
+        -
+            header: 'Forma bezosobowa'
+            normative: true
+            examples:
+                - ['pani w urzędzie powiedziała mi', 'w urzędzie powiedziano mi']
+                - ['znalazłam telefon', 'znaleziono telefon']
+                - ['jak jesteś zalogowany, to możesz edytować wpisy', 'jak się jest zalogowanym, można edytować wpisy']
+                - ['slyszałam dziwne odgłosy', 'było słychać dziwne odgłosy']
+        -
+            header: 'Bezosobowe użycie 3. os. mnogiej'
+            normative: true
+            examples:
+                - ['pani w urzędzie powiedziała mi', 'w urzędzie powiedzieli mi']
+        -
+            header: 'Podmiot logiczny w celowniku'
+            normative: true
+            examples:
+                - ['przypomniałem sobie', 'przypomniało mi się']
+                - ['zmarzłam', 'zrobiło mi się zimno']
+                - ['zrobiłem', 'udało mi się zrobić']
+                - ['nigdy nie myślałam o tym w ten sposób', 'nigdy nie zdarzało mi się myśleć o tym w ten sposób']
+        -
+            header: 'Bezokolicznikowy czas przyszły'
+            normative: true
+            examples:
+                - ['będę robiła', 'będę robić']
+                - ['będę jadł', 'będę jeść']
+        -
+            header: 'Czas teraźniejszy i przyszły zamiast przeszłego'
+            normative: true
+            examples:
+                - ['gdy robiłem wczoraj obiad, skaleczyłem się nożem', 'robię wczoraj obiad i jak się nie skaleczę']
+        -
+            header: 'Imiesłowy'
+            examples:
+                - ['usiadłem na kanapie', 'usiadłszy na kanapie']
+                - ['wypiłam herbatę', 'wypiwszy herbatę']
+                - ['posprzątałem mieszkanie', 'mieszkanie posprzątane']
+        -
+            header: 'Unikanie trybu przypuszczającego'
+            normative: true
+            examples:
+                - ['czy mógłbyś mi pomóc?', 'czy możesz mi pomóc?']
+                - ['może bym tak pojechała na wakacje?', 'może pojadę na wakacje?']
+        -
+            header: 'Osobatywy i inne normatywne neutralne rzeczowniki'
+            normative: true
+            examples:
+                - ['zarządca', 'osoba zarządzająca']
+                - ['kandydaci i kandydatki', 'osoby kandydujące']
+                - ['proszę przyjść do szkoły z mamą lub tatą', 'proszę przyjść do szkoły z opiekunem']
+                - ['mama i tata Ani są bardzo mili', 'rodzice Ani są bardzo mili']
+                - ['dziennikarze oko.press', 'redakcja oko.press']
+                - ['fani Mariny', 'fandom Mariny']
+        -
+            header: 'Skrócone zaimki'
+            description: 'Choć historycznie formy te są męskie, to współcześnie są na tyle rzadko używanie, że warto próbować je reinterpretować.'
+            examples:
+                - ['to dla niego', 'to dlań']
+                - ['mieszkam u niej', 'mieszkam uń']
+        -
+            header: 'Skrócone zaimki + strona bierna'
+            description: 'Choć historycznie formy te są męskie, to współcześnie są na tyle rzadko używanie, że warto próbować je reinterpretować.'
+            examples:
+                - ['zrobiła', 'było przezeń zrobione']
+        -
+            header: 'Staropolska, rzeczownikowa odmiana przymiotników'
+            description: 'Choć historycznie formy te są męskie, to współcześnie są na tyle rzadko używanie, że warto próbować je reinterpretować.'
+            examples:
+                - ['jestem szczęśliwa!', 'jestem szczęśliw!']
+                - ['czemu jesteś taki zmartwiony?', 'czemu jesteś tak zmartwion?']
+        -
+            header: 'Wyrzutnia / elipsa'
+            normative: true
+            examples:
+                - ['coś bym dziś porobiło', 'coś bym dziś']
+        -
+            header: 'Sprytne użycie przeczenia'
+            normative: true
+            examples:
+                - ['byłam poza domem', 'nie było mnie w domu']
+        -
+            header: 'Skróty'
+            normative: true
+            examples:
+                - ['Katarzyna Nowak', 'K. Nowak']
+                - ['Szanowny Pan Białek', 'Sz. P. Białek']
+                - ['Towarzyszka Q', 'Tow. Q']
+        -
+            header: 'Liczebniki zbiorowe'
+            normative: true
+            examples:
+                - ['dziesięciu pracowników', 'dziesięcioro pracujących']
+        -
+            header: 'Ujęcie innymi słowami'
+            normative: true
+            examples:
+                - ['psa się cieszy że wróciłom', 'psa się cieszy, że jestem z powrotem w domu']
+                - ['nie chodź samemu', 'nie chodź samotnie']
+                - ['nigdy nie będziesz szło samo', 'nigdy nie będziesz iść samotnie']
+mirror:
+    routes: ['lustrzane']
+others: 'Pozostałe formy'
+sentence:
+    subdomains: ['moje', 'nasze']
+    prefixes: ['/to']
+    examples:
+        - 'moje.zaimki.pl/to/ono/jego'
+        - 'moje.zaimki.pl/to/onu&ona'
+        - 'nasze.zaimki.pl/to/oni/ich&one/ich'

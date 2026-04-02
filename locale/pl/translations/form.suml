@@ -1,0 +1,9 @@
+persistent:
+    present:
+        question: >
+            Wygląda na to, że masz niezapisane zmiany.
+            Na twoim urządzeniu znajduje szkic z {$time}. Czy chcesz go przywrócić?
+        load: 'Przywróć szkic'
+        abandon: 'Porzuć szkic'
+    saved: 'Szkic zapisany w twojej przeglądarce o {$time}'
+

@@ -1,0 +1,110 @@
+enabled: true
+route: 'english'
+links:
+    -
+        icon: 'pen-nib'
+        url: ' https://en.pronouns.page/polish-revolution'
+        headline: 'The amazing revolution of “niebinarszczyzna”'
+        quote: >
+            Every once in a while I get reminded of just how much of what we do is pretty much invisible for most visitors of Pronouns.page,
+            simply because a big chunk of our work is focused on a language that they don't speak 😅
+            […] Over the last few years we're seeing big changes in how nonbinary Polish – or niebinarna polszczyna, or niebinarszczyzna – evolves,
+            gains social acceptance, legitimacy, and popularity among the nonbinary folks themselves.
+            So I wrote down a summary of what we've been up to on the Polish side of Pronouns.page. […]
+
+pronounGroups:
+    -
+        name: 'Normative forms'
+        description:
+            - >
+                Because of the limitations of Polish grammar, or simply because they just prefer it that way,
+                many nonbinary people decide to simply use “he” ({#link to=|/on|}„on”{/link}) or “she” ({#link to=|/ona|}„ona”{/link})
+                – either the same as their gender assigned at birth or the opposite.
+                That doesn't make them any less nonbinary! Pronouns ≠ gender.
+        table: { on: 'Masculine', ona: 'Feminine' }
+    -
+        name: 'Neutrative forms'
+        description:
+            - >
+                Polish has three grammatical genders: masculine, feminine and neuter.
+                Why don’t enbies simply use neuter then?
+            - >
+                The thing is, historically this grammatical gender has only been applied
+                to inanimate objects, pets and kids (in a very limited way).
+                To apply it for adults sounds dehumanizing for most cis listeners
+                and using the neuter forms of verbs in the 1st and 2nd person
+                is so rare that listeners (falsely) think that it’s incorrect.
+                Eg. one could say „dziecko zrobił{#bold}o{/bold}” (=“the kid has done”),
+                but the kid themselves would use the forms corresponding to their assigned gender:
+                „zrobił{#bold}em{/bold}”/„zrobił{#bold}am{/bold}” (=“I have done”),
+                but not „zrobił{#bold}om{/bold}”.
+            - >
+                In a way, a parallel could be drawn between the Polish neuter forms and the English “it” pronoun.
+                To call someone an “it” is offensive
+                – unless it itself wants us to use “it/its” {#link to=|https://twitter.com/search?q=it%2Fits&f=user|}(and many do){/link}.
+                The main difference is that English has singular “they”,
+                while Polish doesn’t yet have any normative form that would fit better.
+                That’s why English “it” is niche,
+                while Polish neuter is one of the most popular choices among nonbinary people
+                (including ones who use "they" in English),
+                in hopes of normalising the new usage.
+            - >
+                There’s one more issue with neuter, though: it is neutral in nominative (the “who?”),
+                but in other cases (the “whose?”, “whom?”, etc.) if falls back to being identical to masculine forms.
+                That’s why some enbies mix multiple forms, for instance using neuter verbs, yet feminine pronouns, etc.
+        table: { ono: 'Neutrative', ono/jej: 'Neutrative with female declension' }
+    -
+        name: 'Neopronouns (dukaisms)'
+        description:
+            - >
+                Those forms are neologisms, originally created for a science fiction novel
+                {#link to=|https://en.wikipedia.org/wiki/Perfect_Imperfection|}Perfect Imperfection{/link}
+                by {#link to=|https://en.wikipedia.org/wiki/Jacek_Dukaj|}Jacek Dukaj{/link} (hence they are also known as “dukaisms”).
+                It’s a brand new grammatical gender used by post-human beings (phoebe) that don’t have a specified gender.
+            - >
+                It’s a consistent and relatively complete system, but for people who hear it for the first time,
+                it might sound alien and “incorrect”.
+                It’s one of the most popular choices among nonbinary folks.
+        table: { onu: '' }
+    -
+        name: 'Plural forms'
+        description:
+            - >
+                Using plural forms to describe a single person is basically a loan translation
+                of the English {#link to=|https://www.merriam-webster.com/words-at-play/singular-nonbinary-they|}“singular they”{/link},
+                but it does have roots in Polish {#link to=|https://pl.wikipedia.org/wiki/Per_wy|}historical and regional honorifics{/link} as well.
+                Keep in mind, though, that Polish speakers aren't yet too used to the idea of referring to one person in plural forms,
+                so it might lead to misunderstandings.
+            - >
+                The bad news is that there’s two grammatical genders in plural:
+                „{#link to=|/oni|}oni{/link}” for male and mixed-gender groups, and „{#link to=|/one|}one{/link}” for female groups
+                (to oversimplify a lot).
+                Still, whichever forms is chosen by a person, the plurality itself already points to them being nonbinary.
+            - >
+                Unlike the English “singular they”, which only requires changing the third person form,
+                in Polish this requires plural forms to be used also in first and second person.
+                In the case of first person, it might be perceived as something akin to the “royal we”.
+
+        table: { oni: 'Male & mixed plurals', one: 'Female plurals' }
+    -
+        name: 'Placeholder forms'
+        description:
+            - >
+                Another approach is to take the part of the word that differs between the male and female form,
+                and to either replace it with a placeholder, or use the placeholder to merge those parts together.
+                For instance “dear readers” can be translated as „drodzy_gie czytelnicy_czki”,
+                „drodzy/gie czytelnicy/czki”, „drog* czytelnic*”, etc.
+            - >
+                The main usage of such forms is to address a group of people or an unspecified person
+                (“dear reader”), however there are nonbinary people who use similar approach in the first person too.
+                It’s very easy to understand the intent behind using those forms,
+                even to listeners unfamiliar with the concept of nonbinary.
+                The main disadvantage is that in most cases they are only usable in writing,
+                while being hard or impossible to pronounce.
+        table: { onæ: '', on/a: '', onx: '', on_: '', on*: '', onø: '' }
+    -
+        name: 'Interchangeable forms'
+        description:
+            - >
+                Many nonbinary people use more than one form interchangeably and are fine with being called either of them.
+

@@ -1,0 +1,18 @@
+enabled: true
+editorEnabled: true
+defaultWords:
+    -
+        header: 'Formy rzeczownikowe'
+        values: ['maskulatywy', 'feminatywy', 'neutratywy', 'dukatywy', 'osobatywy']
+    -
+        header: 'Formy grzecznościowe'
+        values: ['per ty', 'per wy', 'pan', 'pani', 'państwo', 'pań', 'panu', 'pano', 'osoba', 'mężczyzna', 'kobieta', 'enby', 'niebinie', 'facet', 'baba', 'ziom', 'laska', 'typ']
+    -
+        header: 'Komplementy'
+        values: ['ładn_', 'śliczn_', 'przystojn_', 'słodk_']
+    -
+        header: 'Opis relacji'
+        values: ['partner', 'osoba partnerska', 'chłopak', 'dziewczyna', 'mąż', 'żona', 'towarzysz', 'kochanie', 'ukochane', 'małżonie', 'druga połówka']
+flags:
+    defaultPronoun: 'on_'
+

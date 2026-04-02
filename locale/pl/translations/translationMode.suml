@@ -1,0 +1,18 @@
+header: 'Tryb Tłumaczenia'
+action: 'Zaproponuj tłumaczenie'
+welcome: >
+    Czy na stronie brakuje jakiegoś tłumaczenia? Istniejący tekst wymaga poprawek?
+    Możesz kliknąć na niebieski przycisk w prawym dolnym rogu, by włączać i wyłączać Tryb Tłumaczenia.
+    W tym trybie kliknięcie na dowolny tekst w ramce otwiera okno dialogowe,
+    w którym możesz zedytować tłumaczenie i porównać je do tekstu angielskiego.
+    Pamiętaj kliknąć „Zapisz zmiany”, gdy skończysz.
+logIn: 'Musisz się zalogować, żeby proponować tłumaczenia'
+translate: 'Przetłumacz {$key}'
+base: 'Treść oryginału'
+translation: 'Tłumaczenie'
+preview: 'Podgląd'
+changes: 'Zmiany'
+commit: 'Zatwierdź zmiany'
+revert: 'Wycofaj zmiany'
+pause: 'Wyłącz Tryb Tłumaczenia'
+
