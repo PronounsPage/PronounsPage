@@ -3,15 +3,20 @@ import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import useSocial from '../composables/useSocial.ts';
 
+import type { SocialProvider } from '#shared/socialProviders.ts';
+
 const { $translator, $user } = useNuxtApp();
 
 const props = defineProps<{
-    providerOptions: Record<string, unknown>;
+    providerOptions: SocialProvider;
     provider: string;
     connection: Record<string, string>;
 }>();
 
-const emit = defineEmits(['disconnected', 'setAvatar']);
+const emit = defineEmits<{
+    disconnected: [];
+    setAvatar: [provider: string];
+}>();
 
 const { buildSocialLoginConnectLink } = useSocial();
 const config = useConfig();
@@ -33,10 +38,10 @@ async function disconnect() {
     await dialogue.postWithAlertOnError(
         `/api/user/social-connection/${props.provider}/disconnect`,
     )
-        .then((res) => {
+        .then(() => {
             connected.value = false;
             formShown.value = false;
-            emit('disconnected', res);
+            emit('disconnected');
         })
         .finally(() => {
             disconnecting.value = false;
@@ -57,10 +62,10 @@ async function brokenNotice() {
     <div class="d-md-flex justify-content-between align-items-center">
         <h4 class="my-md-0 d-flex align-items-center gap-2">
             <Icon
-                :v="providerOptions.icon as string || provider"
+                :v="providerOptions.icon || provider"
                 set="b"
                 :class="[
-                    providerOptions.icon && (providerOptions.icon as string).endsWith('.png')
+                    providerOptions.icon && (providerOptions.icon).endsWith('.png')
                         ? 'mx-1 invertible'
                         : '',
                 ]"
@@ -70,7 +75,7 @@ async function brokenNotice() {
                 v-if="providerOptions.deprecated"
                 type="button"
                 class="badge badge-sm text-bg-light border border-warning"
-                @click="deprecationNotice(providerOptions.deprecated as string)"
+                @click="deprecationNotice(providerOptions.deprecated)"
             >
                 <Icon v="exclamation-triangle" />
                 <T>user.login.deprecated</T>
@@ -134,7 +139,7 @@ async function brokenNotice() {
                 <a
                     v-if="providerOptions.avatars && connection.avatar"
                     href="#"
-                    @click.prevent="$emit('setAvatar', provider)"
+                    @click.prevent="emit('setAvatar', provider)"
                 >
                     <Tooltip :text="$t('user.avatar.change')">
                         <Avatar

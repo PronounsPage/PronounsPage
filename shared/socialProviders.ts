@@ -1,4 +1,4 @@
-interface SocialProvider {
+export interface SocialProvider {
     name: string;
     instanceRequired?: boolean;
     linkRegex?: (p: { name: string }) => string;
@@ -7,6 +7,7 @@ interface SocialProvider {
     iconMargin?: boolean;
     redirectViaHome?: boolean;
     avatars: boolean;
+    broken?: boolean;
     deprecated?: string;
 }
 
