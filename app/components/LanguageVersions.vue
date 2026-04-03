@@ -19,7 +19,6 @@ const otherLocales = computed(() => {
             <li v-for="locale of otherLocales" :key="locale.code" class="mb-1">
                 <a :href="getUrlForLocale(locale.code)">
                     <Icon :v="config.style.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
-                    <!-- <LocaleIcon :locale="options" class="me-1"/> -->
                     {{ locale.name }}
                     <small v-if="locale.extra" class="text-muted">({{ locale.extra }})</small>
                 </a>
