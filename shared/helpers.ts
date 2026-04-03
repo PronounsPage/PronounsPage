@@ -41,9 +41,7 @@ export const random = runningSnapshotTests ? () => 0.5 : Math.random;
  * environment, will return a fixed date of 2025-01-01T00:00:00.000Z. This is to
  * ensure that the snapshots are consistent by enforcing a deterministic result.
  */
-export const newDate = runningSnapshotTests
-    ? () => new Date('2025-01-01T00:00:00.000Z')
-    : () => new Date();
+export const newDate = () => new Date(runningSnapshotTests ? '2025-01-01T00:00:00.000Z' : '');
 
 /**
  * Gets the current timestamp in seconds. If the app is being run in a snapshot
@@ -51,9 +49,7 @@ export const newDate = runningSnapshotTests
  * 2025-01-01T00:00:00.000Z. This is to ensure that the snapshots are consistent
  * by enforcing a deterministic result.
  */
-export const now = runningSnapshotTests
-    ? () => 1735689600 // 2025-01-01T00:00:00.000Z
-    : () => Math.floor(Date.now() / 1000);
+export const now = () => Math.floor(newDate().getTime() / 1000);
 
 type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
 
