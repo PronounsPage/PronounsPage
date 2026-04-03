@@ -395,7 +395,7 @@ export class LocaleDescription<
     }
 }
 
-const locales = localeData.map((data) => parseLocaleData(data));
+const locales = localeData.map(parseLocaleData);
 
 export default locales;
 
