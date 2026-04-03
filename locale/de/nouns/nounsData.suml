@@ -515,6 +515,8 @@ conventions:
         name: 'Maskulinum'
         normative: true
         gender: 'masc'
+        description:
+            - 'Für zugehörige Pronomen siehe {#link to=|/er|}„er/ihm“{/link}'
         morphemes:
             article_n: 'der'
             article_g: 'des'
@@ -589,6 +591,8 @@ conventions:
         name: 'Femininum'
         normative: true
         gender: 'fem'
+        description:
+            - 'Für zugehörige Pronomen siehe {#link to=|/sie|}„sie/ihr“{/link}'
         morphemes:
             article_n: 'die'
             article_g: 'der'
@@ -906,8 +910,8 @@ conventions:
         collapsible: true
         description:
             - >
-                Bekannt als {#link to=|https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/|}Entgendern nach Phettberg{/link}.
-            - 'Im Singular wird als Artikel das Neutrum verwendet.'
+                Bekannt als {#link to=|https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/|}Entgendern nach Phettberg{/link}
+            - 'Im Singular wird als Artikel das Neutrum verwendet'
         morphemes:
             article_n: 'das'
             article_g: 'des'
@@ -988,11 +992,11 @@ conventions:
                 Verwendet u.a. in den Romanen
                 „{#link to=|https://projektwerkstatt.de/media/text/ebooks_hinter_den_laboren.pdf|}Hinter den Laboren{/link}“
                 und „{#link to=|https://projektwerkstatt.de/media/text/ebooks_suizidalien.pdf|}Suizidalien{/link}“,
-                sowie bekannt in aktivistischen Kontexten.
+                sowie bekannt in aktivistischen Kontexten
             - >
                 Eine Variante benutzt {#link to=|https://uebers-klima-reden.de/aktivisti/|}das -i Suffix als geschlechtsneutralen Pluralmarker{/link},
-                medial ist jedoch {#link to=|https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/|}das -i Suffix als Singularmarker und -is als Pluralmarker{/link} etabliert.
-            - 'Im Singular wird als Artikel das Neutrum verwendet.'
+                medial ist jedoch {#link to=|https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/|}das -i Suffix als Singularmarker und -is als Pluralmarker{/link} etabliert
+            - 'Im Singular wird als Artikel das Neutrum verwendet'
         morphemes:
             article_n: 'das'
             article_g: 'des'
@@ -1069,8 +1073,8 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt vom {#link to=|https://geschlechtsneutral.net/|}Verein für geschlechtsneutrales Deutsch{/link}.'
-            - 'Siehe auch: {#link to=|/en/em|}Neopronomen „en“{/link}'
+            - 'Formen vorgestellt vom {#link to=|https://geschlechtsneutral.net/|}Verein für geschlechtsneutrales Deutsch{/link}'
+            - 'Für zugehörige Pronomen siehe {#link to=|/en/em|}„en/em“{/link}'
         morphemes:
             article_n: 'de'
             article_g: 'ders'
@@ -1148,7 +1152,7 @@ conventions:
         collapsible: true
         description:
             - 'Formen vorgestellt von {#link to=|https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf|}Cabala de Sylvain und Carsten Balzer{/link}'
-            - 'Siehe auch: {#link to=|/nin|}Neopronomen „nin/nim“{/link}.'
+            - 'Für zugehörige Pronomen siehe {#link to=|/nin|}„nin/nim“{/link}'
         morphemes:
             article_n: 'din'
             article_g: 'dins'
@@ -1222,9 +1226,9 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von Lann Hornscheidt.'
-            - 'Siehe auch: {#link to=|/ens|}Neopronomen „ens“{/link}.'
-            - '„ens“ ist dabei dem Mittelteil aus „Mensch“ entnommen.'
+            - 'Formen vorgestellt von Lann Hornscheidt'
+            - 'Für zugehörige Pronomen siehe {#link to=|/ens|}„ens/ens“{/link}'
+            - '„ens“ ist dabei dem Mittelteil aus „Mensch“ entnommen'
         morphemes:
             article_n: 'dens'
             article_g: 'dens'
@@ -1289,8 +1293,8 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von {#link to=|https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/|}Lann Hornscheidt und Lio Oppenländer{/link}.'
-            - 'Siehe auch: {#link to=|/ex|}Neopronomen „ex“{/link}.'
+            - 'Formen vorgestellt von {#link to=|https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/|}Lann Hornscheidt und Lio Oppenländer{/link}'
+            - 'Für zugehörige Pronomen siehe {#link to=|/ex|}„ex/ex“{/link}'
             - >
                 „ex“ steht für Exit Gender und soll in Abgrenzung zu anderen Formen explizit beschreiben,
                 dass sich eine Person nicht über Gender versteht.
@@ -1350,8 +1354,8 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von {#link to=|https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik|}Frumble{/link}.'
-            - 'Siehe auch: {#link to=|/oj|}Neopronomen „oj/ojm“{/link}.'
+            - 'Formen vorgestellt von {#link to=|https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik|}Frumble{/link}'
+            - 'Für zugehörige Pronomen siehe {#link to=|/oj|}„oj/ojm“{/link}'
             - >
                 Die Idee ist, die theoretisch unspezifischen Formen auf -t, -ent, -ant und -or
                 im Singular nicht durchzugendern:
@@ -1419,7 +1423,7 @@ conventions:
         gender: 'neutr'
         collapsible: true
         description:
-            - 'Formen vorgestellt von {#link to=|https://geschlechtsneutralesdeutsch.com/|}Geschlechtsneutrales Deutsch{/link}.'
+            - 'Formen vorgestellt von {#link to=|https://geschlechtsneutralesdeutsch.com/|}Geschlechtsneutrales Deutsch{/link}'
         morphemes:
             article_n: 'dai'
             article_g: 'dais'
@@ -1495,6 +1499,8 @@ conventions:
         normative: false
         gender: 'neutr'
         collapsible: true
+        description:
+            - 'Für zugehörige Pronomen siehe {#link to=|/er:sie|}„er:sie/ihm:ihr“{/link}'
         morphemes:
             article_n: 'der:die'
             article_g: 'des:der'
@@ -1574,6 +1580,8 @@ conventions:
         normative: false
         gender: 'neutr'
         collapsible: true
+        description:
+            - 'Für zugehörige Pronomen siehe {#link to=|/er_sie|}„er_sie/ihm_ihr“{/link}'
         morphemes:
             article_n: 'der_die'
             article_g: 'des_der'
@@ -1653,6 +1661,8 @@ conventions:
         normative: false
         gender: 'neutr'
         collapsible: true
+        description:
+            - 'Für zugehörige Pronomen siehe {#link to=|/er*sie|}„er*sie/ihm*ihr“{/link}'
         morphemes:
             article_n: 'der*die'
             article_g: 'des*der'
