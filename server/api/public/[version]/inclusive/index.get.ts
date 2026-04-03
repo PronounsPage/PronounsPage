@@ -4,11 +4,12 @@ import { getInclusiveEntries } from '#server/inclusive.ts';
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'inclusive');
+    const { isGranted } = await useAuthentication(event);
 
     const db = useDatabase(event);
     return await getInclusiveEntries(
         db,
-        (..._: Parameters<IsGrantedFn>) => false, // Always return false as this is a PUBLIC route
+        isGranted,
         locale,
     );
 });

@@ -5,6 +5,7 @@ import type { NounWord } from '#shared/nouns.ts';
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const config = await loadConfig(locale);
+    const { isGranted } = await useAuthentication(event);
     checkIsConfigEnabled(config, 'nouns');
 
     const db = useDatabase(event);
@@ -12,7 +13,7 @@ export default defineEventHandler(async (event) => {
     const term = getRouterParam(event, 'term')!;
     return (await getNounEntries(
         db,
-        (..._: Parameters<IsGrantedFn>) => false, // Always return false as this is a PUBLIC route
+        isGranted,
         locale,
     ))
         .filter((nounRaw) => {
