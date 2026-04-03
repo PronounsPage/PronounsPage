@@ -429,6 +429,16 @@ census:
                         - ['maður']
                         - ['annað (í landi har tað er møguligt)']
                         - ['vil ikki svara']
+                    report:
+                        groups:
+                            split:
+                                agab_f: 'kvinna'
+                                agab_m: 'maður'
+                            comparisonKey: 'by_agab'
+                            comparison:
+                                general: 'Allir'
+                                agab_f: 'AFAB'
+                                agab_m: 'AMAB'
                 legalGender:
                     type: 'radio'
                     question: 'Títt núverandi løgfrøðiliga kyn er … (valfrítt)'
@@ -448,6 +458,14 @@ census:
                     min: 1900
                     max: 2013 # min. 13 ár, o.a. Dátuverndarlógin (https://www.logir.fo/Logtingslog/80-fra-07-06-2020-um-vernd-av-personupplysingum)
                     question: 'Føðiár'
+                    report:
+                        groups:
+                            splitAgeCutoff: 25
+                        comparisonKey: 'by_age'
+                        comparison:
+                            general: 'Allir'
+                            younger: 'Yngri (<25)'
+                            older: 'Eldri (≥25)'
                 location:
                     type: 'radio'
                     question: 'Hvar býrt tú nú? (valfrítt)'
@@ -460,12 +478,29 @@ census:
                         - ['í Danmark']
                         - ['uttanlands, men ikki í Danmark']
                         - ['vil ikki svara']
+                    report:
+                        groups:
+                            split:
+                                location_fo: 'í Føroyum'
+                                location_dk: 'í Danmark'
+                                location_abroad: 'uttanlands, men ikki í Danmark'
+                            comparisonKey: 'by_location'
+                            comparison:
+                                general: 'Allir'
+                                location_fo: 'Føroyar'
+                                location_dk: 'Danmark'
+                                location_abroad: 'Útlond'
                 nativeSpeaker:
                     type: 'radio'
                     question: 'Er føroyskt tað málið, tú hevur lært sum barn og ert vaksin upp við?'
                     options:
                         - ['ja']
                         - ['nei']
+                    report:
+                        groups:
+                            split:
+                                native: 'ja'
+                                non_native: 'nei'
                 pronouns:
                     type: 'checkbox'
                     question: 'Hvørji persónsfornøvn brúkar tú?'
@@ -519,6 +554,8 @@ census:
                         nýfornøvn:
                             operation: 'OR'
                             values: ['hinn/hins']
+                    report:
+                        aggregates: 'separate'
                 gramGender:
                     type: 'checkbox'
                     question: 'Hvørji kyn vilt tú, at onnur brúka, tá ið tey snakka beinleiðis við teg? Og hvørji kyn brúkar tú um teg sjálva/n?'
@@ -528,6 +565,7 @@ census:
                         - ['kallkyn', '“Ert tú linur?”, “Eg eri linur”']
                         - ['kvennkyn', '“Ert tú lin?” – “Eg eri lin” ']
                         - ['hvørkikyn', '“Ert tú lint?” – “Eg eri lint”']
+                    report: true
                 sibling:
                     type: 'checkbox'
                     question: 'Um tú hevur/fært eitt systkin, hvussu skulu tey umrøða teg?'
@@ -538,6 +576,7 @@ census:
                         - ['systir', '"Hetta er systirin hjá mær"']
                         - ['bróðir', '"Hetta er bróðirin hjá mær"']
                         - ['systkin', '"Hetta er systkinið hjá mær"']
+                    report: true
                 parent:
                     type: 'checkbox'
                     question: 'Um tú eigur børn (ella fert at fáa), hvussu skulu tey kalla teg?'
@@ -552,6 +591,7 @@ census:
                         - ['momma']
                         - ['mammi']
                         - ['navnið á mær']
+                    report: true
                 grandparent:
                     type: 'checkbox'
                     question: 'Um tú hevur/fært eitt barn, sum fær eitt barn, hvussu skal tað barnabarnið kalla teg?'
@@ -565,6 +605,7 @@ census:
                         - ['abba']
                         - ['ommi']
                         - ['navnið á mær']
+                    report: true
                 obstacles:
                     type: 'checkbox'
                     question: >
@@ -587,6 +628,7 @@ census:
                         - ['eg veit ikki enn, hvørji fornøvn eg vil brúka']
                         - ['fólkini rundan um meg høvdu ikki brúkt tey allíkavæl']
                         - ['eg hevði havt eina kenslu av einsemi, um eg hevði brúkt tílík fornøvn']
+                    report: true
                 reasons:
                     type: 'checkbox'
                     question: 'Hvat ávirkaði/ávirkar títt val av persónsfornøvnum?'
@@ -604,6 +646,7 @@ census:
                         - ['at brúka tey persónsfornøvnini gevur mær kynseufori']
                         # - ['inspiracja książką, filmem, serialem, …'] # There are no Faroese books that use gender neutral pronouns, AFAIK.
                         - ['íblástur frá onkrum rundan um meg']
+                    report: true
                 namesGender:
                     type: 'radio'
                     question: >
@@ -628,6 +671,19 @@ census:
                         binert:
                             operation: 'OR'
                             values: ['kvinna', 'maður']
+                    report:
+                        aggregates: 'separate'
+                        groups:
+                            split:
+                                name_f: 'kvinna'
+                                name_m: 'maður'
+                                name_n: 'kynsnevtralt'
+                            comparisonKey: 'by_name'
+                            comparison:
+                                general: 'Allir'
+                                name_f: 'Kvinnunavn'
+                                name_m: 'Karlanavn'
+                                name_n: 'Kynsnevtralt'
                 names:
                     type: 'radio'
                     question: 'Hvat ávirkaði títt val av navni?'
@@ -652,6 +708,8 @@ census:
                         valt:
                             operation: 'OR'
                             values: ['eg valdi eitt nevtralt navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt binert navn, sum ikki var tongt at tí, sum foreldur míni góvu mær', 'eg valdi eitt orð sum mítt navn, sum ikki vanliga verður brúkt sum navn']
+                    report:
+                        aggregates: 'separate'
                 english:
                     type: 'checkbox'
                     question: 'Hvørji persónsfornøvn brúkar tú á enskum?'
@@ -703,6 +761,8 @@ census:
                         nýfornøvn:
                             operation: 'OR'
                             values: ['ae/aer', 'co/cos', 'e/em/eir', 'e/em/es', 'ey/em', 'fae/faer', 'hu/hum', 'ne/nem', 'ne/nir', 'per/per', 's/he/hir', 'thon/thons', 've/ver', 'vi/vir', 'xe/xem', 'ze/hir', 'ze/zir', 'zhe/zher']
+                    report:
+                        aggregates: 'included'
                 labelsGender:
                     type: 'checkbox'
                     question: 'Hvørji orð brúkar tú til at lýsa títt kyn á føroyskum?'
@@ -775,7 +835,7 @@ census:
                         - ['viðkynd/ur']
 
                         - ['kynsspyrjandi']
-                        
+
                         - ['butch']
                         - ['femme']
 
@@ -789,6 +849,9 @@ census:
                     # NOTE: Was agreed on in a meeting to not put this behind a CW.
                     # cw:
                     #     - 'kynsvilling/ur'
+                    report:
+                        aggregates: 'included'
+                        remove_underscores: false
                 transitionAnswered:
                     type: 'radio'
                     question: >
@@ -807,6 +870,7 @@ census:
                     options:
                         - ['ja']
                         - ['nei']
+                    report: true
                 transitionSocial:
                     type: 'radio'
                     question: >
@@ -827,6 +891,16 @@ census:
                         - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                         - ['eg veit ikki enn']
                         - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment:
+                            eg-fari-ikki-ígjøgnum-tað: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-eri-í-gongd-upp-á-allar-mátar: 1
+                            summastaðni-ja,-summastaðni-nei: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionName:
                     type: 'radio'
                     question: >
@@ -842,6 +916,16 @@ census:
                         - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 't.e. eg eri farin aftur til eitt navn ið samsvarar við mítt upprunaliga løgfrøðiliga kyn']
                         - ['eg veit ikki enn']
                         - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment:
+                            eg-ætli-mær-ikki-ígjøgnum-tað: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-eri-í-gongd-við-at-savna-inn-skjøl-ella-bíði-eftir-einari-avgerð-frá-viðkomandi-stovni-(Fólkakirkjuni/Umhvørvisstovuni/Navnanevndini): 1
+                            eg-havi-longu-fingið-løgfrøðiliga-navnabroyting: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionMarker:
                     type: 'radio'
                     question: >
@@ -853,7 +937,6 @@ census:
                         - ['eg ætli mær ikki']
                         - ['eg ætli mær at skifta til eitt binert kyn í framtíðini', 'M → K / K → M']
                         - ['eg ætli mær at skifta í framtíðini, men bert um ein nevtralur møguleiki verður tøkur í Føroyum', 't.d. M → X / K → X']
-                        # - ['zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie możliwe usunięcie znacznika'] // Is it relevant? Eg ætli mær at fara í framtíðini, bert um tað verður møguligt at taka markørin burtur í Póllandi
                         - ['eg eri í gongd við at broyta til eitt annað binert kyn', 'M → K / K → M']
                         - ['eg eri í gongd við at broyta til ein nevtralan møguleika', 'í londum, har tað ber til; t.d. M → X / K → X']
                         - ['eg havi longu broytt til eitt annað binert kyn', 'M → K / K → M']
@@ -861,6 +944,19 @@ census:
                         - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión', 'havi broytt aftur til mítt upprunaliga løgfrøðiliga kyn']
                         - ['eg veit ikki enn']
                         - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment:
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-at-skifta-til-eitt-binert-kyn-í-framtíðini: 1
+                            eg-ætli-mær-at-skifta-í-framtíðini,-men-bert-um-ein-nevtralur-møguleiki-verður-tøkur-í-Føroyum: 1
+                            eg-eri-í-gongd-við-at-broyta-til-eitt-annað-binert-kyn: 1
+                            eg-eri-í-gongd-við-at-broyta-til-ein-nevtralan-møguleika: 1
+                            eg-havi-longu-broytt-til-eitt-annað-binert-kyn: 1
+                            eg-havi-longu-broytt-til-nevtralt-kyn: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionPhysical:
                     type: 'radio'
                     question: >
@@ -879,6 +975,15 @@ census:
                         - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                         - ['eg veit ikki enn']
                         - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment:
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            ja: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionHormonal:
                     type: 'radio'
                     question: >
@@ -894,6 +999,16 @@ census:
                         - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                         - ['eg veit ikki enn']
                         - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment:
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-taki-hormonir: 1
+                            eg-brúki-mikroskamtan-(microdosing): 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 transitionSurgical:
                     type: 'radio'
                     question: >
@@ -909,6 +1024,16 @@ census:
                         - ['eg fari ígjøgnum/havi verið ígjøgnum eina {#underline}de{/underline}transitión']
                         - ['eg veit ikki enn']
                         - ['eg vil ikki svara']
+                    report:
+                        transition_only: true
+                        sentiment:
+                            eg-ætli-mær-ikki: -1
+                            eg-ætli-mær-í-framtíðini: 1
+                            eg-havi-framt-nakrar-av-teimum-viðgerðum,-sum-eg-ætli: 1
+                            eg-havi-longu-verið-ígjøgnum-allar-tær-viðgerðirnar,-sum-eg-vil-fremja: 1
+                            eg-fari-ígjøgnum/havi-verið-ígjøgnum-eina-detransitión: -1
+                            eg-veit-ikki-enn: 0
+                            eg-vil-ikki-svara: 0
                 comments:
                     type: 'textarea'
                     question: 'Hevur tú nakrar viðmerkingar afturat? (valfrítt)'

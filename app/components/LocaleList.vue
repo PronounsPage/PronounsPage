@@ -24,7 +24,6 @@ withDefaults(defineProps<{
                     :style="`--font-headings: ${formatFonts(fontHeadingsByLocale[locale.code])}`"
                 >
                     <div class="h3">
-                        <LocaleIcon :locale class="mx-2" />
                         {{ locale.name }}
                         <small v-if="locale.extra" class="text-muted">({{ locale.extra }})</small>
                     </div>

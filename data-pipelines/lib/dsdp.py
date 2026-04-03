@@ -75,7 +75,6 @@ class Dataset:
         with self.get_database() as con:
             con.execute(f"DROP TABLE IF EXISTS {self.dataset}")
             con.execute(f"CREATE TABLE {self.dataset} AS SELECT * FROM table_df")
-            con.execute("DROP TABLE IF EXISTS enriched_names")
 
     def read_table(self) -> pl.DataFrame:
         with self.get_database() as con:
