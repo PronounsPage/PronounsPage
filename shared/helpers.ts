@@ -53,16 +53,6 @@ export const now = () => Math.floor(newDate().getTime() / 1000);
 
 type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
 
-export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
-    fn: GeneratorFunc<[K, V], Args>, ...args: Args
-): Record<K, V> => {
-    const dict: Record<K, V> = {} as Record<K, V>;
-    for (const [key, value] of fn(...args)) {
-        dict[key] = value;
-    }
-    return dict;
-};
-
 export const buildList = <V, Args extends unknown[]>(fn: GeneratorFunc<V, Args>, ...args: Args): V[] => {
     const list = [];
     for (const value of fn(...args)) {

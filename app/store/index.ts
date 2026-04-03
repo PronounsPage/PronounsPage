@@ -2,7 +2,6 @@ import { defineStore } from 'pinia';
 
 import type { AdsInternal } from '#shared/ads.ts';
 import type { Day } from '#shared/calendar/helpers.ts';
-import { buildDict } from '#shared/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { Account, User } from '#shared/user.ts';
 import { parseUserJwt } from '~/src/auth.ts';
@@ -97,16 +96,16 @@ export const useMainStore = defineStore('main', {
                 translationChanges[key] = newValue;
                 this.translationChanges = translationChanges;
             } else {
-                this.translationChanges = buildDict(function* (that) {
-                    for (const k in that) {
-                        if (!Object.hasOwn(that, k)) {
-                            continue;
-                        }
-                        if (k !== key) {
-                            yield [k, that[k]];
-                        }
+                const tempChanges = [];
+                for (const k in this.translationChanges) {
+                    if (!Object.hasOwn(this.translationChanges, k)) {
+                        continue;
                     }
-                }, this.translationChanges);
+                    if (k !== key) {
+                        tempChanges.push([k, this.translationChanges[k]]);
+                    }
+                }
+                this.translationChanges = Object.fromEntries(tempChanges);
             }
         },
         restoreTranslations(translations: Record<string, string>) {

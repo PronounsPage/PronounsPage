@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { TermsEntry } from '#shared/classes.ts';
-import { buildDict, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
+import { clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
 import { loadCalendar } from '~/src/data.ts';
@@ -25,21 +25,20 @@ watch(filter, () => {
 const entriesAsyncData = useAsyncData('terms', async () => {
     const entriesRaw = await $fetch('/api/terms');
 
-    return buildDict(function* () {
-        const sorted = entriesRaw.sort((a, b) => {
-            if (a.approved && !b.approved) {
-                return 1;
-            }
-            if (!a.approved && b.approved) {
-                return -1;
-            }
-            return clearQuotes(clearMD(a.term.toLowerCase()))
-                .localeCompare(clearQuotes(clearMD(b.term.toLowerCase())));
-        });
-        for (const w of sorted) {
-            yield [w.id, new TermsEntry(w)];
-        }
-    });
+    return Object.fromEntries(
+        entriesRaw
+            .sort((a, b) => {
+                if (a.approved && !b.approved) {
+                    return 1;
+                }
+                if (!a.approved && b.approved) {
+                    return -1;
+                }
+                return clearQuotes(clearMD(a.term.toLowerCase()))
+                    .localeCompare(clearQuotes(clearMD(b.term.toLowerCase())));
+            })
+            .map((w) => [w.id, new TermsEntry(w)]),
+    );
 }, {
     immediate: false,
     deep: true,
@@ -110,7 +109,12 @@ const year = (await loadCalendar()).getCurrentYear()!;
                         />
 
                         <div v-if="s.el.base && entries[s.el.base]" class="small">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+                            <p>
+                                <strong>
+                                    <T>nouns.edited</T>
+                                    <T>quotation.colon</T>
+                                </strong>
+                            </p>
 
                             <Diff switchable>
                                 <template #before>
@@ -126,10 +130,14 @@ const year = (await loadCalendar()).getCurrentYear()!;
                         <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted(PermissionAreas.Terms)">
                                 <li v-if="s.el.author" class="small">
-                                    <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
+                                    <nuxt-link
+                                        :to="`/@${s.el.author}`"
+                                        class="btn btn-concise btn-outline-dark btn-sm m-1"
+                                    >
                                         <Icon v="user" />
                                         <span class="btn-label">
-                                            <T>crud.author</T><T>quotation.colon</T>
+                                            <T>crud.author</T>
+                                            <T>quotation.colon</T>
                                             @{{ s.el.author }}
                                         </span>
                                     </nuxt-link>
@@ -141,7 +149,9 @@ const year = (await loadCalendar()).getCurrentYear()!;
                                         @click="approve(s.el)"
                                     >
                                         <Icon v="check" />
-                                        <span class="btn-label"><T>crud.approve</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.approve</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li v-else>
@@ -151,7 +161,9 @@ const year = (await loadCalendar()).getCurrentYear()!;
                                         @click="hide(s.el)"
                                     >
                                         <Icon v="times" />
-                                        <span class="btn-label"><T>crud.hide</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.hide</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li>
@@ -161,7 +173,9 @@ const year = (await loadCalendar()).getCurrentYear()!;
                                         @click="remove(s.el)"
                                     >
                                         <Icon v="trash" />
-                                        <span class="btn-label"><T>crud.remove</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.remove</T>
+                                        </span>
                                     </button>
                                 </li>
                             </template>
@@ -198,26 +212,27 @@ const year = (await loadCalendar()).getCurrentYear()!;
 </template>
 
 <style scoped lang="scss">
-    @import "~/assets/variables";
+@import "~/assets/variables";
 
-    tr {
-        .hover-show {
-            opacity: 0;
-        }
-        &:hover .hover-show {
-            opacity: 1;
-        }
+tr {
+    .hover-show {
+        opacity: 0;
     }
 
-    :deep(.row-content) {
-        @include media-breakpoint-up('md', $grid-breakpoints) {
-            grid-template-columns: 1fr 3em;
-        }
+    &:hover .hover-show {
+        opacity: 1;
     }
+}
 
-    @include media-breakpoint-down('md', $grid-breakpoints) {
-        .cell-wide {
-            min-width: 90vw;
-        }
+:deep(.row-content) {
+    @include media-breakpoint-up('md', $grid-breakpoints) {
+        grid-template-columns: 1fr 3em;
     }
+}
+
+@include media-breakpoint-down('md', $grid-breakpoints) {
+    .cell-wide {
+        min-width: 90vw;
+    }
+}
 </style>

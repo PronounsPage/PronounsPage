@@ -1,6 +1,6 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
-import { buildDict, buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
+import { buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '#shared/language/morphemes.ts';
@@ -480,12 +480,13 @@ export class Pronoun {
             `${this.canonicalName}&${other.canonicalName}`,
             [...descriptionA, ...descriptionB],
             this.normative && other.normative,
-            buildDict(function* (that, other) {
-                for (const morpheme of config.pronouns.morphemes) {
-                    yield [morpheme, `${that.morphemes[morpheme] || ''}&${other.morphemes[morpheme] || ''}`];
-                    // yield [morpheme, buildMorpheme(that.morphemes[morpheme], that.plural) + '&' + buildMorpheme(other.morphemes[morpheme], other.plural)]
-                }
-            }, this, other),
+            Object.fromEntries(
+                config.pronouns.morphemes
+                    .map((morpheme) => [
+                        morpheme,
+                        `${this.morphemes[morpheme] || ''}&${other.morphemes[morpheme] || ''}`,
+                    ]),
+            ),
             [...this.plural, ...other.plural],
             [...this.pluralHonorific, ...other.pluralHonorific],
             [],
