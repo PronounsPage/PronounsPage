@@ -71,7 +71,7 @@ export const loadNounsData = async (): Promise<NounsData> => {
     }
 };
 
-export const loadNounTemplates = async () => {
+export const loadNounTemplates: () => Promise<NounTemplate[]> = async () => {
     try {
         const nounTemplatesRaw = (await import(`~~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
         return nounTemplatesRaw.map((t: NounTemplatesData) => NounTemplate.from(t));
