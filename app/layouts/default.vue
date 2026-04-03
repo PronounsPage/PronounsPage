@@ -3,7 +3,7 @@ import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
-import { ENABLED_ADS_PROVIDERS, prepareAdsInternal } from '#shared/ads.ts';
+import { EnabledAdsProvider, prepareAdsInternal } from '#shared/ads.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
@@ -120,14 +120,14 @@ const confirmAge = async (): Promise<void> => {
     localStorage.setItem('ageConfirmed', '1');
 };
 
-const provider = useStorage<string | null>('ads-provider', null);
+const provider = useStorage<EnabledAdsProvider | null>('ads-provider', null);
 
-if (provider.value === null || !Object.values(ENABLED_ADS_PROVIDERS).includes(provider.value)) {
-    provider.value = 'publift';
+if (provider.value === null || !Object.values(EnabledAdsProvider).includes(provider.value)) {
+    provider.value = EnabledAdsProvider.Publift;
 }
 
 const adsEnabled = computed((): boolean => {
-    if (isGranted(PermissionAreas.Null) && provider.value === 'none') {
+    if (isGranted(PermissionAreas.Null) && provider.value === EnabledAdsProvider.None) {
         return false;
     }
 
