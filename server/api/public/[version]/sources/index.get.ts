@@ -3,6 +3,7 @@ import { getSourcesEntries } from '#server/sources.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
+    const { isGranted } = await useAuthentication(event);
     checkIsConfigEnabled(await loadConfig(locale), 'sources');
 
     const pronounsFilter = getQuery(event).pronoun as string | undefined;
@@ -10,7 +11,7 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
     return await getSourcesEntries(
         db,
-        (..._: Parameters<IsGrantedFn>) => false, // Always return false as this is a PUBLIC route
+        isGranted,
         locale,
         pronounsFilter,
     );
