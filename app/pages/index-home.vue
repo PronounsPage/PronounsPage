@@ -43,18 +43,6 @@ onMounted(() => {
             <FilterBar v-model="filter" />
             <LocaleList :locales :filter />
         </section>
-
-        <!--
-        <template #below>
-            <LanguageMap />
-            <p class="small text-muted my-3">
-                <Icon v="info-circle" />
-                The complexity of geographical reach of each language is represented in a simplified way
-                using locations as defined by the authors of
-                <a href="https://wals.info/" target="_blank">The World Atlas of Language Structures</a>.
-            </p>
-        </template>
-        -->
     </Page>
 </template>
 
