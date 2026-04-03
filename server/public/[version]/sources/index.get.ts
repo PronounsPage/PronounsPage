@@ -2,7 +2,6 @@ import { getLocale, loadConfig } from '#server/data.ts';
 import { getSourcesEntries } from '#server/sources.ts';
 
 export default defineEventHandler(async (event) => {
-    // Note: no need to version this :)
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'sources');
 

@@ -5,7 +5,6 @@ import type { InclusiveRowWithAuthor } from '#server/inclusive.ts';
 import { sortClearedEntryKeys, PermissionAreas } from '#shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
-    // Note: no need to version this :)
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'inclusive');
 

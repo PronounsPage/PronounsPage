@@ -155,7 +155,6 @@ const drawProfileBanner = async (
 };
 
 export default defineEventHandler(async (event) => {
-    // Note: no need to version this :)
     const locale = getLocale(event);
     const [config, translator, pronounLibrary] =
         await Promise.all([loadConfig(locale), loadTranslator(locale), loadPronounLibrary(locale)]);

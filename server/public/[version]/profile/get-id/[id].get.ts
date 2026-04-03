@@ -42,13 +42,11 @@ export default defineEventHandler(async (event) => {
         case 'v1':
             throw createError({
                 statusCode: 400,
-                statusMessage: 'Version v1 is no longer supported. Please update your client to use the latest version.',
+                statusText: 'Version v1 is no longer supported. Please update your client to use the latest version.',
             });
         case 'v2':
             return profile;
         case 'v3':
             return parseV3Profile(profile);
-        default:
-            throw notFound();
     }
 });
