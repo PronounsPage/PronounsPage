@@ -4,11 +4,13 @@ interface SearchDocumentImage {
     class?: string;
 }
 
+type SearchKinds = 'locale' | 'page'
+    | 'pronoun' | 'noun' | 'noun-convention'
+    | 'source' | 'link' | 'faq' | 'blog' | 'term' | 'inclusive' | 'calendar';
+
 export interface SearchDocument {
     id: number;
-    kind: 'locale' | 'page'
-        | 'pronoun' | 'noun' | 'noun-convention'
-        | 'source' | 'link' | 'faq' | 'blog' | 'term' | 'inclusive' | 'calendar';
+    kind: SearchKinds;
     url: string;
     title: string;
     titleSmall?: string | undefined;
@@ -20,9 +22,7 @@ export interface SearchDocument {
     authors?: string[];
 }
 
-export const normaliseQuery = (query: string): string => {
-    return query.trim();
-};
+export const normaliseQuery = (query: string): string => query.trim();
 
 export const validateQuery = (query: string): 'tooShort' | 'tooLong' | undefined => {
     if (query.length < 3) {
