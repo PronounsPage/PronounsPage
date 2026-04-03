@@ -12,9 +12,12 @@ import mailer from '#server/mailer.ts';
 import { config as socialLoginConfig } from '#server/social.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { now, newDate } from '#shared/helpers.ts';
+import type { LinkMetadata, Profile } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { User } from '#shared/user.ts';
 import { usernameUnsafeRegex } from '#shared/username.ts';
+import type { LocaleCode } from '~~/locale/locales';
+import type { OpinionWithDescription } from '~~/shared/opinions';
 
 export interface UserRow {
     id: string;
@@ -59,7 +62,7 @@ export const replaceExtension = (username: string): string => username
     // nuxt tries to serve those requests as files, not pages
     .replace(/\.(txt|jpg|jpeg|png|pdf|gif|bmp|doc|docx|csv|js|css|html|mp3|mp4|wav)$/i, '_$1')
     .replace(/\.$/, '_') // trailing dots get ignored by auto-linkers on external pages
-;
+    ;
 
 export const defaultUsername = async (db: Database, email: string) => {
     const base = Normalise.username(replaceExtension(email.substring(0, email.includes('@') ? email.indexOf('@') : email.length)
@@ -255,4 +258,76 @@ export const isValidAvatarSource = (source: string | null): boolean => {
     }
 
     return false;
+};
+
+type UserIdentifier = { id: string } | { username: string };
+export const getUserByValue = async <I extends UserIdentifier>(event: H3Event, identifier: I): Promise<User | undefined> => {
+    const db = useDatabase(event);
+
+    const statement = SQL`
+        SELECT
+            users.id,
+            users.username,
+            users.email,
+            users.avatarSource,
+            users.bannedReason,
+            users.bannedTerms,
+            users.bannedBy,
+            users.roles NOT IN ('', '*-external') AS team,
+            users.personally
+        FROM users
+        WHERE 
+    `
+        .append(
+            'id' in identifier
+                ? SQL`users.id = ${identifier.id}`
+                : SQL`users.usernameNorm = ${Normalise.username(identifier.username)}`,
+        );
+
+    return await db.get<User>(statement);
+};
+
+type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linkMetadata' | 'verifiedLinks'> & {
+    locale: LocaleCode;
+    opinions: (OpinionWithDescription & { key: string })[] | undefined;
+    linkMetadata: (LinkMetadata & { key: string })[];
+    verifiedLinks: ({ key: string; method: string })[];
+};
+
+type V3User = Partial<Omit<ProfileRouteReturn, 'profiles'>> & {
+    profiles?: V3Profile[];
+};
+
+export const parseV3Profile = (profile: Partial<ProfileRouteReturn>): V3User => {
+    const subProfiles: V3Profile[] = [];
+    for (const [locale, originalProfile] of Object.entries(profile.profiles || {})) {
+        const tempProfile = originalProfile as unknown as V3Profile;
+        tempProfile.locale = locale as LocaleCode;
+        // Map opinions
+        if (originalProfile.opinions) {
+            tempProfile.opinions = Object
+                .entries(originalProfile.opinions)
+                .map(([name, data]) => ({ ...data, key: name }));
+        }
+        // Map link metadata
+        if (originalProfile.linksMetadata) {
+            tempProfile.linkMetadata = Object
+                .entries(originalProfile.linksMetadata)
+                .map(([key, data]) => ({ ...data, key }));
+        }
+        // Map verified links
+        if (originalProfile.verifiedLinks) {
+            tempProfile.verifiedLinks = Object
+                .entries(originalProfile.verifiedLinks)
+                .map(([key, method]) => ({ key, method }));
+        }
+        subProfiles.push(tempProfile);
+    }
+
+    return Object.assign(
+        profile,
+        {
+            profiles: subProfiles,
+        },
+    );
 };
