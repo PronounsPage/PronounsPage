@@ -3,7 +3,6 @@ import { getNounEntries } from '#server/nouns.ts';
 import type { NounWord } from '#shared/nouns.ts';
 
 export default defineEventHandler(async (event) => {
-    // Note: no need to version this :)
     const locale = getLocale(event);
     const config = await loadConfig(locale);
     checkIsConfigEnabled(config, 'nouns');

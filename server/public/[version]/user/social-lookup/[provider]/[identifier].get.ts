@@ -3,7 +3,6 @@ import SQL from 'sql-template-strings';
 import { lookup as socialLookup } from '#server/social.ts';
 
 export default defineEventHandler(async (event) => {
-    // NOTE: no need to version this :)
     const db = useDatabase(event);
 
     const provider = getRouterParam(event, 'provider')!;

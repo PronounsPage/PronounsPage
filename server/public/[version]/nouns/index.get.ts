@@ -43,7 +43,5 @@ export default defineEventHandler(async (event) => {
         case 'v2':
         case 'v3':
             return nouns;
-        default:
-            throw new Error(`Unsupported API version: ${v}`);
     }
 });
