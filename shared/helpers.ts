@@ -598,17 +598,17 @@ export const filterObjectKeys = <T extends Record<string, any>, K extends keyof 
 };
 
 export const formatSize = (number: number): string => {
-    const pow = Math.log10(number);
-    if (pow > 9) {
-        return `${(number / 10 ** 9).toFixed(1)}\u00a0GB`;
-    }
-    if (pow > 6) {
-        return `${(number / 10 ** 6).toFixed(1)}\u00a0MB`;
-    }
-    if (pow > 3) {
-        return `${(number / 10 ** 3).toFixed(1)}\u00a0kB`;
-    }
-    return `${number}\u00a0B`;
+    const pow = Math.floor(Math.log10(number));
+    const sect = Math.floor(pow / 3);
+    const fmt = Intl.NumberFormat(
+        'en-GB',
+        {
+            style: 'unit',
+            unit: ['byte', 'kilobyte', 'megabyte', 'gigabyte'][sect],
+            maximumFractionDigits: 1,
+        },
+    );
+    return fmt.format(number / 10 ** (sect * 3));
 };
 
 export const executeUnlessPrerendering = (fn: () => void): (() => void) => {
