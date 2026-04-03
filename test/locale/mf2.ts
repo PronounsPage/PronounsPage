@@ -2,20 +2,37 @@ import { parseMessage, visit } from 'messageformat';
 import { beforeAll, expect, test, vi } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import type { Pronoun } from '#shared/classes.ts';
-import type { Translator } from '#shared/translations/translator.ts';
+import { loadSuml, loadTsv } from '#server/loader.ts';
+import { parsePronouns } from '#shared/buildPronoun.ts';
+import { Translator } from '#shared/translations/translator.ts';
 import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
+import type { PronounData } from '~~/locale/data.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
+import type { Translations } from '~~/locale/translations.ts';
+import type { NounsData } from '~~/shared/nouns';
 
-export const testValidMessageFormat2 = <T extends { key: string } & Partial<Record<V, string>>, V extends keyof T & string>(
+const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
+
+export const testValidMessageFormat2 = async <T extends { key: string } & Partial<Record<V, string>>, V extends keyof T & string>(
     items: T[],
     valueKeys: V[],
-    config: Config,
-    translator: Translator,
-    pronouns: Record<string, Pronoun>,
+    locale: LocaleCode | '_base',
     displayValueKey = true,
 ) => {
+    const config = await loadSuml<Config>(`locale/${locale}/config.suml`);
+    const translations = await loadSuml<Translations>(`locale/${locale}/translations.suml`);
+    const translator = new Translator(translations, baseTranslations, config);
+    const pronouns = parsePronouns(config, await loadTsv<PronounData<string>>(`locale/${locale}/pronouns/pronouns.tsv`));
+    let nounsData: NounsData | undefined;
+    try {
+        nounsData = await loadSuml<NounsData>(`locale/${locale}/nouns/nounsData.suml`);
+    } catch (error) {
+        nounsData = undefined;
+    }
+    const nounConventions = nounsData?.conventions ?? {};
+
     beforeAll(() => {
         // for router.options.ts
         vi.mocked(loadConfig).mockImplementation(async () => config);
@@ -23,7 +40,7 @@ export const testValidMessageFormat2 = <T extends { key: string } & Partial<Reco
 
     const makeKey = (item: T, valueKey: V) => displayValueKey ? `${item.key}.${valueKey}` : item.key;
 
-    test('contains valid MessageFormat 2 syntax', () => {
+    test('contain valid MessageFormat 2 syntax', () => {
         for (const item of items) {
             for (const valueKey of valueKeys) {
                 const value = item[valueKey];
@@ -60,7 +77,7 @@ export const testValidMessageFormat2 = <T extends { key: string } & Partial<Reco
                             }
                             const match = markup.options.to.value.match(/^(\/.+?)(?:\?.+)?(?:#.+)?$/);
                             if (match) {
-                                expect(match[1]).toBeValidPath(router, config, translator, pronouns, key);
+                                expect(match[1]).toBeValidPath(router, config, translator, pronouns, nounConventions, key);
                             }
                         }
                     },

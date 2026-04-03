@@ -8,6 +8,7 @@ import type { Router } from 'vue-router';
 import { buildPronoun } from '#shared/buildPronoun.ts';
 import type { Pronoun } from '#shared/classes.ts';
 import { Example } from '#shared/language/examples.ts';
+import type { NounConvention } from '#shared/nouns.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
@@ -23,6 +24,7 @@ interface CustomMatchers<R> {
         config: Config,
         translator: Translator,
         pronouns: Record<string, Pronoun>,
+        nounConventions: Record<string, NounConvention>,
         key: string
     ): R;
     toHaveValidMorphemes(morphemes: string[]): R;
@@ -148,10 +150,13 @@ expect.extend({
         config: Config,
         translator: Translator,
         pronouns: Record<string, Pronoun>,
+        nounConventions: Record<string, NounConvention>,
         key: string,
     ): SyncExpectationResult {
         const location = router.resolve(encodeURI(actual));
-        const pass = location.name !== 'path' || buildPronoun(pronouns, actual.substring(1), config, translator) !== null;
+        const pass = location.name !== 'path' ||
+            buildPronoun(pronouns, actual.substring(1), config, translator) !== null ||
+            Object.hasOwn(nounConventions, actual.substring(1));
         if (pass) {
             return {
                 message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
