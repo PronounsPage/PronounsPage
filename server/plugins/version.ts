@@ -7,6 +7,18 @@ export default defineNitroPlugin((nitroApp) => {
         route: '/api/public/:version/**',
         handler: eventHandler(async (event) => {
             const version = getRouterParam(event, 'version')! as APIVersions;
+            if (!apiSupport[version]) {
+                throw createError({
+                    statusCode: 404,
+                    statusText: 'Version not found',
+                });
+            }
+            if (apiSupport[version] === APISupport.Removed) {
+                throw createError({
+                    statusCode: 410,
+                    statusText: 'Version has been removed',
+                });
+            }
             event.context.apiVersion = version;
         }),
     });
