@@ -5,7 +5,7 @@ import type { PronounData, PronounGroupData } from '../locale/data.ts';
 import { Pronoun, PronounGroup } from './classes.ts';
 import type { PronounLibrary, PronounUsage } from './classes.ts';
 import compressor from './compressor.ts';
-import { buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
+import { isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
 
 import type { Translator } from '#shared/translations/translator.ts';
 
@@ -394,15 +394,11 @@ export const parsePronouns = (
 };
 
 export const parsePronounGroups = (pronounGroupsRaw: PronounGroupData[]): PronounGroup[] => {
-    return buildList(function* () {
-        for (const g of pronounGroupsRaw) {
-            yield new PronounGroup(
-                g.name,
-                g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
-                g.description,
-                g.key || null,
-                g.hidden ?? false,
-            );
-        }
-    });
+    return pronounGroupsRaw.map((g) => new PronounGroup(
+        g.name,
+        g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
+        g.description,
+        g.key || null,
+        g.hidden ?? false,
+    ));
 };

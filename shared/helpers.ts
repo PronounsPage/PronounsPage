@@ -51,16 +51,6 @@ export const newDate = () => new Date(runningSnapshotTests ? '2025-01-01T00:00:0
  */
 export const now = () => Math.floor(newDate().getTime() / 1000);
 
-type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
-
-export const buildList = <V, Args extends unknown[]>(fn: GeneratorFunc<V, Args>, ...args: Args): V[] => {
-    const list = [];
-    for (const value of fn(...args)) {
-        list.push(value);
-    }
-    return list;
-};
-
 export const deepGet = (obj: object, path: string): unknown => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let value: any = obj;
