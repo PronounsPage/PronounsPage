@@ -1,5 +1,6 @@
 import fs from 'fs';
 
+import { format } from '@std/datetime';
 import Plausible from 'plausible-api';
 import SQL from 'sql-template-strings';
 import { decodeTime, ulid } from 'ulid';
@@ -15,16 +16,7 @@ import type { Config } from '~~/locale/config.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 
-const formatDate = (d: Date): string => {
-    return `${
-        d.getFullYear()
-    }-${
-        (d.getMonth() + 1).toString().padStart(2, '0')
-    }-${
-        d.getDate().toString()
-            .padStart(2, '0')
-    }`;
-};
+const formatDate = (d: Date): string => format(d, 'yyyy-MM-dd');
 
 export const buildChart = (rows: { id: string }[], cumulative = true): Record<string, number> => {
     const dates = rows.map((row) => new Date(decodeTime(row.id)));
