@@ -972,7 +972,10 @@ interface CensusBaseQuestion {
         aggregates?: 'included' | 'separate';
         remove_underscores?: boolean;
         transition_only?: boolean;
-        sentiment?: boolean;
+        sentiment?: boolean | Record<string, number>;
+        groups?: Record<string, unknown>;
+        comparisonKey?: string;
+        comparison?: Record<string, string>;
     };
 }
 
