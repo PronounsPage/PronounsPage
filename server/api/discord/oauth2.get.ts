@@ -77,22 +77,26 @@ export default defineEventHandler(async (event) => {
         state.isteam = true;
     }
 
-    const translationCountByContributor = await db.get<{ c: number }>(SQL`
-            SELECT count(*) AS c FROM translations
-                WHERE status >= ${TranslationStatus.Approved} AND author_id=${user.id}
-                LIMIT 1
-        `);
+    // TODO: For some reason, users who are not members of the collective as getting marked as though they are,
+    // so this needs to be fixed
 
-    if (translationCountByContributor !== undefined && translationCountByContributor.c > 0) {
-        state.isteam = true;
-    }
-    const profiles = await db.all<{ teamName: string; footerName: string }>(
-        SQL`SELECT teamName, footerName FROM profiles WHERE userId=${user.id}`,
-    );
+    // const translationCountByContributor = await db.get<{ c: number }>(SQL`
+    //         SELECT count(*) AS c FROM translations
+    //             WHERE status >= ${TranslationStatus.Approved} AND author_id=${user.id}
+    //             LIMIT 1
+    //     `);
 
-    if (profiles.some((profile) => profile.teamName !== '' || profile.footerName !== '')) {
-        state.isteam = true;
-    }
+    // if (translationCountByContributor && translationCountByContributor.c > 0) {
+    //     state.isteam = true;
+    // }
+
+    // const profiles = await db.all<{ teamName: string; footerName: string }>(
+    //     SQL`SELECT teamName, footerName FROM profiles WHERE userId=${user.id}`,
+    // );
+
+    // if (profiles.some((profile) => !!(profile.teamName || profile.footerName))) {
+    //     state.isteam = true;
+    // }
 
     await fetch(
         `${discordConfig.base}/users/@me/applications/${discordConfig.clientId}/role-connection`,
