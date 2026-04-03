@@ -42,6 +42,9 @@ importers:
       '@sentry/nuxt':
         specifier: ^10.39.0
         version: 10.39.0(9c0da6f21193fa95fb07d888a19fdc04)
+      '@std/datetime':
+        specifier: jsr:^0.225.7
+        version: '@jsr/std__datetime@0.225.7'
       abort-controller:
         specifier: ^3.0.0
         version: 3.0.0
@@ -181,9 +184,6 @@ importers:
       '@smithy/types':
         specifier: ^2.12.0
         version: 2.12.0
-      '@std/datetime':
-        specifier: jsr:^0.225.7
-        version: '@jsr/std__datetime@0.225.7'
       '@types/connect':
         specifier: ^3.4.38
         version: 3.4.38
