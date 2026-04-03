@@ -36,13 +36,10 @@ export default defineNuxtPlugin({
             return false;
         };
 
-        const locales = Object.fromEntries(
-            buildLocaleList(config.locale).map((locale) => {
-                if (config.locale === '_' && locale.code === '_') {
-                    return null;
-                }
-                return [locale.code, locale] as const;
-            }).filter(Boolean) as [LocaleCode, LocaleDescription][],
+        const locales = fromUnionEntries(
+            buildLocaleList(config.locale)
+                .filter((locale) => config.locale !== '_' && locale.code !== '_')
+                .map((locale) => [locale.code, locale]),
         );
 
         try {

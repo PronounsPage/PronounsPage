@@ -12,7 +12,7 @@ export const safeInlineMarkdown = (text: string, allowLinks: boolean = false): s
             'escape',
             'entity',
             allowLinks ? 'link' : null,
-        ].filter(Boolean) as string[],
+        ].filter((rule) => rule !== null),
     )
     .use(sub)
     .use(sup)

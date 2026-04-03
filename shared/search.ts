@@ -4,13 +4,13 @@ interface SearchDocumentImage {
     class?: string;
 }
 
-type SearchKinds = 'locale' | 'page'
+type SearchKind = 'locale' | 'page'
     | 'pronoun' | 'noun' | 'noun-convention'
     | 'source' | 'link' | 'faq' | 'blog' | 'term' | 'inclusive' | 'calendar';
 
 export interface SearchDocument {
     id: number;
-    kind: SearchKinds;
+    kind: SearchKind;
     url: string;
     title: string;
     titleSmall?: string | undefined;

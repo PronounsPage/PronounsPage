@@ -108,9 +108,7 @@ const cellKeydown = (e: KeyboardEvent) => {
     let newFocusMonth = focusMonth.value ?? 1;
     let newFocusArea = focusArea.value ?? Areas.Translation;
     const newFocusAreaIndexes = Object
-        .values(Areas)
-        .map((a, i) => ({ [a]: i }))
-        .reduce((a, b) => ({ ...a, ...b }), {});
+        .fromEntries(Object.values(Areas).map((area, index) => [area, index] as const));
 
     switch (e.key) {
         case 'ArrowLeft':

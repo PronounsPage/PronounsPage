@@ -84,8 +84,7 @@ const buildPronounFromTemplate = (
         template.normative || false,
         Object.fromEntries(
             config.pronouns.morphemes.map((m) => {
-                const { morphemes } = template;
-                return [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
+                return [m, Object.hasOwn(template.morphemes, m) ? buildMorphemesFromTemplate(key, template.morphemes[m]) : null];
             }),
         ),
         [template.plural || false],
