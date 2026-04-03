@@ -1,5 +1,5 @@
 export default defineEventHandler((event) => {
-    const v = getVersion(event);
+    const v = getRouterParam(event, 'version')! as APIVersions;
 
     return {
         v,

@@ -1,5 +1,3 @@
-import type { H3Event } from 'h3';
-
 export type APIVersions = `v${1 | 2 | 3}`;
 
 export enum APISupport {
@@ -15,5 +13,3 @@ export const apiSupport = {
     v2: APISupport.Supported,
     v3: APISupport.Beta,
 } as Record<APIVersions, APISupport>;
-
-export const getVersion = (event: H3Event) => event.context.apiVersion as APIVersions;

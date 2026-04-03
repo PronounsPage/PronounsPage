@@ -4,15 +4,15 @@ import { getLocale } from '#server/data.ts';
 import type { User } from '#shared/user.ts';
 
 export default defineEventHandler(async (event) => {
-    const v = getVersion(event);
+    const v = getRouterParam(event, 'version')! as APIVersions;
     const { user: authenticatedUser, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const username = getRouterParam(event, 'username') as string;
+    const id = getRouterParam(event, 'id') as string;
     const query = getQuery(event) as Record<string, string>;
 
     const locale = getLocale(event);
 
-    const user = await getUserByValue(event, { username });
+    const user = await getUserByValue(event, { id });
 
     if (!user) {
         throw notFound();
@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     const profile = await fetchProfilesRoute(
         {
             user: authenticatedUser!,
-            username: Normalise.profile(username),
+            username: user.username!,
             isGranted,
             query,
             db,

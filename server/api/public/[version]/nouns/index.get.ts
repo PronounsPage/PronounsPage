@@ -22,7 +22,7 @@ const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
 };
 
 export default defineEventHandler(async (event) => {
-    const v = getVersion(event);
+    const v = getRouterParam(event, 'version')! as APIVersions;
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 

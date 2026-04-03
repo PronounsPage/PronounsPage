@@ -4,15 +4,15 @@ import { getLocale } from '#server/data.ts';
 import type { User } from '#shared/user.ts';
 
 export default defineEventHandler(async (event) => {
-    const v = getVersion(event);
+    const v = getRouterParam(event, 'version')! as APIVersions;
     const { user: authenticatedUser, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const id = getRouterParam(event, 'id') as string;
+    const username = getRouterParam(event, 'username') as string;
     const query = getQuery(event) as Record<string, string>;
 
     const locale = getLocale(event);
 
-    const user = await getUserByValue(event, { id });
+    const user = await getUserByValue(event, { username });
 
     if (!user) {
         throw notFound();
@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     const profile = await fetchProfilesRoute(
         {
             user: authenticatedUser!,
-            username: user.username!,
+            username: Normalise.profile(username),
             isGranted,
             query,
             db,
@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
         case 'v1':
             throw createError({
                 statusCode: 400,
-                statusText: 'Version v1 is no longer supported. Please update your client to use the latest version.',
+                statusMessage: 'Version v1 is no longer supported. Please update your client to use the latest version.',
             });
         case 'v2':
             return profile;
