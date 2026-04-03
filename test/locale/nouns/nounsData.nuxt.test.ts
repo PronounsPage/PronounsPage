@@ -1,10 +1,16 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 
 import type { VariantsFromBaseConverter } from '#shared/language/grammarTables.ts';
 import { numeri } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
+import { loadConfig } from '~/src/data.ts';
+import type { Config } from '~~/locale/config.ts';
 import { loadSuml } from '~~/server/loader.ts';
 import { localesWithConfig } from '~~/test/locale/locales.ts';
+import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
+
+vi.mock('~/src/data.ts');
+vi.mocked(loadConfig).mockImplementation(async () => await loadSuml<Config>('locale/_base/config.suml'));
 
 const localesWithNounsData = localesWithConfig.filter(({ config }) => config.nouns.enabled && (config.nouns.declension || config.nouns.conventions?.enabled));
 
@@ -50,6 +56,7 @@ describe.each(localesWithNounsData)('$code', async ({ code, config }) => {
         });
     }
     if (nounsData.conventions) {
+        await testValidMessageFormat2(entriesWithKeys(nounsData.conventions), ['description'], code);
         test('conventions have valid morphemes', () => {
             for (const convention of Object.values(nounsData.conventions!)) {
                 expect(nounsData.morphemes)

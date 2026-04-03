@@ -15,7 +15,7 @@ import type { NounsData } from '~~/shared/nouns';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
-export const testValidMessageFormat2 = async <T extends { key: string } & Partial<Record<V, string>>, V extends keyof T & string>(
+export const testValidMessageFormat2 = async <T extends { key: string } & Partial<Record<V, string | string[]>>, V extends keyof T & string>(
     items: T[],
     valueKeys: V[],
     locale: LocaleCode | '_base',
@@ -38,17 +38,26 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
         vi.mocked(loadConfig).mockImplementation(async () => config);
     });
 
-    const makeKey = (item: T, valueKey: V) => displayValueKey ? `${item.key}.${valueKey}` : item.key;
+    const makeKey = (item: T, valueKey: string) => displayValueKey ? `${item.key}.${valueKey}` : item.key;
 
-    test('contain valid MessageFormat 2 syntax', () => {
-        for (const item of items) {
-            for (const valueKey of valueKeys) {
+    const iterate = () => {
+        return items.flatMap((item) => {
+            return valueKeys.flatMap((valueKey) => {
                 const value = item[valueKey];
                 if (!value) {
-                    continue;
+                    return [];
                 }
-                expect(value).toBeValidMessageFormat2Syntax(makeKey(item, valueKey));
-            }
+                if (typeof value === 'string') {
+                    return [{ key: makeKey(item, valueKey), value }];
+                }
+                return value.map((innerValue, index) => ({ key: makeKey(item, `${valueKey}.${index}`), value: innerValue }));
+            });
+        });
+    };
+
+    test('contain valid MessageFormat 2 syntax', () => {
+        for (const { key, value } of iterate()) {
+            expect(value).toBeValidMessageFormat2Syntax(key);
         }
     });
 
@@ -56,33 +65,24 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
         const routes = await routerOptions.routes!(global.originalRoutes);
         const router = createRouter({ routes, history: createMemoryHistory() });
 
-        for (const item of items) {
-            for (const valueKey of valueKeys) {
-                const value = item[valueKey];
-                if (!value) {
-                    continue;
-                }
-
-                const key = makeKey(item, valueKey);
-
-                const message = parseMessage(value);
-                visit(message, {
-                    markup(markup) {
-                        if (markup.kind === 'open' && markup.name === 'link') {
-                            if (markup.options?.to === undefined) {
-                                throw new Error(`${key}: to option of ${JSON.stringify(markup)} must be defined`);
-                            }
-                            if (markup.options.to.type === 'variable') {
-                                return;
-                            }
-                            const match = markup.options.to.value.match(/^(\/.+?)(?:\?.+)?(?:#.+)?$/);
-                            if (match) {
-                                expect(match[1]).toBeValidPath(router, config, translator, pronouns, nounConventions, key);
-                            }
+        for (const { key, value } of iterate()) {
+            const message = parseMessage(value);
+            visit(message, {
+                markup(markup) {
+                    if (markup.kind === 'open' && markup.name === 'link') {
+                        if (markup.options?.to === undefined) {
+                            throw new Error(`${key}: to option of ${JSON.stringify(markup)} must be defined`);
                         }
-                    },
-                });
-            }
+                        if (markup.options.to.type === 'variable') {
+                            return;
+                        }
+                        const match = markup.options.to.value.match(/^(\/.+?)(?:\?.+)?(?:#.+)?$/);
+                        if (match) {
+                            expect(match[1]).toBeValidPath(router, config, translator, pronouns, nounConventions, key);
+                        }
+                    }
+                },
+            });
         }
     });
 };
