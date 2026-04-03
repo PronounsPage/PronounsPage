@@ -13,7 +13,7 @@ export enum APISupport {
 export const apiSupport = {
     v1: APISupport.Deprecated,
     v2: APISupport.Supported,
-    v3: APISupport.Supported,
+    v3: APISupport.Beta,
 } as Record<APIVersions, APISupport>;
 
 export const getVersion = (event: H3Event) => event.context.apiVersion as APIVersions;
