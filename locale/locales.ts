@@ -354,8 +354,11 @@ const localeData = [
     },
 ] as const satisfies readonly LocaleData<string>[];
 
-// 'no' is a macrolanguage
-export type LocaleCode = typeof localeData[number]['code'] | 'no';
+type Macrolanguages = 'no';
+
+export type LocaleCode = typeof localeData[number]['code'] | Macrolanguages;
+
+export const localeCodes = localeData.map<LocaleCode>((locale) => locale.code).concat('no');
 
 // The specific values used in the generic are needed to ensure that internally, the class knows that the `code` is a string,
 // and externally, that the code will always be a LocaleCode.
