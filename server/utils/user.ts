@@ -287,11 +287,11 @@ export const getUserByValue = async <I extends UserIdentifier>(event: H3Event, i
     return await db.get<User>(statement);
 };
 
-type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linkMetadata' | 'verifiedLinks'> & {
+type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linksMetadata' | 'verifiedLinks'> & {
     locale: LocaleCode;
-    opinions: (OpinionWithDescription & { key: string })[] | undefined;
-    linkMetadata: (LinkMetadata & { key: string })[];
-    verifiedLinks: ({ key: string; method: string })[];
+    opinions: OpinionWithDescription[];
+    linksMetadata: (LinkMetadata & { url: string })[];
+    verifiedLinks: Record<'url' | 'method', string>[];
 };
 
 type V3User = Partial<Omit<ProfileRouteReturn, 'profiles'>> & {
@@ -303,24 +303,19 @@ export const parseV3Profile = (profile: Partial<ProfileRouteReturn>): V3User => 
     for (const [locale, originalProfile] of Object.entries(profile.profiles || {})) {
         const tempProfile = originalProfile as unknown as V3Profile;
         tempProfile.locale = locale as LocaleCode;
-        // Map opinions
-        if (originalProfile.opinions) {
-            tempProfile.opinions = Object
-                .entries(originalProfile.opinions)
-                .map(([name, data]) => ({ ...data, key: name }));
-        }
-        // Map link metadata
-        if (originalProfile.linksMetadata) {
-            tempProfile.linkMetadata = Object
-                .entries(originalProfile.linksMetadata)
-                .map(([key, data]) => ({ ...data, key }));
-        }
-        // Map verified links
-        if (originalProfile.verifiedLinks) {
-            tempProfile.verifiedLinks = Object
-                .entries(originalProfile.verifiedLinks)
-                .map(([key, method]) => ({ key, method }));
-        }
+
+        // Ensure everything is an array
+        tempProfile.opinions = Object
+            .values(originalProfile.opinions || {});
+
+        tempProfile.linksMetadata = Object
+            .entries(originalProfile.linksMetadata || {})
+            .map(([url, data]) => ({ ...data, url }));
+
+        tempProfile.verifiedLinks = Object
+            .entries(originalProfile.verifiedLinks || {})
+            .map(([url, method]) => ({ url, method }));
+
         subProfiles.push(tempProfile);
     }
 
