@@ -383,7 +383,7 @@ export class LocaleDescription<
     * console.log(locale.fullName); // 'Norsk (Nynorsk)'
     * ```
     */
-    get fullName(): `${string} (${string})` | string {
+    get fullName(): string {
         return this.extra ? `${this.name} (${this.extra})` : this.name;
     }
 
