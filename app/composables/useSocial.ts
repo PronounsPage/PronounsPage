@@ -1,3 +1,4 @@
+import type { SocialProvider } from '#shared/socialProviders.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -8,7 +9,7 @@ export default () => {
     const buildSocialLoginConnectLink = (
         locale: LocaleCode,
         provider: string,
-        providerOptions: Record<string, unknown>,
+        providerOptions: SocialProvider,
         instance: string | null = null,
     ): string => {
         const url = providerOptions.redirectViaHome
