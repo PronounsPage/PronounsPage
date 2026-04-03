@@ -181,6 +181,9 @@ importers:
       '@smithy/types':
         specifier: ^2.12.0
         version: 2.12.0
+      '@std/datetime':
+        specifier: jsr:^0.225.7
+        version: '@jsr/std__datetime@0.225.7'
       '@types/connect':
         specifier: ^3.4.38
         version: 3.4.38
@@ -1623,6 +1626,9 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@jsr/std__datetime@0.225.7':
+    resolution: {integrity: sha512-z1N0Ompk9zzcrwExq2uMxGAvnXDjV9W9m5Lun+OE27/Y2F+jvDWdZ766a28h+U3XKKoDq0hByYVuhOZ7pzWuhw==, tarball: https://npm.jsr.io/~/11/@jsr/std__datetime/0.225.7.tgz}
 
   '@kurkle/color@0.3.4':
     resolution: {integrity: sha512-M5UknZPHRu3DEDWoipU6sE8PdkZ6Z/S+v4dD+Ke8IaNlpdSQah50lz1KtcFBa2vsdOnwbbnxJwVM4wty6udA5w==}
@@ -11064,6 +11070,8 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@jsr/std__datetime@0.225.7': {}
 
   '@kurkle/color@0.3.4': {}
 

@@ -1,6 +1,8 @@
-import type { Config } from '../locale/config.ts';
+import { format, parse } from '@std/datetime';
 
 import { newDate } from './helpers.ts';
+
+import type { Config } from '~~/locale/config.ts';
 
 const today = newDate();
 
@@ -18,16 +20,12 @@ export const formatDate = (bd: Date | string | null): string | null => {
     if (typeof bd === 'string') {
         return bd;
     }
-    return `${bd.getFullYear()}-${`0${bd.getMonth() + 1}`.slice(-2)}-${`0${bd.getDate()}`.slice(-2)}`;
+    return format(bd, 'yyyy-MM-dd');
 };
 
 export const parseDate = (bd: Date | string | null): Date | null => {
     if (typeof bd !== 'string') {
         return bd;
     }
-    return new Date(
-        parseInt(bd.substring(0, 4)),
-        parseInt(bd.substring(5, 7)) - 1,
-        parseInt(bd.substring(8, 10)),
-    );
+    return parse(bd, 'yyyy-MM-dd');
 };
