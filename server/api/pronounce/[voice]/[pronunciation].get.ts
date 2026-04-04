@@ -72,13 +72,13 @@ const providers: Record<ProviderKey, Provider> = {
 };
 
 export default defineEventHandler(async (event) => {
-    const text = Base64.decode(getRouterParam(event, 'pronunciation')!);
+    const text = Base64.decode(getRouterParam(event, 'pronunciation', { decode: true })!);
 
     if (!text || text.length > 256) {
         throw notFound();
     }
 
-    const voiceKey = getRouterParam(event, 'voice');
+    const voiceKey = getRouterParam(event, 'voice', { decode: true });
     if (voiceKey === undefined || !(voiceKey in voices)) {
         throw notFound();
     }

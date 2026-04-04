@@ -26,7 +26,7 @@ const calculateAggregate = (config: Aggregate, answer: Set<number | string>): bo
 export default defineEventHandler(async (event: H3Event) => {
     const { isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const edition = getRouterParam(event, 'edition') as keyof Config['census']['editions'];
+    const edition = getRouterParam(event, 'edition', { decode: true }) as keyof Config['census']['editions'];
 
     if (!isGranted(PermissionAreas.Census)) {
         throw createError({

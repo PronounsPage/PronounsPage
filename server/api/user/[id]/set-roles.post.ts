@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const id = getRouterParam(event, 'id');
+    const id = getRouterParam(event, 'id', { decode: true });
     const body = await readBody(event);
 
     if (!isGranted(PermissionAreas.Superuser)) {

@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     // TODO: tag as public
     const { user: authenticatedUser, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const id = getRouterParam(event, 'id') as string;
+    const id = getRouterParam(event, 'id', { decode: true }) as string;
 
     const locale = getLocale(event);
 

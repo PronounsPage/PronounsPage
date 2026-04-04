@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
-    const id = getRouterParam(event, 'id');
+    const id = getRouterParam(event, 'id', { decode: true });
     const body = await readBody(event);
 
     const db = useDatabase(event);

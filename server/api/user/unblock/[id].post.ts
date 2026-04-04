@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
     const { user } = await useAuthentication(event);
     const db = useDatabase(event);
 
-    const id = getRouterParam(event, 'id')!;
+    const id = getRouterParam(event, 'id', { decode: true })!;
 
     const blockedUser = await db.get<UserRow>(SQL`SELECT * FROM users WHERE id = ${id}`);
     if (!user || !blockedUser || user.id === blockedUser.id) {
