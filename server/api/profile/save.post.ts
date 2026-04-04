@@ -270,7 +270,7 @@ export default defineEventHandler(async (event) => {
         const snapshot = await profilesSnapshot(
             db,
             locale,
-            Normalise.profile(user.username),
+            Normalise.username(user.username),
             new ProfileOptions({}),
         );
         await db.get(SQL`
