@@ -61,6 +61,41 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
         }
     });
 
+    test('contain known markup', () => {
+        const standaloneMarkups: Record<string, string[]> = {
+            break: [],
+            icon: ['name'],
+            morpheme: ['name'],
+        };
+
+        const nestingMarkups: Record<string, string[]> = {
+            link: ['to'],
+            item: [],
+            italics: [],
+            bold: [],
+            code: [],
+            underline: [],
+            kbd: [],
+        };
+
+        for (const { key, value } of iterate()) {
+            const message = parseMessage(value);
+            visit(message, {
+                markup(markup) {
+                    if (markup.kind === 'standalone') {
+                        expect(Object.keys(standaloneMarkups), `unknown standalone markup in ${key}`).toContain(markup.name);
+                        expect(standaloneMarkups[markup.name], `invalid options of standalone markup ${markup.name} in ${key}`)
+                            .toEqual(Object.keys(markup.options ?? {}));
+                    } else if (markup.kind === 'open') {
+                        expect(Object.keys(nestingMarkups), `unknown nested markup in ${key}`).toContain(markup.name);
+                        expect(nestingMarkups[markup.name], `invalid options of nested markup ${markup.name} in ${key}`)
+                            .toEqual(Object.keys(markup.options ?? {}));
+                    }
+                },
+            });
+        }
+    });
+
     test('contain valid internal links', async () => {
         const routes = await routerOptions.routes!(global.originalRoutes);
         const router = createRouter({ routes, history: createMemoryHistory() });
