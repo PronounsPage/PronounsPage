@@ -531,22 +531,18 @@ export interface ProfileRouteReturn extends ProfileRouteUserParam {
 }
 
 export const fetchProfilesRoute = async (
-    req: {
-        user?: User;
-        username: string;
-        isGranted: IsGrantedFn;
-        query: ParsedQs;
-        db: Database;
-    },
+    event: H3Event,
     locale: LocaleCode,
     user: ProfileRouteUserParam,
 ): Promise<Partial<ProfileRouteReturn>> => {
-    const isSelf = !!req.user && req.user.username === req.username;
-    const isAdmin =
-        req.isGranted(PermissionAreas.Users) ||
-        req.isGranted(PermissionAreas.Community);
-    const opts = new ProfileOptions(req.query, allLocales);
-    const isBlocked = await isUserBlocked(req.db, req.user, user as User);
+    const { user: authUser, isGranted } = await useAuthentication(event);
+    const query = getQuery<ParsedQs>(event);
+    const db = useDatabase(event);
+
+    const isSelf = !!authUser && authUser.username === user.username;
+    const isAdmin = isGranted([PermissionAreas.Users, PermissionAreas.Community]);
+    const opts = new ProfileOptions(query, allLocales);
+    const isBlocked = await isUserBlocked(db, authUser, user as User);
 
     if (
         (!user || isBlocked || user.bannedReason !== null) &&
@@ -557,7 +553,7 @@ export const fetchProfilesRoute = async (
     }
 
     user.emailHash = await sha256(user.email!);
-    user.avatar = await avatar(req.db, user as User);
+    user.avatar = await avatar(db, user as User);
     user.bannedTerms = user.bannedTerms
         ? (user.bannedTerms as string).split(',')
         : [];
@@ -565,7 +561,7 @@ export const fetchProfilesRoute = async (
     delete user.email;
 
     const profiles = (await fetchProfiles(
-        req.db,
+        db,
         locale,
         user.username!,
         isSelf,
@@ -581,7 +577,7 @@ export const fetchProfilesRoute = async (
 
     for (const [locale, profile] of Object.entries(profiles)) {
         profiles[locale] = applyProfileVisibilityRules(
-            req.user!,
+            authUser!,
             profile as Partial<Profile>,
             true,
         ) as Profile;
