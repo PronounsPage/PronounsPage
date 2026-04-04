@@ -3,7 +3,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const db = useDatabase(event);
-    const username = getRouterParam(event, 'username')!;
+    const username = getRouterParam(event, 'username', { decode: true })!;
     const user = await fetchUserByUsername(db, username);
 
     if (!user) {

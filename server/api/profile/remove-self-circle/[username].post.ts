@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 export default defineEventHandler(async (event) => {
     const { user: authenticatedUser } = await useAuthentication(event);
     const db = useDatabase(event);
-    const username = getRouterParam(event, 'username') as string;
+    const username = getRouterParam(event, 'username', { decode: true }) as string;
 
     if (!authenticatedUser) {
         throw createError({

@@ -5,8 +5,8 @@ import { lookup as socialLookup } from '#server/social.ts';
 export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
 
-    const provider = getRouterParam(event, 'provider')!;
-    const identifier = getRouterParam(event, 'identifier')!.trim();
+    const provider = getRouterParam(event, 'provider', { decode: true })!;
+    const identifier = getRouterParam(event, 'identifier', { decode: true })!.trim();
 
     // TODO: tag as public
     const fields = socialLookup[provider];

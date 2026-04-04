@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
     const { user } = await useAuthentication(event);
     const db = useDatabase(event);
 
-    const provider = getRouterParam(event, 'provider');
+    const provider = getRouterParam(event, 'provider', { decode: true });
 
     if (!user) {
         throw createError({

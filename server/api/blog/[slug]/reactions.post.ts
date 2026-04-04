@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
             message: 'Invalid emoji',
         });
     }
-    const slug = getRouterParam(event, 'slug')!;
+    const slug = getRouterParam(event, 'slug', { decode: true })!;
     const db = useDatabase(event);
     await db.get(SQL`DELETE FROM blog_reactions
        WHERE locale = ${locale} AND slug = ${slug} AND user_id = ${user.id} AND emoji = ${emoji}`);

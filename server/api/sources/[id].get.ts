@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
 
     const { isGranted } = await useAuthentication(event);
 
-    const id = getRouterParam(event, 'id');
+    const id = getRouterParam(event, 'id', { decode: true });
     const db = useDatabase(event);
     return await linkOtherVersions(db, isGranted, locale, await db.all(SQL`
         SELECT s.*, u.username AS submitter FROM sources s

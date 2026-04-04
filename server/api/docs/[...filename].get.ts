@@ -4,7 +4,7 @@ import { getLocale } from '#server/data.ts';
 import { rootDir } from '#server/paths.ts';
 
 export default defineEventHandler(async (event) => {
-    const filename = getRouterParam(event, 'filename');
+    const filename = getRouterParam(event, 'filename', { decode: true });
     if (!filename || filename.includes('..')) {
         throw createError({
             status: 400,

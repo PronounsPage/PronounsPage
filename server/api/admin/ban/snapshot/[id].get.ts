@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
     checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const db = useDatabase(event);
-    const id = getRouterParam(event, 'id')!;
+    const id = getRouterParam(event, 'id', { decode: true })!;
     const row = await db.get<{ banSnapshot: string }>(SQL`
         SELECT banSnapshot
         FROM users

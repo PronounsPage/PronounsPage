@@ -101,13 +101,13 @@ export default defineEventHandler(async (event) => {
     // Anything that doesn't start with a `queer-calendar-` prefix is going to be ignored,
     // so we don't have to worry about it being hit by bots or something. Return 404 for them
 
-    const slug = getRouterParam(event, 'slug')!;
+    const slug = getRouterParam(event, 'slug', { decode: true })!;
     if (!slug.startsWith('queer-calendar-')) {
         throw notFound();
     }
 
     // fix uri-encoded `@` symbol, remove prefix, and file extension
-    const reducedSlug = decodeURIComponent(slug.replace(/(queer-calendar-)|(\.ics)/gmi, ''));
+    const reducedSlug = slug.replace(/(queer-calendar-)|(\.ics)/gmi, '');
     const parts = reducedSlug.split('-');
 
     const locale = parts[0] as LocaleCode;

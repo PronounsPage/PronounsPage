@@ -3,7 +3,7 @@ import { decodeTime } from 'ulid';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    const locale = getRouterParam(event, 'locale');
+    const locale = getRouterParam(event, 'locale', { decode: true });
 
     checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 

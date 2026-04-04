@@ -3,7 +3,7 @@ import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
-    const token = getRouterParam(event, 'token');
+    const token = getRouterParam(event, 'token', { decode: true });
     setCookie(
         event,
         'token',

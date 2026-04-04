@@ -2,7 +2,7 @@ import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 
 export default defineEventHandler(async (event) => {
     const { user } = await useAuthentication(event);
-    const token = getRouterParam(event, 'token');
+    const token = getRouterParam(event, 'token', { decode: true });
 
     universalLoginHeadersMiddleware(event);
 

@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     checkPermission(isGranted, PermissionAreas.Sources);
 
-    const id = getRouterParam(event, 'id')!;
+    const id = getRouterParam(event, 'id', { decode: true })!;
     const db = useDatabase(event);
 
     await approveSourceEntry(db, id, locale);

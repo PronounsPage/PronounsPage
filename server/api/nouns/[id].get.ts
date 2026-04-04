@@ -23,11 +23,12 @@ export default defineEventHandler(async (event) => {
 
     const { isGranted } = await useAuthentication(event);
 
-    if (!getRouterParam(event, 'id')?.endsWith('.png')) {
+    const id = getRouterParam(event, 'id', { decode: true });
+
+    if (!id?.endsWith('.png')) {
         throw notFound();
     }
 
-    const id = getRouterParam(event, 'id')!.replace(/\.png$/, '');
     const db = useDatabase(event);
     const nounRow = await db.get<NounRow>(SQL`
         SELECT * FROM nouns

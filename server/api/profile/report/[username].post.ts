@@ -6,7 +6,7 @@ import { getLocale } from '#server/data.ts';
 export default defineEventHandler(async (event) => {
     const { user: authenticatedUser } = await useAuthentication(event);
     const db = useDatabase(event);
-    const username = getRouterParam(event, 'username') as string;
+    const username = getRouterParam(event, 'username', { decode: true }) as string;
     const body = await readBody(event);
 
     const user = await db.get<Pick<UserRow, 'id'>>(SQL`

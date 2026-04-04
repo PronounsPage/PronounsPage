@@ -7,9 +7,7 @@ export default defineEventHandler(async (event) => {
         await Promise.all([loadConfig(locale), loadTranslator(locale), loadPronounLibrary(locale)]);
     checkIsConfigEnabled(config, 'pronouns');
 
-    const path = getRouterParam(event, 'pronoun')!.split('/')
-        .map((p) => decodeURIComponent(p))
-        .join('/');
+    const path = getRouterParam(event, 'pronoun', { decode: true })!;
     const usage = buildPronounUsage(pronounLibrary, path, config, translator);
     if (usage === null) {
         throw notFound();

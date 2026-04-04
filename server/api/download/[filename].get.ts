@@ -12,7 +12,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const locale = getLocale(event);
     const db = useDatabase(event);
 
-    const filename = getRouterParam(event, 'filename');
+    const filename = getRouterParam(event, 'filename', { decode: true });
 
     const baseDir = path.resolve(rootDir, 'locale', locale, 'files');
     const filepath = path.resolve(baseDir, filename ?? '');
