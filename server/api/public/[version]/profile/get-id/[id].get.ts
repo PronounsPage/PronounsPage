@@ -1,5 +1,6 @@
 import { getLocale } from '#server/data.ts';
 import type { User } from '#shared/user.ts';
+import { parseV3Profile } from '#shared/profile.ts';
 
 export default defineEventHandler(async (event) => {
     const v = getRouterParam(event, 'version')! as APIVersions;

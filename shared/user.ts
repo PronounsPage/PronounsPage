@@ -1,3 +1,5 @@
+import type { V3Profile } from './profile';
+
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export interface User {
@@ -26,6 +28,15 @@ export interface User {
     code?: null;
     codeKey?: string | null;
 }
+
+export type ProfileUser = Partial<Omit<User, 'bannedTerms'>> & {
+    avatar?: string;
+    bannedTerms?: string | string[];
+};
+
+export type V3User = Partial<ProfileUser> & {
+    profiles?: V3Profile[];
+};
 
 export interface Account {
     token: string;

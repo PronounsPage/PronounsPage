@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Profile } from '#shared/profile.ts';
+import type { V3Profile } from '#shared/profile.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 
 const props = defineProps<{
     username: string;
-    profile?: Profile | undefined;
+    profile?: V3Profile | undefined;
     locale: LocaleDescription;
 }>();
 

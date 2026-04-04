@@ -176,9 +176,8 @@ provide(addPronounInjectionKey, (pronoun) => {
 
 let profilesData;
 if (user.value) {
-    profilesData = (await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(user.value.username)}`, {
+    profilesData = (await useFetch<UserWithProfiles>(`/api/public/v2/profile/get/${encodeURIComponent(user.value.username)}`, {
         params: {
-            version: 2,
             props: 'flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle',
             [`lprops[${config.locale}]`]: 'all',
         },
