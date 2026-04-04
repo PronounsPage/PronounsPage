@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
 
     const db = useDatabase(event);
 
-    const term = getRouterParam(event, 'term')!;
+    const term = getRouterParam(event, 'term', { decode: true })!;
     return (await getNounEntries(
         db,
         isGranted,
