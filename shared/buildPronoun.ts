@@ -90,7 +90,7 @@ const buildPronounFromTemplate = (
         [template.plural || false],
         [template.pluralHonorific || false],
         template.aliases || [],
-        `${template.history || ''}@__generator__`.replace(/^@/, ''),
+        `${template.history || ''}{#break/}__generator__`.replace(/^\{#break\/}/, ''),
         false,
         null,
         null,

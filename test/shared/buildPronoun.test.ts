@@ -97,7 +97,7 @@ describe('when configured that emojiself pronouns are available', () => {
             [false],
             [false],
             [],
-            'Emojiself pronouns are intended for online communication and not supposed to be pronounced@__generator__',
+            'Emojiself pronouns are intended for online communication and not supposed to be pronounced{#break/}__generator__',
             false,
         ));
     });
@@ -142,7 +142,7 @@ describe('when configured that null pronouns are available', () => {
             [false],
             [false],
             [],
-            'Some people prefer not using any pronouns@__generator__',
+            'Some people prefer not using any pronouns{#break/}__generator__',
             false,
             null,
             null,
@@ -196,7 +196,7 @@ describe('when configured that null pronouns are available', () => {
                 [false],
                 [false],
                 [],
-                'Some people prefer not using any pronouns@__generator__',
+                'Some people prefer not using any pronouns{#break/}__generator__',
                 false,
                 null,
                 null,
