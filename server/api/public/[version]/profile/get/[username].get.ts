@@ -1,5 +1,3 @@
-import SQL from 'sql-template-strings';
-
 import { getLocale } from '#server/data.ts';
 import type { User } from '#shared/user.ts';
 
@@ -8,7 +6,7 @@ export default defineEventHandler(async (event) => {
     const { user: authenticatedUser, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
     const username = getRouterParam(event, 'username', { decode: true }) as string;
-    const query = getQuery(event) as Record<string, string>;
+    const query = getQuery<Record<string, string | string[]>>(event) ?? {};
 
     const locale = getLocale(event);
 
@@ -31,7 +29,7 @@ export default defineEventHandler(async (event) => {
     );
 
     if (query.locale) {
-        const queryLocales = query.locale.split('|');
+        const queryLocales = Array.isArray(query.locale) ? query.locale : [query.locale];
         profile.profiles = Object.fromEntries(
             Object.entries(profile.profiles || {})
                 .filter(([locale]) => queryLocales.includes(locale)),
@@ -40,10 +38,7 @@ export default defineEventHandler(async (event) => {
 
     switch (v) {
         case 'v1':
-            throw createError({
-                statusCode: 400,
-                statusMessage: 'Version v1 is no longer supported. Please update your client to use the latest version.',
-            });
+            throw handleDeprecated(event);
         case 'v2':
             return profile;
         case 'v3':
