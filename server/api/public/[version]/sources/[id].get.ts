@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
     checkIsConfigEnabled(await loadConfig(locale), 'sources');
 
-    const id = getRouterParam(event, 'id');
+    const id = getRouterParam(event, 'id', { decode: true });
     const db = useDatabase(event);
     return await linkOtherVersions(
         db,

@@ -3,7 +3,7 @@ import { findLocaleDescription } from '~~/locale/locales.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
-    const dateBase = getRouterParam(event, 'date')!;
+    const dateBase = getRouterParam(event, 'date', { decode: true })!;
 
     const dateSplit = dateBase.split('-');
 
