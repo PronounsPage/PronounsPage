@@ -5,7 +5,7 @@ import { parseV3Profile } from '#shared/profile.ts';
 export default defineEventHandler(async (event) => {
     const v = getRouterParam(event, 'version')! as APIVersions;
     const id = getRouterParam(event, 'id', { decode: true }) as string;
-    const query = getQuery<Record<string, string | string[]>>(event) ?? {};
+    const query = getQuery<Record<string, string>>(event) ?? {};
 
     const locale = getLocale(event);
 
@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     const profile = await fetchProfilesRoute(event, locale, user as User);
 
     if (query.locale) {
-        const queryLocales = Array.isArray(query.locale) ? query.locale : [query.locale];
+        const queryLocales = query.locale.split(',').map((l) => l.trim());
         profile.profiles = Object.fromEntries(
             Object.entries(profile.profiles || {})
                 .filter(([locale]) => queryLocales.includes(locale)),
@@ -26,11 +26,8 @@ export default defineEventHandler(async (event) => {
     }
 
     switch (v) {
-        case 'v1':
-            throw handleDeprecated(event);
-        case 'v2':
-            return profile;
-        case 'v3':
-            return parseV3Profile(profile);
+        case 'v1': throw handleDeprecated(event);
+        case 'v2': return profile;
+        case 'v3': return parseV3Profile(profile);
     }
 });
