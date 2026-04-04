@@ -1742,6 +1742,8 @@ conventions:
         normative: false
         gender: 'neutr'
         collapsible: true
+        description:
+            - 'Für zugehörige Pronomen siehe {#link to=|/er·sie|}„er·sie/ihm·ihr“{/link}'
         morphemes:
             article_n: 'der·die'
             article_g: 'des·der'
