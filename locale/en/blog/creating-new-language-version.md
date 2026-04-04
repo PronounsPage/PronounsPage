@@ -2,6 +2,8 @@
 
 :imprint{published='2020-12-06' :authors='["@andrea", "@pixunil"]'}
 
+:translations{:v='{"es": "/blog/crear-una-nueva-version-en-otro-idioma"}'}
+
 ![Screenshot of the language menu on the top of this page, with the "+ Add more" button selected](/img/en/blog/new-version.png)
 
 So you're interested in helping us extend the platform to your native language? Awesome! 🥰

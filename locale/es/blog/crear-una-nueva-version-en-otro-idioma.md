@@ -2,6 +2,8 @@
 
 :imprint{published='2020-12-06' :authors='["@andrea"]' :translators='["@Kaix0"]'}
 
+:translations{:v='{"en": "/new-version"}'}
+
 ![Captura de pantalla del menú de idiomas arriba de la página, con el botón "+ Añadir versiones" seleccionado (en inglés)](/img/es/blog/new-version.png)
 
 ¿Así que te interesa ayudarnos a extender la plataforma a tu lengua materna? ¡Genial! 🥰
