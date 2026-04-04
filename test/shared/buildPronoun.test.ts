@@ -97,7 +97,7 @@ describe('when configured that emojiself pronouns are available', () => {
             [false],
             [false],
             [],
-            'Emojiself pronouns are intended for online communication and not supposed to be pronounced@__generator__',
+            'Emojiself pronouns are intended for online communication and not supposed to be pronounced{#break/}__generator__',
             false,
         ));
     });
@@ -122,8 +122,9 @@ describe('when configured that null pronouns are available', () => {
         deepSet(translations, 'pronouns.null.header', '{$variant}');
     });
 
-    const expectedDescription = '{/avoiding=avoiding} / {/no-pronouns=no-pronouns} / {/null=null} / ' +
-        '{/pronounless=pronounless} / {/nullpronominal=nullpronominal} / {/nameself=nameself}';
+    const expectedDescription = '{#link to=|/avoiding|}avoiding{/link} / {#link to=|/no-pronouns|}no-pronouns{/link} / ' +
+        '{#link to=|/null|}null{/link} / {#link to=|/pronounless|}pronounless{/link} / ' +
+        '{#link to=|/nullpronominal|}nullpronominal{/link} / {#link to=|/nameself|}nameself{/link}';
 
     test('builds pronouns from name', () => {
         const actual = buildPronoun(pronouns, ':S', config, translator);
@@ -142,7 +143,7 @@ describe('when configured that null pronouns are available', () => {
             [false],
             [false],
             [],
-            'Some people prefer not using any pronouns@__generator__',
+            'Some people prefer not using any pronouns{#break/}__generator__',
             false,
             null,
             null,
@@ -196,7 +197,7 @@ describe('when configured that null pronouns are available', () => {
                 [false],
                 [false],
                 [],
-                'Some people prefer not using any pronouns@__generator__',
+                'Some people prefer not using any pronouns{#break/}__generator__',
                 false,
                 null,
                 null,

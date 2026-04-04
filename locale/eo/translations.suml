@@ -310,10 +310,10 @@ faq:
                     Anstataŭe vi povas simple demandi: «kiuj estas viaj pronomoj?»)
                 - >
                     Gravas ankaŭ normaligi simple tion, ke oni diru siajn pronomojn dum sinprezentoado. «Saluton, mi
-                    nomiĝas Miĉjo, mia pronomo estas «{#morpheme name=li/}». Tio ne estas malfacila – tamen tre grava al transgenruloj
+                    nomiĝas Miĉjo, mia pronomo estas «{#link to=|/li|}li{/link}». Tio ne estas malfacila – tamen tre grava al transgenruloj
                     kaj neduumuloj! Kaj tio eĉ pli facilas interrete: simple metu viaj(n) pronomo(j)n (aŭ ligilon al
                     ekzemploj ĉe nia retejo) en priskribon de via socireteja konto. En Esperanto sufiĉas nur la
-                    nominativa formo, ekzemple «{#morpheme name=ri/}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin,
+                    nominativa formo, ekzemple «{#link to=|/ri|}ri{/link}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin,
                     ria, rian, riaj, riajn).
                 - >
                     Memoru ke iuj homoj povas uzi malsamajn nomon kaj pronomojn depende de situacio. Zorgu pri tio, ke ne

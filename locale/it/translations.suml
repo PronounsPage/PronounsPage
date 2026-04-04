@@ -12,7 +12,8 @@ home:
     about:
         - >
             I pronomi sono quelle parole che usiamo per riferirci ad una persona, senza ripeterne il nome tutte le volte che ne parliamo.
-            La maggior parte delle persone usano {#morpheme name=lui/} o {#morpheme name=lei/}, dunque di solito diamo per scontato quale dei due usare basandoci sull'aspetto esteriore. Ma in realtà non è così semplice…
+            La maggior parte delle persone usano {#link to=|/lui|}lui/lo/gli{/link} o {#link to=|/lei|}lei/la/le{/link},
+            dunque di solito diamo per scontato quale dei due usare basandoci sull'aspetto esteriore. Ma in realtà non è così semplice…
         - >
             Il genere è complicato. Alcune persone non "somigliano" al loro genere.
             Alcune preferiscono essere chiamate in un modo diverso da quello che ci si aspetterebbe.
