@@ -5,7 +5,7 @@ import { parseV3Profile } from '#shared/profile.ts';
 export default defineEventHandler(async (event) => {
     const v = getRouterParam(event, 'version')! as APIVersions;
 
-    const username = getRouterParam(event, 'username', { decode: true }) as string;
+    const username = Normalise.username(getRouterParam(event, 'username', { decode: true })!);
     const query = getQuery<Record<string, string | string[]>>(event) ?? {};
     const locale = getLocale(event);
     const user = await getUserByValue(event, { username });

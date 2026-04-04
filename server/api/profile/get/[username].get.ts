@@ -2,7 +2,7 @@ import { getLocale } from '#server/data.ts';
 
 export default defineEventHandler(async (event) => {
     // TODO: tag as public
-    const username = getRouterParam(event, 'username') as string;
+    const username = Normalise.username(getRouterParam(event, 'username', { decode: true })!);
 
     const locale = getLocale(event);
 
