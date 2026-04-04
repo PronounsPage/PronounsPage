@@ -77,7 +77,7 @@ Este archivo contiene, por ejemplo, una definición de [enlaces](/links), [artí
 También puedes ajustar esas definiciones directamente en este archivo, si puedes,
 o puedes sencillamente ponerlos en un archivo de Word o Excel para que yo me encargue.
 
-## [pronouns.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronouns.tsv), [pronounGroups.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronounGroups.tsv), [examples.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/examples.tsv)
+## [pronouns.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronouns.tsv), [pronounGroups.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronounGroups.tsv), [examples.suml](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/examples.suml)
 
 En este contexto, con "pronombres" nos referimos a cualquier forma con género en tu idioma,
 ya sean realmente pronombres o algo como terminaciones en adjetivos o verbos, etc. –
@@ -106,11 +106,11 @@ Después, identifica qué partes de esas oraciones se diferencían por género y
 
 Por último, reemplaza todas esas partes con género con "etiquetas", o "ejemplos" que el código pueda usar como lienzos para ir llenando.
 Dale nombres descriptivos a dichas etiquetas (en inglés, para que miembros del equipo como programadorxs que no hablen tu lengua puedan entender su propósito)
-y márcalas con `{…}`, por ejemplo: `{pronoun_nominative}`, `{adjective_inflection}`…
+y márcalas con `{#morpheme name=… /}`, por ejemplo: `{#morpheme name=pronoun_nominative /}`, `{#morpheme name=adjective_inflection /}`…
 
 - {pronoun_nominative} es muy querid{adjective_inflection}.
 
-Ahora puedes poner todas esas oraciones en `examples.tsv` y empezar a trabajar en `pronouns.tsv`.
+Ahora puedes poner todas esas oraciones en `examples.suml` y empezar a trabajar en `pronouns.tsv`.
 
 Cada fila en este archivo representa un conjunto de pronombres, como elle/le, ella/la etc. Y las opciones más populares
 (todas las demás podrán ser creadas por usuaries dinámicamente en el generador).
