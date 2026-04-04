@@ -37,7 +37,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 const usernameFromRoute = route.params.username as string;
-const userAsyncData = await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(usernameFromRoute)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
+const userAsyncData = await useFetch<UserWithProfiles>(`/api/public/v2/profile/get/${encodeURIComponent(usernameFromRoute)}?props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
 const profile = ref<Partial<Profile> | null>(null);
 watchEffect(() => {
     if (!userAsyncData.data.value) {

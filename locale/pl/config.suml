@@ -7028,5 +7028,5 @@ api:
         terms_all: ['/api/terms']
         terms_search: ['/api/terms/search/apłciow']
 
-        profile_get: ['/api/profile/get/andrea?version=2']
+        profile_get: ['/api/public/v2/profile/get/andrea?version=2']
         user_socialLookup: ['/api/user/social-lookup/twitter/neutratywy']

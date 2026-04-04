@@ -13,7 +13,7 @@ import { colours, sentiments, styles } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
 import type { LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
-import type { User } from '#shared/user.ts';
+import type { User, ProfileUser as ProfileRouteUserParam } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
@@ -519,11 +519,6 @@ export const isUserBlocked = async (
     `);
 
     return row!.c > 0;
-};
-
-export type ProfileRouteUserParam = Partial<Omit<User, 'bannedTerms'>> & {
-    avatar?: string;
-    bannedTerms?: string | string[];
 };
 
 export interface ProfileRouteReturn extends ProfileRouteUserParam {

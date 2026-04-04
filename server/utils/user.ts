@@ -12,12 +12,9 @@ import mailer from '#server/mailer.ts';
 import { config as socialLoginConfig } from '#server/social.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { now, newDate } from '#shared/helpers.ts';
-import type { LinkMetadata, Profile } from '#shared/profile.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { User } from '#shared/user.ts';
 import { usernameUnsafeRegex } from '#shared/username.ts';
-import type { LocaleCode } from '~~/locale/locales';
-import type { OpinionWithDescription } from '~~/shared/opinions';
 
 export interface UserRow {
     id: string;
@@ -285,44 +282,4 @@ export const getUserByValue = async <I extends UserIdentifier>(event: H3Event, i
         );
 
     return await db.get<User>(statement);
-};
-
-type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linksMetadata' | 'verifiedLinks'> & {
-    locale: LocaleCode;
-    opinions: OpinionWithDescription[];
-    linksMetadata: (LinkMetadata & { url: string })[];
-    verifiedLinks: Record<'url' | 'method', string>[];
-};
-
-type V3User = Partial<Omit<ProfileRouteReturn, 'profiles'>> & {
-    profiles?: V3Profile[];
-};
-
-export const parseV3Profile = (profile: Partial<ProfileRouteReturn>): V3User => {
-    const subProfiles: V3Profile[] = [];
-    for (const [locale, originalProfile] of Object.entries(profile.profiles || {})) {
-        const tempProfile = originalProfile as unknown as V3Profile;
-        tempProfile.locale = locale as LocaleCode;
-
-        // Ensure everything is an array
-        tempProfile.opinions = Object
-            .values(originalProfile.opinions || {});
-
-        tempProfile.linksMetadata = Object
-            .entries(originalProfile.linksMetadata || {})
-            .map(([url, data]) => ({ ...data, url }));
-
-        tempProfile.verifiedLinks = Object
-            .entries(originalProfile.verifiedLinks || {})
-            .map(([url, method]) => ({ url, method }));
-
-        subProfiles.push(tempProfile);
-    }
-
-    return Object.assign(
-        profile,
-        {
-            profiles: subProfiles,
-        },
-    );
 };

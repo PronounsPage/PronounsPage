@@ -9,6 +9,7 @@ import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
+import type { V3User } from '#shared/user.ts';
 import { usernameRegex } from '#shared/username.ts';
 import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -30,7 +31,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator');
 const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-const profilesAsyncData = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
+const profilesAsyncData = useFetch<V3User>(`/api/public/v3/profile/get/${user.value.username}?props=hide`, {
     lazy: true,
 });
 const { data: socialConnections } = useFetch('/api/user/social-connections', {
@@ -510,7 +511,7 @@ const addBrackets = (str: string): string => {
                             :key="locale.code"
                             :class="['list-group-item', locale.code === config.locale ? 'profile-current' : '']"
                         >
-                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @updated="profilesAsyncData.refresh()" />
+                            <ProfileOverview :username :profile="profiles.find((p) => p.locale === locale.code)" :locale @updated="profilesAsyncData.refresh()" />
                         </li>
                     </ul>
                 </Loading>
