@@ -96,6 +96,26 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
         }
     });
 
+    test('contain valid morphemes', async () => {
+        const morphemes = [...(config.pronouns.morphemes ?? []), ...(nounsData?.morphemes ?? [])];
+        for (const { key, value } of iterate()) {
+            const message = parseMessage(value);
+            visit(message, {
+                markup(markup) {
+                    if (markup.kind === 'standalone' && markup.name === 'morpheme') {
+                        if (markup.options?.name === undefined) {
+                            throw Error(`${key}: name option of ${JSON.stringify(markup)} must be defined`);
+                        }
+                        if (markup.options.name.type === 'variable') {
+                            return;
+                        }
+                        expect(morphemes, `unknown morpheme in ${key}`).toContain(markup.options.name.value);
+                    }
+                },
+            });
+        }
+    });
+
     test('contain valid internal links', async () => {
         const routes = await routerOptions.routes!(global.originalRoutes);
         const router = createRouter({ routes, history: createMemoryHistory() });
