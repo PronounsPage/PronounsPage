@@ -1,4 +1,4 @@
-import { getLocale } from '#server/data.ts';
+import { getLocale } from '#server/data';
 import type { User } from '#shared/user.ts';
 import { parseV3Profile } from '#shared/profile.ts';
 
@@ -16,10 +16,13 @@ export default defineEventHandler(async (event) => {
         throw notFound();
     }
 
+    const queryLocales = decodeURI(query.locale || '').split(',').map((l) => l.trim()).filter((l) => l.length > 0);
+    console.log('Original requested locales: ', query.locale);
+    console.log('Filtering profile locales to: ', queryLocales);
+
     const profile = await fetchProfilesRoute(event, locale, user as User);
 
-    if (query.locale) {
-        const queryLocales = query.locale.split(',').map((l) => l.trim());
+    if (queryLocales.length > 0) {
         profile.profiles = Object.fromEntries(
             Object.entries(profile.profiles || {})
                 .filter(([locale]) => queryLocales.includes(locale)),
