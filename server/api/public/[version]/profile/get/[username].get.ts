@@ -16,15 +16,14 @@ export default defineEventHandler(async (event) => {
         throw notFound();
     }
 
-    const queryLocales = decodeURI(query.locale || '').split(',').map((l) => l.trim()).filter((l) => l.length > 0);
-    console.log('Original requested locales: ', query.locale);
-    console.log('Filtering profile locales to: ', queryLocales);
-
     const profile = await fetchProfilesRoute(event, locale, user as User);
+
+    const queryLocales = decodeURI(query.locale || '').split(',').map((l) => l.trim()).filter((l) => l.length > 0);
 
     if (queryLocales.length > 0) {
         profile.profiles = Object.fromEntries(
-            Object.entries(profile.profiles || {})
+            Object
+                .entries(profile.profiles || {})
                 .filter(([locale]) => queryLocales.includes(locale)),
         );
     }

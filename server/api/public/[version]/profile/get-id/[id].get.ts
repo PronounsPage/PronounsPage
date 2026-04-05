@@ -17,10 +17,12 @@ export default defineEventHandler(async (event) => {
 
     const profile = await fetchProfilesRoute(event, locale, user as User);
 
-    if (query.locale) {
-        const queryLocales = decodeURI(query.locale || '').split(',').map((l) => l.trim()).filter((l) => l.length > 0);
+    const queryLocales = decodeURI(query.locale || '').split(',').map((l) => l.trim()).filter((l) => l.length > 0);
+
+    if (queryLocales.length > 0) {
         profile.profiles = Object.fromEntries(
-            Object.entries(profile.profiles || {})
+            Object
+                .entries(profile.profiles || {})
                 .filter(([locale]) => queryLocales.includes(locale)),
         );
     }
