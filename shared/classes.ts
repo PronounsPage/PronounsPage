@@ -3,7 +3,6 @@ import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 import { buildDict, buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
-import { getBaseMorpheme } from '#shared/language/morphemes.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { genders, numeri } from '#shared/nouns.ts';
 import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase, NounClassInstance, NounConvention, Gender, Numerus, NounWordRaw } from '#shared/nouns.ts';
@@ -386,10 +385,6 @@ export class Pronoun {
         this.nullPronoun = nullPronoun;
     }
 
-    pronoun(): string | null {
-        return this.morphemes[this.config.pronouns.morphemes[0]];
-    }
-
     nameOptions(): string[] {
         const options: Set<string> = new Set();
         const optionsN = (this.morphemes[this.config.pronouns.morphemes[0]] || '').split('&');
@@ -502,10 +497,6 @@ export class Pronoun {
             plural: this.isPlural(counter),
             pluralHonorific: this.isPluralHonorific(counter),
         };
-    }
-
-    isInterchangable(morpheme: string): boolean {
-        return (this.morphemes[getBaseMorpheme(morpheme)] || '').includes('&');
     }
 
     isPlural(counter = 0): boolean {

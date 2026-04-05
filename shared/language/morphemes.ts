@@ -1,7 +1,3 @@
-export const getBaseMorpheme = (morpheme: string): string => {
-    return morpheme.replace(/^'/, '');
-};
-
 export const toMorphemeValue = (value: MorphemeValue | string): MorphemeValue => {
     if (typeof value === 'string') {
         return { spelling: value };

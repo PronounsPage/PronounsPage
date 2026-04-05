@@ -72,7 +72,7 @@ const longPath = computed((): string => {
         : selectedPronoun.value.toString();
 });
 const path = computed((): string | null => {
-    if (!selectedPronoun.value.pronoun()) {
+    if (!selectedPronoun.value.morphemes[config.pronouns.morphemes![0]]) {
         return null;
     }
 
