@@ -157,6 +157,10 @@ export const applyProfileVisibilityRules = (visitor: User | null, profile: Parti
     }
 };
 
+const confirmField = (obj: object, field: string): boolean => {
+    return field in obj && !!(obj as Record<string, unknown>)[field];
+};
+
 export const parseV3Profile = (
     profile: Partial<
         Omit<UserWithProfiles, 'bannedReason' | 'bannedTerms' | 'bannedBy' | 'banSnapshot'>
@@ -168,16 +172,22 @@ export const parseV3Profile = (
         tempProfile.locale = locale as LocaleCode;
 
         // Ensure everything is an array
-        tempProfile.opinions = Object
-            .values(originalProfile.opinions || {});
+        if (confirmField(originalProfile, 'opinions')) {
+            tempProfile.opinions = Object
+                .values(originalProfile.opinions);
+        }
 
-        tempProfile.linksMetadata = Object
-            .entries(originalProfile.linksMetadata || {})
-            .map(([url, data]) => ({ ...data, url }));
+        if (confirmField(originalProfile, 'linksMetadata')) {
+            tempProfile.linksMetadata = Object
+                .entries(originalProfile.linksMetadata)
+                .map(([url, data]) => ({ ...data, url }));
+        }
 
-        tempProfile.verifiedLinks = Object
-            .entries(originalProfile.verifiedLinks || {})
-            .map(([url, method]) => ({ url, method }));
+        if (confirmField(originalProfile, 'verifiedLinks')) {
+            tempProfile.verifiedLinks = Object
+                .entries(originalProfile.verifiedLinks)
+                .map(([url, method]) => ({ url, method }));
+        }
 
         subProfiles.push(tempProfile);
     }
