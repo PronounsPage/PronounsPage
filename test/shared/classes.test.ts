@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, test } from 'vitest';
 
 import { MergedPronounGroup, PronounGroup, PronounLibrary } from '#shared/classes.ts';
 import { Example } from '#shared/language/examples.ts';
-import { MorphemeValues } from '#shared/language/morphemes.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { configWithPronouns } from '~~/test/fixtures/config.ts';
@@ -35,7 +34,7 @@ const inlineMorphemeExample = new Example('This house is {#morpheme name=possess
 const capitalizedMorphemeExample = new Example('{#morpheme name=pronoun_subject/} is very nice.');
 
 describe('morphemes of examples', () => {
-    const exampleValues = { morphemeValues: new MorphemeValues({}) };
+    const exampleValues = { morphemeValues: {} };
     test('are contained when present as variable', () => {
         expect(inlineMorphemeExample.hasMorpheme(exampleValues, 'possessive_pronoun')).toBe(true);
     });

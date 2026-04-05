@@ -112,7 +112,7 @@ export class Example {
         }
         switch (part.type) {
             case 'morpheme': {
-                const spelling = exampleValues.morphemeValues.getSpelling(part.morpheme);
+                const spelling = exampleValues.morphemeValues[part.morpheme]?.spelling;
                 return spelling !== undefined && part.capitalise ? capitalise(spelling) : spelling;
             }
             case 'noun': {
@@ -144,7 +144,7 @@ export class Example {
         exampleValues: ExampleValues,
     ): string | undefined {
         const buildPronunciation = (morpheme: string): string | false | undefined => {
-            const pronunciation = exampleValues.morphemeValues.getPronunciation(morpheme);
+            const pronunciation = exampleValues.morphemeValues[morpheme]?.pronunciation;
             if (pronunciation === false) {
                 return false;
             }
@@ -152,7 +152,7 @@ export class Example {
                 return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
             }
 
-            const spelling = exampleValues.morphemeValues.getSpelling(morpheme);
+            const spelling = exampleValues.morphemeValues[morpheme]?.spelling;
             if (config.pronunciation?.ipa && spelling) {
                 return spelling.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c) ? c : `/${c}/`)
                     .join('');

@@ -3,7 +3,8 @@ import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 import { buildDict, buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
-import { getBaseMorpheme, MorphemeValues } from '#shared/language/morphemes.ts';
+import { getBaseMorpheme } from '#shared/language/morphemes.ts';
+import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { genders, numeri } from '#shared/nouns.ts';
 import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase, NounClassInstance, NounConvention, Gender, Numerus, NounWordRaw } from '#shared/nouns.ts';
 import type { Translator } from '#shared/translations/translator.ts';
@@ -27,7 +28,7 @@ export class ExampleCategory {
             return examples.map((example) => new ExampleCategory(undefined, [example]));
         }
         return config.pronouns.exampleCategories.map((exampleCategory) => {
-            const exampleValues = { morphemeValues: new MorphemeValues({}) };
+            const exampleValues = { morphemeValues: {} };
             const matchingExamples = examples.filter((example) => {
                 return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
                     example.categories?.includes(exampleCategory.name);
@@ -471,7 +472,7 @@ export class Pronoun {
     }
 
     toMorphemeValues(counter = 0): MorphemeValues {
-        return new MorphemeValues(Object.fromEntries(Object.entries(this.morphemes)
+        return Object.fromEntries(Object.entries(this.morphemes)
             .filter(([_morpheme, spelling]) => spelling !== null)
             .map(([morpheme, spelling]) => {
                 if (spelling === null) {
@@ -491,7 +492,7 @@ export class Pronoun {
                     spelling: spellingOptions[counter % spellingOptions.length],
                     pronunciation,
                 }];
-            })));
+            }));
     }
 
     toExampleValues(counter = 0): ExampleValues {

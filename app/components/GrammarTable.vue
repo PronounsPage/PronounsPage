@@ -19,7 +19,7 @@ const buildVariantsForSection = (
     return expandVariantsForSection(sectionVariants, variantsFromBaseConverter, props.exampleValues)
         .filter((variant) => {
             return variant.cells.flatMap((cell) => cell).some((cellPart) => {
-                return props.exampleValues.morphemeValues.getSpelling(cellPart.morpheme) !== undefined;
+                return props.exampleValues.morphemeValues[cellPart.morpheme] !== undefined;
             });
         });
 };

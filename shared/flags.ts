@@ -143,7 +143,7 @@ export const translateFlag = (
         if (part.type === 'text' || part.type === 'string') {
             result += part.value;
         } else if (part.type === 'markup' && part.kind === 'standalone' && part.name === 'morpheme') {
-            result += morphemeValues?.getSpelling(part.options!.name as string) ?? '';
+            result += morphemeValues?.[part.options!.name as string]?.spelling ?? '';
         }
     }
     return result;
