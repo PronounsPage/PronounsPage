@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DateTime } from 'luxon';
 
-import { buildDict, shuffle, PermissionAreas } from '#shared/helpers.ts';
+import { shuffle, PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -85,16 +85,10 @@ const questions = Object.entries(latestEdition.questions).map(([key, question]):
 
 const agreement = ref(false);
 const q = ref<number | null>(null);
-const answers = ref<Record<string, string | string[] | null>>(buildDict(function* () {
-    for (const question of questions) {
-        yield [question._key, question.type === 'checkbox' ? [] : null];
-    }
-}));
-const writins = ref<Record<string, string>>(buildDict(function* () {
-    for (const question of questions) {
-        yield [question._key, ''];
-    }
-}));
+const answers = ref<Record<string, string | string[] | null>>(
+    Object.fromEntries(questions.map((question) => [question._key, question.type === 'checkbox' ? [] : null])),
+);
+const writins = ref<Record<string, string>>(Object.fromEntries(questions.map((question) => [question._key, ''])));
 const cw = ref(false);
 
 const progress = computed(() => {

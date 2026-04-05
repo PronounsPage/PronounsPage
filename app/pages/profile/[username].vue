@@ -16,6 +16,7 @@ import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
+import type { LocaleCode } from '~~/locale/locales';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -483,7 +484,7 @@ const embedCode = computed(() => {
                             v-for="(options, locale) in $locales"
                             v-show="user.profiles[locale] !== undefined"
                             :key="locale"
-                            :locale="locale"
+                            :locale="locale as LocaleCode"
                             :link="`/@${user.username}`"
                             :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === config.locale ? 'list-group-item-active' : '']"
                         >

@@ -5,7 +5,7 @@ import type { PronounData, PronounGroupData } from '../locale/data.ts';
 import { Pronoun, PronounGroup } from './classes.ts';
 import type { PronounLibrary, PronounUsage } from './classes.ts';
 import compressor from './compressor.ts';
-import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
+import { isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
 
 import type { Translator } from '#shared/translations/translator.ts';
 
@@ -82,11 +82,11 @@ const buildPronounFromTemplate = (
         key,
         template.description,
         template.normative || false,
-        buildDict(function* (morphemes) {
-            for (const m of config.pronouns.morphemes) {
-                yield [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
-            }
-        }, template.morphemes),
+        Object.fromEntries(
+            config.pronouns.morphemes.map((m) => {
+                return [m, Object.hasOwn(template.morphemes, m) ? buildMorphemesFromTemplate(key, template.morphemes[m]) : null];
+            }),
+        ),
         [template.plural || false],
         [template.pluralHonorific || false],
         template.aliases || [],
@@ -167,12 +167,12 @@ const buildPronounFromSlashes = (
             `${morphemeChunks[0]}/${morphemeChunks[1]}`,
             description,
             false,
-            buildDict(function* () {
-                for (const m of config.pronouns.morphemes) {
+            Object.fromEntries(
+                config.pronouns.morphemes.map((m) => {
                     const index = slashMorphemes.indexOf(m);
-                    yield [m, index === -1 ? null : morphemeChunks[index]];
-                }
-            }),
+                    return [m, index === -1 ? null : morphemeChunks[index]];
+                }),
+            ),
             [plural],
             [pluralHonorific],
             [],
@@ -349,59 +349,55 @@ export const parsePronouns = (
         return {};
     }
 
-    return buildDict(function* () {
-        for (const t of pronounsRaw) {
-            const aliases = t.key.replace(/،/g, ',').split(',');
+    const tempData = [];
 
-            yield [
+    for (const t of pronounsRaw) {
+        const aliases = t.key.replace(/،/g, ',').split(',');
+
+        tempData.push([
+            aliases[0],
+            new Pronoun(
+                config,
                 aliases[0],
-                new Pronoun(
-                    config,
-                    aliases[0],
-                    t.description,
-                    t.normative,
-                    buildDict(function* () {
-                        for (const morpheme of config.pronouns.morphemes) {
-                            let value;
-                            if (t[morpheme] === null) {
-                                // empty cells are parsed as null in dynamic parse mode,
-                                // but most of the time an empty string is intended
-                                value = '';
-                            } else if (t[morpheme] === '~') {
-                                // to really describe that a pronoun does not support a morpheme,
-                                // tilde is used to describe null as in yaml.
-                                value = null;
-                            } else {
-                                value = t[morpheme];
-                            }
-                            yield [morpheme, value];
+                t.description,
+                t.normative,
+                Object.fromEntries(
+                    config.pronouns.morphemes.map((morpheme) => {
+                        if (t[morpheme] === null) {
+                            // empty cells are parsed as null in dynamic parse mode,
+                            // but most of the time an empty string is intended
+                            return [morpheme, ''];
+                        } else if (t[morpheme] === '~') {
+                            // to really describe that a pronoun does not support a morpheme,
+                            // tilde is used to describe null as in yaml.
+                            return [morpheme, null];
+                        } else {
+                            return [morpheme, t[morpheme]];
                         }
                     }),
-                    [t.plural],
-                    [t.pluralHonorific],
-                    aliases.slice(1),
-                    t.history ?? '',
-                    t.pronounceable,
-                    t.thirdForm,
-                    t.smallForm,
-                    t.sourcesInfo,
-                    t.hidden ?? false,
                 ),
-            ];
-        }
-    });
+                [t.plural],
+                [t.pluralHonorific],
+                aliases.slice(1),
+                t.history ?? '',
+                t.pronounceable,
+                t.thirdForm,
+                t.smallForm,
+                t.sourcesInfo,
+                t.hidden ?? false,
+            ),
+        ]);
+    }
+
+    return Object.fromEntries(tempData);
 };
 
 export const parsePronounGroups = (pronounGroupsRaw: PronounGroupData[]): PronounGroup[] => {
-    return buildList(function* () {
-        for (const g of pronounGroupsRaw) {
-            yield new PronounGroup(
-                g.name,
-                g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
-                g.description,
-                g.key || null,
-                g.hidden ?? false,
-            );
-        }
-    });
+    return pronounGroupsRaw.map((g) => new PronounGroup(
+        g.name,
+        g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
+        g.description,
+        g.key || null,
+        g.hidden ?? false,
+    ));
 };

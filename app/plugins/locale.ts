@@ -1,10 +1,10 @@
 import { DateTime, Settings } from 'luxon';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
-import { buildDict } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import { loadConfig, loadTranslations } from '~/src/data.ts';
 import baseTranslations from '~~/locale/_base/translations.suml';
+import type { LocaleCode, LocaleDescription } from '~~/locale/locales';
 
 declare module '#app' {
     interface NuxtApp {
@@ -36,14 +36,11 @@ export default defineNuxtPlugin({
             return false;
         };
 
-        const locales = buildDict(function* () {
-            const locales = buildLocaleList(config.locale);
-            for (const locale of locales) {
-                if (config.locale !== '_' || locale.code !== '_') {
-                    yield [locale.code, locale];
-                }
-            }
-        });
+        const locales = fromUnionEntries(
+            buildLocaleList(config.locale)
+                .filter((locale) => config.locale !== '_' && locale.code !== '_')
+                .map((locale) => [locale.code, locale]),
+        );
 
         try {
             Settings.defaultLocale = config.intlLocale || config.locale;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { intersection } from '#shared/sets.ts';
+import SetUtils from '#shared/sets.ts';
 import { useMainStore } from '~/store/index.ts';
 
 const props = withDefaults(defineProps<{
@@ -16,7 +16,7 @@ const { highlightMorphemes } = useMainStore();
 const { highlightedMorphemes } = storeToRefs(useMainStore());
 
 const isHighlighted = computed((): boolean => {
-    return intersection(props.highlightsMorphemes, highlightedMorphemes.value).size > 0;
+    return SetUtils.intersection(props.highlightsMorphemes, highlightedMorphemes.value).size > 0;
 });
 </script>
 

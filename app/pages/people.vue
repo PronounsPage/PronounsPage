@@ -3,6 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPeople } from '~/src/data.ts';
+import type { LocaleCode } from '~~/locale/locales';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.people),
@@ -46,7 +47,7 @@ useSimpleHead({
                         <T>people.languages.{{ locale }}</T><T>quotation.colon</T>
                         <ul class="list-inline d-inline">
                             <li v-for="pronoun in pronouns" :key="pronoun.link" class="list-inline-item">
-                                <LocaleLink :link="`/${pronoun.link}`" :locale="locale">
+                                <LocaleLink :link="`/${pronoun.link}`" :locale="locale as LocaleCode">
                                     <strong>{{ pronoun.display }}</strong>
                                 </LocaleLink>
                             </li>

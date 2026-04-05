@@ -2,7 +2,7 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import { Name } from '#shared/classes.ts';
-import { buildDict, PermissionAreas } from '#shared/helpers.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 import type NameSubmitForm from '~/components/NameSubmitForm.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useHash from '~/composables/useHash.ts';
@@ -22,20 +22,19 @@ const { handleHash, setHash } = useHash();
 const namesAsyncData = useAsyncData('names', async () => {
     const namesRaw = await $fetch('/api/names');
 
-    return buildDict(function* () {
-        const sorted = namesRaw.sort((a, b) => {
-            if (a.approved && !b.approved) {
-                return 1;
-            }
-            if (!a.approved && b.approved) {
-                return -1;
-            }
-            return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
-        });
-        for (const n of sorted) {
-            yield [n.id, new Name(n)];
-        }
-    });
+    return Object.fromEntries(
+        namesRaw
+            .sort((a, b) => {
+                if (a.approved && !b.approved) {
+                    return 1;
+                }
+                if (!a.approved && b.approved) {
+                    return -1;
+                }
+                return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+            })
+            .map((n) => [n.id, new Name(n)]),
+    );
 }, {
     server: false,
     deep: true,

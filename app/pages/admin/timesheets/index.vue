@@ -9,8 +9,8 @@ import {
     max,
     closed,
     MONTHS as months,
-    AREAS as areas,
-    TRANSFER_METHODS as transferMethods,
+    Areas,
+    TransferMethods,
 } from '#shared/timesheets.ts';
 import type { TimesheetData, Timesheet } from '#shared/timesheets.ts';
 import useDialogue from '~/composables/useDialogue.ts';
@@ -37,7 +37,7 @@ const year = ref(max.year);
 
 const cells = ref<Map<string, HTMLElement>>(new Map());
 watch(year, () => {
-    cells.value.get('1-0')?.focus();
+    cells.value.get('1-translation')?.focus();
 });
 
 const buildTimesheet = (persistent: TimesheetData | null | undefined): Timesheet => {
@@ -46,7 +46,7 @@ const buildTimesheet = (persistent: TimesheetData | null | undefined): Timesheet
         timesheet[y] = {};
         for (const m of Object.keys(months)) {
             timesheet[y][m] = {};
-            for (const area of areas) {
+            for (const area of Object.values(Areas)) {
                 timesheet[y][m][area] = persistent?.timesheet?.[y]?.[m]?.[area] || 0;
             }
         }
@@ -67,7 +67,7 @@ const transferDetails = ref<TimesheetData['details']>({
 });
 
 const focusMonth = ref<number | null>(null);
-const focusArea = ref<number | null>(null);
+const focusArea = ref<Areas | null>(null);
 
 const dt = (year: number, month: number) => {
     return DateTime.local(year, month, 1);
@@ -106,7 +106,9 @@ const save = async () => {
 
 const cellKeydown = (e: KeyboardEvent) => {
     let newFocusMonth = focusMonth.value ?? 1;
-    let newFocusArea = focusArea.value ?? 0;
+    let newFocusArea = focusArea.value ?? Areas.Translation;
+    const newFocusAreaIndexes = Object
+        .fromEntries(Object.values(Areas).map((area, index) => [area, index] as const));
 
     switch (e.key) {
         case 'ArrowLeft':
@@ -116,10 +118,10 @@ const cellKeydown = (e: KeyboardEvent) => {
             newFocusMonth++;
             break;
         case 'ArrowUp':
-            newFocusArea--;
+            newFocusArea = Object.values(Areas)[newFocusAreaIndexes[newFocusArea] - 1] || newFocusArea;
             break;
         case 'ArrowDown':
-            newFocusArea++;
+            newFocusArea = Object.values(Areas)[newFocusAreaIndexes[newFocusArea] + 1] || newFocusArea;
             break;
         default:
             return;
@@ -134,7 +136,7 @@ const cellKeydown = (e: KeyboardEvent) => {
     cell.focus();
 };
 
-const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof months | undefined) => {
+const sumCells = (area: Areas | undefined, month: keyof typeof months | undefined) => {
     let sum = 0;
     for (const m of Object.keys(timesheet.value[year.value])) {
         if (month !== undefined && parseInt(m) !== parseInt(month)) {
@@ -201,11 +203,11 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="area in areas" :key="area">
+                        <tr v-for="area in Areas" :key="area">
                             <th>{{ area }}</th>
                             <td v-for="(month, m) in months" :key="m">
                                 <input
-                                    :ref="(el) => cells.set(`${m}-${areas.indexOf(area)}`, el as HTMLInputElement)"
+                                    :ref="(el) => cells.set(`${m}-${area}`, el as HTMLInputElement)"
                                     v-model.number="timesheet[year][m][area]"
                                     type="number"
                                     min="0"
@@ -215,7 +217,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                                     style="min-width: 3rem"
                                     :disabled="dt(year, +m) < closed || dt(year, +m) > max"
                                     required
-                                    @focus="focusMonth = parseInt(m); focusArea = areas.indexOf(area)"
+                                    @focus="focusMonth = parseInt(m); focusArea = area"
                                     @keydown="cellKeydown"
                                 >
                             </td>
@@ -245,16 +247,16 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
             <section>
                 <p>
                     <strong>Transfer method:</strong>
-                    <span v-for="(label, value) in transferMethods" :key="value" class="form-check form-check-inline">
+                    <span v-for="(label, value) in TransferMethods" :key="value.toLowerCase()" class="form-check form-check-inline">
                         <input
-                            :id="`method_${value}`"
+                            :id="`method_${value.toLowerCase()}`"
                             v-model="transferMethod"
                             class="form-check-input"
                             type="radio"
                             name="inlineRadioOptions"
-                            :value="value"
+                            :value="value.toLowerCase()"
                         >
-                        <label class="form-check-label" :for="`method_${value}`">{{ label }}</label>
+                        <label class="form-check-label" :for="`method_${value.toLowerCase()}`">{{ label }}</label>
                     </span>
                 </p>
                 <div v-if="transferMethod === 'bank'" class="mb-3">

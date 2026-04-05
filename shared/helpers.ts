@@ -41,9 +41,7 @@ export const random = runningSnapshotTests ? () => 0.5 : Math.random;
  * environment, will return a fixed date of 2025-01-01T00:00:00.000Z. This is to
  * ensure that the snapshots are consistent by enforcing a deterministic result.
  */
-export const newDate = runningSnapshotTests
-    ? () => new Date('2025-01-01T00:00:00.000Z')
-    : () => new Date();
+export const newDate = () => new Date(runningSnapshotTests ? '2025-01-01T00:00:00.000Z' : Date.now());
 
 /**
  * Gets the current timestamp in seconds. If the app is being run in a snapshot
@@ -51,29 +49,7 @@ export const newDate = runningSnapshotTests
  * 2025-01-01T00:00:00.000Z. This is to ensure that the snapshots are consistent
  * by enforcing a deterministic result.
  */
-export const now = runningSnapshotTests
-    ? () => 1735689600 // 2025-01-01T00:00:00.000Z
-    : () => Math.floor(Date.now() / 1000);
-
-type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
-
-export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
-    fn: GeneratorFunc<[K, V], Args>, ...args: Args
-): Record<K, V> => {
-    const dict: Record<K, V> = {} as Record<K, V>;
-    for (const [key, value] of fn(...args)) {
-        dict[key] = value;
-    }
-    return dict;
-};
-
-export const buildList = <V, Args extends unknown[]>(fn: GeneratorFunc<V, Args>, ...args: Args): V[] => {
-    const list = [];
-    for (const value of fn(...args)) {
-        list.push(value);
-    }
-    return list;
-};
+export const now = () => Math.floor(newDate().getTime() / 1000);
 
 export const deepGet = (obj: object, path: string): unknown => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -622,17 +598,17 @@ export const filterObjectKeys = <T extends Record<string, any>, K extends keyof 
 };
 
 export const formatSize = (number: number): string => {
-    const pow = Math.log10(number);
-    if (pow > 9) {
-        return `${(number / 10 ** 9).toFixed(1)}\u00a0GB`;
-    }
-    if (pow > 6) {
-        return `${(number / 10 ** 6).toFixed(1)}\u00a0MB`;
-    }
-    if (pow > 3) {
-        return `${(number / 10 ** 3).toFixed(1)}\u00a0kB`;
-    }
-    return `${number}\u00a0B`;
+    const pow = Math.floor(Math.log10(number));
+    const sect = Math.floor(pow / 3);
+    const fmt = Intl.NumberFormat(
+        'en-GB',
+        {
+            style: 'unit',
+            unit: ['byte', 'kilobyte', 'megabyte', 'gigabyte'][sect],
+            maximumFractionDigits: 1,
+        },
+    );
+    return fmt.format(number / 10 ** (sect * 3));
 };
 
 export const executeUnlessPrerendering = (fn: () => void): (() => void) => {

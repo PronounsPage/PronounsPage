@@ -1,6 +1,6 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
-import { buildDict, buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
+import { clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '#shared/language/morphemes.ts';
@@ -480,12 +480,13 @@ export class Pronoun {
             `${this.canonicalName}&${other.canonicalName}`,
             [...descriptionA, ...descriptionB],
             this.normative && other.normative,
-            buildDict(function* (that, other) {
-                for (const morpheme of config.pronouns.morphemes) {
-                    yield [morpheme, `${that.morphemes[morpheme] || ''}&${other.morphemes[morpheme] || ''}`];
-                    // yield [morpheme, buildMorpheme(that.morphemes[morpheme], that.plural) + '&' + buildMorpheme(other.morphemes[morpheme], other.plural)]
-                }
-            }, this, other),
+            Object.fromEntries(
+                config.pronouns.morphemes
+                    .map((morpheme) => [
+                        morpheme,
+                        `${this.morphemes[morpheme] || ''}&${other.morphemes[morpheme] || ''}`,
+                    ]),
+            ),
             [...this.plural, ...other.plural],
             [...this.pluralHonorific, ...other.pluralHonorific],
             [],
@@ -751,15 +752,13 @@ export class PronounLibrary {
         const that = this;
 
         for (const g of this.groups) {
-            yield [g, buildList(function* () {
-                for (const t of g.pronouns) {
-                    pronounsLeft = pronounsLeft.filter((i) => i !== t);
-                    const pronoun = that.pronouns[t] || t;
-                    if (!filter || filter(pronoun)) {
-                        yield pronoun;
-                    }
+            yield [g, g.pronouns.map((t) => {
+                pronounsLeft = pronounsLeft.filter((i) => i !== t);
+                const pronoun = that.pronouns[t] || t;
+                if (!filter || filter(pronoun)) {
+                    return pronoun;
                 }
-            })];
+            }).filter((p): p is Pronoun => !!p)];
         }
 
         if (!pronounsLeft.length || !includeOthers) {
@@ -769,13 +768,7 @@ export class PronounLibrary {
         if (this.config.pronouns.others !== undefined) {
             yield [
                 new PronounGroup(this.config.pronouns.others, pronounsLeft),
-                buildList(function* () {
-                    for (const t of pronounsLeft) {
-                        if (!filter || filter(that.pronouns[t])) {
-                            yield that.pronouns[t];
-                        }
-                    }
-                }),
+                pronounsLeft.map((t) => that.pronouns[t]).filter((p): p is Pronoun => !!p && (!filter || filter(p))),
             ];
         }
     }

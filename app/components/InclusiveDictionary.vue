@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { InclusiveEntry } from '#shared/classes.ts';
-import { buildDict, clearUrl, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
+import { clearUrl, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
 
@@ -24,21 +24,20 @@ watch(filter, () => {
 const entriesAsyncData = useAsyncData('inclusive', async () => {
     const entriesRaw = await $fetch('/api/inclusive');
 
-    return buildDict(function* () {
-        const sorted = entriesRaw.sort((a, b) => {
-            if (a.approved && !b.approved) {
-                return 1;
-            }
-            if (!a.approved && b.approved) {
-                return -1;
-            }
-            return clearQuotes(clearMD(a.insteadOf.toLowerCase()))
-                .localeCompare(clearQuotes(clearMD(b.insteadOf.toLowerCase())));
-        });
-        for (const w of sorted) {
-            yield [w.id, new InclusiveEntry(w)];
-        }
-    });
+    return Object.fromEntries(
+        entriesRaw
+            .sort((a, b) => {
+                if (a.approved && !b.approved) {
+                    return 1;
+                }
+                if (!a.approved && b.approved) {
+                    return -1;
+                }
+                return clearQuotes(clearMD(a.insteadOf.toLowerCase()))
+                    .localeCompare(clearQuotes(clearMD(b.insteadOf.toLowerCase())));
+            })
+            .map((w) => [w.id, new InclusiveEntry(w)]),
+    );
 }, {
     immediate: false,
     deep: true,
@@ -105,7 +104,12 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                         </ul>
 
                         <div v-if="s.el.base && entries[s.el.base]" class="small">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+                            <p>
+                                <strong>
+                                    <T>nouns.edited</T>
+                                    <T>quotation.colon</T>
+                                </strong>
+                            </p>
 
                             <Diff switchable>
                                 <template #before>
@@ -133,7 +137,10 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                         </ul>
 
                         <small v-if="s.el.base && entries[s.el.base]">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+                            <p><strong>
+                                <T>nouns.edited</T>
+                                <T>quotation.colon</T>
+                            </strong></p>
 
                             <Diff switchable>
                                 <template #before>
@@ -168,7 +175,10 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                         </ul>
 
                         <small v-if="s.el.base && entries[s.el.base]">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+                            <p><strong>
+                                <T>nouns.edited</T>
+                                <T>quotation.colon</T>
+                            </strong></p>
 
                             <Diff switchable>
                                 <template #before>
@@ -223,7 +233,12 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                         </ul>
 
                         <div v-if="s.el.base && entries[s.el.base]" class="small">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+                            <p>
+                                <strong>
+                                    <T>nouns.edited</T>
+                                    <T>quotation.colon</T>
+                                </strong>
+                            </p>
 
                             <Diff switchable>
                                 <template #before>
@@ -259,10 +274,14 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                         <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted(PermissionAreas.Inclusive)">
                                 <li v-if="s.el.author" class="small">
-                                    <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
+                                    <nuxt-link
+                                        :to="`/@${s.el.author}`"
+                                        class="btn btn-concise btn-outline-dark btn-sm m-1"
+                                    >
                                         <Icon v="user" />
                                         <span class="btn-label">
-                                            <T>crud.author</T><T>quotation.colon</T>
+                                            <T>crud.author</T>
+                                            <T>quotation.colon</T>
                                             @{{ s.el.author }}
                                         </span>
                                     </nuxt-link>
@@ -274,7 +293,9 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                                         @click="approve(s.el)"
                                     >
                                         <Icon v="check" />
-                                        <span class="btn-label"><T>crud.approve</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.approve</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li v-else>
@@ -284,7 +305,9 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                                         @click="hide(s.el)"
                                     >
                                         <Icon v="times" />
-                                        <span class="btn-label"><T>crud.hide</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.hide</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li>
@@ -294,7 +317,9 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
                                         @click="remove(s.el)"
                                     >
                                         <Icon v="trash" />
-                                        <span class="btn-label"><T>crud.remove</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.remove</T>
+                                        </span>
                                     </button>
                                 </li>
                             </template>
@@ -331,31 +356,30 @@ const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((cat
 </template>
 
 <style scoped lang="scss">
-    @import "~/assets/variables";
+@import "~/assets/variables";
 
-    :deep(.row-header) {
-        grid-template-columns: 1fr 1fr;
+:deep(.row-header) {
+    grid-template-columns: 1fr 1fr;
 
-        @include media-breakpoint-up('md', $grid-breakpoints) {
-            grid-template-columns: 1fr 1fr 2.5fr 3em;
-        }
+    @include media-breakpoint-up('md', $grid-breakpoints) {
+        grid-template-columns: 1fr 1fr 2.5fr 3em;
     }
+}
 
-    :deep(.row-content) {
+:deep(.row-content) {
+    grid:
+        "insteadOf say"
+        "because because"
+        "clarification clarification"
+        "categories categories"
+        "buttons buttons"
+        / 1fr 1fr;
+
+    @include media-breakpoint-up('md', $grid-breakpoints) {
         grid:
-            "insteadOf say"
-            "because because"
-            "clarification clarification"
-            "categories categories"
-            "buttons buttons"
-            / 1fr 1fr;
-
-        @include media-breakpoint-up('md', $grid-breakpoints) {
-            grid:
-                "insteadOf say because buttons"
-                "clarification clarification because buttons"
-                "categories categories because buttons" 1fr
-                / 1fr 1fr 2.5fr 3em;
-        }
+            "insteadOf say because buttons"
+            "clarification clarification because buttons"
+            "categories categories because buttons" 1fr / 1fr 1fr 2.5fr 3em;
     }
+}
 </style>

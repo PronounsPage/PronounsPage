@@ -114,9 +114,9 @@ export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'ver
 }
 
 export enum ProfileVisibility {
-    Public = 0,
-    InternalBots = 1,
-    Internal = 2,
+    Public,
+    InternalBots,
+    Internal,
 }
 
 const denyAccessToProfile = (profile: Partial<Profile>): Partial<Profile> => {
@@ -131,7 +131,11 @@ const denyAccessToProfile = (profile: Partial<Profile>): Partial<Profile> => {
     }));
 };
 
-export const applyProfileVisibilityRules = (visitor: User | null, profile: Partial<Profile>, allowBots: boolean): Partial<Profile> => {
+export const applyProfileVisibilityRules = (
+    visitor: User | null,
+    profile: Partial<Profile>,
+    allowBots: boolean,
+): Partial<Profile> => {
     if (visitor) {
         return profile;
     }

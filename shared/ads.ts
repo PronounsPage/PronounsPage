@@ -1,3 +1,11 @@
+export enum EnabledAdsProvider {
+    Publift = 'publift',
+    // Geniee = 'geniee',
+    // AdPushup = 'pushup',
+    None = 'none',
+    Reset = 'reset',
+}
+
 export const ENABLED_ADS_PROVIDERS = {
     'Publift': 'publift',
     // 'Geniee': 'geniee',

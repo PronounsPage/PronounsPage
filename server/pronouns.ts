@@ -4,7 +4,6 @@ import { getLocale, loadPronounExamples } from './data.ts';
 
 import { PronounExample } from '#shared/classes.ts';
 import type { Pronoun } from '#shared/classes.ts';
-import { buildList } from '#shared/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
 import type { PronounExamplesData } from '~~/locale/data.ts';
 
@@ -35,11 +34,7 @@ export const getPronounExamples = async (event: H3Event): Promise<PronounExample
 };
 
 export const addExamples = (pronoun: Pronoun, examples: PronounExamplesData[]): string[] => {
-    return buildList(function* () {
-        for (const example of examples) {
-            yield buildExample(example).example(pronoun).toSpellingString(pronoun.toExampleValues());
-        }
-    });
+    return examples.map((example) => buildExample(example).example(pronoun).toSpellingString(pronoun.toExampleValues()));
 };
 
 type IntermediatePronoun = Partial<Omit<Pronoun, 'name'>> & { examples?: string[]; name: string };

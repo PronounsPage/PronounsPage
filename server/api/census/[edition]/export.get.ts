@@ -3,21 +3,21 @@ import Papa from 'papaparse';
 import SQL from 'sql-template-strings';
 
 import { getLocale, loadConfig } from '#server/data.ts';
-import { intersection, difference } from '#shared/sets.ts';
+import SetUtils from '#shared/sets.ts';
 import type { Aggregate, Config } from '~~/locale/config.ts';
 
 type Answer = Record<string, number | string>;
 
 const calculateAggregate = (config: Aggregate, answer: Set<number | string>): boolean => {
     const expected = new Set(config.values);
-    if (config.exclusive && difference(answer, expected).size > 0) {
+    if (config.exclusive && SetUtils.difference(answer, expected).size > 0) {
         return false;
     }
     switch (config.operation) {
         case 'OR':
-            return intersection(expected, answer).size > 0;
+            return SetUtils.intersection(expected, answer).size > 0;
         case 'AND':
-            return intersection(expected, answer).size === expected.size;
+            return SetUtils.intersection(expected, answer).size === expected.size;
         default:
             throw new Error(`Operation "${config.operation} not supported"`);
     }
