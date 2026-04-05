@@ -257,8 +257,8 @@ export const isValidAvatarSource = (source: string | null): boolean => {
     return false;
 };
 
-type UserIdentifier = { id: string } | { username: string };
-export const getUserByValue = async <I extends UserIdentifier>(event: H3Event, identifier: I): Promise<User | undefined> => {
+type UserIdentifier = Pick<User, 'id'> | Pick<User, 'username'>;
+export const getUserByIdentifier = async (event: H3Event, identifier: UserIdentifier): Promise<User | undefined> => {
     const db = useDatabase(event);
 
     const statement = SQL`
