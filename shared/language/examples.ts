@@ -1,4 +1,5 @@
 import { MessageFormat } from 'messageformat';
+import { asString } from 'messageformat/functions';
 
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
@@ -53,7 +54,19 @@ export class Example {
     isHonorific: boolean;
 
     constructor(text: string, categories: string[] = [], isHonorific: boolean = false) {
-        this.messageFormat = new MessageFormat(undefined, text);
+        this.messageFormat = new MessageFormat(undefined, text, {
+            functions: {
+                firstLetter: (context, options, input) => {
+                    const letter = asString(input)[0];
+                    return {
+                        type: 'string',
+                        selectKey: (keys) => {
+                            return keys.values().find((key) => key.includes(letter)) ?? null;
+                        },
+                    };
+                },
+            },
+        });
         this.categories = categories;
         this.isHonorific = isHonorific;
     }
@@ -67,6 +80,7 @@ export class Example {
 
     parts(exampleValues: ExampleValues) {
         const parts = this.messageFormat.formatToParts({
+            morphemes: Object.fromEntries(Object.entries(exampleValues.morphemeValues).map(([morpheme, morphemeValue]) => [morpheme, morphemeValue?.spelling])),
             pronoun: {
                 kind: exampleValues.kind ?? '',
                 numerus: exampleValues.plural ? 'plural' : 'singular',

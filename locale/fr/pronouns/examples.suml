@@ -1,8 +1,11 @@
 - |
     .input {$pronoun.numerus :string}
-    .match $pronoun.numerus
-    * {{Je pense qu'{#morpheme name=pronoun_subject /} est très genti{#morpheme name=inflection_l /}.}}
-    plural {{Je pense qu'{#morpheme name=pronoun_subject /} sont très genti{#morpheme name=inflection_l /}.}}
+    .local $firstLetter = {$morphemes.pronoun_subject :firstLetter}
+    .match $pronoun.numerus $firstLetter
+    * * {{Je pense que {#morpheme name=pronoun_subject /} est très genti{#morpheme name=inflection_l /}.}}
+    * aeiou {{Je pense qu'{#morpheme name=pronoun_subject /} est très genti{#morpheme name=inflection_l /}.}}
+    plural * {{Je pense qu'{#morpheme name=pronoun_subject /} sont très genti{#morpheme name=inflection_l /}.}}
+    plural aeiou {{Je pense que {#morpheme name=pronoun_subject /} sont très genti{#morpheme name=inflection_l /}.}}
 - |
     .input {$pronoun.numerus :string}
     .match $pronoun.numerus
