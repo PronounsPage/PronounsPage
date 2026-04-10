@@ -462,6 +462,10 @@ links:
 
     languageVersions: 'Alilingvaj versioj'
     blog: 'Blogo'
+    blogLatest: 'La plej novaj blogaĵoj'
+    blogFeed: 'Fluo'
+    blogReact: 'Reagoj'
+    blogReactAuthRequired: 'Vi devas ensaluti por reagi'
     mediaShort: 'Sociaj retejoj'
     media: 'Pronomejo.net (Pronouns.page) ĉe sociaj retejoj'
 
