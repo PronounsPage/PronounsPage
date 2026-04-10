@@ -206,9 +206,12 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
+    blog: true
     zine:
         enabled: false
+
+blog:
+    shortcuts: {}
 
 contact:
     enabled: true
