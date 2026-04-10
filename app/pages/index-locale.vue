@@ -44,7 +44,7 @@ if (config.user.enabled) {
 }
 
 const { data: latestPosts } = useAsyncData('latest-posts', async () => {
-    if (!config.blog) {
+    if (!config.blog?.enabled) {
         return [];
     }
     return (await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } })).slice(0, 9);
@@ -52,7 +52,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     lazy: true,
 });
 const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
-    if (!config.blog?.shortcuts) {
+    if (!config.blog?.enabled || !config.blog.shortcuts) {
         return [];
     }
     return $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale, shortcuts: null } });
@@ -166,7 +166,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
 
         <Mission />
 
-        <Loading v-if="config.blog" :value="latestPosts">
+        <Loading v-if="config.blog?.enabled" :value="latestPosts">
             <template #header>
                 <Separator icon="pen-nib" class="mb-5" />
                 <h2 class="mb-3">
@@ -196,7 +196,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
             </div>
         </section>
 
-        <Loading v-if="config.blog?.shortcuts" :value="featuredPosts">
+        <Loading v-if="config.blog?.enabled && config.blog.shortcuts" :value="featuredPosts">
             <template #header>
                 <Separator icon="pen-nib" class="mb-5" />
             </template>

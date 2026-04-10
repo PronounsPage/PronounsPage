@@ -30,9 +30,9 @@ const config = useConfig();
                     <p v-for="p in book.description" :key="p" class="small">
                         <RenderMF2 :text="p" />
                     </p>
-                    <p v-if="book.review">
+                    <p v-if="book.review && config.blog?.enabled">
                         <nuxt-link
-                            :to="`/${config.links.blogRoute}/${book.review}`"
+                            :to="`/${config.blog.route}/${book.review}`"
                             class="btn btn-outline-primary btn-sm d-block-force"
                         >
                             <Icon v="file-check" />

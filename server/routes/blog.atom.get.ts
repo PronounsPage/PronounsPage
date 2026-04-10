@@ -10,6 +10,10 @@ export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
 
+    if (!config.blog?.enabled) {
+        throw notFound();
+    }
+
     const baseUrl = getUrlForLocale(locale);
     const posts = await getPosts(config);
 
@@ -26,7 +30,7 @@ export default defineEventHandler(async (event) => {
     });
 
     for (const post of posts) {
-        const url = `${baseUrl}/${config.links.blogRoute}/${post.data.slug}`;
+        const url = `${baseUrl}/${config.blog.route}/${post.data.slug}`;
 
         feed.addItem({
             title: post.data.title,

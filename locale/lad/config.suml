@@ -151,7 +151,6 @@ faq:
 links:
     enabled: true
     route: 'atadijos'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -180,7 +179,6 @@ links:
                 which one can then link in their bio or email footer (Kooperativa "Konsilyo de Lingua Neutrala" 2023).
     mediaMentions: []
     recommended: []
-    blog: false
 
 contact:
     enabled: true

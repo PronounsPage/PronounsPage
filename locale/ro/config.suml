@@ -195,7 +195,6 @@ links:
     enabled: true
     split: true
     route: 'linkuri'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -291,7 +290,6 @@ links:
             extra: ' – o platformă de social-media ce integrează linkuri la carduri Pronouns.page'
     zine:
         enabled: false
-    blog: false
 
 contact:
     enabled: true

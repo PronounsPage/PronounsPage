@@ -710,7 +710,6 @@ links:
     enabled: true
     split: true
     route: 'links'
-    blogRoute: 'blog'
     links:
         -
             icon: 'users'
@@ -802,7 +801,13 @@ links:
             url: 'https://www.all-txt.de/'
             headline: 'all-txt'
             extra: ' – Ein Texteditor, der nicht nur Texte korrigiert, sondern auch Textbeispiele für gender-neutrale Sprache im Deutschen liefert.'
-    blog: true
+
+blog:
+    enabled: true
+    route: 'blog'
+    integrateIntoLinks: true
+    shortcuts:
+        formulare: 'formular-empfehlungen'
 
 contact:
     enabled: true
@@ -884,10 +889,6 @@ calendar:
 
 census:
     enabled: false
-
-blog:
-    shortcuts:
-        formulare: 'formular-empfehlungen'
 
 redirects:
     - { from: '^/substantive/terminologie', to: '/terminologie' }

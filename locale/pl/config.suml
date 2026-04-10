@@ -432,13 +432,10 @@ faq:
 links:
     enabled: true
     split: true
-    splitBlog: true
     route: 'linki'
-    blogRoute: 'blog'
     academicRoute: 'nauka'
     mediaRoute: 'media'
 
-    blog: true
     zine:
         enabled: true
         route: 'zin'
@@ -3533,6 +3530,30 @@ links:
                 - >
                     Tłumaczka Ola Lubińska konsultowała z nami {#link to=|/korpus#bugsnax|}użycie{/link} {#link to=|/onu|}dukaizmów{/link}.
                     W napisach końcowych gry znalazły się podziękowania dla ekipy zaimków.pl.
+
+blog:
+    enabled: true
+    route: 'blog'
+    shortcuts:
+        manifest: 'manifest'
+        grupy: 'jak-zwracać-się-do-grup'
+        formularze: 'rekomendacja-formularze'
+        rodzaj-neutralny: 'rodzaj-neutralny'
+        jak-działają-zaimki: 'jak-działają-polskie-zaimki'
+        ktosio: 'zaimki-nie-tylko-osobowe'
+        ile-jest-płci: 'ile-jest-płci'
+        autokorekta: 'autokorekta'
+        tłumaczenie: 'ściągawka-tłumaczenie'
+        neologizmy: 'skąd-się-biorą-słowa'
+        tworzenie-neutratywów: 'etymologia-odmiana-neutratywów'
+        podzbiory: 'podzbiory'
+        liczebniki: 'inkluzywne-liczebniki'
+        zaimki-postpłciowe: 'zaimki-postpłciowe'
+        rodzicielstwo: 'niebinarne-rodzicielstwo-ciąża'
+        poradnik-lekarski: 'poradnik-lekarski-1'
+        ile: 'ile-jest-osob-niebinarnych'
+    keepFullPath:
+        - 'ile-jest-płci'
 
 people:
     enabled: false
@@ -6962,28 +6983,6 @@ census:
                     optional: true
             results:
                 spis-2021: 'Raport ze Spisu 2021'
-
-blog:
-    shortcuts:
-        manifest: 'manifest'
-        grupy: 'jak-zwracać-się-do-grup'
-        formularze: 'rekomendacja-formularze'
-        rodzaj-neutralny: 'rodzaj-neutralny'
-        jak-działają-zaimki: 'jak-działają-polskie-zaimki'
-        ktosio: 'zaimki-nie-tylko-osobowe'
-        ile-jest-płci: 'ile-jest-płci'
-        autokorekta: 'autokorekta'
-        tłumaczenie: 'ściągawka-tłumaczenie'
-        neologizmy: 'skąd-się-biorą-słowa'
-        tworzenie-neutratywów: 'etymologia-odmiana-neutratywów'
-        podzbiory: 'podzbiory'
-        liczebniki: 'inkluzywne-liczebniki'
-        zaimki-postpłciowe: 'zaimki-postpłciowe'
-        rodzicielstwo: 'niebinarne-rodzicielstwo-ciąża'
-        poradnik-lekarski: 'poradnik-lekarski-1'
-        ile: 'ile-jest-osob-niebinarnych'
-    keepFullPath:
-        - 'ile-jest-płci'
 
 redirects:
     - { from: '^/slowniki/neutratywy$', to: '/neutratywy' }

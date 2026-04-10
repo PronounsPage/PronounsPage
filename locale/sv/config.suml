@@ -138,7 +138,6 @@ links:
     enabled: true
     split: false
     route: 'lankar'
-    blogRoute: 'blogg'
     links:
         -
             icon: 'globe-europe'
@@ -153,7 +152,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
 
 contact:
     enabled: true

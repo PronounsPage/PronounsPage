@@ -165,7 +165,6 @@ links:
     enabled: true
     split: false
     route: 'links'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -176,7 +175,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
     zine:
         enabled: false
 

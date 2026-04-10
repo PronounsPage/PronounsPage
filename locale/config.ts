@@ -46,7 +46,7 @@ export interface Config {
     profile: Toggable<ProfileConfig>;
     calendar?: Toggable<CalendarConfig>;
     census: Toggable<CensusConfig>;
-    blog?: BlogConfig;
+    blog?: Toggable<BlogConfig>;
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
     api?: Toggable<ApiConfig>;
@@ -594,10 +594,6 @@ interface LinksConfig {
      */
     route: string;
     /**
-     * route path for blog (translated)
-     */
-    blogRoute: string;
-    /**
      * route path for academic sources (translated)
      */
     academicRoute?: string;
@@ -610,14 +606,9 @@ interface LinksConfig {
      */
     translinguisticsRoute?: string;
     /**
-     * whether blog is enabled
-     */
-    blog: boolean;
-    /**
      * @default false
      */
     split?: boolean;
-    splitBlog?: boolean;
     links: Link[];
     academic: Record<string, LinkCategory>;
     mediaGuests: Link[];
@@ -1018,6 +1009,15 @@ export interface Aggregate {
 }
 
 interface BlogConfig {
+    /**
+     * route path for blog (translated)
+     */
+    route: string;
+    /**
+     * {@code false} or absent: blog has its own navigation item
+     * {@code true}: blog is included as child item under links
+     */
+    integrateIntoLinks?: boolean;
     /**
      * shortcuts of blog entries directly accessible from the page route
      * (key is the defined shortcut, value is a valid blog slug)

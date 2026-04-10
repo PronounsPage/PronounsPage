@@ -153,12 +153,10 @@ faq:
 links:
     enabled: false
     route: 'ligações'
-    blogRoute: 'blog'
     links: []
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
 
 contact:
     enabled: true

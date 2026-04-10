@@ -168,7 +168,6 @@ links:
     enabled: true
     split: true
     route: 'ligiloj'
-    blogRoute: 'blogo'
     links:
         -
             icon: 'globe-europe'
@@ -206,11 +205,13 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: true
     zine:
         enabled: false
 
 blog:
+    enabled: true
+    route: 'blogo'
+    integrateIntoLinks: true
     shortcuts: {}
 
 contact:

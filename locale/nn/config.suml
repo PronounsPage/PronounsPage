@@ -189,7 +189,6 @@ links:
     enabled: false
     split: false
     route: 'lenkjer'
-    blogRoute: 'blogg'
     links:
         -
             icon: 'globe-europe'

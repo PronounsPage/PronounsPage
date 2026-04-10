@@ -188,7 +188,6 @@ links:
     enabled: false
     split: false
     route: 'linker'
-    blogRoute: 'blogg'
     links:
         -
             icon: 'globe-europe'

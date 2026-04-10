@@ -291,11 +291,9 @@ links:
     enabled: true
     split: false
     route: 'links'
-    blogRoute: 'blog'
     academicRoute: 'science'
     mediaRoute: 'media'
 
-    blog: false
     links:
         -
             icon: 'globe-europe'

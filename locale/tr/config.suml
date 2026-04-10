@@ -113,7 +113,6 @@ links:
     enabled: true
     split: true
     route: 'linkler'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -126,7 +125,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
     zine:
         enabled: false
 

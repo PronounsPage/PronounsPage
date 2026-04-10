@@ -318,8 +318,7 @@ const impersonate = async (email: string) => {
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.links.enabled &&
-                            config.links.blog &&
+                        v-if="config.blog?.enabled &&
                             $isGranted(PermissionAreas.Blog, locale)"
                         v-show="!filterAttention"
                         :locale

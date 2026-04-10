@@ -4,7 +4,7 @@ import type { MarkdownPost, MarkdownPostData } from '#shared/types/blog.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
-    if (!config.links.enabled || !config.links.blog) {
+    if (!config.blog?.enabled) {
         throw notFound();
     }
 
