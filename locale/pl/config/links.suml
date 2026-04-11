@@ -1,12 +1,9 @@
 enabled: true
 split: true
-splitBlog: true
 route: 'linki'
-blogRoute: 'blog'
 academicRoute: 'nauka'
 mediaRoute: 'media'
 
-blog: true
 zine: !!include links/zine.suml
 
 academic: !!include links/academic.suml

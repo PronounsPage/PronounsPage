@@ -1,3 +1,5 @@
+enabled: true
+route: 'blog'
 shortcuts:
     manifest: 'manifest'
     grupy: 'jak-zwracać-się-do-grup'

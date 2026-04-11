@@ -441,7 +441,7 @@ questions:
                 powstałe, by określić osobę używającą rodzaju neutralnego.
                 Natomiast termin neutralny płciowo w ogóle nie wskazuje na płeć.
             - >
-                Przykładowo: „{#morpheme name=studencie/}” to neutratyw,
+                Przykładowo: „{#link to=|/neutratywy?filter=studencie|}studencie{/link}” to neutratyw,
                 natomiast „osoba studencka/studiująca” to termin neutralny płciowo.
     neutratywy-brzmia-dziwnie:
         question: 'Ale nazwy feminatywów i neutratywów brzmią jak…'
@@ -492,8 +492,8 @@ questions:
                 Niestety wymaga to niezłej dozy językowej gimnastyki…
             - >
                 Inne przykłady form neutralnych płciowo w codziennej, normatywnej polszczyźnie:
-                „moje {#morpheme name=kochanie/} {#link to=|/ono|}zrobiło{/link} mi niespodziankę”,
-                „proszę przyjść do szkoły z {#morpheme name=rodzic/}em”,
+                „moje {#link to=|/neutratywy?filter=kochanie|}kochanie{/link} {#link to=|/ono|}zrobiło{/link} mi niespodziankę”,
+                „proszę przyjść do szkoły z {#link to=|/neutratywy?filter=rodzic|}rodzicem{/link}”,
                 „w urzędzie powiedziano mi, że…”,
                 „{#link to=|/oni|}dzwonili{/link} z gazowni”…
     grupy:
