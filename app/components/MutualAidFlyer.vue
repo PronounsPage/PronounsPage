@@ -10,6 +10,29 @@ const props = defineProps<{
 const { $isGranted } = useNuxtApp();
 const isModerator = $isGranted(PermissionAreas.Community);
 
+const dialogue = useDialogue();
+
+const approved = ref(props.flyer.approved);
+const isRemoved = ref(false);
+
+const approve = async () => {
+    await dialogue.postWithAlertOnError(`/api/mutual-aid/approve/${props.flyer.id}`);
+    approved.value = true;
+};
+
+const hide = async () => {
+    await dialogue.postWithAlertOnError(`/api/mutual-aid/hide/${props.flyer.id}`);
+    approved.value = false;
+};
+
+const { $translator: translator } = useNuxtApp();
+
+const remove = async () => {
+    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+    await dialogue.postWithAlertOnError(`/api/mutual-aid/remove/${props.flyer.id}`);
+    isRemoved.value = true;
+};
+
 const reactions = computed(() => {
     return Object.fromEntries(
         MUTUAL_AID_CATEGORIES[props.flyer.category].reactions
@@ -19,7 +42,7 @@ const reactions = computed(() => {
 </script>
 
 <template>
-    <div :class="['card', 'mb-3', flyer.approved ? '' : 'border-danger']">
+    <div v-if="!isRemoved" :class="['card', 'mb-3', approved ? '' : 'border-danger']">
         <div class="card-body">
             <h4 class="h6">
                 <strong>{{ flyer.title }}</strong>
@@ -60,18 +83,18 @@ const reactions = computed(() => {
                 </li>
             </ul>
         </div>
-        <div v-if="isModerator && !flyer.approved" class="card-footer text-end bg-danger-subtle">
-            <button type="button" class="btn btn-sm btn-outline-success">
+        <div v-if="isModerator && !approved" class="card-footer text-end bg-danger-subtle">
+            <button type="button" class="btn btn-sm btn-outline-success" @click="approve">
                 <Icon v="check" />
                 <T>crud.approve</T>
             </button>
-            <button type="button" class="btn btn-sm btn-outline-danger">
+            <button type="button" class="btn btn-sm btn-outline-danger" @click="remove">
                 <Icon v="trash" />
                 <T>crud.remove</T>
             </button>
         </div>
-        <div v-else-if="isModerator && flyer.approved" class="card-footer text-end">
-            <button type="button" class="btn btn-sm btn-outline-secondary">
+        <div v-else-if="isModerator && approved" class="card-footer text-end">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @click="hide">
                 <Icon v="times" />
                 <T>crud.hide</T>
             </button>

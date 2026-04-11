@@ -26,10 +26,6 @@ export default defineEventHandler(async (event) => {
 
     const body = await readBody(event);
 
-    if (!Object.hasOwn(MUTUAL_AID_CATEGORIES, body.category)) {
-        throw createError({ statusCode: 400, statusText: 'crud.validation.genericForm' });
-    }
-
     const title = String(body.title ?? '').trim();
     const content = String(body.content ?? '').replace(/[\r\n]+/g, ' ').trim();
     const link = String(body.link ?? '').trim();
@@ -40,11 +36,13 @@ export default defineEventHandler(async (event) => {
     try { new URL(link); } catch { isLinkValid = false; }
 
     if (
+        !Object.hasOwn(MUTUAL_AID_CATEGORIES, body.category) ||
         !title || title.length > 256 ||
         !content || content.length > 500 ||
         !link || link.length > 512 || !isLinkValid ||
         !expiresAt.isValid || expiresAt < today.plus({ weeks: 1 }) || expiresAt > today.plus({ months: 3 })
     ) {
+        await auditLog(event, 'mutual-aid/submit_form_validation_failed', body);
         throw createError({ statusCode: 400, statusText: 'crud.validation.genericForm' });
     }
 
@@ -58,6 +56,8 @@ export default defineEventHandler(async (event) => {
             0
         )
     `);
+
+    await auditLog(event, 'mutual-aid/submitted', { id, category: body.category, title, link });
 
     setResponseStatus(event, 201, 'Created');
     return { id };
