@@ -103,7 +103,17 @@ const submit = async () => {
             <div class="form-group">
                 <label class="mb-2"><T>mutualAid.submit.content</T><T>quotation.colon</T></label>
                 <p class="small text-muted"><T>mutualAid.submit.contentHelper</T></p>
-                <textarea v-model="form.content" class="form-control" rows="8" required maxlength="4096"></textarea>
+                <textarea
+                    v-model="form.content"
+                    class="form-control"
+                    rows="8"
+                    required
+                    maxlength="500"
+                    @input="form.content = (($event.target as HTMLTextAreaElement).value).replace(/[\r\n]+/g, ' ')"
+                ></textarea>
+                <div class="text-end small" :class="form.content.length >= 500 ? 'text-danger' : 'text-muted'">
+                    {{ form.content.length }}/500
+                </div>
             </div>
 
             <div class="form-group">
