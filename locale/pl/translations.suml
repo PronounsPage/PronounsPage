@@ -2623,3 +2623,5 @@ mutualAid:
         noProfile: >
             Aby dodać ogłoszenie musisz {#link to=|/editor|}stworzyć wizytówkę{/link} w danym języku.
             Osoby muszą wiedzieć, kogo wspierają.
+    flyer:
+        basics: 'Wrzucone {$submittedAt} przez'

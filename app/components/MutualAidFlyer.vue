@@ -38,10 +38,8 @@ const reactions = computed(() => {
             <ul class="list-unstyled">
                 <li class="mb-2">
                     <Icon v="info-circle" />
-                    Wrzucone {{ $date($ulidTime(flyer.id)) }}
-                    przez
+                    <T :params="{ submittedAt: $date($ulidTime(flyer.id)) }">mutualAid.flyer.basics</T>
                     <NuxtLink :to="`/@${flyer.user.username}`"><Avatar :user="flyer.user" dsize="2rem" /> @{{ flyer.user.username }}</NuxtLink>
-                    <!-- TODO translation -->
                 </li>
                 <li v-for="(count, reaction) in reactions" :key="reaction" class="mb-2">
                     <span class="d-flex justify-content-between">
@@ -62,17 +60,17 @@ const reactions = computed(() => {
                 </li>
             </ul>
         </div>
-        <div v-if="isModerator && !flyer.approved" class="card-footer bg-danger text-white d-flex gap-2 justify-content-end">
-            <button type="button" class="btn btn-sm btn-light">
+        <div v-if="isModerator && !flyer.approved" class="card-footer text-end bg-danger-subtle">
+            <button type="button" class="btn btn-sm btn-outline-success">
                 <Icon v="check" />
                 <T>crud.approve</T>
             </button>
-            <button type="button" class="btn btn-sm btn-outline-light">
+            <button type="button" class="btn btn-sm btn-outline-danger">
                 <Icon v="trash" />
                 <T>crud.remove</T>
             </button>
         </div>
-        <div v-else-if="isModerator && flyer.approved" class="card-footer d-flex gap-2 justify-content-end">
+        <div v-else-if="isModerator && flyer.approved" class="card-footer text-end">
             <button type="button" class="btn btn-sm btn-outline-secondary">
                 <Icon v="times" />
                 <T>crud.hide</T>
