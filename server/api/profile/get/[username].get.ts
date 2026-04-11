@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
 
     const locale = getLocale(event);
 
-    const user = await getUserByValue(event, { username });
+    const user = await getUserByIdentifier(event, { username });
 
     if (!user) {
         throw notFound();
