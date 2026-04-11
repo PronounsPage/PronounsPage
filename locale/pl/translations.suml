@@ -2612,9 +2612,13 @@ mutualAid:
                 *    {{{#bold}{$count} osób{/bold} jest podejrzliwych}}
     submit:
         action: 'Dodaj swoje ogłoszenie'
-        title: 'Tytuł'
+        title: 'Tytuł ogłoszenia'
         content: 'Opis'
+        contentHelper: 'Krótko zachęć do zajrzenia pod Twój link. Jeden paragraf, max 500 znaków.'
         link: 'Link'
         expiresAt: 'Data wygaśnięcia'
         submitted: 'Ogłoszenie zostało wysłane do moderacji. Dziękujemy!'
         moderation: 'Ogłoszenie zostanie opublikowane po zatwierdzeniu przez moderatorkę.'
+        noProfile: >
+            Aby dodać ogłoszenie musisz {#link to=|/editor|}stworzyć wizytówkę{/link} w danym języku.
+            Osoby muszą wiedzieć, kogo wspierają.

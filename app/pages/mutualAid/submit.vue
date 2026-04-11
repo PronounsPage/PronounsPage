@@ -86,34 +86,33 @@ const submit = async () => {
 
         <div v-else-if="!hasProfile" class="alert alert-warning">
             <Icon v="exclamation-triangle" />
-            <T>profile.noProfile</T>
-            <!-- TODO translation -->
+            <T>mutualAid.submit.noProfile</T>
         </div>
 
         <div v-else-if="submitted" class="alert alert-success text-center">
             <Icon v="check-circle" />
             <T>mutualAid.submit.submitted</T>
-            <!-- TODO translation -->
         </div>
 
         <form v-else @submit.prevent="submit">
             <div class="form-group">
-                <label><strong><T>mutualAid.submit.title</T><T>quotation.colon</T></strong></label>
+                <label class="mb-2"><T>mutualAid.submit.title</T><T>quotation.colon</T></label>
                 <input v-model="form.title" class="form-control" required maxlength="256">
             </div>
 
             <div class="form-group">
-                <label><strong><T>mutualAid.submit.content</T><T>quotation.colon</T></strong></label>
-                <textarea v-model="form.content" class="form-control" rows="5" required maxlength="4096"></textarea>
+                <label class="mb-2"><T>mutualAid.submit.content</T><T>quotation.colon</T></label>
+                <p class="small text-muted"><T>mutualAid.submit.contentHelper</T></p>
+                <textarea v-model="form.content" class="form-control" rows="8" required maxlength="4096"></textarea>
             </div>
 
             <div class="form-group">
-                <label><strong><T>mutualAid.submit.link</T><T>quotation.colon</T></strong></label>
+                <label class="mb-2"><T>mutualAid.submit.link</T><T>quotation.colon</T></label>
                 <input v-model="form.link" type="url" class="form-control" required maxlength="512">
             </div>
 
             <div class="form-group">
-                <label><strong><T>mutualAid.submit.expiresAt</T><T>quotation.colon</T></strong></label>
+                <label class="mb-2"><T>mutualAid.submit.expiresAt</T><T>quotation.colon</T></label>
                 <input v-model="form.expiresAt" type="date" class="form-control" required>
             </div>
 
