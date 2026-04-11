@@ -4,6 +4,7 @@ declare module 'h3' {
     interface H3EventContext {
         db: Database;
         auditDb: Database;
+        apiVersion?: APIVersion;
     }
 }
 

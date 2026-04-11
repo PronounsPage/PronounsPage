@@ -3,8 +3,6 @@ import type { User } from '#shared/user.ts';
 import { parseV3Profile } from '#shared/profile.ts';
 
 export default defineEventHandler(async (event) => {
-    const v = getRouterParam(event, 'version')! as APIVersions;
-
     const username = Normalise.username(getRouterParam(event, 'username', { decode: true })!);
     const query = getQuery<Record<string, string>>(event) ?? {};
 
@@ -28,7 +26,7 @@ export default defineEventHandler(async (event) => {
         );
     }
 
-    switch (v) {
+    switch (event.context.apiVersion) {
         case 'v1': throw handleDeprecated(event);
         case 'v2': return profile;
         case 'v3': return parseV3Profile(profile);

@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3';
 
-export type APIVersions = `v${1 | 2 | 3}`;
+export const apiVersions = ['v1', 'v2', 'v3'] as const;
+export type APIVersion = typeof apiVersions[number];
 
 export enum APISupport {
     Beta = 'Beta',
@@ -10,16 +11,15 @@ export enum APISupport {
     Unknown = 'Unknown',
 }
 
-export const apiSupport = {
+export const apiSupport: Record<APIVersion, APISupport> = {
     v1: APISupport.Deprecated,
     v2: APISupport.Supported,
     v3: APISupport.Beta,
-} as Record<APIVersions, APISupport>;
+};
 
 export const handleDeprecated = (event: H3Event) => {
-    const version = getRouterParam(event, 'version') as APIVersions;
     return createError({
         statusCode: 400,
-        statusMessage: `Version ${version} is no longer supported. Please update your client to use the latest version.`,
+        statusMessage: `Version ${event.context.apiVersion} is no longer supported. Please update your client to use the latest version.`,
     });
 };
