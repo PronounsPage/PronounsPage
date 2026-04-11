@@ -3,7 +3,6 @@ import { getPronounExamples, makePublicPronoun } from '#server/pronouns.ts';
 import type { PublicPronoun } from '#server/pronouns.ts';
 
 export default defineEventHandler(async (event) => {
-    const v = getRouterParam(event, 'version')! as APIVersions;
     const locale = getLocale(event);
     const [config, pronouns, examples] = await Promise.all([
         loadConfig(locale),
@@ -20,7 +19,7 @@ export default defineEventHandler(async (event) => {
         publicPronouns[name] = makePublicPronoun(pronoun, examples);
     }
 
-    return v === 'v3'
+    return event.context.apiVersion === 'v3'
         // Create an array instead of an object for v3
         // Makes documentation substantially easier
         ? Object.values(publicPronouns)

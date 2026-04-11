@@ -22,14 +22,13 @@ const downgradeToV1 = (noun: Noun, nounsData: NounsData) => {
 };
 
 export default defineEventHandler(async (event) => {
-    const v = getRouterParam(event, 'version')! as APIVersions;
     const locale = getLocale(event);
     checkIsConfigEnabled(await loadConfig(locale), 'nouns');
 
     const { isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
     const nouns = await getNounEntries(db, isGranted, locale);
-    switch (v) {
+    switch (event.context.apiVersion) {
         case 'v1': {
             const config = await loadConfig(locale);
             const nounsData = await loadNounsData(locale);
