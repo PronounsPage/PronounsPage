@@ -173,10 +173,7 @@ faq:
 links:
     enabled: true
     split: true
-    splitBlog: true
     route: 'リンク'
-    blog: false
-    blogRoute: 'ブログ'
     links:
         -
             icon: 'globe-europe'

@@ -1,12 +1,11 @@
 import { parseMessage, visit } from 'messageformat';
 import { describe, expect, test, vi } from 'vitest';
 
-import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
+import { parsePronounGroups } from '#shared/buildPronoun.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { PronounData } from '~~/locale/data.ts';
 import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
@@ -39,20 +38,19 @@ const getVariantLiteralKeys = (source: unknown): string[] => {
 vi.mock('~/src/data.ts');
 vi.mocked(loadConfig).mockImplementation(async () => await loadSuml<Config>('locale/_base/config.suml'));
 
-const codes = ['_base', ...locales.map((locale) => locale.code)];
+const codes = ['_base', ...locales.map((locale) => locale.code)] as const;
 
 describe.each(codes)('translations for $0', async (code) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);
     const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
     const translator = new Translator(translations, baseTranslations, config);
-    const pronouns = parsePronouns(config, await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`));
     const pronounGroups = parsePronounGroups(await loadTsv(`locale/${code}/pronouns/pronounGroups.tsv`));
 
     test('match schema of base translations', () => {
         expect(translations).toMatchBaseTranslationSchema();
     });
 
-    testValidMessageFormat2(listTranslations(translator), ['value'], config, translator, pronouns, false);
+    await testValidMessageFormat2(listTranslations(translator), ['value'], code, false);
 
     test('pronouns.any.group.short contains variants for pronoun groups', () => {
         if (config.pronouns.any) {

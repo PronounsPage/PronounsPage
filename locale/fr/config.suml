@@ -140,12 +140,10 @@ faq:
 links:
     enabled: false
     route: 'links'
-    blogRoute: 'blog'
     links: []
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
 
 contact:
     enabled: true

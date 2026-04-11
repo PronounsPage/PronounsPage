@@ -5,12 +5,7 @@ import type { MarkdownPostData } from '#shared/types/blog.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 definePageMeta({
-    translatedPaths: (config) => {
-        if (!config.links.enabled || !config.links.blog) {
-            return [];
-        }
-        return [`/${encodeURIComponent(config.links.blogRoute)}`];
-    },
+    translatedPaths: (config) => translatedPathByConfigModule(config.blog),
 });
 
 const { $translator: translator } = useNuxtApp();

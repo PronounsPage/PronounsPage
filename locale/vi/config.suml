@@ -164,7 +164,6 @@ links:
     enabled: true
     split: false
     route: 'liên-kết'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -175,7 +174,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
     zine:
         enabled: false
 

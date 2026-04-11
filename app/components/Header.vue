@@ -115,6 +115,7 @@ const links = computed((): HeaderLink[] => {
     }
 
     if (config.links.enabled) {
+        const blogIntegratedIntoLinks = config.blog?.enabled && config.blog.integrateIntoLinks;
         links.push({
             name: 'links',
             icon: 'bookmark',
@@ -123,9 +124,9 @@ const links = computed((): HeaderLink[] => {
             extra: [
                 config.links.academicRoute ? `/${config.links.academicRoute}` : '',
                 config.links.translinguisticsRoute ? `/${config.links.translinguisticsRoute}` : '',
-                config.links.splitBlog ? '' : 'blog',
-                config.links.splitBlog ? '' : 'blogEntry',
-                config.links.splitBlog ? '' : 'blogEntryShortcut',
+                blogIntegratedIntoLinks ? 'blog' : '',
+                blogIntegratedIntoLinks ? 'blogEntry' : '',
+                blogIntegratedIntoLinks ? 'blogEntryShortcut' : '',
                 config.links.mediaRoute ? `/${config.links.mediaRoute}` : '',
                 config.links.split ? 'faq' : '',
                 config.english && config.english.enabled ? 'english' : '',
@@ -133,7 +134,7 @@ const links = computed((): HeaderLink[] => {
             ],
         });
 
-        if (config.links.blog && config.links.splitBlog) {
+        if (config.blog?.enabled && !config.blog.integrateIntoLinks) {
             links.push({
                 name: 'blog',
                 icon: 'pen-nib',

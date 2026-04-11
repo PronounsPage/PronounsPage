@@ -271,14 +271,14 @@ const kinds: SearchKind[] = [
                         content: translator.translateList('links.zine.info').join(' '),
                     });
                 }
+            }
 
-                if (config.links.blog) {
-                    addDocument({
-                        url: `/${encodeURIComponent(config.links.blogRoute)}`,
-                        title: translator.translate('links.blog'),
-                        content: '',
-                    });
-                }
+            if (config.blog?.enabled) {
+                addDocument({
+                    url: `/${encodeURIComponent(config.blog.route)}`,
+                    title: translator.translate('links.blog'),
+                    content: '',
+                });
             }
 
             if (config.english.enabled) {
@@ -750,7 +750,7 @@ const kinds: SearchKind[] = [
     {
         kind: 'blog',
         async getDocuments(config) {
-            if (!config.links.enabled || !config.links.blog) {
+            if (!config.blog?.enabled) {
                 return [];
             }
 
@@ -758,11 +758,11 @@ const kinds: SearchKind[] = [
             for (const post of (await getPosts(config))) {
                 const content = await renderPost(config.locale, post.data.slug);
                 const text = JSDOM.fragment(content ?? '').textContent;
-                if (text !== null && config.links.enabled && config.links.blog) {
+                if (text !== null) {
                     documents.push({
                         id: documents.length,
                         kind: this.kind,
-                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.data.slug}`,
+                        url: `/${encodeURIComponent(config.blog.route)}/${post.data.slug}`,
                         title: post.data.title,
                         date: post.data.publishedDate,
                         authors: post.data.authors,

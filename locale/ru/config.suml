@@ -356,13 +356,10 @@ faq:
 links:
     enabled: true
     split: false
-    splitBlog: true
     route: 'links'
-    blogRoute: 'blog'
     academicRoute: 'science'
     mediaRoute: 'media'
 
-    blog: true
     links:
         -
             icon: 'globe-europe'
@@ -378,7 +375,8 @@ links:
         route: 'zin'
 
 blog:
-    shortcuts: {}
+    enabled: true
+    route: 'blog'
 
 contact:
     enabled: true

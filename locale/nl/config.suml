@@ -146,7 +146,6 @@ faq:
 links:
     enabled: true
     route: 'links'
-    blogRoute: 'blog'
     links:
         -
             icon: 'book'
@@ -157,7 +156,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
 
 contact:
     enabled: true

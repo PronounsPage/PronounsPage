@@ -6,11 +6,11 @@ import { getLocale } from '#server/data.ts';
 export default defineEventHandler(async (event) => {
     const { user: authenticatedUser } = await useAuthentication(event);
     const db = useDatabase(event);
-    const username = getRouterParam(event, 'username') as string;
+    const usernameNorm = Normalise.username(getRouterParam(event, 'username', { decode: true })!);
     const body = await readBody(event);
 
     const user = await db.get<Pick<UserRow, 'id'>>(SQL`
-            SELECT id FROM users WHERE usernameNorm = ${Normalise.profile(username)}
+            SELECT id FROM users WHERE usernameNorm = ${usernameNorm}
         `);
 
     if (!user) {
@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
             INSERT INTO reports (id, userId, reporterId, isAutomatic, comment, isHandled, snapshot)
             VALUES (
                 ${ulid()}, ${user.id}, ${authenticatedUser!.id}, 0,
-                ${body.comment}, 0, ${await profilesSnapshot(db, locale, Normalise.profile(username))}
+                ${body.comment}, 0, ${await profilesSnapshot(db, locale, usernameNorm)}
             );
         `);
 

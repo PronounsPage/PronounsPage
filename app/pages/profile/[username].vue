@@ -202,7 +202,7 @@ const authenticatorIcon = (type: string) => {
 };
 
 const { data: latestPosts } = useAsyncData('latest-posts', async () => {
-    if (!config.blog) {
+    if (!config.blog?.enabled) {
         return [];
     }
     return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
@@ -273,7 +273,7 @@ const embedCode = computed(() => {
             </div>
 
             <Separator icon="heart" />
-            <section v-if="config.blog" class="row">
+            <section v-if="config.blog?.enabled" class="row">
                 <div class="col-12 col-lg-6">
                     <ShopifyEmbed :col="6" />
                 </div>

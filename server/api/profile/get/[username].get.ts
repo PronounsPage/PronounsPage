@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     // TODO: tag as public
     const { user: authenticatedUser, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    const username = getRouterParam(event, 'username') as string;
+    const usernameNorm = Normalise.username(getRouterParam(event, 'username', { decode: true })!);
 
     const locale = getLocale(event);
 
@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
                 users.roles NOT IN ('', '*-external') AS team,
                 users.personally
             FROM users
-            WHERE users.usernameNorm = ${Normalise.profile(username)}
+            WHERE users.usernameNorm = ${usernameNorm}
         `);
 
     if (!user) {
@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
     return await fetchProfilesRoute(
         {
             user: authenticatedUser!,
-            username: Normalise.profile(username),
+            username: usernameNorm,
             isGranted,
             query: await getQuery(event),
             db,

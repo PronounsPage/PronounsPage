@@ -289,7 +289,6 @@ links:
     enabled: true
     split: true
     route: 'leinkir'
-    blogRoute: 'bloggur'
     links:
         -
             icon: 'globe-europe'
@@ -322,7 +321,6 @@ links:
             headline: 'Nýggj heimasíða - Fornøvn.fo'
             extra: '- Vágaportalurin'
     recommended: []
-    blog: false
     zine:
         enabled: false
 

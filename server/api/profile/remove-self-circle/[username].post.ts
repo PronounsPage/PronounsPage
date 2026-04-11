@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 export default defineEventHandler(async (event) => {
     const { user: authenticatedUser } = await useAuthentication(event);
     const db = useDatabase(event);
-    const username = getRouterParam(event, 'username') as string;
+    const usernameNorm = Normalise.username(getRouterParam(event, 'username', { decode: true })!);
 
     if (!authenticatedUser) {
         throw createError({
@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
         });
     }
     const user = await db.get<Pick<UserRow, 'id'>>(SQL`
-            SELECT id FROM users WHERE usernameNorm = ${Normalise.profile(username)}
+            SELECT id FROM users WHERE usernameNorm = ${usernameNorm}
         `);
     if (!user) {
         throw createError({

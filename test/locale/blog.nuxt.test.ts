@@ -16,7 +16,7 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
         .map((file) => file.replace(/\.md$/, ''));
 
     test('contains posts when enabled', () => {
-        if (config.links.blog) {
+        if (config.blog?.enabled) {
             expect(slugs).not.toHaveLength(0);
         }
     });

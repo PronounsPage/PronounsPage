@@ -90,7 +90,7 @@ const buildPronounFromTemplate = (
         [template.plural || false],
         [template.pluralHonorific || false],
         template.aliases || [],
-        `${template.history || ''}@__generator__`.replace(/^@/, ''),
+        `${template.history || ''}{#break/}__generator__`.replace(/^\{#break\/}/, ''),
         false,
         null,
         null,
@@ -281,7 +281,7 @@ export const buildPronoun = (
         path.length <= NULL_PRONOUNS_MAXLENGTH + 1) {
         pronoun = buildPronounFromTemplate(config, path.substring(1), {
             description: config.pronouns.null.routes.map((variant) => {
-                return `{/${variant}=${translator.translate('pronouns.null.header', { variant })}}`;
+                return `{#link to=|/${variant}|}${translator.translate('pronouns.null.header', { variant })}{/link}`;
             }).join(' / '),
             history: translator.translate('pronouns.null.description'),
             morphemes: config.pronouns.null.morphemes,

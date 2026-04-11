@@ -173,7 +173,7 @@ const counterFast = () => {
     <CensusStat :types="['pronouns']" :items="[pronoun.name(glue)]" colour="info" />
 
     <section v-if="pronoun.history">
-        <template v-for="(part, index) in pronoun.history.split('{#break/}')" :key="index">
+        <template v-for="(part, index) in pronoun.history.split(/{#break\s*\/}/)" :key="index">
             <template v-if="part === '__generator__'">
                 <div v-if="config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
                     <Icon v="exclamation-triangle" />
