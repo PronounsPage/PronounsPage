@@ -5,11 +5,11 @@ import Suml from 'suml';
 
 export const readSumlFile = async<T = unknown>(path: string): Promise<T> => {
     const source = await fs.promises.readFile(path, 'utf-8');
-    const resolved = await resolveSumlIncludes(source, nodePath.dirname(path));
+    const resolved = resolveSumlIncludes(source, nodePath.dirname(path));
     return new Suml().parse(resolved) as T;
 };
 
-export const resolveSumlIncludes = async (source: string, dir: string): Promise<string> => {
+export const resolveSumlIncludes = (source: string, dir: string): string => {
     const lines = source.split('\n');
     const out: string[] = [];
     for (const line of lines) {
@@ -17,10 +17,10 @@ export const resolveSumlIncludes = async (source: string, dir: string): Promise<
         if (m) {
             const [, indent, key, rel] = m;
             const fullPath = nodePath.join(dir, rel.trim());
-            const included = await fs.promises.readFile(fullPath, 'utf-8');
-            const resolved = await resolveSumlIncludes(included, nodePath.dirname(fullPath));
+            const included = fs.readFileSync(fullPath, 'utf-8');
+            const resolved = resolveSumlIncludes(included, nodePath.dirname(fullPath));
             out.push(`${indent}${key}:`);
-            out.push(resolved.split('\n').map((l) => l ? `${indent}    ${l}` : l).join('\n'));
+            out.push(resolved.trimEnd().split('\n').map((l) => l ? `${indent}    ${l}` : l).join('\n'));
         } else {
             out.push(line);
         }
