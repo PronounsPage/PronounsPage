@@ -107,7 +107,9 @@ const submit = async () => {
 
             <div class="form-group">
                 <label><T>mutualAid.submit.content</T><T>quotation.colon</T></label>
-                <p class="small text-muted"><T>mutualAid.submit.contentHelper</T></p>
+                <p class="small text-muted">
+                    <T>mutualAid.submit.contentHelper</T>
+                </p>
                 <textarea
                     v-model="form.content"
                     class="form-control"
@@ -128,8 +130,17 @@ const submit = async () => {
 
             <div class="form-group">
                 <label><T>mutualAid.submit.expiresAt</T><T>quotation.colon</T></label>
-                <p class="small text-muted"><T>mutualAid.submit.expiresAtHelper</T></p>
-                <input v-model="form.expiresAt" type="date" class="form-control" required :min="minExpiresAt" :max="maxExpiresAt">
+                <p class="small text-muted">
+                    <T>mutualAid.submit.expiresAtHelper</T>
+                </p>
+                <input
+                    v-model="form.expiresAt"
+                    type="date"
+                    class="form-control"
+                    required
+                    :min="minExpiresAt"
+                    :max="maxExpiresAt"
+                >
             </div>
 
             <button type="submit" class="btn btn-primary w-100 mt-2" :disabled="submitting">

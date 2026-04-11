@@ -33,7 +33,11 @@ export default defineEventHandler(async (event) => {
     const today = DateTime.now().startOf('day');
 
     let isLinkValid = true;
-    try { new URL(link); } catch { isLinkValid = false; }
+    try {
+        new URL(link);
+    } catch {
+        isLinkValid = false;
+    }
 
     if (
         !Object.hasOwn(MUTUAL_AID_CATEGORIES, body.category) ||
