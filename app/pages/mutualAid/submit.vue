@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { DateTime } from 'luxon';
 import { useFetch, useNuxtApp, useRoute } from 'nuxt/app';
 
 import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
@@ -37,11 +38,15 @@ const { data: profileData } = user.value
 
 const hasProfile = computed(() => !!profileData.value?.profiles[config.locale]);
 
+const today = DateTime.now().startOf('day');
+const minExpiresAt = today.plus({ weeks: 1 }).toISODate()!;
+const maxExpiresAt = today.plus({ months: 3 }).toISODate()!;
+
 const form = ref({
     title: '',
     content: '',
     link: '',
-    expiresAt: '',
+    expiresAt: maxExpiresAt,
 });
 const submitting = ref(false);
 const submitted = ref(false);
@@ -101,7 +106,7 @@ const submit = async () => {
             </div>
 
             <div class="form-group">
-                <label class="mb-2"><T>mutualAid.submit.content</T><T>quotation.colon</T></label>
+                <label><T>mutualAid.submit.content</T><T>quotation.colon</T></label>
                 <p class="small text-muted"><T>mutualAid.submit.contentHelper</T></p>
                 <textarea
                     v-model="form.content"
@@ -122,8 +127,9 @@ const submit = async () => {
             </div>
 
             <div class="form-group">
-                <label class="mb-2"><T>mutualAid.submit.expiresAt</T><T>quotation.colon</T></label>
-                <input v-model="form.expiresAt" type="date" class="form-control" required>
+                <label><T>mutualAid.submit.expiresAt</T><T>quotation.colon</T></label>
+                <p class="small text-muted"><T>mutualAid.submit.expiresAtHelper</T></p>
+                <input v-model="form.expiresAt" type="date" class="form-control" required :min="minExpiresAt" :max="maxExpiresAt">
             </div>
 
             <button type="submit" class="btn btn-primary w-100 mt-2" :disabled="submitting">

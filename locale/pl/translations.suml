@@ -2616,7 +2616,8 @@ mutualAid:
         content: 'Opis'
         contentHelper: 'Krótko zachęć do zajrzenia pod Twój link. Jeden paragraf, max 500 znaków.'
         link: 'Link'
-        expiresAt: 'Data wygaśnięcia'
+        expiresAt: 'Data końcowa'
+        expiresAtHelper: 'Ogłoszenia są widoczne przez max trzy miesiące (z możliwością dodania ponownie). Jeśli Twoje ma krótszy termin, możesz to ustawić poniżej.'
         submitted: 'Ogłoszenie zostało wysłane do moderacji. Dziękujemy!'
         moderation: 'Ogłoszenie zostanie opublikowane po zatwierdzeniu przez moderatorkę.'
         noProfile: >
