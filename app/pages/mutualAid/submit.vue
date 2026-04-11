@@ -9,6 +9,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { useMainStore } from '~/store/index.ts';
 
 definePageMeta({
+    name: 'mutualAid-submit',
     translatedPaths: (config) => translatedPathByConfigModule(config.mutualAid, 'submit-:category'),
 });
 
@@ -22,7 +23,7 @@ if (!Object.hasOwn(MUTUAL_AID_CATEGORIES, category)) {
 const config = useConfig();
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate(`mutualAid.${category}.header`),
+    title: `${translator.translate('mutualAid.submit.action')} • ${translator.translate('mutualAid.header')}}`,
 }, translator);
 
 const { user, token } = storeToRefs(useMainStore());
@@ -67,7 +68,8 @@ const submit = async () => {
 
         <h2>
             <Icon v="hand-holding-heart" />
-            <T>mutualAid.header</T><T>quotation.colon</T> <T>mutualAid.submit.action</T>
+            <T>mutualAid.header</T><T>quotation.colon</T>
+            <small><T>mutualAid.submit.action</T></small>
         </h2>
 
         <div class="alert alert-info my-5">

@@ -29,6 +29,7 @@ const darkMode = store.darkMode;
         }, {
             header: 'mutualAid.header',
             name: 'mutualAid',
+            namesExtra: ['mutualAid-submit'],
             icon: 'hand-holding-heart',
             condition: communityRoutes.includes('mutualAid'),
         }, {
