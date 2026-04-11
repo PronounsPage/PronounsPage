@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id') as string;
     const locale = getLocale(event);
 
-    const user = await getUserByValue(event, { id });
+    const user = await getUserByIdentifier(event, { id });
 
     if (!user) {
         throw notFound();
