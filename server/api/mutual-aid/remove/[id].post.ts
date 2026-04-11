@@ -12,7 +12,8 @@ export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id');
     const db = useDatabase(event);
     await db.get(SQL`
-        DELETE FROM aid_flyer
+        UPDATE aid_flyer
+        SET deleted = 1
         WHERE id = ${id}
     `);
 

@@ -9,7 +9,8 @@ CREATE TABLE aid_flyer (
     content TEXT NOT NULL,
     link TEXT NOT NULL,
     expiresAt INTEGER NOT NULL,
-    approved INTEGER NOT NULL DEFAULT 0
+    approved INTEGER NOT NULL DEFAULT 0,
+    deleted INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX "aid_flyer_userId" ON "aid_flyer" ("userId");

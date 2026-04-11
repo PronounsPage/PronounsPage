@@ -27,6 +27,7 @@ export default defineEventHandler(async (event) => {
         FROM aid_flyer f
         LEFT JOIN users u ON f.userId = u.id
         WHERE f.locale = ${locale}
+          AND f.deleted = 0
           AND (f.approved >= ${isAdmin ? 0 : 1} OR u.id == ${authenticatedUser?.id})
           AND f.expiresAt > ${now()}
         ORDER BY f.approved ASC, f.id DESC
