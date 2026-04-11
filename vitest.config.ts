@@ -15,9 +15,9 @@ export default defineConfig({
                     exclude: ['test/**/*.nuxt.test.ts'],
                     environment: 'node',
                     alias: {
-                        '~~': new URL('.', import.meta.url).pathname,
-                        '~': new URL('./app', import.meta.url).pathname,
-                        '#shared': new URL('./shared', import.meta.url).pathname,
+                        '~~': import.meta.dirname,
+                        '~': `${import.meta.dirname}/app`,
+                        '#shared': `${import.meta.dirname}/shared`,
                     },
                     hookTimeout: 30_000,
                     setupFiles,
