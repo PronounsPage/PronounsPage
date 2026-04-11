@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { clearUrl } from '#shared/helpers.ts';
+import { clearUrl, PermissionAreas } from '#shared/helpers.ts';
 import { MUTUAL_AID_CATEGORIES, MUTUAL_AID_REACTIONS } from '#shared/mutualAid.ts';
 import type { MutualAidFlyer } from '#shared/mutualAid.ts';
 
 const props = defineProps<{
     flyer: MutualAidFlyer;
 }>();
+
+const { $isGranted } = useNuxtApp();
+const isModerator = $isGranted(PermissionAreas.Community);
 
 const reactions = computed(() => {
     return Object.fromEntries(
@@ -16,8 +19,7 @@ const reactions = computed(() => {
 </script>
 
 <template>
-    <!-- TODO approval buttons and messages -->
-    <div :class="['card', 'mb-3', flyer.approved ? '' : 'border-danger']">
+    <div v-if="flyer.approved || isModerator" :class="['card', 'mb-3', flyer.approved ? '' : 'border-danger']">
         <div class="card-body">
             <h4 class="h6">
                 <strong>{{ flyer.title }}</strong>
@@ -59,6 +61,22 @@ const reactions = computed(() => {
                     </span>
                 </li>
             </ul>
+        </div>
+        <div v-if="!flyer.approved && isModerator" class="card-footer bg-danger text-white d-flex gap-2 justify-content-end">
+            <button type="button" class="btn btn-sm btn-light">
+                <Icon v="check" />
+                <T>crud.approve</T>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-light">
+                <Icon v="trash" />
+                <T>crud.remove</T>
+            </button>
+        </div>
+        <div v-else-if="flyer.approved && isModerator" class="card-footer d-flex gap-2 justify-content-end">
+            <button type="button" class="btn btn-sm btn-outline-secondary">
+                <Icon v="times" />
+                <T>crud.hide</T>
+            </button>
         </div>
     </div>
 </template>

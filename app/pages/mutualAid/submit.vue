@@ -69,7 +69,7 @@ const submit = async () => {
         <h2>
             <Icon v="hand-holding-heart" />
             <T>mutualAid.header</T><T>quotation.colon</T>
-            <small><T>mutualAid.submit.action</T></small>
+            <small class="fw-bold"><T>mutualAid.submit.action</T></small>
         </h2>
 
         <div class="alert alert-info my-5">

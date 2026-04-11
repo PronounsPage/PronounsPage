@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
         WHERE f.locale = ${locale}
           AND (f.approved >= ${isAdmin ? 0 : 1} OR u.id == ${authenticatedUser?.id})
           AND f.expiresAt > ${now()}
-        ORDER BY f.id DESC
+        ORDER BY f.approved ASC, f.id DESC
     `);
 
     if (!rows.length) {
