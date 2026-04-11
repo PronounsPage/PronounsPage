@@ -1019,10 +1019,10 @@ interface BlogConfig {
      */
     integrateIntoLinks?: boolean;
     /**
-     * shortcuts of blog entries directly accessible from the page route
+     * shortcuts of blog entries directly accessible from the page root
      * (key is the defined shortcut, value is a valid blog slug)
      */
-    shortcuts: Record<string, string>;
+    shortcuts?: Record<string, string>;
     /**
      * keep the full path (with the blog route path) for a blog entry even though a shortcut exists.
      * items are valid blog slugs

@@ -266,7 +266,6 @@ blog:
     enabled: true
     route: 'blog'
     integrateIntoLinks: true
-    shortcuts: {}
 
 contact:
     enabled: true

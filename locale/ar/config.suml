@@ -143,7 +143,6 @@ links:
 blog:
     enabled: true
     route: 'المدونة'
-    shortcuts: {}
 
 contact:
     enabled: true

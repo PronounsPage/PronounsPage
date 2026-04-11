@@ -377,7 +377,6 @@ links:
 blog:
     enabled: true
     route: 'blog'
-    shortcuts: {}
 
 contact:
     enabled: true

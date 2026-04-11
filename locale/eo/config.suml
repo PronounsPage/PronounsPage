@@ -212,7 +212,6 @@ blog:
     enabled: true
     route: 'blogo'
     integrateIntoLinks: true
-    shortcuts: {}
 
 contact:
     enabled: true
