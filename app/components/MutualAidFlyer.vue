@@ -19,7 +19,7 @@ const reactions = computed(() => {
 </script>
 
 <template>
-    <div v-if="flyer.approved || isModerator" :class="['card', 'mb-3', flyer.approved ? '' : 'border-danger']">
+    <div :class="['card', 'mb-3', flyer.approved ? '' : 'border-danger']">
         <div class="card-body">
             <h4 class="h6">
                 <strong>{{ flyer.title }}</strong>
@@ -62,7 +62,7 @@ const reactions = computed(() => {
                 </li>
             </ul>
         </div>
-        <div v-if="!flyer.approved && isModerator" class="card-footer bg-danger text-white d-flex gap-2 justify-content-end">
+        <div v-if="isModerator && !flyer.approved" class="card-footer bg-danger text-white d-flex gap-2 justify-content-end">
             <button type="button" class="btn btn-sm btn-light">
                 <Icon v="check" />
                 <T>crud.approve</T>
@@ -72,7 +72,7 @@ const reactions = computed(() => {
                 <T>crud.remove</T>
             </button>
         </div>
-        <div v-else-if="flyer.approved && isModerator" class="card-footer d-flex gap-2 justify-content-end">
+        <div v-else-if="isModerator && flyer.approved" class="card-footer d-flex gap-2 justify-content-end">
             <button type="button" class="btn btn-sm btn-outline-secondary">
                 <Icon v="times" />
                 <T>crud.hide</T>

@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
@@ -26,7 +27,25 @@ export default defineEventHandler(async (event) => {
     const body = await readBody(event);
 
     if (!Object.hasOwn(MUTUAL_AID_CATEGORIES, body.category)) {
-        throw createError({ status: 400, statusText: 'Invalid category' });
+        throw createError({ statusCode: 400, statusText: 'crud.validation.genericForm' });
+    }
+
+    const title = String(body.title ?? '').trim();
+    const content = String(body.content ?? '').replace(/[\r\n]+/g, ' ').trim();
+    const link = String(body.link ?? '').trim();
+    const expiresAt = DateTime.fromISO(String(body.expiresAt ?? ''), { zone: 'utc' }).startOf('day');
+    const today = DateTime.now().startOf('day');
+
+    let isLinkValid = true;
+    try { new URL(link); } catch { isLinkValid = false; }
+
+    if (
+        !title || title.length > 256 ||
+        !content || content.length > 500 ||
+        !link || link.length > 512 || !isLinkValid ||
+        !expiresAt.isValid || expiresAt < today.plus({ weeks: 1 }) || expiresAt > today.plus({ months: 3 })
+    ) {
+        throw createError({ statusCode: 400, statusText: 'crud.validation.genericForm' });
     }
 
     const id = ulid();
@@ -34,8 +53,8 @@ export default defineEventHandler(async (event) => {
         INSERT INTO aid_flyer (id, locale, userId, category, title, content, link, expiresAt, approved)
         VALUES (
             ${id}, ${locale}, ${user.id}, ${body.category},
-            ${body.title}, ${body.content}, ${body.link},
-            ${Math.floor(new Date(body.expiresAt).getTime() / 1000)},
+            ${title}, ${content}, ${link},
+            ${expiresAt.toSeconds()},
             0
         )
     `);

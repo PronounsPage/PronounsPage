@@ -19,6 +19,8 @@ export default defineEventHandler(async (event) => {
 
     // TODO single query?
 
+    console.log(authenticatedUser?.id);
+
     const rows = await db.all<AidFlyerRow>(SQL`
         SELECT f.id, f.locale, f.category, f.title, f.content, f.link, f.expiresAt, f.approved,
                u.id AS userId, u.username, u.email, u.avatarSource
