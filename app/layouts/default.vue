@@ -4,6 +4,7 @@ import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
 import { ENABLED_ADS_PROVIDERS, prepareAdsInternal } from '#shared/ads.ts';
+import { useRequestHeaders } from 'nuxt/app';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
@@ -34,6 +35,8 @@ const config = useConfig();
 const runtimeConfig = useRuntimeConfig();
 
 const store = useMainStore();
+
+const userCountry = useState('userCountry', () => useRequestHeaders(['x-country'])['x-country'] ?? null);
 
 useDark();
 
@@ -183,6 +186,7 @@ const loadAds = async (): Promise<void> => {
         prepareAdsInternal(
             config.locale,
             await $fetch('/api/admin/adsinternal'),
+            userCountry.value,
         ),
     );
 

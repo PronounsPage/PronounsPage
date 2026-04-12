@@ -9,6 +9,7 @@ export const ENABLED_ADS_PROVIDERS = {
 interface Ad {
     enabled: boolean;
     locale?: string | null;
+    countries?: string[];
     image: string;
     placeholders: string[];
     link: string;
@@ -35,11 +36,12 @@ export const adPlaceholders = {
     'footer': { slotId: '22990470037', name: '71161633/PRNNSPG_pronounspage/footer' },
 };
 
-export const prepareAdsInternal = (locale: string, adsInternal: Ad[]): AdsInternal => {
+export const prepareAdsInternal = (locale: string, adsInternal: Ad[], userCountry?: string | null): AdsInternal => {
     const adsInternalPerPlaceholder: Record<string, (Ad & { chance: number })[]> = {};
     for (const ad of adsInternal) {
         const rightLocale = ad.locale === null || ad.locale === locale;
-        if (!ad.enabled || !rightLocale) {
+        const rightCountry = !ad.countries || (!!userCountry && ad.countries.includes(userCountry));
+        if (!ad.enabled || !rightLocale || !rightCountry) {
             continue;
         }
 
