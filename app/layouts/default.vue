@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
-import { useCookie } from 'nuxt/app';
+import { useCookie, useRequestHeaders } from 'nuxt/app';
 
 import { ENABLED_ADS_PROVIDERS, prepareAdsInternal } from '#shared/ads.ts';
-import { useRequestHeaders } from 'nuxt/app';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { LoadScriptError } from '#shared/errors.ts';
 import { executeUnlessPrerendering, sha256, PermissionAreas } from '#shared/helpers.ts';
