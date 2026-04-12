@@ -39,6 +39,22 @@ const reactions = computed(() => {
             .map((r) => [r, props.flyer.reactions[r] || 0]),
     );
 });
+
+const pendingReaction = ref<string | null>(null);
+
+const openReactionModal = (reaction: string) => {
+    pendingReaction.value = reaction;
+};
+
+const submitReaction = async (comment: string) => {
+    const reaction = pendingReaction.value!;
+    pendingReaction.value = null;
+    await dialogue.postWithAlertOnError(`/api/mutual-aid/react/${props.flyer.id}`, { reaction, comment });
+};
+
+const cancelReaction = () => {
+    pendingReaction.value = null;
+};
 </script>
 
 <template>
@@ -75,6 +91,7 @@ const reactions = computed(() => {
                         <button
                             type="button"
                             :class="['btn', 'btn-sm', MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary']"
+                            @click="openReactionModal(reaction)"
                         >
                             <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
                             <T>mutualAid.reactions.{{ reaction }}.action</T>
@@ -100,4 +117,11 @@ const reactions = computed(() => {
             </button>
         </div>
     </div>
+    <MutualAidReactionModal
+        v-if="pendingReaction"
+        :reaction="pendingReaction"
+        :title="flyer.title"
+        @confirm="submitReaction"
+        @cancel="cancelReaction"
+    />
 </template>
