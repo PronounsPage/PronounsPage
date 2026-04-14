@@ -61,7 +61,15 @@ examples:
         - 'Der Regen hat {#morpheme name=article_a /} {#noun stems=|Kurierfahr,flucht:Kurier,partizip:Kurierfahrend| class=|er,er,erin| case=a numerus=singular /} völlig durchnässt.'
         - 'Die {#noun stems=|Moderator,flucht:Moderations,partizip:Moderierend| class=|∅,en,in| case=n numerus=plural /} führen souverän durch die Sendung.'
         - 'Gestern war {#morpheme name=article_n /} berühmt{#morpheme name=adjective_weak_n /} {#noun stems=|Schauspiel,flucht:Schauspiel,partizip:Schauspielend| class=|er,er,erin| case=n numerus=singular /} auf der Bühne.'
-        - 'Ich kenne {#morpheme name=indefinite_article_a /} kompetent{#morpheme name=adjective_strong_a /} {#noun stems=|Arzt,flucht:Medizinfach,umlaut:Ärzt| class=|∅,¨e,¨in| case=a numerus=singular /} in der Nähe.'
+        - 'Die Lektion {#morpheme name=article_g /} streng{#morpheme name=adjective_weak_g /} {#noun stems=|Ausbild,flucht:Ausbildungs,partizip:Ausbildend| class=|er,er,erin| case=g numerus=singular /} verlief störungsfrei.'
+        - '{#morpheme name=article_d capitalise=true /} neu{#morpheme name=adjective_weak_d /} {#noun stems=|Miet,flucht:Miets,partizip:Mietend| class=|er,er,erin| case=d numerus=singular /} fehlt noch der Internetanschluss.'
+        - 'Siehst du {#morpheme name=article_a /} trainiert{#morpheme name=adjective_weak_a /} {#noun stems=|Sportl,flucht:Sports| class=|er,er,erin| case=a numerus=singular /} da drüben?'
+        - 'Zu viele {#noun stems=|Koch,flucht:Koch,partizip:Kochend,umlaut:Köch| class=|∅,¨e,¨in| case=n numerus=plural /} verderben den Brei.'
+        - '{#morpheme name=indefinite_article_n capitalise=true /} gut{#morpheme name=adjective_mixed_n /} {#noun stems=|Freund| class=|∅,e,in| case=n numerus=singular /} hilft in der Not.'
+        - 'Ein Akkuschrauber ist ein wichtiges Werkzeug {#morpheme name=indefinite_article_g /} professionell{#morpheme name=adjective_mixed_g /} {#noun stems=|Monteur,flucht:Montage| class=|∅,e,in| case=g numerus=singular /}.'
+        - 'Von {#morpheme name=indefinite_article_d /} technikaffin{#morpheme name=adjective_mixed_d /} {#noun stems=|Kolleg| class=|e,en,in| case=d numerus=singular /} habe ich mir den Drucker einrichten lassen.'
+        - 'Ich kenne {#morpheme name=indefinite_article_a /} kompetent{#morpheme name=adjective_mixed_a /} {#noun stems=|Arzt,flucht:Medizinfach,umlaut:Ärzt| class=|∅,¨e,¨in| case=a numerus=singular /} in der Nähe.'
+        - 'Als bevollmächtigt{#morpheme name=adjective_strong_n /} {#noun stems=|Vertret,flucht:Vertretungs,partizip:Vertretend| class=|er,er,erin| case=n numerus=singular /} kann ich für dich das Paket abholen.'
 grammarTables:
     -
         columnHeader:
