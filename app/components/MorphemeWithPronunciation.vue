@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
 });
 
 const spelling = computed(() => {
-    const spelling = props.exampleValues.morphemeValues.getSpelling(props.morpheme);
+    const spelling = props.exampleValues.morphemeValues[props.morpheme]?.spelling;
     if (spelling === undefined) {
         return undefined;
     }
@@ -24,7 +24,7 @@ const spelling = computed(() => {
 });
 
 const pronunciation = computed(() => {
-    const pronunciation = props.exampleValues.morphemeValues.getPronunciation(props.morpheme);
+    const pronunciation = props.exampleValues.morphemeValues[props.morpheme]?.pronunciation;
     if (!pronunciation || pronunciation.startsWith('=')) {
         return undefined;
     }
@@ -34,7 +34,7 @@ const pronunciation = computed(() => {
 const visibleExamples = computed(() => {
     return props.examples?.filter((example) => {
         return example.areRequiredExampleValuesPresent(props.exampleValues) &&
-            [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(morpheme));
+            [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(props.exampleValues, morpheme));
     });
 });
 </script>

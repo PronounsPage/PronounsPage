@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Example } from '#shared/language/examples.ts';
-import { MorphemeValues } from '#shared/language/morphemes.ts';
+import { normaliseMorphemeValues } from '#shared/language/morphemes.ts';
 import type { NounConvention } from '#shared/nouns.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadNounsData } from '~/src/data.ts';
@@ -26,7 +26,7 @@ useSimpleHead({
 
 const exampleValues = computed(() => {
     return {
-        morphemeValues: new MorphemeValues(props.nounConvention.morphemes),
+        morphemeValues: normaliseMorphemeValues(props.nounConvention.morphemes),
         nounConvention: props.nounConvention,
         nounDeclensions: nounsData.declensions,
     };

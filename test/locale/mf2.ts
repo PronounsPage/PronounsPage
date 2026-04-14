@@ -4,6 +4,9 @@ import { createMemoryHistory, createRouter } from 'vue-router';
 
 import { loadSuml, loadTsv } from '#server/loader.ts';
 import { parsePronouns } from '#shared/buildPronoun.ts';
+import { parseStems } from '#shared/language/examples.ts';
+import { availableNumeri } from '#shared/nouns';
+import type { NounsData } from '#shared/nouns';
 import { Translator } from '#shared/translations/translator.ts';
 import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
@@ -11,7 +14,11 @@ import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import type { NounsData } from '~~/shared/nouns';
+
+interface MarkupOptions {
+    required?: string[];
+    optional?: string[];
+}
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
@@ -62,35 +69,49 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
     });
 
     test('contain known markup', () => {
-        const standaloneMarkups: Record<string, string[]> = {
-            break: [],
-            icon: ['name'],
-            morpheme: ['name'],
+        const standaloneMarkups: Record<string, MarkupOptions> = {
+            break: {},
+            icon: { required: ['name'] },
+            morpheme: { required: ['name'], optional: ['capitalise'] },
+            noun: { required: ['stems', 'class', 'case', 'numerus'] },
         };
 
-        const nestingMarkups: Record<string, string[]> = {
-            link: ['to'],
-            item: [],
-            italics: [],
-            bold: [],
-            code: [],
-            underline: [],
-            kbd: [],
+        const nestingMarkups: Record<string, MarkupOptions> = {
+            link: { required: ['to'] },
+            item: {},
+            italics: {},
+            bold: {},
+            code: {},
+            underline: {},
+            kbd: {},
         };
 
         for (const { key, value } of iterate()) {
             const message = parseMessage(value);
             visit(message, {
                 markup(markup) {
+                    const actualOptions = Object.keys(markup.options ?? {});
+                    let markups;
+                    let kind;
                     if (markup.kind === 'standalone') {
-                        expect(Object.keys(standaloneMarkups), `unknown standalone markup in ${key}`).toContain(markup.name);
-                        expect(standaloneMarkups[markup.name], `invalid options of standalone markup ${markup.name} in ${key}`)
-                            .toEqual(Object.keys(markup.options ?? {}));
+                        markups = standaloneMarkups;
+                        kind = 'standalone';
                     } else if (markup.kind === 'open') {
-                        expect(Object.keys(nestingMarkups), `unknown nested markup in ${key}`).toContain(markup.name);
-                        expect(nestingMarkups[markup.name], `invalid options of nested markup ${markup.name} in ${key}`)
-                            .toEqual(Object.keys(markup.options ?? {}));
+                        markups = nestingMarkups;
+                        kind = 'nested';
+                    } else {
+                        return;
                     }
+
+                    expect(Object.keys(markups), `unknown ${kind} markup in ${key}`).toContain(markup.name);
+                    const expectedOptions = {
+                        required: markups[markup.name].required ?? [],
+                        optional: markups[markup.name].optional ?? [],
+                    };
+                    expect(actualOptions, `missing required options of ${kind} markup ${markup.name} in ${key}`)
+                        .toEqual(expect.arrayContaining(expectedOptions.required));
+                    expect([...expectedOptions.required, ...expectedOptions.optional], `invalid options of ${kind} markup ${markup.name} in ${key}`)
+                        .toEqual(expect.arrayContaining(actualOptions));
                 },
             });
         }
@@ -110,6 +131,41 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
                             return;
                         }
                         expect(morphemes, `unknown morpheme in ${key}`).toContain(markup.options.name.value);
+                    }
+                },
+            });
+        }
+    });
+
+    test('contain valid nouns', async () => {
+        for (const { key, value } of iterate()) {
+            const message = parseMessage(value);
+            visit(message, {
+                markup(markup) {
+                    if (markup.kind === 'standalone' && markup.name === 'noun') {
+                        if (markup.options?.stems?.type !== 'literal') {
+                            throw new Error(`${key}: stems option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(Object.keys(nounsData?.stems ?? {}), `unknown stems in ${key}`)
+                            .toEqual(expect.arrayContaining(Object.keys(parseStems(markup.options.stems.value))));
+
+                        if (markup.options?.class?.type !== 'literal') {
+                            throw new Error(`${key}: class option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(Object.keys(nounsData?.classes ?? {}), `unknown class in ${key}`)
+                            .toContain(markup.options.class.value);
+
+                        if (markup.options?.case?.type !== 'literal') {
+                            throw new Error(`${key}: case option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(Object.keys(nounsData?.cases ?? {}), `unknown case in ${key}`)
+                            .toContain(markup.options.case.value);
+
+                        if (markup.options?.numerus?.type !== 'literal') {
+                            throw new Error(`${key}: numerus option of ${JSON.stringify(markup)} must be a literal`);
+                        }
+                        expect(availableNumeri(config), `unknown numerus in ${key}`)
+                            .toContain(markup.options.numerus.value);
                     }
                 },
             });

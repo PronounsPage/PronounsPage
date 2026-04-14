@@ -2,6 +2,8 @@
 
 :imprint{published='2020-12-06' :authors='["@andrea", "@pixunil"]'}
 
+:translations{:v='{"es": "/blog/crear-una-nueva-version-en-otro-idioma"}'}
+
 ![Screenshot of the language menu on the top of this page, with the "+ Add more" button selected](/img/en/blog/new-version.png)
 
 So you're interested in helping us extend the platform to your native language? Awesome! 🥰
@@ -81,7 +83,7 @@ This file contains for example a definition of [links](/links), [academic papers
 You can either adjust those definitions directly in this file if you can,
 or you can just put them in some Word or Excel file for me to handle.
 
-## [pronouns.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronouns.tsv), [pronounGroups.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronounGroups.tsv), [examples.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/examples.tsv)
+## [pronouns.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronouns.tsv), [pronounGroups.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronounGroups.tsv), [examples.suml](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/examples.suml)
 
 In this context, by “pronouns” we mean any forms that are gendered in your language,
 be it actual pronouns or something like endings of verbs or adjectives, etc. –
@@ -110,11 +112,11 @@ Next, identify, which parts of those sentences differ between gendered forms and
 
 Finally, replace those gendered parts with “tags”, “placeholders” that the code will use as blanks to fill in.
 Give the tags descriptive names (in English, so that team members like coders who don't speak your language can understand their purpose)
-and mark them with `{…}`, for example: `{pronoun_nominative}`, `{adjective_inflection}`…
+and mark them with `{#morpheme name=… /}`, for example: `{#morpheme name=pronoun_nominative /}`, `{#morpheme name=adjective_inflection /}`…
 
 - {pronoun_nominative} es muy querid{adjective_inflection}.
 
-You can now put all those sentences to `examples.tsv` and start working on `pronouns.tsv`.
+You can now put all those sentences to `examples.suml` and start working on `pronouns.tsv`.
 
 Each row in this file represents a pronoun set, like they/them, she/her etc. Add the most popular options there
 (all others will be possible for users to create dynamically in the generator).

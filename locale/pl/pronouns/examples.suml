@@ -1,0 +1,93 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Myślę, że {#morpheme name=pronoun_n /} jest bardzo mił{#morpheme name=adjective_n /}, przyjaciels{#morpheme name=adjective_n_k /} i urzekając{#morpheme name=adjective_n_c /}.}}
+    plural {{Myślę, że {#morpheme name=pronoun_n /} są bardzo mi{#morpheme name=adjective_ll /}{#morpheme name=adjective_n /}, przyjaciels{#morpheme name=adjective_n_k /} i urzekając{#morpheme name=adjective_n_c /}.}}
+- 'Tęsknię za {#morpheme name=pronoun_possessive /} śmiechem.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Chciał{#morpheme name=verb_end_inter /}bym {#morpheme name=pronoun_g /} posłuchać.}}
+    plural {{Chci{#morpheme name=verb_middle_inter_soft /}śmy {#morpheme name=pronoun_g /} posłuchać.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Chciał{#morpheme name=verb_end_inter /}bym posłuchać właśnie {#morpheme name=pronoun_g_acc /}.}}
+    plural {{Chci{#morpheme name=verb_middle_inter_soft /}śmy posłuchać właśnie {#morpheme name=pronoun_g_acc /}.}}
+- 'Napiszę do {#morpheme name=pronoun_g_prep /} później.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Powiedział{#morpheme name=verb_middle_inter /}m {#morpheme name=pronoun_d /}, że {#morpheme name=pronoun_a /} lubię.}}
+    plural {{Powiedzi{#morpheme name=verb_middle_inter_soft /}śmy {#morpheme name=pronoun_d /}, że {#morpheme name=pronoun_a /} lubimy.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Powiedział{#morpheme name=verb_middle_inter /}m to właśnie {#morpheme name=pronoun_d_acc /}.}}
+    plural {{Powiedzi{#morpheme name=verb_middle_inter_soft /}śmy to właśnie {#morpheme name=pronoun_d_acc /}.}}
+- 'To wszystko dzięki {#morpheme name=pronoun_d_prep /}.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Spotkał{#morpheme name=verb_middle_inter /}m {#morpheme name=pronoun_a /} wczoraj.}}
+    plural {{Spotk{#morpheme name=verb_middle_inter /}śmy {#morpheme name=pronoun_a /} wczoraj.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Spotkał{#morpheme name=verb_middle_inter /}m właśnie {#morpheme name=pronoun_a_acc /}.}}
+    plural {{Spotk{#morpheme name=verb_middle_inter /}śmy właśnie {#morpheme name=pronoun_a_acc /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Wycelował{#morpheme name=verb_middle_inter /}m w {#morpheme name=pronoun_a_prep /} palcem.}}
+    plural {{Wycelow{#morpheme name=verb_middle_inter /}śmy w {#morpheme name=pronoun_a_prep /} palcem.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Po{#morpheme name=verb_go /}{#morpheme name=verb_middle_inter /}m z {#morpheme name=pronoun_i /} do szkoły.}}
+    plural {{Po{#morpheme name=verb_go /}śmy z {#morpheme name=pronoun_i /} do szkoły.}}
+- 'Rozmawialiśmy o {#morpheme name=pronoun_l /} ostatnio.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Chciał{#morpheme name=verb_end_inter /}byś pójść do kina?}}
+    plural {{Chci{#morpheme name=verb_middle_inter_soft /}byście pójść do kina?}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Czy będziesz grał{#morpheme name=verb_end_about /} z nami?}}
+    plural {{Czy będziecie gra{#morpheme name=verb_end_about /} z nami?}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Kiedy będziesz m{#morpheme name=verb_o /}gł{#morpheme name=verb_end_about /} się z nami spotkać?}}
+    plural {{Kiedy będziecie m{#morpheme name=verb_o /}g{#morpheme name=verb_end_about /} się z nami spotkać?}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Gdy był{#morpheme name=verb_middle_inter /}m w domu, zacz{#morpheme name=verb_nasal /}ł{#morpheme name=verb_middle_inter /}m gotować.}}
+    plural {{Gdy by{#morpheme name=verb_end_inter /}śmy w domu, zacz{#morpheme name=verb_nasal /}śmy gotować.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Dostał{#morpheme name=verb_middle_inter /}m wyniki egzaminu i jestem z nich zadowolon{#morpheme name=adjective_n /}.}}
+    plural {{Dosta{#morpheme name=verb_end_inter /}śmy wyniki egzaminu i jesteśmy z nich zadowol{#morpheme name=adjective_middle /}n{#morpheme name=adjective_n /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Każd{#morpheme name=adjective_n /} z nich chciał{#morpheme name=verb_end_about /} czego innego.}}
+    plural {{Wszys{#morpheme name=pronoun_all /} z nich chci{#morpheme name=verb_middle_about /} czego innego.}}
+-
+    text: |
+        .input {$pronoun.numerusHonorific :string}
+        .match $pronoun.numerusHonorific
+        * {{To miło, że nas {#morpheme name=honorific /} odwiedza.}}
+        plural {{To miło, że nas {#morpheme name=honorific /} odwiedzają.}}
+    isHonorific: true
+-
+    text: |
+        .input {$pronoun.numerusHonorific :string}
+        .match $pronoun.numerusHonorific
+        * {{Czy będzie {#morpheme name=honorific /} kontynuować subskrypcję?}}
+        plural {{Czy będą {#morpheme name=honorific /} kontynuować subskrypcję?}}
+    isHonorific: true

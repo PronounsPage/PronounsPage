@@ -23,6 +23,8 @@ const examplesByHonorific = [false, true].map((isHonorific) => {
 }).filter(({ examples }) => examples.length > 0);
 
 const selectedPronoun = ref(pronouns[config.pronouns.generator.startPronoun].clone(true));
+const exampleValues = computed(() => selectedPronoun.value.toExampleValues());
+
 const selectedMorpheme = ref('');
 
 const glue = ` ${translator.translate('pronouns.or')} `;
@@ -70,7 +72,7 @@ const longPath = computed((): string => {
         : selectedPronoun.value.toString();
 });
 const path = computed((): string | null => {
-    if (!selectedPronoun.value.pronoun()) {
+    if (!selectedPronoun.value.morphemes[config.pronouns.morphemes![0]]) {
         return null;
     }
 
@@ -146,7 +148,7 @@ const path = computed((): string | null => {
         >
             <ul>
                 <li v-for="(pronounExample, i) in examplesOfHonorific" :key="i">
-                    <template v-for="(part, j) in pronounExample.example(selectedPronoun).parts" :key="j">
+                    <template v-for="(part, j) in pronounExample.parts(exampleValues)" :key="j">
                         <span v-if="typeof part === 'string'"><Spelling :text="part" /></span>
                         <input
                             v-else-if="part.type === 'morpheme'"

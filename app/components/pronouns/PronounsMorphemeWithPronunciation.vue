@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import type { Pronoun } from '#shared/classes.ts';
-import type { Example } from '#shared/language/examples.ts';
 import { loadPronounExamples } from '~/src/data.ts';
 
-const props = withDefaults(defineProps<{
+withDefaults(defineProps<{
     pronoun: Pronoun;
     morpheme: string;
     counter?: number;
@@ -23,11 +22,7 @@ const props = withDefaults(defineProps<{
     },
 });
 
-const pronounExamples = await loadPronounExamples();
-
-const examples = computed((): Example[] => {
-    return pronounExamples.map((example) => example.example(props.pronoun, props.counter));
-});
+const examples = await loadPronounExamples();
 </script>
 
 <template>

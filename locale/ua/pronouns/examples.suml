@@ -1,0 +1,65 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Я чув, що {#morpheme name=nominative /} чудово танцює.}}
+    plural {{Я чув, що {#morpheme name=nominative /} чудово танцює.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Я {#morpheme name=genitive /} сьогодні ще не бачив.}}
+    plural {{Я {#morpheme name=genitive /} сьогодні ще не бачив.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Дай {#morpheme name=dative /} час.}}
+    plural {{Дай {#morpheme name=dative /} час.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Не треба {#morpheme name=accusative /} засуджувати.}}
+    plural {{Не треба {#morpheme name=accusative /} засуджувати.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Я пишаюся {#morpheme name=instrumental /}.}}
+    plural {{Я пишаюся {#morpheme name=instrumental /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Розповіси мені про {#morpheme name=prepositional /}!}}
+    plural {{Розповіси мені про {#morpheme name=prepositional /}!}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Тобі варто познайомитися з {#morpheme name=instrumental_with_preposition /}.}}
+    plural {{Тобі варто познайомитися з {#morpheme name=instrumental_with_preposition /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{У {#morpheme name=genitive_with_preposition /} є кіт.}}
+    plural {{У {#morpheme name=genitive_with_preposition /} є кіт.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=nominative capitalise=true /} чудов{#morpheme name=adjective /}.}}
+    plural {{{#morpheme name=nominative capitalise=true /} чудов{#morpheme name=adjective /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=possessive capitalise=true /} знайом{#morpheme name=adjective /} вміє грати на гітарі.}}
+    plural {{{#morpheme name=possessive capitalise=true /} знайом{#morpheme name=adjective /} вміють грати на гітарі.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=nominative capitalise=true /} зібра{#morpheme name=reflexive_verb_past /} на роботу.}}
+    plural {{{#morpheme name=nominative capitalise=true /} зібра{#morpheme name=reflexive_verb_past /} на роботу.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=nominative capitalise=true /} сказа{#morpheme name=nonreflexive_verb_past /}, що піде з нами!}}
+    plural {{{#morpheme name=nominative capitalise=true /} сказа{#morpheme name=nonreflexive_verb_past /}, що підуть з нами!}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=nominative capitalise=true /} зробить це {#morpheme name=definitive /}.}}
+    plural {{{#morpheme name=nominative capitalise=true /} зроблять це {#morpheme name=definitive /}.}}

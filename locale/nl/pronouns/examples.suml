@@ -1,0 +1,4 @@
+- '{#morpheme name=nominative capitalise=true /} zou er nu ongeveer moeten zijn.'
+- 'Ik vind {#morpheme name=accusative /} er mooi uitzien.'
+- 'Jij zei {#morpheme name=dative /} dat {#morpheme name=pronominal_poss /} veter los zat.'
+- 'Dat deel is het {#morpheme name=predicative_poss /}.'

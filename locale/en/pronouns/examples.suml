@@ -1,0 +1,39 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{I think {#morpheme name=pronoun_subject /} is very nice.}}
+    plural {{I think {#morpheme name=pronoun_subject /} are very nice.}}
+- 'I met {#morpheme name=pronoun_object /} recently.'
+- 'Is this {#morpheme name=possessive_determiner /} dog?'
+- '{#morpheme name=pronoun_subject capitalise=true /} told me that the house is {#morpheme name=possessive_pronoun /}.'
+- '{#morpheme name=pronoun_subject capitalise=true /} said {#morpheme name=pronoun_subject /} would rather do it {#morpheme name=reflexive /}.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_subject capitalise=true /} is really beautiful.}}
+    plural {{{#morpheme name=pronoun_subject capitalise=true /} are really beautiful.}}
+- '{#morpheme name=pronoun_subject capitalise=true /} answered the phone.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_subject capitalise=true /} takes good care of {#morpheme name=possessive_determiner /} cat.}}
+    plural {{{#morpheme name=pronoun_subject capitalise=true /} take good care of {#morpheme name=possessive_determiner /} cat.}}
+- '{#morpheme name=pronoun_subject capitalise=true /} did it all by {#morpheme name=reflexive /}.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_subject capitalise=true /} talks in {#morpheme name=possessive_determiner /} sleep.}}
+    plural {{{#morpheme name=pronoun_subject capitalise=true /} talk in {#morpheme name=possessive_determiner /} sleep.}}
+- '{#morpheme name=pronoun_subject capitalise=true /} landed the plane safely.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_subject capitalise=true /} argues that…}}
+    plural {{{#morpheme name=pronoun_subject capitalise=true /} argue that…}}
+- 'Did you buy {#morpheme name=pronoun_object /} {#morpheme name=possessive_determiner /} gift?'
+- 'I asked {#morpheme name=pronoun_object /} if I can borrow {#morpheme name=possessive_determiner /} pencil.'
+- 'I talked to {#morpheme name=pronoun_object /} yesterday.'
+- 'Would you like to go to the movies with {#morpheme name=pronoun_object /}?'
+- 'Can you call {#morpheme name=pronoun_object /} when {#morpheme name=possessive_determiner /} cat awakes?'
+- '{#morpheme name=possessive_determiner capitalise=true /} graduation starts soon.'
+- 'My favorite color is purple, {#morpheme name=possessive_pronoun /} is yellow.'

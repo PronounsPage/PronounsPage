@@ -3,7 +3,7 @@ import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 import { buildDict, buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
 
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
-import { getBaseMorpheme, MorphemeValues } from '#shared/language/morphemes.ts';
+import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { genders, numeri } from '#shared/nouns.ts';
 import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase, NounClassInstance, NounConvention, Gender, Numerus, NounWordRaw } from '#shared/nouns.ts';
 import type { Translator } from '#shared/translations/translator.ts';
@@ -11,49 +11,25 @@ import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
-export class PronounExample {
-    singular: Example;
-    plural: Example;
-    singularNull: Example;
-    pluralNull: Example;
-    isHonorific: boolean;
-    categories: string[];
-
-    constructor(singular: Example, plural: Example, singularNull: Example, pluralNull: Example, isHonorific = false, categories: string[] = []) {
-        this.singular = singular;
-        this.plural = plural;
-        this.singularNull = singularNull;
-        this.pluralNull = pluralNull;
-        this.isHonorific = isHonorific;
-        this.categories = categories;
-    }
-
-    example(pronoun: Pronoun, counter = 0): Example {
-        const plural = this.isHonorific ? pronoun.isPluralHonorific(counter) : pronoun.isPlural(counter);
-        return pronoun.nullPronoun
-            ? this[plural ? 'pluralNull' : 'singularNull']
-            : this[plural ? 'plural' : 'singular'];
-    }
-}
-
 export class ExampleCategory {
     name: string | undefined;
-    examples: PronounExample[];
+    examples: Example[];
     comprehensive: boolean;
 
-    constructor(name: string | undefined, examples: PronounExample[], comprehensive: boolean = false) {
+    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
         this.name = name;
         this.examples = examples;
         this.comprehensive = comprehensive;
     }
 
-    static from(examples: PronounExample[], config: Config): ExampleCategory[] {
+    static from(examples: Example[], config: Config): ExampleCategory[] {
         if (!config.pronouns.exampleCategories) {
             return examples.map((example) => new ExampleCategory(undefined, [example]));
         }
         return config.pronouns.exampleCategories.map((exampleCategory) => {
+            const exampleValues = { morphemeValues: {} };
             const matchingExamples = examples.filter((example) => {
-                return exampleCategory.morphemes?.some((morpheme) => example.singular.hasMorpheme(morpheme)) ||
+                return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
                     example.categories?.includes(exampleCategory.name);
             });
             return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
@@ -409,10 +385,6 @@ export class Pronoun {
         this.nullPronoun = nullPronoun;
     }
 
-    pronoun(): string | null {
-        return this.morphemes[this.config.pronouns.morphemes[0]];
-    }
-
     nameOptions(): string[] {
         const options: Set<string> = new Set();
         const optionsN = (this.morphemes[this.config.pronouns.morphemes[0]] || '').split('&');
@@ -495,7 +467,7 @@ export class Pronoun {
     }
 
     toMorphemeValues(counter = 0): MorphemeValues {
-        return new MorphemeValues(Object.fromEntries(Object.entries(this.morphemes)
+        return Object.fromEntries(Object.entries(this.morphemes)
             .filter(([_morpheme, spelling]) => spelling !== null)
             .map(([morpheme, spelling]) => {
                 if (spelling === null) {
@@ -515,15 +487,16 @@ export class Pronoun {
                     spelling: spellingOptions[counter % spellingOptions.length],
                     pronunciation,
                 }];
-            })));
+            }));
     }
 
     toExampleValues(counter = 0): ExampleValues {
-        return { morphemeValues: this.toMorphemeValues(counter), plural: this.isPlural(counter) };
-    }
-
-    isInterchangable(morpheme: string): boolean {
-        return (this.morphemes[getBaseMorpheme(morpheme)] || '').includes('&');
+        return {
+            morphemeValues: this.toMorphemeValues(counter),
+            kind: this.nullPronoun ? 'null' : undefined,
+            plural: this.isPlural(counter),
+            pluralHonorific: this.isPluralHonorific(counter),
+        };
     }
 
     isPlural(counter = 0): boolean {

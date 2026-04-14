@@ -26,13 +26,13 @@ morphemes:
     - 'adjective_strong_d'
     - 'adjective_strong_a'
 examples:
-    - '{''article_n} {:noun Lehr|flucht:Lehr|partizip:Lehrend er,er,erin n singular} nimmt sich viel Zeit für Grammatik.'
-    - 'Nach Meinung {article_g} {:noun Expert|flucht:Expertise e,en,in g singular} ist Gemüse gesund.'
-    - 'Ich helfe {article_d} {:noun Paketbot|flucht:Paket e,en,in d singular} mit dem schweren Paket.'
-    - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahrend er,er,erin a singular} völlig durchnässt.'
-    - 'Die {:noun Moderator|flucht:Moderations|partizip:Moderierend ∅,en,in n plural} führen souverän durch die Sendung.'
-    - 'Gestern war {article_n} berühmt{adjective_weak_n} {:noun Schauspiel|flucht:Schauspiel|partizip:Schauspielend er,er,erin n singular} auf der Bühne.'
-    - 'Ich kenne {indefinite_article_a} kompetent{adjective_strong_a} {:noun Arzt|flucht:Medizinfach|umlaut:Ärzt ∅,¨e,¨in a singular} in der Nähe.'
+    - '{#morpheme name=article_n capitalise=true /} {#noun stems=|Lehr,flucht:Lehr,partizip:Lehrend| class=|er,er,erin| case=n numerus=singular /} nimmt sich viel Zeit für Grammatik.'
+    - 'Nach Meinung {#morpheme name=article_g /} {#noun stems=|Expert,flucht:Expertise| class=|e,en,in| case=g numerus=singular /} ist Gemüse gesund.'
+    - 'Ich helfe {#morpheme name=article_d /} {#noun stems=|Paketbot,flucht:Paket| class=|e,en,in| case=d numerus=singular /} mit dem schweren Paket.'
+    - 'Der Regen hat {#morpheme name=article_a /} {#noun stems=|Kurierfahr,flucht:Kurier,partizip:Kurierfahrend| class=|er,er,erin| case=a numerus=singular /} völlig durchnässt.'
+    - 'Die {#noun stems=|Moderator,flucht:Moderations,partizip:Moderierend| class=|∅,en,in| case=n numerus=plural /} führen souverän durch die Sendung.'
+    - 'Gestern war {#morpheme name=article_n /} berühmt{#morpheme name=adjective_weak_n /} {#noun stems=|Schauspiel,flucht:Schauspiel,partizip:Schauspielend| class=|er,er,erin| case=n numerus=singular /} auf der Bühne.'
+    - 'Ich kenne {#morpheme name=indefinite_article_a /} kompetent{#morpheme name=adjective_strong_a /} {#noun stems=|Arzt,flucht:Medizinfach,umlaut:Ärzt| class=|∅,¨e,¨in| case=a numerus=singular /} in der Nähe.'
 grammarTables:
     -
         columnHeader:
