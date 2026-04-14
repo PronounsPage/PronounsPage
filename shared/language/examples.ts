@@ -31,6 +31,11 @@ export interface ExampleValues {
     nounDeclensions?: Record<string, NounDeclension>;
 }
 
+export interface ExamplesDefinition {
+    categories?: ExampleCategoryDefinition[];
+    sentences: ExampleSource[];
+}
+
 export type ExampleSource = string | {
     text: string;
     categories?: string[];
@@ -208,17 +213,17 @@ export class ExampleCategory {
         this.comprehensive = comprehensive;
     }
 
-    static from(examples: Example[], config: Config): ExampleCategory[] {
-        if (!config.pronouns.exampleCategories) {
+    static from(examples: Example[], exampleCategoryDefinitions: ExampleCategoryDefinition[] | undefined): ExampleCategory[] {
+        if (!exampleCategoryDefinitions) {
             return examples.map((example) => new ExampleCategory(undefined, [example]));
         }
-        return config.pronouns.exampleCategories.map((exampleCategory) => {
+        return exampleCategoryDefinitions.map((exampleCategoryDefinition) => {
             const exampleValues = { morphemeValues: {} };
             const matchingExamples = examples.filter((example) => {
-                return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
-                    example.categories?.includes(exampleCategory.name);
+                return exampleCategoryDefinition.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
+                    example.categories?.includes(exampleCategoryDefinition.name);
             });
-            return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
+            return new ExampleCategory(exampleCategoryDefinition.name, matchingExamples, exampleCategoryDefinition.comprehensive);
         });
     }
 }

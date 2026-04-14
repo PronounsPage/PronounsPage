@@ -1,5 +1,6 @@
 import type { NounRaw } from '#shared/classes.ts';
 import { fromUnionEntries } from '#shared/helpers.ts';
+import type { ExamplesDefinition } from '#shared/language/examples.ts';
 import type { GrammarTableDefinition } from '#shared/language/grammarTables.ts';
 import type { MorphemeValue } from '#shared/language/morphemes.ts';
 import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
@@ -278,7 +279,7 @@ export const buildNounDeclensionsByFirstCase = (
 export interface NounsData {
     cases?: Record<NounCaseKey, string>;
     morphemes?: string[];
-    examples?: string[];
+    examples?: ExamplesDefinition;
     grammarTables?: GrammarTableDefinition[];
     stems?: Record<NounStemKey, NounStem>;
     classes?: Record<NounClassKey, NounClass>;

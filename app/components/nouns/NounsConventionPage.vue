@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Example } from '#shared/language/examples.ts';
+import { Example, ExampleCategory } from '#shared/language/examples.ts';
 import { normaliseMorphemeValues } from '#shared/language/morphemes.ts';
 import type { NounConvention } from '#shared/nouns.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -36,9 +36,11 @@ const examples = computed(() => {
     if (exampleValues.value === undefined) {
         return undefined;
     }
-    return nounsData.examples?.map((example) => Example.parse(example))
+    return nounsData.examples?.sentences.map((example) => Example.parse(example))
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues.value!));
 });
+
+const exampleCategories = ExampleCategory.from(examples.value ?? [], nounsData.examples?.categories);
 
 const nounConventionGroup = computed(() => {
     return Object.values(nounsData.groups ?? []).find((nounConventionGroup) => {
@@ -68,12 +70,12 @@ const nounConventionGroup = computed(() => {
         </h2>
 
         <ul>
-            <li v-for="(example, index) of examples" :key="index">
-                <ExampleItem
-                    :example
+            <template v-for="exampleCategory in exampleCategories" :key="exampleCategory.name">
+                <NounsExampleCategoryListItem
+                    :example-category
                     :example-values
                 />
-            </li>
+            </template>
         </ul>
     </section>
 

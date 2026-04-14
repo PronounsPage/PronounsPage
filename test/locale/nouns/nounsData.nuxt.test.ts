@@ -119,10 +119,9 @@ describe.each(localesWithNounsData)('$code', async ({ code, config }) => {
         });
     }
     if (nounsData.examples) {
-        const exampleSources = nounsData.examples.map((exampleSource, index) => ({
-            key: index.toString(),
-            text: exampleSource,
-        }));
+        const exampleSources = nounsData.examples.sentences
+            .map((exampleSource) => typeof exampleSource === 'string' ? { text: exampleSource } : exampleSource)
+            .map((exampleSource, index) => ({ key: index.toString(), ...exampleSource }));
         await testValidMessageFormat2(exampleSources, ['text'], code, false);
     }
     if (nounsData.classes) {

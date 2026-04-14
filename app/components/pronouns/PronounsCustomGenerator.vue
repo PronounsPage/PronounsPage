@@ -14,7 +14,7 @@ const { $translator: translator } = useNuxtApp();
 const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
 const pronouns = pronounLibrary.pronouns;
 
-const exampleCategories = ExampleCategory.from(examples, config);
+const exampleCategories = ExampleCategory.from(examples, config.pronouns.exampleCategories);
 const examplesByHonorific = [false, true].map((isHonorific) => {
     const examples = exampleCategories
         .filter((exampleCategory) => !exampleCategory.comprehensive && exampleCategory.examples.length > 0)
