@@ -1,4 +1,5 @@
 import type { Category } from '#shared/classes.ts';
+import type { ExampleCategoryDefinition } from '#shared/language/examples.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -185,7 +186,7 @@ export interface PronounsConfig {
     /**
      * how to group example sentences. if not present, all example sentences are shown
      */
-    exampleCategories?: ExampleCategory[];
+    exampleCategories?: ExampleCategoryDefinition[];
     /**
      * configuration for generated pronouns
      */
@@ -227,23 +228,6 @@ export interface PronounsConfig {
      * configure subdomains and paths so that the link reads like a sentence
      */
     sentence?: PronounsSentenceConfig;
-}
-
-interface ExampleCategory {
-    /**
-     * short description of the category (translated)
-     */
-    name: string;
-    /**
-     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme.
-     * if not present, example categories must be assigned to examples using the "categories" field in examples.suml
-     */
-    morphemes?: string[];
-    /**
-     * whether this category is only shown in comprehensive view
-     * @default false
-     */
-    comprehensive?: boolean;
 }
 
 interface PronounsGeneratorConfig {

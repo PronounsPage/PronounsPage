@@ -179,3 +179,46 @@ export class Example {
         return pronunciationParts.join('');
     }
 }
+
+export interface ExampleCategoryDefinition {
+    /**
+     * short description of the category (translated)
+     */
+    name: string;
+    /**
+     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme.
+     * if not present, example categories must be assigned to examples using the "categories" field in examples.suml
+     */
+    morphemes?: string[];
+    /**
+     * whether this category is only shown in comprehensive view
+     * @default false
+     */
+    comprehensive?: boolean;
+}
+
+export class ExampleCategory {
+    name: string | undefined;
+    examples: Example[];
+    comprehensive: boolean;
+
+    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
+        this.name = name;
+        this.examples = examples;
+        this.comprehensive = comprehensive;
+    }
+
+    static from(examples: Example[], config: Config): ExampleCategory[] {
+        if (!config.pronouns.exampleCategories) {
+            return examples.map((example) => new ExampleCategory(undefined, [example]));
+        }
+        return config.pronouns.exampleCategories.map((exampleCategory) => {
+            const exampleValues = { morphemeValues: {} };
+            const matchingExamples = examples.filter((example) => {
+                return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
+                    example.categories?.includes(exampleCategory.name);
+            });
+            return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
+        });
+    }
+}

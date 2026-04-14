@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import { ExampleCategory, SourceLibrary } from '#shared/classes.ts';
+import { SourceLibrary } from '#shared/classes.ts';
 import type { Pronoun } from '#shared/classes.ts';
+import { ExampleCategory } from '#shared/language/examples.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';

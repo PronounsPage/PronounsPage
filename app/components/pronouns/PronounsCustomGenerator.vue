@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ExampleCategory, Pronoun } from '#shared/classes.ts';
+import { Pronoun } from '#shared/classes.ts';
 import compressor from '#shared/compressor.ts';
+import { ExampleCategory } from '#shared/language/examples.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const config = useConfig();
