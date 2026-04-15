@@ -29,13 +29,13 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase(event);
     const nouns = await getNounEntries(db, isGranted, locale);
     switch (event.context.apiVersion) {
-        case 'v1': {
-            const config = await loadConfig(locale);
-            const nounsData = await loadNounsData(locale);
-            return nouns
-                .map((nounRaw) => buildNoun(nounRaw, config, nounsData))
-                .map((noun) => downgradeToV1(noun, nounsData));
-        }
+        case 'v1':
+            // const config = await loadConfig(locale);
+            // const nounsData = await loadNounsData(locale);
+            // return nouns
+            //     .map((nounRaw) => buildNoun(nounRaw, config, nounsData))
+            //     .map((noun) => downgradeToV1(noun, nounsData));
+            throw handleDeprecated(event); // As previously discussed, v1 is being depreciated
         // v2 and v3 will return the same thing
         case 'v2':
         case 'v3':
