@@ -5,7 +5,7 @@ import { expect, test } from 'vitest';
 import { buildFlags, flags } from '#shared/flags.ts';
 
 test('flags correspond to static image files', async () => {
-    const expectedFlagNames = (await fs.readdir(`${import.meta.dirname}/../../public/flags/`))
+    const expectedFlagNames = (await fs.readdir(`${import.meta.dirname}/../../../public/flags/`))
         .filter((flagName) => {
             return !flagName.startsWith('.') && !flagName.startsWith('_');
         })
