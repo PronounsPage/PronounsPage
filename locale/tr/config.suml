@@ -184,20 +184,20 @@ api:
     enabled: true
     route: 'api'
     examples:
-        sources_all: ['/api/sources']
-        sources_one: ['/api/sources/01ERQRCV0V4QVMNKCENF724A08']
+        sources_all: ['/api/public/v2/sources']
+        sources_one: ['/api/public/v2/sources/01ERQRCV0V4QVMNKCENF724A08']
 
-        nouns_all: ['/api/nouns']
-        nouns_search: ['/api/nouns/search/kişi']
+        nouns_all: ['/api/public/v2/nouns']
+        nouns_search: ['/api/public/v2/nouns/search/kişi']
 
-        inclusive_all: ['/api/inclusive']
-        inclusive_search: ['/api/inclusive/search/gerizekalı']
+        inclusive_all: ['/api/public/v2/inclusive']
+        inclusive_search: ['/api/public/v2/inclusive/search/gerizekalı']
 
-        terms_all: ['/api/terms?version=2']
-        terms_search: ['/api/terms/search/cinsiyetsiz']
+        terms_all: ['/api/public/v2/terms']
+        terms_search: ['/api/public/v2/terms/search/cinsiyetsiz']
 
-        profile_get: ['/api/public/v2/profile/get/andrea?version=2']
-        user_socialLookup: ['/api/user/social-lookup/twitter/neutratywy']
+        profile_get: ['/api/public/v2/profile/get/andrea']
+        user_socialLookup: ['/api/user/public/v2/social-lookup/twitter/neutratywy']
 
-        calendar_today: ['/api/calendar/today']
-        calendar_day: ['/api/calendar/2022-11-23']
+        calendar_today: ['/api/public/v2/calendar/today']
+        calendar_day: ['/api/public/v2/calendar/2022-11-23']
