@@ -8,7 +8,7 @@ import type { Config } from '~~/locale/config.ts';
 import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
-import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
+import { testValidMessageFormat2 } from '~~/test/src/mf2.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 

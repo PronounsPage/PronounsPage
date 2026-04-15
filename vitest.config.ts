@@ -11,8 +11,7 @@ export default defineConfig({
             {
                 test: {
                     name: 'unit',
-                    include: ['test/**/*.test.ts'],
-                    exclude: ['test/**/*.nuxt.test.ts'],
+                    include: ['test/scripts/**/*.test.ts'],
                     environment: 'node',
                     alias: {
                         '~~': import.meta.dirname,
@@ -26,7 +25,7 @@ export default defineConfig({
             await defineVitestProject({
                 test: {
                     name: 'nuxt',
-                    include: ['test/**/*.nuxt.test.ts'],
+                    include: ['test/nuxt/**/*.test.ts'],
                     environment: 'nuxt',
                     environmentOptions: {
                         nuxt: {

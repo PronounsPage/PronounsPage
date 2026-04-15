@@ -6,7 +6,7 @@ import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import allLocales from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
-import { checkContainsValidMorphemes } from '~~/test/shared/language/grammarTables.ts';
+import { checkContainsValidMorphemes } from '~~/test/src/language/grammarTables.ts';
 
 describe.each(allLocales)('config for $code', async ({ code }) => {
     const config = await loadSuml<Config>(`locale/${code}/config.suml`);

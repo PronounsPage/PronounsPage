@@ -4,8 +4,8 @@ import type { VariantsFromBaseConverter } from '#shared/language/grammarTables.t
 import { numeri } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import { loadSuml } from '~~/server/loader.ts';
-import { localesWithConfig } from '~~/test/locale/locales.ts';
-import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
+import { localesWithConfig } from '~~/test/src/locales.ts';
+import { testValidMessageFormat2 } from '~~/test/src/mf2.ts';
 
 const localesWithNounsData = localesWithConfig.filter(({ config }) => config.nouns.enabled && (config.nouns.declension || config.nouns.conventions?.enabled));
 

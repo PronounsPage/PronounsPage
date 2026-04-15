@@ -3,8 +3,8 @@ import { describe, expect, test } from 'vitest';
 import { normaliseKey } from '#shared/pronouns/buildPronoun.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import { loadTsv } from '~~/server/loader.ts';
-import { localesWithConfig } from '~~/test/locale/locales.ts';
-import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
+import { localesWithConfig } from '~~/test/src/locales.ts';
+import { testValidMessageFormat2 } from '~~/test/src/mf2.ts';
 
 const localesWithPronouns = localesWithConfig.filter(({ config }) => config.pronouns.enabled);
 
