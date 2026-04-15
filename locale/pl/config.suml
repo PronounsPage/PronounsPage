@@ -689,23 +689,23 @@ api:
     enabled: true
     route: 'api'
     examples:
-        pronouns_all: ['/api/public/v2/pronouns']
+        pronouns_all: ['/api/public/v3/pronouns']
         pronouns_one:
-            - '/api/public/v2/pronouns/ono/jej'
-            - '/api/public/v2/pronouns/ono/jej?examples[]=Czy%20chcia%C5%82%7Bverb_end_inter%7Dby%C5%9B%20skorzysta%C4%87%20z%20naszej%20oferty%3F%7CCzy%20chci%7Bverb_middle_inter%7Dby%C5%9Bcie%20skorzysta%C4%87%20z%20naszej%20oferty%3F%7C0'
-        pronouns_banner: ['/api/public/v2/banner/onu.png']
+            - '/api/public/v3/pronouns/ono/jej'
+            - '/api/public/v3/pronouns/ono/jej?examples[]=Czy%20chcia%C5%82%7Bverb_end_inter%7Dby%C5%9B%20skorzysta%C4%87%20z%20naszej%20oferty%3F%7CCzy%20chci%7Bverb_middle_inter%7Dby%C5%9Bcie%20skorzysta%C4%87%20z%20naszej%20oferty%3F%7C0'
+        pronouns_banner: ['/api/public/v3/banner/onu.png']
 
-        sources_all: ['/api/public/v2/sources']
-        sources_one: ['/api/public/v2/sources/01F1JDD446TNY56PQG7E6MFRRH']
+        sources_all: ['/api/public/v3/sources']
+        sources_one: ['/api/public/v3/sources/01F1JDD446TNY56PQG7E6MFRRH']
 
-        nouns_all: ['/api/public/v2/nouns']
-        nouns_search: ['/api/public/v2/nouns/search/ateis']
+        nouns_all: ['/api/public/v3/nouns']
+        nouns_search: ['/api/public/v3/nouns/search/ateis']
 
-        inclusive_all: ['/api/public/v2/inclusive']
-        inclusive_search: ['/api/public/v2/inclusive/search/cygan']
+        inclusive_all: ['/api/public/v3/inclusive']
+        inclusive_search: ['/api/public/v3/inclusive/search/cygan']
 
-        terms_all: ['/api/public/v2/terms']
-        terms_search: ['/api/public/v2/terms/search/apłciow']
+        terms_all: ['/api/public/v3/terms']
+        terms_search: ['/api/public/v3/terms/search/apłciow']
 
-        profile_get: ['/api/public/v2/profile/get/andrea']
-        user_socialLookup: ['/api/public/v2/user/social-lookup/twitter/neutratywy']
+        profile_get: ['/api/public/v3/profile/get/andrea']
+        user_socialLookup: ['/api/public/v3/user/social-lookup/twitter/neutratywy']
