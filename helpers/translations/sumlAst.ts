@@ -92,7 +92,7 @@ export class SingleLineScalarNode {
     constructor(
         public value: null | boolean | number | string | Date,
         public formatting: FormattingNode[],
-        public comment: string | undefined,
+        public comment: string | undefined = undefined,
     ) { }
 
     get separator() {

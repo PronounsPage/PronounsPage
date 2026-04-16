@@ -7,7 +7,6 @@ import type {
     GrammarTableDefinition,
     GrammarTablesDefinition, VariantsFromBaseConverter,
 } from '#shared/language/grammarTables.ts';
-import { MorphemeValues } from '#shared/language/morphemes.ts';
 
 const getGrammarTableDefinitions = (grammarTablesDefinition: GrammarTablesDefinition): GrammarTableDefinition[] => {
     let grammarTableDefinitions: (GrammarTableDefinition | string)[];
@@ -39,7 +38,7 @@ export const checkContainsValidMorphemes = (
     morphemes: string[],
 ) => {
     for (const plural of [false, true]) {
-        const exampleValues = { morphemeValues: new MorphemeValues({}), plural };
+        const exampleValues = { morphemeValues: {}, plural };
         const cellParts = getCellParts(grammarTablesDefinition, variantsFromBaseConverter, exampleValues);
         for (const cellPart of cellParts) {
             expect(morphemes).toContain(cellPart.morpheme);

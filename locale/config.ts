@@ -236,7 +236,7 @@ interface ExampleCategory {
     name: string;
     /**
      * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme.
-     * if not present, example categories must be assigned to examples using the comma-separated "categories" column in examples.tsv
+     * if not present, example categories must be assigned to examples using the "categories" field in examples.suml
      */
     morphemes?: string[];
     /**

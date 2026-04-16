@@ -12,13 +12,15 @@ import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
+import { Example } from '#shared/language/examples.ts';
+import type { ExampleSource } from '#shared/language/examples.ts';
 import { parseEnrichMarkdown } from '#shared/mdc.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { MarkdownPost } from '#shared/types/blog.ts';
 import { calendarEventsByLocale } from '~~/locale/calendar.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
+import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 
@@ -95,10 +97,10 @@ export const loadPronounLibrary = async (locale: LocaleCode): Promise<PronounLib
     });
 };
 
-const pronounExamplesByLocale: Map<LocaleCode, PronounExamplesData[]> = new Map();
-export const loadPronounExamples = async (locale: LocaleCode): Promise<PronounExamplesData[]> => {
+const pronounExamplesByLocale: Map<LocaleCode, Example[]> = new Map();
+export const loadPronounExamples = async (locale: LocaleCode): Promise<Example[]> => {
     return setDefault(pronounExamplesByLocale, locale, async () => {
-        return loadTsv<PronounExamplesData>(`locale/${locale}/pronouns/examples.tsv`);
+        return (await loadSuml<ExampleSource[]>(`locale/${locale}/pronouns/examples.suml`)).map(Example.parse);
     });
 };
 

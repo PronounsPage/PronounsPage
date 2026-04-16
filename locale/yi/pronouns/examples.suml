@@ -1,0 +1,13 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{איך טראַכט ‎אַז {#morpheme name=pronoun_n /} איז זייער ליב.}}
+    plural {{איך טראַכט ‎אַז {#morpheme name=pronoun_n /} זענען זייער ליב.}}
+- 'איז דאָס {#morpheme name=pronoun_g /} הויז?'
+- 'איך האָב {#morpheme name=pronoun_d /} ערשט לעצטנס באַגעגנט.'
+- 'איך פֿאַרשטיי {#morpheme name=pronoun_a /} זייער גוט.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{איז דאָס {#morpheme name=pronoun_n /}, {#morpheme name=article_n /} וואָס האָט גערופן?}}
+    plural {{זענען דאָס {#morpheme name=pronoun_n /}, {#morpheme name=article_n /} וואָס האָבן גערופן?}}

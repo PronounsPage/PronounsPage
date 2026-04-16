@@ -118,6 +118,13 @@ describe.each(localesWithNounsData)('$code', async ({ code, config }) => {
             }
         });
     }
+    if (nounsData.examples) {
+        const exampleSources = nounsData.examples.map((exampleSource, index) => ({
+            key: index.toString(),
+            text: exampleSource,
+        }));
+        await testValidMessageFormat2(exampleSources, ['text'], code, false);
+    }
     if (nounsData.classes) {
         test('classes have valid example stems', () => {
             for (const nounClass of Object.values(nounsData.classes!)) {

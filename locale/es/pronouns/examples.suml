@@ -1,0 +1,8 @@
+- 'Creo que {#morpheme name=pronoun /} es muy querid{#morpheme name=inflection /}.'
+- 'Llamé a mi herman{#morpheme name=inflection /} esta mañana y me dijo que estará ocupad{#morpheme name=inflection /} esta tarde.'
+- 'A mi amiga la quiero, pero a mi novi{#morpheme name=inflection /} {#morpheme name=direct_object_pronoun /} amo mucho.'
+- '{#morpheme name=plural_definite_article capitalise=true /} activistas progresiv{#morpheme name=inflection /}s están presionando para la aceptación de los pronombres neutros.'
+- 'Se acerca la navidad y no sé qué regalos comprar para {#morpheme name=plural_pronoun /}.'
+- '{#morpheme name=definite_article capitalise=true /} dueñ{#morpheme name=inflection /} de esta tienda es una persona amable.'
+- '{#morpheme name=plural_direct_object_pronoun capitalise=true /} vi anoche pero no me reconocieron.'
+- 'Es {#morpheme name=indefinite_article /} estudiante muy list{#morpheme name=inflection /}.'

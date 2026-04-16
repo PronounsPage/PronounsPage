@@ -1,0 +1,48 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun /}가 착하다 생각합니다.}}
+    plural {{{#morpheme name=pronoun /}들이 착하다 생각합니다.}}
+-
+    text: |
+        .input {$pronoun.numerusHonorific :string}
+        .match $pronoun.numerusHonorific
+        * {{{#morpheme name=pronoun /}분이 착하다 생각합니다.}}
+        plural {{{#morpheme name=pronoun /}분들이 착하다 생각합니다.}}
+    isHonorific: true
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun /}에게 {#morpheme name=pronoun /}의 연필을 빌려 달라고 했습니다.}}
+    plural {{{#morpheme name=pronoun /}들에게 {#morpheme name=pronoun /}들의 연필을 빌려 달라고 했습니다.}}
+-
+    text: |
+        .input {$pronoun.numerusHonorific :string}
+        .match $pronoun.numerusHonorific
+        * {{{#morpheme name=pronoun /}분에게 {#morpheme name=pronoun /}분의 연필을 빌려 달라고 했습니다.}}
+        plural {{{#morpheme name=pronoun /}분들에게 {#morpheme name=pronoun /}분들의 연필을 빌려 달라고 했습니다.}}
+    isHonorific: true
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun /}가 {#morpheme name=pronoun /}의 집이라고 했습니다.}}
+    plural {{{#morpheme name=pronoun /}들이 {#morpheme name=pronoun /}들의 집이라고 했습니다.}}
+-
+    text: |
+        .input {$pronoun.numerusHonorific :string}
+        .match $pronoun.numerusHonorific
+        * {{{#morpheme name=pronoun /}분이 {#morpheme name=pronoun /}분의 집이라고 했습니다.}}
+        plural {{{#morpheme name=pronoun /}분들이 {#morpheme name=pronoun /}분들의 집이라고 했습니다.}}
+    isHonorific: true
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun /}가 {#morpheme name=pronoun /} 자신이 하겠다고 했습니다.}}
+    plural {{{#morpheme name=pronoun /}들이 {#morpheme name=pronoun /}들 자신이 하겠다고 했습니다.}}
+-
+    text: |
+        .input {$pronoun.numerusHonorific :string}
+        .match $pronoun.numerusHonorific
+        * {{{#morpheme name=pronoun /}분이 {#morpheme name=pronoun /}분 자신이 하겠다고 했습니다.}}
+        plural {{{#morpheme name=pronoun /}분들이 {#morpheme name=pronoun /}분들 자신이 하겠다고 했습니다.}}
+    isHonorific: true

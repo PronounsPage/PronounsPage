@@ -1,0 +1,60 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Eg haldi {#morpheme name=pronoun_nominative /} er fitt{#morpheme name=adjective_ur__ /}.}}
+    plural {{Eg haldi {#morpheme name=pronoun_nominative /} eru fitt{#morpheme name=adjective_ir_ar_ /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Eg møtti {#morpheme name=pronoun_dative /} stutt síðani.}}
+    plural {{Eg møtti {#morpheme name=pronoun_dative /} stutt síðani.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Er hattar {#morpheme name=pronoun_genitive /} hundur?}}
+    plural {{Er hattar {#morpheme name=pronoun_genitive /} hundur?}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_nominative capitalise=true /} fortaldi mær at húsið er {#morpheme name=pronoun_genitive /}.}}
+    plural {{{#morpheme name=pronoun_nominative capitalise=true /} fortaldu mær at húsið er {#morpheme name=pronoun_genitive /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_nominative capitalise=true /} segði at {#morpheme name=pronoun_nominative /} vil heldur gera tað sjálv{#morpheme name=adjective_ur__t /}.}}
+    plural {{{#morpheme name=pronoun_nominative capitalise=true /} søgdu at {#morpheme name=pronoun_nominative /} vilja heldur gera tað sjálv{#morpheme name=adjective_ir_ar_ /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_nominative capitalise=true /} er so v{#morpheme name=adjective_a_oe_a /}k{#morpheme name=adjective_ur_ur_urt /}.}}
+    plural {{{#morpheme name=pronoun_nominative capitalise=true /} eru so v{#morpheme name=adjective_a_a_oe /}k{#morpheme name=adjective_ir_ar_ur /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_nominative capitalise=true /} svaraði telefonini.}}
+    plural {{{#morpheme name=pronoun_nominative capitalise=true /} svaraðu telefonini.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Eg tosaði við {#morpheme name=pronoun_accusative /} í gjár.}}
+    plural {{Eg tosaði við {#morpheme name=pronoun_accusative /} í gjár.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Hevur tú hug at fara í biograf saman við {#morpheme name=pronoun_dative /}?}}
+    plural {{Hevur tú hug at fara í biograf saman við {#morpheme name=pronoun_dative /}?}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Mín yndislitur er lilla, {#morpheme name=pronoun_genitive /} er gult.}}
+    plural {{Mín yndislitur er lilla, {#morpheme name=pronoun_genitive /} er gult.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Eg haldi at {#morpheme name=pronoun_nominative /} er "slay".}}
+    plural {{Eg haldi at {#morpheme name=pronoun_nominative /} eru "slay".}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_nominative capitalise=true /} vil sparka fótbólt.}}
+    plural {{{#morpheme name=pronoun_nominative capitalise=true /} vilja sparka fótbólt.}}

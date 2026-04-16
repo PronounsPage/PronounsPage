@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { Pronoun, PronounExample } from '#shared/classes.ts';
+import type { Pronoun } from '#shared/classes.ts';
 import type { Example } from '#shared/language/examples.ts';
 import type { GrammarTableDefinition } from '#shared/language/grammarTables.ts';
 
 const props = defineProps<{
     pronoun: Pronoun;
     counter: number;
-    pronounExamples: PronounExample[];
+    examples: Example[];
     comprehensive: boolean;
 }>();
 
@@ -23,10 +23,6 @@ const grammarTables = computed((): (GrammarTableDefinition | string)[] => {
 });
 
 const exampleValues = computed(() => props.pronoun.toExampleValues(props.counter));
-
-const examples = computed((): Example[] => {
-    return props.pronounExamples.map((pronounExample) => pronounExample.example(props.pronoun, props.counter));
-});
 </script>
 
 <template>
