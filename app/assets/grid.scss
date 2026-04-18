@@ -12,8 +12,24 @@
     width: unset;
 }
 
+.grid-noun-declension-condensed {
+    grid-template-columns: max-content 1fr;
+}
+
+.grid-noun-declension {
+    grid-template-columns: max-content max-content 1fr;
+}
+
+.grid-cols-subgrid {
+    grid-template-columns: subgrid;
+}
+
 .col-span-2 {
     grid-column: span 2;
+}
+
+.col-span-3 {
+    grid-column: span 3;
 }
 
 .col-start-3 {

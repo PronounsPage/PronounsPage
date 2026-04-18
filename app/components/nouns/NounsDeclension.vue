@@ -32,17 +32,27 @@ const firstDeclension = computed(() => {
 </script>
 
 <template>
-    <ul v-if="declensionByCase" class="list-unstyled small mb-0">
+    <ul
+        v-if="declensionByCase"
+        class="list-unstyled small mb-0 d-grid"
+        :class="condense ? 'grid-noun-declension-condensed' : 'grid-noun-declension'"
+    >
         <li
             v-for="(declensionVariant, caseAbbreviation) of declensionByCase"
             :key="caseAbbreviation"
-            class="text-nowrap"
+            class="d-grid grid-cols-subgrid gap-1 align-items-center"
+            :class="condense ? 'col-span-2' : 'col-span-3'"
         >
-            <strong>
-                {{ capitalise(caseAbbreviation) }}
-                <small v-if="!condense">({{ nounsData.cases?.[caseAbbreviation] }})</small>
-            </strong>
-            <Spelling :text="decline(word.stems, declensionVariant).map(spelling => `${articles?.[caseAbbreviation] ?? ''}${spelling}`).join(' / ')" />
+            <strong class="text-end">{{ capitalise(caseAbbreviation) }}</strong>
+            <strong v-if="!condense" class="small">({{ nounsData.cases?.[caseAbbreviation] }})</strong>
+            <span class="text-nowrap">
+                <template v-for="(spelling, index) of decline(word.stems, declensionVariant)" :key="word">
+                    <template v-if="index > 0">
+                        /
+                    </template>
+                    <Spelling :text="`${articles?.[caseAbbreviation] ?? ''}${spelling}`" />
+                </template>
+            </span>
         </li>
     </ul>
     <Spelling v-else :text="firstDeclension" />
