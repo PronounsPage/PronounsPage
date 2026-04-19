@@ -244,30 +244,19 @@ terminology:
     definition: 'Signifo'
     info:
         - >
-            En multaj lingvoj terminoj rilataj al {#link to=|/terminologio?filter=glat|}GLATIK+{/link} ofte venas el la
-            angla. En Esperanto krom vortoj kiel {#link to=|/terminologio?filter=gejo|}gejo{/link}, kiuj enkondukas
-            novajn radikojn, estas ankaŭ tiaj kiel {#link to=|/terminologio?filter=samseksemo|}samseksemo{/link}, kiuj
-            uzas ekzistantajn radikojn. Ĉi tiu glosaro prezentas terminojn, ties difinojn kaj ekvivalentojn en aliaj
-            lingvoj.
+            Ĉi tiu terminaro prezentas kaj difinas esperantajn {#link to=|/terminologio?filter=glat|}GLAT-ajn{/link}
+            terminojn kaj proponatajn de Pronomejo.net kaj jam uzatajn. Ĝi unuavice uzas la {#link
+            to=|/terminologio?filter=iĉismo|}sufikson «-iĉ»{/link} kaj distingas inter {#link
+            to=|/terminologio?filter=genro|}genro{/link} kaj {#link to=|/terminologio?filter=sekso|}sekso{/link}. Multaj
+            terminoj kaj la maniero esperantigi anglalingvajn terminojn venas el la «{#link
+            to=|https://tersiso.net/|}Terminaro pri Seksa Identeco kaj Seksa Orientiĝo{/link}» de Markos KRAMER kaj Robin
+            VAN DER VLIET (kiu mem unuavice uzas la radikon «seks» celante genron).
         - >
-            Memoru, ke pro sia naturo identecoj estas subjektivaj kaj flekseblaj. La komunumo kolektis ĉi tie la plej
-            vaste akceptitajn difinojn de kviraj terminoj, sed la terminaro ne estu traktata kiel aŭtoritato pri la temo.
-            La sola aŭtoritato pri onia identeco kaj vortoj plej taŭge ĝin eksplikantaj estas… oni mem.
-        - >
-            Prezentataj ĉi tie esperantaj {#bold}nomoj de orientiĝoj{/bold}, kaj {#link to=|/terminologio?filter=seksa
-            orientiĝo|}seksaj{/link} kaj {#link to=|/terminologio?filter=romantika orientiĝo|}romantikaj{/link}, finiĝas
-            per «-emo» (ekz. {#link to=|/terminologio?filter=neromantikemo|}neromantikemo{/link}). Ĉiam eblas el ili fari
-            adjektivan formon («-ema», ekz. neromantikema) aŭ uzi la finaĵon «-ulo» por nomi homon apartenantan al iu
-            orientiĝo (ekz. neromantikemulo = neromantikema persono).
-        - >
-            Norma Esperanto ne distingas inter {#link to=|/terminologio?filter=sekso|}sekso{/link} kaj {#link
-            to=|/terminologio?filter=genro|}genro{/link}, ĝi uzas la vorton «sekso» por ambaŭ, eventuale klarigante la
-            duan kiel «socia sekso» aŭ simile, dum «genro» signifas ne homan sed gramatikan genron (kaj alian nerilatan
-            biologian kategorion, vidu en {#link to=|https://vortaro.net/#genro_kd|}PIV{/link}). Pro tio multe da homoj
-            anstataŭ «{#link to=|/terminologio?filter=transgenreco|}transgenrulo{/link}» diras «transseksulo», kies angla
-            ekvivalento havas {#link to=|/terminologio?filter=transgenreco|}alian, polemikan signifon{/link}.
-            {#bold}Tamen lastatempe ekuziĝis la nova signifo de «genro»{/bold} funkcianta same kiel la angla «gender» kaj
-            ĝi estas uzata en ĉi tiu terminaro.
+            La difinoj estas bazitaj ĉefe sur la anglalingva terminaro de {#link
+            to=|https://en.pronouns.page/terminology|}Pronouns.page{/link}. Memoru, ke pro sia naturo identecoj estas
+            subjektivaj kaj flekseblaj. La komunumo kolektis ĉi tie la plej vaste akceptitajn difinojn de kviraj
+            terminoj, sed la terminaro ne estu traktata kiel aŭtoritato pri la temo. La sola aŭtoritato pri onia identeco
+            kaj vortoj plej taŭge ĝin eksplikantaj estas… oni mem.
 faq:
     header: 'Oftaj demandoj'
     headerLong: 'Oftaj demandoj'
@@ -989,7 +978,7 @@ english:
             Recently some people started using {#bold}“ge-” meaning “…of any gender/sex” instead{/bold} and not only with plural, but {#bold}with singular words{/bold} as well, making them gender neutral. For example saying “gepatro” meaning a parent of any gender. Despite “amiko” (friend) being considered gender neutral, it is advisable to use “gekoramiko” for a romantic partner as “koramiko” may still be understood as “boyfriend”.
         - |
             “{#bold}-iĉ{/bold}” is a non-standard but recently popular masculine suffix that works like “-in”. In an ideal word, “patriĉo” would mean “father” and “patro” could mean “parent”, however, users of “-iĉ” know that they would be misunderstood if they started using words like “patro” as neutral today.
-            The intention behind “-iĉ” is to prevent masculine from being default in the language. When “man” is “viriĉo”, “virino” doesn’t sounds like just an addition to man. Some, including Pronomejo.net go further and avoid the words “viro” and “virino” altogether using “uliĉo” and “ulino” instead (although these do not determine maturity). The suffix “-iĉ” is not only for people, “bull” can be “boviĉo” instead of “virbovo”.
+            The intention behind “-iĉ” is to prevent masculine from being default in the language. When “man” is “viriĉo”, “virino” doesn’t sounds like just an addition to man. Some (including this website) go further and avoid the words “viro” and “virino” altogether using “uliĉo” and “ulino” instead (although these do not determine maturity). The suffix “-iĉ” is not only for people, “bull” can be “boviĉo” instead of “virbovo”.
             “-iĉ” is not random, it is based on the diminutive masculine suffix “-ĉj” in analogy to “-in” sharing the letter “n” with “-nj”.
         - |
             “{#bold}-ip{/bold}” is a non-standard {#bold}non-binary suffix{/bold}. It is used the same way as “-in” and “-iĉ” but for people who don’t identify either as a man or a woman. So “patripo” is a non-binary parent and “amikipo” is a non-binary friend. Mind that it is NOT a gender neutral suffix.
