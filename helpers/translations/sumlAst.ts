@@ -178,6 +178,7 @@ export class FoldedStringNode {
     }
 }
 
+// TODO handle !!include in usages
 export const parse = (value: string): Node => {
     value = value.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
     const parser = new Parser();
