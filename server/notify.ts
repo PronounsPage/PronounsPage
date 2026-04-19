@@ -10,6 +10,7 @@ import type { UserRow } from './utils/user.ts';
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
+import { findLocaleDescription } from '~~/locale/locales.ts';
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {
@@ -27,6 +28,19 @@ async function notify() {
     const db = new MainDatabase();
 
     const awaitingModeration = [
+        ...await db.all<{ type: 'reports'; locale: LocaleCode; c: number }>(SQL`
+            SELECT 'reports' as type, null as locale, count(*) as c
+            FROM reports
+            WHERE isHandled = 0
+        `),
+        ...await db.all<{ type: 'ban-proposals'; locale: LocaleCode; c: number }>(SQL`
+            SELECT 'ban-proposals' as type, null as locale, (
+                SELECT count(*)
+                FROM ban_proposals p
+                         LEFT JOIN users u ON p.userId = u.id
+                WHERE u.bannedBy IS NULL
+            ) as c
+        `),
         ...await db.all<{ type: 'nouns'; locale: LocaleCode; c: number }>(SQL`
             SELECT 'nouns' as type, locale, count(*) as c
             FROM nouns
@@ -63,19 +77,6 @@ async function notify() {
             WHERE status = 0 OR status = 1
             GROUP BY locale
         `),
-        ...await db.all<{ type: 'reports'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'reports' as type, null as locale, count(*) as c
-            FROM reports
-            WHERE isHandled = 0
-        `),
-        ...await db.all<{ type: 'ban-proposals'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'ban-proposals' as type, null as locale, (
-                SELECT count(*)
-                FROM ban_proposals p
-                    LEFT JOIN users u ON p.userId = u.id
-                WHERE u.bannedBy IS NULL
-            ) as c
-        `),
     ].filter((r) => r.c > 0);
 
     if (!awaitingModeration.length) {
@@ -89,15 +90,15 @@ async function notify() {
         WHERE roles != '' AND roles != '*-external'
     `);
 
-    const awaitingModerationGrouped: Record<string, { [k: string]: number }> = {};
+    const awaitingModerationGrouped: Record<string, { [k: string]: { [k: string]: number } }> = {};
     let count = 0;
     for (const m of awaitingModeration) {
         for (const admin of admins) {
             const area = (['reports', 'ban-proposals'].includes(m.type) ? 'users' : m.type) as PermissionAreas;
-            if ((isGrantedForUser(admin, m.locale, area)) &&
-                shouldNotify(admin.adminNotifications)) {
+            if ((isGrantedForUser(admin, m.locale, area)) && shouldNotify(admin.adminNotifications)) {
                 awaitingModerationGrouped[admin.email] ||= {};
-                awaitingModerationGrouped[admin.email][`${m.locale || '*'}-${m.type}`] = m.c;
+                awaitingModerationGrouped[admin.email][m.locale || '*'] ||= {};
+                awaitingModerationGrouped[admin.email][m.locale || '*'][m.type] = m.c;
             }
         }
         count += m.c;
@@ -110,9 +111,30 @@ async function notify() {
             continue;
         }
         const stats = awaitingModerationGrouped[email];
+        
+        let statsHtml = '<ul>';
+        let countForAdmin = 0;
+        for (const [locale, areas] of Object.entries(awaitingModerationGrouped[email])) {
+            const localeName = locale === '*' ? 'Global' : findLocaleDescription(locale as LocaleCode).name;
+            statsHtml += `<li><strong>${localeName}</strong><ul>`;
+            for (const [area, count] of Object.entries(areas)) {
+                statsHtml += `<li>${area}: ${count}`;
+                countForAdmin += count;
+            }
+            statsHtml += `</ul></li>`;
+        }
+
         console.log('Sending email:', email, stats);
 
-        await mailer(email, 'moderationSummary', await loadTranslator('_'), { stats });
+        await mailer(
+            email,
+            'moderationSummary',
+            await loadTranslator('_'),
+            {
+                count: countForAdmin,
+                stats: statsHtml,
+            },
+        );
     }
 
     await db.close();
