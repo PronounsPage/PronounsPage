@@ -1,9 +1,0 @@
-enabled: true
-published: true
-route: 'imiona'
-legally: true
-count: true
-countSex: { M: 'mars', K: 'venus' }
-countOrdinal: { 1: 'pierwsze imię', 2: 'drugie imię' }
-namedays: true
-

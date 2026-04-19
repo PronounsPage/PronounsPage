@@ -1,6 +1,0 @@
-enabled: true
-route: 'kontakt'
-team:
-    enabled: true
-    route: 'kolektyw-rjn'
-
