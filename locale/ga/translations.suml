@@ -8,8 +8,7 @@ home:
     headerLong: 'Liosta de fhorainmneacha'
     welcome: 'Fáilte go pronouns.page!'
     skipToContent: 'Léim go ábhar'
-    intro: >
-        Tá muid ag cruthú foinse eolais faoi bhéarlagair neamh-dhéanartha agus inscne neodracha.
+    intro: 'Tá muid ag cruthú foinse eolais faoi téarmaíocht neamh-dhéanartha agus inscne neodracha.'
     why: 'Céard é an scéal le forainmneacha'
     about:
         - >
@@ -55,10 +54,8 @@ home:
             {#bold}Meas{/bold}
             – ionas go léirítear meas ar fhorainmneacha {#italics}daoine eile{/italics}
         inclusivity: >
-            {#bold}Uileghabháileacht{/bold}
-            – ionas nuair a luann muid duine nach bhfuil aithne againn orthu, nó grúpa de dhaoine,
-            nach nglacann muid leis a n-inscne agus nach bhfágtar amach iad ar chús ar bith.
-
+            {#bold}Uileghabháileacht{/bold} – ionas nuair a luann muid duine nach bhfuil aithne againn orthu, nó grúpa de
+            dhaoine, nach nglacann muid leis a n-inscne agus nach bhfágtar amach iad ar chúis ar bith.
     million: 'Táimid ag ceiliúradh 1 milliún cúntas clárathaithe! Go raibh maith agaibh!'
 pronouns:
     header: 'Forainmneacha'
@@ -583,7 +580,7 @@ user:
     logout: 'Logáil amach as @{$username}'
     avatar:
         change: 'Athraigh d''abhatár'
-        social: 'Is féidir leat abhatáir ó cuntais nasctha a úsáid anseo freisin – níl ort ach brú air sa liosta thíos.'
+        social: 'Is féidir leat abhatáir ó chuntais nasctha a úsáid anseo freisin – níl ort ach brú air sa liosta thíos.'
     deleteAccount: 'Scrios an cuntas @{$username}'
     socialConnection:
         header: 'Bealaí Logáil Isteach'
@@ -640,6 +637,7 @@ crud:
     remove: 'Bain'
 search:
     header: 'Cuardaigh'
+    tooShort: 'Tosnaigh ag cuardú trí ar a laghad 3 charactar a chlóscríobh'
 footer:
     links: 'Dul i dteagmháil, meáin shóisialta'
     legal: 'Dlí'
