@@ -9,8 +9,8 @@ import type { UserRow } from './utils/user.ts';
 
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
-import type { LocaleCode } from '~~/locale/locales.ts';
 import { findLocaleDescription } from '~~/locale/locales.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {
@@ -111,7 +111,7 @@ async function notify() {
             continue;
         }
         const stats = awaitingModerationGrouped[email];
-        
+
         let statsHtml = '<ul>';
         let countForAdmin = 0;
         for (const [locale, areas] of Object.entries(awaitingModerationGrouped[email])) {
