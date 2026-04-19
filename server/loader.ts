@@ -1,12 +1,13 @@
 import fs from 'node:fs/promises';
 
 import Papa from 'papaparse';
-import Suml from 'suml';
+
+import { readSumlFile } from '../shared/suml.ts';
 
 import { rootDir } from './paths.ts';
 
 export const loadSuml = async <T = unknown>(path: string): Promise<T> => {
-    return new Suml().parse(await fs.readFile(`${rootDir}/${path}`, 'utf-8')) as T;
+    return readSumlFile<T>(`${rootDir}/${path}`);
 };
 
 export const tsvParseConfig = {

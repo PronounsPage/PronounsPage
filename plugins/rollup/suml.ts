@@ -1,7 +1,6 @@
-import fs from 'node:fs';
-
 import type { TransformResult, Plugin } from 'rollup';
-import Suml from 'suml';
+
+import { readSumlFile } from '../../shared/suml.ts';
 
 const replacer = (key: string, value: unknown): unknown => {
     if (value === Infinity) {
@@ -21,10 +20,10 @@ export default (): Plugin => {
         name: 'transform-suml',
         async transform(code, id): Promise<TransformResult> {
             if (/\.suml$/.test(id)) {
-                const suml = new Suml();
-                const source = await fs.promises.readFile(id, 'utf8');
+                const parsed = await readSumlFile(id);
+
                 return {
-                    code: `export default ${JSON.stringify(suml.parse(source), replacer)}`.replace(/"<<<{{{([^}]*)}}}>>>"/g, '$1'),
+                    code: `export default ${JSON.stringify(parsed, replacer)}`.replace(/"<<<{{{([^}]*)}}}>>>"/g, '$1'),
                     map: { mappings: '' },
                 };
             }
