@@ -17,10 +17,12 @@ const comment = ref('');
 
 const isNegative = computed(() => MUTUAL_AID_REACTIONS[props.reaction]?.isNegative ?? false);
 
-const canConfirm = computed(() => !isNegative.value || comment.value.trim().length > 0);
+const canSubmit = computed(() => !isNegative.value || comment.value.trim().length > 0);
 
-const onConfirm = () => {
-    if (!canConfirm.value) { return; }
+const submitReaction = () => {
+    if (!canSubmit.value) {
+        return;
+    }
     emit('confirm', comment.value.trim());
 };
 </script>
@@ -54,15 +56,15 @@ const onConfirm = () => {
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-dark" @click="emit('cancel')">
-                            {{ $t('confirm.no') }}
+                            {{ $t('confirm.dismiss') }}
                         </button>
                         <button
                             type="button"
                             :class="['btn', isNegative ? 'btn-danger' : 'btn-primary']"
-                            :disabled="!canConfirm"
-                            @click="onConfirm"
+                            :disabled="!canSubmit"
+                            @click="submitReaction"
                         >
-                            {{ $t('confirm.yes') }}
+                            {{ $t('mutualAid.reactions.submit') }}
                         </button>
                     </div>
                 </template>
