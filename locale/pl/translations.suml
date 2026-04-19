@@ -1365,7 +1365,7 @@ contact:
             - 'Formy używane przez nas jako grupę: {#link to=|/ona/ich|}ona/ich/-łośmy{/link}{#break/}(np. „zrobiłośmy”, „ogłosiłoście”)'
         logo: 'Logo kolektywu to połączenie symbolu transpłciowości z chmurką dialogową symbolizującą język.'
         members: 'Obecny skład'
-        member: 'Osoba członkowska kolektywu'
+        member: 'Os. członkowska kolektywu'
         upcoming: 'Nadchodzące wersje językowe'
         credentials:
             header: 'Kwalifikacje'
@@ -1652,9 +1652,17 @@ profile:
     column: 'Kolumna'
     opinions:
         header: 'Legenda/opinie'
+        info: >
+            Możesz nadawać różnym elementom swojego profilu (jak {#icon name=signature /} imionom, {#icon name=tags /}
+            zaimkom czy {#icon name=scroll /} słowom) kategorie, używając opinii z listy poniżej. Domyślnie jest pięć
+            opinii, ale możesz dodawać też swoje własne. {#break /} Nastawienie pomaga aplikacji zrozumieć, jak opisy
+            stworzone dla ludzi powinny zostać pogrupowane według wartości zrozumiałych dla komputera. Na przykład trzy
+            pierwsze zaimki z najlepszymi ocenami pojawią się w podglądzie twojego profilu.
+        icon: 'Ikona'
         description: 'Opis'
         colour: 'Kolor fontu'
         colours:
+            _: 'Domyślny'
             pink: 'Różowy'
             red: 'Czerwony'
             orange: 'Pomarańczowy'
@@ -1667,11 +1675,18 @@ profile:
             grey: 'Szary'
         style: 'Styl tekstu'
         styles:
+            _: 'Normalny'
             bold-italics: 'Pogrubiony & kursywa'
             bold: 'Pogrubiony'
             italics: 'Kursywa'
             small: 'Mały'
             spoiler: 'Schowany (spoiler, ostrzeżenie)'
+        sentiment: 'Nastawienie'
+        sentiments:
+            0: 'Neutralne'
+            1: 'Pozytywne'
+            2: 'Preferowane'
+            -1: 'Negatywne'
         validation:
             missingIcon: 'Ikona jest wymagana'
             missingDescription: 'Opis jest wymagany'
@@ -1951,6 +1966,7 @@ crud:
         invalidLink: 'Niepoprawny format URL'
     alt: 'Opis obrazka'
     resetFilter: 'Zresetuj filtr'
+    select: 'Wybierz…'
 
 search:
     header: 'Szukaj'
