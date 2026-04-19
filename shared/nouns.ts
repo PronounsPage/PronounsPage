@@ -129,6 +129,14 @@ interface NounStem {
     example: string;
 }
 
+export type NounClassGroupKey = string;
+export interface NounClassGroup {
+    name: string;
+    classes: NounClassKey[];
+    open?: boolean;
+    description: string;
+}
+
 export type NounClassKey = string;
 export interface NounClass {
     name: string;
@@ -282,10 +290,11 @@ export interface NounsData {
     examples?: ExamplesDefinition;
     grammarTables?: GrammarTableDefinition[];
     stems?: Record<NounStemKey, NounStem>;
+    classGroups?: Record<NounClassGroupKey, NounClassGroup>;
     classes?: Record<NounClassKey, NounClass>;
     classExample?: NounClassExample;
     declensions?: Record<NounDeclensionKey, NounDeclension>;
-    groups?: Record<NounConventionGroupKey, NounConventionGroup>;
+    conventionGroups?: Record<NounConventionGroupKey, NounConventionGroup>;
     conventions?: Record<NounConventionKey, NounConvention>;
 }
 

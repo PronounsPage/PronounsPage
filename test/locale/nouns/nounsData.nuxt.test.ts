@@ -31,7 +31,7 @@ describe.each(localesWithNounsData)('$code', async ({ code, config }) => {
         test('config.nouns.conventions.enabled requires properties in nouns/nounsData.suml', () => {
             expect(nounsData?.morphemes).toBeDefined();
             expect(nounsData?.conventions).toBeDefined();
-            expect(nounsData?.groups).toBeDefined();
+            expect(nounsData?.conventionGroups).toBeDefined();
             expect(nounsData?.classes).toBeDefined();
             expect(nounsData?.classExample).toBeDefined();
             expect(nounsData?.examples).toBeDefined();
@@ -89,9 +89,9 @@ describe.each(localesWithNounsData)('$code', async ({ code, config }) => {
             }
         });
     }
-    if (nounsData.conventions && nounsData.groups) {
+    if (nounsData.conventions && nounsData.conventionGroups) {
         test('convention groups reference conventions by key', () => {
-            for (const group of Object.values(nounsData.groups!)) {
+            for (const group of Object.values(nounsData.conventionGroups!)) {
                 expect(Object.keys(nounsData.conventions!)).toEqual(expect.arrayContaining(group.conventions));
             }
         });
@@ -129,6 +129,13 @@ describe.each(localesWithNounsData)('$code', async ({ code, config }) => {
             for (const nounClass of Object.values(nounsData.classes!)) {
                 expect(Object.keys(nounsData.stems!))
                     .toEqual(expect.arrayContaining(Object.keys(nounClass.exampleStems)));
+            }
+        });
+    }
+    if (nounsData.classes && nounsData.classGroups) {
+        test('class groups reference classes by key', () => {
+            for (const group of Object.values(nounsData.classGroups!)) {
+                expect(Object.keys(nounsData.classes!)).toEqual(expect.arrayContaining(group.classes));
             }
         });
     }

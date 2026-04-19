@@ -18,7 +18,7 @@ if (nounsData === undefined) {
 </script>
 
 <template>
-    <div v-if="hasDeclension(word, numerus, nounsData)" class="mb-3">
+    <div v-if="hasDeclension(word, numerus, nounsData)">
         <h5 class="h6">
             {{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T>
         </h5>

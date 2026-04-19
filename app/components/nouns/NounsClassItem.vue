@@ -20,18 +20,15 @@ const word = computed(() => buildNounWordForNounClassExample(props.nounClass, pr
 </script>
 
 <template>
-    <div
-        v-if="word && (hasDeclension(word, 'singular', nounsData) || hasDeclension(word, 'plural', nounsData))"
-        class="col-6 col-md-3 "
-    >
-        <h4 class="h5">
-            {{ nounClass.name }}
-        </h4>
-        <NounsClassExample
-            v-for="numerus of availableNumeri(config)"
-            :key="numerus"
-            :word
-            :numerus
-        />
+    <div v-if="word && (hasDeclension(word, 'singular', nounsData) || hasDeclension(word, 'plural', nounsData))" class="mb-3">
+        <h5>{{ nounClass.name }}</h5>
+        <div class="d-flex flex-column d-md-grid grid-cols-2 gap-3 ps-2">
+            <NounsClassExample
+                v-for="numerus of availableNumeri(config)"
+                :key="numerus"
+                :word
+                :numerus
+            />
+        </div>
     </div>
 </template>

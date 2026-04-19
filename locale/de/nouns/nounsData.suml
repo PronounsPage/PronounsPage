@@ -410,6 +410,32 @@ stems:
     partizip:
         name: 'Partizip'
         example: 'Partizip (Studierend bei Studierende)'
+
+classGroups:
+    häufig:
+        name: 'häufige Klassen'
+        classes: ['er,er,erin', '∅,en,in', 'e,en,in', '∅,e,in']
+        open: true
+        description: >
+            Die meisten Substantive lassen sich in unterschiedliche Klassen einteilen,
+            je nach dem wie sie bezüglich Geschlecht verändert werden.
+            Dazu ist es ausreichend, die veränderliche Endung im
+            maskulinen Singular, maskulinen Plural und femininen Singular zu betrachten.
+            Hat eine Form keine zusätzlichen Buchstaben, ist dies mit ∅ (Nullendung) bezeichnet.
+    umlautend:
+        name: 'umlautende Klassen'
+        classes: ['∅,en,¨in', 'e,en,¨in', '∅,¨e,¨in', 'er,ern,¨erin']
+        description: >
+            Teilweise ändert sich nicht nur die Endung, sondern zusätzlich wandelt sich ein Vokal im Stamm zum Umlaut.
+            Dies ist mit dem Zeichen ¨ notiert.
+    seltenere:
+        name: 'seltenere Klassen'
+        classes: ['erer,erer,erin', 'ier,ier,ierin', 'yer,yer,yerin', '∅,s,in', '∅,∅,in', 'er,er,e', 'i,is,in', 'o,os,a']
+        description: >
+            In einigen Substantivkonventionen führen einzelne Buchstaben vor einer häufigen Endung dazu,
+            dass diese nicht dem Schema einer häufigen Klasse folgen, sondern eine eigene Form bilden.
+            Diese sind hier zusammen mit anderen selteneren Klassen aufgeführt.
+
 classes:
     er,er,erin:
         name: '–er, –er, –erin'
@@ -505,7 +531,8 @@ classExample:
         g: 'der '
         d: 'den '
         a: 'die '
-groups:
+
+conventionGroups:
     binäre:
         name: 'Binäre Formen'
         conventions: ['maskulinum', 'femininum']

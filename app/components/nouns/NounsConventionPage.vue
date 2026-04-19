@@ -43,7 +43,7 @@ const examples = computed(() => {
 const exampleCategories = ExampleCategory.from(examples.value ?? [], nounsData.examples?.categories);
 
 const nounConventionGroup = computed(() => {
-    return Object.values(nounsData.groups ?? []).find((nounConventionGroup) => {
+    return Object.values(nounsData.conventionGroups ?? []).find((nounConventionGroup) => {
         return nounConventionGroup.conventions.includes(props.nounConvention.key);
     });
 });
@@ -106,14 +106,29 @@ const nounConventionGroup = computed(() => {
     </section>
 
     <section>
-        <div class="row d-flex">
-            <NounsClassItem
-                v-for="(nounClass, key) of nounsData.classes"
-                :key
-                :noun-class="{ ...nounClass, key }"
-                :noun-convention
-            />
-        </div>
+        <details
+            v-for="classGroup of entriesWithKeys(nounsData.classGroups ?? {})"
+            :key="classGroup.key"
+            class="border mb-3"
+            :open="classGroup.open"
+        >
+            <summary class="bg-light p-3">
+                <h4 class="h5 d-inline">
+                    <Spelling :text="classGroup.name" />
+                </h4>
+            </summary>
+            <div class="border-top p-3 pb-0">
+                <p>
+                    <Spelling :text="classGroup.description" />
+                </p>
+                <NounsClassItem
+                    v-for="classKey of classGroup.classes"
+                    :key="classKey"
+                    :noun-class="getWithKey(nounsData.classes, classKey)!"
+                    :noun-convention
+                />
+            </div>
+        </details>
     </section>
 
     <section v-if="nounConventionGroup">
