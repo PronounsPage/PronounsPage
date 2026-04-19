@@ -1,8 +1,12 @@
+import nodePath from 'node:path';
+
+import type { Linter } from 'eslint';
 import eslintPluginJsonSchemaValidator from 'eslint-plugin-json-schema-validator';
 import eslintPluginJsonc from 'eslint-plugin-jsonc';
 import eslintPluginYml from 'eslint-plugin-yml';
 
 import withNuxt from './.nuxt/eslint.config.mjs';
+import { resolveSumlIncludes } from './shared/suml.ts';
 
 export default withNuxt(
     {
@@ -71,6 +75,15 @@ export default withNuxt(
     {
         name: 'pronouns-page/suml',
         files: ['**/*.suml', '**/*.yml'],
+        processor: {
+            meta: { name: 'suml-include-processor' },
+            preprocess(text: string, filename: string): string[] {
+                return [resolveSumlIncludes(text, nodePath.dirname(filename))];
+            },
+            postprocess(messages: Linter.LintMessage[][]): Linter.LintMessage[] {
+                return messages.flat();
+            },
+        },
         rules: {
             'yml/flow-mapping-curly-spacing': ['warn', 'always'],
             'yml/no-irregular-whitespace': 'off',
