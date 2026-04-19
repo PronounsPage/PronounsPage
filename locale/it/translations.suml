@@ -1133,6 +1133,7 @@ crud:
     filter: 'Filtra'
     filterLong: 'Filtra la lista…'
     search: 'Cerca…'
+    all: 'Tutto'
     author: 'Aggiunta da'
     saved: 'Modifiche salvate con successo!'
     loginRequired: '{#link to=|/account|}Log in{/link} per inviare una proposta'
@@ -1149,6 +1150,7 @@ crud:
 search:
     header: 'Cerca'
     tooShort: 'Inizia a cercare digitando almeno tre caratteri '
+    tooLong: 'Non si possono cercare più di 256 caratteri'
     noResults: 'Nessun risultato per “{$query}” '
 
 form:
@@ -1432,6 +1434,8 @@ translationMode:
         in cui puoi modificare la traduzione e confrontarla con la versione inglese.
         Ricordati di cliccare il pulsante “applica i cambiamenti” quando hai finito. # “commit changes” sounded awkward when translated in Italian so I changed it to “apply changes”.
     logIn: 'Devi fare il login per proporre traduzioni'
+    translate: 'Traduci {$key}'
+    preview: 'Anteprima'
     changes: 'Cambiamenti'
     commit: 'Applica i cambiamenti'
     revert: 'Ripristina i cambiamenti'
@@ -1543,12 +1547,17 @@ flags_alt:
     _sex-work: 'Un ombrello rosso aperto'
     _yellow-ribbon: 'Un nastro giallo'
     _zaimki: 'pronouns.page. logo: due "p" ruotate.'
+    Abrosexual: 'Bandiera abrosessuale'
     Agender: 'Bandiera agenere'
     Aroace: 'Bandiera aroace, arancione bianca e blu'
     Aromantic: 'Bandiera aromantica'
+    Asexual: 'Bandiera asessuale'
     Bear: 'Bandiera con zampa di orso'
+    Bigender: 'Bandiera bigenere, rosa e blu'
+    Bigender_: 'Bandiera bigenere, rosa, gialla, bianca, viola e blu'
     Bisexual: 'Bandiera bisessuale'
     Demigender: 'Bandiera demigenere'
+    Demisexual: 'Bandiera demisessuale'
     Gay: 'Bandiera gay arcobaleno'
     Gay_: 'Bandiera gay blu'
     Genderfluid: 'Bandiera genderfluid'
@@ -1557,16 +1566,20 @@ flags_alt:
     Lesbian: 'Bandiera lesbica'
     Lesbian_: 'Bandiera lesbica con ascia bipenne'
     LGBTQ: 'Bandiera arcobaleno'
+    Maverique: 'Bandiera Maverique, gialla, bianca e arancio'
     Nonbinary: 'Bandiera nonbinarie'
     Pansexual: 'Bandiera pansessuale'
     Polyamorous_: 'Bandiera poliamorosa con pi greco'
     Progress_Pride: 'Bandiera Progress Pride'
+    Progress_Pride_: 'Bandiera arcobaleno con triangolo a destra, con i colori intersex, trans, marrone e nero'
     Queer: 'Bandiera queer arcobaleno'
     Sapphic: 'Bandiera saffica con fiore viola'
     Transfeminine: 'Bandiera transfem'
     Transgender: 'Bandiera trans'
     Transmasculine: 'Bandiera transmasc'
     Transneutral: 'Bandiera transneutre'
+    Two_Spirit: 'Bandiera Two Spirit con sole e luna'
+    Two_Spirit_: 'Bandiera Two Spirit con due piume'
     _law: 'Un simbolo di paragrafo: “§”'
 
 calendar:
