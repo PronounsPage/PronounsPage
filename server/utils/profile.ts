@@ -563,13 +563,6 @@ export const fetchProfilesRoute = async (
         opts,
     )) as Record<string, Profile>;
 
-    // Depreciating v1 profiles
-    // if (req.query.version !== '2') {
-    //     for (const [locale, profile] of Object.entries(profiles)) {
-    //         profiles[locale] = downgradeToV1(profile as Partial<Profile>);
-    //     }
-    // }
-
     for (const [locale, profile] of Object.entries(profiles)) {
         profiles[locale] = applyProfileVisibilityRules(
             authUser!,
