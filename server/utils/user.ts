@@ -258,7 +258,7 @@ export const isValidAvatarSource = (source: string | null): boolean => {
 };
 
 type UserIdentifier = Pick<User, 'id'> | Pick<User, 'username'>;
-export const getUserByIdentifier = async (event: H3Event, identifier: UserIdentifier): Promise<User | undefined> => {
+export const getUserByIdentifier = async (event: H3Event, identifier: UserIdentifier): Promise<UserRow & { team: boolean } | undefined> => {
     const db = useDatabase(event);
 
     const statement = SQL`
@@ -281,5 +281,5 @@ export const getUserByIdentifier = async (event: H3Event, identifier: UserIdenti
                 : SQL`users.usernameNorm = ${Normalise.username(identifier.username)}`,
         );
 
-    return await db.get<User>(statement);
+    return await db.get<UserRow & { team: boolean }>(statement);
 };

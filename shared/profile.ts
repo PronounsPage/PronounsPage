@@ -157,10 +157,6 @@ export const applyProfileVisibilityRules = (visitor: User | null, profile: Parti
     }
 };
 
-const confirmField = (obj: object, field: string): boolean => {
-    return field in obj && !!(obj as Record<string, unknown>)[field];
-};
-
 export const parseV3Profile = (
     profile: Partial<
         Omit<UserWithProfiles, 'bannedReason' | 'bannedTerms' | 'bannedBy' | 'banSnapshot'>
@@ -168,26 +164,17 @@ export const parseV3Profile = (
 ): V3User => {
     const subProfiles: V3Profile[] = [];
     for (const [locale, originalProfile] of Object.entries(profile.profiles || {})) {
-        const tempProfile = originalProfile as unknown as V3Profile;
-        tempProfile.locale = locale as LocaleCode;
-
-        // Ensure everything is an array
-        if (confirmField(originalProfile, 'opinions')) {
-            tempProfile.opinions = Object
-                .values(originalProfile.opinions);
-        }
-
-        if (confirmField(originalProfile, 'linksMetadata')) {
-            tempProfile.linksMetadata = Object
+        const tempProfile = {
+            ...originalProfile,
+            opinions: Object.values(originalProfile.opinions),
+            linksMetadata: Object
                 .entries(originalProfile.linksMetadata)
-                .map(([url, data]) => ({ ...data, url }));
-        }
-
-        if (confirmField(originalProfile, 'verifiedLinks')) {
-            tempProfile.verifiedLinks = Object
+                .map(([url, data]) => ({ ...data, url })),
+            verifiedLinks: Object
                 .entries(originalProfile.verifiedLinks)
-                .map(([url, method]) => ({ url, method }));
-        }
+                .map(([url, method]) => ({ url, method })),
+            locale,
+        } as V3Profile;
 
         subProfiles.push(tempProfile);
     }
