@@ -21,8 +21,8 @@ const icsLink = computed(() => {
     if (!props.year) {
         return undefined;
     }
-    const yearSuffix = props.year.year === newDate().getFullYear() ? '' : `-${props.year.year}`;
-    return `${getUrlForLocale(config.locale)}/api/queer-calendar-${config.locale}${yearSuffix}.ics`;
+    const year = props.year.year === newDate().getFullYear() ? '' : `/${props.year.year}`;
+    return `${getUrlForLocale(config.locale)}/api/public/v3/calendar/queer${year}?locale=${config.locale}`;
 });
 </script>
 
