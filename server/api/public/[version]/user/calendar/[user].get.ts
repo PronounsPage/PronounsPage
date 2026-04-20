@@ -1,5 +1,5 @@
 // Old equivalent: /api/queer-calendar-:locale-@:user
-// New Route: /api/public/:version/user/calendar/:user?locale=:locale&only_first_days
+// New Route: /api/public/:version/user/calendar/:user?only_first_days
 
 import SQL from 'sql-template-strings';
 
@@ -43,6 +43,8 @@ export default defineEventHandler(async (event) => {
     for (const year of calendar.getAllYears()) {
         groupedEvents[year.year] = events;
     }
+
+    setHeader(event, 'content-type', 'text/calendar');
 
     return renderEvents(groupedEvents, translator, onlyFirstDays, ` (@${username})`);
 });
