@@ -110,7 +110,7 @@ const verifiedLinks = computed(() => {
 });
 
 const icsLink = computed(() => {
-    return `${getUrlForLocale(config.locale)}/api/queer-calendar-${config.locale}-@${username.value}.ics`;
+    return `${getUrlForLocale(config.locale)}/api/public/v3/user/calendar/${username.value}`;
 });
 
 onMounted(async () => {

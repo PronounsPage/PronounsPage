@@ -1,10 +1,7 @@
-import SQL from 'sql-template-strings';
 import { validate } from 'uuid';
 
 import { loadCalendar, loadTranslator } from '#server/data.ts';
-import type { Database } from '#server/db.ts';
-import { Calendar } from '#shared/calendar/helpers.ts';
-import type { Event } from '#shared/calendar/helpers.ts';
+import type { Calendar, Event } from '#shared/calendar/helpers.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -23,45 +20,6 @@ const threeSegmentRequest = (
     }
 
     return renderEvents({ [year.year]: [year.eventsByUuid[uuid]] }, translator);
-};
-
-/**
- * Handles requests made to the `:locale-@:username` syntax
-*/
-const usernameRequest = async (
-    db: Database,
-    parts: string[],
-    locale: LocaleCode,
-    translator: Translator,
-    calendar: Calendar,
-    onlyFirstDays: boolean,
-) => {
-    const username = parts[1].substring(1); // remove @
-    const profiles = await db.all<{
-        events: string;
-        customEvents: string;
-    }>(SQL`
-        SELECT events, customEvents FROM profiles p
-        LEFT JOIN users u ON p.userId = u.id
-        WHERE u.usernameNorm = ${Normalise.username(username)}
-        AND p.locale = ${locale}
-    `);
-
-    if (!profiles.length) {
-        throw notFound();
-    }
-
-    const events = Calendar.generatePersonalCalendarEvents([
-        ...JSON.parse(profiles[0].events),
-        ...JSON.parse(profiles[0].customEvents),
-    ], calendar.getCurrentYear()!);
-
-    const groupedEvents: Record<number, Event[]> = {};
-    for (const year of calendar.getAllYears()) {
-        groupedEvents[year.year] = events;
-    }
-
-    return renderEvents(groupedEvents, translator, onlyFirstDays, ` (@${username})`);
 };
 
 /**
@@ -123,15 +81,7 @@ export default defineEventHandler(async (event) => {
         // Option 2: :locale-:year (Year Version)
         case 2: {
             calendarContent = /@/g.test(reducedSlug)
-                // Username version
-                ? await usernameRequest(
-                        useDatabase(event),
-                        parts,
-                        locale,
-                        translator,
-                        calendar,
-                        onlyFirstDays,
-                    )
+                ? await event.$fetch(`/api/public/v3/user/calendar/${parts[1].replace('@', '')}?locale=${locale}`)
                 // Year version
                 : twoSegmentRequest(parts, translator, calendar);
             break;
