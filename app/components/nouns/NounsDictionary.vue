@@ -129,8 +129,7 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                                     >
                                         <Icon v="user" />
                                         <span class="btn-label">
-                                            <T>crud.author</T>
-                                            <T>quotation.colon</T>
+                                            <T>crud.author</T><T>quotation.colon</T>
                                             @{{ noun.author }}
                                         </span>
                                     </nuxt-link>
