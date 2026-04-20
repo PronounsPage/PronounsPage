@@ -27,7 +27,6 @@ export default defineEventHandler(async (event) => {
     }
 
     switch (event.context.apiVersion) {
-        case 'v1': throw handleDeprecated(event);
         case 'v2': return profile;
         case 'v3': return parseV3Profile(profile);
     }
