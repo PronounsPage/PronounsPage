@@ -111,12 +111,14 @@ const detailsReaction = ref<string | null>(null);
                     </li>
                     <li v-for="(count, reaction) in reactionCounts" :key="reaction" class="mb-2">
                         <span class="d-flex justify-content-between">
-                            <a href="#" :class="[
+                            <a
+                                href="#"
+                                :class="[
                                     'pt-2 text-decoration-none',
                                     MUTUAL_AID_REACTIONS[reaction].isNegative && count! > 0 ? 'text-danger' : '',
-                                    count === 0 ? 'cursor-default' : ''
+                                    count === 0 ? 'cursor-default' : '',
                                 ]"
-                               @click.prevent="count! > 0 && (detailsReaction = reaction)"
+                                @click.prevent="count! > 0 && (detailsReaction = reaction)"
                             >
                                 <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
                                 <T :params="{ count: `${count}` }">mutualAid.reactions.{{ reaction }}.display</T>
@@ -125,10 +127,11 @@ const detailsReaction = ref<string | null>(null);
                             <button
                                 type="button"
                                 :class="[
-                                    'btn', 'btn-sm',
+                                    'btn',
+                                    'btn-sm',
                                     userReacted.has(reaction)
                                         ? (MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-danger' : 'btn-primary')
-                                        : (MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary')
+                                        : (MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary'),
                                 ]"
                                 @click="handleReactionClick(reaction)"
                             >

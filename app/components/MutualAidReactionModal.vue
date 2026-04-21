@@ -39,7 +39,9 @@ const submitReaction = () => {
                     <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
                     <T>mutualAid.reactions.{{ reaction }}.action</T>
                 </p>
-                <p class="text-muted small mb-0">{{ title }}</p>
+                <p class="text-muted small mb-0">
+                    {{ title }}
+                </p>
             </div>
         </template>
         <template #body>
@@ -49,7 +51,7 @@ const submitReaction = () => {
                         <T v-if="isNegative">mutualAid.reactions.commentRequired</T>
                         <T v-else>mutualAid.reactions.comment</T>
                     </label>
-                    <textarea v-model="comment" class="form-control" rows="3" />
+                    <textarea v-model="comment" class="form-control" rows="3"></textarea>
                 </div>
             </template>
             <p v-else class="py-5 text-center">

@@ -31,7 +31,7 @@ const normaliseArea = (rawArea: string): PermissionAreas => {
         return 'community' as PermissionAreas;
     }
     return rawArea as PermissionAreas;
-}
+};
 
 async function notify() {
     const db = new MainDatabase();

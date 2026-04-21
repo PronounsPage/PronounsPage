@@ -23,7 +23,9 @@ const { data: entries, status } = useFetch<{ username: string; comment: string |
                     <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
                     <T>mutualAid.reactions.{{ reaction }}.action</T>
                 </p>
-                <p class="text-muted small mb-0">{{ title }}</p>
+                <p class="text-muted small mb-0">
+                    {{ title }}
+                </p>
             </div>
         </template>
         <template #body>

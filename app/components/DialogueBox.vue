@@ -61,7 +61,6 @@ onKeyStroke('Enter', () => emit('confirm'));
                                 {{ $t('confirm.ok') }}
                             </button>
                         </template>
-
                     </slot>
                 </div>
             </div>
