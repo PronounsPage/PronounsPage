@@ -112,6 +112,7 @@ const detailsReaction = ref<string | null>(null);
                         <a href="#" :class="[
                                 'pt-2 text-decoration-none',
                                 MUTUAL_AID_REACTIONS[reaction].isNegative && count! > 0 ? 'text-danger' : '',
+                                count === 0 ? 'cursor-default' : ''
                             ]"
                            @click.prevent="count! > 0 && (detailsReaction = reaction)"
                         >
