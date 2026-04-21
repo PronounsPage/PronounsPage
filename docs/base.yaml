@@ -1,6 +1,6 @@
 openapi: 3.2.0
 info:
-  version: 1.0.0
+  version: 3.0.0
   title: Pronouns.Page API
   description: |
     The Pronouns.Page API allows you to retrieve and manage pronoun data for users.
@@ -13,8 +13,8 @@ info:
     If not specified, version 1 will be used by default.
     
     > info
-    > We highly recommend using version 2 as that will be are LTS version.
-    > We may remove version 1 entirely in the future.
+    > We highly recommend using version 3 as that will be are LTS version.
+    > Version 1 has been depreciated, and version 2 remains more or less undocumented due to complex schemas.
     
     ## Routes
     Routing standards may be altered in the future as well. We may make a `/v1/` or `/v2/` prefix to the routes.
@@ -25,23 +25,17 @@ info:
     url: https://en.pronouns.page/contact/
     email: contact@pronouns.page
   license:
-    name: Opinionated Queer License (OQL) v1.1
-    url: https://oql.avris.it/license/v1.1
+    name: Opinionated Queer License (OQL) v1.4
+    url: https://oql.avris.it/license/v1.4
 servers:
-  - url: https://pronouns.page/api
-    description: Main (production) server
-  - url: https://{region}.pronouns.page/api
+  - url: https://{region}.pronouns.page/api/public/v3
     description: Language-specific server
     variables:
       region:
         default: en
         enum:
           - en
-          - es
-          - fr
-          - de
-          - it
-          - pt
+          - pl
         description: The language/region of the server to use.
 tags:
   - name: Pronouns
@@ -72,10 +66,10 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                patternProperties:
-                  "^[a-zA-Z]+$":
-                    $ref: '#/components/schemas/Pronoun'
+                type: array
+                items:
+                  type: object
+                  $ref: '#/components/schemas/Pronoun'
               example:
                 - canonicalName: he
                   description: Normative “he/him”
@@ -118,16 +112,9 @@ paths:
                     - His graduation starts soon.
                     - My favorite color is purple, his is yellow.
                   name: he/him
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /pronouns/{pronoun}:
     get:
       x-beta: true
@@ -192,26 +179,9 @@ paths:
                   - Their graduation starts soon.
                   - My favorite color is purple, theirs is yellow.
                 name: they/them
-        '404':
-          description: Pronoun set not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Pronoun set not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /banner/{pronoun}.png:
     get:
       x-beta: true
@@ -233,26 +203,9 @@ paths:
             image/png:
               schema:
                 contentMediaType: image/png
-        '404':
-          description: Pronoun set not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Pronoun set not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /sources:
     get:
       tags:
@@ -302,16 +255,9 @@ paths:
                   submitter: szymon
                   versions:
                     -
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /sources/{id}:
     get:
       tags:
@@ -366,26 +312,9 @@ paths:
                 submitter: szymon
                 versions:
                   -
-        '404':
-          description: Source not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Source not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /nouns:
     get:
       tags:
@@ -430,16 +359,9 @@ paths:
                   author: tymk
                   sourcesData:
                     -
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /nouns/search/{id}:
     get:
       tags:
@@ -489,26 +411,9 @@ paths:
                 author: tymk
                 sourcesData:
                   -
-        '404':
-          description: Noun not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Noun not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /inclusive:
     get:
       tags:
@@ -543,18 +448,9 @@ paths:
                   deleted: 0
                   clarification:
                   author:
-        '501':
-          description: Not implemented
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Not implemented
-              example:
-                error: Not implemented
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /inclusive/search/{id}:
     get:
       tags:
@@ -594,26 +490,9 @@ paths:
                 deleted: 0
                 clarification:
                 author:
-        '404':
-          description: Feature not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Feature not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /terms:
     get:
       tags:
@@ -669,6 +548,9 @@ paths:
                       images: 01EX5FA37QHQCEEBBC0W889ZEH,01F8JVNH9FH9DKCJDW1R5J7B0E
                       key: aspec
                       author: szymon
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /terms/search/{id}:
     get:
       tags:
@@ -729,26 +611,9 @@ paths:
                     images: 01EX5FA37QHQCEEBBC0W889ZEH,01F8JVNH9FH9DKCJDW1R5J7B0E
                     key: aspec
                     author: szymon
-        '404':
-          description: Term not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Term not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /profile/get/{username}:
     get:
       tags:
@@ -773,26 +638,9 @@ paths:
               example:
                 username: johndoe
                 pronouns: they/them
-        '404':
-          description: User not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: User not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /profile/get-id/{id}:
     get:
       tags:
@@ -817,26 +665,9 @@ paths:
               example:
                 id: 1
                 pronouns: they/them
-        '404':
-          description: User not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: User not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /user/social-lookup/{provider}/{identifier}:
     get:
       tags:
@@ -864,26 +695,9 @@ paths:
               schema:
                 type: string
               example: 'therealbenpai'
-        '404':
-          description: User not found
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: User not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /calendar/today:
     get:
       tags:
@@ -964,16 +778,9 @@ paths:
                     localCalendar:
                     yearCondition:
                     comment:
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /calendar/{date}:
     get:
       tags:
@@ -1063,16 +870,94 @@ paths:
                     localCalendar:
                     yearCondition:
                     comment:
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Internal server error
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
+  /calendar/queer:
+    get:
+      tags:
+        - Calendar
+      summary: Retrieve Full Queer Calendar
+      description: Get a iCalendar-formatted file containing all of the queer-related events specified for the locale
+      responses:
+        '200':
+          description: The iCalendar file
+          $ref: '#/components/responses/ICalendar'
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
+  /calendar/queer/:year:
+    get:
+      tags:
+        - Calendar
+      summary: Retrieve Queer Calendar on Year
+      description: Get an iCalendar-formatted file containing queer-related events for the specified year
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: The year to retreve events for
+          schema:
+            type: string
+            example: "2026"
+      responses:
+        '200':
+          description: The iCalendar file
+          $ref: '#/components/responses/ICalendar'
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
+  /calendar/queer/:year/:uuid:
+    get:
+      tags:
+        - Calendar
+      summary: Retrieve Specific Queer Calendar Event
+      description: Get an iCalendar-formatted file containing the specific queer-related event on the specified year
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: The year to retreve events for
+          schema:
+            type: string
+            example: "2026"
+        - name: uuid
+          in: path
+          required: true
+          description: The events unique identifier (UUID)
+          schema:
+            type: string
+            format: uuid
+            example: 1b0aac34-29b6-4c2f-a3b7-8de0d1cc28e82a123030-1fc9-44da-9b53-45e76f76e346
+      responses:
+        '200':
+          description: The iCalendar file
+          $ref: '#/components/responses/ICalendar'
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
+  /user/calendar/:user:
+    get:
+      tags:
+        - Calendar
+        - User
+      summary: Retrieve User's Queer Calendar
+      description: Get a list of pronoun-related events happening on a specific date.
+      parameters:
+        - name: user
+          in: path
+          required: true
+          description: The user to retrieve the calendar of
+          schema:
+            type: string
+            example: andrea
+      responses:
+        '200':
+          description: The iCalendar file
+          $ref: '#/components/responses/ICalendar'
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
 components:
   securitySchemes:
     APIKeyHeader:
@@ -1084,7 +969,91 @@ components:
 
         > info
         > Note: This key is only required for requests that access private or user-specific data.
+  responses:
+    ICalendar:
+      summary: Example iCalendar File
+      content:
+        text/calendar:
+          schema:
+            type: string
+          example: |
+            BEGIN:VCALENDAR
+            VERSION:2.0
+            PRODID:-//hacksw/handcal//NONSGML v1.0//EN
+            BEGIN:VEVENT
+            UID:uid1@example.com
+            ORGANIZER;CN=John Doe:MAILTO:john.doe@example.com
+            DTSTAMP:19970701T100000Z
+            DTSTART:19970714T170000Z
+            DTEND:19970715T040000Z
+            SUMMARY:Bastille Day Party
+            GEO:48.85299;2.36885
+            END:VEVENT
+            END:VCALENDAR
+    BaseError:
+      summary: Basic Error Response
+      content:
+        application/json:
+          schema:
+            type: object
+            $ref: '#/components/schemas/ResponseError'
+          examples:
+            BadRequest:
+              summary: Bad Request (400)
+              description: The request contains invalid content
+              value:
+                code: 400
+                status: Bad Request
+                message: XYZ contains an invalid value
+            Unauthorised:
+              summary: Unauthorised (401)
+              description: The user requesting this data is not authorised to access the requested section
+              value:
+                code: 401
+                status: Unauthorised
+                message: You are not authorised to access this content
+            NotFound:
+              summary: Item Not Found (404)
+              description: The requested item could not be resolved/located
+              value:
+                code: 404
+                status: Not Found
+                message: Requested Item Not Found
+            Removed:
+              summary: Version Removed/Depreciated (410)
+              description: The requested API version has either been completely removed or marked as depreciated
+              value:
+                code: 410
+                status: Gone
+                message: v1 has been marked as depreciated; please use v2 or v3
+            ServerError:
+              summary: Server Error (500)
+              description: Unknown Server Error
+              value:
+                code: 500
+                status: Server Error
+                message: An unknown server error has occured, please try again later
   schemas:
+    ResponseError:
+      type: object
+      title: Respose Error Data
+      required:
+        - code
+        - status
+        - message
+      properties:
+        code:
+          type: number
+          description: The HTTP Response Code
+          example: 404
+        status:
+          type: string
+          description: The HTTP Response Text associated with the error code
+          example: Not Found
+        message:
+          type: string
+          description: The message associated with the error
+          example: Requested Item Not Found
     MorphemeData:
       type: object
       title: Morpheme Data
@@ -1693,6 +1662,9 @@ components:
     Profile:
       type: object
       properties:
+        locale:
+          type: string
+          example: en
         id:
           type: string
           example: 01GXD9R0GJKVJGKT393H379QF0
@@ -1907,9 +1879,6 @@ components:
         - username
         - id
         - avatarSource
-        - bannedReason
-        - bannedTerms
-        - bannedBy
         - team
         - personally
         - emailHash
