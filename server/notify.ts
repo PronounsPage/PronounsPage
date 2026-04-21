@@ -23,6 +23,16 @@ const shouldNotify = (frequency: number) => {
     return true;
 };
 
+const normaliseArea = (rawArea: string): PermissionAreas => {
+    if (['reports', 'ban-proposals'].includes(rawArea)) {
+        return 'users' as PermissionAreas;
+    }
+    if (rawArea === 'mutual-aid') {
+        return 'community' as PermissionAreas;
+    }
+    return rawArea as PermissionAreas;
+}
+
 async function notify() {
     const db = new MainDatabase();
 
@@ -76,6 +86,12 @@ async function notify() {
                 WHERE u.bannedBy IS NULL
             ) as c
         `),
+        ...await db.all<{ type: 'mutual-aid'; locale: LocaleCode; c: number }>(SQL`
+            SELECT 'mutual-aid' as type, locale, count(*) as c
+            FROM aid_flyer
+            WHERE approved = 0 AND deleted = 0
+            GROUP BY locale
+        `),
     ].filter((r) => r.c > 0);
 
     if (!awaitingModeration.length) {
@@ -93,7 +109,7 @@ async function notify() {
     let count = 0;
     for (const m of awaitingModeration) {
         for (const admin of admins) {
-            const area = (['reports', 'ban-proposals'].includes(m.type) ? 'users' : m.type) as PermissionAreas;
+            const area = normaliseArea(m.type);
             if ((isGrantedForUser(admin, m.locale, area)) &&
                 shouldNotify(admin.adminNotifications)) {
                 awaitingModerationGrouped[admin.email] ||= {};
