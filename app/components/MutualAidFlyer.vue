@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { clearUrl, PermissionAreas } from '#shared/helpers.ts';
 import { MUTUAL_AID_CATEGORIES, MUTUAL_AID_REACTIONS } from '#shared/mutualAid.ts';
-import type { MutualAidFlyer } from '#shared/mutualAid.ts';
+import type { MutualAidFlyer, MutualAidReactionCategory } from '#shared/mutualAid.ts';
 
 const props = defineProps<{
     flyer: MutualAidFlyer;
+    myReactions: MutualAidReactionCategory[];
 }>();
 
-const { $isGranted } = useNuxtApp();
+const { $isGranted, $translator: translator } = useNuxtApp();
 const isModerator = $isGranted(PermissionAreas.Community);
 
 const dialogue = useDialogue();
@@ -25,20 +26,27 @@ const hide = async () => {
     approved.value = false;
 };
 
-const { $translator: translator } = useNuxtApp();
-
 const remove = async () => {
     await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
     await dialogue.postWithAlertOnError(`/api/mutual-aid/remove/${props.flyer.id}`);
     isRemoved.value = true;
 };
 
-const reactions = computed(() => {
-    return Object.fromEntries(
+const reactionCounts = ref<Partial<Record<MutualAidReactionCategory, number>>>(
+    Object.fromEntries(
         MUTUAL_AID_CATEGORIES[props.flyer.category].reactions
             .map((r) => [r, props.flyer.reactions[r] || 0]),
-    );
-});
+    ),
+);
+
+const userReacted = reactive(new Set<MutualAidReactionCategory>());
+
+watch(() => props.myReactions, (reactions) => {
+    userReacted.clear();
+    for (const r of reactions) {
+        userReacted.add(r);
+    }
+}, { immediate: true });
 
 const pendingReaction = ref<string | null>(null);
 
@@ -47,13 +55,30 @@ const openReactionModal = (reaction: string) => {
 };
 
 const submitReaction = async (comment: string) => {
-    const reaction = pendingReaction.value!;
+    const reaction = pendingReaction.value! as MutualAidReactionCategory;
     pendingReaction.value = null;
     await dialogue.postWithAlertOnError(`/api/mutual-aid/react/${props.flyer.id}`, { reaction, comment });
+    userReacted.add(reaction);
+    reactionCounts.value[reaction] = (reactionCounts.value[reaction] ?? 0) + 1;
 };
 
 const cancelReaction = () => {
     pendingReaction.value = null;
+};
+
+const removeReaction = async (reaction: MutualAidReactionCategory) => {
+    await dialogue.confirm(translator.translate('mutualAid.reactions.undoConfirm'), 'danger');
+    await $fetch(`/api/mutual-aid/react/${props.flyer.id}/${reaction}`, { method: 'DELETE' });
+    userReacted.delete(reaction);
+    reactionCounts.value[reaction] = Math.max(0, (reactionCounts.value[reaction] ?? 1) - 1);
+};
+
+const handleReactionClick = (reaction: string) => {
+    if (userReacted.has(reaction as MutualAidReactionCategory)) {
+        removeReaction(reaction as MutualAidReactionCategory);
+    } else {
+        openReactionModal(reaction);
+    }
 };
 </script>
 
@@ -80,7 +105,7 @@ const cancelReaction = () => {
                     <T :params="{ submittedAt: $date($ulidTime(flyer.id)) }">mutualAid.flyer.basics</T>
                     <NuxtLink :to="`/@${flyer.user.username}`"><Avatar :user="flyer.user" dsize="2rem" /> @{{ flyer.user.username }}</NuxtLink>
                 </li>
-                <li v-for="(count, reaction) in reactions" :key="reaction" class="mb-2">
+                <li v-for="(count, reaction) in reactionCounts" :key="reaction" class="mb-2">
                     <span class="d-flex justify-content-between">
                         <!-- TODO show comments -->
                         <span :class="['pt-2', MUTUAL_AID_REACTIONS[reaction].isNegative && count! > 0 ? 'text-danger' : '']">
@@ -90,8 +115,13 @@ const cancelReaction = () => {
                         </span>
                         <button
                             type="button"
-                            :class="['btn', 'btn-sm', MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary']"
-                            @click="openReactionModal(reaction)"
+                            :class="[
+                                'btn', 'btn-sm',
+                                userReacted.has(reaction)
+                                    ? (MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-danger' : 'btn-primary')
+                                    : (MUTUAL_AID_REACTIONS[reaction].isNegative ? 'btn-outline-danger' : 'btn-outline-primary')
+                            ]"
+                            @click="handleReactionClick(reaction)"
                         >
                             <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
                             <T>mutualAid.reactions.{{ reaction }}.action</T>

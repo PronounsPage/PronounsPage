@@ -37,10 +37,6 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 404, statusText: 'Flyer not found' });
     }
 
-    if (!flyer.approved) {
-        throw createError({ statusCode: 403, statusText: 'Flyer not approved' });
-    }
-
     const validReactions = MUTUAL_AID_CATEGORIES[flyer.category]?.reactions ?? [];
     if (!validReactions.includes(reaction)) {
         throw createError({ statusCode: 400, statusText: 'Reaction not valid for this flyer category' });

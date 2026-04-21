@@ -2,7 +2,7 @@
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
 import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
-import type { MutualAidFlyer, MutualAidCategory } from '#shared/mutualAid.ts';
+import type { MutualAidFlyer, MutualAidCategory, MutualAidReactionCategory } from '#shared/mutualAid.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -34,6 +34,11 @@ const flyersByCategory = computed(() => {
     }
     return result;
 });
+
+const { data: myReactionsByFlyer } = await useFetch<Record<string, MutualAidReactionCategory[]>>(
+    '/api/mutual-aid/my-reactions',
+    { lazy: true, server: false, default: () => ({}) },
+);
 </script>
 
 <template>
@@ -60,7 +65,12 @@ const flyersByCategory = computed(() => {
                 <p>
                     <T>mutualAid.{{ category }}.description</T>
                 </p>
-                <MutualAidFlyer v-for="flyer in flyersByCategory[category]" :key="flyer.id" :flyer="flyer" />
+                <MutualAidFlyer
+                    v-for="flyer in flyersByCategory[category]"
+                    :key="flyer.id"
+                    :flyer="flyer"
+                    :my-reactions="myReactionsByFlyer[flyer.id] ?? []"
+                />
                 <p class="text-center">
                     <NuxtLink :to="`/${encodeURIComponent(config.mutualAid!.route)}/submit-${category}`" class="btn btn-primary">
                         <Icon v="plus-circle" />

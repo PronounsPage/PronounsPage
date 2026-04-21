@@ -2612,6 +2612,7 @@ mutualAid:
                 *    {{{#bold}{$count} osób{/bold} jest podejrzliwych}}
         comment: 'Komentarz {#small}(nieobowiązkowy){/small}'
         commentRequired: 'Komentarz {#small}(wymagany){/small}'
+        undoConfirm: 'Czy na pewno chcesz cofnąć tę reakcję?'
         submit: 'Opublikuj'
     submit:
         action: 'Dodaj swoje ogłoszenie'
