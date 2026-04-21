@@ -80,6 +80,8 @@ const handleReactionClick = (reaction: string) => {
         openReactionModal(reaction);
     }
 };
+
+const detailsReaction = ref<string | null>(null);
 </script>
 
 <template>
@@ -107,12 +109,16 @@ const handleReactionClick = (reaction: string) => {
                 </li>
                 <li v-for="(count, reaction) in reactionCounts" :key="reaction" class="mb-2">
                     <span class="d-flex justify-content-between">
-                        <!-- TODO show comments -->
-                        <span :class="['pt-2', MUTUAL_AID_REACTIONS[reaction].isNegative && count! > 0 ? 'text-danger' : '']">
+                        <a href="#" :class="[
+                                'pt-2 text-decoration-none',
+                                MUTUAL_AID_REACTIONS[reaction].isNegative && count! > 0 ? 'text-danger' : '',
+                            ]"
+                           @click.prevent="count! > 0 && (detailsReaction = reaction)"
+                        >
                             <Icon :v="MUTUAL_AID_REACTIONS[reaction].icon" />
                             <T :params="{ count: `${count}` }">mutualAid.reactions.{{ reaction }}.display</T>
                             <!-- TODO allow numbers as params -->
-                        </span>
+                        </a>
                         <button
                             type="button"
                             :class="[
@@ -153,5 +159,12 @@ const handleReactionClick = (reaction: string) => {
         :title="flyer.title"
         @confirm="submitReaction"
         @cancel="cancelReaction"
+    />
+    <MutualAidReactionDetailsModal
+        v-if="detailsReaction"
+        :flyer-id="flyer.id"
+        :reaction="detailsReaction"
+        :title="flyer.title"
+        @close="detailsReaction = null"
     />
 </template>
