@@ -8,7 +8,8 @@ import { getLocale, loadCalendar, loadTranslator } from '#server/data.ts';
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [translator, calendar] = await Promise.all([loadTranslator(locale), loadCalendar(locale)]);
-    const year = calendar.getYear(parseInt(getRouterParam(event, 'year')!));
+    const initYear = getRouterParam(event, 'year')!;
+    const year = calendar.getYear(parseInt(initYear, 10));
     const uuid = getRouterParam(event, 'uuid')!;
 
     if (!year) {

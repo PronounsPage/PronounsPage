@@ -8,18 +8,14 @@ import { Calendar } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 
 export default defineEventHandler(async (event) => {
-    const slug = getRouterParam(event, 'user')!;
+    const username = (getRouterParam(event, 'user')!).replace('\.ics', ''); // Allow for .ics suffix to be included, but remove it for processing
     const query = getQuery(event);
     const db = useDatabase(event);
     const locale = getLocale(event);
 
-    const reducedSlug = decodeURIComponent(slug.replace(/\.ics/gmi, ''));
-    const parts = reducedSlug.split('-');
-
     const [translator, calendar] = await Promise.all([loadTranslator(locale), loadCalendar(locale)]);
 
     const onlyFirstDays = query.only_first_days !== undefined;
-    const username = parts[1].substring(1); // remove @
     const profiles = await db.all<{
         events: string;
         customEvents: string;
