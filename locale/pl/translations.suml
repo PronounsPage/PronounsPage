@@ -2525,6 +2525,7 @@ form:
 
 mutualAid:
     header: 'Wsparcie Wzajemne'
+    board: 'Tablica ogłoszeń'
     description:
         - >
             {#bold}Nigdy nie będziesz szłx samx! Solidarność naszą siłą!{/bold}

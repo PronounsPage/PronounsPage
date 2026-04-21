@@ -7,6 +7,7 @@ import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 definePageMeta({
+    name: 'mutualAid',
     translatedPaths: (config) => translatedPathByConfigModule(config.mutualAid),
 });
 

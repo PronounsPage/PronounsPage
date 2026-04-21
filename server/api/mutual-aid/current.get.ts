@@ -17,9 +17,12 @@ export default defineEventHandler(async (event) => {
         isGranted(PermissionAreas.Users) ||
         isGranted(PermissionAreas.Community);
 
+    const queryParams = getQuery(event);
+    const random = queryParams.random ? parseInt(String(queryParams.random), 10) : null;
+
     // TODO single query?
 
-    const rows = await db.all<AidFlyerRow>(SQL`
+    let query = SQL`
         SELECT f.id, f.locale, f.category, f.title, f.content, f.link, f.expiresAt, f.approved,
                u.id AS userId, u.username, u.email, u.avatarSource
         FROM aid_flyer f
@@ -28,8 +31,15 @@ export default defineEventHandler(async (event) => {
           AND f.deleted = 0
           AND (f.approved >= ${isAdmin ? 0 : 1} OR u.id == ${authenticatedUser?.id})
           AND f.expiresAt > ${now()}
-        ORDER BY f.approved ASC, f.id DESC
-    `);
+    `;
+
+    if (random !== null) {
+        query = query.append(SQL`ORDER BY RANDOM() LIMIT ${random}`);
+    } else {
+        query = query.append(SQL`ORDER BY f.approved ASC, f.id DESC`);
+    }
+
+    const rows = await db.all<AidFlyerRow>(query);
 
     if (!rows.length) {
         return [];
