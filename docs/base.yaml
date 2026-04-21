@@ -8,17 +8,14 @@ info:
     Most of the routes listed here are considered to be public as they do not require authentication.
     However, some routes may require an API key for access to private or user-specific data.
     
-    In addition, some routes may take an optional `version` query parameter.
-    This parameter allows you to specify the version of the pronoun data you want to retrieve.
-    If not specified, version 1 will be used by default.
+    In addition, routes may take an optional `locale` query parameter.
+    This parameter allows you to specify the locale of the data you would like to access. By default,
+    it would be the locale for the subdomain the API is being ran from
     
     > info
     > We highly recommend using version 3 as that will be are LTS version.
+    >
     > Version 1 has been depreciated, and version 2 remains more or less undocumented due to complex schemas.
-    
-    ## Routes
-    Routing standards may be altered in the future as well. We may make a `/v1/` or `/v2/` prefix to the routes.
-    Please check back here for the most up-to-date information.
   termsOfService: https://en.pronouns.page/terms/
   contact:
     name: Support
@@ -36,22 +33,43 @@ servers:
         enum:
           - en
           - pl
+          - de
+          - es
+          - eo
+          - et
+          - fo
+          - fr
+          - it
+          - lad
+          - nl
+          - nb
+          - nn
+          - pt
+          - ro
+          - sv
+          - tr
+          - vi
+          - ar
+          - ru
+          - ua
+          - ja
+          - zh
         description: The language/region of the server to use.
 tags:
-  - name: Pronouns
-    description: Operations related to pronoun data
-  - name: Users
-    description: Operations related to user data
-  - name: Sources
-    description: Operations related to pronoun data sources
+  - name: Calendar
+    description: Operations related to pronoun-related events and calendar
   - name: Dictionary
     description: Operations related to the pronoun dictionary
   - name: Inclusivity
     description: Operations related to inclusivity features
+  - name: Pronouns
+    description: Operations related to pronoun data
+  - name: Sources
+    description: Operations related to pronoun data sources
   - name: Terminology
     description: Operations related to terminology and definitions
-  - name: Calendar
-    description: Operations related to pronoun-related events and calendar
+  - name: Users
+    description: Operations related to user data
 paths:
   /pronouns:
     get:
@@ -630,14 +648,7 @@ paths:
       responses:
         '200':
           description: A JSON object representing the user's pronouns
-          content:
-            application/json:
-              schema:
-                type: object
-                $ref: '#/components/schemas/User'
-              example:
-                username: johndoe
-                pronouns: they/them
+          $ref: '#/components/responses/User'
         default:
           description: Request/Response Error
           $ref: '#/components/responses/BaseError'
@@ -657,14 +668,7 @@ paths:
       responses:
         '200':
           description: A JSON object representing the user's pronouns
-          content:
-            application/json:
-              schema:
-                type: object
-                $ref: '#/components/schemas/User'
-              example:
-                id: 1
-                pronouns: they/them
+          $ref: '#/components/responses/User'
         default:
           description: Request/Response Error
           $ref: '#/components/responses/BaseError'
@@ -990,6 +994,121 @@ components:
             GEO:48.85299;2.36885
             END:VEVENT
             END:VCALENDAR
+    User:
+      summary: Example User Data
+      content:
+        application/json:
+          schema:
+            type: object
+            $ref: '#/components/schemas/User'
+          example:
+            id: 01KK2M3YM6KDNR4TZFCMV46J2F
+            username: therealbenpai
+            avatarSource: gravatar
+            bannedReason: null
+            bannedTerms: []
+            bannedBy: null
+            team: 1
+            personally: null
+            emailHash: f4353bfc07ad129aef250603da84be63cbe374dc27064a1c45fd9c59934944df
+            avatar: >-
+              https://gravatar.com/avatar/f4353bfc07ad129aef250603da84be63cbe374dc27064a1c45fd9c59934944df?d=https%3A%2F%2Favi.avris.it%2Fshape-240%2FdGhlcmVhbGJlbnBhaQ%3D%3D.png&s=240
+            profiles:
+              - id: 01KK2M4X582Y1T4038WBBCMWAF
+                opinions:
+                  - icon: keyboard
+                    description: Online
+                    colour: blue
+                    style: italics
+                names:
+                  - pronunciation: /ˈbɛːnʤəmən/
+                    voice: en-US
+                    value: Benjamin
+                    opinion: 'yes'
+                pronouns:
+                  - value: 'https://en.pronouns.page/he&they'
+                    opinion: 'yes'
+                description: Example Description
+                age: 18
+                links:
+                  - 'https://cake.avris.it/gA1'
+                linksMetadata:
+                  - favicon: null
+                    relMe: null
+                    nodeinfo: null
+                    url: 'https://cake.avris.it/gA1'
+                  - favicon: null
+                    relMe: null
+                    nodeinfo: null
+                    url: 'https://github.com/therealbenpai'
+                  - favicon: null
+                    relMe: null
+                    nodeinfo: null
+                    url: 'https://spectrum.avris.it/aCQB'
+                verifiedLinks: []
+                flags:
+                  - Demiromantic
+                  - Biromantic
+                  - Demisexual
+                customFlags: []
+                words:
+                  - header: Honorifics
+                    values:
+                      - value: '[no honorific]'
+                        opinion: check-square
+                  - header: Person and family descriptions
+                    values:
+                      - value: woman
+                        opinion: 'no'
+                      - value: lady
+                        opinion: 'no'
+                      - value: dude
+                        opinion: 'no'
+                      - value: enby
+                        opinion: 'no'
+                      - value: boy
+                        opinion: 'no'
+                      - value: girl
+                        opinion: 'no'
+                  - header: Compliments
+                    values:
+                      - value: sexy
+                        opinion: 'no'
+                  - header: Relationship descriptions
+                    values:
+                      - value: girlfriend
+                        opinion: 'no'
+                      - value: enbyfriend
+                        opinion: 'no'
+                      - value: joyfriend
+                        opinion: 'no'
+                timezone:
+                  tz: America/Detroit
+                  area: true
+                  loc: false
+                teamName: Benjamin
+                footerName: null
+                footerAreas: []
+                credentials: []
+                credentialsLevel: null
+                credentialsName: null
+                card: null
+                cardDark: null
+                circle: []
+                sensitive: []
+                markdown: true
+                events:
+                  - holocaust_remembrance_day
+                  - asexuality_day
+                  - pride_month
+                  - LGBTQ+ History Month (US/Canada/Australia)
+                  - trans_month
+                  - aids_awareness_month
+                customEvents: []
+                visibility: 0
+                access: true
+                lastUpdate: 01KK2MKQKHMQ01G2GNSMXQ1CMG
+                locale: en
     BaseError:
       summary: Basic Error Response
       content:
@@ -1557,6 +1676,9 @@ components:
     ProfileLinkMetadata:
       type: object
       properties:
+        link:
+          type: string
+          example: https://cake.avris.it/gA1
         favicon:
           type: string
           example: https://cdn.pronouns.page/favicon-cache/e9ee534650d78e4fe2afdafd2b223102c9c78b5f6488187c0a1dc40dd58068c8.png
@@ -1571,6 +1693,7 @@ components:
           example: null
           nullable: true
       required:
+        - link
         - favicon
         - relMe
         - nodeinfo
@@ -1601,7 +1724,7 @@ components:
         - words
     ProfileTimezone:
       type: object
-      properties: 
+      properties:
         tz:
           type: string
           example: America/New_York
@@ -1686,9 +1809,10 @@ components:
         description:
           type: string
           example: I am an avid reader and writer.
+          nullable: true
         age:
           type: integer
-          example: 17
+          example: 18
           nullable: true
         links:
           type: array
