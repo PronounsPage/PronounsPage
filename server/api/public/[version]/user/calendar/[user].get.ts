@@ -8,7 +8,7 @@ import { Calendar } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 
 export default defineEventHandler(async (event) => {
-    const username = (getRouterParam(event, 'user')!).replace('\.ics', ''); // Allow for .ics suffix to be included, but remove it for processing
+    const username = getRouterParam(event, 'user')!.replace('\.ics', ''); // Allow for .ics suffix to be included, but remove it for processing
     const query = getQuery(event);
     const db = useDatabase(event);
     const locale = getLocale(event);
