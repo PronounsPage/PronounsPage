@@ -12,10 +12,14 @@ export default defineEventHandler(async (event) => {
         throw notFound();
     }
     const supportStatus = apiSupport[apiVersion];
-    if (supportStatus === APISupport.Deprecated || supportStatus === APISupport.Removed) {
+    if (
+        supportStatus === APISupport.Deprecated ||
+        supportStatus === APISupport.Removed
+    ) {
         throw createError({
             statusCode: 410, // HTTP Code 410: GONE (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/410)
             statusText: 'API Version is depreciated or removed',
+            statusMessage: 'API Version is not supported',
         });
     }
     event.context.apiVersion = apiVersion;
