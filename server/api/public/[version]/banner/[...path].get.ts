@@ -61,6 +61,8 @@ const getBannerKey = defineCachedFunction(async (
     let key = undefined;
     if (path === 'zaimki') {
         key = await drawDefault(context, fontName, translator);
+    } else if (path.startsWith('zaimki-')) {
+        key = await drawModule(context, fontName, translator, path.split('-', 2)[1]);
     }
     if (!key && path.startsWith('@')) {
         const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(
@@ -101,6 +103,57 @@ const drawDefault = async (context: CanvasRenderingContext2D, fontName: string, 
         height / 2 + (title.length < 10 ? 48 : title.length < 14 ? 36 : 24),
     );
     return 'default.png';
+};
+
+const MODULE_ICONS: Record<string, string> = {
+    mutualAid: 'hand-holding-heart',
+};
+
+const drawModule = async (context: CanvasRenderingContext2D, fontName: string, translator: Translator, module: string) => {
+    if (!Object.hasOwn(MODULE_ICONS, module)) {
+        return await drawDefault(context, fontName, translator);
+    }
+
+    const leftRatio = 5;
+    const logo = await loadSvgImage('public/logo/logo.svg');
+
+    const offset = imageSize / 3;
+
+    context.drawImage(
+        logo,
+        width / leftRatio - imageSize / 2,
+        height / 2 - imageSize / 2 - offset,
+        imageSize,
+        imageSize,
+    );
+    const title = translator.translate('title');
+    context.font = `${title.length < 10 ? 120 : title.length < 14 ? 80 : 72}pt '${fontName}'`;
+    context.fillText(
+        title,
+        width / leftRatio + imageSize / 1.5,
+        height / 2 + (title.length < 10 ? 48 : title.length < 14 ? 36 : 24) - offset,
+    );
+
+    const moduleIcon = await loadSvgImage(`node_modules/@fortawesome/fontawesome-pro/svgs/light/${MODULE_ICONS[module]}.svg`);
+    console.log(moduleIcon);
+    const iconSize = 50;
+    context.drawImage(
+        moduleIcon,
+        width / leftRatio + iconSize,
+        height / 2 - iconSize / 2 + offset,
+        iconSize,
+        iconSize,
+    );
+
+    const subtitle = translator.translate(`${module}.header`);
+    context.font = `36pt '${fontName}'`;
+    context.fillText(
+        subtitle,
+        width / leftRatio + iconSize * 3,
+        height / 2 + offset + iconSize / 2,
+    );
+
+    return `module-${module}.png`;
 };
 
 const drawPronounUsage = async (
