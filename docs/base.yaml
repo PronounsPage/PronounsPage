@@ -1202,7 +1202,7 @@ components:
           example: themself
     ID:
       type: string
-      description: A unique identifier for an item, typically a UUID or similar format.
+      description: A unique identifier for an item, typically a 26-character alphanumeric string.
       example: 01KK2M3YM6KDNR4TZFCMV46J2F
     BaseUserSubmittedData:
       type: object
@@ -2161,6 +2161,7 @@ components:
       properties:
         day:
           type: string
+          description: The date of the calendar day in ISO 8601 format (YYYY-MM-DD)
           example: 2025-09-19
           format: date
         link:
