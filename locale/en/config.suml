@@ -597,9 +597,7 @@ api:
     route: 'api'
     examples:
         pronouns_all: ['/api/public/v3/pronouns']
-        pronouns_one:
-            - '/api/public/v3/pronouns/she/her'
-            - '/api/public/v3/pronouns/she/her?examples[]=Did%20you%20ask%20%7Bpronoun_object%7D%20to%20join%20us%3F'
+        pronouns_one: ['/api/public/v3/pronouns/she/her']
         pronouns_banner: ['/api/public/v3/banner/they.png']
 
         sources_all: ['/api/public/v3/sources']

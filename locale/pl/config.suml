@@ -690,9 +690,7 @@ api:
     route: 'api'
     examples:
         pronouns_all: ['/api/public/v3/pronouns']
-        pronouns_one:
-            - '/api/public/v3/pronouns/ono/jej'
-            - '/api/public/v3/pronouns/ono/jej?examples[]=Czy%20chcia%C5%82%7Bverb_end_inter%7Dby%C5%9B%20skorzysta%C4%87%20z%20naszej%20oferty%3F%7CCzy%20chci%7Bverb_middle_inter%7Dby%C5%9Bcie%20skorzysta%C4%87%20z%20naszej%20oferty%3F%7C0'
+        pronouns_one: ['/api/public/v3/pronouns/ono/jej']
         pronouns_banner: ['/api/public/v3/banner/onu.png']
 
         sources_all: ['/api/public/v3/sources']
