@@ -55,6 +55,15 @@ servers:
           - ja
           - zh
         description: The language/region of the server to use.
+x-topics:
+  - title: Error responses
+    content: |
+      When running API routes, the server by default will respond with an HTML website.
+      To get the errors in JSON output, you will need to set the `Accept` header to `application/json`.
+    example: |
+      ```bash
+      curl -H Accept=application/json ...
+      ```
 tags:
   - name: Calendar
     description: Operations related to pronoun-related events and calendar
@@ -77,6 +86,8 @@ paths:
         - Pronouns
       summary: Retrieve a list of pronouns
       description: Get a list of all available pronouns.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
       responses:
         '200':
           description: A JSON array of pronouns
@@ -139,6 +150,7 @@ paths:
       summary: Retrieve a specific pronoun set
       description: Get details of a specific pronoun set by its canonical name.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: pronoun
           in: path
           required: true
@@ -205,6 +217,7 @@ paths:
       summary: Retrieve a pronoun badge image
       description: Get a PNG image badge for a specific pronoun set by its canonical name.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: pronoun
           in: path
           required: true
@@ -227,6 +240,8 @@ paths:
         - Sources
       summary: Retrieve a list of pronoun data sources
       description: Get a list of all sources used for pronoun data.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
       responses:
         '200':
           description: A JSON array of sources
@@ -280,6 +295,7 @@ paths:
       summary: Retrieve a specific pronoun data source
       description: Get details of a specific pronoun data source by its ID.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: id
           in: path
           required: true
@@ -336,6 +352,8 @@ paths:
         - Dictionary
       summary: Retrieve a list of gendered nouns
       description: Get a list of all available gendered nouns.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
       responses:
         '200':
           description: A JSON array of gendered nouns
@@ -384,6 +402,7 @@ paths:
       summary: Retrieve a specific gendered noun
       description: Get details of a specific gendered noun by its ID.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: id
           in: path
           required: true
@@ -435,6 +454,8 @@ paths:
         - Inclusivity
       summary: Retrieve inclusivity features
       description: Get a list of inclusivity features.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
       responses:
         '200':
           description: A JSON array of inclusivity features
@@ -473,6 +494,7 @@ paths:
       summary: Retrieve a specific inclusivity feature
       description: Get details of a specific inclusivity feature by its ID.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: id
           in: path
           required: true
@@ -514,6 +536,8 @@ paths:
         - Terminology
       summary: Retrieve a list of terminology definitions
       description: Get a list of all terminology definitions.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
       responses:
         '200':
           description: A JSON array of terminology definitions
@@ -573,6 +597,7 @@ paths:
       summary: Retrieve a specific terminology definition
       description: Get details of a specific terminology definition by its ID.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: id
           in: path
           required: true
@@ -636,6 +661,7 @@ paths:
       summary: Retrieve pronouns for a specific user
       description: Get the pronouns associated with a specific username.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: username
           in: path
           required: true
@@ -656,6 +682,7 @@ paths:
       summary: Retrieve pronouns for a specific user by ID
       description: Get the pronouns associated with a specific user ID.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: id
           in: path
           required: true
@@ -676,6 +703,7 @@ paths:
       summary: Retrieve pronouns for a user by social media identifier
       description: Get the pronouns associated with a user based on their social media provider and identifier.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: provider
           in: path
           required: true
@@ -705,6 +733,8 @@ paths:
         - Calendar
       summary: Retrieve today's pronoun-related events
       description: Get a list of pronoun-related events happening today.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
       responses:
         '200':
           description: A JSON array of today's pronoun-related events
@@ -789,6 +819,7 @@ paths:
       summary: Retrieve pronoun-related events for a specific date
       description: Get a list of pronoun-related events happening on a specific date.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: date
           in: path
           required: true
@@ -880,6 +911,8 @@ paths:
         - Calendar
       summary: Retrieve Full Queer Calendar
       description: Get a iCalendar-formatted file containing all of the queer-related events specified for the locale
+      parameters:
+        - $ref: '#/components/parameters/Accept'
       responses:
         '200':
           description: The iCalendar file
@@ -887,13 +920,14 @@ paths:
         default:
           description: Request/Response Error
           $ref: '#/components/responses/BaseError'
-  /calendar/queer/:year:
+  /calendar/queer/{year}:
     get:
       tags:
         - Calendar
       summary: Retrieve Queer Calendar on Year
       description: Get an iCalendar-formatted file containing queer-related events for the specified year
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: year
           in: path
           required: true
@@ -908,13 +942,14 @@ paths:
         default:
           description: Request/Response Error
           $ref: '#/components/responses/BaseError'
-  /calendar/queer/:year/:uuid:
+  /calendar/queer/{year}/{uuid}:
     get:
       tags:
         - Calendar
       summary: Retrieve Specific Queer Calendar Event
       description: Get an iCalendar-formatted file containing the specific queer-related event on the specified year
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: year
           in: path
           required: true
@@ -937,7 +972,7 @@ paths:
         default:
           description: Request/Response Error
           $ref: '#/components/responses/BaseError'
-  /user/calendar/:user:
+  /user/calendar/{user}:
     get:
       tags:
         - Calendar
@@ -945,6 +980,7 @@ paths:
       summary: Retrieve User's Queer Calendar
       description: Get a list of pronoun-related events happening on a specific date.
       parameters:
+        - $ref: '#/components/parameters/Accept'
         - name: user
           in: path
           required: true
@@ -970,6 +1006,15 @@ components:
 
         > info
         > Note: This key is only required for requests that access private or user-specific data.
+  parameters:
+    Accept:
+      in: header
+      name: Accept
+      schema:
+        type: string
+        default: application/json
+      required: false
+      description: Set to `application/json` to get errors in JSON format instead of HTML.
   responses:
     ICalendar:
       summary: Example iCalendar File
@@ -1118,58 +1163,77 @@ components:
               summary: Bad Request (400)
               description: The request contains invalid content
               value:
-                code: 400
-                status: Bad Request
+                error: true
+                statusCode: 400
+                statusMessage: Bad Request
                 message: XYZ contains an invalid value
+                url: https://en.pronouns.page/api/v1/nouns/search/01JBXS13H8311MFPJYEXCPFZZJ
             Unauthorised:
               summary: Unauthorised (401)
               description: The user requesting this data is not authorised to access the requested section
               value:
-                code: 401
-                status: Unauthorised
+                error: true
+                statusCode: 401
+                statusMessage: Unauthorised
                 message: You are not authorised to access this content
+                url: https://en.pronouns.page/api/v1/nouns/search/01JBXS13H8311MFPJYEXCPFZZJ
             NotFound:
               summary: Item Not Found (404)
               description: The requested item could not be resolved/located
               value:
-                code: 404
-                status: Not Found
+                error: true
+                statusCode: 404
+                statusMessage: Not Found
                 message: Requested Item Not Found
+                url: https://en.pronouns.page/api/v1/nouns/search/01JBXS13H8311MFPJYEXCPFZZJ
             Removed:
               summary: Version Removed/Depreciated (410)
               description: The requested API version has either been completely removed or marked as depreciated
               value:
-                code: 410
-                status: Gone
+                error: true
+                statusCode: 410
+                statusMessage: Gone
                 message: v1 has been marked as depreciated; please use v2 or v3
+                url: https://en.pronouns.page/api/v1/nouns/search/01JBXS13H8311MFPJYEXCPFZZJ
             ServerError:
               summary: Server Error (500)
               description: Unknown Server Error
               value:
-                code: 500
-                status: Server Error
+                error: true
+                statusCode: 500
+                statusMessage: Server Error
                 message: An unknown server error has occured, please try again later
+                url: https://en.pronouns.page/api/v1/nouns/search/01JBXS13H8311MFPJYEXCPFZZJ
   schemas:
     ResponseError:
       type: object
       title: Respose Error Data
       required:
-        - code
-        - status
+        - error
+        - statusCode
+        - statusMessage
         - message
+        - url
       properties:
-        code:
+        statusCode:
           type: number
-          description: The HTTP Response Code
+          description: The HTTP Status Code associated with the error
           example: 404
-        status:
-          type: string
-          description: The HTTP Response Text associated with the error code
-          example: Not Found
-        message:
+        error:
+          type: boolean
+          description: Indicates that the response is an error
+          const: true
+        statusMessage:
           type: string
           description: The message associated with the error
+        message:
+          type: string
+          description: The message associated with the error (client visible)
           example: Requested Item Not Found
+        url:
+          type: string
+          description: The URL that was requested which resulted in the error
+          example: https://en.pronouns.page/api/v1/nouns/search/01JBXS13H8311MFPJYEXCPFZZJ
     MorphemeData:
       type: object
       title: Morpheme Data
