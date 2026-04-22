@@ -3,7 +3,6 @@ import { makePublicPronoun } from '#server/pronouns.ts';
 import { buildPronoun } from '#shared/buildPronoun.ts';
 
 export default defineEventHandler(async (event) => {
-    // TODO: tag as public
     const locale = getLocale(event);
     const [config, translator, pronouns, examples] = await Promise.all([
         loadConfig(locale),
@@ -13,7 +12,7 @@ export default defineEventHandler(async (event) => {
     ]);
     checkIsConfigEnabled(config, 'pronouns');
 
-    const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronoun') ?? null, config, translator);
+    const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronouns') ?? null, config, translator);
     if (!pronoun) {
         throw notFound();
     }
