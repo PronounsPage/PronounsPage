@@ -47,16 +47,21 @@ export class Translator {
     }
 
     getMessageFormat(key: string, fallback: string | string[] | undefined = undefined): MessageFormat {
+        let locale = this.config.locale;
+        if (locale === '_') {
+            locale = 'en';
+        }
+
         if (this.messageFormats.has(key)) {
             return this.messageFormats.get(key)!;
         }
         const value = this.get(key);
         let messageFormat;
         try {
-            messageFormat = new MessageFormat([this.config.locale], this.buildMessageFormatSource(value ?? fallback));
+            messageFormat = new MessageFormat([locale], this.buildMessageFormatSource(value ?? fallback));
         } catch (error) {
             console.error(key, error);
-            messageFormat = new MessageFormat([this.config.locale], '');
+            messageFormat = new MessageFormat([locale], '');
         }
         if (value) {
             this.messageFormats.set(key, messageFormat);
