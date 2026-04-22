@@ -640,6 +640,8 @@ conventions:
                 suffix: ''
                 declension: 's,∅'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird ein Wort durch –r maskulinisiert
                 suffix: 'er'
                 declension: 's,(n)'
             er,ern,¨erin:
@@ -649,6 +651,8 @@ conventions:
                 suffix: 'i'
                 declension: 's,s'
             o,os,a:
+                note: >
+                    Bei einigen fremdsprachlichen Wörtern ist entsprechend der romanischen Grammatik der feminine Suffix –o
                 suffix: 'o'
                 declension: 's,s'
     femininum:
@@ -680,6 +684,8 @@ conventions:
             adjective_strong_a: 'e'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die feminine Form durch das Suffix –in an der maskulinen Form gebildet
                 suffix: 'erin'
                 declension: '∅,nen'
             ∅,en,in:
@@ -690,6 +696,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             e,en,in:
+                note: >
+                    Endet die maskuline Form auf –e, wird dieses getilgt
                 suffix: 'in'
                 declension: '∅,nen'
             e,en,¨in:
@@ -704,6 +712,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             erer,erer,erin:
+                note: >
+                    Endet der maskuline Singular auf –erer, wird ein –er getilgt
                 suffix: 'erin'
                 declension: '∅,nen'
             ier,ier,ierin:
@@ -719,6 +729,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall ist die feminine Form kürzer als die maskuline, sodass es keinen feminisierenden Suffix gibt
                 suffix: 'e'
                 declension: '∅,n'
             er,ern,¨erin:
@@ -729,6 +741,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             o,os,a:
+                note: >
+                    Bei einigen fremdsprachlichen Wörtern ist entsprechend der romanischen Grammatik der feminine Suffix –a
                 suffix: 'a'
                 declension: '∅,s'
     partizip-formen:
@@ -916,6 +930,8 @@ conventions:
             adjective_strong_a: 'es'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird der Diminuitiv durch das Suffix –chen gebildet
                 suffix: 'erchen'
                 declension: 's,∅'
             ∅,en,in:
@@ -940,6 +956,8 @@ conventions:
                 suffix: 'chen'
                 declension: 's,∅'
             erer,erer,erin:
+                note: >
+                    Endet der maskuline Singular auf –erer, wird ein –er getilgt
                 suffix: 'erchen'
                 declension: 's,∅'
             ier,ier,ierin:
@@ -999,6 +1017,9 @@ conventions:
             adjective_strong_a: 'es'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden Y-Formen durch das Suffix –y gebildet, direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'y'
                 declension: 's,s'
             ∅,en,in:
@@ -1023,9 +1044,13 @@ conventions:
                 suffix: 'ery'
                 declension: 's,s'
             ier,ier,ierin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird ein –i vor dem Suffix getilgt
                 suffix: 'y'
                 declension: 's,s'
             yer,yer,yerin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird nach einem –y vor dem Suffix ein –r– eingeschoben
                 suffix: 'yry'
                 declension: 's,s'
             ∅,s,in:
@@ -1084,6 +1109,9 @@ conventions:
             adjective_strong_a: 'es'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden I-Formen durch das Suffix –i direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'i'
                 declension: 's,s'
             ∅,en,in:
@@ -1108,9 +1136,13 @@ conventions:
                 suffix: 'eri'
                 declension: 's,s'
             ier,ier,ierin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird ein –i vor dem Suffix getilgt
                 suffix: 'i'
                 declension: 's,s'
             yer,yer,yerin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird nach einem –y vor dem Suffix ein –r– eingeschoben
                 suffix: 'yri'
                 declension: 's,s'
             ∅,∅,in:
@@ -1162,6 +1194,9 @@ conventions:
             adjective_strong_a: 'ey'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird das Inklusivum gebildet, indem im Singular ein –e an die maskuline Form angehangen wird,
+                    im Plural wird ein –n– eingeschoben
                 suffix: 'er'
                 declension: 'es,ne'
             ∅,en,in:
@@ -1171,18 +1206,24 @@ conventions:
                 suffix: 'e'
                 declension: 's,rne'
             e,en,in:
+                note: >
+                    Endet bereits der maskuline Singular auf –e, wird zur Unterscheidung ein –re angehangen
                 suffix: 'er'
                 declension: 'es,ne'
             e,en,¨in:
                 suffix: 'er'
                 declension: 'es,ne'
             ∅,e,in:
+                note: >
+                    Endet bereits der maskuline Plural auf –e, wird zur Unterscheidung auch im Singular ein –re angehangen
                 suffix: 'er'
                 declension: 'es,ne'
             ∅,¨e,¨in:
                 suffix: ''
                 declension: 'es,¨ne'
             erer,erer,erin:
+                note: >
+                    Endet der maskuline Singular auf –erer, lässt sich ein –er– tilgen
                 suffix: 'er'
                 declension: 'e,(er)rne'
             ier,ier,ierin:
@@ -1236,6 +1277,8 @@ conventions:
             adjective_mixed_a: 'in'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird das Indefinitivum gebildet, indem der femininen Form ein –n– eingeschoben wird
                 suffix: 'ernin'
                 declension: 's,nen'
             ∅,en,in:
@@ -1304,6 +1347,9 @@ conventions:
             adjective_weak_a: 'e'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden ens-Formen durch das Suffix –ens direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'ens'
                 declension: '∅,∅'
             ∅,en,in:
@@ -1365,6 +1411,9 @@ conventions:
         morphemes: {}
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden ex-Formen durch das Suffix –ex direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'ex'
                 declension: '∅,/'
             ∅,en,in:
@@ -1588,6 +1637,9 @@ conventions:
             adjective_strong_a: 'e:n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Doppelpunkt eingeschoben wird
                 suffix: 'er:in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1624,6 +1676,8 @@ conventions:
                 suffix: ':in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e:r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1637,6 +1691,8 @@ conventions:
                 suffix: 'i:n'
                 declension: '∅,nen'
             o,os,a:
+                note: >
+                    Bei fremdsprachlichen Wörtern werden beide Suffixe abgetrennt
                 suffix: 'o:a'
                 declension: '∅,s'
     gendergap:
@@ -1669,6 +1725,9 @@ conventions:
             adjective_strong_a: 'e_n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Unterstrich eingeschoben wird
                 suffix: 'er_in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1705,6 +1764,8 @@ conventions:
                 suffix: '_in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e_r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1750,6 +1811,9 @@ conventions:
             adjective_strong_a: 'e*n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Sternchen eingeschoben wird
                 suffix: 'er*in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1786,6 +1850,8 @@ conventions:
                 suffix: '*in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e*r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1831,6 +1897,9 @@ conventions:
             adjective_strong_a: 'e·n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Mediopunkt eingeschoben wird
                 suffix: 'er·in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1867,6 +1936,8 @@ conventions:
                 suffix: '·in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e·r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1914,6 +1985,9 @@ conventions:
             adjective_strong_a: 'En'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
+                    wobei das –in Suffix im Wort großgeschrieben wird
                 suffix: 'erIn'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1950,6 +2024,8 @@ conventions:
                 suffix: 'In'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix großgeschrieben
                 suffix: 'eR'
                 declension: '∅,nen'
             ∅,s,in:

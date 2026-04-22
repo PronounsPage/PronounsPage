@@ -118,6 +118,7 @@ export const buildNounWordForNounClassExample = (
 };
 
 interface NounConventionTemplate {
+    note?: string;
     stem?: string;
     suffix: string;
     declension: NounDeclensionKey;
