@@ -1397,6 +1397,7 @@ components:
           example: Jane Doe
         versions:
           type: array
+          description: A list of version IDs from other locales associated with this source.
           items:
             $ref: '#/components/schemas/ID'
             nullable: true
@@ -1565,11 +1566,11 @@ components:
           example: A-spektrum, aspek
         original:
           type: string
-          description: ""
+          description: "" # TODO: Add description
           example: ang. a-spectrum, aspec
         definition:
           type: string
-          description: ""
+          description: "" # TODO: Add description
           example: |-
             termin zbiorczy obejmujący {#Spektrum aromantyczności=spektrum aromantyczności} i {#Spektrum aseksualności=spektrum aseksualności}.
             Używanie go do opisywania wyłącznie spektrum aseksualności jest błędne i prowadzi do {#Wymazywanie aromantyczności=wymazywania aromantyczności}.
@@ -1580,11 +1581,12 @@ components:
           $ref: '#/components/schemas/ID'
         flags:
           type: array
+          description: ""  # TODO: Add description
           items:
             type: string
-            example:
         category:
           type: string
+          description: A category or classification for the term (e.g., "orientation", "identity", "relationship")
           example: orientacja seksualna,orientacja romantyczna
         images:
           type: string
@@ -1592,9 +1594,11 @@ components:
           example: 01EX5FA37QHQCEEBBC0W889ZEH,01F8JVNH9FH9DKCJDW1R5J7B0E
         key:
           type: string
+          description: A key or identifier for the term version, often derived from the publication date and term
           example: aspec
         author:
           type: string
+          description: The name of the person who submitted the term version
           example: szymon
       required:
         - term
@@ -1620,6 +1624,7 @@ components:
           properties:
             versions:
               type: array
+              description: A list of different versions of the term, often for different locales or with different definitions
               items:
                 type: object
                 $ref: '#/components/schemas/TermVersion'
@@ -1929,10 +1934,12 @@ components:
             nullable: true
         credentialsLevel:
           type: string
+          description: ""  # TODO: Add description
           example: null
           nullable: true
         credentialsName:
           type: string
+          description: ""  # TODO: Add description
           example: null
           nullable: true
         card:
@@ -2057,6 +2064,7 @@ components:
           example: false
         personally:
           type: string
+          description: "" # TODO: Add description
           example: null
           nullable: true
         emailHash:
@@ -2087,9 +2095,11 @@ components:
       properties:
         type:
           type: string
+          description: The type of the calendar event
           example: flag
         name:
           type: string
+          description: The name of the calendar event
           example: _red-ribbon
       required:
         - type
@@ -2099,32 +2109,45 @@ components:
       properties:
         name:
           type: string
+          description: The name of the calendar event
           example: hiv_aging_awareness_day
         display:
           type: object
+          description: The display information for the calendar event
           $ref: '#/components/schemas/CalendarEventDisplay'
         month:
           type: integer
+          description: The month the calendar event occurs on
           example: 9
         level:
           type: integer
+          description: The level of the calendar event
           example: 3
         terms:
           type: array
+          description: The terms associated with the calendar event
           items:
             type: string
             example: aids
         timeDescription:
           type: string
+          description: A description of the time of the calendar event
+          example: "September 19th"
           nullable: true
         localCalendar:
           type: string
+          description: The local calendar that the event is based on, if applicable
+          example: gregorian
           nullable: true
         yearCondition:
           type: string
+          description: The condition for the year of the calendar event
+          example: "every year"
           nullable: true
         comment:
           type: string
+          description: A comment about the calendar event
+          example: "A day to raise awareness about the unique challenges faced by individuals living with HIV/AIDS as they age."
           nullable: true
       required:
         - name
@@ -2145,20 +2168,25 @@ components:
           format: date
         link:
           type: string
+          description: A link to more information about the calendar day and its events
           example: https://en.pronouns.page/calendar/2025-09-18
         image:
           type: string
+          description: A link to an image representing the calendar day and its events
           example: https://en.pronouns.page/calendar/en/2025-09-18.png
         message:
           type: string
+          description: A message describing the calendar day and its events
           example: ''
         events:
           type: array
+          description: A list of the names of the calendar events occurring on this day
           items:
             type: string
             example: HIV/AIDS and Aging Awareness Day
         eventsRaw:
           type: array
+          description: A list of the calendar events occurring on this day with their full information
           items:
             type: object
             $ref: '#/components/schemas/CalendarEvent'
