@@ -9,7 +9,7 @@
     <img
         v-else-if="iconSource"
         :src="iconSource"
-        :style="`height: ${size}em; width: ${size}em; display: inline;`"
+        :style="`height: ${size}em; width: ${size}em; margin-block: ${size / 10}em; display: inline;`"
         alt=""
         :class="['icon', $attrs.class]"
         @error="fallBack"

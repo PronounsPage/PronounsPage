@@ -2538,3 +2538,111 @@ form:
             load: 'Przywróć szkic'
             abandon: 'Porzuć szkic'
         saved: 'Szkic zapisany w twojej przeglądarce o {$time}'
+
+mutualAid:
+    header: 'Wsparcie Wzajemne'
+    board: 'Tablica ogłoszeń'
+    description:
+        - >
+            {#bold}Nigdy nie będziesz szłx samx! Solidarność naszą siłą!{/bold}
+        - >
+            Solidarne wsparcie wewnątrz społeczności queerowej jest sposobem na to,
+            by w obliczu dyskryminacji, przemocy, wykluczenia, i kryzysów finansowych,
+            móc działać tu i teraz zamiast czekać na systemową zmianę.
+            Twórzmy sieci opieki i pomocy, które będą nas wszystkie wzmacniać!
+        - >
+            Aby móc sobie nawzajem pomóc, musimy najpierw móc się znaleźć.
+            Regularnie otrzymujemy prośby o udostępnienie na naszych socjalkach zrzutek na tranzycję
+            lub badań naukowych nad społecznością queerową.
+            Stąd pomysł, by stworzyć dedykowaną przestrzeń, gdzie takie ogłoszenia mogłyby być zbierane i udostępniane
+            w bardziej zorganizowany sposób.
+        - >
+            Choć nie jest to łatwe do zweryfikowania, chcemy dbać o wiarygodność ogłoszeń, dlatego:
+            1) aby dodać ogłoszenie, musisz się zalogować i wypełnić wizytówkę,
+            2) przed publikacją, ogłoszenia są moderowane przez {#link to=|/kolektyw-rjn|}kolektyw{/link},
+            3) zalogowane osoby użytkownicze mogą zostawiać publiczne reakcje,
+            4) ogłoszenia są archiwizowane po trzech miesiącach od dodania, z możliwością odnowienia.
+    crowdfunding:
+        header: 'Zrzutki na tranzycję i aktywizm'
+        description: >
+            Proces {#link to=|https://tranzycja.pl|}tranzycji{/link} – choć jest naszym najlepszym narzędziem
+            w walce z dysforią płciową, a nierzadko ratuje życie – niestety nie jest tani.
+            Praca aktywistyczna, choć niezmiernie ważna dla całej społeczności,
+            nie jest stabilnym sposobem na zarabianie na życie.
+            Dlatego wiele osób potrzebuje wsparcia finansowego, by móc zrealizować swoje cele.
+            (Zrzutki na inne cele powiązane z queerowością również mogą być tu zgłaszane.)
+    research:
+        header: 'Badania naukowe społeczności'
+        description: >
+            Społeczność queerowa jest niedostatecznie reprezentowana w badaniach naukowych,
+            co prowadzi do braku wiedzy na temat naszych potrzeb zdrowotnych, społecznych i ekonomicznych.
+            Wsparcie społeczności może być tak proste, jak poświęcenie kilku minut na wypełnienie ankiety!
+    bulletin:
+        header: 'Tablica ogłoszeń'
+        description: >
+            Tu zbieramy ogłoszenia na inne tematy związane z pomocą wzajemną w społeczności queerowej.
+    reactions:
+        known:
+            action: 'Znam tę osobę'
+            display: |
+                .input {$count :number}
+                .match $count
+                one  {{{#bold}{$count} osoba{/bold} zna tę osobę}}
+                few  {{{#bold}{$count} osoby{/bold} zna tę osobę}}
+                many {{{#bold}{$count} osób{/bold} zna tę osobę}}
+                *    {{{#bold}{$count} osób{/bold} zna tę osobę}}
+        gave:
+            action: 'Wsparłxm tę zbiórkę'
+            display: |
+                .input {$count :number}
+                .match $count
+                one  {{{#bold}{$count} osoba{/bold} wsparła tę zbiórkę}}
+                few  {{{#bold}{$count} osoby{/bold} wsparły tę zbiórkę}}
+                many {{{#bold}{$count} osób{/bold} wsparło tę zbiórkę}}
+                *    {{{#bold}{$count} osób{/bold} wsparło tę zbiórkę}}
+        filled:
+            action: 'Wypełniłxm ankietę'
+            display: |
+                .input {$count :number}
+                .match $count
+                one  {{{#bold}{$count} osoba{/bold} wypełniła ankietę}}
+                few  {{{#bold}{$count} osoby{/bold} wypełniły ankietę}}
+                many {{{#bold}{$count} osób{/bold} wypełniło ankietę}}
+                *    {{{#bold}{$count} osób{/bold} wypełniło ankietę}}
+        like:
+            action: 'Wspieram'
+            display: |
+                .input {$count :number}
+                .match $count
+                one  {{{#bold}{$count} osoba{/bold} wspiera}}
+                few  {{{#bold}{$count} osoby{/bold} wspierają}}
+                many {{{#bold}{$count} osób{/bold} wspiera}}
+                *    {{{#bold}{$count} osób{/bold} wspiera}}
+        suspicious:
+            action: 'To podejrzane'
+            display: |
+                .input {$count :number}
+                .match $count
+                one  {{{#bold}{$count} osoba{/bold} jest podejrzliwa}}
+                few  {{{#bold}{$count} osoby{/bold} są podejrzliwe}}
+                many {{{#bold}{$count} osób{/bold} jest podejrzliwych}}
+                *    {{{#bold}{$count} osób{/bold} jest podejrzliwych}}
+        comment: 'Komentarz {#small}(nieobowiązkowy){/small}'
+        commentRequired: 'Komentarz {#small}(wymagany){/small}'
+        undoConfirm: 'Czy na pewno chcesz cofnąć tę reakcję?'
+        submit: 'Opublikuj'
+    submit:
+        action: 'Dodaj swoje ogłoszenie'
+        title: 'Tytuł ogłoszenia'
+        content: 'Opis'
+        contentHelper: 'Krótko zachęć do zajrzenia pod Twój link. Jeden paragraf, max 500 znaków.'
+        link: 'Link'
+        expiresAt: 'Data końcowa'
+        expiresAtHelper: 'Ogłoszenia są widoczne przez max trzy miesiące (z możliwością dodania ponownie). Jeśli Twoje ma krótszy termin, możesz to ustawić poniżej.'
+        submitted: 'Ogłoszenie zostało wysłane do moderacji. Dziękujemy!'
+        moderation: 'Ogłoszenie zostanie opublikowane po zatwierdzeniu przez osobę członkowską kolektywu.'
+        noProfile: >
+            Aby dodać ogłoszenie musisz {#link to=|/editor|}stworzyć wizytówkę{/link} w danym języku.
+            Osoby muszą wiedzieć, kogo wspierają.
+    flyer:
+        basics: 'Wrzucone {$submittedAt} przez'

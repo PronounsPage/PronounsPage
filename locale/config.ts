@@ -50,6 +50,7 @@ export interface Config {
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
     api?: Toggable<ApiConfig>;
+    mutualAid?: Toggable<MutualAidConfig>;
     /**
      * Configuration to be set if this locale represents a macrolanguage. A
      * macrolanguage is a language that has multiple individual languages that
@@ -115,7 +116,7 @@ export interface IndividualLanguageConfig {
 
 export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'
     | 'people' | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
-    | 'census' | 'ads';
+    | 'census' | 'ads' | 'mutualAid';
 
 export type ConfigWithEnabled<M extends ConfigModule> = Config & {
     [K in M]: { enabled: true };
@@ -1050,4 +1051,12 @@ interface ApiConfig {
      * (key is a predefined endpoint descriptor, value are several route paths with concrete examples)
      */
     examples: Record<string, string[]>;
+}
+
+interface MutualAidConfig {
+    enabled: boolean;
+    /**
+     * route path for the mutual aid page (translated)
+     */
+    route: string;
 }
