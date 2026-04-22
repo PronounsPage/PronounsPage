@@ -9,6 +9,7 @@ export default () => {
             config.terminology.enabled && (config.terminology.published || isGranted(PermissionAreas.Terms)) ? 'terminology' : undefined,
             config.calendar?.enabled ? 'calendar' : undefined,
             config.calendar?.enabled ? 'calendarDay' : undefined,
+            config.mutualAid?.enabled ? 'mutualAid' : undefined,
             config.census.enabled ? 'census' : undefined,
             config.inclusive.enabled ? 'inclusive' : undefined,
             config.names.enabled && (config.names.published || isGranted(PermissionAreas.Names)) ? 'names' : undefined,

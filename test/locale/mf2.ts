@@ -84,6 +84,7 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
             code: {},
             underline: {},
             kbd: {},
+            small: {},
         };
 
         for (const { key, value } of iterate()) {

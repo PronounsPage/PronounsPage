@@ -34,7 +34,9 @@ const isActiveRoute = (name: string, namesExtra?: string[]): boolean => {
                 :to="{ name }"
                 :class="['btn', isActiveRoute(name, namesExtra) ? 'btn-primary' : 'btn-outline-primary']"
             >
-                <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(name)" />
+                <div class="my-2">
+                    <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(name)" :size="1.5" />
+                </div>
                 <T>{{ header }}</T>
             </nuxt-link>
         </div>

@@ -556,8 +556,23 @@ contact:
         upcoming: 'Teangacha atá á n-aistriú'
     contribute:
         header: 'Cuir leis'
+        intro: >
+            Is tionscadal comhoibreach de foinse poiblí cruithithe ag foireann dheonach í Pronouns.page. Is feidir leat
+            cuidiú cuir leis chomh maith! Seo cuid áiteanna a bheadh muid buíoch as do chabhair. Beidh cuireadh chuig ár
+            foireann ann do cuiditheoirí gníomhach.
+        entries:
+            header: 'Cuir iontráil le'
+            description: >
+                Tá rogha ann i roinnt mhaith den suíomh (ainmfhocla, tearmaí aiteach, foclóir uileghabhálach...) chun
+                iontráileacha a athrú nó a chuir leis. Má cheapainn tú go bhfuil rud eigin mícheart nó in easnamh, ná bí
+                ag braiteoireacht faoi do iontráil a chuir leis.
         translations:
             header: 'Cuir le nó ceartaigh aistriúcháin'
+            description: >
+                An bhfuil sreang aistriúcháin in aisneamh nó mícheart? Brúigh ar "Mol Aistriúcháin" sa bhuntásc agus lean
+                na treoracha.
+        version:
+            header: 'Cruthaigh leagan nua de theanga'
         technical:
             footer: 'Tascanna Teicniúla'
         design:
@@ -740,6 +755,10 @@ calendar:
         aids_day: 'Lá Domhanda SEIF'
         tolerance_day: 'Lá Idirnáisiunta de Caoinfhulaingt'
         social_justice_day: 'Lá Domhanda de Ceartas Sóisialta'
+        stonewall_day: 'Lá cuimhnacháin de na Chíréib Stonewall'
+        domestic_violence: 'Lá Féiceáilachas Foréigean Baile LADTA+'
+        polysexual_day: 'Lá Féiceáilachas Ilghnéas & Ilrómánsacht'
+        orlando_day: 'Oíche Cuimhneacháin de Pulse'
     banner: 'Táimid ag ceilúiradh'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'

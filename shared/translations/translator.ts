@@ -53,10 +53,10 @@ export class Translator {
         const value = this.get(key);
         let messageFormat;
         try {
-            messageFormat = new MessageFormat(undefined, this.buildMessageFormatSource(value ?? fallback));
+            messageFormat = new MessageFormat([this.config.locale], this.buildMessageFormatSource(value ?? fallback));
         } catch (error) {
             console.error(key, error);
-            messageFormat = new MessageFormat(undefined, '');
+            messageFormat = new MessageFormat([this.config.locale], '');
         }
         if (value) {
             this.messageFormats.set(key, messageFormat);

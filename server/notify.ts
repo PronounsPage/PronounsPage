@@ -24,6 +24,16 @@ const shouldNotify = (frequency: number) => {
     return true;
 };
 
+const normaliseArea = (rawArea: string): PermissionAreas => {
+    if (['reports', 'ban-proposals'].includes(rawArea)) {
+        return 'users' as PermissionAreas;
+    }
+    if (rawArea === 'mutual-aid') {
+        return 'community' as PermissionAreas;
+    }
+    return rawArea as PermissionAreas;
+};
+
 async function notify() {
     const db = new MainDatabase();
 
@@ -77,6 +87,25 @@ async function notify() {
             WHERE status = 0 OR status = 1
             GROUP BY locale
         `),
+        ...await db.all<{ type: 'reports'; locale: LocaleCode; c: number }>(SQL`
+            SELECT 'reports' as type, null as locale, count(*) as c
+            FROM reports
+            WHERE isHandled = 0
+        `),
+        ...await db.all<{ type: 'ban-proposals'; locale: LocaleCode; c: number }>(SQL`
+            SELECT 'ban-proposals' as type, null as locale, (
+                SELECT count(*)
+                FROM ban_proposals p
+                    LEFT JOIN users u ON p.userId = u.id
+                WHERE u.bannedBy IS NULL
+            ) as c
+        `),
+        ...await db.all<{ type: 'mutual-aid'; locale: LocaleCode; c: number }>(SQL`
+            SELECT 'mutual-aid' as type, locale, count(*) as c
+            FROM aid_flyer
+            WHERE approved = 0 AND deleted = 0
+            GROUP BY locale
+        `),
     ].filter((r) => r.c > 0);
 
     if (!awaitingModeration.length) {
@@ -94,7 +123,7 @@ async function notify() {
     let count = 0;
     for (const m of awaitingModeration) {
         for (const admin of admins) {
-            const area = (['reports', 'ban-proposals'].includes(m.type) ? 'users' : m.type) as PermissionAreas;
+            const area = normaliseArea(m.type);
             if ((isGrantedForUser(admin, m.locale, area)) && shouldNotify(admin.adminNotifications)) {
                 awaitingModerationGrouped[admin.email] ||= {};
                 awaitingModerationGrouped[admin.email][m.locale || '*'] ||= {};
