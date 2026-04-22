@@ -15,6 +15,7 @@ const { $translator: translator } = useNuxtApp();
 useSimpleHead({
     title: translator.translate('mutualAid.header'),
     description: translator.translateList('mutualAid.description')[0],
+    banner: `api/banner/zaimki-mutualAid.png`,
 }, translator);
 
 const config = useConfig();
