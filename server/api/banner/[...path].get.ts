@@ -106,15 +106,13 @@ const drawDefault = async (context: CanvasRenderingContext2D, fontName: string, 
 };
 
 const MODULE_ICONS: Record<string, string> = {
-    'mutualAid': 'hand-holding-heart',
-}
+    mutualAid: 'hand-holding-heart',
+};
 
 const drawModule = async (context: CanvasRenderingContext2D, fontName: string, translator: Translator, module: string) => {
     if (!Object.hasOwn(MODULE_ICONS, module)) {
         return await drawDefault(context, fontName, translator);
     }
-
-    console.log('drawing', module)
 
     const leftRatio = 5;
     const logo = await loadSvgImage('public/logo/logo.svg');
@@ -126,7 +124,7 @@ const drawModule = async (context: CanvasRenderingContext2D, fontName: string, t
         width / leftRatio - imageSize / 2,
         height / 2 - imageSize / 2 - offset,
         imageSize,
-        imageSize
+        imageSize,
     );
     const title = translator.translate('title');
     context.font = `${title.length < 10 ? 120 : title.length < 14 ? 80 : 72}pt '${fontName}'`;
@@ -144,7 +142,7 @@ const drawModule = async (context: CanvasRenderingContext2D, fontName: string, t
         width / leftRatio + iconSize,
         height / 2 - iconSize / 2 + offset,
         iconSize,
-        iconSize
+        iconSize,
     );
 
     const subtitle = translator.translate(`${module}.header`);
@@ -155,7 +153,7 @@ const drawModule = async (context: CanvasRenderingContext2D, fontName: string, t
         height / 2 + offset + iconSize / 2,
     );
 
-    return `module-${module}-${Math.random()*100}.png`; // FIXME
+    return `module-${module}.png`;
 };
 
 const drawPronounUsage = async (
