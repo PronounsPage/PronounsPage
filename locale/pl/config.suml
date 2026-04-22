@@ -707,3 +707,7 @@ api:
 
         profile_get: ['/api/public/v3/profile/get/andrea']
         user_socialLookup: ['/api/public/v3/user/social-lookup/twitter/neutratywy']
+
+mutualAid:
+    enabled: true
+    route: 'wsparcie-wzajemne'
