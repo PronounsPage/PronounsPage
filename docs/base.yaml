@@ -75,7 +75,6 @@ paths:
     get:
       tags:
         - Pronouns
-      x-beta: true
       summary: Retrieve a list of pronouns
       description: Get a list of all available pronouns.
       responses:
@@ -135,7 +134,6 @@ paths:
           $ref: '#/components/responses/BaseError'
   /pronouns/{pronoun}:
     get:
-      x-beta: true
       tags:
         - Pronouns
       summary: Retrieve a specific pronoun set
@@ -202,7 +200,6 @@ paths:
           $ref: '#/components/responses/BaseError'
   /banner/{pronoun}.png:
     get:
-      x-beta: true
       tags:
         - Pronouns
       summary: Retrieve a pronoun badge image
