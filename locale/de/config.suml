@@ -634,8 +634,8 @@ english:
                     it can be easily circumvented.
                 - >
                     As German has its specials in grammar, names ending with s, x, z or ß
-                    will not follow the rule to have a s for their possessives appended apostrophe,
-                    but instead an apostrophe.
+                    will not follow the rule that a “s” is appended for their possessives,
+                    instead, an apostrophe is appended to prevent doubling the sibilant consonant.
             table:
                 - { pronoun: ':Toni' }
                 - { pronoun: ':Alex' }
