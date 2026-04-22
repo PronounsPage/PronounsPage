@@ -2,7 +2,7 @@ import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
 import { buildDict, buildList, clearHtml, escapeControlSymbols, fromUnionEntries, removeSuffix } from './helpers.ts';
 
-import type { Example, ExampleValues } from '#shared/language/examples.ts';
+import type { ExampleValues } from '#shared/language/examples.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { genders, numeri } from '#shared/nouns.ts';
 import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase, NounClassInstance, NounConvention, Gender, Numerus, NounWordRaw } from '#shared/nouns.ts';
@@ -10,32 +10,6 @@ import type { Translator } from '#shared/translations/translator.ts';
 import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
-
-export class ExampleCategory {
-    name: string | undefined;
-    examples: Example[];
-    comprehensive: boolean;
-
-    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
-        this.name = name;
-        this.examples = examples;
-        this.comprehensive = comprehensive;
-    }
-
-    static from(examples: Example[], config: Config): ExampleCategory[] {
-        if (!config.pronouns.exampleCategories) {
-            return examples.map((example) => new ExampleCategory(undefined, [example]));
-        }
-        return config.pronouns.exampleCategories.map((exampleCategory) => {
-            const exampleValues = { morphemeValues: {} };
-            const matchingExamples = examples.filter((example) => {
-                return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
-                    example.categories?.includes(exampleCategory.name);
-            });
-            return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
-        });
-    }
-}
 
 function clone<T extends object>(mainObject: T): T {
     const objectCopy = {} as T;

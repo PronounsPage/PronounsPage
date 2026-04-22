@@ -1,5 +1,6 @@
 import type { NounRaw } from '#shared/classes.ts';
 import { fromUnionEntries } from '#shared/helpers.ts';
+import type { ExamplesDefinition } from '#shared/language/examples.ts';
 import type { GrammarTableDefinition } from '#shared/language/grammarTables.ts';
 import type { MorphemeValue } from '#shared/language/morphemes.ts';
 import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
@@ -117,6 +118,7 @@ export const buildNounWordForNounClassExample = (
 };
 
 interface NounConventionTemplate {
+    note?: string;
     stem?: string;
     suffix: string;
     declension: NounDeclensionKey;
@@ -126,6 +128,14 @@ export type NounStemKey = 'default' | string;
 interface NounStem {
     name: string;
     example: string;
+}
+
+export type NounClassGroupKey = string;
+export interface NounClassGroup {
+    name: string;
+    classes: NounClassKey[];
+    open?: boolean;
+    description: string;
 }
 
 export type NounClassKey = string;
@@ -278,13 +288,14 @@ export const buildNounDeclensionsByFirstCase = (
 export interface NounsData {
     cases?: Record<NounCaseKey, string>;
     morphemes?: string[];
-    examples?: string[];
+    examples?: ExamplesDefinition;
     grammarTables?: GrammarTableDefinition[];
     stems?: Record<NounStemKey, NounStem>;
+    classGroups?: Record<NounClassGroupKey, NounClassGroup>;
     classes?: Record<NounClassKey, NounClass>;
     classExample?: NounClassExample;
     declensions?: Record<NounDeclensionKey, NounDeclension>;
-    groups?: Record<NounConventionGroupKey, NounConventionGroup>;
+    conventionGroups?: Record<NounConventionGroupKey, NounConventionGroup>;
     conventions?: Record<NounConventionKey, NounConvention>;
 }
 

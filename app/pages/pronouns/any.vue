@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { buildAnyPronounsList, normaliseKey } from '#shared/buildPronoun.ts';
-import { ExampleCategory } from '#shared/classes.ts';
-import type { Pronoun, MergedPronounGroup } from '#shared/classes.ts';
+import type { MergedPronounGroup, Pronoun } from '#shared/classes.ts';
+import { ExampleCategory } from '#shared/language/examples.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 definePageMeta({
@@ -37,7 +37,7 @@ if (groupKey) {
 }
 
 const exampleCategories = computed(() => {
-    return ExampleCategory.from(examples, config);
+    return ExampleCategory.from(examples, config.pronouns.exampleCategories);
 });
 
 useSimpleHead({
@@ -95,7 +95,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
 
                 <ul>
                     <template v-for="exampleCategory in exampleCategories" :key="exampleCategory.name">
-                        <ExampleCategoryListItem
+                        <PronounsExampleCategoryListItem
                             v-if="!exampleCategory.comprehensive || comprehensive"
                             :example-category="exampleCategory"
                             :pronouns-choice="pronounsChoice"
