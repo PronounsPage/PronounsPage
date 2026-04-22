@@ -1013,8 +1013,15 @@ components:
       schema:
         type: string
         default: application/json
-      required: false
-      description: Set to `application/json` to get errors in JSON format instead of HTML.
+        enum:
+          - application/json
+          - text/calendar
+          - text/plain
+          - text/html
+      required: true
+      description: |
+        The format to return errors in (if applicable) and, for some endpoints, the format to return the data in.
+        In general, we recommend having it set to `application/json`
   responses:
     ICalendar:
       summary: Example iCalendar File
