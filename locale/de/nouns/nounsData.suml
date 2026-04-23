@@ -26,13 +26,50 @@ morphemes:
     - 'adjective_strong_d'
     - 'adjective_strong_a'
 examples:
-    - '{#morpheme name=article_n capitalise=true /} {#noun stems=|Lehr,flucht:Lehr,partizip:Lehrend| class=|er,er,erin| case=n numerus=singular /} nimmt sich viel Zeit für Grammatik.'
-    - 'Nach Meinung {#morpheme name=article_g /} {#noun stems=|Expert,flucht:Expertise| class=|e,en,in| case=g numerus=singular /} ist Gemüse gesund.'
-    - 'Ich helfe {#morpheme name=article_d /} {#noun stems=|Paketbot,flucht:Paket| class=|e,en,in| case=d numerus=singular /} mit dem schweren Paket.'
-    - 'Der Regen hat {#morpheme name=article_a /} {#noun stems=|Kurierfahr,flucht:Kurier,partizip:Kurierfahrend| class=|er,er,erin| case=a numerus=singular /} völlig durchnässt.'
-    - 'Die {#noun stems=|Moderator,flucht:Moderations,partizip:Moderierend| class=|∅,en,in| case=n numerus=plural /} führen souverän durch die Sendung.'
-    - 'Gestern war {#morpheme name=article_n /} berühmt{#morpheme name=adjective_weak_n /} {#noun stems=|Schauspiel,flucht:Schauspiel,partizip:Schauspielend| class=|er,er,erin| case=n numerus=singular /} auf der Bühne.'
-    - 'Ich kenne {#morpheme name=indefinite_article_a /} kompetent{#morpheme name=adjective_strong_a /} {#noun stems=|Arzt,flucht:Medizinfach,umlaut:Ärzt| class=|∅,¨e,¨in| case=a numerus=singular /} in der Nähe.'
+    categories:
+        -
+            name: 'Nominativ'
+            morphemes: ['article_n', 'indefinite_article_n']
+        -
+            name: 'Genitiv'
+            morphemes: ['article_g', 'indefinite_article_g']
+        -
+            name: 'Dativ'
+            morphemes: ['article_d', 'indefinite_article_d']
+        -
+            name: 'Akkusativ'
+            morphemes: ['article_a', 'indefinite_article_a']
+        -
+            name: 'Adjektive'
+            morphemes:
+                - 'adjective_weak_n'
+                - 'adjective_weak_g'
+                - 'adjective_weak_d'
+                - 'adjective_weak_a'
+                - 'adjective_mixed_n'
+                - 'adjective_mixed_g'
+                - 'adjective_mixed_d'
+                - 'adjective_mixed_a'
+                - 'adjective_strong_n'
+                - 'adjective_strong_g'
+                - 'adjective_strong_d'
+                - 'adjective_strong_a'
+    sentences:
+        - '{#morpheme name=article_n capitalise=true /} {#noun stems=|Lehr,flucht:Lehr,partizip:Lehrend| class=|er,er,erin| case=n numerus=singular /} nimmt sich viel Zeit für Grammatik.'
+        - 'Nach Meinung {#morpheme name=article_g /} {#noun stems=|Expert,flucht:Expertise| class=|e,en,in| case=g numerus=singular /} ist Gemüse gesund.'
+        - 'Ich helfe {#morpheme name=article_d /} {#noun stems=|Paketbot,flucht:Paket| class=|e,en,in| case=d numerus=singular /} mit dem schweren Paket.'
+        - 'Der Regen hat {#morpheme name=article_a /} {#noun stems=|Kurierfahr,flucht:Kurier,partizip:Kurierfahrend| class=|er,er,erin| case=a numerus=singular /} völlig durchnässt.'
+        - 'Die {#noun stems=|Moderator,flucht:Moderations,partizip:Moderierend| class=|∅,en,in| case=n numerus=plural /} führen souverän durch die Sendung.'
+        - 'Gestern war {#morpheme name=article_n /} berühmt{#morpheme name=adjective_weak_n /} {#noun stems=|Schauspiel,flucht:Schauspiel,partizip:Schauspielend| class=|er,er,erin| case=n numerus=singular /} auf der Bühne.'
+        - 'Die Lektion {#morpheme name=article_g /} streng{#morpheme name=adjective_weak_g /} {#noun stems=|Ausbild,flucht:Ausbildungs,partizip:Ausbildend| class=|er,er,erin| case=g numerus=singular /} verlief störungsfrei.'
+        - '{#morpheme name=article_d capitalise=true /} neu{#morpheme name=adjective_weak_d /} {#noun stems=|Miet,flucht:Miets,partizip:Mietend| class=|er,er,erin| case=d numerus=singular /} fehlt noch der Internetanschluss.'
+        - 'Siehst du {#morpheme name=article_a /} trainiert{#morpheme name=adjective_weak_a /} {#noun stems=|Sportl,flucht:Sports| class=|er,er,erin| case=a numerus=singular /} da drüben?'
+        - 'Zu viele {#noun stems=|Koch,flucht:Koch,partizip:Kochend,umlaut:Köch| class=|∅,¨e,¨in| case=n numerus=plural /} verderben den Brei.'
+        - '{#morpheme name=indefinite_article_n capitalise=true /} gut{#morpheme name=adjective_mixed_n /} {#noun stems=|Freund| class=|∅,e,in| case=n numerus=singular /} hilft in der Not.'
+        - 'Ein Akkuschrauber ist ein wichtiges Werkzeug {#morpheme name=indefinite_article_g /} professionell{#morpheme name=adjective_mixed_g /} {#noun stems=|Monteur,flucht:Montage| class=|∅,e,in| case=g numerus=singular /}.'
+        - 'Von {#morpheme name=indefinite_article_d /} technikaffin{#morpheme name=adjective_mixed_d /} {#noun stems=|Kolleg| class=|e,en,in| case=d numerus=singular /} habe ich mir den Drucker einrichten lassen.'
+        - 'Ich kenne {#morpheme name=indefinite_article_a /} kompetent{#morpheme name=adjective_mixed_a /} {#noun stems=|Arzt,flucht:Medizinfach,umlaut:Ärzt| class=|∅,¨e,¨in| case=a numerus=singular /} in der Nähe.'
+        - 'Als bevollmächtigt{#morpheme name=adjective_strong_n /} {#noun stems=|Vertret,flucht:Vertretungs,partizip:Vertretend| class=|er,er,erin| case=n numerus=singular /} kann ich für dich das Paket abholen.'
 grammarTables:
     -
         columnHeader:
@@ -373,6 +410,32 @@ stems:
     partizip:
         name: 'Partizip'
         example: 'Partizip (Studierend bei Studierende)'
+
+classGroups:
+    häufig:
+        name: 'häufige Klassen'
+        classes: ['er,er,erin', '∅,en,in', 'e,en,in', '∅,e,in']
+        open: true
+        description: >
+            Die meisten Substantive lassen sich in unterschiedliche Klassen einteilen,
+            je nach dem wie sie bezüglich Geschlecht verändert werden.
+            Dazu ist es ausreichend, die veränderliche Endung im
+            maskulinen Singular, maskulinen Plural und femininen Singular zu betrachten.
+            Hat eine Form keine zusätzlichen Buchstaben, ist dies mit ∅ (Nullendung) bezeichnet.
+    umlautend:
+        name: 'umlautende Klassen'
+        classes: ['∅,en,¨in', 'e,en,¨in', '∅,¨e,¨in', 'er,ern,¨erin']
+        description: >
+            Teilweise ändert sich nicht nur die Endung, sondern zusätzlich wandelt sich ein Vokal im Stamm zum Umlaut.
+            Dies ist mit dem Zeichen ¨ notiert.
+    seltenere:
+        name: 'seltenere Klassen'
+        classes: ['erer,erer,erin', 'ier,ier,ierin', 'yer,yer,yerin', '∅,s,in', '∅,∅,in', 'er,er,e', 'i,is,in', 'o,os,a']
+        description: >
+            In einigen Substantivkonventionen führen einzelne Buchstaben vor einer häufigen Endung dazu,
+            dass diese nicht dem Schema einer häufigen Klasse folgen, sondern eine eigene Form bilden.
+            Diese sind hier zusammen mit anderen selteneren Klassen aufgeführt.
+
 classes:
     er,er,erin:
         name: '–er, –er, –erin'
@@ -468,7 +531,8 @@ classExample:
         g: 'der '
         d: 'den '
         a: 'die '
-groups:
+
+conventionGroups:
     binäre:
         name: 'Binäre Formen'
         conventions: ['maskulinum', 'femininum']
@@ -576,6 +640,8 @@ conventions:
                 suffix: ''
                 declension: 's,∅'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird ein Wort durch –r maskulinisiert
                 suffix: 'er'
                 declension: 's,(n)'
             er,ern,¨erin:
@@ -585,6 +651,8 @@ conventions:
                 suffix: 'i'
                 declension: 's,s'
             o,os,a:
+                note: >
+                    Bei einigen fremdsprachlichen Wörtern ist entsprechend der romanischen Grammatik der feminine Suffix –o
                 suffix: 'o'
                 declension: 's,s'
     femininum:
@@ -616,6 +684,8 @@ conventions:
             adjective_strong_a: 'e'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die feminine Form durch das Suffix –in an der maskulinen Form gebildet
                 suffix: 'erin'
                 declension: '∅,nen'
             ∅,en,in:
@@ -626,6 +696,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             e,en,in:
+                note: >
+                    Endet die maskuline Form auf –e, wird dieses getilgt
                 suffix: 'in'
                 declension: '∅,nen'
             e,en,¨in:
@@ -640,6 +712,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             erer,erer,erin:
+                note: >
+                    Endet der maskuline Singular auf –erer, wird ein –er getilgt
                 suffix: 'erin'
                 declension: '∅,nen'
             ier,ier,ierin:
@@ -655,6 +729,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall ist die feminine Form kürzer als die maskuline, sodass es keinen feminisierenden Suffix gibt
                 suffix: 'e'
                 declension: '∅,n'
             er,ern,¨erin:
@@ -665,6 +741,8 @@ conventions:
                 suffix: 'in'
                 declension: '∅,nen'
             o,os,a:
+                note: >
+                    Bei einigen fremdsprachlichen Wörtern ist entsprechend der romanischen Grammatik der feminine Suffix –a
                 suffix: 'a'
                 declension: '∅,s'
     partizip-formen:
@@ -852,6 +930,8 @@ conventions:
             adjective_strong_a: 'es'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird der Diminuitiv durch das Suffix –chen gebildet
                 suffix: 'erchen'
                 declension: 's,∅'
             ∅,en,in:
@@ -876,6 +956,8 @@ conventions:
                 suffix: 'chen'
                 declension: 's,∅'
             erer,erer,erin:
+                note: >
+                    Endet der maskuline Singular auf –erer, wird ein –er getilgt
                 suffix: 'erchen'
                 declension: 's,∅'
             ier,ier,ierin:
@@ -935,6 +1017,9 @@ conventions:
             adjective_strong_a: 'es'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden Y-Formen durch das Suffix –y gebildet, direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'y'
                 declension: 's,s'
             ∅,en,in:
@@ -959,9 +1044,13 @@ conventions:
                 suffix: 'ery'
                 declension: 's,s'
             ier,ier,ierin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird ein –i vor dem Suffix getilgt
                 suffix: 'y'
                 declension: 's,s'
             yer,yer,yerin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird nach einem –y vor dem Suffix ein –r– eingeschoben
                 suffix: 'yry'
                 declension: 's,s'
             ∅,s,in:
@@ -1020,6 +1109,9 @@ conventions:
             adjective_strong_a: 'es'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden I-Formen durch das Suffix –i direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'i'
                 declension: 's,s'
             ∅,en,in:
@@ -1044,9 +1136,13 @@ conventions:
                 suffix: 'eri'
                 declension: 's,s'
             ier,ier,ierin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird ein –i vor dem Suffix getilgt
                 suffix: 'i'
                 declension: 's,s'
             yer,yer,yerin:
+                note: >
+                    Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird nach einem –y vor dem Suffix ein –r– eingeschoben
                 suffix: 'yri'
                 declension: 's,s'
             ∅,∅,in:
@@ -1098,6 +1194,9 @@ conventions:
             adjective_strong_a: 'ey'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird das Inklusivum gebildet, indem im Singular ein –e an die maskuline Form angehangen wird,
+                    im Plural wird ein –n– eingeschoben
                 suffix: 'er'
                 declension: 'es,ne'
             ∅,en,in:
@@ -1107,18 +1206,24 @@ conventions:
                 suffix: 'e'
                 declension: 's,rne'
             e,en,in:
+                note: >
+                    Endet bereits der maskuline Singular auf –e, wird zur Unterscheidung ein –re angehangen
                 suffix: 'er'
                 declension: 'es,ne'
             e,en,¨in:
                 suffix: 'er'
                 declension: 'es,ne'
             ∅,e,in:
+                note: >
+                    Endet bereits der maskuline Plural auf –e, wird zur Unterscheidung auch im Singular ein –re angehangen
                 suffix: 'er'
                 declension: 'es,ne'
             ∅,¨e,¨in:
                 suffix: ''
                 declension: 'es,¨ne'
             erer,erer,erin:
+                note: >
+                    Endet der maskuline Singular auf –erer, lässt sich ein –er– tilgen
                 suffix: 'er'
                 declension: 'e,(er)rne'
             ier,ier,ierin:
@@ -1172,6 +1277,8 @@ conventions:
             adjective_mixed_a: 'in'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird das Indefinitivum gebildet, indem der femininen Form ein –n– eingeschoben wird
                 suffix: 'ernin'
                 declension: 's,nen'
             ∅,en,in:
@@ -1240,6 +1347,9 @@ conventions:
             adjective_weak_a: 'e'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden ens-Formen durch das Suffix –ens direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'ens'
                 declension: '∅,∅'
             ∅,en,in:
@@ -1301,6 +1411,9 @@ conventions:
         morphemes: {}
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden ex-Formen durch das Suffix –ex direkt nach dem Stamm gebildet,
+                    d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'ex'
                 declension: '∅,/'
             ∅,en,in:
@@ -1524,6 +1637,9 @@ conventions:
             adjective_strong_a: 'e:n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Doppelpunkt eingeschoben wird
                 suffix: 'er:in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1560,6 +1676,8 @@ conventions:
                 suffix: ':in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e:r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1573,6 +1691,8 @@ conventions:
                 suffix: 'i:n'
                 declension: '∅,nen'
             o,os,a:
+                note: >
+                    Bei fremdsprachlichen Wörtern werden beide Suffixe abgetrennt
                 suffix: 'o:a'
                 declension: '∅,s'
     gendergap:
@@ -1605,6 +1725,9 @@ conventions:
             adjective_strong_a: 'e_n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Unterstrich eingeschoben wird
                 suffix: 'er_in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1641,6 +1764,8 @@ conventions:
                 suffix: '_in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e_r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1686,6 +1811,9 @@ conventions:
             adjective_strong_a: 'e*n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Sternchen eingeschoben wird
                 suffix: 'er*in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1722,6 +1850,8 @@ conventions:
                 suffix: '*in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e*r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1767,6 +1897,9 @@ conventions:
             adjective_strong_a: 'e·n'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
+                    wobei vor dem –in Suffix ein Mediopunkt eingeschoben wird
                 suffix: 'er·in'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1803,6 +1936,8 @@ conventions:
                 suffix: '·in'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
                 suffix: 'e·r'
                 declension: '∅,nen'
             ∅,s,in:
@@ -1850,6 +1985,9 @@ conventions:
             adjective_strong_a: 'En'
         templates:
             er,er,erin:
+                note: >
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
+                    wobei das –in Suffix im Wort großgeschrieben wird
                 suffix: 'erIn'
                 declension: '∅,nen'
             ∅,en,in:
@@ -1886,6 +2024,8 @@ conventions:
                 suffix: 'In'
                 declension: '∅,nen'
             er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix großgeschrieben
                 suffix: 'eR'
                 declension: '∅,nen'
             ∅,s,in:

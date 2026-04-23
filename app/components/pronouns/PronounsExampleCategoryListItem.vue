@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ExampleCategory, Pronoun } from '#shared/classes.ts';
+import type { Pronoun } from '#shared/classes.ts';
 import { randomItem } from '#shared/helpers.ts';
-import type { Example } from '#shared/language/examples.ts';
+import type { Example, ExampleCategory } from '#shared/language/examples.ts';
 
 const props = withDefaults(defineProps<{
     exampleCategory: ExampleCategory;
