@@ -23,10 +23,10 @@ index e43d9070c46a4816c3e8c617072735054b397225..c8ec5d4bd3d213e6937d6ea96151c762
  
 diff --git a/dist/runtime/server/lib/oauth/indieauth.d.ts b/dist/runtime/server/lib/oauth/indieauth.d.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..5a5a8011b19a7650d77ec78c30f4e06feb66ebd6
+index 0000000000000000000000000000000000000000..4bd7d3dde330a024024b248a5194ed41fe223e6d
 --- /dev/null
 +++ b/dist/runtime/server/lib/oauth/indieauth.d.ts
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,31 @@
 +import type { OAuthConfig } from '#auth-utils';
 +export interface OAuthIndieAuthConfig {
 +    /**
@@ -44,6 +44,10 @@ index 0000000000000000000000000000000000000000..5a5a8011b19a7650d77ec78c30f4e06f
 +    */
 +    serverURL?: string;
 +    /**
++     * IndieAuth Client ID
++     */
++    clientId?: string;
++    /**
 +     * Extra authorization parameters to provide to the authorization URL
 +     */
 +    authorizationParams?: Record<string, string>;
@@ -56,7 +60,7 @@ index 0000000000000000000000000000000000000000..5a5a8011b19a7650d77ec78c30f4e06f
 +export declare function defineOAuthIndieAuthEventHandler({ config, onSuccess, onError, }: OAuthConfig<OAuthIndieAuthConfig>): import("h3").EventHandler<import("h3").EventHandlerRequest, Promise<any>>;
 diff --git a/dist/runtime/server/lib/oauth/indieauth.js b/dist/runtime/server/lib/oauth/indieauth.js
 new file mode 100644
-index 0000000000000000000000000000000000000000..a848f55aad8821145dc9451b585c731f10a0f562
+index 0000000000000000000000000000000000000000..97347978ba6311484e3ee66955ffd7ae718db57a
 --- /dev/null
 +++ b/dist/runtime/server/lib/oauth/indieauth.js
 @@ -0,0 +1,64 @@
@@ -96,7 +100,7 @@ index 0000000000000000000000000000000000000000..a848f55aad8821145dc9451b585c731f
 +      return sendRedirect(
 +        event,
 +        withQuery(config.authorizationURL, {
-+          client_id: config.client_id,
++          client_id: config.clientId,
 +          redirect_uri: redirectURL,
 +          response_type: "code",
 +          scope: config.scope?.length ? config.scope.join(" ") : void 0,
@@ -112,7 +116,7 @@ index 0000000000000000000000000000000000000000..a848f55aad8821145dc9451b585c731f
 +      },
 +      body: new URLSearchParams({
 +        code: query.code,
-+        client_id: config.client_id,
++        client_id: config.clientId,
 +        redirect_uri: redirectURL,
 +      }).toString(),
 +    });
