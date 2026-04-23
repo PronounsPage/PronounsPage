@@ -13,7 +13,7 @@ overrides:
 
 patchedDependencies:
   nuxt-auth-utils:
-    hash: 04e32608a4199aaf4da1d55b4b4fda25198cc6459fc8959932f231af3cfd3707
+    hash: 09f3447a86bdfa00226923cf53a9fe9c7df31a25f922b3153738741d7da7ef86
     path: patches/nuxt-auth-utils.patch
 
 importers:
@@ -302,7 +302,7 @@ importers:
         version: 4.4.2(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.4)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.32)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.9.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.32(typescript@5.9.3)))(rollup-plugin-visualizer@6.0.5(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.1(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.8.2))(vue-tsc@3.2.7(typescript@5.9.3))(yaml@2.8.2)
       nuxt-auth-utils:
         specifier: 0.5.29
-        version: 0.5.29(patch_hash=04e32608a4199aaf4da1d55b4b4fda25198cc6459fc8959932f231af3cfd3707)(@atproto/api@0.13.35)(magicast@0.5.2)
+        version: 0.5.29(patch_hash=09f3447a86bdfa00226923cf53a9fe9c7df31a25f922b3153738741d7da7ef86)(@atproto/api@0.13.35)(magicast@0.5.2)
       nuxt-authorization:
         specifier: 0.3.5
         version: 0.3.5(magicast@0.5.2)
@@ -17333,7 +17333,7 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nuxt-auth-utils@0.5.29(patch_hash=04e32608a4199aaf4da1d55b4b4fda25198cc6459fc8959932f231af3cfd3707)(@atproto/api@0.13.35)(magicast@0.5.2):
+  nuxt-auth-utils@0.5.29(patch_hash=09f3447a86bdfa00226923cf53a9fe9c7df31a25f922b3153738741d7da7ef86)(@atproto/api@0.13.35)(magicast@0.5.2):
     dependencies:
       '@adonisjs/hash': 9.1.1
       '@nuxt/kit': 4.4.2(magicast@0.5.2)

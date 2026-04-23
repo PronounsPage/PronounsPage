@@ -56,7 +56,7 @@ index 0000000000000000000000000000000000000000..5a5a8011b19a7650d77ec78c30f4e06f
 +export declare function defineOAuthIndieAuthEventHandler({ config, onSuccess, onError, }: OAuthConfig<OAuthIndieAuthConfig>): import("h3").EventHandler<import("h3").EventHandlerRequest, Promise<any>>;
 diff --git a/dist/runtime/server/lib/oauth/indieauth.js b/dist/runtime/server/lib/oauth/indieauth.js
 new file mode 100644
-index 0000000000000000000000000000000000000000..4d857f06e6fc806e864b63d57718bf0137bf82e7
+index 0000000000000000000000000000000000000000..a848f55aad8821145dc9451b585c731f10a0f562
 --- /dev/null
 +++ b/dist/runtime/server/lib/oauth/indieauth.js
 @@ -0,0 +1,64 @@
@@ -71,7 +71,7 @@ index 0000000000000000000000000000000000000000..4d857f06e6fc806e864b63d57718bf01
 +  requestAccessToken
 +} from "../utils.js";
 +import { useRuntimeConfig } from "#imports";
-+export function defineOAuthLiveChatEventHandler({
++export function defineOAuthIndieAuthEventHandler({
 +  config,
 +  onSuccess,
 +  onError
@@ -83,7 +83,7 @@ index 0000000000000000000000000000000000000000..4d857f06e6fc806e864b63d57718bf01
 +      authorizationURL: config.serverURL,
 +      userURL: `https://indieauth.com/auth`,
 +    });
-+    if (!config.client_id ) {
++    if (!config.client_id) {
 +      return handleMissingConfiguration(
 +        event,
 +        "indieauth",
@@ -112,8 +112,8 @@ index 0000000000000000000000000000000000000000..4d857f06e6fc806e864b63d57718bf01
 +      },
 +      body: new URLSearchParams({
 +        code: query.code,
-+        client_id: config.indieauth.client_id,
-+        redirect_uri: config.indieauth.redirect_uri,
++        client_id: config.client_id,
++        redirect_uri: redirectURL,
 +      }).toString(),
 +    });
 +
