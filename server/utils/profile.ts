@@ -511,7 +511,7 @@ export const isUserBlocked = async (
 
 export const fetchProfilesRoute = async (
     event: H3Event,
-    user: ProfileRouteUserParam,
+    user: User,
 ): Promise<Partial<ProfileRouteReturn>> => {
     const { user: authUser, isGranted } = await useAuthentication(event);
     const query = getQuery(event);
@@ -520,7 +520,7 @@ export const fetchProfilesRoute = async (
     const isSelf = !!authUser && authUser.username === user.username;
     const isAdmin = isGranted([PermissionAreas.Users, PermissionAreas.Community]);
     const opts = new ProfileOptions(query, allLocales);
-    const isBlocked = await isUserBlocked(db, authUser, user as User);
+    const isBlocked = await isUserBlocked(db, authUser, user);
 
     if (
         (!user || isBlocked || user.bannedReason !== null) &&
@@ -530,17 +530,19 @@ export const fetchProfilesRoute = async (
         return { profiles: {} };
     }
 
-    user.emailHash = await sha256(user.email!);
-    user.avatar = await avatar(db, user as User);
-    user.bannedTerms = user.bannedTerms
-        ? (user.bannedTerms as string).split(',')
-        : [];
-
-    delete user.email;
+    user.emailHash = await sha256(user.email);
+    const profileUser: ProfileRouteUserParam = {
+        ...user,
+        avatar: await avatar(db, user),
+        bannedTerms: user.bannedTerms
+            ? user.bannedTerms.split(',')
+            : [],
+    };
+    delete profileUser.email;
 
     const profiles = (await fetchProfiles(
         db,
-        user.username!,
+        user.username,
         isSelf,
         opts,
     ));
@@ -553,7 +555,7 @@ export const fetchProfilesRoute = async (
         ) as Profile;
     }
 
-    return { ...user, profiles };
+    return { ...profileUser, profiles };
 };
 
 export const findCircleMentions = async (db: Database, userId: string) => {

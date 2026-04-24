@@ -10,16 +10,16 @@ export interface User {
     emailObfuscated?: string;
     roles: string;
     avatarSource: string | null;
-    bannedReason: string;
+    bannedReason: string | null;
     usernameNorm: string;
-    bannedTerms?: string;
-    bannedBy: string;
+    bannedTerms?: string | null;
+    bannedBy: string | null;
     lastActive: number;
-    banSnapshot: string;
-    inactiveWarning: number;
+    banSnapshot: string | null;
+    inactiveWarning: number | null;
     adminNotifications: number;
-    loginAttempts: string;
-    timesheets: string;
+    loginAttempts: string | null;
+    timesheets: string | null;
     socialLookup: number;
     payload?: string;
     mfa?: boolean;
@@ -29,10 +29,11 @@ export interface User {
     codeKey?: string | null;
 }
 
-export type ProfileUser = Partial<Omit<User, 'bannedTerms'>> & {
-    avatar?: string;
-    bannedTerms?: string | string[];
-};
+export interface ProfileUser extends Omit<User, 'bannedTerms' | 'email'> {
+    email?: User['email'];
+    avatar: string;
+    bannedTerms: string[];
+}
 
 export type V3User = Partial<ProfileUser> & {
     profiles?: V3Profile[];
