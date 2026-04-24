@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import type { H3Event } from 'h3';
-import type { ParsedQs } from 'qs';
 import SQL from 'sql-template-strings';
+import type { QueryObject, QueryValue } from 'ufo';
 import { ulid } from 'ulid';
 
 import avatar from '#server/avatar.ts';
@@ -153,34 +153,24 @@ export class ProfileOptions {
 
     locale_specific_props: Partial<Record<LocaleCode, ProfileProps>> = {};
 
-    constructor(query_obj: ParsedQs, locales?: LocaleDescription[]) {
-        if (query_obj === undefined) {
+    constructor(query: QueryObject, locales?: LocaleDescription[]) {
+        if (query === undefined) {
             return;
         }
 
-        this.default_props = ProfileOptions._parse_props(query_obj.props);
+        this.default_props = ProfileOptions._parse_props(query.props);
 
         if (locales) {
             for (const locale of locales) {
-                const props = query_obj[`lprops[${locale.code}]`];
+                const props = query[`lprops[${locale.code}]`];
                 if (props !== undefined) {
-                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(
-                        props as string | string[] | ParsedQs | ParsedQs[],
-                    );
+                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(props);
                 }
             }
         }
     }
 
-    static _parse_props(
-        raw_param:
-            | string
-            | string[]
-            | ParsedQs
-            | ParsedQs[]
-            | (string | ParsedQs)[]
-            | undefined,
-    ) {
+    static _parse_props(raw_param: QueryValue) {
         if (raw_param === undefined) {
             return {
                 enabled: true,
@@ -531,7 +521,7 @@ export const fetchProfilesRoute = async (
     user: ProfileRouteUserParam,
 ): Promise<Partial<ProfileRouteReturn>> => {
     const { user: authUser, isGranted } = await useAuthentication(event);
-    const query = getQuery<ParsedQs>(event);
+    const query = getQuery(event);
     const db = useDatabase(event);
 
     const isSelf = !!authUser && authUser.username === user.username;
