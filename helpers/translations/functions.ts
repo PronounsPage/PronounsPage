@@ -4,6 +4,7 @@ import { deepListKeys } from '#shared/helpers.ts';
 import { DictEntry, DictNode, parse } from '~~/helpers/translations/sumlAst.ts';
 import type { Node } from '~~/helpers/translations/sumlAst.ts';
 import type { Config } from '~~/locale/config.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
 import { rootDir } from '~~/server/paths.ts';
@@ -17,7 +18,7 @@ export const saveDocument = async (name: string, document: Node) => {
     await fs.writeFile(`${rootDir}/${name}`, `${document.toString()}\n`);
 };
 
-export const mergeTranslationProposals = async (locale: string, proposalsFile: string) => {
+export const mergeTranslationProposals = async (locale: LocaleCode, proposalsFile: string) => {
     const baseTranslationsDocument = await loadDocument('locale/_base/translations.suml');
     const localeTranslationsDocument = await loadDocument(`locale/${locale}/translations.suml`);
     const proposalsDocument = await loadDocument(proposalsFile);
@@ -65,7 +66,7 @@ export const merge = (source: DictNode, base: DictNode, target: DictNode) => {
     }
 };
 
-export const createTranslationFiles = async (locale: string) => {
+export const createTranslationFiles = async (locale: LocaleCode) => {
     const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
     const config = await loadSuml<Config>('locale/_base/config.suml');
 

@@ -34,7 +34,7 @@ export type TermRowWithAuthor = TermRow & { author: User['username'] };
 export const linkOtherVersions = async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
     terms: TermRowWithAuthor[],
 ) => {
     const keys = new Set(terms.filter((s) => !!s && s.key).map((s) => `'${clearKey(s.key)}'`));
@@ -104,7 +104,7 @@ export const getTermsEntriesBasics = defineCachedFunction(async (
     maxAge: 24 * 60 * 60,
 });
 
-export const approveTermEntry = async (db: Database, id: string, locale: string) => {
+export const approveTermEntry = async (db: Database, id: string, locale: LocaleCode) => {
     const { base_id } = (await db.get<Pick<TermRow, 'base_id'>>(SQL`SELECT base_id FROM terms WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`

@@ -646,7 +646,7 @@ export interface SaveProfileRequest {
 
 export const saveProfile = async (
     event: H3Event,
-    locale: string,
+    locale: LocaleCode,
     {
         opinions,
         names,
@@ -747,7 +747,7 @@ export const saveProfile = async (
 
 export interface ProfileExportData {
     version: 1;
-    profiles: Record<string, ProfileExportProfile>;
+    profiles: Partial<Record<LocaleCode, ProfileExportProfile>>;
     images: Record<string, { flag: string }>;
 }
 

@@ -4,6 +4,7 @@ import { NoSuchKey } from '@aws-sdk/client-s3';
 
 import { s3, s3BucketParams } from '#server/cloudServices.ts';
 import crypto from '#server/crypto.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export default defineEventHandler(async (event) => {
     const { user } = await useAuthentication(event);
@@ -73,7 +74,7 @@ export default defineEventHandler(async (event) => {
     }
 
     for (const [locale, profile] of Object.entries(profiles)) {
-        await saveProfile(event, locale, profile);
+        await saveProfile(event, locale as LocaleCode, profile);
     }
 
     return 'OK';

@@ -51,6 +51,7 @@ yargs(hideBin(process.argv))
                         describe: 'Locale to be merged into',
                         demandOption: true,
                         type: 'string',
+                        choices: locales.map((locale) => locale.code),
                         nargs: 1,
                     },
                 })

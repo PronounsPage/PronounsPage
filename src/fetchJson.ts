@@ -1,4 +1,6 @@
-export const fetchJson = async (locale: string, filename: string, key: string) => {
+import type { LocaleCode } from '~~/locale/locales.ts';
+
+export const fetchJson = async (locale: LocaleCode, filename: string, key: string) => {
     // due to limitations of dynamic imports, the path must be exactly two levels deep
     // https://github.com/rollup/plugins/tree/master/packages/dynamic-import-vars#limitations
     const match = filename.match(/([^/]+)\/([^/]+)\/([^/]+)\.json/);
