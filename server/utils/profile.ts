@@ -512,7 +512,7 @@ export const isUserBlocked = async (
 };
 
 export interface ProfileRouteReturn extends ProfileRouteUserParam {
-    profiles: Record<string, Profile>;
+    profiles: Partial<Record<LocaleCode, Partial<Profile>>>;
 }
 
 export const fetchProfilesRoute = async (
@@ -551,7 +551,7 @@ export const fetchProfilesRoute = async (
         user.username!,
         isSelf,
         opts,
-    )) as Record<string, Profile>;
+    ));
 
     for (const [locale, profile] of Object.entries(profiles)) {
         profiles[locale] = applyProfileVisibilityRules(

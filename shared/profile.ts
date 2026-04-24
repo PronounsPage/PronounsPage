@@ -2,6 +2,7 @@ import type { CustomEvent } from './calendar/helpers.ts';
 import type { OpinionWithDescription } from './opinions.ts';
 import type { User, V3User } from './user.ts';
 
+import type { ProfileRouteReturn } from '#server/utils/profile.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -14,7 +15,7 @@ export interface UserWithProfiles {
     bannedTerms: string | null;
     bannedBy: string | null;
     team: string;
-    profiles: Record<string, Profile>;
+    profiles: Record<LocaleCode, Profile>;
     personally: string | null;
 }
 
@@ -158,31 +159,25 @@ export const applyProfileVisibilityRules = (visitor: User | null, profile: Parti
 };
 
 export const parseV3Profile = (
-    profile: Partial<
-        Omit<UserWithProfiles, 'bannedReason' | 'bannedTerms' | 'bannedBy' | 'banSnapshot'>
-    >,
+    profile: Partial<ProfileRouteReturn>,
 ): V3User => {
     const subProfiles: V3Profile[] = [];
     for (const [locale, originalProfile] of Object.entries(profile.profiles || {})) {
-        const tempProfile = {
+        subProfiles.push({
             ...originalProfile,
-            opinions: Object.values(originalProfile.opinions),
+            opinions: Object.values(originalProfile.opinions ?? {}),
             linksMetadata: Object
-                .entries(originalProfile.linksMetadata)
+                .entries(originalProfile.linksMetadata ?? {})
                 .map(([url, data]) => ({ ...data, url })),
             verifiedLinks: Object
-                .entries(originalProfile.verifiedLinks)
+                .entries(originalProfile.verifiedLinks ?? {})
                 .map(([url, method]) => ({ url, method })),
-            locale,
-        } as V3Profile;
-
-        subProfiles.push(tempProfile);
+            locale: locale as LocaleCode,
+        });
     }
 
-    return Object.assign(
-        profile,
-        {
-            profiles: subProfiles,
-        },
-    );
+    return {
+        ...profile,
+        profiles: subProfiles,
+    };
 };
