@@ -11,7 +11,7 @@ import { newDate, now, sha256 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
 import { colours, sentiments, styles } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
-import type { LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
+import type { ProfileRouteReturn, LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
 import type { User, ProfileUser as ProfileRouteUserParam } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
@@ -510,10 +510,6 @@ export const isUserBlocked = async (
 
     return row!.c > 0;
 };
-
-export interface ProfileRouteReturn extends ProfileRouteUserParam {
-    profiles: Partial<Record<LocaleCode, Partial<Profile>>>;
-}
 
 export const fetchProfilesRoute = async (
     event: H3Event,

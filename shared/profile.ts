@@ -1,8 +1,7 @@
 import type { CustomEvent } from './calendar/helpers.ts';
 import type { OpinionWithDescription } from './opinions.ts';
-import type { User, V3User } from './user.ts';
+import type { ProfileUser, User, V3User } from './user.ts';
 
-import type { ProfileRouteReturn } from '#server/utils/profile.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -157,6 +156,10 @@ export const applyProfileVisibilityRules = (visitor: User | null, profile: Parti
             throw new Error(`Unknown visibility value: ${profile.visibility}`);
     }
 };
+
+export interface ProfileRouteReturn extends ProfileUser {
+    profiles: Partial<Record<LocaleCode, Partial<Profile>>>;
+}
 
 export const parseV3Profile = (
     profile: Partial<ProfileRouteReturn>,
