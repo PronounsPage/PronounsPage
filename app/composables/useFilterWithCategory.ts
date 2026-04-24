@@ -16,9 +16,10 @@ export default () => {
 
     const filter: Ref<Filter> = ref({ text: '', category: '', moderation: undefined });
 
-    onBeforeRouteUpdate((to) => {
-        if (to.hash && !document.querySelector(to.hash)) {
-            return { query: { filter: to.hash.substring(1).replace(/=$/, '') }, replace: true };
+    watchEffect(async () => {
+        const hash = router.currentRoute.value.hash;
+        if (hash && !document.querySelector(hash)) {
+            await router.replace({ query: { filter: hash.substring(1).replace(/=$/, '') } });
         }
     });
 
