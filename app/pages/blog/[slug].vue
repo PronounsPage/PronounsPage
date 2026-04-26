@@ -13,11 +13,11 @@ definePageMeta({
         const shortcuts = Object.entries(config.blog.shortcuts ?? {})
             .filter(([_shortcut, slug]) => !(config.blog?.keepFullPath ?? []).includes(slug))
             .map(([shortcut, slug]) => {
-                const shortcutRoute = { paths: [`/${encodeURIComponent(shortcut)}`], meta: { slug } };
+                const shortcutRoute = { paths: [`/${encodeURIComponentOnClient(shortcut)}`], meta: { slug } };
                 return [`blogEntryShortcut:${shortcut}`, shortcutRoute] as const;
             });
         return {
-            blogEntry: { paths: [`/${encodeURIComponent(config.blog.route)}/:slug`] },
+            blogEntry: { paths: [`/${encodeURIComponentOnClient(config.blog.route)}/:slug`] },
             ...Object.fromEntries(shortcuts),
         };
     },

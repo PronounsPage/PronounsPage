@@ -8,7 +8,7 @@ definePageMeta({
         if (!config.links.enabled || !config.links.mediaRoute) {
             return [];
         }
-        return [`/${encodeURIComponent(config.links.mediaRoute)}`];
+        return [`/${encodeURIComponentOnClient(config.links.mediaRoute)}`];
     },
 });
 

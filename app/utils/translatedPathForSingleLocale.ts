@@ -4,5 +4,5 @@ export default (config: Config, locale: string, route: string): string[] => {
     if (config.locale !== locale) {
         return [];
     }
-    return [`/${encodeURIComponent(route)}`];
+    return [`/${encodeURIComponentOnClient(route)}`];
 };

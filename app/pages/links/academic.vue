@@ -8,7 +8,7 @@ definePageMeta({
         if (!config.links.enabled || !config.links.academicRoute) {
             return [];
         }
-        return [`/${encodeURIComponent(config.links.academicRoute)}`];
+        return [`/${encodeURIComponentOnClient(config.links.academicRoute)}`];
     },
 });
 

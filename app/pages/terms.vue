@@ -6,7 +6,7 @@ definePageMeta({
         if (!config.user.enabled) {
             return [];
         }
-        return [`/${encodeURIComponent(config.user.termsRoute)}`];
+        return [`/${encodeURIComponentOnClient(config.user.termsRoute)}`];
     },
 });
 
