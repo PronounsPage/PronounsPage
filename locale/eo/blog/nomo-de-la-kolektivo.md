@@ -4,7 +4,7 @@
 
 ![](/img/eo/logo/logo-full.png){.hero .invertible .my-4}
 
-:translations{:v='{"en": "/name"}'}
+:translations{:v='{"pl": "/blog/skąd-nazwa-kolektywu", "en": "/name", "ar": "/المدونة/لماذا-الاسم"}'}
 
 Kion referencas la nomo de nia kolektivo estas tre klara al polparolantoj, tamen ne nepre al iu alia. Do, se tio interesas vin, jen estas mallonga ekspliko:
 
