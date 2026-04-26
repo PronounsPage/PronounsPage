@@ -92,6 +92,7 @@
         "@vue/test-utils": "^2.4.6",
         "@vuepic/vue-datepicker": "^11.0.3",
         "@vueuse/core": "^14.1.0",
+        "@vueuse/router": "^14.2.1",
         "avris-columnist": "^0.3.4",
         "avris-futurus": "^1.0.2",
         "avris-generator": "^0.8.2",
