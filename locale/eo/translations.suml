@@ -474,7 +474,9 @@ contact:
         description: >
             Ni estas kvira kolektivo dediĉanta sin al kolektado, pristudado, formado kaj propagado de genre neŭtrala kaj
             neduuma lingvo. Ni ankaŭ subtenas agadojn por egaleco kaj socia justo.
-        extra: []
+        extra:
+            - '{#link to=|/blogo/historio-de-pronomejo|}Historio de Pronomejo.net{/link}'
+            - '{#link to=|/blogo/nomo-de-la-kolektivo|}Kial la nomo «Konsilio pri Neŭtrala Lingvo»?{/link}'
         logo: >
             La logotipo de la kolektivo estas kombinaĵo de la simbolo de transgenreco kaj parola veziko,
             kiu reprezentas lingvon.
