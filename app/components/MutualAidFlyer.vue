@@ -83,6 +83,10 @@ const handleReactionClick = (reaction: string) => {
 };
 
 const detailsReaction = ref<string | null>(null);
+
+const clearUrlExtended = (url: string): string => {
+    return clearUrl(url).replace(new RegExp('/forms/.+/([^/]+)/viewform'), (_, m) => `/${m.substring(0, 6)}…`);
+};
 </script>
 
 <template>
@@ -97,7 +101,7 @@ const detailsReaction = ref<string | null>(null);
             <p class="text-center">
                 <a :href="flyer.link.toString()" target="_blank" rel="noopener" class="btn btn-primary">
                     <Icon v="external-link" />
-                    {{ clearUrl(flyer.link.toString()) }}
+                    {{ clearUrlExtended(flyer.link.toString()) }}
                 </a>
             </p>
         </div>
