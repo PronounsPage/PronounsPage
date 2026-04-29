@@ -291,7 +291,6 @@ export default defineEventHandler(async (event) => {
     if (sus.length && !(await hasAutomatedReports(db, user.id))) {
         const snapshot = await profilesSnapshot(
             db,
-            locale,
             Normalise.username(user.username),
             new ProfileOptions({}),
         );
@@ -315,5 +314,5 @@ export default defineEventHandler(async (event) => {
 
     await auditLog(event, 'profile/updated', { ...body, locale });
 
-    return await fetchProfiles(db, locale, user.username, true);
+    return await fetchProfiles(db, user.username, true);
 });

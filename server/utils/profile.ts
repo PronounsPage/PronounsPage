@@ -257,7 +257,6 @@ export class ProfileOptions {
 
 export const fetchProfiles = async (
     db: Database,
-    locale: LocaleCode,
     username: string,
     self: boolean,
     optsArg: ProfileOptions | undefined = undefined,
@@ -358,7 +357,7 @@ export const fetchProfiles = async (
             credentialsName: propv('credentials', () => profile.credentialsName),
             card: propv('card_image', () => profile.card),
             cardDark: propv('card_image', () => profile.cardDark),
-            circle: await propv('circle', () => fetchCircles(db, locale, profile.id, user.id)),
+            circle: await propv('circle', () => fetchCircles(db, profile.locale, profile.id, user.id)),
             sensitive: propv('sensitive', () => JSON.parse(profile.sensitive)),
             markdown: propv('markdown', () => !!profile.markdown),
             events: propv('sensitive', () => JSON.parse(profile.events || '[]')),
@@ -380,12 +379,11 @@ export const fetchProfiles = async (
 
 export const profilesSnapshot = async (
     db: Database,
-    locale: LocaleCode,
     username: string,
     opts: ProfileOptions | undefined = undefined,
 ): Promise<string> => {
     return JSON.stringify(
-        await fetchProfiles(db, locale, username, true, opts),
+        await fetchProfiles(db, username, true, opts),
         null,
         4,
     );
@@ -513,7 +511,6 @@ export const isUserBlocked = async (
 
 export const fetchProfilesRoute = async (
     event: H3Event,
-    locale: LocaleCode,
     user: ProfileRouteUserParam,
 ): Promise<Partial<ProfileRouteReturn>> => {
     const { user: authUser, isGranted } = await useAuthentication(event);
@@ -543,7 +540,6 @@ export const fetchProfilesRoute = async (
 
     const profiles = (await fetchProfiles(
         db,
-        locale,
         user.username!,
         isSelf,
         opts,

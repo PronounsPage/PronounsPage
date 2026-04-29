@@ -1,4 +1,3 @@
-import { getLocale } from '#server/data';
 import type { User } from '#shared/user.ts';
 import { parseV3Profile } from '#shared/profile.ts';
 
@@ -6,15 +5,13 @@ export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id', { decode: true }) as string;
     const query = getQuery<Record<string, string>>(event) ?? {};
 
-    const locale = getLocale(event);
-
     const user = await getUserByIdentifier(event, { id });
 
     if (!user) {
         throw notFound();
     }
 
-    const profile = await fetchProfilesRoute(event, locale, user as User);
+    const profile = await fetchProfilesRoute(event, user as User);
 
     const queryLocales = decodeURI(query.req_locale || '').split(',').map((l) => l.trim()).filter((l) => l.length > 0);
 

@@ -47,7 +47,7 @@ const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<
 
 export const getLocale = (event: H3Event): LocaleCode => {
     const query = getQuery(event);
-    if (typeof query.locale === 'string') {
+    if (typeof query.locale === 'string' && !query.locale.includes(',')) {
         return query.locale as LocaleCode;
     }
     return getLocaleForUrl(getRequestURL(event)) ?? '_';
