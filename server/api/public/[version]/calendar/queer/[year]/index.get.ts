@@ -6,7 +6,7 @@ import { getLocale, loadCalendar, loadTranslator } from '#server/data.ts';
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [translator, calendar] = await Promise.all([loadTranslator(locale), loadCalendar(locale)]);
-    const initYear = getRouterParam(event, 'year')!.replace('\.ics', ''); // Allow for .ics suffix to be included, but remove it for processing
+    const initYear = getRouterParam(event, 'year')!;
 
     const year = calendar.getYear(parseInt(initYear, 10));
 

@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
 
     const { isGranted } = await useAuthentication(event);
 
-    const id = getRouterParam(event, 'id')!.replace(/\.png$/, '');
+    const id = getRouterParam(event, 'id')!;
     const db = useDatabase(event);
     const nounRow = await db.get<NounRow>(SQL`
         SELECT * FROM nouns

@@ -186,7 +186,7 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                             </li>
                             <li>
                                 <a
-                                    :href="`/api/nouns/${noun.id}.png`"
+                                    :href="`/api/nouns/${noun.id}`"
                                     target="_blank"
                                     rel="noopener"
                                     class="btn btn-concise btn-outline-primary btn-sm m-1"
