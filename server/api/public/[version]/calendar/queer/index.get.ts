@@ -18,6 +18,7 @@ export default defineEventHandler(async (event) => {
     }
 
     setHeader(event, 'content-type', 'text/calendar');
+    setHeader(event, 'Content-Disposition', `attachment; filename="queer-calendar-${locale}.ics"`);
 
     return renderEvents(events, translator, onlyFirstDays);
 });
