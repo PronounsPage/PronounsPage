@@ -8,7 +8,8 @@ import { getLocale, loadCalendar, loadTranslator } from '#server/data.ts';
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [translator, calendar] = await Promise.all([loadTranslator(locale), loadCalendar(locale)]);
-    const year = calendar.getYear(parseInt(getRouterParam(event, 'year')!, 10));
+    const initYear = getRouterParam(event, 'year')!;
+    const year = calendar.getYear(parseInt(initYear, 10));
     const uuid = getRouterParam(event, 'uuid')!.replace('\.ics', ''); // Allow for .ics suffix to be included, but remove it for processing;
 
     if (!year) {
@@ -16,6 +17,7 @@ export default defineEventHandler(async (event) => {
     }
 
     setHeader(event, 'content-type', 'text/calendar');
+    setHeader(event, 'Content-Disposition', `attachment; filename="queer-calendar-${locale}-${initYear}-${uuid}.ics"`);
 
     if (validate(uuid)) {
         return renderEvents({ [year.year]: [year.eventsByUuid[uuid]] }, translator);

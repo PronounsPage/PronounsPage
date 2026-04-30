@@ -11,6 +11,7 @@ export default defineEventHandler(async (event) => {
     const year = calendar.getYear(parseInt(initYear, 10));
 
     setHeader(event, 'content-type', 'text/calendar');
+    setHeader(event, 'Content-Disposition', `attachment; filename="queer-calendar-${locale}-${initYear}.ics"`);
 
     if (!year) {
         throw notFound();
