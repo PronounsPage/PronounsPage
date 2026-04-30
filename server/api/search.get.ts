@@ -741,7 +741,7 @@ const kinds: SearchKind[] = [
                     id,
                     kind: this.kind,
                     url: `/${config.faq.route}#${key}`,
-                    title: question,
+                    title: clearMF2(question),
                     content: answer.map((text) => clearMF2(text)).join(' '),
                 };
             });
