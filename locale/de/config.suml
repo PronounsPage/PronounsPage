@@ -648,7 +648,7 @@ english:
                     and adding neutral plural forms, a neutral pronoun set can be constructed.
                 - >
                     However, it has some shortcomings with some lesser used forms which might need to be replaced
-                    with our syntax constructs or resorting to a different pronoun set.
+                    with other syntax constructs or resorting to a different pronoun set.
             table:
                 - { pronoun: 'they', description: 'English version' }
                 - { pronoun: 'dey', description: 'Germanized version (A)' }
