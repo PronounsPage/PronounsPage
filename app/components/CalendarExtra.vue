@@ -22,7 +22,7 @@ const icsLink = computed(() => {
         return undefined;
     }
     const year = props.year.year === newDate().getFullYear() ? '' : `/${props.year.year}`;
-    return `${getUrlForLocale(config.locale)}/api/public/v3/calendar/queer${year}?locale=${config.locale}`;
+    return `/api/public/v3/calendar/queer${year}`;
 });
 </script>
 

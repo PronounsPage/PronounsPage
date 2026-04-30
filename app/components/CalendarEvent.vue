@@ -58,7 +58,7 @@ const eventDays = computed((): Day[] => {
     <RenderMF2 v-else :text="event.name" />
     <a
         v-if="ics && event.level !== EventLevel.CustomDay"
-        :href="`/api/public/v3/calendar/queer/${year}/${event.getUuid(getUrlForLocale(config.locale))}?locale=${config.locale}`"
+        :href="`/api/public/v3/calendar/queer/${year}/${event.getUuid(getUrlForLocale(config.locale))}`"
         class="small"
         :aria-label="$t('crud.download', { name: '.ics' })"
         :title="$t('crud.download', { name: '.ics' })"
