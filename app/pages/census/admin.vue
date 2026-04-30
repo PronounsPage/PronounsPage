@@ -8,7 +8,7 @@ definePageMeta({
         if (!config.census.enabled) {
             return [];
         }
-        return [`/${encodeURIComponent(config.census.route)}/admin`];
+        return [`/${encodeURIComponentOnClient(config.census.route)}/admin`];
     },
 });
 

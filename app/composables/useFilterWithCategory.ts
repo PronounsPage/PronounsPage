@@ -1,9 +1,9 @@
+import { useRouteHash, useRouteQuery } from '@vueuse/router';
 import type { Ref } from 'vue';
-import type { LocationQueryValue } from 'vue-router';
 
 import type { Filter } from '#shared/classes.ts';
 
-const convertQueryToSingleString = (query: LocationQueryValue | LocationQueryValue[]): string => {
+const convertQueryToSingleString = (query: string | string[] | null | undefined): string => {
     if (Array.isArray(query)) {
         return query.join('');
     }
@@ -11,38 +11,32 @@ const convertQueryToSingleString = (query: LocationQueryValue | LocationQueryVal
 };
 
 export default () => {
-    const route = useRoute();
-    const router = useRouter();
+    const filterQuery = useRouteQuery('filter');
+    const categoryQuery = useRouteQuery('category');
+    const hash = useRouteHash();
 
     const filter: Ref<Filter> = ref({ text: '', category: '', moderation: undefined });
 
-    onBeforeRouteUpdate((to) => {
-        if (to.hash && !document.querySelector(to.hash)) {
-            return { query: { filter: to.hash.substring(1).replace(/=$/, '') }, replace: true };
+    watchEffect(async () => {
+        const element = hash.value?.slice(1);
+        if (element && !document.getElementById(element)) {
+            filterQuery.value = element;
+            categoryQuery.value = undefined;
+            hash.value = undefined;
         }
     });
 
     watchEffect(() => {
         filter.value = {
             ...filter.value,
-            text: convertQueryToSingleString(route.query.filter),
-            category: convertQueryToSingleString(route.query.category),
+            text: convertQueryToSingleString(filterQuery.value),
+            category: convertQueryToSingleString(categoryQuery.value),
         };
     });
 
     watch(filter, async () => {
-        const query = structuredClone(route.query);
-        delete query.filter;
-        delete query.category;
-        if (filter.value.text) {
-            query.filter = filter.value.text;
-        }
-        if (filter.value.category) {
-            query.category = filter.value.category;
-        }
-        if (JSON.stringify(query) !== JSON.stringify(route.query)) {
-            await router.replace({ query });
-        }
+        filterQuery.value = filter.value.text || undefined;
+        categoryQuery.value = filter.value.category || undefined;
     }, {
         deep: true,
     });

@@ -31,6 +31,11 @@ export interface ExampleValues {
     nounDeclensions?: Record<string, NounDeclension>;
 }
 
+export interface ExamplesDefinition {
+    categories?: ExampleCategoryDefinition[];
+    sentences: ExampleSource[];
+}
+
 export type ExampleSource = string | {
     text: string;
     categories?: string[];
@@ -177,5 +182,48 @@ export class Example {
             return undefined;
         }
         return pronunciationParts.join('');
+    }
+}
+
+export interface ExampleCategoryDefinition {
+    /**
+     * short description of the category (translated)
+     */
+    name: string;
+    /**
+     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme.
+     * if not present, example categories must be assigned to examples using the "categories" field in examples.suml
+     */
+    morphemes?: string[];
+    /**
+     * whether this category is only shown in comprehensive view
+     * @default false
+     */
+    comprehensive?: boolean;
+}
+
+export class ExampleCategory {
+    name: string | undefined;
+    examples: Example[];
+    comprehensive: boolean;
+
+    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
+        this.name = name;
+        this.examples = examples;
+        this.comprehensive = comprehensive;
+    }
+
+    static from(examples: Example[], exampleCategoryDefinitions: ExampleCategoryDefinition[] | undefined): ExampleCategory[] {
+        if (!exampleCategoryDefinitions) {
+            return examples.map((example) => new ExampleCategory(undefined, [example]));
+        }
+        return exampleCategoryDefinitions.map((exampleCategoryDefinition) => {
+            const exampleValues = { morphemeValues: {} };
+            const matchingExamples = examples.filter((example) => {
+                return exampleCategoryDefinition.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
+                    example.categories?.includes(exampleCategoryDefinition.name);
+            });
+            return new ExampleCategory(exampleCategoryDefinition.name, matchingExamples, exampleCategoryDefinition.comprehensive);
+        });
     }
 }

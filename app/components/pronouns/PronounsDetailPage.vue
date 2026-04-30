@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import { ExampleCategory, SourceLibrary } from '#shared/classes.ts';
+import { SourceLibrary } from '#shared/classes.ts';
 import type { Pronoun } from '#shared/classes.ts';
+import { ExampleCategory } from '#shared/language/examples.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
@@ -31,7 +32,7 @@ useSimpleHead({
 
 const { data: sources } = useFetch('/api/sources', { lazy: true });
 
-const exampleCategories = ExampleCategory.from(pronounExamples, config);
+const exampleCategories = ExampleCategory.from(pronounExamples, config.pronouns.exampleCategories);
 const nameOptions = props.pronoun.nameOptions();
 const pronounGroup = pronounLibrary.find(props.pronoun);
 
@@ -159,7 +160,7 @@ const counterFast = () => {
 
         <ul>
             <template v-for="exampleCategory in exampleCategories" :key="exampleCategory.name">
-                <ExampleCategoryListItem
+                <PronounsExampleCategoryListItem
                     v-if="!exampleCategory.comprehensive || comprehensive"
                     :example-category="exampleCategory"
                     :pronouns-choice="[pronoun]"

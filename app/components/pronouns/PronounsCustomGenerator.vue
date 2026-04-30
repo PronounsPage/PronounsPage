@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ExampleCategory, Pronoun } from '#shared/classes.ts';
+import { Pronoun } from '#shared/classes.ts';
 import compressor from '#shared/compressor.ts';
+import { ExampleCategory } from '#shared/language/examples.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const config = useConfig();
@@ -13,7 +14,7 @@ const { $translator: translator } = useNuxtApp();
 const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
 const pronouns = pronounLibrary.pronouns;
 
-const exampleCategories = ExampleCategory.from(examples, config);
+const exampleCategories = ExampleCategory.from(examples, config.pronouns.exampleCategories);
 const examplesByHonorific = [false, true].map((isHonorific) => {
     const examples = exampleCategories
         .filter((exampleCategory) => !exampleCategory.comprehensive && exampleCategory.examples.length > 0)

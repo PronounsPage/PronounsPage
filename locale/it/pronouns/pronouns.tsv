@@ -18,7 +18,7 @@ loro/lie,loro/lie/lie	Inclusivo plurale	FALSE	loro	lie	lie	loro	ie	ie	lie	l’	l
 lai/l,lai/l/l	Forme troncate (lai)	FALSE	lai	l	l	lai			l	l’	l	l	l	un	un 	un	l	ll’	l	l	l	l					l			FALSE	FALSE	FALSE
 loi/l,loi/l/l	Forme troncate (loi)	FALSE	loi	l	l	loi			l	l’	l	l	l	un	un 	un	l	ll’	l	l	l	l	u	u			l			FALSE	FALSE	FALSE
 lxi,lxi/lx,lxi/lx/lx	Forme con la x	FALSE	lxi	lx	lx	lxi	x	x	lx	l’	lx	lx	lx	unx	unx 	unx	lx	ll’	lx	lx	lx	lx	x	x	x	x	l		i	FALSE	FALSE	FALSE
-l*i,l*i/l*,l*i/l*/l*	Forme con l'asterisco	FALSE	l*i	l*	l*	l*i	*	*	l*	l’	lx	l*	l*	un*	un*	un*	l*	ll’	l*	l*	l*	l*	*	*	*	*	l		i	FALSE	FALSE	FALSE
+l*i,l*i/l*,l*i/l*/l*	Forme con l'asterisco	FALSE	l*i	l*	l*	l*i	*	*	l*	l’	l*	l*	l*	un*	un*	un*	l*	ll’	l*	l*	l*	l*	*	*	*	*	l		i	FALSE	FALSE	FALSE
 l_i,l_i/l_,l_i/l_/l_	Forme con il trattino basso	FALSE	l_i	l_	l_	l_i	_	_	l_	l’	l_	l_	l_	un_	un_	un_	l_	ll’	l_	l_	l_	l_	_	_	_	_	l		i	FALSE	FALSE	FALSE
 l’i,l’i/l’,l’i/l’/l’	Forme con l'apostrofo	FALSE	l’i	l’	l’	l’i	’	’	l’	l’	l’	l’	l’	un’	un’	un’	l’	ll’	l’	l’	l’	l’	’	’	’	’	l		i	FALSE	FALSE	FALSE
 l@i,l@i/l@,l@i/l@/l@	Forme con la chiocciola	FALSE	l@i	l@	l@	l@i	@	@	l@	l’	l@	l@ 	l@	un@	un@	un@	l@	ll’	l@	l@	l@	l@	@	@	@	@	l		i	FALSE	FALSE	FALSE

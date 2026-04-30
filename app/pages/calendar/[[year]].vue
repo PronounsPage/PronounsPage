@@ -13,7 +13,7 @@ definePageMeta({
         if (!config.calendar?.enabled) {
             return [];
         }
-        return [`/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)?`];
+        return [`/${encodeURIComponentOnClient(config.calendar.route)}/:year(\\d\\d\\d\\d)?`];
     },
     middleware: 'layout-from-query',
 });
