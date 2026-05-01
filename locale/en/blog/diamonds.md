@@ -2,6 +2,8 @@
 
 :imprint{published='2026-05-01' :authors='["@andrea"]'}
 
+:translations{:v='{"pl": "/blog/diamenty"}'}
+
 ![On a stage: two presenters, two award-givers, and Andrea representing the collective — holding a statuette. A screen in the background reads "LGBT+ Diamonds Awards. LGBT+ supporting initiative of the year 2026. Zaimki.pl"](/img/pl/blog/diamonds-2026.jpg)
 ::image-caption
 photo: Piotr Kruszak [:prose-icon{set='b' v='instagram'}](https://www.instagram.com/piotr.kruszak/) [:prose-icon{set='b' v='facebook'}](https://www.facebook.com/p/Piotr-Kruszak-Fotograf-100064146784996/)
