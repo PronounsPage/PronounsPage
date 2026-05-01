@@ -4,7 +4,9 @@
 
 ![Opis poniżej](/img/pl/blog/niebinarne-gwiazdy.png)
 
-<p style="margin-top: -.75rem"><small class="text-muted">W nagłówku od lewej: Emma Corrin (Vogue Taiwan, CC Attribution 3.0 Unported), Emma D’Arcy (Gwydion M. Williams, CC Attribution 2.0 Generic) i Bella Ramsey (GabboT, CC Attribution 2.0 Generic); zdjęcia zostały wykadrowane i połączone w jedną grafikę.</small></p>
+::image-caption
+W nagłówku od lewej: Emma Corrin (Vogue Taiwan, CC Attribution 3.0 Unported), Emma D’Arcy (Gwydion M. Williams, CC Attribution 2.0 Generic) i Bella Ramsey (GabboT, CC Attribution 2.0 Generic); zdjęcia zostały wykadrowane i połączone w jedną grafikę.
+::
 
 **Premiera serialu „The Last of Us” komentowana jest szeroko – nie tylko ze względu na to, że doczekaliśmy znakomitej ekranizacji gry komputerowej, ale ze względu na coming out Belli Ramsey.**
 
