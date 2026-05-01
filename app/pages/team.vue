@@ -55,6 +55,7 @@ const teamAsyncData = useAsyncData('team', async () => {
 
 const membersByLocale = computed(() => teamAsyncData.data.value?.membersByLocale);
 const credentials = computed(() => teamAsyncData.data.value?.credentials);
+const awards = computed(() => config.contact?.team?.awards ?? []);
 </script>
 
 <template>
@@ -116,6 +117,14 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                     </ul>
                 </li>
             </ul>
+        </section>
+
+        <section v-if="awards.length">
+            <h3>
+                <Icon v="award" />
+                <T>contact.team.awards.header</T>
+            </h3>
+            <BlogEntriesList :posts="awards" />
         </section>
 
         <section>

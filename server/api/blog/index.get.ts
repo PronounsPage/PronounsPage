@@ -1,5 +1,7 @@
 import { getPosts } from '#server/blog.ts';
-import { getLocale, loadConfig } from '#server/data.ts';
+import { getLocale, loadConfig, loadParseEnrichMarkdown } from '#server/data.ts';
+import { rootDir } from '#server/paths.ts';
+import { invalidateCache } from '#server/utils/cache.ts';
 import type { MarkdownPost, MarkdownPostData } from '#shared/types/blog.ts';
 
 export default defineEventHandler(async (event) => {
@@ -9,7 +11,24 @@ export default defineEventHandler(async (event) => {
     }
 
     const query = getQuery(event);
-    const posts = await getPosts(config);
+    let posts = await getPosts(config);
+
+    if (query.slugs !== undefined) {
+        const requestedSlugs = Array.isArray(query.slugs) ? query.slugs : [query.slugs];
+        const cachedSlugs = new Set(posts.map((p) => p.data.slug));
+        const missingSlugs = requestedSlugs.filter((s) => !cachedSlugs.has(s));
+
+        if (missingSlugs.length > 0) {
+            const extra = (await Promise.all(
+                missingSlugs.map((slug) => loadParseEnrichMarkdown(`${rootDir}/locale/${config.locale}/blog/${slug}.md`)),
+            )).filter(Boolean) as MarkdownPost[];
+
+            if (extra.length > 0) {
+                await invalidateCache('blog', config.locale);
+                posts = [...posts, ...extra];
+            }
+        }
+    }
 
     return posts.filter((post) => {
         if (query.shortcuts !== undefined) {

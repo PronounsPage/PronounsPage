@@ -610,6 +610,8 @@ contact:
     team:
         enabled: true
         route: 'kolektyw-rjn'
+        awards:
+            - 'diamenty'
 
 workshops:
     enabled: false

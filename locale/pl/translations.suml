@@ -1367,6 +1367,8 @@ contact:
         members: 'Obecny skład'
         member: 'Os. członkowska kolektywu'
         upcoming: 'Nadchodzące wersje językowe'
+        awards:
+            header: 'Wyróżnienia'
         credentials:
             header: 'Kwalifikacje'
             description:

@@ -784,6 +784,11 @@ interface ContactTeamConfig {
      * route path for team (translated)
      */
     route: string;
+    /**
+     * blog slugs for awards received by the collective
+     * @items.format blog-slug
+     */
+    awards?: string[];
 }
 
 interface WorkshopsConfig {
