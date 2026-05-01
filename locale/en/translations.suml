@@ -739,6 +739,8 @@ contact:
             - '{#link to=|/blog/project-history|}Short history of the project{/link}'
             - '{#link to=|/blog/why-the-name|}Why the name?{/link}'
         logo: 'Logo of the collective is a combination of the transgender symbol and a speech bubble that symbolises language.'
+        awards:
+            header: 'Awards'
         members: 'Current members'
         member: 'Member of the collective'
         upcoming: 'Upcoming language versions'

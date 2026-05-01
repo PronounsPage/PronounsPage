@@ -505,6 +505,8 @@ contact:
     team:
         enabled: true
         route: 'team'
+        awards:
+            - 'diamonds'
 
 workshops:
     enabled: true

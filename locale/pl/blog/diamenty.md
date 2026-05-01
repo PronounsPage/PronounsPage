@@ -34,7 +34,7 @@ który praworządność zdaje się mieć na sztandarach wyłącznie wtedy, gdy j
 
 Jury zdecydowało jednak przyznać w tej kategorii _dwie_ nagrody.
 Gdy osoby odpowiedzialne za ten historyczny sukces wyszły na scenę, by odebrać nagrodę specjalną,
-przywitała je zasłużona owacja na stojąco!
+przywitała je zasłużona owacja na stojąco! Serdeczne gratulacje!
 
 Potem nadszedł jednak czas na nagrodę główną – i niestety nie udało mi się uniknąć konieczności powiedzenia paru słów ze sceny 🙈
 Nie no, żartuję: choć stres był, to muszę przyznać, że bardzo przyjemnie się akceptuje takie nagrody!
