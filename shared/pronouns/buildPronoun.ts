@@ -1,5 +1,5 @@
 import compressor from '#shared/compressor.ts';
-import { buildDict, isEmoji, splitSlashes, unescapeControlSymbols } from '#shared/helpers.ts';
+import { isEmoji, splitSlashes, unescapeControlSymbols } from '#shared/helpers.ts';
 import { Pronoun } from '#shared/pronouns/pronoun.ts';
 import type { PronounUsage } from '#shared/pronouns/pronoun.ts';
 import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
@@ -82,11 +82,9 @@ const buildPronounFromTemplate = (
         key,
         template.description,
         template.normative || false,
-        buildDict(function* (morphemes) {
-            for (const m of config.pronouns.morphemes) {
-                yield [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
-            }
-        }, template.morphemes),
+        Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
+            return [morpheme, Object.hasOwn(template.morphemes, morpheme) ? buildMorphemeFromTemplate(key, template.morphemes[morpheme]) : null];
+        })),
         [template.plural || false],
         [template.pluralHonorific || false],
         template.aliases || [],
@@ -167,12 +165,10 @@ const buildPronounFromSlashes = (
             `${morphemeChunks[0]}/${morphemeChunks[1]}`,
             description,
             false,
-            buildDict(function* () {
-                for (const m of config.pronouns.morphemes) {
-                    const index = slashMorphemes.indexOf(m);
-                    yield [m, index === -1 ? null : morphemeChunks[index]];
-                }
-            }),
+            Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
+                const index = slashMorphemes.indexOf(morpheme);
+                return [morpheme, index === -1 ? null : morphemeChunks[index]];
+            })),
             [plural],
             [pluralHonorific],
             [],
