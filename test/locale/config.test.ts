@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { parsePronouns } from '#shared/buildPronoun.ts';
+import { parsePronouns } from '#shared/pronouns/buildPronoun.ts';
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';

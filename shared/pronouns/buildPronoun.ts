@@ -1,13 +1,13 @@
-import { isEnabled } from '../locale/config.ts';
-import type { Config, ConfigWithEnabled } from '../locale/config.ts';
-import type { PronounData, PronounGroupData } from '../locale/data.ts';
-
-import { Pronoun, PronounGroup } from './classes.ts';
-import type { PronounLibrary, PronounUsage } from './classes.ts';
-import compressor from './compressor.ts';
-import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
-
+import compressor from '#shared/compressor.ts';
+import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from '#shared/helpers.ts';
+import { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounUsage } from '#shared/pronouns/pronoun.ts';
+import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
+import type { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import type { Translator } from '#shared/translations/translator.ts';
+import { isEnabled } from '~~/locale/config.ts';
+import type { Config, ConfigWithEnabled } from '~~/locale/config.ts';
+import type { PronounData, PronounGroupData } from '~~/locale/data.ts';
 
 export const normaliseKey = (key: string): string => {
     return key.toLowerCase();

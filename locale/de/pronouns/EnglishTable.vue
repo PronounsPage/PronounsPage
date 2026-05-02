@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { buildPronoun } from '#shared/buildPronoun.ts';
 import { capitalise } from '#shared/helpers.ts';
+import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
 import { loadPronouns } from '~/src/data.ts';
 
 interface TableRow {

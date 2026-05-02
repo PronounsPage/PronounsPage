@@ -3,10 +3,10 @@ import { expect, test } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
 import { loadSuml, loadTsv } from '#server/loader.ts';
-import { parsePronouns } from '#shared/buildPronoun.ts';
 import { parseStems } from '#shared/language/examples.ts';
 import { availableNumeri } from '#shared/nouns';
 import type { NounsData } from '#shared/nouns';
+import { parsePronouns } from '#shared/pronouns/buildPronoun.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import { translatePathsInRoutes } from '~/router.options.ts';
 import type { Config } from '~~/locale/config.ts';

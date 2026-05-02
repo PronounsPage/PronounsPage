@@ -1,6 +1,6 @@
 import { defineNuxtRouteMiddleware, useNuxtApp } from 'nuxt/app';
 
-import { buildPronoun } from '#shared/buildPronoun.ts';
+import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import { loadNounsData, loadPronounLibrary } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';

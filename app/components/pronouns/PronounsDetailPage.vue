@@ -2,8 +2,8 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import { SourceLibrary } from '#shared/classes.ts';
-import type { Pronoun } from '#shared/classes.ts';
 import { ExampleCategory } from '#shared/language/examples.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
