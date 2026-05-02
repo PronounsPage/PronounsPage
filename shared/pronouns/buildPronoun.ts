@@ -1,5 +1,5 @@
 import compressor from '#shared/compressor.ts';
-import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from '#shared/helpers.ts';
+import { buildDict, isEmoji, splitSlashes, unescapeControlSymbols } from '#shared/helpers.ts';
 import { Pronoun } from '#shared/pronouns/pronoun.ts';
 import type { PronounUsage } from '#shared/pronouns/pronoun.ts';
 import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
@@ -343,65 +343,57 @@ export const buildAnyPronounsList = (config: Config, pronounLibrary: PronounLibr
 
 export const parsePronouns = (
     config: Config,
-    pronounsRaw: PronounData<string>[],
+    pronounsData: PronounData<string>[],
 ): Record<string, Pronoun> => {
     if (!isEnabled(config, 'pronouns')) {
         return {};
     }
 
-    return buildDict(function* () {
-        for (const t of pronounsRaw) {
-            const aliases = t.key.replace(/،/g, ',').split(',');
+    return Object.fromEntries(pronounsData.map((pronounData) => {
+        const aliases = pronounData.key.replace(/،/g, ',').split(',');
 
-            yield [
-                aliases[0],
-                new Pronoun(
-                    config,
-                    aliases[0],
-                    t.description,
-                    t.normative,
-                    buildDict(function* () {
-                        for (const morpheme of config.pronouns.morphemes) {
-                            let value;
-                            if (t[morpheme] === null) {
-                                // empty cells are parsed as null in dynamic parse mode,
-                                // but most of the time an empty string is intended
-                                value = '';
-                            } else if (t[morpheme] === '~') {
-                                // to really describe that a pronoun does not support a morpheme,
-                                // tilde is used to describe null as in yaml.
-                                value = null;
-                            } else {
-                                value = t[morpheme];
-                            }
-                            yield [morpheme, value];
-                        }
-                    }),
-                    [t.plural],
-                    [t.pluralHonorific],
-                    aliases.slice(1),
-                    t.history ?? '',
-                    t.pronounceable,
-                    t.thirdForm,
-                    t.smallForm,
-                    t.sourcesInfo,
-                    t.hidden ?? false,
-                ),
-            ];
-        }
-    });
+        const pronoun = new Pronoun(
+            config,
+            aliases[0],
+            pronounData.description,
+            pronounData.normative,
+            Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
+                let value;
+                if (pronounData[morpheme] === null) {
+                    // empty cells are parsed as null in dynamic parse mode,
+                    // but most of the time an empty string is intended
+                    value = '';
+                } else if (pronounData[morpheme] === '~') {
+                    // to really describe that a pronoun does not support a morpheme,
+                    // tilde is used to describe null as in yaml.
+                    value = null;
+                } else {
+                    value = pronounData[morpheme];
+                }
+                return [morpheme, value];
+            })),
+            [pronounData.plural],
+            [pronounData.pluralHonorific],
+            aliases.slice(1),
+            pronounData.history ?? '',
+            pronounData.pronounceable,
+            pronounData.thirdForm,
+            pronounData.smallForm,
+            pronounData.sourcesInfo,
+            pronounData.hidden ?? false,
+        );
+        return [aliases[0], pronoun];
+    }));
 };
 
-export const parsePronounGroups = (pronounGroupsRaw: PronounGroupData[]): PronounGroup[] => {
-    return buildList(function* () {
-        for (const g of pronounGroupsRaw) {
-            yield new PronounGroup(
-                g.name,
-                g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
-                g.description,
-                g.key || null,
-                g.hidden ?? false,
-            );
-        }
+export const parsePronounGroups = (pronounGroupsData: PronounGroupData[]): PronounGroup[] => {
+    return pronounGroupsData.map((pronounGroupData) => {
+        return new PronounGroup(
+            pronounGroupData.name,
+            pronounGroupData.pronouns ? pronounGroupData.pronouns.replace(/،/g, ',').split(',') : [],
+            pronounGroupData.description,
+            pronounGroupData.key || null,
+            pronounGroupData.hidden ?? false,
+        );
     });
 };
