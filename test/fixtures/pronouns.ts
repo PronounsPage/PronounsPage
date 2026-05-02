@@ -1,4 +1,4 @@
-import { Pronoun } from '#shared/classes.ts';
+import { Pronoun } from '#shared/pronouns/pronoun.ts';
 import type { ConfigWithEnabled } from '~~/locale/config.ts';
 
 const he = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(

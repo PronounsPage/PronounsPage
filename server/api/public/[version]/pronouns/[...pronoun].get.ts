@@ -1,6 +1,6 @@
 import { getLocale, loadConfig, loadPronounExamples, loadPronouns, loadTranslator } from '#server/data.ts';
 import { makePublicPronoun } from '#server/pronouns.ts';
-import { buildPronoun } from '#shared/buildPronoun.ts';
+import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

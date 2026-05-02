@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import { buildPronoun, buildPronounUsage } from '#shared/buildPronoun.ts';
-import { PronounGroup, Pronoun, PronounLibrary } from '#shared/classes.ts';
 import { deepSet } from '#shared/helpers.ts';
+import { buildPronoun, buildPronounUsage } from '#shared/pronouns/buildPronoun.ts';
+import { Pronoun } from '#shared/pronouns/pronoun.ts';
+import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
+import { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { NullPronounsConfig } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';

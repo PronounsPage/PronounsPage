@@ -1,5 +1,5 @@
-import type { Pronoun } from '#shared/classes.ts';
 import type { Example } from '#shared/language/examples.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 
 export interface PublicPronoun extends Omit<Pronoun, 'config' | 'hidden' | 'name'> {
     examples: string[];
