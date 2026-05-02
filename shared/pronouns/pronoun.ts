@@ -4,14 +4,6 @@ import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { ConfigWithEnabled } from '~~/locale/config.ts';
 
-function clone<T extends object>(mainObject: T): T {
-    const objectCopy = {} as T;
-    for (const [key, value] of Object.entries(mainObject)) {
-        objectCopy[key as keyof T] = value;
-    }
-    return objectCopy;
-}
-
 const escape = (s: string[] | string | null): string => {
     if (Array.isArray(s)) {
         s = s.join('&');
@@ -134,7 +126,7 @@ export class Pronoun {
             this.canonicalName,
             removeDescription ? '' : this.description,
             this.normative,
-            clone(this.morphemes),
+            structuredClone(this.morphemes),
             [...this.plural],
             [...this.pluralHonorific],
             [...this.aliases],
