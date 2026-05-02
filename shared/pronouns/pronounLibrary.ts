@@ -1,4 +1,3 @@
-import { buildList } from '#shared/helpers.ts';
 import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 import { MergedPronounGroup, PronounGroup } from '#shared/pronouns/pronounGroup.ts';
 import type { Config } from '~~/locale/config.ts';
@@ -16,40 +15,35 @@ export class PronounLibrary {
         this.canonicalNames = Object.keys(this.pronouns);
     }
 
-    *split(filter: ((pronoun: Pronoun) => boolean) | null = null, includeOthers: boolean = true):
-    Generator<[PronounGroup, Pronoun[]]> {
-        let pronounsLeft = Object.keys(this.pronouns);
-        // eslint-disable-next-line @typescript-eslint/no-this-alias
-        const that = this;
-
-        for (const g of this.groups) {
-            yield [g, buildList(function* () {
-                for (const t of g.pronouns) {
-                    pronounsLeft = pronounsLeft.filter((i) => i !== t);
-                    const pronoun = that.pronouns[t] || t;
-                    if (!filter || filter(pronoun)) {
-                        yield pronoun;
-                    }
+    split(filter: ((pronoun: Pronoun) => boolean) | null = null, includeOthers: boolean = true):
+    [PronounGroup, Pronoun[]][] {
+        const retrievePronounsFromKeys = (pronounKeys: Pronoun['canonicalName'][]) => {
+            return pronounKeys.map((pronounKey) => {
+                const pronoun = this.pronouns[pronounKey] || pronounKey;
+                if (!filter || filter(pronoun)) {
+                    return pronoun;
                 }
-            })];
+            })
+                .filter((pronoun) => pronoun !== undefined);
+        };
+
+        const pronounGroups: [PronounGroup, Pronoun[]][] = [];
+
+        const pronounKeysLeft = Object.keys(this.pronouns);
+
+        for (const group of this.groups) {
+            pronounKeysLeft.filter((key) => !group.pronouns.includes(key));
+            pronounGroups.push([group, retrievePronounsFromKeys(group.pronouns)]);
         }
 
-        if (!pronounsLeft.length || !includeOthers) {
-            return;
+        if (this.config.pronouns.others !== undefined && pronounKeysLeft.length > 0 && includeOthers) {
+            pronounGroups.push([
+                new PronounGroup(this.config.pronouns.others, pronounKeysLeft),
+                retrievePronounsFromKeys(pronounKeysLeft),
+            ]);
         }
 
-        if (this.config.pronouns.others !== undefined) {
-            yield [
-                new PronounGroup(this.config.pronouns.others, pronounsLeft),
-                buildList(function* () {
-                    for (const t of pronounsLeft) {
-                        if (!filter || filter(that.pronouns[t])) {
-                            yield that.pronouns[t];
-                        }
-                    }
-                }),
-            ];
-        }
+        return pronounGroups;
     }
 
     byKey(): Record<string, MergedPronounGroup> {
