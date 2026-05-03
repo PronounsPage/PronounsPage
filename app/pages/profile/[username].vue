@@ -275,6 +275,7 @@ const embedCode = computed(() => {
             <Separator icon="heart" />
             <section v-if="config.blog?.enabled" class="row">
                 <div class="col-12 col-lg-6">
+                    <Socials />
                     <ShopifyEmbed :col="6" />
                 </div>
                 <div class="col-12 col-lg-6">
