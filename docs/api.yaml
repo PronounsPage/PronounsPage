@@ -10,12 +10,7 @@ info:
     
     In addition, routes may take an optional `locale` query parameter.
     This parameter allows you to specify the locale of the data you would like to access. By default,
-    it would be the locale for the subdomain the API is being ran from
-    
-    > info
-    > We highly recommend using version 3 as that will be our LTS version.
-    >
-    > Version 1 has been depreciated, and version 2 remains more or less undocumented due to complex schemas.
+    it would be the locale for the subdomain the API is being ran from (e.g., `en` for `en.pronouns.page`).
   termsOfService: https://en.pronouns.page/terms/
   contact:
     name: Support
@@ -26,20 +21,13 @@ info:
     url: https://oql.avris.it/license/v1.4
 servers:
   - url: https://{region}.pronouns.page/api/public/v3
-    description: Language-specific server
+    description: Generic Language-specific server
     variables:
       region:
         default: en
         enum:
           - en
-          - pl
-          - de
-          - es
-          - eo
           - et
-          - fo
-          - fr
-          - it
           - lad
           - nl
           - nb
@@ -55,7 +43,29 @@ servers:
           - ja
           - zh
         description: The language/region of the server to use.
+  - url: https://pronomen.net/api/public/v3
+    description: Deutsch (German) server
+  - url: https://pronombr.es/api/public/v3
+    description: Español (Spanish) server
+  - url: https://pronomejo.net/api/public/v3
+    description: Esperanto server
+  - url: https://pronom.it/api/public/v3
+    description: Italiano (Italian) server
+  - url: https://fornovn.fo/api/public/v3
+    description: Føroyskt (Faroese) server
+  - url: https://pronoms.fr/api/public/v3
+    description: Français (French) server
+  - url: https://zaimki.pl/api/public/v3
+    description: Polski (Polish) server
+  - url: https://pronouns.page/api/public/v3
+    description: Base server (English)
 x-topics:
+  - title: API versions
+    content: |
+      The Pronouns.Page API has multiple versions.
+      Version 3 is the latest and most stable version, and it is recommended for use.
+      Version 2 is still available but may have some undocumented features.
+      Version 1 has been completely removed and should not be used.
   - title: Error responses
     content: |
       When running API routes, the server by default will respond with an HTML website.
@@ -99,21 +109,7 @@ paths:
                 v: "v3"
                 support: "Primary"
               schema:
-                type: object
-                properties:
-                  v:
-                    type: string
-                    summary: API version
-                    example: "v3"
-                  support:
-                    type: string
-                    example: "Primary"
-                    enum:
-                      - "Removed"
-                      - "Deprecated"
-                      - "Supported"
-                      - "Primary"
-                      - "Unknown"
+                $ref: '#/components/schemas/APIVersion'
         default:
           description: Request/Response Error
           $ref: '#/components/responses/BaseError'
@@ -1249,6 +1245,27 @@ components:
                 message: An unknown server error has occured, please try again later
                 url: https://en.pronouns.page/api/v1/nouns/search/01JBXS13H8311MFPJYEXCPFZZJ
   schemas:
+    APIVersion:
+      type: object
+      title: API Version Information
+      required:
+        - v
+        - support
+      properties:
+        v:
+          type: string
+          description: The version identifier (e.g., "v1", "v2").
+          example: v1
+        support:
+          type: string
+          description: The support status of the API version (e.g., "Supported", "Depreciated", "Removed").
+          example: Primary
+          enum:
+            - Supported
+            - Depreciated
+            - Removed
+            - Primary
+            - Unknown
     ResponseError:
       type: object
       title: Respose Error Data
