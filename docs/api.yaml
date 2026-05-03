@@ -13,7 +13,7 @@ info:
     it would be the locale for the subdomain the API is being ran from
     
     > info
-    > We highly recommend using version 3 as that will be are LTS version.
+    > We highly recommend using version 3 as that will be our LTS version.
     >
     > Version 1 has been depreciated, and version 2 remains more or less undocumented due to complex schemas.
   termsOfService: https://en.pronouns.page/terms/
