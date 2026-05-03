@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     ]);
     checkIsConfigEnabled(config, 'pronouns');
 
-    const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronouns') ?? null, config, translator);
+    const pronoun = buildPronoun(pronouns, getRouterParam(event, 'pronoun') ?? null, config, translator);
     if (!pronoun) {
         throw notFound();
     }
