@@ -1,44 +1,5 @@
-import SQL from 'sql-template-strings';
-
-import { getLocale } from '#server/data.ts';
-import type { User } from '#shared/user.ts';
-
 export default defineEventHandler(async (event) => {
-    // TODO: tag as public
-    const { user: authenticatedUser, isGranted } = await useAuthentication(event);
-    const db = useDatabase(event);
-    const id = getRouterParam(event, 'id') as string;
-
-    const locale = getLocale(event);
-
-    const user = await db.get<User>(SQL`
-            SELECT
-                users.id,
-                users.username,
-                users.email,
-                users.avatarSource,
-                users.bannedReason,
-                users.bannedTerms,
-                users.bannedBy,
-                users.roles NOT IN ('', '*-external') AS team,
-                users.personally
-            FROM users
-            WHERE users.id = ${id}
-        `);
-
-    if (!user) {
-        throw notFound();
-    }
-
-    return await fetchProfilesRoute(
-        {
-            user: authenticatedUser!,
-            username: user.username,
-            isGranted,
-            query: await getQuery(event),
-            db,
-        },
-        locale,
-        user,
-    );
+    const id = getRouterParam(event, 'id', { decode: true });
+    const query = getQuery(event);
+    return await event.$fetch(`/api/public/${query.version ?? 'v2'}/profile/get-id/${id}`);
 });
