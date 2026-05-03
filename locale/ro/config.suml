@@ -270,11 +270,6 @@ links:
             extra: ' – folosește API-ul Pronouns.page în profilele utilizatorilor'
         -
             icon: 'cogs'
-            url: 'https://github.com/katacarbix/pronouns.js'
-            headline: 'pronouns.js'
-            extra: ' – o bibliotecă JavaScript pentru analizarea pronumelor'
-        -
-            icon: 'cogs'
             url: 'https://pronoundb.org/'
             headline: 'PronounDB'
             extra: ' – extensii pentru browser ce arată pronumele persoanelor pe diferite platforme'

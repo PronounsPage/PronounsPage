@@ -449,11 +449,6 @@ links:
             extra: ' – uses Pronouns.Page API in user profiles'
         -
             icon: 'cogs'
-            url: 'https://github.com/katacarbix/pronouns.js'
-            headline: 'pronouns.js'
-            extra: ' – a JavaScript library for parsing pronouns'
-        -
-            icon: 'cogs'
             url: 'https://pronoundb.org/'
             headline: 'PronounDB'
             extra: ' – browser extensions that display people''s pronouns on various platforms'
@@ -466,11 +461,6 @@ links:
             url: 'https://stats.fm/user/me'
             headline: 'Stats.fm'
             extra: ' – a tool for Spotify stats that uses our API for the pronouns field'
-        -
-            icon: 'phone-volume'
-            url: 'https://www.genderlessvoice.com/'
-            headline: 'Q – GenderLess Voice'
-            extra: '– Q is a genderless voice assistant which is able to generate voice which is gender neutral. It would not only reflect diversity of our world, but also reduce the gender bias.'
         -
             icon: 'laugh-squint'
             url: 'https://genders.wtf/'
