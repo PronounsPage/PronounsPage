@@ -65,6 +65,8 @@ x-topics:
       curl -H Accept=application/json ...
       ```
 tags:
+  - name: Metadata
+    description: Operations related to API metadata and information
   - name: Calendar
     description: Operations related to pronoun-related events and calendar
   - name: Dictionary
@@ -80,6 +82,41 @@ tags:
   - name: Users
     description: Operations related to user data
 paths:
+  /:
+    get:
+      tags:
+        - Metadata
+      summary: Retrieve API metadata
+      description: Get general information about the Pronouns.Page API on the specific version.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
+      responses:
+        '200':
+          description: A JSON object containing API metadata
+          content:
+            application/json:
+              example:
+                v: "v3"
+                support: "Primary"
+              schema:
+                type: object
+                properties:
+                  v:
+                    type: string
+                    summary: API version
+                    example: "v3"
+                  support:
+                    type: string
+                    example: "Primary"
+                    enum:
+                      - "Removed"
+                      - "Deprecated"
+                      - "Supported"
+                      - "Primary"
+                      - "Unknown"
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /pronouns:
     get:
       tags:
