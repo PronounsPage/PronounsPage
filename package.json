@@ -104,7 +104,7 @@
         "eslint-formatter-gitlab": "^7.1.0",
         "eslint-plugin-json-schema-validator": "^6.2.0",
         "eslint-plugin-jsonc": "^2.21.1",
-        "eslint-plugin-yml": "^3.3.1",
+        "eslint-plugin-yml": "^3.3.2",
         "execa": "^9.6.1",
         "express": "^4.22.1",
         "express-session": "^1.17.1",
