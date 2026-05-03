@@ -59,7 +59,7 @@ export const replaceExtension = (username: string): string => username
     // nuxt tries to serve those requests as files, not pages
     .replace(/\.(txt|jpg|jpeg|png|pdf|gif|bmp|doc|docx|csv|js|css|html|mp3|mp4|wav)$/i, '_$1')
     .replace(/\.$/, '_') // trailing dots get ignored by auto-linkers on external pages
-;
+    ;
 
 export const defaultUsername = async (db: Database, email: string) => {
     const base = Normalise.username(replaceExtension(email.substring(0, email.includes('@') ? email.indexOf('@') : email.length)
@@ -255,4 +255,31 @@ export const isValidAvatarSource = (source: string | null): boolean => {
     }
 
     return false;
+};
+
+type UserIdentifier = Pick<User, 'id'> | Pick<User, 'username'>;
+export const getUserByIdentifier = async (event: H3Event, identifier: UserIdentifier): Promise<UserRow & { team: boolean } | undefined> => {
+    const db = useDatabase(event);
+
+    const statement = SQL`
+        SELECT
+            users.id,
+            users.username,
+            users.email,
+            users.avatarSource,
+            users.bannedReason,
+            users.bannedTerms,
+            users.bannedBy,
+            users.roles NOT IN ('', '*-external') AS team,
+            users.personally
+        FROM users
+        WHERE 
+    `
+        .append(
+            'id' in identifier
+                ? SQL`users.id = ${identifier.id}`
+                : SQL`users.usernameNorm = ${Normalise.username(identifier.username)}`,
+        );
+
+    return await db.get<UserRow & { team: boolean }>(statement);
 };

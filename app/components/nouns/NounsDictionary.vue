@@ -33,20 +33,23 @@ const nounsAsyncData = useAsyncData(
     async () => {
         const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
         const collator = Intl.Collator(config.locale);
-        return Object.fromEntries((await $fetch('/api/nouns', { query: { version: 2 } }))
-            .map((nounRaw) => loadWords(nounRaw as NounRaw, config, declensionsByFirstCase))
-            .map((nounRaw) => {
-                if (!nounRaw.classInstance) {
-                    return nounRaw;
-                }
-                const words = addWordsFromClassInstance(nounRaw.words, nounRaw.classInstance, nounsData);
-                return { ...nounRaw, words };
-            })
-            .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
-            .filter((nounRaw) => nounRaw !== undefined)
-            .map((nounRaw) => new Noun(config, nounRaw))
-            .toSorted((a, b) => a.compare(b, collator))
-            .map((noun) => [noun.id, noun]));
+        const response = await $fetch('/api/public/v2/nouns') ?? [];
+        return Object.fromEntries(
+            response
+                .map((nounRaw) => loadWords(nounRaw as NounRaw, config, declensionsByFirstCase))
+                .map((nounRaw) => {
+                    if (!nounRaw.classInstance) {
+                        return nounRaw;
+                    }
+                    const words = addWordsFromClassInstance(nounRaw.words, nounRaw.classInstance, nounsData);
+                    return { ...nounRaw, words };
+                })
+                .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
+                .filter((nounRaw) => nounRaw !== undefined)
+                .map((nounRaw) => new Noun(config, nounRaw))
+                .toSorted((a, b) => a.compare(b, collator))
+                .map((noun) => [noun.id, noun]),
+        );
     },
     {
         immediate: false,
@@ -138,7 +141,9 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                                         @click="approve(noun)"
                                     >
                                         <Icon v="check" />
-                                        <span class="btn-label"><T>crud.approve</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.approve</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li v-else>
@@ -148,7 +153,9 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                                         @click="hide(noun)"
                                     >
                                         <Icon v="times" />
-                                        <span class="btn-label"><T>crud.hide</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.hide</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li>
@@ -158,7 +165,9 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                                         @click="remove(noun)"
                                     >
                                         <Icon v="trash" />
-                                        <span class="btn-label"><T>crud.remove</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.remove</T>
+                                        </span>
                                     </button>
                                 </li>
                             </template>
@@ -177,7 +186,7 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                             </li>
                             <li>
                                 <a
-                                    :href="`/api/nouns/${noun.id}.png`"
+                                    :href="`/api/nouns/${noun.id}`"
                                     target="_blank"
                                     rel="noopener"
                                     class="btn btn-concise btn-outline-primary btn-sm m-1"

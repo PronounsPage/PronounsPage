@@ -1,6 +1,6 @@
 import type { CustomEvent } from './calendar/helpers.ts';
 import type { OpinionWithDescription } from './opinions.ts';
-import type { User } from './user.ts';
+import type { ProfileUser, User, V3User } from './user.ts';
 
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -14,9 +14,16 @@ export interface UserWithProfiles {
     bannedTerms: string | null;
     bannedBy: string | null;
     team: string;
-    profiles: Record<string, Profile>;
+    profiles: Record<LocaleCode, Profile>;
     personally: string | null;
 }
+
+export type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linksMetadata' | 'verifiedLinks'> & {
+    locale: LocaleCode;
+    opinions: OpinionWithDescription[];
+    linksMetadata: (LinkMetadata & { url: string })[];
+    verifiedLinks: Record<'url' | 'method', string>[];
+};
 
 export interface Profile {
     id: string;
@@ -148,4 +155,32 @@ export const applyProfileVisibilityRules = (visitor: User | null, profile: Parti
         default:
             throw new Error(`Unknown visibility value: ${profile.visibility}`);
     }
+};
+
+export interface ProfileRouteReturn extends ProfileUser {
+    profiles: Partial<Record<LocaleCode, Partial<Profile>>>;
+}
+
+export const parseV3Profile = (
+    profile: Partial<ProfileRouteReturn>,
+): V3User => {
+    const subProfiles: V3Profile[] = [];
+    for (const [locale, originalProfile] of Object.entries(profile.profiles || {})) {
+        subProfiles.push({
+            ...originalProfile,
+            opinions: Object.values(originalProfile.opinions ?? {}),
+            linksMetadata: Object
+                .entries(originalProfile.linksMetadata ?? {})
+                .map(([url, data]) => ({ ...data, url })),
+            verifiedLinks: Object
+                .entries(originalProfile.verifiedLinks ?? {})
+                .map(([url, method]) => ({ url, method })),
+            locale: locale as LocaleCode,
+        });
+    }
+
+    return {
+        ...profile,
+        profiles: subProfiles,
+    };
 };

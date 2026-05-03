@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import type { H3Event } from 'h3';
-import type { ParsedQs } from 'qs';
 import SQL from 'sql-template-strings';
+import type { QueryObject, QueryValue } from 'ufo';
 import { ulid } from 'ulid';
 
 import avatar from '#server/avatar.ts';
@@ -11,9 +11,9 @@ import { newDate, now, sha256 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
 import { colours, sentiments, styles } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
-import type { LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
+import type { ProfileRouteReturn, LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
-import type { User } from '#shared/user.ts';
+import type { User, ProfileUser as ProfileRouteUserParam } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
@@ -153,34 +153,24 @@ export class ProfileOptions {
 
     locale_specific_props: Partial<Record<LocaleCode, ProfileProps>> = {};
 
-    constructor(query_obj: ParsedQs, locales?: LocaleDescription[]) {
-        if (query_obj === undefined) {
+    constructor(query: QueryObject, locales?: LocaleDescription[]) {
+        if (query === undefined) {
             return;
         }
 
-        this.default_props = ProfileOptions._parse_props(query_obj.props);
+        this.default_props = ProfileOptions._parse_props(query.props);
 
         if (locales) {
             for (const locale of locales) {
-                const props = query_obj[`lprops[${locale.code}]`];
+                const props = query[`lprops[${locale.code}]`];
                 if (props !== undefined) {
-                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(
-                        props as string | string[] | ParsedQs | ParsedQs[],
-                    );
+                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(props);
                 }
             }
         }
     }
 
-    static _parse_props(
-        raw_param:
-            | string
-            | string[]
-            | ParsedQs
-            | ParsedQs[]
-            | (string | ParsedQs)[]
-            | undefined,
-    ) {
+    static _parse_props(raw_param: QueryValue) {
         if (raw_param === undefined) {
             return {
                 enabled: true,
@@ -267,7 +257,6 @@ export class ProfileOptions {
 
 export const fetchProfiles = async (
     db: Database,
-    locale: LocaleCode,
     username: string,
     self: boolean,
     optsArg: ProfileOptions | undefined = undefined,
@@ -368,7 +357,7 @@ export const fetchProfiles = async (
             credentialsName: propv('credentials', () => profile.credentialsName),
             card: propv('card_image', () => profile.card),
             cardDark: propv('card_image', () => profile.cardDark),
-            circle: await propv('circle', () => fetchCircles(db, locale, profile.id, user.id)),
+            circle: await propv('circle', () => fetchCircles(db, profile.locale, profile.id, user.id)),
             sensitive: propv('sensitive', () => JSON.parse(profile.sensitive)),
             markdown: propv('markdown', () => !!profile.markdown),
             events: propv('sensitive', () => JSON.parse(profile.events || '[]')),
@@ -390,12 +379,11 @@ export const fetchProfiles = async (
 
 export const profilesSnapshot = async (
     db: Database,
-    locale: LocaleCode,
     username: string,
     opts: ProfileOptions | undefined = undefined,
 ): Promise<string> => {
     return JSON.stringify(
-        await fetchProfiles(db, locale, username, true, opts),
+        await fetchProfiles(db, username, true, opts),
         null,
         4,
     );
@@ -521,32 +509,18 @@ export const isUserBlocked = async (
     return row!.c > 0;
 };
 
-export type ProfileRouteUserParam = Partial<Omit<User, 'bannedTerms'>> & {
-    avatar?: string;
-    bannedTerms?: string | string[];
-};
-
-export interface ProfileRouteReturn extends ProfileRouteUserParam {
-    profiles: Record<string, Profile>;
-}
-
 export const fetchProfilesRoute = async (
-    req: {
-        user?: User;
-        username: string;
-        isGranted: IsGrantedFn;
-        query: ParsedQs;
-        db: Database;
-    },
-    locale: LocaleCode,
+    event: H3Event,
     user: ProfileRouteUserParam,
 ): Promise<Partial<ProfileRouteReturn>> => {
-    const isSelf = !!req.user && req.user.username === req.username;
-    const isAdmin =
-        req.isGranted(PermissionAreas.Users) ||
-        req.isGranted(PermissionAreas.Community);
-    const opts = new ProfileOptions(req.query, allLocales);
-    const isBlocked = await isUserBlocked(req.db, req.user, user as User);
+    const { user: authUser, isGranted } = await useAuthentication(event);
+    const query = getQuery(event);
+    const db = useDatabase(event);
+
+    const isSelf = !!authUser && authUser.username === user.username;
+    const isAdmin = isGranted([PermissionAreas.Users, PermissionAreas.Community]);
+    const opts = new ProfileOptions(query, allLocales);
+    const isBlocked = await isUserBlocked(db, authUser, user as User);
 
     if (
         (!user || isBlocked || user.bannedReason !== null) &&
@@ -557,7 +531,7 @@ export const fetchProfilesRoute = async (
     }
 
     user.emailHash = await sha256(user.email!);
-    user.avatar = await avatar(req.db, user as User);
+    user.avatar = await avatar(db, user as User);
     user.bannedTerms = user.bannedTerms
         ? (user.bannedTerms as string).split(',')
         : [];
@@ -565,23 +539,15 @@ export const fetchProfilesRoute = async (
     delete user.email;
 
     const profiles = (await fetchProfiles(
-        req.db,
-        locale,
+        db,
         user.username!,
         isSelf,
         opts,
-    )) as Record<string, Profile>;
-
-    // Depreciating v1 profiles
-    // if (req.query.version !== '2') {
-    //     for (const [locale, profile] of Object.entries(profiles)) {
-    //         profiles[locale] = downgradeToV1(profile as Partial<Profile>);
-    //     }
-    // }
+    ));
 
     for (const [locale, profile] of Object.entries(profiles)) {
         profiles[locale] = applyProfileVisibilityRules(
-            req.user!,
+            authUser!,
             profile as Partial<Profile>,
             true,
         ) as Profile;
