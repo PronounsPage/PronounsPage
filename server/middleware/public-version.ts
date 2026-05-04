@@ -1,6 +1,7 @@
 import { APISupport, apiVersions } from '#server/utils/public.ts';
 
 const pathRegex = /\/api\/public\/([^/]+)/;
+const noTrailingSlashRegex = /\/+$/;
 
 export default defineEventHandler(async (event) => {
     // getRouterParam is only available to individual routes, so use a regex to extract it
@@ -16,12 +17,8 @@ export default defineEventHandler(async (event) => {
 
     const supportStatus = apiSupport[apiVersion];
 
-    if (event.path === `/api/public/${apiVersion}/`) {
-        // allow passthrough to root level for API version information
-        return;
-    }
-
     if (
+        event.path.replace(noTrailingSlashRegex, '') !== `/api/public/${apiVersion}` && // allow passthrough to root level for API version information
         [
             APISupport.Deprecated,
             APISupport.Removed,
@@ -29,7 +26,7 @@ export default defineEventHandler(async (event) => {
     ) {
         throw createError({
             statusCode: 410,
-            statusText: 'API Version is depreciated or removed',
+            statusText: 'API Version is deprecated or removed',
             statusMessage: 'API Version is not supported',
         });
     }
