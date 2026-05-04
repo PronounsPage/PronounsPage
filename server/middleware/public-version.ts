@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
 
     const supportStatus = apiSupport[apiVersion];
 
-    if (event.path === `/api/public/${apiVersion}`) {
+    if (event.path === `/api/public/${apiVersion}/`) {
         // allow passthrough to root level for API version information
         return;
     }
