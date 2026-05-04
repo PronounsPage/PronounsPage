@@ -11,10 +11,10 @@ info:
     In addition, routes may take an optional `locale` query parameter.
     This parameter allows you to specify the locale of the data you would like to access. By default,
     it would be the locale for the subdomain the API is being ran from (e.g., `en` for `en.pronouns.page`).
-  termsOfService: https://en.pronouns.page/terms/
+  termsOfService: https://en.pronouns.page/terms
   contact:
     name: Support
-    url: https://en.pronouns.page/contact/
+    url: https://en.pronouns.page/contact
     email: contact@pronouns.page
   license:
     name: Opinionated Queer License (OQL) v1.4
@@ -62,7 +62,7 @@ servers:
 x-topics:
   - title: API versions
     content: |
-      The Pronouns.Page API has multiple versions.
+      The Pronouns.Page API is versioned.
       Version 3 is the latest and most stable version, and it is recommended for use.
       Version 2 is still available but may have some undocumented features.
       Version 1 has been completely removed and should not be used.
@@ -76,19 +76,19 @@ x-topics:
       ```
 tags:
   - name: Metadata
-    description: Operations related to API metadata and information
+    description: Operations related to API metadata
   - name: Calendar
-    description: Operations related to pronoun-related events and calendar
+    description: Operations related to the Queer Calendar
   - name: Dictionary
-    description: Operations related to the pronoun dictionary
-  - name: Inclusivity
-    description: Operations related to inclusivity features
+    description: Operations related to the dictionary of nouns
+  - name: Inclusive
+    description: Operations related to the Inclusive Language dictionary
   - name: Pronouns
-    description: Operations related to pronoun data
+    description: Operations related to pronoun sets
   - name: Sources
-    description: Operations related to pronoun data sources
+    description: Operations related to pronoun usages in texts of culture
   - name: Terminology
-    description: Operations related to terminology and definitions
+    description: Operations related to Queer Terminology Dictionary
   - name: Users
     description: Operations related to user data
 paths:
@@ -117,7 +117,7 @@ paths:
     get:
       tags:
         - Pronouns
-      summary: Retrieve a list of pronouns
+      summary: Retrieve a list of pronoun sets
       description: Get a list of all available pronouns.
       parameters:
         - $ref: '#/components/parameters/Accept'
@@ -187,7 +187,7 @@ paths:
         - name: pronoun
           in: path
           required: true
-          description: The canonical name of the pronoun set (e.g., "they/them").
+          description: The canonical name of the pronoun set (e.g. "they/them").
           schema:
             type: string
       responses:
@@ -212,7 +212,6 @@ paths:
                 pluralHonorific: false
                 aliases:
                   - they/them
-                  - singular they
                 history: ""
                 pronounceable: true
                 thirdForm: null
@@ -271,8 +270,8 @@ paths:
     get:
       tags:
         - Sources
-      summary: Retrieve a list of pronoun data sources
-      description: Get a list of all sources used for pronoun data.
+      summary: Retrieve a list of usages of gender-inclusive language in cultural texts
+      description: Get a list of all sources.
       parameters:
         - $ref: '#/components/parameters/Accept'
       responses:
@@ -325,8 +324,8 @@ paths:
     get:
       tags:
         - Sources
-      summary: Retrieve a specific pronoun data source
-      description: Get details of a specific pronoun data source by its ID.
+      summary: Retrieve a specific source
+      description: Get details of a specific source by its ID.
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: id
@@ -383,8 +382,8 @@ paths:
     get:
       tags:
         - Dictionary
-      summary: Retrieve a list of gendered nouns
-      description: Get a list of all available gendered nouns.
+      summary: Retrieve a list of nouns with gender-neutral options
+      description: Get a list of all available gendered nouns in the dictionary.
       parameters:
         - $ref: '#/components/parameters/Accept'
       responses:
@@ -484,14 +483,14 @@ paths:
   /inclusive:
     get:
       tags:
-        - Inclusivity
-      summary: Retrieve inclusivity features
-      description: Get a list of inclusivity features.
+        - Inclusive
+      summary: Retrieve entries from the Inclusive Dictionary
+      description: Get a list of all entries in the Inclusive Language Dictionary.
       parameters:
         - $ref: '#/components/parameters/Accept'
       responses:
         '200':
-          description: A JSON array of inclusivity features
+          description: A JSON array of Inclusive features
           content:
             application/json:
               schema:
@@ -523,20 +522,20 @@ paths:
   /inclusive/search/{id}:
     get:
       tags:
-        - Inclusivity
-      summary: Retrieve a specific inclusivity feature
-      description: Get details of a specific inclusivity feature by its ID.
+        - Inclusive
+      summary: Retrieve a specific entry from the Inclusive Dictionary
+      description: Get details of a specific entry from the Inclusive Dictionary by its ID.
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: id
           in: path
           required: true
-          description: The ID of the inclusivity feature.
+          description: The ID of the Inclusive feature.
           schema:
             type: integer
       responses:
         '200':
-          description: A JSON object representing the inclusivity feature
+          description: A JSON object representing the Inclusive feature
           content:
             application/json:
               schema:
@@ -567,8 +566,8 @@ paths:
     get:
       tags:
         - Terminology
-      summary: Retrieve a list of terminology definitions
-      description: Get a list of all terminology definitions.
+      summary: Retrieve a list of Queer Terminology definitions
+      description: Get a list of all Queer Terminology definitions.
       parameters:
         - $ref: '#/components/parameters/Accept'
       responses:
@@ -627,8 +626,8 @@ paths:
     get:
       tags:
         - Terminology
-      summary: Retrieve a specific terminology definition
-      description: Get details of a specific terminology definition by its ID.
+      summary: Retrieve a specific Queer Terminology definition
+      description: Get details of a specific Queer Terminology definition by its ID.
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: id
@@ -691,8 +690,8 @@ paths:
     get:
       tags:
         - Users
-      summary: Retrieve pronouns for a specific user
-      description: Get the pronouns associated with a specific username.
+      summary: Retrieve card of a specific user by username
+      description: Get the card/profile by username.
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: username
@@ -712,8 +711,8 @@ paths:
     get:
       tags:
         - Users
-      summary: Retrieve pronouns for a specific user by ID
-      description: Get the pronouns associated with a specific user ID.
+      summary: Retrieve card of a specific user by ID
+      description: Get the card/profile by user ID.
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: id
@@ -733,8 +732,8 @@ paths:
     get:
       tags:
         - Users
-      summary: Retrieve pronouns for a user by social media identifier
-      description: Get the pronouns associated with a user based on their social media provider and identifier.
+      summary: Find a Pronouns.page username by associated social media username
+      description: Get a PP username by social media provider and username
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: provider
@@ -764,8 +763,8 @@ paths:
     get:
       tags:
         - Calendar
-      summary: Retrieve today's pronoun-related events
-      description: Get a list of pronoun-related events happening today.
+      summary: Retrieve today's events in the Queer Calendar
+      description: Get a list of today's events in the Queer Calendar
       parameters:
         - $ref: '#/components/parameters/Accept'
       responses:
@@ -849,8 +848,8 @@ paths:
     get:
       tags:
         - Calendar
-      summary: Retrieve pronoun-related events for a specific date
-      description: Get a list of pronoun-related events happening on a specific date.
+      summary: Retrieve events from the Queer Calendar for a specific date.
+      description: Get a list of events from the Queer Calendar happening on a specific date.
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: date
@@ -942,8 +941,8 @@ paths:
     get:
       tags:
         - Calendar
-      summary: Retrieve Full Queer Calendar
-      description: Get a iCalendar-formatted file containing all of the queer-related events specified for the locale
+      summary: Retrieve Queer Calendar ICS
+      description: Get a iCalendar-formatted file containing all of the Queer Calendar events specified for the locale
       parameters:
         - $ref: '#/components/parameters/Accept'
       responses:
@@ -957,8 +956,8 @@ paths:
     get:
       tags:
         - Calendar
-      summary: Retrieve Queer Calendar on Year
-      description: Get an iCalendar-formatted file containing queer-related events for the specified year
+      summary: Retrieve Queer Calendar for a specific year
+      description: Get an iCalendar-formatted file containing Queer Calendar events for the specified year
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: year
@@ -979,8 +978,8 @@ paths:
     get:
       tags:
         - Calendar
-      summary: Retrieve Specific Queer Calendar Event
-      description: Get an iCalendar-formatted file containing the specific queer-related event on the specified year
+      summary: Retrieve a specific Queer Calendar event
+      description: Get an iCalendar-formatted file containing the specific event from the Queer Calendar
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: year
@@ -1010,8 +1009,8 @@ paths:
       tags:
         - Calendar
         - User
-      summary: Retrieve User's Queer Calendar
-      description: Get a list of pronoun-related events happening on a specific date.
+      summary: Retrieve user's calendar entries by username
+      description: Get an iCalendar-formatted file containing calendar entries of a specific user
       parameters:
         - $ref: '#/components/parameters/Accept'
         - name: user
