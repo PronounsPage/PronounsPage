@@ -769,7 +769,7 @@ paths:
         - $ref: '#/components/parameters/Accept'
       responses:
         '200':
-          description: A JSON array of today's pronoun-related events
+          description: A JSON array of today's events in the Queer Calendar
           content:
             application/json:
               schema:
@@ -2146,7 +2146,7 @@ components:
         - lastUpdate
     User:
       type: object
-      properties: 
+      properties:
         username:
           type: string
           description: The user's username
@@ -2242,28 +2242,34 @@ components:
           example: 9
         level:
           type: integer
-          description: The level of the calendar event
+          enum:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+          description: >
+            The level of the calendar event.
+            0 means it spans a whole month,
+            1 means it spans a whole week,
+            2 means it is a name day,
+            3 means it spans a single day,
+            4 means it is a custom, user-defined event (e.g. an individual birthday).
           example: 3
         terms:
           type: array
-          description: The terms associated with the calendar event
+          description: The terms associated with the calendar event. See key of Term
           items:
             type: string
             example: aids
         timeDescription:
           type: string
-          description: A description of the time of the calendar event
-          example: "September 19th"
+          description: A description of the occurrence of the calendar event, when it is not at the same day and month each year
           nullable: true
         localCalendar:
           type: string
           description: The local calendar that the event is based on, if applicable
           example: gregorian
-          nullable: true
-        yearCondition:
-          type: string
-          description: The condition for the year of the calendar event
-          example: "every year"
           nullable: true
         comment:
           type: string
@@ -2278,7 +2284,6 @@ components:
         - terms
         - timeDescription
         - localCalendar
-        - yearCondition
         - comment
     Calendar:
       type: object
@@ -2298,8 +2303,7 @@ components:
           example: https://en.pronouns.page/calendar/en/2025-09-18.png
         message:
           type: string
-          description: A message describing the calendar day and its events
-          example: ''
+          description: A human-readable summary describing the calendar day and its events
         events:
           type: array
           description: A list of the names of the calendar events occurring on this day
