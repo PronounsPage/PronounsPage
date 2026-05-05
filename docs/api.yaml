@@ -800,7 +800,6 @@ paths:
                     level: 3
                     terms:
                       - aids
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -812,7 +811,6 @@ paths:
                     level: 1
                     terms:
                       - bisexual
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -823,7 +821,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -834,7 +831,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -893,7 +889,6 @@ paths:
                     level: 3
                     terms:
                       - aids
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -905,7 +900,6 @@ paths:
                     level: 1
                     terms:
                       - bisexual
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -916,7 +910,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -927,7 +920,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -2254,10 +2246,6 @@ components:
           items:
             type: string
             example: aids
-        timeDescription:
-          type: string
-          description: A description of the occurrence of the calendar event, when it is not at the same day and month each year
-          nullable: true
         localCalendar:
           type: string
           description: The local calendar that the event is based on, if applicable
@@ -2274,7 +2262,6 @@ components:
         - month
         - level
         - terms
-        - timeDescription
         - localCalendar
         - comment
     Calendar:
