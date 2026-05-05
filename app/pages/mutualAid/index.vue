@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
+import { clearUrl } from '#shared/helpers.ts';
 import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
 import type { MutualAidFlyer, MutualAidCategory, MutualAidReactionCategory } from '#shared/mutualAid.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { useMainStore } from '~/store/index.ts';
 
 definePageMeta({
     name: 'mutualAid',
@@ -41,6 +43,9 @@ const { data: myReactionsByFlyer } = await useFetch<Record<string, MutualAidReac
     '/api/mutual-aid/my-reactions',
     { lazy: true, server: false, default: () => ({}) },
 );
+
+const store = useMainStore();
+const darkMode = store.darkMode;
 </script>
 
 <template>
@@ -73,6 +78,29 @@ const { data: myReactionsByFlyer } = await useFetch<Record<string, MutualAidReac
                     :flyer="flyer"
                     :my-reactions="myReactionsByFlyer[flyer.id] ?? []"
                 />
+                <div
+                    v-for="staticItem in (config.mutualAid?.static?.[category] ?? [])"
+                    :key="staticItem.link"
+                    class="card mb-3"
+                >
+                    <div class="card-body">
+                        <h4 class="h6 mb-3">
+                            <strong>{{ staticItem.title }}</strong>
+                        </h4>
+                        <p class="text-center">
+                            <a :href="staticItem.link" target="_blank" rel="noopener" class="btn btn-primary">
+                                <Icon v="external-link" />
+                                {{ clearUrl(staticItem.link) }}
+                            </a>
+                        </p>
+                    </div>
+                    <div class="card-footer small">
+                        <nuxt-link to="team">
+                            <Icon v="collective-logo.svg" :inverse="darkMode" />
+                            <T>contact.team.nameShort</T>
+                        </nuxt-link>
+                    </div>
+                </div>
                 <p class="text-center">
                     <NuxtLink :to="`/${encodeURIComponent(config.mutualAid!.route)}/submit-${category}`" class="btn btn-primary">
                         <Icon v="plus-circle" />

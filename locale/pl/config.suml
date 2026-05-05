@@ -713,3 +713,8 @@ api:
 mutualAid:
     enabled: true
     route: 'wsparcie-wzajemne'
+    static:
+        crowdfunding:
+            -
+                title: 'Zrzutki Grupy Nieustającej Pomocy'
+                link: 'https://linktr.ee/nieustajacapomoc'

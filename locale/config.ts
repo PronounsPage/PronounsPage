@@ -1,6 +1,7 @@
 import type { Category } from '#shared/classes.ts';
 import type { ExampleCategoryDefinition } from '#shared/language/examples.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
+import type { MutualAidCategory } from '#shared/mutualAid.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -1042,10 +1043,16 @@ interface ApiConfig {
     examples: Record<string, string[]>;
 }
 
+type MutualAidStaticItem = { title: string; link: string };
+
 interface MutualAidConfig {
     enabled: boolean;
     /**
      * route path for the mutual aid page (translated)
      */
     route: string;
+    /**
+     * static content blocks displayed per category (header labels or external links)
+     */
+    static?: Partial<Record<MutualAidCategory, MutualAidStaticItem[]>>;
 }
