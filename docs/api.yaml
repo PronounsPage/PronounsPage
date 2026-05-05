@@ -2248,8 +2248,8 @@ components:
             example: aids
         localCalendar:
           type: string
-          description: The local calendar that the event is based on, if applicable
-          example: gregorian
+          description: The date as specified in a local, non-gregorian calendar
+          example: Paush 6 / पौष ६
           nullable: true
         comment:
           type: string
