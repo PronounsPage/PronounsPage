@@ -419,9 +419,6 @@ paths:
                     - adjective
                   sources:
                     -
-                  approved: true
-                  base:
-                  author: tymk
                   sourcesData:
                     -
         default:
@@ -1532,18 +1529,32 @@ components:
     NounGenderValues:
       type: object
       properties:
-        plural:
-          type: array
-          description: A list of plural forms of the noun for the specified
-          items:
-            type: string
-            example: "(un)manned"
         singular:
           type: array
           description: A list of singular forms of the noun for
           items:
-            type: string
-            example: "(un)manned"
+            $ref: "#/components/schemas/NounWord"
+            example: "actor"
+        plural:
+          type: array
+          description: A list of plural forms of the noun for the specified
+          items:
+            $ref: "#/components/schemas/NounWord"
+            example: "actors"
+    NounWord:
+      anyOf:
+        -
+          type: string
+        -
+          type: object
+          properties:
+            spelling:
+              type: string
+            declension:
+              type: string
+              description: A key of a declension
+          required:
+            - spelling
     Noun:
       type: object
       properties:
@@ -1558,58 +1569,41 @@ components:
           properties:
             masc:
               type: object
-              description: A list of masculine forms of the noun for the specified
+              description: A list of masculine forms
               $ref: '#/components/schemas/NounGenderValues'
             fem:
               type: object
-              description: A list of feminine forms of the noun for the specified
+              description: A list of feminine forms
               $ref: '#/components/schemas/NounGenderValues'
             neutr:
               type: object
-              description: A list of neuter forms of the noun for the specified
+              description: A list of neutral forms
+              $ref: '#/components/schemas/NounGenderValues'
+            nb:
+              type: object
+              description: >
+                A list of nonbinary forms.
+                In contrast to neutral forms these forms show explicitely that a nonbinary person is described by them.
+                Only applicable on some locales
               $ref: '#/components/schemas/NounGenderValues'
         classInstance:
-          type: string
-          description: The class or category of the noun, if applicable (e.g., "person", "animal", "object").
-          example: ""
+          type: object
+          description: The noun class this entry belongs to. Only applicable on locales where noun conventions are defined.
           nullable: true
         categories:
           type: array
           description: A list of categories or classifications for
           items:
             type: string
-            description: A category or classification for the noun (e.g., "noun", "verb", "adjective").
+            description: >
+              A category or classification for the noun (e.g., "determiner", "relationship", "occupation").
+              The categories differ between locales.
             example: adjective
-            enum:
-              - noun
-              - verb
-              - adverb
-              - adjective
-              - preposition
-              - conjunction
-              - interjection
-              - determiner
-              - pronoun
-              - article
-              - other
         sources:
           type: array
-          description: A list of sources associated with the noun.
+          description: A list of sources associated with the noun. See key of Source.
           items:
             $ref: '#/components/schemas/ID'
-        approved:
-          type: boolean
-          description: Indicates if the noun has been approved for use.
-          example: true
-        base:
-          type: string
-          description: The base form of the noun, if applicable.
-          example: null
-          nullable: true
-        author:
-          type: string
-          description: The name of the person who submitted the noun.
-          example: Jane Doe
         sourcesData:
           type: array
           description: A list of detailed source data objects associated with the noun.
@@ -1622,8 +1616,6 @@ components:
         - words
         - categories
         - sources
-        - approved
-        - author
     InclusiveBase:
       type: object
       properties:
