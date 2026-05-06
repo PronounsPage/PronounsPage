@@ -102,6 +102,9 @@ export default defineNuxtConfig({
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
+    routeRules: {
+        '/issues': { redirect: { to: 'https://gitlab.com/PronounsPage/PronounsPage/-/boards/1890976', statusCode: 301 } },
+    },
     sourcemap: {
         client: 'hidden',
     },
