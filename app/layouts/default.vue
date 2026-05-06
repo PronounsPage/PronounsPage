@@ -160,7 +160,7 @@ const decideShowAds = async (): Promise<boolean> => {
     // visitors of subscribers' cards don't see ads
     if (route.name === 'profile-username') {
         // we can't seem to pass data from page to layout, so we made a quick API request instead
-        const isSupporterCard = await $fetch(`/api/user/${route.params.username}/supporter`);
+        const isSupporterCard = await $fetch(`/api/user/supporter/${route.params.username}`);
         console.log('loading isSupporterCard', isSupporterCard);
         if (isSupporterCard) {
             return false;

@@ -1,3 +1,6 @@
+import { getLocale, loadConfig } from '#server/data.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
+
 const PLANS = {
     monthly: process.env.LEMONSQUEEZY_MONTHLY_VARIANT_ID,
     yearly: process.env.LEMONSQUEEZY_YEARLY_VARIANT_ID,
@@ -21,6 +24,10 @@ export default defineEventHandler(async (event) => {
         });
     }
 
+    const locale = getLocale(event);
+    const config = await loadConfig(locale);
+    const redirectUrl = `${getUrlForLocale(locale)}/${config.user.route}#supporter`;
+
     const response = await fetch('https://api.lemonsqueezy.com/v1/checkouts', {
         method: 'POST',
         headers: {
@@ -32,6 +39,9 @@ export default defineEventHandler(async (event) => {
             data: {
                 type: 'checkouts',
                 attributes: {
+                    product_options: {
+                        redirect_url: redirectUrl,
+                    },
                     checkout_data: {
                         email: user.email && !user.email.endsWith('.oauth')
                             ? user.email
