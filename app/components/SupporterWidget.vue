@@ -1,0 +1,132 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import type { SubscriptionManagementData } from '~~/shared/supporter.ts';
+
+const config = useConfig();
+
+const pricing = {
+    monthly: '€3',
+    yearly: '€30',
+};
+const plan = ref<'monthly' | 'yearly'>('monthly');
+const loading = ref(false);
+const count = ref(1);
+
+const init = async () => {
+    loading.value = true;
+    window.location.href = await $fetch(`/api/supporter/checkout-link/${plan.value}?count=${count.value}`);
+};
+
+const managementData = ref<SubscriptionManagementData | undefined>(undefined);
+onMounted(async () => {
+    managementData.value = await $fetch('/api/supporter/manage');
+});
+</script>
+
+<template>
+    <div v-if="config.supporter?.enabled">
+        <div class="row my-3">
+            <div class="col-md-6">
+                <!-- TODO if supporter, say thanks instead -->
+                <div v-if="managementData?.hasActiveSubscription">
+                    <p class="thank-you-hearts">
+                        🩷🖤
+                    </p>
+                    <T>supporter.thanks</T>
+                </div>
+                <T v-else>supporter.description</T>
+            </div>
+            <div class="col-md-6">
+                <h3><T>supporter.benefits.header</T></h3>
+                <ul class="list-unstyled">
+                    <li class="my-1">
+                        ✅ <T>supporter.benefits.badgeBefore</T>
+                        <SupporterBadge />
+                        <T>supporter.benefits.badgeAfter</T>
+                    </li>
+                    <li class="my-1">
+                        ✅ <T>supporter.benefits.noAds</T>
+                    </li>
+                    <li class="my-1">
+                        ✅ <T>supporter.benefits.noAdsVisitors</T>
+                    </li>
+                    <!--
+                    <li class="my-1">
+                        ⬜️ <T>supporter.benefits.discordChannel</T>
+                        <small class="text-muted"><T>supporter.benefits.comingSoon</T></small>
+                    </li>
+                    -->
+                    <li class="my-1">
+                        ✅ <T>supporter.benefits.satisfaction</T>
+                    </li>
+                </ul>
+                <h3><T>supporter.cost.header</T></h3>
+                <p><T :params="pricing">supporter.cost.price</T></p>
+            </div>
+        </div>
+
+        <Loading :value="managementData">
+            <div class="row text-center my-5">
+                <div v-if="!managementData?.hasActiveSubscription" class="col">
+                    <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                        <template v-for="(price, planName) in pricing" :key="planName">
+                            <input
+                                :id="`plan-${planName}`"
+                                v-model="plan"
+                                type="radio"
+                                class="btn-check"
+                                name="plan"
+                                autocomplete="off"
+                                :value="planName"
+                            >
+                            <label class="btn btn-outline-primary btn-sm" :for="`plan-${planName}`"><T :params="{ price }">supporter.cost.{{ planName }}</T></label>
+                        </template>
+                        <template v-if="count > 1">
+                            <button class="btn btn-outline-secondary btn-sm" type="button" @click="count--">
+                                <Icon v="minus" />
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm disabled" type="button" disabled>
+                                × {{ count }}
+                            </button>
+                        </template>
+                        <button class="btn btn-outline-secondary btn-sm" type="button" @click="count++">
+                            <Icon v="plus" />
+                        </button>
+                    </div>
+
+                    <div class="mt-3">
+                        <button v-if="loading" type="button" class="btn btn-primary btn-lg disabled" disabled>
+                            <Spinner size="3rem" />
+                        </button>
+                        <button v-else type="button" :class="['btn btn-primary btn-lg', $user() ? '' : 'disabled']" :disabled="!$user()" @click="init">
+                            <Icon v="shopping-basket" />
+                            <T>supporter.cta.button</T>
+                        </button>
+                    </div>
+
+                    <p class="small text-muted">
+                        <span v-if="$user()">
+                            <T :params="{ username: $user()!.username }">supporter.cta.user</T>
+                        </span>
+                        <span v-else>
+                            <T>supporter.cta.anonymous</T>
+                        </span>
+                    </p>
+                </div>
+                <div v-if="managementData?.portalUrl" class="col">
+                    <a :href="managementData!.portalUrl!" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                        <Icon v="wrench" />
+                        <T>supporter.manage</T>
+                    </a>
+                </div>
+            </div>
+        </Loading>
+    </div>
+</template>
+
+<style lang="scss" scoped>
+.thank-you-hearts {
+    font-size: 3em;
+    text-align: center;
+}
+</style>

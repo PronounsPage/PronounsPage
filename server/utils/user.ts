@@ -35,6 +35,8 @@ export interface UserRow {
     timesheets: string | null;
     socialLookup: number;
     personally: string | null;
+    subscriptionData: string | null;
+    activeSubscription: number;
 }
 
 export interface AuthenticatorRow {

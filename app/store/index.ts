@@ -18,6 +18,7 @@ export interface RootState {
     translationModeVisible: boolean;
     translationMode: boolean;
     translationChanges: Record<string, string | string[]>;
+    adsVisible: boolean;
     adPlaceholdersVisible: boolean;
     reducedItems: boolean;
     accounts: Record<string, Account>;
@@ -36,6 +37,7 @@ export const useMainStore = defineStore('main', {
         translationModeVisible: false,
         translationMode: false,
         translationChanges: {},
+        adsVisible: false,
         adPlaceholdersVisible: false,
         adsInternal: {},
         reducedItems: false,
@@ -117,6 +119,9 @@ export const useMainStore = defineStore('main', {
                 this.translationMode = false;
                 this.translationChanges = {};
             }
+        },
+        setAdsVisibility(visible: boolean) {
+            this.adsVisible = visible;
         },
         toggleAdPlaceholdersVisible(this) {
             this.adPlaceholdersVisible = !this.adPlaceholdersVisible;

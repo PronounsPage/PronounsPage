@@ -27,6 +27,8 @@ export interface User {
     authenticated?: boolean;
     code?: null;
     codeKey?: string | null;
+    subscriptionData?: string;
+    activeSubscription?: 0 | 1;
 }
 
 export type ProfileUser = Partial<Omit<User, 'bannedTerms'>> & {
