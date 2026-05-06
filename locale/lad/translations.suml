@@ -578,7 +578,7 @@ table:
     more: 'Amostrar mas'
 
 api:
-    example: 'Enshemplo'
+    header: 'Public API'
 
 quotation:
     start: '“'

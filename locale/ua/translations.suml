@@ -1308,8 +1308,6 @@ table:
 
 api:
     header: 'Загальнодоступний API'
-    example: 'Приклад'
-    query: 'Параметри у рядку запиту'
 
 quotation:
     start: '«'

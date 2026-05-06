@@ -765,8 +765,6 @@ table:
 
 api:
     header: '公開API'
-    example: '例'
-    query: 'クエリー文字列のパラメーター'
 
 quotation:
     start: '「'

@@ -667,7 +667,6 @@ table:
 
 api:
     header: 'Openbare API'
-    example: 'Voorbeeld'
 
 quotation:
     start: '“'

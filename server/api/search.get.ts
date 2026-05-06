@@ -453,12 +453,10 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.api?.enabled) {
-                addDocument({
-                    url: `/${encodeURIComponent(config.api.route)}`,
-                    title: translator.translate('api.header'),
-                });
-            }
+            addDocument({
+                url: 'https://docs.api.pronouns.page',
+                title: translator.translate('api.header'),
+            });
 
             {
                 const dom = new JSDOM(await $fetch('/license'));

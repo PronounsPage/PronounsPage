@@ -1192,7 +1192,6 @@ table:
 
 api:
     header: 'Publika API'
-    example: 'Ekzemplo'
 
 quotation:
     start: '«'

@@ -1170,8 +1170,6 @@ table:
 
 api:
     header: 'Общедоступный API'
-    example: 'Пример'
-    query: 'Параметры в строке запроса'
 
 quotation:
     start: '«'

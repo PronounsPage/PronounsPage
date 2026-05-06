@@ -1412,8 +1412,6 @@ table:
 
 api:
     header: 'Offentlig API'
-    example: 'Eksempel'
-    query: 'Paramtre for spørrestreng'
 
 quotation:
     start: '«'

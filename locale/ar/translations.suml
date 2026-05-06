@@ -1069,8 +1069,6 @@ table:
 
 api:
     header: 'واجهة برمجة التطبيقات العامة'
-    example: 'مثال'
-    query: 'معاملات سلسلة الاستعلام'
 
 quotation:
     start: '“'

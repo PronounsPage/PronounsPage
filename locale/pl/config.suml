@@ -687,29 +687,6 @@ redirects:
     - { from: '^/blog/accelerationizm-genderowy$', to: '/blog/akceleracjonizm-genderowy' }
     - { from: '^/faq', to: '/pytania' }
 
-api:
-    enabled: true
-    route: 'api'
-    examples:
-        pronouns_all: ['/api/public/v3/pronouns']
-        pronouns_one: ['/api/public/v3/pronouns/ono/jej']
-        pronouns_banner: ['/api/public/v3/banner/onu.png']
-
-        sources_all: ['/api/public/v3/sources']
-        sources_one: ['/api/public/v3/sources/01F1JDD446TNY56PQG7E6MFRRH']
-
-        nouns_all: ['/api/public/v3/nouns']
-        nouns_search: ['/api/public/v3/nouns/search/ateis']
-
-        inclusive_all: ['/api/public/v3/inclusive']
-        inclusive_search: ['/api/public/v3/inclusive/search/cygan']
-
-        terms_all: ['/api/public/v3/terms']
-        terms_search: ['/api/public/v3/terms/search/apłciow']
-
-        profile_get: ['/api/public/v3/profile/get/andrea']
-        user_socialLookup: ['/api/public/v3/user/social-lookup/twitter/neutratywy']
-
 mutualAid:
     enabled: true
     route: 'wsparcie-wzajemne'

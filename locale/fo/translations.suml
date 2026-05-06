@@ -1601,8 +1601,6 @@ table:
 
 api:
     header: 'Almenn API'
-    example: 'Dømi'
-    query: 'Fyrispurningsstreingjaparametrar'
 
 quotation:
     # Taken from the Language Council: https://malrad.fo/stavsetingarreglur-teknseting

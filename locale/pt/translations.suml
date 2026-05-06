@@ -1049,8 +1049,6 @@ table:
 
 api:
     header: 'API pública '
-    example: 'Exemplo'
-    query: 'Query string parameters'
 
 quotation:
     start: '“'

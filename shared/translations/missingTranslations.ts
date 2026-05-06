@@ -184,10 +184,6 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (!config.api?.enabled && keyMatches('profile.header', 'api.example', 'api.query')) {
-            return false;
-        }
-
         if (!config.english.enabled && keyMatches('english.')) {
             return false;
         }

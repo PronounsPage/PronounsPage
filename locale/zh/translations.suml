@@ -721,9 +721,6 @@ table:
 
 api:
     header: '公開API'
-    example: '例子'
-    query: '查詢字符串參數'
-    source: '源代碼'
 
 quotation:
     start: '“' # TODO: 「」, 『』, etc are usually more commonly used than ""s, unsure whether to replace or not.

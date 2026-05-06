@@ -1077,8 +1077,6 @@ table:
 
 api:
     header: 'Nyilvános API'
-    example: 'Példa'
-    query: 'Lekérdezési karakterlánc-paraméterek'
 
 quotation:
     start: '“'

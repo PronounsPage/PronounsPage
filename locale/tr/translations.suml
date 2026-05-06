@@ -1278,8 +1278,6 @@ table:
 
 api:
     header: 'Genel API'
-    example: 'Örnek'
-    query: 'Sorgu dizisi parametreleri'
 
 quotation:
     start: '“'

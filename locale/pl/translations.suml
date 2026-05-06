@@ -2170,8 +2170,6 @@ table:
 
 api:
     header: 'Publiczne API'
-    example: 'Przykład'
-    query: 'Parametry query string'
 
 quotation:
     start: '„'

@@ -1136,7 +1136,6 @@ table:
 
 api:
     header: 'API pública'
-    example: 'Ejemplo'
 
 quotation:
     start: '“'

@@ -51,7 +51,6 @@ export interface Config {
     blog?: Toggable<BlogConfig>;
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
-    api?: Toggable<ApiConfig>;
     mutualAid?: Toggable<MutualAidConfig>;
     /**
      * Configuration to be set if this locale represents a macrolanguage. A
@@ -1029,18 +1028,6 @@ interface AdsConfig {
 interface RedirectConfig {
     from: string;
     to: string;
-}
-
-interface ApiConfig {
-    /**
-     * route path for api documentation (translated)
-     */
-    route: string;
-    /**
-     * example routes for the api
-     * (key is a predefined endpoint descriptor, value are several route paths with concrete examples)
-     */
-    examples: Record<string, string[]>;
 }
 
 type MutualAidStaticItem = { title: string; link: string };

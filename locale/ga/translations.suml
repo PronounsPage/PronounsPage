@@ -671,6 +671,9 @@ footer:
         current: 'an leagan seo amháin'
 admin:
     header: 'Painéal foirne'
+api:
+    header: 'Public API'
+
 localise:
     shorter: 'Cuir leo'
 images:

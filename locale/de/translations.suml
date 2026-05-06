@@ -1297,8 +1297,6 @@ table:
 
 api:
     header: 'Öffentliche API'
-    example: 'Beispiel'
-    query: 'Abfrage-String-Parameter'
 
 quotation:
     start: '„'

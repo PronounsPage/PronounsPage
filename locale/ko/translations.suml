@@ -868,8 +868,6 @@ table:
 
 api:
     header: '공개 API'
-    example: '예시'
-    query: '쿼리 문자열 매개변수'
 
 quotation:
     start: '“'

@@ -1414,8 +1414,6 @@ table:
 
 api:
     header: 'Offentleg API'
-    example: 'Døme'
-    query: 'Parametrar for spørjingsstreng'
 
 quotation:
     start: '«'

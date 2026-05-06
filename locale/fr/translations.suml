@@ -739,8 +739,6 @@ table:
 
 api:
     header: 'API publique'
-    example: 'Exemple'
-    query: 'Paramètres chaîne de requête'
 
 quotation:
     start: '« '

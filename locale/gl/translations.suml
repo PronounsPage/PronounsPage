@@ -538,7 +538,7 @@ table:
     more: 'Mostrar mais'
 
 api:
-    example: 'Exemplo'
+    header: 'Public API'
 
 quotation:
     start: '“'

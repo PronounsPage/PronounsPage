@@ -1060,8 +1060,6 @@ table:
 
 api:
     header: 'API công khai'
-    example: 'Ví dụ'
-    query: 'Query string parameters (Các tham số chuỗi truy vấn URL)'
 
 quotation:
     start: '“'

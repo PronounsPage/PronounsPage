@@ -815,7 +815,6 @@ table:
 
 api:
     header: 'Avalik rakendusliides'
-    example: 'Näide'
 
 quotation:
     start: '„'

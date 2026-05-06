@@ -1379,8 +1379,6 @@ table:
 
 api:
     header: 'API public'
-    example: 'Exemplu'
-    query: 'Parametrii' # „Query string parameters”
 
 quotation:
     start: '„'
