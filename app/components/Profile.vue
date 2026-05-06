@@ -92,27 +92,28 @@ const usedOpinions = computed(() => {
                         <h2>
                             @{{ user.username }}
                         </h2>
-                        <p v-if="user.team || profile.teamName || profile.footerName || user.personally" class="mb-2">
-                            <nuxt-link
-                                v-if="user.team || profile.teamName || profile.footerName"
-                                :to="{ name: 'team' }"
-                                class="badge bg-primary text-white badge-lg"
-                            >
-                                <Icon v="collective-logo.svg" class="inverted" />
-                                <T>contact.team.member</T>
-                            </nuxt-link>
-                            <a
-                                v-if="user.personally"
-                                href="#"
-                                class="badge bg-info text-dark"
-                                @click.prevent="dialogue.alert($t('user.personally.description'))"
-                            >
-                                <Icon v="handshake-alt" />
-                                {{ user.personally }}
-                                •
-                                <T>user.personally.badge</T>
-                            </a>
-                        </p>
+                        <ul class="mb-2 list-inline">
+                            <li v-if="user.team || profile.teamName || profile.footerName" class="list-inline-item">
+                                <nuxt-link :to="{ name: 'team' }" class="badge bg-primary badge-lg text-white">
+                                    <Icon v="collective-logo.svg" class="inverted" />
+                                    <T>contact.team.member</T>
+                                </nuxt-link>
+                            </li>
+                            <li v-if="profile.supporter" class="list-inline-item">
+                                <SupporterBadge link/>
+                            </li>
+                            <li v-if="user.personally" class="list-inline-item">
+                                <a href="#"
+                                    class="badge bg-info text-dark"
+                                    @click.prevent="dialogue.alert($t('user.personally.description'))"
+                                >
+                                    <Icon v="handshake-alt" />
+                                    {{ user.personally }}
+                                    •
+                                    <T>user.personally.badge</T>
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>

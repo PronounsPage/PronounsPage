@@ -43,6 +43,7 @@ export interface Config {
     links: Toggable<LinksConfig>;
     contact: Toggable<ContactConfig>;
     workshops?: Toggable<WorkshopsConfig>;
+    supporter?: Toggable<SupporterConfig>;
     support: Toggable<SupportConfig>;
     user: Toggable<UserConfig>;
     profile: Toggable<ProfileConfig>;
@@ -801,6 +802,13 @@ interface WorkshopsConfig {
      * @format email
      */
     email: string;
+}
+
+interface SupporterConfig {
+    /**
+     * translated route path
+     */
+    route: string;
 }
 
 interface SupportConfig {

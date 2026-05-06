@@ -1,0 +1,6 @@
+-- Up
+
+ALTER TABLE users ADD COLUMN subscriptionData TEXT NULL DEFAULT NULL;
+ALTER TABLE users ADD COLUMN activeSubscription INTEGER NOT NULL DEFAULT 0;
+
+-- Down
