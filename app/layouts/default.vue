@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
-import { useCookie, useRequestHeaders } from 'nuxt/app';
+import { useCookie, useRequestHeaders, useRoute } from 'nuxt/app';
 
 import { ENABLED_ADS_PROVIDERS, prepareAdsInternal } from '#shared/ads.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
@@ -37,6 +37,8 @@ const store = useMainStore();
 
 const userCountry = useState('userCountry', () => useRequestHeaders(['x-country'])['x-country'] ?? null);
 
+const route = useRoute();
+
 useDark();
 
 const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
@@ -71,12 +73,20 @@ if (requiresLogin.value) {
     await checkTesterPassword();
 }
 
-onMounted(executeUnlessPrerendering(() => {
+onMounted(executeUnlessPrerendering(async () => {
     sorter();
 
     confirmAge();
 
+    store.setAdsVisibility(await decideShowAds());
     loadAds();
+    watch(
+        () => store.adsVisible,
+        () => loadAds(),
+    );
+    watch(route, async () => {
+        store.setAdsVisibility(await decideShowAds());
+    }, { deep: true, immediate: true });
 
     let needsRefresh = false;
     const bc = new BroadcastChannel('account_switch');
@@ -129,12 +139,63 @@ if (provider.value === null || !Object.values(ENABLED_ADS_PROVIDERS).includes(pr
 }
 
 const adsEnabled = computed((): boolean => {
+    return true; // FIXME
     if (isGranted(PermissionAreas.Null) && provider.value === 'none') {
         return false;
     }
 
     return !!config.ads?.enabled && import.meta.env?.APP_ENV === 'production';
 });
+
+const decideShowAds = async (): Promise<boolean> => {
+    if (!adsEnabled.value) {
+        return false;
+    }
+
+    // subscribers don't see ads
+    if (store.user?.activeSubscription) {
+        return false;
+    }
+
+    // visitors of subscribers' cards don't see ads
+    if (route.name === 'profile-username') {
+        // we can't seem to pass data from page to layout, so we made a quick API request instead
+        const isSupporterCard = await $fetch(`/api/user/${route.params.username}/supporter`);
+        console.log('loading isSupporterCard', isSupporterCard);
+        if (isSupporterCard) {
+            return false;
+        }
+    }
+
+    return true;
+};
+
+const loadAds = async (): Promise<void> => {
+    if (!store.adsVisible) {
+        return;
+    }
+
+    store.setAdsInternal(
+        prepareAdsInternal(
+            config.locale,
+            await $fetch('/api/admin/adsinternal'),
+            userCountry.value,
+        ),
+    );
+
+    try {
+        const key = provider.value as keyof typeof loadAdsForProvider;
+        if (!Object.hasOwn(loadAdsForProvider, key)) {
+            throw new Error(`Invalid provider: ${key}`);
+        }
+        await loadAdsForProvider[key]();
+    } catch (error) {
+        if (error instanceof LoadScriptError) {
+            return;
+        }
+        throw error;
+    }
+};
 
 const loadAdsForProvider = {
     publift: async (): Promise<void> => {
@@ -174,33 +235,6 @@ const loadAdsForProvider = {
         );
         window.adpushup = window.adpushup || { que: [] };
     },
-};
-
-const loadAds = async (): Promise<void> => {
-    if (!adsEnabled.value) {
-        return;
-    }
-
-    store.setAdsInternal(
-        prepareAdsInternal(
-            config.locale,
-            await $fetch('/api/admin/adsinternal'),
-            userCountry.value,
-        ),
-    );
-
-    try {
-        const key = provider.value as keyof typeof loadAdsForProvider;
-        if (!Object.hasOwn(loadAdsForProvider, key)) {
-            throw new Error(`Invalid provider: ${key}`);
-        }
-        await loadAdsForProvider[key]();
-    } catch (error) {
-        if (error instanceof LoadScriptError) {
-            return;
-        }
-        throw error;
-    }
 };
 </script>
 

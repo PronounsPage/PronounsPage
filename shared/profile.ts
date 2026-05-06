@@ -57,6 +57,7 @@ export interface Profile {
     events: string[];
     customEvents: CustomEvent[];
     visibility: ProfileVisibility;
+    supporter: boolean;
     access: boolean;
     /**
      * @format ulid
@@ -107,7 +108,7 @@ export interface RelatedPerson {
     username: string;
 }
 
-export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags'> {
+export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags' | 'supporter'> {
     names: Record<string, number>;
     pronouns: Record<string, number>;
     words: Record<string, number>[];
@@ -115,7 +116,7 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
 }
 
 export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks'
-    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access' | 'supporter'> {
     username: string;
     propagate: string[];
 }
