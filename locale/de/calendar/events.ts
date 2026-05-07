@@ -13,7 +13,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2003,
     ),
     new Event(
@@ -23,7 +22,6 @@ export default [
         day(1),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2015,
     ),
@@ -35,7 +33,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2017,
     ),
     new Event(
@@ -45,7 +42,6 @@ export default [
         day(22),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2018,
     ),
@@ -57,7 +53,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2019,
     ),
     new Event(
@@ -67,7 +62,6 @@ export default [
         day(1),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2022,
     ),
@@ -79,7 +73,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2024,
     ),
     new Event(
@@ -89,7 +82,6 @@ export default [
         day(1),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2025,
     ),

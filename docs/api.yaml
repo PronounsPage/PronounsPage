@@ -419,9 +419,6 @@ paths:
                     - adjective
                   sources:
                     -
-                  approved: true
-                  base:
-                  author: tymk
                   sourcesData:
                     -
         default:
@@ -769,7 +766,7 @@ paths:
         - $ref: '#/components/parameters/Accept'
       responses:
         '200':
-          description: A JSON array of today's pronoun-related events
+          description: A JSON array of today's events in the Queer Calendar
           content:
             application/json:
               schema:
@@ -803,7 +800,6 @@ paths:
                     level: 3
                     terms:
                       - aids
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -815,7 +811,6 @@ paths:
                     level: 1
                     terms:
                       - bisexual
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -826,7 +821,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -837,7 +831,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -896,7 +889,6 @@ paths:
                     level: 3
                     terms:
                       - aids
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -908,7 +900,6 @@ paths:
                     level: 1
                     terms:
                       - bisexual
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -919,7 +910,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -930,7 +920,6 @@ paths:
                     month: 9
                     level: 0
                     terms: [ ]
-                    timeDescription:
                     localCalendar:
                     yearCondition:
                     comment:
@@ -1532,18 +1521,35 @@ components:
     NounGenderValues:
       type: object
       properties:
-        plural:
-          type: array
-          description: A list of plural forms of the noun for the specified
-          items:
-            type: string
-            example: "(un)manned"
         singular:
           type: array
-          description: A list of singular forms of the noun for
+          description: A list of singular forms
           items:
-            type: string
-            example: "(un)manned"
+            $ref: "#/components/schemas/NounWordOrShorthand"
+            example: "actor"
+        plural:
+          type: array
+          description: A list of plural forms
+          items:
+            $ref: "#/components/schemas/NounWordOrShorthand"
+            example: "actors"
+    NounWordOrShorthand:
+      anyOf:
+        -
+          description: Shorthand which specifies only the spelling and no additional properties
+          type: string
+        -
+          $ref: "#/components/schemas/NounWord"
+    NounWord:
+      type: object
+      properties:
+        spelling:
+          type: string
+        declension:
+          type: string
+          description: The applicable declension given as key. Only applicable on locales defining noun declensions.
+      required:
+        - spelling
     Noun:
       type: object
       properties:
@@ -1558,58 +1564,41 @@ components:
           properties:
             masc:
               type: object
-              description: A list of masculine forms of the noun for the specified
+              description: A list of masculine forms
               $ref: '#/components/schemas/NounGenderValues'
             fem:
               type: object
-              description: A list of feminine forms of the noun for the specified
+              description: A list of feminine forms
               $ref: '#/components/schemas/NounGenderValues'
             neutr:
               type: object
-              description: A list of neuter forms of the noun for the specified
+              description: A list of neutral forms
+              $ref: '#/components/schemas/NounGenderValues'
+            nb:
+              type: object
+              description: >
+                A list of nonbinary forms.
+                In contrast to neutral forms these forms show explicitely that a nonbinary person is described by them.
+                Only applicable on some locales
               $ref: '#/components/schemas/NounGenderValues'
         classInstance:
-          type: string
-          description: The class or category of the noun, if applicable (e.g., "person", "animal", "object").
-          example: ""
+          type: object
+          description: The noun class this entry belongs to. Only applicable on locales where noun conventions are defined.
           nullable: true
         categories:
           type: array
           description: A list of categories or classifications for
           items:
             type: string
-            description: A category or classification for the noun (e.g., "noun", "verb", "adjective").
+            description: >
+              A category or classification for the noun (e.g., "determiner", "relationship", "occupation").
+              The categories differ between locales.
             example: adjective
-            enum:
-              - noun
-              - verb
-              - adverb
-              - adjective
-              - preposition
-              - conjunction
-              - interjection
-              - determiner
-              - pronoun
-              - article
-              - other
         sources:
           type: array
-          description: A list of sources associated with the noun.
+          description: A list of sources associated with the noun. See key of Source.
           items:
             $ref: '#/components/schemas/ID'
-        approved:
-          type: boolean
-          description: Indicates if the noun has been approved for use.
-          example: true
-        base:
-          type: string
-          description: The base form of the noun, if applicable.
-          example: null
-          nullable: true
-        author:
-          type: string
-          description: The name of the person who submitted the noun.
-          example: Jane Doe
         sourcesData:
           type: array
           description: A list of detailed source data objects associated with the noun.
@@ -1622,8 +1611,6 @@ components:
         - words
         - categories
         - sources
-        - approved
-        - author
     InclusiveBase:
       type: object
       properties:
@@ -2146,7 +2133,7 @@ components:
         - lastUpdate
     User:
       type: object
-      properties: 
+      properties:
         username:
           type: string
           description: The user's username
@@ -2242,28 +2229,30 @@ components:
           example: 9
         level:
           type: integer
-          description: The level of the calendar event
+          enum:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+          description: >
+            The level of the calendar event.
+            0 means it spans a whole month,
+            1 means it spans a whole week,
+            2 means it is a name day,
+            3 means it spans a single day,
+            4 means it is a custom, user-defined event (e.g. an individual birthday).
           example: 3
         terms:
           type: array
-          description: The terms associated with the calendar event
+          description: The terms associated with the calendar event. See key of Term
           items:
             type: string
             example: aids
-        timeDescription:
-          type: string
-          description: A description of the time of the calendar event
-          example: "September 19th"
-          nullable: true
         localCalendar:
           type: string
-          description: The local calendar that the event is based on, if applicable
-          example: gregorian
-          nullable: true
-        yearCondition:
-          type: string
-          description: The condition for the year of the calendar event
-          example: "every year"
+          description: The date as specified in a local, non-gregorian calendar
+          example: Paush 6 / पौष ६
           nullable: true
         comment:
           type: string
@@ -2276,9 +2265,7 @@ components:
         - month
         - level
         - terms
-        - timeDescription
         - localCalendar
-        - yearCondition
         - comment
     Calendar:
       type: object
@@ -2298,8 +2285,7 @@ components:
           example: https://en.pronouns.page/calendar/en/2025-09-18.png
         message:
           type: string
-          description: A message describing the calendar day and its events
-          example: ''
+          description: A human-readable summary describing the calendar day and its events
         events:
           type: array
           description: A list of the names of the calendar events occurring on this day
