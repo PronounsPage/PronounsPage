@@ -123,7 +123,7 @@
         "typescript": "^5.9.3",
         "vitest": "^4.1.4",
         "vue-component-type-helpers": "^3.0.3",
-        "vue-tsc": "^3.2.7",
+        "vue-tsc": "^3.2.8",
         "vuedraggable": "^4.1.0"
     },
     "optionalDependencies": {
