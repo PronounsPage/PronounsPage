@@ -1523,30 +1523,33 @@ components:
       properties:
         singular:
           type: array
-          description: A list of singular forms of the noun for
+          description: A list of singular forms
           items:
-            $ref: "#/components/schemas/NounWord"
+            $ref: "#/components/schemas/NounWordOrShorthand"
             example: "actor"
         plural:
           type: array
-          description: A list of plural forms of the noun for the specified
+          description: A list of plural forms
           items:
-            $ref: "#/components/schemas/NounWord"
+            $ref: "#/components/schemas/NounWordOrShorthand"
             example: "actors"
-    NounWord:
+    NounWordOrShorthand:
       anyOf:
         -
+          description: Shorthand which specifies only the spelling and no additional properties
           type: string
         -
-          type: object
-          properties:
-            spelling:
-              type: string
-            declension:
-              type: string
-              description: A key of a declension
-          required:
-            - spelling
+          $ref: "#/components/schemas/NounWord"
+    NounWord:
+      type: object
+      properties:
+        spelling:
+          type: string
+        declension:
+          type: string
+          description: The applicable declension given as key. Only applicable on locales defining noun declensions.
+      required:
+        - spelling
     Noun:
       type: object
       properties:
