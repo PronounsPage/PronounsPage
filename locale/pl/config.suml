@@ -489,10 +489,6 @@ blog:
     keepFullPath:
         - 'ile-jest-płci'
 
-people:
-    enabled: false
-    route: 'znane'
-
 english:
     enabled: true
     route: 'english'

@@ -336,17 +336,6 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.people.enabled) {
-                addDocument({
-                    url: `/${encodeURIComponent(config.people.route)}`,
-                    title: translator.translate('people.headerLonger'),
-                    content: [
-                        translator.translate('people.description'),
-                        ...translator.translateList('people.info'),
-                    ].join(' '),
-                });
-            }
-
             if (config.contact.enabled && config.contact.team.enabled) {
                 addDocument({
                     url: `/${encodeURIComponent(config.contact.team.route)}`,

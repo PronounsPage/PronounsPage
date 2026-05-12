@@ -37,7 +37,6 @@ export interface Config {
     inclusive: Toggable<InclusiveConfig>;
     terminology: Toggable<TerminologyConfig>;
     names: Toggable<NamesConfig>;
-    people: Toggable<PeopleConfig>;
     english: Toggable<EnglishConfig>;
     faq: Toggable<FaqConfig>;
     links: Toggable<LinksConfig>;
@@ -116,7 +115,7 @@ export interface IndividualLanguageConfig {
 }
 
 export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'
-    | 'people' | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
+    | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
     | 'census' | 'ads' | 'mutualAid';
 
 export type ConfigWithEnabled<M extends ConfigModule> = Config & {
@@ -525,13 +524,6 @@ interface NamesConfig {
      * whether namedays can be defined for a submitted name
      */
     namedays: boolean;
-}
-
-interface PeopleConfig {
-    /**
-     * route path for people page (translated)
-     */
-    route: string;
 }
 
 interface EnglishConfig {

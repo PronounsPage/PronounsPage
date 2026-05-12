@@ -96,9 +96,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: true
     route: 'english'

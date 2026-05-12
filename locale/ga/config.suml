@@ -154,9 +154,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 # optional, but would be nice to have
 english:
     enabled: true
