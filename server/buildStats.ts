@@ -11,6 +11,7 @@ import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';
 import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
+import { isEnabled } from '~~/locale/config.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
@@ -134,12 +135,22 @@ export interface OverallStatsData {
     linksQueue: number;
 }
 
+interface LocaleModuleStats {
+    enabled: boolean;
+    approved: number;
+    awaiting: number;
+}
+
 export interface LocaleStatsData {
-    nouns: { approved: number; awaiting: number };
-    inclusive: { approved: number; awaiting: number };
-    terms: { approved: number; awaiting: number };
-    sources: { approved: number; awaiting: number };
-    names: { approved: number; awaiting: number };
+    published: boolean;
+    pronouns: { enabled: boolean };
+    nouns: LocaleModuleStats;
+    inclusive: LocaleModuleStats;
+    terms: LocaleModuleStats;
+    sources: LocaleModuleStats;
+    names: LocaleModuleStats;
+    mutualAid: LocaleModuleStats;
+    census: { enabled: boolean; editions: number; avgUsefulResponses: number };
     translations: { missing: number; awaitingApproval: number; awaitingMerge: number };
     heartbeat: { uptime: number; avgResponseTime: number };
     plausible: PlausibleData | undefined;
@@ -204,29 +215,53 @@ export const calculateStats = async (
             .filter((k) => !k.startsWith('flags_alt.'))
             .length;
 
+        const censusEnabled = isEnabled(config, 'census');
+        const censusEditions = censusEnabled ? Object.keys(config.census.editions ?? {}).length : 0;
+        let censusAvgUsefulResponses = 0;
+        if (censusEnabled && censusEditions > 0) {
+            const usefulByEdition = await db.all<{ c: number }>(
+                SQL`SELECT COUNT(*) AS c FROM census WHERE locale=${locale.code} AND relevant=1 AND troll=0 GROUP BY edition`,
+            );
+            const totalUseful = usefulByEdition.reduce((sum, r) => sum + r.c, 0);
+            censusAvgUsefulResponses = Math.round(totalUseful / censusEditions);
+        }
+
         stats.push({
             locale: locale.code,
             users: (await db.get(SQL`SELECT count(*) as c FROM profiles WHERE locale=${locale.code}`) as { c: number }).c,
             data: {
+                published: locale.published,
+                pronouns: { enabled: config.pronouns?.enabled ?? false },
                 nouns: {
+                    enabled: config.nouns?.enabled ?? false,
                     approved: (await db.get(SQL`SELECT count(*) AS c FROM nouns WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
                     awaiting: (await db.get(SQL`SELECT count(*) AS c FROM nouns WHERE locale=${locale.code} AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 inclusive: {
+                    enabled: config.inclusive?.enabled ?? false,
                     approved: (await db.get(SQL`SELECT count(*) AS c FROM inclusive WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
                     awaiting: (await db.get(SQL`SELECT count(*) AS c FROM inclusive WHERE locale=${locale.code} AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 terms: {
+                    enabled: config.terminology?.enabled ?? false,
                     approved: (await db.get(SQL`SELECT count(*) AS c FROM terms WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
                     awaiting: (await db.get(SQL`SELECT count(*) AS c FROM terms WHERE locale=${locale.code} AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 sources: {
+                    enabled: config.sources?.enabled ?? false,
                     approved: (await db.get(SQL`SELECT count(*) AS c FROM sources WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
                     awaiting: (await db.get(SQL`SELECT count(*) AS c FROM sources WHERE locale=${locale.code} AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 names: {
+                    enabled: config.names?.enabled ?? false,
                     approved: (await db.get(SQL`SELECT count(*) AS c FROM names WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
                     awaiting: (await db.get(SQL`SELECT count(*) AS c FROM names WHERE locale=${locale.code} AND approved=0 AND deleted=0`) as { c: number }).c,
+                },
+                census: { enabled: censusEnabled, editions: censusEditions, avgUsefulResponses: censusAvgUsefulResponses },
+                mutualAid: {
+                    enabled: config.mutualAid?.enabled ?? false,
+                    approved: (await db.get(SQL`SELECT count(*) AS c FROM aid_flyer WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
+                    awaiting: (await db.get(SQL`SELECT count(*) AS c FROM aid_flyer WHERE locale=${locale.code} AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 translations: {
                     missing: missingTranslations,
