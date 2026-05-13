@@ -28,21 +28,19 @@ const exampleValues = computed(() => selectedPronoun.value.toExampleValues());
 
 const selectedMorpheme = ref('');
 
-const glue = ` ${translator.translate('pronouns.or')} `;
-
 const deduplicatePronounGroup = (pronounGroup: Pronoun[]): Pronoun[] => {
     const dict: Record<string, Pronoun> = {};
     for (const pronoun of pronounGroup) {
-        if (Object.hasOwn(dict, pronoun.name(glue))) {
+        if (Object.hasOwn(dict, pronoun.name())) {
             continue;
         }
-        dict[pronoun.name(glue)] = pronoun;
+        dict[pronoun.name()] = pronoun;
     }
     return Object.values(dict);
 };
 
 const usedBase = computed((): string | null => {
-    const name = selectedPronoun.value.name(glue);
+    const name = selectedPronoun.value.name();
     for (const key in pronouns) {
         if (Object.hasOwn(pronouns, key)) {
             if (key === name) {
@@ -113,10 +111,10 @@ const path = computed((): string | null => {
                                 <li v-if="!pronoun.hidden" class="list-inline-item">
                                     <button
                                         type="button"
-                                        :class="['btn', pronoun.name(glue) === selectedPronoun.name(glue) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
+                                        :class="['btn', pronoun.name() === selectedPronoun.name() ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
                                         @click="selectedPronoun = pronoun.clone(true)"
                                     >
-                                        <Spelling :text="pronoun.name(glue)" />
+                                        <Spelling :text="pronoun.name()" />
                                     </button>
                                 </li>
                             </template>
@@ -127,7 +125,7 @@ const path = computed((): string | null => {
         </div>
         <div class="alert alert-primary">
             <p class="h3 mb-0 text-center">
-                <Spelling escape :text="selectedPronoun.name(glue)" />
+                <Spelling escape :text="selectedPronoun.name()" />
                 <template v-if="config.pronouns.generator.description ?? true">
                     <br>
                     <input
@@ -167,7 +165,7 @@ const path = computed((): string | null => {
                 <div v-if="isHonorific" class="custom-control custom-switch">
                     <input
                         id="pluralHonorific"
-                        v-model="selectedPronoun.pluralHonorific[0]"
+                        v-model="selectedPronoun.pluralHonorific"
                         type="checkbox"
                         class="custom-control-input"
                     >
@@ -179,7 +177,7 @@ const path = computed((): string | null => {
                 <div v-else class="custom-control custom-switch">
                     <input
                         id="plural"
-                        v-model="selectedPronoun.plural[0]"
+                        v-model="selectedPronoun.plural"
                         type="checkbox"
                         class="custom-control-input"
                     >

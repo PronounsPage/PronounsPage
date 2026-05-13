@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
 import { deepSet } from '#shared/helpers.ts';
 import { buildPronoun, buildPronounUsage } from '#shared/pronouns/buildPronoun.ts';
-import { Pronoun } from '#shared/pronouns/pronoun.ts';
+import { InterchangeablePronoun, Pronoun } from '#shared/pronouns/pronoun.ts';
 import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
 import { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import { Translator } from '#shared/translations/translator.ts';
@@ -97,8 +97,8 @@ describe('when configured that emojiself pronouns are available', () => {
                 possessive_pronoun: '💙\'s',
                 reflexive: '💙self',
             },
-            [false],
-            [false],
+            false,
+            false,
             [],
             'Emojiself pronouns are intended for online communication and not supposed to be pronounced{#break/}__generator__',
             false,
@@ -144,8 +144,8 @@ describe('when configured that null pronouns are available', () => {
                 possessive_pronoun: 'S\'s',
                 reflexive: 'Sself',
             },
-            [false],
-            [false],
+            false,
+            false,
             [],
             'Some people prefer not using any pronouns{#break/}__generator__',
             false,
@@ -198,8 +198,8 @@ describe('when configured that null pronouns are available', () => {
                     possessive_pronoun: 'S\'s',
                     reflexive: null,
                 },
-                [false],
-                [false],
+                false,
+                false,
                 [],
                 'Some people prefer not using any pronouns{#break/}__generator__',
                 false,
@@ -347,8 +347,8 @@ describe('building generated pronouns from commas', () => {
                 possessive_pronoun: 'aers',
                 reflexive: 'themselves',
             },
-            [true],
-            [false],
+            true,
+            false,
             [],
             '__generator__',
             false,
@@ -368,47 +368,11 @@ describe('building generated pronouns from commas', () => {
 describe('builds interchangeable pronouns from ampersand', () => {
     test('two interchangeable pronouns', () => {
         const actual = buildPronoun(pronouns, 'he&she', config, translator);
-        expect(actual).toEqual(new Pronoun(
-            config,
-            'interchangeable',
-            'he&she',
-            ['Normative “he/him”', 'Normative “she/her”'],
-            true,
-            {
-                pronoun_subject: 'he&she',
-                pronoun_object: 'him&her',
-                possessive_determiner: 'his&her',
-                possessive_pronoun: 'his&hers',
-                reflexive: 'himself&herself',
-            },
-            [false, false],
-            [false, false],
-            [],
-            '',
-            false,
-        ));
+        expect(actual).toEqual(new InterchangeablePronoun([pronounsFactory.he(config), pronounsFactory.she(config)]));
     });
     test('three interchangeable pronouns', () => {
         const actual = buildPronoun(pronouns, 'he&she&they', config, translator);
-        expect(actual).toEqual(new Pronoun(
-            config,
-            'interchangeable',
-            'he&she&they',
-            ['Normative “he/him”', 'Normative “she/her”', 'Singular “they”'],
-            true,
-            {
-                pronoun_subject: 'he&she&they',
-                pronoun_object: 'him&her&them',
-                possessive_determiner: 'his&her&their',
-                possessive_pronoun: 'his&hers&theirs',
-                reflexive: 'himself&herself&themselves',
-            },
-            [false, false, true],
-            [false, false, true],
-            [],
-            '',
-            false,
-        ));
+        expect(actual).toEqual(new InterchangeablePronoun([pronounsFactory.he(config), pronounsFactory.she(config), pronounsFactory.they(config)]));
     });
 });
 

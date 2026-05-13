@@ -12,8 +12,6 @@ const config = useConfig();
 
 const pronounLibrary = await loadPronounLibrary(config);
 
-const glue = ` ${translator.translate('pronouns.or')} `;
-
 const visiblePronouns = computed(() => {
     return props.pronouns
         .map((pronoun) => {
@@ -28,7 +26,7 @@ const visiblePronouns = computed(() => {
             } else if (!pronoun.hidden) {
                 return {
                     path: pronoun.canonicalName,
-                    short: pronoun.name(glue),
+                    short: pronoun.name(),
                     description: pronoun.description,
                     normative: pronoun.normative,
                     smallForm: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm] : undefined,

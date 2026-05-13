@@ -3,13 +3,13 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { SourceLibrary } from '#shared/classes.ts';
 import { ExampleCategory } from '#shared/language/examples.ts';
-import type { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { AbstractPronounThingy } from '#shared/pronouns/pronoun.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const props = defineProps<{
-    pronoun: Pronoun;
+    pronoun: AbstractPronounThingy;
     showSources?: boolean;
 }>();
 
@@ -33,7 +33,6 @@ useSimpleHead({
 const { data: sources } = useFetch('/api/sources', { lazy: true });
 
 const exampleCategories = ExampleCategory.from(pronounExamples, config.pronouns.exampleCategories);
-const nameOptions = props.pronoun.nameOptions();
 const pronounGroup = pronounLibrary.find(props.pronoun);
 
 const comprehensive = useComprehensive();
@@ -55,10 +54,6 @@ const groupedSources = computed(() => {
     }
     return sourceLibrary.value.getForPronounExtended(key);
 });
-
-const addSlash = (link: string) => {
-    return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
-};
 
 const counter = ref(0);
 const counterHandle = ref<number | undefined>();
@@ -127,16 +122,16 @@ const counterFast = () => {
         <div class="alert alert-primary">
             <h2 class="text-center mb-0">
                 <template v-if="pronoun.kind !== 'interchangeable'">
-                    <strong><Spelling escape :text="pronoun.name(glue)" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm] ?? ''" /></small>
+                    <strong><Spelling escape :text="pronoun.name()" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm] ?? ''" /></small>
                 </template>
                 <template v-else>
-                    <template v-for="(nameOption, i) in nameOptions" :key="i">
-                        <nuxt-link :to="`/${addSlash(nameOption)}`">
+                    <template v-for="(memberPronoun, i) in pronoun.memberPronouns" :key="i">
+                        <nuxt-link :to="`/${memberPronoun.canonicalName}`">
                             <strong>
-                                <Spelling :text="nameOption" escape />
+                                <Spelling :text="memberPronoun.name()" escape />
                             </strong>
                         </nuxt-link>
-                        <span v-if="i < nameOptions.length - 1"><Spelling :text="glue" /></span>
+                        <span v-if="i < pronoun.memberPronouns.length - 1"><Spelling :text="glue" /></span>
                     </template>
                 </template>
             </h2>
@@ -144,7 +139,7 @@ const counterFast = () => {
                 <em>
                     (<RenderMF2
                         :text="pronoun.kind === 'interchangeable'
-                            ? `${$t('pronouns.alt.header')}: ${pronoun.description.join(glue)}`
+                            ? `${$t('pronouns.alt.header')}: ${pronoun.description(glue)}`
                             : pronoun.description"
                     />)
                 </em>

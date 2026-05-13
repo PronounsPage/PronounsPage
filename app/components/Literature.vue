@@ -41,7 +41,7 @@ const visibleSources = computed((): Record<string, Source[]> => {
                     </span>
                     <span v-else-if="option && getPronoun(pronouns, option)">
                         {{ getPronoun(pronouns, option)?.description }}
-                        <small>({{ getPronoun(pronouns, option)?.name(glue) }})</small>
+                        <small>({{ getPronoun(pronouns, option)?.name() }})</small>
                     </span>
                 </nuxt-link>
             </h3>

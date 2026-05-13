@@ -1,7 +1,7 @@
 import compressor from '#shared/compressor.ts';
-import { isEmoji, splitSlashes, unescapeControlSymbols } from '#shared/helpers.ts';
-import { Pronoun } from '#shared/pronouns/pronoun.ts';
-import type { PronounUsage } from '#shared/pronouns/pronoun.ts';
+import { isEmoji, splitByEscapableSeparator, unescapeControlSymbols } from '#shared/helpers.ts';
+import { InterchangeablePronoun, Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { AbstractPronounThingy, PronounUsage } from '#shared/pronouns/pronoun.ts';
 import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
 import type { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import type { Translator } from '#shared/translations/translator.ts';
@@ -86,8 +86,8 @@ const buildPronounFromTemplate = (
         Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
             return [morpheme, Object.hasOwn(template.morphemes, morpheme) ? buildMorphemeFromTemplate(key, template.morphemes[morpheme]) : null];
         })),
-        [template.plural || false],
-        [template.pluralHonorific || false],
+        template.plural ?? false,
+        template.pluralHonorific ?? false,
         template.aliases || [],
         `${template.history || ''}{#break/}__generator__`.replace(/^\{#break\/}/, ''),
         false,
@@ -124,7 +124,7 @@ const buildPronounFromSlashes = (
     if (!config.pronouns.generator.enabled) {
         return null;
     }
-    const chunks = splitSlashes(path);
+    const chunks = splitByEscapableSeparator(path, '/');
     let plural = false;
     let pluralHonorific = false;
     let description = '';
@@ -170,8 +170,8 @@ const buildPronounFromSlashes = (
                 const index = slashMorphemes.indexOf(morpheme);
                 return [morpheme, index === -1 ? null : morphemeChunks[index]];
             })),
-            [plural],
-            [pluralHonorific],
+            plural,
+            pluralHonorific,
             [],
             '__generator__',
             false,
@@ -185,7 +185,7 @@ export const buildPronoun = (
     path: string | null,
     config: Config,
     translator: Translator,
-): Pronoun | null => {
+): AbstractPronounThingy | null => {
     if (!path || !isEnabled(config, 'pronouns')) {
         return null;
     }
@@ -201,16 +201,14 @@ export const buildPronoun = (
 
     let pronounStr: (string | null)[] = path.split(',');
 
-    let base: Pronoun | null | undefined = null;
-    for (const key of pronounStr[0]!.split('&')) {
-        const normalisedKey = normaliseKey(key);
-        if (!base) {
-            base = pronounsByNormalisedAlias[normalisedKey] ?? null;
-        } else if (pronounsByNormalisedAlias[normalisedKey]) {
-            base = base.merge(pronounsByNormalisedAlias[normalisedKey]);
-        }
-    }
-    let baseArray = base ? base.toArray() : null;
+    const memberPronouns = pronounStr[0]!.split('&')
+        .map((key) => normaliseKey(key))
+        .map((key) => pronounsByNormalisedAlias[key])
+        .filter((pronoun) => pronoun !== undefined);
+
+    const base = memberPronouns.length > 1 ? new InterchangeablePronoun(memberPronouns) : memberPronouns[0];
+
+    let baseArray = base instanceof Pronoun ? base.toArray() : null;
     // i know, it's ugly… didn't think about BC much and now it's a huge mess…
     const pronounStrLen = pronounStr.map((x) => x!.startsWith('!') ? parseInt(x!.substring(1)) : 1).reduce((c, a) => c + a, 0);
     if (config.locale === 'de') {
@@ -231,7 +229,7 @@ export const buildPronoun = (
                     if (morpheme === null || !base) {
                         return null;
                     }
-                    return base.morphemes[morpheme];
+                    return (base as Pronoun).morphemes[morpheme];
                 }).concat(baseArray ? baseArray.slice(baseArray.length - 2) : ['0', '']);
                 const uncompressed = compressor.uncompress(pronounStr, baseArrayWithDowngradedMorphemes, config.locale);
                 pronounStr = config.pronouns.morphemes.map((morpheme) => {
@@ -373,8 +371,8 @@ export const parsePronouns = (
                 }
                 return [morpheme, value];
             })),
-            [pronounData.plural],
-            [pronounData.pluralHonorific],
+            pronounData.plural,
+            pronounData.pluralHonorific,
             aliases.slice(1),
             pronounData.history ?? '',
             pronounData.pronounceable,

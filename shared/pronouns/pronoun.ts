@@ -1,4 +1,4 @@
-import { buildDict, escapeControlSymbols } from '#shared/helpers.ts';
+import { escapeControlSymbols } from '#shared/helpers.ts';
 import type { ExampleValues } from '#shared/language/examples.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import type { Translator } from '#shared/translations/translator.ts';
@@ -22,18 +22,20 @@ export interface PronounUsage {
     pronoun?: Pronoun;
 }
 
+export type AbstractPronounThingy = Pronoun | InterchangeablePronoun;
+
 export type PronounKind = 'canonical' | 'custom' | 'null' | 'emoji' | 'interchangeable';
 
 export class Pronoun {
     config: ConfigWithEnabled<'pronouns'>;
-    kind: PronounKind;
+    kind: Exclude<PronounKind, 'interchangeable'>;
     canonicalName: string;
-    description: string | string[];
+    description: string;
     normative: boolean;
     morphemes: Record<string, string | null>;
     pronunciations: Record<string, string | null>;
-    plural: boolean[];
-    pluralHonorific: boolean[];
+    plural: boolean;
+    pluralHonorific: boolean;
     aliases: string[];
     history: string;
     pronounceable: boolean;
@@ -45,13 +47,13 @@ export class Pronoun {
 
     constructor(
         config: ConfigWithEnabled<'pronouns'>,
-        kind: PronounKind,
+        kind: Exclude<PronounKind, 'interchangeable'>,
         canonicalName: string,
-        description: string | string[],
+        description: string,
         normative: boolean,
         morphemes: Record<string, string | null>,
-        plural: boolean[],
-        pluralHonorific: boolean[],
+        plural: boolean,
+        pluralHonorific: boolean,
         aliases: string[] = [],
         history: string = '',
         pronounceable: boolean = true,
@@ -63,7 +65,7 @@ export class Pronoun {
         this.config = config;
         this.kind = kind;
         this.canonicalName = canonicalName;
-        this.description = description || '';
+        this.description = description;
         this.normative = normative;
         this.morphemes = {};
         this.pronunciations = {};
@@ -83,43 +85,32 @@ export class Pronoun {
         this.hidden = hidden;
     }
 
-    nameOptions(): string[] {
-        const options: Set<string> = new Set();
-        const optionsN = (this.morphemes[this.config.pronouns.morphemes[0]] || '').split('&');
+    name(): string {
+        const morphemeN = this.morphemes[this.config.pronouns.morphemes[0]] ?? '';
         if (this.config.pronouns.morphemes.length === 1 || this.config.pronouns.shortMorphemes === 1) {
-            return optionsN;
+            return morphemeN;
         }
-        const optionsG: string[] = (this.morphemes[this.config.pronouns.morphemes[1]] || '').split('&');
-        const optionsGAlt = this.config.pronouns.morphemes.length > 2
-            ? (this.morphemes[this.config.pronouns.morphemes[2]] || '').split('&')
-            : [];
+        let morphemeG = this.morphemes[this.config.pronouns.morphemes[1]] ?? '';
+        const morphemeGAlt = this.config.pronouns.morphemes.length > 2
+            ? this.morphemes[this.config.pronouns.morphemes[2]]
+            : null;
 
-        for (let i = 0; i < optionsN.length; i++) {
-            const optionN = optionsN[i];
-            let optionG = optionsG[i < optionsG.length - 1 ? i : optionsG.length - 1];
-            if (optionN === optionG && optionsGAlt.length && this.config.pronouns.shortMorphemes !== 3) {
-                optionG = optionsGAlt[i < optionsGAlt.length - 1 ? i : optionsGAlt.length - 1];
+        if (morphemeN === morphemeG && morphemeGAlt && this.config.pronouns.shortMorphemes !== 3) {
+            morphemeG = morphemeGAlt;
+        }
+        // If there is no secondary option, don't include a `/`
+        let nameOption = morphemeG ? `${morphemeN}/${morphemeG}` : morphemeN;
+        if (this.config.pronouns.shortMorphemes === 3) {
+            let thirdForm = this.morphemes[this.config.pronouns.morphemes[2]] ?? '';
+            if (this.config.locale === 'ru' || this.config.locale === 'ua') {
+                thirdForm = `[-${thirdForm}]`;
             }
-            // If there is no secondary option, don't include a `/`
-            let nameOption = optionG ? `${optionN}/${optionG}` : optionN;
-            if (this.config.pronouns.shortMorphemes === 3) {
-                let thirdForms = (this.morphemes[this.config.pronouns.morphemes[2]] || '').split('&');
-                if (this.config.locale === 'ru' || this.config.locale === 'ua') {
-                    thirdForms = thirdForms.map((x) => `[-${x}]`);
-                }
-                nameOption += `/${thirdForms[i]}`;
-            } else if (this.thirdForm) {
-                nameOption += `/${this.morphemes[this.thirdForm]?.split('&')[i]}`;
-            }
-
-            options.add(nameOption);
+            nameOption += `/${thirdForm}`;
+        } else if (this.thirdForm && this.morphemes[this.thirdForm]) {
+            nameOption += `/${this.morphemes[this.thirdForm]}`;
         }
 
-        return [...options];
-    }
-
-    name(glue?: string): string {
-        return this.nameOptions().join(glue);
+        return nameOption;
     }
 
     clone(removeDescription: boolean = false): Pronoun {
@@ -130,8 +121,8 @@ export class Pronoun {
             removeDescription ? '' : this.description,
             this.normative,
             structuredClone(this.morphemes),
-            [...this.plural],
-            [...this.pluralHonorific],
+            this.plural,
+            this.pluralHonorific,
             [...this.aliases],
             this.history,
             this.pronounceable,
@@ -140,30 +131,6 @@ export class Pronoun {
 
     equals(other: Pronoun, ignoreBaseDescription = false): boolean {
         return this.toString() === other.clone(ignoreBaseDescription).toString();
-    }
-
-    merge(other: Pronoun): Pronoun {
-        const descriptionA = Array.isArray(this.description) ? this.description : [this.description];
-        const descriptionB = Array.isArray(other.description) ? other.description : [other.description];
-        const config = this.config;
-        return new Pronoun(
-            this.config,
-            'interchangeable',
-            `${this.canonicalName}&${other.canonicalName}`,
-            [...descriptionA, ...descriptionB],
-            this.normative && other.normative,
-            buildDict(function* (that, other) {
-                for (const morpheme of config.pronouns.morphemes) {
-                    yield [morpheme, `${that.morphemes[morpheme] || ''}&${other.morphemes[morpheme] || ''}`];
-                    // yield [morpheme, buildMorpheme(that.morphemes[morpheme], that.plural) + '&' + buildMorpheme(other.morphemes[morpheme], other.plural)]
-                }
-            }, this, other),
-            [...this.plural, ...other.plural],
-            [...this.pluralHonorific, ...other.pluralHonorific],
-            [],
-            '',
-            false,
-        );
     }
 
     toMorphemeValues(counter = 0): MorphemeValues {
@@ -194,17 +161,9 @@ export class Pronoun {
         return {
             morphemeValues: this.toMorphemeValues(counter),
             kind: this.kind,
-            plural: this.isPlural(counter),
-            pluralHonorific: this.isPluralHonorific(counter),
+            plural: this.plural,
+            pluralHonorific: this.pluralHonorific,
         };
-    }
-
-    isPlural(counter = 0): boolean {
-        return this.plural[counter % this.plural.length];
-    }
-
-    isPluralHonorific(counter = 0): boolean {
-        return this.pluralHonorific[counter % this.pluralHonorific.length];
     }
 
     format(str: string): string {
@@ -220,9 +179,9 @@ export class Pronoun {
         //     }
         // });
         if (this.config.pronouns.plurals) {
-            elements.push(this.plural.map((p) => p ? 1 : 0).join(''));
+            elements.push(this.plural ? '1' : '0');
             if (this.config.pronouns.honorifics) {
-                elements.push(this.pluralHonorific.map((p) => p ? 1 : 0).join(''));
+                elements.push(this.pluralHonorific ? '1' : '0');
             }
         }
         elements.push(escape(this.description));
@@ -255,10 +214,10 @@ export class Pronoun {
             }
         });
 
-        if (this.plural[0]) {
+        if (this.plural) {
             chunks.push(`:${translator.translate('pronouns.slashes.plural')}`);
         }
-        if (this.pluralHonorific[0]) {
+        if (this.pluralHonorific) {
             chunks.push(`:${translator.translate('pronouns.slashes.pluralHonorific')}`);
         }
         if (this.description && !Array.isArray(this.description)) {
@@ -364,11 +323,45 @@ export class Pronoun {
             data[data.length - 1]!,
             false,
             m,
-            config.pronouns.plurals ? data[config.pronouns.morphemes.length]!.split('').map((p) => parseInt(p) === 1) : [false],
-            config.pronouns.honorifics ? data[config.pronouns.morphemes.length + 1]!.split('').map((p) => parseInt(p) === 1) : [false],
+            config.pronouns.plurals ? parseInt(data[config.pronouns.morphemes.length]!) === 1 : false,
+            config.pronouns.honorifics ? parseInt(data[config.pronouns.morphemes.length + 1]!) === 1 : false,
             [],
             '__generator__',
             false,
         );
+    }
+}
+
+export class InterchangeablePronoun {
+    kind: PronounKind = 'interchangeable';
+    memberPronouns: readonly Pronoun[];
+
+    constructor(memberPronouns: Pronoun[]) {
+        this.memberPronouns = memberPronouns;
+    }
+
+    get canonicalName(): string {
+        return this.memberPronouns.map((memberPronoun) => memberPronoun.canonicalName).join('&');
+    }
+
+    description(glue: string): string {
+        return this.memberPronouns.map((memberPronoun) => memberPronoun.description).join(glue);
+    }
+
+    name(glue: string): string {
+        return this.memberPronouns.map((memberPronoun) => memberPronoun.name()).join(glue);
+    }
+
+    toExampleValues(counter = 0): ExampleValues {
+        return {
+            morphemeValues: this.getMemberPronounForCounter(counter).toMorphemeValues(counter),
+            kind: this.kind,
+            plural: this.getMemberPronounForCounter(counter).plural,
+            pluralHonorific: this.getMemberPronounForCounter(counter).pluralHonorific,
+        };
+    }
+
+    getMemberPronounForCounter(counter = 0) {
+        return this.memberPronouns[counter % this.memberPronouns.length];
     }
 }
