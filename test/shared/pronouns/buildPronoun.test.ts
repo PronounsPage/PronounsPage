@@ -86,6 +86,7 @@ describe('when configured that emojiself pronouns are available', () => {
         const actual = buildPronoun(pronouns, '💙', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'emoji',
             '💙',
             'Emojiself pronouns',
             false,
@@ -132,6 +133,7 @@ describe('when configured that null pronouns are available', () => {
         const actual = buildPronoun(pronouns, ':S', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'null',
             'S',
             expectedDescription,
             false,
@@ -151,7 +153,6 @@ describe('when configured that null pronouns are available', () => {
             null,
             null,
             false,
-            true,
         ));
     });
     test('builds nothing if name too long', () => {
@@ -186,6 +187,7 @@ describe('when configured that null pronouns are available', () => {
             const actual = buildPronoun(pronouns, ':S', config, translator);
             expect(actual).toEqual(new Pronoun(
                 config,
+                'null',
                 'S',
                 expectedDescription,
                 false,
@@ -205,7 +207,6 @@ describe('when configured that null pronouns are available', () => {
                 null,
                 null,
                 false,
-                true,
             ));
         });
     });
@@ -335,6 +336,7 @@ describe('building generated pronouns from commas', () => {
         const actual = buildPronoun(pronouns, 'they,!2,aers,!2,', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'custom',
             'they/them',
             '',
             false,
@@ -368,6 +370,7 @@ describe('builds interchangeable pronouns from ampersand', () => {
         const actual = buildPronoun(pronouns, 'he&she', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'interchangeable',
             'he&she',
             ['Normative “he/him”', 'Normative “she/her”'],
             true,
@@ -389,6 +392,7 @@ describe('builds interchangeable pronouns from ampersand', () => {
         const actual = buildPronoun(pronouns, 'he&she&they', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'interchangeable',
             'he&she&they',
             ['Normative “he/him”', 'Normative “she/her”', 'Singular “they”'],
             true,

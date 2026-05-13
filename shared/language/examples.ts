@@ -4,6 +4,7 @@ import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
 import type { NounStemKey, NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
+import type { PronounKind } from '#shared/pronouns/pronoun.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
@@ -24,7 +25,7 @@ interface ExamplePartNoun {
 
 export interface ExampleValues {
     morphemeValues: MorphemeValues;
-    kind?: | 'null';
+    kind?: PronounKind;
     plural?: boolean;
     pluralHonorific?: boolean;
     nounConvention?: NounConvention;

@@ -98,7 +98,7 @@ const counterFast = () => {
             <T>pronouns.intro</T><T>quotation.colon</T>
         </div>
         <ComprehensiveSwitch v-model="comprehensive" />
-        <div v-if="nameOptions.length > 1" class="btn-group" role="group">
+        <div v-if="pronoun.kind === 'interchangeable'" class="btn-group" role="group">
             <button
                 type="button"
                 :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']"
@@ -126,7 +126,7 @@ const counterFast = () => {
     <section>
         <div class="alert alert-primary">
             <h2 class="text-center mb-0">
-                <template v-if="nameOptions.length === 1">
+                <template v-if="pronoun.kind !== 'interchangeable'">
                     <strong><Spelling escape :text="pronoun.name(glue)" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm] ?? ''" /></small>
                 </template>
                 <template v-else>
@@ -200,7 +200,7 @@ const counterFast = () => {
         :pronouns="pronounGroup.groupPronouns"
     />
 
-    <Avoiding v-if="pronoun.nullPronoun" />
+    <Avoiding v-if="pronoun.kind === 'null'" />
 
     <section>
         <Share :title="`${$t('pronouns.intro')}: ${pronoun.name(glue)}`" />
