@@ -67,6 +67,12 @@ const images: Image[] = [
             '/bg-dark.png': 'Dark',
         },
     },
+    {
+        label: 'Background',
+        links: {
+            '/bg-gradient.png': 'Gradient',
+        },
+    },
 ];
 
 const { $translator: translator } = useNuxtApp();
@@ -168,7 +174,7 @@ const getPrimaryUri = (links: Record<string, string>) => {
 
         <h3>Images</h3>
         <div class="row">
-            <div v-for="{ label, links, warning } in images" :key="label" class="col-6 col-lg-4 mb-3">
+            <div v-for="{ label, links, warning } in images" :key="label" class="col-6 col-lg-3 mb-3">
                 <div class="card">
                     <img
                         :src="getPrimaryUri(links)"
