@@ -1,5 +1,5 @@
 import { buildCalendar } from '#shared/calendar/calendar.ts';
-import { NounTemplate, Person } from '#shared/classes.ts';
+import { NounTemplate } from '#shared/classes.ts';
 import { buildList } from '#shared/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
 import type { ExampleSource } from '#shared/language/examples.ts';
