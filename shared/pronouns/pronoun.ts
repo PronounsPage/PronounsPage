@@ -22,8 +22,11 @@ export interface PronounUsage {
     pronoun?: Pronoun;
 }
 
+export type PronounKind = 'canonical' | 'custom' | 'null' | 'emoji' | 'interchangeable';
+
 export class Pronoun {
     config: ConfigWithEnabled<'pronouns'>;
+    kind: PronounKind;
     canonicalName: string;
     description: string | string[];
     normative: boolean;
@@ -38,11 +41,11 @@ export class Pronoun {
     smallForm: string | null;
     sourcesInfo: string | null;
     hidden: boolean;
-    nullPronoun: boolean;
     static DESCRIPTION_MAXLENGTH = 64;
 
     constructor(
         config: ConfigWithEnabled<'pronouns'>,
+        kind: PronounKind,
         canonicalName: string,
         description: string | string[],
         normative: boolean,
@@ -56,9 +59,9 @@ export class Pronoun {
         smallForm: string | null = null,
         sourcesInfo: string | null = null,
         hidden: boolean = false,
-        nullPronoun: boolean = false,
     ) {
         this.config = config;
+        this.kind = kind;
         this.canonicalName = canonicalName;
         this.description = description || '';
         this.normative = normative;
@@ -78,7 +81,6 @@ export class Pronoun {
         this.smallForm = smallForm;
         this.sourcesInfo = sourcesInfo;
         this.hidden = hidden;
-        this.nullPronoun = nullPronoun;
     }
 
     nameOptions(): string[] {
@@ -123,6 +125,7 @@ export class Pronoun {
     clone(removeDescription: boolean = false): Pronoun {
         return new Pronoun(
             this.config,
+            this.kind,
             this.canonicalName,
             removeDescription ? '' : this.description,
             this.normative,
@@ -145,6 +148,7 @@ export class Pronoun {
         const config = this.config;
         return new Pronoun(
             this.config,
+            'interchangeable',
             `${this.canonicalName}&${other.canonicalName}`,
             [...descriptionA, ...descriptionB],
             this.normative && other.normative,
@@ -189,7 +193,7 @@ export class Pronoun {
     toExampleValues(counter = 0): ExampleValues {
         return {
             morphemeValues: this.toMorphemeValues(counter),
-            kind: this.nullPronoun ? 'null' : undefined,
+            kind: this.kind,
             plural: this.isPlural(counter),
             pluralHonorific: this.isPluralHonorific(counter),
         };
@@ -355,6 +359,7 @@ export class Pronoun {
 
         return new Pronoun(
             config,
+            'custom',
             `${m[config.pronouns.morphemes[0]]}/${m[config.pronouns.morphemes[1]]}`,
             data[data.length - 1]!,
             false,

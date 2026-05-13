@@ -63,13 +63,13 @@ const buildMorphemeFromTemplate = (key: string, template: string): string => {
 
 interface PronounTemplate {
     description: string;
+    kind: 'null' | 'emoji';
     normative?: boolean;
     morphemes: Record<string, string>;
     plural?: boolean;
     pluralHonorific?: boolean;
     aliases?: string[];
     history?: string;
-    nullPronoun?: boolean;
 }
 
 const buildPronounFromTemplate = (
@@ -79,6 +79,7 @@ const buildPronounFromTemplate = (
 ): Pronoun => {
     return new Pronoun(
         config,
+        template.kind,
         key,
         template.description,
         template.normative || false,
@@ -94,7 +95,6 @@ const buildPronounFromTemplate = (
         null,
         null,
         false,
-        template.nullPronoun || false,
     );
 };
 
@@ -162,6 +162,7 @@ const buildPronounFromSlashes = (
     if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
         return new Pronoun(
             config,
+            'custom',
             `${morphemeChunks[0]}/${morphemeChunks[1]}`,
             description,
             false,
@@ -270,18 +271,21 @@ export const buildPronoun = (
         : Pronoun.from(compressor.uncompress(pronounStr, baseArray, config.locale), config);
 
     if (!pronoun && config.pronouns.emoji !== false && isEmoji(path)) {
-        pronoun = buildPronounFromTemplate(config, path, config.pronouns.emoji);
+        pronoun = buildPronounFromTemplate(config, path, {
+            ...config.pronouns.emoji,
+            kind: 'emoji',
+        });
     }
 
     if (!pronoun && config.pronouns.null && config.pronouns.null.morphemes && path.startsWith(':') &&
         path.length <= NULL_PRONOUNS_MAXLENGTH + 1) {
         pronoun = buildPronounFromTemplate(config, path.substring(1), {
+            kind: 'null',
             description: config.pronouns.null.routes.map((variant) => {
                 return `{#link to=|/${variant}|}${translator.translate('pronouns.null.header', { variant })}{/link}`;
             }).join(' / '),
             history: translator.translate('pronouns.null.description'),
             morphemes: config.pronouns.null.morphemes,
-            nullPronoun: true,
         });
     }
 
@@ -350,6 +354,7 @@ export const parsePronouns = (
 
         const pronoun = new Pronoun(
             config,
+            'canonical',
             aliases[0],
             pronounData.description,
             pronounData.normative,
