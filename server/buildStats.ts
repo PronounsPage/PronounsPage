@@ -4,16 +4,17 @@ import Plausible from 'plausible-api';
 import SQL from 'sql-template-strings';
 import { decodeTime, ulid } from 'ulid';
 
-import { loadTranslator } from './data.ts';
+import { loadTranslator, loadPronouns, loadPronounGroups, loadPronounExamples } from './data.ts';
 import type { Database } from './db.ts';
 import { loadSuml } from './loader.ts';
 import mailer from './mailer.ts';
 
 import { newDate } from '#shared/helpers.ts';
 import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
+import { calendarEventsByLocale } from '~~/locale/calendar.ts';
 import { isEnabled } from '~~/locale/config.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
+import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 
 const formatDate = (d: Date): string => {
@@ -143,7 +144,7 @@ interface LocaleModuleStats {
 
 export interface LocaleStatsData {
     published: boolean;
-    pronouns: { enabled: boolean };
+    pronouns: { enabled: boolean; count: number; groups: number; examples: number };
     nouns: LocaleModuleStats;
     inclusive: LocaleModuleStats;
     terms: LocaleModuleStats;
@@ -151,6 +152,10 @@ export interface LocaleStatsData {
     names: LocaleModuleStats;
     mutualAid: LocaleModuleStats;
     census: { enabled: boolean; editions: number; avgUsefulResponses: number };
+    blog: { enabled: boolean; posts: number };
+    links: { enabled: boolean; count: number };
+    english: { enabled: boolean };
+    calendar: { enabled: boolean; events: number };
     translations: { missing: number; awaitingApproval: number; awaitingMerge: number };
     heartbeat: { uptime: number; avgResponseTime: number };
     plausible: PlausibleData | undefined;
@@ -226,12 +231,48 @@ export const calculateStats = async (
             censusAvgUsefulResponses = Math.round(totalUseful / censusEditions);
         }
 
+        let pronounCount = 0;
+        let pronounGroups = 0;
+        let pronounExamples = 0;
+        if (isEnabled(config, 'pronouns')) {
+            try {
+                const [pronouns, groups, examples] = await Promise.all([
+                    loadPronouns(locale.code as LocaleCode),
+                    loadPronounGroups(locale.code as LocaleCode),
+                    loadPronounExamples(locale.code as LocaleCode),
+                ]);
+                pronounCount = Object.keys(pronouns).length;
+                pronounGroups = groups.length;
+                pronounExamples = examples.length;
+            } catch { /* files missing */ }
+        }
+
+        let blogPosts = 0;
+        if (isEnabled(config, 'blog')) {
+            try {
+                const blogDir = `locale/${locale.code}/blog`;
+                if (fs.existsSync(blogDir)) {
+                    blogPosts = fs.readdirSync(blogDir).filter((f) => f.endsWith('.md')).length;
+                }
+            } catch { /* no blog dir */ }
+        }
+
+        let calendarEvents = 0;
+        if (isEnabled(config, 'calendar')) {
+            try {
+                const eventsFn = calendarEventsByLocale[locale.code as LocaleCode];
+                if (eventsFn) {
+                    calendarEvents = (await eventsFn()).length;
+                }
+            } catch { /* no events file */ }
+        }
+
         stats.push({
             locale: locale.code,
             users: (await db.get(SQL`SELECT count(*) as c FROM profiles WHERE locale=${locale.code}`) as { c: number }).c,
             data: {
                 published: locale.published,
-                pronouns: { enabled: config.pronouns?.enabled ?? false },
+                pronouns: { enabled: isEnabled(config, 'pronouns'), count: pronounCount, groups: pronounGroups, examples: pronounExamples },
                 nouns: {
                     enabled: config.nouns?.enabled ?? false,
                     approved: (await db.get(SQL`SELECT count(*) AS c FROM nouns WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
@@ -263,6 +304,10 @@ export const calculateStats = async (
                     approved: (await db.get(SQL`SELECT count(*) AS c FROM aid_flyer WHERE locale=${locale.code} AND approved=1 AND deleted=0`) as { c: number }).c,
                     awaiting: (await db.get(SQL`SELECT count(*) AS c FROM aid_flyer WHERE locale=${locale.code} AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
+                blog: { enabled: isEnabled(config, 'blog'), posts: blogPosts },
+                links: { enabled: isEnabled(config, 'links'), count: isEnabled(config, 'links') ? config.links.links?.length ?? 0 : 0 },
+                english: { enabled: isEnabled(config, 'english') },
+                calendar: { enabled: isEnabled(config, 'calendar'), events: calendarEvents },
                 translations: {
                     missing: missingTranslations,
                     awaitingApproval: (await db.get(SQL`SELECT count(*) AS c FROM translations WHERE locale=${locale.code} AND status=0`) as { c: number }).c,
