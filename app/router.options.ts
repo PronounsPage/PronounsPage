@@ -13,7 +13,7 @@ if (import.meta.client) {
 }
 
 const routerOptions: RouterOptions = {
-    scrollBehavior(to, _from, savedPosition) {
+    scrollBehavior(to, from, savedPosition) {
         // scroll to just below the (sub)menu, unless hash specified or menu used
         if (savedPosition) {
             return savedPosition;
@@ -21,7 +21,7 @@ const routerOptions: RouterOptions = {
         if (to.hash) {
             return { el: to.hash };
         }
-        if (import.meta.client && window.innerWidth < LG_BREAKPOINT && !fromNavOrSubmenu) {
+        if (import.meta.client && window.innerWidth < LG_BREAKPOINT && !fromNavOrSubmenu && from.matched.length > 0) {
             fromNavOrSubmenu = false;
             return nextTick().then(() => {
                 const header = document.querySelector<HTMLElement>('header');
