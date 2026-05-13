@@ -39,11 +39,32 @@ const controlSymbols = [
     },
 ];
 
+const uriSymbols = [
+    {
+        description: 'questionmarks',
+        unescaped: 'unsure?',
+        escaped: 'unsure%3F',
+    },
+    {
+        description: 'hashes',
+        unescaped: '#pronouns',
+        escaped: '%23pronouns',
+    },
+    {
+        description: 'percents',
+        unescaped: '80%',
+        escaped: '80%25',
+    },
+];
+
 describe('when escaping control symbols', () => {
     test('safely handles null', () => {
         expect(escapeControlSymbols(null)).toBeNull();
     });
     test.each(controlSymbols)('$description get escaped with `', ({ unescaped, escaped }) => {
+        expect(escapeControlSymbols(unescaped)).toBe(escaped);
+    });
+    test.each(uriSymbols)('$description get uri-encoded', ({ unescaped, escaped }) => {
         expect(escapeControlSymbols(unescaped)).toBe(escaped);
     });
 });
@@ -53,6 +74,9 @@ describe('when unescaping control symbols', () => {
         expect(unescapeControlSymbols(null)).toBeNull();
     });
     test.each(controlSymbols)('$description get unescaped', ({ unescaped, escaped }) => {
+        expect(unescapeControlSymbols(escaped)).toBe(unescaped);
+    });
+    test.each(uriSymbols)('$description get uri-decoded', ({ unescaped, escaped }) => {
         expect(unescapeControlSymbols(escaped)).toBe(unescaped);
     });
 });

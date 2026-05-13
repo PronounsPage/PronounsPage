@@ -33,7 +33,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     const { $translator: translator } = useNuxtApp();
     const config = useConfig();
 
-    const path = decodeURIComponent(to.path.replaceAll(/^\/|\/$/g, ''));
+    const path = to.path.replaceAll(/^\/|\/$/g, '');
 
     to.meta.pronoun = await findPronoun(path, config, translator);
     if (to.meta.pronoun !== undefined) {
