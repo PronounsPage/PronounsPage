@@ -1,5 +1,5 @@
 import compressor from '#shared/compressor.ts';
-import { isEmoji, splitSlashes, unescapeControlSymbols } from '#shared/helpers.ts';
+import { isEmoji, splitByEscapableSeparator, unescapeControlSymbols } from '#shared/helpers.ts';
 import { InterchangeablePronoun, Pronoun } from '#shared/pronouns/pronoun.ts';
 import type { PronounOrInterchangeablePronoun, PronounUsage } from '#shared/pronouns/pronoun.ts';
 import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
@@ -124,7 +124,7 @@ const buildPronounFromSlashes = (
     if (!config.pronouns.generator.enabled) {
         return null;
     }
-    const chunks = splitSlashes(path);
+    const chunks = splitByEscapableSeparator(path, '/');
     let plural = false;
     let pluralHonorific = false;
     let description = '';
@@ -201,7 +201,7 @@ export const buildPronoun = (
 
     let pronounStr: (string | null)[] = path.split(',');
 
-    const memberPronouns = pronounStr[0]!.split('&')
+    const memberPronouns = splitByEscapableSeparator(pronounStr[0]!, '&')
         .map((key) => normaliseKey(key))
         .map((key) => pronounsByNormalisedAlias[key])
         .filter((pronoun) => pronoun !== undefined);

@@ -368,7 +368,7 @@ export const sleep = (milliseconds: number): Promise<void> => new Promise(
     (resolve) => setTimeout(resolve, milliseconds),
 );
 
-export const splitSlashes = (path: string): string[] => {
+export const splitByEscapableSeparator = (path: string, separator: string): string[] => {
     const chunks = [];
     let escape = false;
     let currentChunk = '';
@@ -382,7 +382,7 @@ export const splitSlashes = (path: string): string[] => {
             case '`':
                 escape = true;
                 break;
-            case '/':
+            case separator:
                 chunks.push(currentChunk);
                 currentChunk = '';
                 break;
