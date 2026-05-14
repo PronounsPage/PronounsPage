@@ -610,7 +610,7 @@ contact:
             - 'diamenty'
 
 workshops:
-    enabled: false
+    enabled: true
     route: 'szkolenia'
     email: 'szkolenia@zaimki.pl'
 
