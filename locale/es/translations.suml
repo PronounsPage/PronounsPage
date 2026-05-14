@@ -546,7 +546,7 @@ contact:
         technical:
             header: 'Envía una solicitud de cambio'
             description: >
-                Las tareas técnicas son manejadas en {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}esta tabla kanban{/link}. Solo
+                Las tareas técnicas son manejadas en {#link to=|/kanban|}esta tabla kanban{/link}. Solo
                 escoje una tarea no asignada desde la columna “To Do”, asígnatela y empieza a trabajar en ella. No dudes
                 en hacer preguntas.
             footer: 'Tareas técnicas'

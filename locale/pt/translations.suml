@@ -452,7 +452,7 @@ contact:
         technical:
             footer: 'Tarefas Técnicas'
             description: >
-                Trabalhos mais técnicos são gerenciados {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|} neste painel Kanban{/link}.
+                Trabalhos mais técnicos são gerenciados {#link to=|/kanban|} neste painel Kanban{/link}.
                 Basta escolher uma tarefa na coluna "To Do", atribuí-la a si mesme e começar a trabalhar nela. Se tiver
                 alguma dúvida, pergunte-nos.
             header: 'Solicite alterações no código '

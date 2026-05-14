@@ -84,7 +84,7 @@ const translationMode = async () => {
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a href="https://gitlab.com/PronounsPage/PronounsPage/-/boards">
+                            <a href="/kanban">
                                 <Icon v="code-merge" />
                                 <T>contact.contribute.technical.footer</T>
                             </a>

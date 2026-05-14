@@ -761,7 +761,7 @@ contact:
         technical:
             header: 'Send inn en endringsforespørsel'
             description: >
-                Tekniske oppgaver er behandlet på {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}dette
+                Tekniske oppgaver er behandlet på {#link to=|/kanban|}dette
                 kanban-brettet{/link}. Bare velg en oppgave som ikke er tilordnet, tildel den til deg selv og begynn å jobb.
                 Ikke nøl med å stille spørsmål.
             footer: 'Tekniske oppgaver'

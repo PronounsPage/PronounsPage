@@ -229,6 +229,10 @@ form[inert] {
 }
 
 @include media-breakpoint-up('lg') {
+    .section-wide {
+        margin-left: -5rem;
+        margin-right: -5rem;
+    }
     .table-wide {
         margin-left: calc(-50vw + 50% + 3rem);
         margin-right: calc(-50vw + 50% + 3rem);

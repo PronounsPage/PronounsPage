@@ -762,7 +762,7 @@ contact:
         technical:
             header: 'Send inn ein endringsførespurnad'
             description: >
-                Tekniske oppgåver er handterte på {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}dette
+                Tekniske oppgåver er handterte på {#link to=|/kanban|}dette
                 kanban-brettet{/link}. Berre vel ei oppgåve som ikkje er tilordna, tildel den til deg sjølv og byrj å jobb.
                 Ikkje nøl med å stille spørsmål.
             footer: 'Tekniske oppgåver'

@@ -1419,7 +1419,9 @@ contact:
         entries:
             header: 'Dodaj wpisy'
             description: >
-                WIele części strony (jak słownik neutratywów, terminologii, inkluzywny…) pozwala na dodawanie i edytowanie wpisów.
+                Wiele części strony (jak {#link to=|/neutratywy|}słownik neutratywów{/link}, 
+                {#link to=|/terminologia|}terminologii{/link}, {#link to=|/inkluzywny|}inkluzywny{/link}…)
+                pozwala na dodawanie i edytowanie wpisów.
                 Jeśli sądzisz, że czegoś w nich brakuje lub nie jest poprawne, możesz zgłosić swoją propozycję.
         translations:
             header: 'Dodaj lub popraw tłumaczenia'
@@ -1434,10 +1436,23 @@ contact:
         technical:
             header: 'Zgłoś pull requesta'
             description: >
-                Technicznymi zadaniami zarządzamy poprzez {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ten kanban board{/link}.
+                Technicznymi zadaniami zarządzamy poprzez
+                {#link to=|/kanban|}ten kanban board{/link}.
                 Wybierz nieprzypisanego do nikogo taska z kolumny „To Do”, przypisz go do siebie i zacznij pracę.
-                Nie bój się zadawać pytań.
+                Nie krępuj się zadawać pytań. Obczaj też naszą {#link to=|https://en.pronouns.page/ai-policy|}politykę AI{/link}.
             footer: 'Zadania techniczne'
+        extend:
+            header: 'Rozszerz istniejącą wersję językową'
+            description: >
+                Obczaj {#link to=|https://pronouns.page/completeness|}ten panel{/link},
+                by zobaczyć których modułów brakuje w znanych Ci językach, gdzie przeciąga się proces moderacji, itp.
+                Jeśli chcesz zająć się którymś z tych obszarów, {#link to=|/kontakt|}daj nam znać{/link}.
+        content:
+            header: 'Twórz materiały edukacyjne i promocyjne'
+            description: >
+                Jeśli masz pomysł, chęć i zdolności, by stworzyć czy to mema na socjalki, czy ulotkę na niszowy temat,
+                czy cokolwiek innego wspierającego naszą misję – zajrzyj {#link to=|/design|}tutaj{/link} po nasz branding
+                i {#link to=|/kontakt|}daj nam znać{/link}.
         design:
             header: 'Wytyczne i zasoby projektowe'
 

@@ -482,7 +482,7 @@ contact:
         technical:
             header: '풀 요청 제출하기'
             description: >
-                기술 작업은 {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}이 칸반 보드{/link}에서 관리됩니다. "To Do"열에서 할당이 돼있지 않은 작업들 중 한 직접 자신에게
+                기술 작업은 {#link to=|/kanban|}이 칸반 보드{/link}에서 관리됩니다. "To Do"열에서 할당이 돼있지 않은 작업들 중 한 직접 자신에게
                 할당하고 작업을 시작하세요. 질문이 있으면 주저하지 말고 물어 주세요.
             footer: '기술 작업'
         design:

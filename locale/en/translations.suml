@@ -802,10 +802,22 @@ contact:
         technical:
             header: 'Submit a pull request'
             description: >
-                Technical tasks are managed on {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}this kanban board{/link}.
+                Technical tasks are managed on {#link to=|/kanban|}this kanban board{/link}.
                 Just pick an unassigned task from the “To Do” column, assign it to yourself and start working on it.
-                Don't hesitate to ask questions.
+                Don't hesitate to ask questions. Please check out our {#link to=|/ai-policy|}AI policy{/link} first!
             footer: 'Technical tasks'
+        extend:
+            header: 'Extend an existing language version'
+            description: >
+                Check out {#link to=|https://pronouns.page/completeness|}this dashboard{/link}
+                to find out which modules are missing in the languages you speak, which have a moderation backlog, etc.
+                If you want to work on any of those areas, {#link to=|/contact|}let us know{/link}.
+        content:
+            header: 'Create educational and promotional content'
+            description: >
+                If you have an idea, willingness and skill to create something in line with our mission,
+                anything from a meme for social media to a flyer covering a niche subject – 
+                check out {#link to=|/design|}our branding guidelines{/link} and {#link to=|/contact|}contact us{/link}.
         design:
             header: 'Design guidelines & assets'
 

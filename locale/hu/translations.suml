@@ -483,7 +483,7 @@ contact:
         technical:
             header: 'Pull request beküldése'
             description: >
-                A technikai feladatokat {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ezen a kanban táblán kezelheted{/link}. Csak válassz ki egy hozzá nem rendelt feladatot a
+                A technikai feladatokat {#link to=|/kanban|}ezen a kanban táblán kezelheted{/link}. Csak válassz ki egy hozzá nem rendelt feladatot a
                 „Teendők” oszlopból, rendeld hozzá magadhoz, és kezdj el dolgozni rajta. Ne habozz kérdéseket feltenni.
             footer: 'Technikai feladatok'
         design:

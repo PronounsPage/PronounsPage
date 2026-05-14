@@ -30,7 +30,7 @@ const rows = computed(() => {
 
 <template>
     <Page wide>
-        <h2>Locale completeness dashboard</h2>
+        <h2><Icon v="tachometer" /> Locale completeness dashboard</h2>
 
         <div class="table-responsive">
             <table class="table completeness-table">
@@ -107,6 +107,7 @@ const rows = computed(() => {
 .completeness-table  {
     th, td {
         white-space: nowrap;
+        vertical-align: middle;
     }
 }
 </style>

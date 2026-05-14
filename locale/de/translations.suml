@@ -774,7 +774,7 @@ contact:
                 vorschlagen“ und folge den Anweisungen.
         technical:
             description: >
-                Technische Aufgaben werden auf {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}diesem kanban board{/link} verwaltet.
+                Technische Aufgaben werden auf {#link to=|/kanban|}diesem kanban board{/link} verwaltet.
                 Wählen einfach eine nicht zugewiesene Aufgabe aus der Spalte „To Do“ aus, weise sie dir selbst zu und
                 beginne mit der Arbeit daran. Zögere nicht, Fragen zu stellen.
             header: 'Reiche eine Pull-Anfrage ein'

@@ -426,7 +426,7 @@ contact:
         technical:
             header: 'Soumettre une demande de modification'
             description: >
-                Les tâches techniques sont gérées sur {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ce tableau
+                Les tâches techniques sont gérées sur {#link to=|/kanban|}ce tableau
                 kanban{/link}. Tout simplement choisissez une tâche non assignée dans la colonne "À faire", assignez-la à
                 vous-même et commencez à travailler dessus. N'hésitez pas à poser des questions.
             footer: 'Tâches techniques'

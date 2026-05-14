@@ -377,7 +377,7 @@ contact:
         technical:
             header: '提交合併請求'
             description: >
-                技術相關的工作可在{#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}此看板{/link}上找到。
+                技術相關的工作可在{#link to=|/kanban|}此看板{/link}上找到。
                 只需在“To-Do”欄上挑選一項任務，把自己指派到該任務即可開始。如有問題請盡管問。
             footer: '技術任務'
         design:

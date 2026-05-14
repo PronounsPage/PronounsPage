@@ -822,7 +822,7 @@ contact:
             header: 'Send ein “pull request”'
             description: >
                 Tekniskar uppgávur eru samskipaðar á
-                {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}hesari kanban talvuni{/link}.
+                {#link to=|/kanban|}hesari kanban talvuni{/link}.
                 Vel bara eina ótillutað uppgávu frá “To Do” súluni,
                 tillutað tað til tínsjálvs og byrja at arbeiða uppá uppgávuna. Ikki ver bangin fyri at spyrja spurningar.
             footer: 'Tekniskar uppgávur'

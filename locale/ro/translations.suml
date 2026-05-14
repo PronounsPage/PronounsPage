@@ -700,7 +700,7 @@ contact:
         technical:
             header: 'Trimite un pull request'
             description: >
-                Sarcinile tehnice sunt gestionate pe {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}această tablă kanban{/link}.
+                Sarcinile tehnice sunt gestionate pe {#link to=|/kanban|}această tablă kanban{/link}.
                 Doar alege o sarcină neasociată din coloana “To Do”, asociază-ți-o și apucă-te să lucrezi la ea.
                 Să nu-ți fie frică să pui întrebări!
             footer: 'Sarcini tehnice'
