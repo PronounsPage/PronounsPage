@@ -65,6 +65,30 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
         <OAuthError />
         <AdPlaceholder :phkey="['header', null]" />
 
+        <section v-if="config.locale === 'hbs'">
+            <div class="row">
+                <div class="col">
+                    <h2><Spelling text="Bosanski" /></h2>
+                    <p><Spelling text="Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Ona su obdarena razumom i sviješću i trebaju jedno prema drugome postupati u duhu bratstva." /></p>
+                </div>
+                <div class="col">
+                    <h2><Spelling text="Hrvatski" /></h2>
+                    <p><Spelling text="Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Obdarená su razumom i savješću te jedna prema drugima trebaju postupati u duhu bratstva" />"</p>
+                </div>
+                <div class="col">
+                    <h2><Spelling text="Srpski" /></h2>
+                    <p><Spelling text="Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Obdarena su razumom i svešću i treba da postupaju jedna prema drugima u duhu bratstva." /></p>
+                </div>
+                <div class="col">
+                    <h2><Spelling text="Crnogorski" /></h2>
+                    <p><Spelling text="Sva ljudska bića rađaju se slobodna i jednaka u dostojanstvu i pravima. Obdarena su razumom i sviješću i treba da postupaju jedno prema drugome u duhu bratstva." /></p>
+                </div>
+            </div>
+            <div class="alert alert-warning">
+                TODO: Clean up this temporary section. <Icon v="arrow-circle-up" />
+            </div>
+        </section>
+
         <section>
             <h2>
                 <T>home.welcome</T>
