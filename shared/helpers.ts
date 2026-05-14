@@ -410,14 +410,20 @@ export const escapeHtml = (text: string): string => {
 };
 
 export const escapeControlSymbols = (text: string | null): string | null => {
+    if (text === null) {
+        return null;
+    }
     // a backtick is used because browsers replace backslashes
     // with forward slashes if they are not url-encoded
-    return text ? text.replaceAll(/[`&/|,:]/g, '`$&') : null;
+    return text.replaceAll(/[`&/|,:]/g, '`$&');
 };
 
-export const unescapeControlSymbols = (
-    text: string | null,
-): string | null => text ? text.replaceAll(/`(.)/g, '$1') : null;
+export const unescapeControlSymbols = (text: string | null): string | null => {
+    if (text === null) {
+        return null;
+    }
+    return text.replaceAll(/`(.)/g, '$1');
+};
 
 export const escapePronunciationString = (text: string): string => {
     return text.replaceAll('\\', '\\\\')
