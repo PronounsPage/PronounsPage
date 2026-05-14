@@ -29,19 +29,19 @@ const pronouns = await loadPronouns(config);
                             <small>{{ description }}</small>
                         </nuxt-link>
                     </th>
-                    <td v-if="pronouns[pronoun].plural[0]">
+                    <td v-if="pronouns[pronoun].plural">
                         Dosta<strong>{{ pronouns[pronoun].morphemes.verb_end_inter }}śmy</strong>
                     </td>
                     <td v-else>
                         Dostał<strong>{{ pronouns[pronoun].morphemes.verb_middle_inter }}m</strong>
                     </td>
-                    <td v-if="pronouns[pronoun].plural[0]">
+                    <td v-if="pronouns[pronoun].plural">
                         Gra<strong>{{ pronouns[pronoun].morphemes.verb_end_inter }}ście</strong>
                     </td>
                     <td v-else>
                         Grał<strong>{{ pronouns[pronoun].morphemes.verb_middle_inter }}ś</strong>
                     </td>
-                    <td v-if="pronouns[pronoun].plural[0]">
+                    <td v-if="pronouns[pronoun].plural">
                         Powiedzieli <strong>{{ pronouns[pronoun].morphemes.pronoun_d }}</strong>,
                         że [<strong>{{ pronouns[pronoun].morphemes.pronoun_n }}</strong>]
                         są ładn<strong>{{ pronouns[pronoun].morphemes.adjective_n }}</strong>

@@ -16,5 +16,5 @@ export default defineEventHandler(async (event) => {
     if (!pronoun) {
         throw notFound();
     }
-    return makePublicPronoun(pronoun, examples);
+    return makePublicPronoun(pronoun, examples, translator);
 });

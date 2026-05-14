@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import type { User } from '#shared/user.ts';
 
 const props = defineProps<{
     user: Pick<User, 'username'>;
     showQrStart?: boolean;
-    mainPronoun: Pronoun | null;
+    mainPronoun: PronounOrInterchangeablePronoun | null;
 }>();
 
 const { $translator: translator } = useNuxtApp();
@@ -19,7 +19,7 @@ const link = computed(() => {
     return (local.value ? translator.translate('domain') : 'pronouns.page') +
         (atAlternative.value ? '/u/' : '/@') +
         props.user.username +
-        (pronouns.value && props.mainPronoun ? `#${props.mainPronoun.name()}` : '');
+        (pronouns.value && props.mainPronoun ? `#${props.mainPronoun.name('')}` : '');
 });
 const url = computed(() => {
     return `https://${link.value}`;

@@ -1,7 +1,7 @@
 import type { RouteMeta, RouteRecordRaw } from 'vue-router';
 
 import type { NounConvention } from '#shared/nouns.ts';
-import type { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import type { Config } from '~~/locale/config.ts';
 
 declare global {
@@ -22,7 +22,7 @@ declare module 'nuxt/app' {
 declare module 'vue-router' {
     interface RouteMeta {
         headerCategory?: string;
-        pronoun?: Pronoun;
+        pronoun?: PronounOrInterchangeablePronoun;
         nounConvention?: WithKey<NounConvention>;
     }
 }

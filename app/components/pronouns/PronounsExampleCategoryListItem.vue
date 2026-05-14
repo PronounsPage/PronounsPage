@@ -59,7 +59,9 @@ const selectPronounForExample = (forceDifferent: boolean): void => {
     pronoun.value = randomItem(suitablePronouns);
 };
 
-selectPronounForExample(false);
+watchEffect(() => {
+    selectPronounForExample(false);
+});
 </script>
 
 <template>

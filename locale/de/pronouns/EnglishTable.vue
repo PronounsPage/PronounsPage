@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { capitalise } from '#shared/helpers.ts';
 import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronouns } from '~/src/data.ts';
 
 interface TableRow {
@@ -19,7 +20,7 @@ const pronouns = await loadPronouns(config);
 const rows = computed(() => {
     return props.table.map((row) => ({
         ...row,
-        pronoun: buildPronoun(pronouns, row.pronoun, config, translator)!,
+        pronoun: buildPronoun(pronouns, row.pronoun, config, translator) as Pronoun,
     }));
 });
 </script>
@@ -46,7 +47,7 @@ const rows = computed(() => {
                     </th>
                     <td>
                         <strong>{{ capitalise(pronoun.morphemes.pronoun_n ?? '') }}</strong>
-                        <template v-if="pronoun.plural[0]">
+                        <template v-if="pronoun.plural">
                             lesen
                         </template>
                         <template v-else>

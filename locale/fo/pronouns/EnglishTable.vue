@@ -29,13 +29,13 @@ const pronouns = await loadPronouns(config);
                             <small>{{ description }}</small>
                         </nuxt-link>
                     </th>
-                    <td v-if="pronouns[pronoun].plural[0]">
+                    <td v-if="pronouns[pronoun].plural">
                         Eg eri tyst<strong>{{ pronouns[pronoun].morphemes.adjective_ur__ }}</strong>
                     </td>
                     <td v-else>
                         Eg eri tyst<strong>{{ pronouns[pronoun].morphemes.adjective_ur__ }}</strong>
                     </td>
-                    <td v-if="pronouns[pronoun].plural[0]">
+                    <td v-if="pronouns[pronoun].plural">
                         Vilt tú gera tað
                         sjálv<strong>{{ pronouns[pronoun].morphemes.adjective_ur__t }}</strong>?
                     </td>
@@ -43,7 +43,7 @@ const pronouns = await loadPronouns(config);
                         Vilt tú gera tað
                         sjálv<strong>{{ pronouns[pronoun].morphemes.adjective_ur__t }}</strong>?
                     </td>
-                    <td v-if="pronouns[pronoun].plural[0]">
+                    <td v-if="pronouns[pronoun].plural">
                         Onkur segði at [<strong>{{ pronouns[pronoun].morphemes.pronoun_nominative }}</strong>] eru
                         v<strong>{{ pronouns[pronoun].morphemes.adjective_a_oe_a }}</strong>k<strong>{{ pronouns[pronoun].morphemes.adjective_ur_ur_urt }}</strong>
                     </td>

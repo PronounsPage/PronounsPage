@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { Source } from '#shared/classes.ts';
 import { getPronoun } from '#shared/pronouns/buildPronoun.ts';
-import type { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronouns } from '~/src/data.ts';
 
 const props = defineProps<{
-    pronoun?: Pronoun;
+    pronoun?: PronounOrInterchangeablePronoun;
     sources: Record<string, Source[] | undefined>;
 }>();
 
@@ -41,7 +41,7 @@ const visibleSources = computed((): Record<string, Source[]> => {
                     </span>
                     <span v-else-if="option && getPronoun(pronouns, option)">
                         {{ getPronoun(pronouns, option)?.description }}
-                        <small>({{ getPronoun(pronouns, option)?.name(glue) }})</small>
+                        <small>({{ getPronoun(pronouns, option)?.name() }})</small>
                     </span>
                 </nuxt-link>
             </h3>

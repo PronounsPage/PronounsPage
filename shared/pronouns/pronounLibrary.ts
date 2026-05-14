@@ -1,4 +1,4 @@
-import type { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { Pronoun, PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import { MergedPronounGroup, PronounGroup } from '#shared/pronouns/pronounGroup.ts';
 import type { Config } from '~~/locale/config.ts';
 
@@ -70,8 +70,8 @@ export class PronounLibrary {
         return ret;
     }
 
-    find(pronoun: Pronoun | null): { group: PronounGroup; groupPronouns: Pronoun[] } | null {
-        if (!pronoun) {
+    find(pronoun: PronounOrInterchangeablePronoun | null): { group: PronounGroup; groupPronouns: Pronoun[] } | null {
+        if (!pronoun || pronoun.kind === 'interchangeable') {
             return null;
         }
 
