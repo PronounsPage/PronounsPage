@@ -6,6 +6,8 @@ home:
     link: 'Início'
     header: 'Pronomes'
     headerLong: 'Lista de pronomes'
+    welcome: 'Benvide a pronouns.page!'
+    intro: 'Estamos a crear unha fonte de información sobre a linguaxe non-binaria e neutra en canto ao xénero.'
     why: 'Por que os pronomes importam?'
     about:
         - >

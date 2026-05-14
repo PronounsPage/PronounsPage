@@ -2103,7 +2103,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|/terminologi#aromantic|}Aromantisk{/link}-{#link to=|https://aromanticvisibilityday.org/|}synlegheitsdagen{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Synlegheitsdagen for det aromantiske spekteret{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Dagen for synlegheit rundt ikkje-monogami{/link}'
-    banner: 'Vi markerer/feirar'
+    banner: 'Vi markerer/​feirar'
     celebrating_custom: 'vert markert'
     celebrating_day: 'vert markert den'
     celebrating_week: 'vert markert i løpet av'

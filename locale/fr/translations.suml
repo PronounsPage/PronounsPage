@@ -6,6 +6,8 @@ home:
     link: 'Page d’accueil'
     header: 'Des pronoms personnels'
     headerLong: 'Liste de pronoms personnels'
+    welcome: 'Bienvenue sur pronouns.page !'
+    intro: 'Nous créons une source d''informations sur le langage non-binaire et neutre en genre.'
     why: 'Pourquoi est-ce que les pronoms sont importants ?'
     about:
         - >

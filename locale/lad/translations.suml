@@ -6,6 +6,8 @@ home:
     link: 'Inisio'
     header: 'Pronombres'
     headerLong: 'Lista de pronombres'
+    welcome: '¡Bienvenides a pronouns.page!'
+    intro: 'Estamos kriando una fuente de informasyon sobre la avla no-binarya i neutrala en kuanto al djenero.'
     why: 'Por ke los pronombres son emportantes?'
     about:
         - >

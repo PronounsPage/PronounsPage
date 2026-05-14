@@ -6,6 +6,8 @@ home:
     link: 'Hejmpaĝo'
     header: 'Pronomoj'
     headerLong: 'Listo de pronomoj'
+    welcome: 'Bonvenon al pronouns.page!'
+    intro: 'Ni kreas fonton de informoj pri nebinara kaj genroneŭtrala lingvo.'
     skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:

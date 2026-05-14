@@ -6,6 +6,8 @@ home:
     link: 'Startpagina'
     header: 'Voornaamwoorden'
     headerLong: 'Lijst met voornaamwoorden'
+    welcome: 'Welkom op pronouns.page!'
+    intro: 'We creëren een informatiebron over niet-binaire en genderneutrale taal.'
     why: 'Hoe zit dat nu met die voornaamwoorden?'
     about:
         - >
