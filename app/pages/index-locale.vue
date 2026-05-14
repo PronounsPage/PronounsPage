@@ -65,6 +65,11 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
         <OAuthError />
         <AdPlaceholder :phkey="['header', null]" />
 
+        <template #aside-right>
+            <CalendarBanner compact link class="mb-3 d-none d-xxl-block" />
+            <AdPlaceholder :phkey="['aside-right', null]" />
+        </template>
+
         <section>
             <h2>
                 <T>home.welcome</T>
@@ -92,7 +97,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
                 </div>
             </div>
 
-            <CalendarBanner link />
+            <CalendarBanner link class="d-xxl-none" />
         </section>
 
         <section>
