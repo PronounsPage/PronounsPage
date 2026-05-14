@@ -621,7 +621,7 @@ contact:
             description: >
                 Technical tasks are managed on {#link to=|/kanban|}this kanban board{/link}.
                 Just pick an unassigned task from the “To Do” column, assign it to yourself and start working on it.
-                Don't hesitate to ask questions. Please check out our {#link to=|/ai-policy|}AI policy{/link} first!
+                Don't hesitate to ask questions. Please check out our {#link to=|https://en.pronouns.page/ai-policy|}AI policy{/link} first!
             footer: 'Technical tasks'
         extend:
             header: 'Extend an existing language version'
