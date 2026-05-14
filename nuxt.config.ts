@@ -105,6 +105,7 @@ export default defineNuxtConfig({
     routeRules: {
         '/kanban': { redirect: { to: 'https://gitlab.com/PronounsPage/PronounsPage/-/boards', statusCode: 301 } },
         '/issues': { redirect: { to: 'https://gitlab.com/PronounsPage/PronounsPage/-/boards', statusCode: 301 } },
+        '/design': { redirect: { to: '/brand', statusCode: 301 } },
     },
     sourcemap: {
         client: 'hidden',

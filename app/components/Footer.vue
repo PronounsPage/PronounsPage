@@ -90,7 +90,7 @@ const translationMode = async () => {
                             </a>
                         </li>
                         <li class="mb-2">
-                            <nuxt-link to="/design">
+                            <nuxt-link to="/brand">
                                 <Icon v="palette" />
                                 <T>contact.contribute.design.header</T>
                             </nuxt-link>

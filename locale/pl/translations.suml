@@ -1451,7 +1451,7 @@ contact:
             header: 'Twórz materiały edukacyjne i promocyjne'
             description: >
                 Jeśli masz pomysł, chęć i zdolności, by stworzyć czy to mema na socjalki, czy ulotkę na niszowy temat,
-                czy cokolwiek innego wspierającego naszą misję – zajrzyj {#link to=|/design|}tutaj{/link} po nasz branding
+                czy cokolwiek innego wspierającego naszą misję – zajrzyj {#link to=|/brand|}tutaj{/link} po nasz branding
                 i {#link to=|/kontakt|}daj nam znać{/link}.
         design:
             header: 'Wytyczne i zasoby projektowe'

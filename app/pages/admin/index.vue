@@ -190,8 +190,8 @@ const impersonate = async (email: string) => {
                 <AdminDashboardCard
                     v-show="!filterAttention && $isGranted(PermissionAreas.Panel)"
                     icon="palette"
-                    link="/design"
-                    header="Design guidelines"
+                    link="/brand"
+                    header="Brand guidelines & assets"
                 />
                 <AdminDashboardCard
                     v-show="!filterAttention && $multiIsGranted([PermissionAreas.Panel, PermissionAreas.External])"

@@ -817,9 +817,9 @@ contact:
             description: >
                 If you have an idea, willingness and skill to create something in line with our mission,
                 anything from a meme for social media to a flyer covering a niche subject – 
-                check out {#link to=|/design|}our branding guidelines{/link} and {#link to=|/contact|}contact us{/link}.
+                check out {#link to=|/brand|}our branding guidelines{/link} and {#link to=|/contact|}contact us{/link}.
         design:
-            header: 'Design guidelines & assets'
+            header: 'Branding guidelines & assets'
 
 workshops:
     header: 'Workshops'
