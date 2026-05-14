@@ -183,6 +183,7 @@ export default defineNuxtConfig({
                 '@vue/devtools-kit',
                 '@vuepic/vue-datepicker',
                 '@vueuse/core',
+                '@vueuse/router',
                 'avris-columnist', // CJS
                 'avris-futurus',
                 'avris-sorter',
@@ -216,8 +217,7 @@ export default defineNuxtConfig({
         },
     },
     typescript: {
-        typeCheck: !process.env.RUN_SNAPSHOT_TESTS &&
-            (process.env.APP_ENV || process.env.NODE_ENV) !== 'production',
+        typeCheck: !!process.env.TYPE_CHECK,
         tsConfig: {
             compilerOptions,
             include: ['../locale/**/*.vue', '../test/**/*'],
