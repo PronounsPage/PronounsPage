@@ -29,7 +29,7 @@ const visiblePronouns = computed(() => {
                     short: pronoun.name(),
                     description: pronoun.description,
                     normative: pronoun.normative,
-                    smallForm: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm] : undefined,
+                    smallForm: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm][0].spelling : undefined,
                 };
             }
         })

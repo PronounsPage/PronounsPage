@@ -129,7 +129,7 @@ const activePronoun = computed(() => {
         <div class="alert alert-primary">
             <h2 class="text-center mb-0">
                 <template v-if="pronoun.kind !== 'interchangeable'">
-                    <strong><Spelling escape :text="pronoun.name()" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm] ?? ''" /></small>
+                    <strong><Spelling escape :text="pronoun.name()" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm][0].spelling" /></small>
                 </template>
                 <template v-else>
                     <template v-for="(memberPronoun, i) in pronoun.memberPronouns" :key="i">

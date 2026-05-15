@@ -61,7 +61,7 @@ const usedBaseEquals = computed((): boolean => {
 });
 
 const longPath = computed((): string => {
-    const base = pronouns[selectedPronoun.value.morphemes[config.pronouns.morphemes![0]]!];
+    const base = pronouns[selectedPronoun.value.morphemes[config.pronouns.morphemes![0]][0].spelling];
 
     return base
         ? compressor.compress(

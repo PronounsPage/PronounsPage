@@ -1,5 +1,6 @@
 import compressor from '#shared/compressor.ts';
 import { isEmoji, splitByEscapableSeparator, unescapeControlSymbols } from '#shared/helpers.ts';
+import type { MorphemeValue } from '#shared/language/morphemes.ts';
 import { InterchangeablePronoun, Pronoun } from '#shared/pronouns/pronoun.ts';
 import type { PronounOrInterchangeablePronoun, PronounUsage } from '#shared/pronouns/pronoun.ts';
 import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
@@ -46,19 +47,19 @@ export const getPronoun = (pronouns: Record<string, Pronoun>, key: string): Pron
 const conditionalKeyPlaceHolder = /#\/([^/]+)\/(\w+)?#/;
 const unconditionalKeyPlaceholder = /#/g;
 
-const buildMorphemeFromTemplate = (key: string, template: string): string => {
+const buildMorphemeFromTemplate = (key: string, template: string): MorphemeValue => {
     const variants = template.split('|');
     for (const variant of variants) {
         const conditionalMatch = variant.match(conditionalKeyPlaceHolder);
         if (conditionalMatch) {
             if (key.match(new RegExp(conditionalMatch[1], conditionalMatch[2]))) {
-                return variant.replace(conditionalKeyPlaceHolder, key);
+                return { spelling: variant.replace(conditionalKeyPlaceHolder, key), pronunciation: false };
             }
         } else {
-            return variant.replace(unconditionalKeyPlaceholder, key);
+            return { spelling: variant.replace(unconditionalKeyPlaceholder, key), pronunciation: false };
         }
     }
-    return template;
+    return { spelling: template, pronunciation: false };
 };
 
 interface PronounTemplate {
@@ -84,13 +85,12 @@ const buildPronounFromTemplate = (
         template.description,
         template.normative || false,
         Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
-            return [morpheme, Object.hasOwn(template.morphemes, morpheme) ? buildMorphemeFromTemplate(key, template.morphemes[morpheme]) : null];
+            return [morpheme, Object.hasOwn(template.morphemes, morpheme) ? [buildMorphemeFromTemplate(key, template.morphemes[morpheme])] : []];
         })),
         template.plural ?? false,
         template.pluralHonorific ?? false,
         template.aliases || [],
         `${template.history || ''}{#break/}__generator__`.replace(/^\{#break\/}/, ''),
-        false,
         null,
         null,
         null,
@@ -168,13 +168,18 @@ const buildPronounFromSlashes = (
             false,
             Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
                 const index = slashMorphemes.indexOf(morpheme);
-                return [morpheme, index === -1 ? null : morphemeChunks[index]];
+                let values: MorphemeValue[];
+                if (index === -1 || morphemeChunks[index] === null) {
+                    values = [];
+                } else {
+                    values = [{ spelling: morphemeChunks[index], pronunciation: false }];
+                }
+                return [morpheme, values];
             })),
             plural,
             pluralHonorific,
             [],
             '__generator__',
-            false,
         );
     }
     return null;
@@ -216,7 +221,7 @@ export const buildPronoun = (
         const oldMorphemeVersions = [
             ['pronoun_n', 'pronoun_d', 'pronoun_a', 'possessive_determiner_m_n'],
             ['pronoun_n', 'pronoun_d', 'pronoun_a', 5, 'possessive_determiner_m_n', 15]
-                .flatMap((morphemeOrIgnoredCount) => {
+                .flatMap((morphemeOrIgnoredCount): (string | null)[] => {
                     if (typeof morphemeOrIgnoredCount === 'string') {
                         return [morphemeOrIgnoredCount];
                     }
@@ -229,7 +234,7 @@ export const buildPronoun = (
                     if (morpheme === null || !base) {
                         return null;
                     }
-                    return (base as Pronoun).morphemes[morpheme];
+                    return (base as Pronoun).morphemes[morpheme].map((morphemeValue) => morphemeValue.spelling).join('&');
                 }).concat(baseArray ? baseArray.slice(baseArray.length - 2) : ['0', '']);
                 const uncompressed = compressor.uncompress(pronounStr, baseArrayWithDowngradedMorphemes, config.locale);
                 pronounStr = config.pronouns.morphemes.map((morpheme) => {
@@ -362,25 +367,29 @@ export const parsePronouns = (
             pronounData.description,
             pronounData.normative,
             Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
-                let value;
+                let chunks: string[];
                 if (pronounData[morpheme] === null) {
                     // empty cells are parsed as null in dynamic parse mode,
-                    // but most of the time an empty string is intended
-                    value = '';
+                    // but it should be treated as an empty string for simplicity in the table
+                    chunks = [''];
                 } else if (pronounData[morpheme] === '~') {
                     // to really describe that a pronoun does not support a morpheme,
-                    // tilde is used to describe null as in yaml.
-                    value = null;
+                    // tilde is used to describe it as missing (similar to null in yaml)
+                    chunks = [];
                 } else {
-                    value = pronounData[morpheme];
+                    chunks = pronounData[morpheme].split('&');
                 }
-                return [morpheme, value];
+                const values = chunks.map((chunk): MorphemeValue => {
+                    const [spelling, pronunciation] = chunk.split('|');
+                    return { spelling, pronunciation: pronounData.pronounceable ? pronunciation : false };
+                });
+
+                return [morpheme, values];
             })),
             pronounData.plural,
             pronounData.pluralHonorific,
             aliases.slice(1),
             pronounData.history ?? '',
-            pronounData.pronounceable,
             pronounData.thirdForm,
             pronounData.smallForm,
             pronounData.sourcesInfo,

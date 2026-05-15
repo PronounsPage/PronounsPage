@@ -30,26 +30,26 @@ const pronouns = await loadPronouns(config);
                         </nuxt-link>
                     </th>
                     <td v-if="pronouns[pronoun].plural">
-                        Dosta<strong>{{ pronouns[pronoun].morphemes.verb_end_inter }}śmy</strong>
+                        Dosta<strong>{{ pronouns[pronoun].morphemes.verb_end_inter[0].spelling }}śmy</strong>
                     </td>
                     <td v-else>
-                        Dostał<strong>{{ pronouns[pronoun].morphemes.verb_middle_inter }}m</strong>
+                        Dostał<strong>{{ pronouns[pronoun].morphemes.verb_middle_inter[0].spelling }}m</strong>
                     </td>
                     <td v-if="pronouns[pronoun].plural">
-                        Gra<strong>{{ pronouns[pronoun].morphemes.verb_end_inter }}ście</strong>
+                        Gra<strong>{{ pronouns[pronoun].morphemes.verb_end_inter[0].spelling }}ście</strong>
                     </td>
                     <td v-else>
-                        Grał<strong>{{ pronouns[pronoun].morphemes.verb_middle_inter }}ś</strong>
+                        Grał<strong>{{ pronouns[pronoun].morphemes.verb_middle_inter[0].spelling }}ś</strong>
                     </td>
                     <td v-if="pronouns[pronoun].plural">
-                        Powiedzieli <strong>{{ pronouns[pronoun].morphemes.pronoun_d }}</strong>,
-                        że [<strong>{{ pronouns[pronoun].morphemes.pronoun_n }}</strong>]
-                        są ładn<strong>{{ pronouns[pronoun].morphemes.adjective_n }}</strong>
+                        Powiedzieli <strong>{{ pronouns[pronoun].morphemes.pronoun_d[0].spelling }}</strong>,
+                        że [<strong>{{ pronouns[pronoun].morphemes.pronoun_n[0].spelling }}</strong>]
+                        są ładn<strong>{{ pronouns[pronoun].morphemes.adjective_n[0].spelling }}</strong>
                     </td>
                     <td v-else>
-                        Powiedzieli <strong>{{ pronouns[pronoun].morphemes.pronoun_d }}</strong>,
-                        że [<strong>{{ pronouns[pronoun].morphemes.pronoun_n }}</strong>]
-                        jest ładn<strong>{{ pronouns[pronoun].morphemes.adjective_n }}</strong>
+                        Powiedzieli <strong>{{ pronouns[pronoun].morphemes.pronoun_d[0].spelling }}</strong>,
+                        że [<strong>{{ pronouns[pronoun].morphemes.pronoun_n[0].spelling }}</strong>]
+                        jest ładn<strong>{{ pronouns[pronoun].morphemes.adjective_n[0].spelling }}</strong>
                     </td>
                 </tr>
             </tbody>

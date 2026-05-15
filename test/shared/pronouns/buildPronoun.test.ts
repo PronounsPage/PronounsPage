@@ -91,17 +91,16 @@ describe('when configured that emojiself pronouns are available', () => {
             'Emojiself pronouns',
             false,
             {
-                pronoun_subject: '💙',
-                pronoun_object: '💙',
-                possessive_determiner: '💙\'s',
-                possessive_pronoun: '💙\'s',
-                reflexive: '💙self',
+                pronoun_subject: [{ spelling: '💙', pronunciation: false }],
+                pronoun_object: [{ spelling: '💙', pronunciation: false }],
+                possessive_determiner: [{ spelling: '💙\'s', pronunciation: false }],
+                possessive_pronoun: [{ spelling: '💙\'s', pronunciation: false }],
+                reflexive: [{ spelling: '💙self', pronunciation: false }],
             },
             false,
             false,
             [],
             'Emojiself pronouns are intended for online communication and not supposed to be pronounced{#break/}__generator__',
-            false,
         ));
     });
 });
@@ -138,21 +137,19 @@ describe('when configured that null pronouns are available', () => {
             expectedDescription,
             false,
             {
-                pronoun_subject: 'S',
-                pronoun_object: 'S',
-                possessive_determiner: 'S\'s',
-                possessive_pronoun: 'S\'s',
-                reflexive: 'Sself',
+                pronoun_subject: [{ spelling: 'S', pronunciation: false }],
+                pronoun_object: [{ spelling: 'S', pronunciation: false }],
+                possessive_determiner: [{ spelling: 'S\'s', pronunciation: false }],
+                possessive_pronoun: [{ spelling: 'S\'s', pronunciation: false }],
+                reflexive: [{ spelling: 'Sself', pronunciation: false }],
             },
             false,
             false,
             [],
             'Some people prefer not using any pronouns{#break/}__generator__',
-            false,
             null,
             null,
             null,
-            false,
         ));
     });
     test('builds nothing if name too long', () => {
@@ -166,11 +163,11 @@ describe('when configured that null pronouns are available', () => {
 
         test.each(['S', 'Ringelnatz', 'Max', 'X'])('builds morpheme conditionally if name matches', (name) => {
             expect((buildPronoun(pronouns, `:${name}`, config, translator) as Pronoun).morphemes.possessive_pronoun)
-                .toBe(`${name}’`);
+                .toEqual([{ spelling: `${name}’`, pronunciation: false }]);
         });
         test.each(['Sofi', 'Xavier'])('builds morpheme by default if name does not match', (name) => {
             expect((buildPronoun(pronouns, `:${name}`, config, translator) as Pronoun).morphemes.possessive_pronoun)
-                .toBe(`${name}s`);
+                .toEqual([{ spelling: `${name}s`, pronunciation: false }]);
         });
     });
 
@@ -183,7 +180,7 @@ describe('when configured that null pronouns are available', () => {
                 possessive_pronoun: '#\'s',
             };
         });
-        test('they become null', () => {
+        test('they are left empty', () => {
             const actual = buildPronoun(pronouns, ':S', config, translator);
             expect(actual).toEqual(new Pronoun(
                 config,
@@ -192,21 +189,19 @@ describe('when configured that null pronouns are available', () => {
                 expectedDescription,
                 false,
                 {
-                    pronoun_subject: 'S',
-                    pronoun_object: 'S',
-                    possessive_determiner: 'S\'s',
-                    possessive_pronoun: 'S\'s',
-                    reflexive: null,
+                    pronoun_subject: [{ spelling: 'S', pronunciation: false }],
+                    pronoun_object: [{ spelling: 'S', pronunciation: false }],
+                    possessive_determiner: [{ spelling: 'S\'s', pronunciation: false }],
+                    possessive_pronoun: [{ spelling: 'S\'s', pronunciation: false }],
+                    reflexive: [],
                 },
                 false,
                 false,
                 [],
                 'Some people prefer not using any pronouns{#break/}__generator__',
-                false,
                 null,
                 null,
                 null,
-                false,
             ));
         });
     });
@@ -340,17 +335,16 @@ describe('building generated pronouns from commas', () => {
             '',
             false,
             {
-                pronoun_subject: 'they',
-                pronoun_object: 'them',
-                possessive_determiner: 'their',
-                possessive_pronoun: 'aers',
-                reflexive: 'themselves',
+                pronoun_subject: [{ spelling: 'they', pronunciation: false }],
+                pronoun_object: [{ spelling: 'them', pronunciation: false }],
+                possessive_determiner: [{ spelling: 'their', pronunciation: false }],
+                possessive_pronoun: [{ spelling: 'aers', pronunciation: false }],
+                reflexive: [{ spelling: 'themselves', pronunciation: false }],
             },
             true,
             false,
             [],
             '__generator__',
-            false,
         ));
     });
     test('fails when too few parts are given', () => {

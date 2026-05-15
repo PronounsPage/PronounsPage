@@ -1,5 +1,6 @@
 import type { Example } from '#shared/language/examples.ts';
-import type { Pronoun, PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
+import type { MorphemeValue } from '#shared/language/morphemes.ts';
+import type { Pronoun, PronounOrInterchangeablePronoun, InterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 
 export interface PublicPronoun {
@@ -8,18 +9,56 @@ export interface PublicPronoun {
     description: Pronoun['description'] | Pronoun['description'][];
     normative: Pronoun['normative'];
     nullPronoun: boolean;
-    morphemes: Pronoun['morphemes'];
-    pronunciations: Pronoun['pronunciations'];
+    morphemes: Record<string, string | null | undefined>;
+    pronunciations: Record<string, string | null | undefined>;
     plural: Pronoun['plural'][];
     pluralHonorific: Pronoun['pluralHonorific'][];
     aliases: Pronoun['aliases'];
     history: Pronoun['history'];
-    pronounceable: Pronoun['pronounceable'];
+    pronounceable: boolean;
     thirdForm: Pronoun['thirdForm'];
     smallForm: Pronoun['smallForm'];
     sourcesInfo: Pronoun['sourcesInfo'];
     examples: string[];
 }
+
+const convertMorphemesForPronoun = (pronoun: Pronoun, property: 'spelling' | 'pronunciation') => {
+    return Object.fromEntries(Object.entries(pronoun.morphemes)
+        .map(([morpheme, values]) => {
+            return [morpheme, convertMorphemeValues(values, property)];
+        }));
+};
+
+const convertMorphemesForInterchangeablePronoun = (pronoun: InterchangeablePronoun, property: 'spelling' | 'pronunciation') => {
+    return Object.fromEntries(pronoun.memberPronouns[0].config.pronouns.morphemes.map((morpheme) => {
+        const memberValues = pronoun.memberPronouns
+            .map((memberPronoun) => convertMorphemeValues(memberPronoun.morphemes[morpheme], property))
+            .filter((memberValue) => typeof memberValue === 'string');
+        if (memberValues.length === 0) {
+            return [morpheme, undefined];
+        }
+        return [morpheme, memberValues.join('&')];
+    }));
+};
+
+const convertMorphemeValues = (values: MorphemeValue[], property: 'spelling' | 'pronunciation') => {
+    if (values.length === 0) {
+        return null;
+    }
+    const stringValues = values
+        .map((value) => value[property])
+        .filter((value) => typeof value === 'string');
+    if (stringValues.length === 0) {
+        return undefined;
+    }
+    return stringValues.join('&');
+};
+
+const hasPronounceableMorphemes = (pronoun: Pronoun) => {
+    return Object.values(pronoun.morphemes).some((values) => {
+        return values.some((value) => value.pronunciation !== false);
+    });
+};
 
 export const addExamples = (pronoun: PronounOrInterchangeablePronoun, examples: Example[]): string[] => {
     return examples.map((example) => example.toSpellingString(pronoun.toExampleValues()));
@@ -33,12 +72,8 @@ export const makePublicPronoun = (pronoun: PronounOrInterchangeablePronoun, exam
             description: pronoun.memberPronouns.map((memberPronoun) => memberPronoun.description),
             normative: pronoun.memberPronouns.every((memberPronoun) => memberPronoun.normative),
             nullPronoun: false,
-            morphemes: Object.fromEntries(pronoun.memberPronouns[0].config.pronouns.morphemes.map((morpheme) => {
-                return [morpheme, pronoun.memberPronouns.map((memberPronoun) => memberPronoun.morphemes[morpheme] || '').join('&')];
-            })),
-            pronunciations: Object.fromEntries(pronoun.memberPronouns[0].config.pronouns.morphemes.map((morpheme) => {
-                return [morpheme, pronoun.memberPronouns.map((memberPronoun) => memberPronoun.pronunciations[morpheme] || '').join('&')];
-            })),
+            morphemes: convertMorphemesForInterchangeablePronoun(pronoun, 'spelling'),
+            pronunciations: convertMorphemesForInterchangeablePronoun(pronoun, 'pronunciation'),
             plural: pronoun.memberPronouns.map((memberPronoun) => memberPronoun.plural),
             pluralHonorific: pronoun.memberPronouns.map((memberPronoun) => memberPronoun.pluralHonorific),
             aliases: [],
@@ -56,13 +91,13 @@ export const makePublicPronoun = (pronoun: PronounOrInterchangeablePronoun, exam
             description: pronoun.description,
             normative: pronoun.normative,
             nullPronoun: pronoun.kind === 'null',
-            morphemes: pronoun.morphemes,
-            pronunciations: pronoun.pronunciations,
+            morphemes: convertMorphemesForPronoun(pronoun, 'spelling'),
+            pronunciations: convertMorphemesForPronoun(pronoun, 'pronunciation'),
             plural: [pronoun.plural],
             pluralHonorific: [pronoun.pluralHonorific],
             aliases: pronoun.aliases,
             history: pronoun.history,
-            pronounceable: pronoun.pronounceable,
+            pronounceable: hasPronounceableMorphemes(pronoun),
             thirdForm: pronoun.thirdForm,
             smallForm: pronoun.smallForm,
             sourcesInfo: pronoun.sourcesInfo,

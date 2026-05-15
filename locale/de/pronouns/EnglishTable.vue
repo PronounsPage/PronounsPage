@@ -46,7 +46,7 @@ const rows = computed(() => {
                         </nuxt-link>
                     </th>
                     <td>
-                        <strong>{{ capitalise(pronoun.morphemes.pronoun_n ?? '') }}</strong>
+                        <strong>{{ capitalise(pronoun.morphemes.pronoun_n[0].spelling) }}</strong>
                         <template v-if="pronoun.plural">
                             lesen
                         </template>
@@ -55,13 +55,13 @@ const rows = computed(() => {
                         </template>
                     </td>
                     <td>
-                        Das ist <strong>{{ pronoun.morphemes.possessive_determiner_f_n }}</strong> Katze
+                        Das ist <strong>{{ pronoun.morphemes.possessive_determiner_f_n[0].spelling }}</strong> Katze
                     </td>
                     <td>
-                        Ich spreche mit <strong>{{ pronoun.morphemes.pronoun_d }}</strong>
+                        Ich spreche mit <strong>{{ pronoun.morphemes.pronoun_d[0].spelling }}</strong>
                     </td>
                     <td>
-                        Ich mag <strong>{{ pronoun.morphemes.pronoun_a }}</strong>
+                        Ich mag <strong>{{ pronoun.morphemes.pronoun_a[0].spelling }}</strong>
                     </td>
                 </tr>
             </tbody>

@@ -485,8 +485,8 @@ const kinds: SearchKind[] = [
                     : pronoun.description;
                 const history = clearMF2(pronoun.history.replaceAll('@', ' '));
                 const morphemes = Object.values(pronoun.morphemes)
-                    .filter((value) => value !== null)
-                    .flatMap((value) => value.split('&'))
+                    .map((values) => values[0]?.spelling)
+                    .filter((value) => value !== undefined)
                     .join(', ');
 
                 return {
@@ -494,7 +494,7 @@ const kinds: SearchKind[] = [
                     kind: this.kind,
                     url: `/${encodeURIComponent(pronoun.canonicalName)}`,
                     title: pronoun.name(),
-                    titleSmall: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm] ?? undefined : undefined,
+                    titleSmall: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm][0].spelling : undefined,
                     content: `${description}: ${history} ${morphemes}`,
                 };
             });
