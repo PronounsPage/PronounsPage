@@ -166,10 +166,6 @@ export class Pronoun {
         };
     }
 
-    format(str: string): string {
-        return str.replace(/{[^}]+}/g, (m) => (this.morphemes[m.substring(1, m.length - 1)] || '').split('&')[0]);
-    }
-
     toArray(): string[] {
         const elements = Object.values(this.morphemes).map((s) => escape(s));
         // TODO #136
