@@ -7,7 +7,7 @@ export default (
     if (!configModule?.enabled) {
         return [];
     }
-    let path = `/${encodeURIComponentOnClient(configModule.route)}`;
+    let path = `/${encodeURIComponent(configModule.route)}`;
     if (subpage) {
         path += `/${subpage}`;
     }
