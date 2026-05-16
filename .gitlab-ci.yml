@@ -8,12 +8,14 @@ workflow:
         - if: $CI_COMMIT_BRANCH
         - if: $CI_COMMIT_TAG
 
+default:
+    image: node:22.16.0
+
 .test: &test
     stage: test
     needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
-    image: node:22.16.0
     before_script: &test_before_script
         - set -o pipefail
         - export NODE_ENV=development
@@ -73,38 +75,37 @@ lint:
     <<: *test
     before_script:
         - *test_before_script
-        # on production, no dev dependencies are installed
         - pnpm install -P
 
 smoketest script 1/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/migrate.ts
+        - pnpm cli db migrate
 
 smoketest script 2/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/calendarBot.ts en,pl ""
+        - pnpm cli calendar bot -l en,pl
 
 smoketest script 3/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/cleanupAccounts.ts
+        - pnpm cli cleanup accounts
 
 smoketest script 4/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/notify.ts
+        - pnpm cli admin notify
 
 smoketest script 5/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/stats.ts
+        - pnpm cli admin stats
 
 smoketest script 6/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/subscriptions.ts
+        - pnpm cli utils subscriptions
 
 build:
     stage: build
@@ -112,7 +113,6 @@ build:
     tags: ['build']
     rules:
         - if: $CI_COMMIT_REF_PROTECTED == 'true'
-    image: node:22.16.0
     variables:
         # those files are mounted in /etc/gitlab-runner/config.toml
         # to supply their resources during build time
@@ -134,6 +134,7 @@ build:
             - 'public/logo'
             - 'public/bg.png'
             - 'server'
+            - 'bin'
             - 'shared'
             - '.npmrc'
             - '.nvmrc'
@@ -156,7 +157,6 @@ build:
         -
             job: 'build'
             artifacts: false
-    image: node:22.16.0
     before_script:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
         - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'

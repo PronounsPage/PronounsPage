@@ -116,8 +116,16 @@ export default defineNuxtConfig({
     nitro: {
         typescript: {
             tsConfig: {
-                compilerOptions,
-                include: ['../sentry.server.config.ts'],
+                compilerOptions: {
+                    ...compilerOptions,
+                    paths: {
+                        '#bin/*': ['../bin/*'],
+                    },
+                },
+                include: [
+                    '../sentry.server.config.ts',
+                    '../bin/**/*',
+                ],
             },
         },
         rollupConfig: {

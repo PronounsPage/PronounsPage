@@ -1,13 +1,13 @@
 /* eslint-disable camelcase */
-import './setup.ts';
+import '#server/setup.ts';
 
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
+import type { CommandModule } from 'yargs';
 
-import { loadTranslator } from './data.ts';
-import { MainDatabase } from './db.ts';
-import mailer from './mailer.ts';
-
+import { loadTranslator } from '#server/data.ts';
+import { MainDatabase } from '#server/db.ts';
+import mailer from '#server/mailer.ts';
 import { newDate } from '#shared/helpers.ts';
 
 const CAMPAIGNS = [
@@ -18,7 +18,7 @@ const CAMPAIGNS = [
         locales: ['pl'],
         subject: 'Ruszyła trzecia edycja Niebinarnego Spisu Powszechnego!',
         text: `Jak co roku, luty jest miesiącem, w którym zbieramy dane na temat języka używanego przez polskojęzyczne osoby niebinarne.
-        
+
 Serdecznie zapraszamy do udziału w Niebinarnym Spisie Powszechnym! By wesprzeć naszą społeczność, wystarczy wejść na https://zaimki.pl/spis i wypełnić formularz 😉
 
 (Ta wiadomość wysyłana jest do osób, które zapisały się na przypominajkę. Jeśli chcesz z niej zrezygnować, wejdź na https://zaimki.pl/api/subscription/unsubscribe?email={{emailEncoded}}&type=census)
@@ -67,7 +67,7 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2023 – serdeczni
         locales: ['pl'],
         subject: 'Ruszyła czwarta edycja Niebinarnego Spisu Powszechnego!',
         text: `Jak co roku, luty jest miesiącem, w którym zbieramy dane na temat języka używanego przez polskojęzyczne osoby niebinarne.
-        
+
 Serdecznie zapraszamy do udziału w Niebinarnym Spisie Powszechnym! By wesprzeć naszą społeczność, wystarczy wejść na https://zaimki.pl/spis i wypełnić formularz 😉
 
 (Ta wiadomość wysyłana jest do osób, które zapisały się na przypominajkę. Jeśli chcesz z niej zrezygnować, wejdź na https://zaimki.pl/api/subscription/unsubscribe?email={{emailEncoded}}&type=census)
@@ -116,7 +116,7 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2024, a wersja skr
         locales: ['pl'],
         subject: 'Ruszyła piąta edycja Niebinarnego Spisu Powszechnego! 💛🤍💜🖤',
         text: `Jak co roku, luty jest miesiącem, w którym zbieramy dane na temat języka używanego przez polskojęzyczne osoby niebinarne.
-        
+
 Serdecznie zapraszamy do udziału w Niebinarnym Spisie Powszechnym! By wesprzeć naszą społeczność, wystarczy wejść na https://zaimki.pl/spis i wypełnić formularz 😉
 
 W tym roku rozszerzyłośmy ankietę o pytania o używane imiona i ich odmianę.
@@ -173,45 +173,47 @@ interface SubscriptionMessage {
     campaign: string;
 }
 
-async function calculate() {
-    const db = new MainDatabase();
-    const translator = await loadTranslator('_');
+export default {
+    command: 'subscriptions',
+    describe: 'Send subscription messages',
+    handler: async () => {
+        const db = new MainDatabase();
+        const translator = await loadTranslator('_');
 
-    const sent: Record<string, unknown[]> = {};
-    for (const { subscription_id, campaign } of await db.all<SubscriptionMessage>(SQL`SELECT * FROM subscription_messages`)) {
-        if (sent[subscription_id] === undefined) {
-            sent[subscription_id] = [];
-        }
-        sent[subscription_id].push(campaign);
-    }
-
-    const now = newDate();
-
-    for (const { id, locale, type, email } of await db.all<Subscription>(SQL`SELECT * FROM subscriptions`)) {
-        const campaign = CAMPAIGNS.filter((n) => {
-            return n.type === type &&
-                now >= n.sendAt &&
-                decodeTime(id) <= n.sendAt.getTime() && // don't send to people who signed up after send date
-                (n.locales === undefined || n.locales.includes(locale)) &&
-                !(sent[id] || []).includes(n.name)
-            ;
-        })?.[0];
-
-        if (!campaign) {
-            continue;
+        const sent: Record<string, unknown[]> = {};
+        for (const { subscription_id, campaign } of await db.all<SubscriptionMessage>(SQL`SELECT * FROM subscription_messages`)) {
+            if (sent[subscription_id] === undefined) {
+                sent[subscription_id] = [];
+            }
+            sent[subscription_id].push(campaign);
         }
 
-        console.log(`Sending to ${email}`);
+        const now = newDate();
 
-        await mailer(email, campaign, translator, {
-            emailEncoded: encodeURIComponent(email),
-        });
+        for (const { id, locale, type, email } of await db.all<Subscription>(SQL`SELECT * FROM subscriptions`)) {
+            const campaign = CAMPAIGNS.filter((n) => {
+                return n.type === type &&
+                    now >= n.sendAt &&
+                    decodeTime(id) <= n.sendAt.getTime() && // don't send to people who signed up after send date
+                    (n.locales === undefined || n.locales.includes(locale)) &&
+                    !(sent[id] || []).includes(n.name)
+                ;
+            })?.[0];
 
-        await db.get(SQL`INSERT INTO subscription_messages (id, subscription_id, campaign)
-            VALUES (${ulid()}, ${id}, ${campaign.name})`);
-    }
+            if (!campaign) {
+                continue;
+            }
 
-    await db.close();
-}
+            console.log(`Sending to ${email}`);
 
-calculate();
+            await mailer(email, campaign, translator, {
+                emailEncoded: encodeURIComponent(email),
+            });
+
+            await db.get(SQL`INSERT INTO subscription_messages (id, subscription_id, campaign)
+                VALUES (${ulid()}, ${id}, ${campaign.name})`);
+        }
+
+        await db.close();
+    },
+} as CommandModule;
