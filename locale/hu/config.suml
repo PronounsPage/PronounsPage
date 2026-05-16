@@ -85,7 +85,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://pronoun.is/'
+            url: 'https://pronoun.is'
             headline: 'Pronoun.is'
             extra: '– inspiráció ehhez a weboldalhoz.'
     academic: {}

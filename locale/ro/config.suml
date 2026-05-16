@@ -195,7 +195,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            url: 'https://pronoun.is'
             headline: 'Pronoun.is'
             extra: '– inspirația acestui website'
         -

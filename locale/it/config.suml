@@ -416,7 +416,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://pronoun.is/'
+            url: 'https://pronoun.is'
             headline: 'Pronoun.is'
             extra: '– ispirazione per questo sito.'
         -
