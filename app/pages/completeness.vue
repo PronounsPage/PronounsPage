@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { LocaleStatsData } from '#server/buildStats.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 definePageMeta({
     translatedPaths: (config) => config.locale !== '_' ? [] : ['/completeness'],
@@ -13,12 +14,12 @@ const titleCase = (key: string) => key.replace(/([A-Z])/g, ' $1').replace(/^./, 
 
 const MODULES = ['pronouns', 'nouns', 'sources', 'terms', 'inclusive', 'calendar', 'names', 'blog', 'links', 'english', 'census', 'mutualAid'] as const;
 
-const rows = computed(() => {
+const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number })[] => {
     if (!stats.value) {
         return [];
     }
-    return Object.entries(stats.value.locales as Record<string, { users: number } & LocaleStatsData>)
-        .map(([code, e]) => ({ code, ...e }))
+    return Object.entries(stats.value.locales)
+        .map(([code, e]) => ({ code: code as LocaleCode, ...e }))
         .sort((a, b) => {
             if (a.published !== b.published) {
                 return a.published ? -1 : 1;
