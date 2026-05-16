@@ -746,6 +746,14 @@ contact:
                 Scegli un'attività non assegnata nella colonna "To Do", assegnala a te stessə e inizia a lavorarci.
                 Non esitare a fare domande!
             footer: 'Attività tecniche'
+        extend:
+            header: 'Estendi una traduzione già esistente'
+            description: >
+                Clicca sulla {#link to=|https://pronouns.page/completeness|}dashboard delle traduzioni{/link} per
+                scoprire quali moduli mancano nelle lingue che parli, quali hanno bisogno di moderazione, eccetera. Se
+                vuoi aiutarci con qualcuna di queste cose, {#link to=|/contatti|}contattaci{/link}.
+        content:
+            header: 'Crea contenuti educativi e promozionali'
         design:
             header: 'Linee guida e risorse di progettazione'
     groups:
@@ -1552,6 +1560,7 @@ flags_alt:
     _zaimki: 'pronouns.page. logo: due "p" ruotate.'
     Abrosexual: 'Bandiera abrosessuale'
     Agender: 'Bandiera agenere'
+    Ambiamorous_: 'Bandiera ambiamorosa con la lettera greca alfa'
     Aroace: 'Bandiera aroace, arancione bianca e blu'
     Aromantic: 'Bandiera aromantica'
     Asexual: 'Bandiera asessuale'
@@ -1559,17 +1568,23 @@ flags_alt:
     Bigender: 'Bandiera bigenere, rosa e blu'
     Bigender_: 'Bandiera bigenere, rosa, gialla, bianca, viola e blu'
     Bisexual: 'Bandiera bisessuale'
+    Butch: 'Bandiera butch, gradiente dal blu al bianco al viola'
     Demigender: 'Bandiera demigenere'
     Demisexual: 'Bandiera demisessuale'
     Gay: 'Bandiera gay arcobaleno'
     Gay_: 'Bandiera gay blu'
     Genderfluid: 'Bandiera genderfluid'
     Genderqueer: 'Bandiera genderqueer'
+    Gynesexual: 'Bandiera ginesessuale rosa, marrone e verde'
+    Hijra: 'Bandiera hijira, rosa, bianca, rossa, e azzurra'
     Intersex: 'Bandiera intersex'
     Lesbian: 'Bandiera lesbica'
     Lesbian_: 'Bandiera lesbica con ascia bipenne'
     LGBTQ: 'Bandiera arcobaleno'
     Maverique: 'Bandiera Maverique, gialla, bianca e arancio'
+    Monoamorous: 'Bandiera monogama con la lettera greca μ'
+    Monogamous: 'Bandiera monogama con la lettera greca μ'
+    Neutrois: 'Bandiera neutrois bianca, verde e nera'
     Nonbinary: 'Bandiera nonbinarie'
     Pansexual: 'Bandiera pansessuale'
     Polyamorous_: 'Bandiera poliamorosa con pi greco'
