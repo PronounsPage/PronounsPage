@@ -779,6 +779,20 @@ contact:
                 beginne mit der Arbeit daran. Zögere nicht, Fragen zu stellen.
             header: 'Reiche eine Pull-Anfrage ein'
             footer: 'Technische Aufgaben'
+        extend:
+            header: 'Erweitere eine bestehende Sprachversion'
+            description: >
+                Finde über {#link to=|https://pronouns.page/completeness|}diese Übersicht{/link} heraus,
+                für welche von dir gesprochenen Sprachen
+                in welchen Bereichen Inhalte fehlen oder Inhalte auf Moderation warten.
+                Wenn du in diesen Bereichen mitwirken möchtest, {#link to=|/kontakt|}lass es uns wissen{/link}.
+        content:
+            header: 'Erstelle informative oder werbende Inhalte'
+            description: >
+                Wenn du eine Idee, die Bereitschaft und Fähigkeit hast,
+                etwas zu kreieren, welches zu unserer Mission passt –
+                ob ein Meme für Social Media oder einen Flyer für ein Nichenthema –
+                gucke dir gerne {#link to=|/brand|}unsere Gestaltungsrichtlinien{/link} an und {#link to=|/kontakt|}kontaktiere uns{/link}.
         design:
             header: 'Gestaltungsrichtlinien und Assets'
 
@@ -993,6 +1007,7 @@ profile:
     expendableList:
         more: '… und {$count} weitere Einträge'
         show: '(klicke hier zum Zeigen)'
+    header: 'Visitenkarten'
     list: 'Deine Visitenkarten'
     init: 'Eine Visitenkarte erstellen'
     show: 'Anzeigen'
