@@ -491,12 +491,12 @@ contact:
             description: >
                 Nézd meg {#link to=|https://pronouns.page/completeness|}ezt a kezelőfelületet {/link} hogy megtudd milyen
                 modulok hiányoznak az általad beszélt nyelvekből, melynek vannak moderálási elmaradásai, stb. Ha
-                szeretnél dolgozni ezek közül bármélyik területen, {#link to=|/contact|}tudassa velünk{/link}.
+                szeretnél dolgozni ezek közül bármélyik területen, {#link to=|/érintkezés|}tudassa velünk{/link}.
         content:
             description: >
                 Ha van egy ötleted, hajlandóságod és készséged létrehozni valamit összhangban a küldetésünkkel, bármi egy
                 mémből közösségi média számára egy réspiaci témát lefedő szórólapra – Nézd meg {#link to=|/brand|}
-                márkaépítési irányelveinket {/link} és {#link to=|/contact|}lépjen kapcsolatba velünk{/link}.
+                márkaépítési irányelveinket {/link} és {#link to=|/érintkezés|}lépjen kapcsolatba velünk{/link}.
             header: 'Oktatási és promóciós tartalmak készítése'
         design:
             header: 'Tervezési irányelvek és eszközök'
