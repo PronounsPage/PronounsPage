@@ -52,7 +52,7 @@ const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number }
                             <div>
                                 <strong>{{ localeNames[row.code] }}</strong>
                                 <code class="ms-2 small">{{ row.code }}</code>
-                                <span v-if="!row.published" class="badge bg-warning text-dark ms-2">unpublished</span>
+                                <span v-if="!row.published" class="badge text-bg-warning ms-2">unpublished</span>
                             </div>
                             <div class="small">
                                 {{ row.users.toLocaleString() }} profiles
@@ -105,7 +105,7 @@ const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number }
                                 {{ row[mod].approved }}
                                 <template v-if="row[mod].awaiting > 0">
                                     <br>
-                                    <span :class="['badge', row[mod].awaiting >= 20 ? 'bg-danger text-white' : 'bg-warning text-black']">
+                                    <span :class="['badge', row[mod].awaiting >= 20 ? 'text-bg-danger' : 'text-bg-warning']">
                                         <Icon v="gavel" />
                                         {{ row[mod].awaiting }}
                                     </span>
