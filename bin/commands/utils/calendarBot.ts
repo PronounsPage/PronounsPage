@@ -169,8 +169,9 @@ export default {
         .usage('Usage: $0 calendar bot [-l [locales]] [-p [publishers]]'),
     handler: async (argv) => {
         const localeList = buildLocaleList('_');
-        using temp = fs.mkdtempDisposableSync('calendar-bot-');
-        const imageTmpPath = `${temp.path}/calendar-tmp.png`;
+        const tmpDir = `${__dirname}/../cache/tmp`;
+        fs.mkdirSync(tmpDir, { recursive: true });
+        const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
 
         const rootPostId: Partial<PublisherIds> = {};
         const previousId: Partial<PublisherIds> = {};
