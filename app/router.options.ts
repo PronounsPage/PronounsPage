@@ -1,7 +1,9 @@
 import type { RouterOptions } from '@nuxt/schema';
 import { nextTick } from 'vue';
+import type { RouteRecordRaw } from 'vue-router';
 
 import { loadConfig } from '~/src/data.ts';
+import type { Config } from '~~/locale/config.ts';
 
 const LG_BREAKPOINT = 992;
 
@@ -11,6 +13,33 @@ if (import.meta.client) {
         fromNavOrSubmenu = !!(e.target as Element).closest('header, [data-submenu]');
     }, true);
 }
+
+export const translatePathsInRoutes = (routes: ReadonlyArray<RouteRecordRaw>, config: Config) => {
+    return routes.flatMap((route) => {
+        if (route.meta?.translatedPaths) {
+            const translatedPaths = route.meta.translatedPaths(config);
+
+            if (translatedPaths.length === 0) {
+                return [];
+            }
+
+            if (Array.isArray(translatedPaths)) {
+                return [{ ...route, path: translatedPaths[0], alias: translatedPaths.slice(1) }];
+            }
+
+            return Object.entries(translatedPaths).map(([name, translatedRoute]) => {
+                return {
+                    ...route,
+                    name,
+                    path: translatedRoute.paths[0],
+                    alias: translatedRoute.paths.slice(1),
+                    meta: translatedRoute.meta,
+                };
+            });
+        }
+        return [route];
+    });
+};
 
 const routerOptions: RouterOptions = {
     scrollBehavior(to, from, savedPosition) {
@@ -41,30 +70,7 @@ const routerOptions: RouterOptions = {
         // must use loadConfig() instead of useConfig() because routes are resolved
         // before user plugins with enforce: pre are run
         const config = await loadConfig();
-        return routes.flatMap((route) => {
-            if (route.meta?.translatedPaths) {
-                const translatedPaths = route.meta.translatedPaths(config);
-
-                if (translatedPaths.length === 0) {
-                    return [];
-                }
-
-                if (Array.isArray(translatedPaths)) {
-                    return [{ ...route, path: translatedPaths[0], alias: translatedPaths.slice(1) }];
-                }
-
-                return Object.entries(translatedPaths).map(([name, translatedRoute]) => {
-                    return {
-                        ...route,
-                        name,
-                        path: translatedRoute.paths[0],
-                        alias: translatedRoute.paths.slice(1),
-                        meta: translatedRoute.meta,
-                    };
-                });
-            }
-            return [route];
-        });
+        return translatePathsInRoutes(routes, config);
     },
 };
 export default routerOptions;
