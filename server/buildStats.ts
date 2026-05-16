@@ -9,7 +9,7 @@ import type { Database } from './db.ts';
 import { loadSuml } from './loader.ts';
 import mailer from './mailer.ts';
 
-import { newDate } from '#shared/helpers.ts';
+import { deepListKeys, newDate } from '#shared/helpers.ts';
 import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
 import { calendarEventsByLocale } from '~~/locale/calendar.ts';
 import { isEnabled } from '~~/locale/config.ts';
@@ -156,7 +156,7 @@ export interface LocaleStatsData {
     links: { enabled: boolean; count: number };
     english: { enabled: boolean };
     calendar: { enabled: boolean; events: number };
-    translations: { missing: number; awaitingApproval: number; awaitingMerge: number };
+    translations: { count: number; missing: number; awaitingApproval: number; awaitingMerge: number };
     heartbeat: { uptime: number; avgResponseTime: number };
     plausible: PlausibleData | undefined;
 }
@@ -216,7 +216,8 @@ export const calculateStats = async (
 
         const translations = await loadSuml<Translations>(`locale/${locale.code}/translations.suml`);
         const config = await loadSuml<Config>(`locale/${locale.code}/config.suml`);
-        const missingTranslations = listMissingTranslations(translations, baseTranslations, config)
+        const translationsCount = deepListKeys(translations).length;
+        const missingTranslationsCount = listMissingTranslations(translations, baseTranslations, config)
             .filter((k) => !k.startsWith('flags_alt.'))
             .length;
 
@@ -309,7 +310,8 @@ export const calculateStats = async (
                 english: { enabled: isEnabled(config, 'english') },
                 calendar: { enabled: isEnabled(config, 'calendar'), events: calendarEvents },
                 translations: {
-                    missing: missingTranslations,
+                    count: translationsCount,
+                    missing: missingTranslationsCount,
                     awaitingApproval: (await db.get(SQL`SELECT count(*) AS c FROM translations WHERE locale=${locale.code} AND status=0`) as { c: number }).c,
                     awaitingMerge: (await db.get(SQL`SELECT count(*) AS c FROM translations WHERE locale=${locale.code} AND status=1`) as { c: number }).c,
                 },

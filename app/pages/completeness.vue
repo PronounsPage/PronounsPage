@@ -38,6 +38,9 @@ const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number }
                 <thead class="table-dark">
                     <tr>
                         <th>Locale</th>
+                        <th class="text-center">
+                            Translations
+                        </th>
                         <th v-for="mod in MODULES" :key="mod" class="text-center">
                             {{ titleCase(mod) }}
                         </th>
@@ -58,6 +61,18 @@ const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number }
                                 {{ row.plausible.visitors.toLocaleString() }} vis./mo
                             </div>
                         </th>
+                        <td class="text-center small" :class="row.translations.missing === 0 ? 'table-success' : 'table-warning'">
+                            {{ row.translations.count }}
+                            <br>
+                            <span v-if="row.translations.missing > 0" class="badge" :class="row.translations.missing >= 16 ? 'text-bg-danger' : 'text-bg-warning'">
+                                <Icon v="times" />
+                                {{ row.translations.missing }}
+                            </span>
+                            <span v-if="row.translations.awaitingApproval > 0" class="badge" :class="row.translations.awaitingApproval >= 16 ? 'text-bg-danger' : 'text-bg-warning'">
+                                <Icon v="gavel" />
+                                {{ row.translations.awaitingApproval }}
+                            </span>
+                        </td>
                         <template v-for="mod in MODULES" :key="mod">
                             <td v-if="!row[mod].enabled" class="text-center small">
                                 —
