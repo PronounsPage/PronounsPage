@@ -5,10 +5,11 @@ import type { CommandModule } from 'yargs';
 
 import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
-import type { UserRow } from '#server/express/user.ts';
 import mailer from '#server/mailer.ts';
+import type { UserRow } from '#server/utils/user.ts';
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
+import { findLocaleDescription } from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export default {
@@ -67,6 +68,12 @@ export default {
                     WHERE u.bannedBy IS NULL
                 ) as c
             `),
+            ...await db.all<{ type: 'mutual-aid'; locale: LocaleCode; c: number }>(SQL`
+                SELECT 'mutual-aid' as type, locale, count(*) as c
+                FROM aid_flyer
+                WHERE approved = 0 AND deleted = 0
+                GROUP BY locale
+            `),
         ].filter((r) => r.c > 0);
 
         if (!awaitingModeration.length) {
@@ -80,6 +87,16 @@ export default {
             WHERE roles != '' AND roles != '*-external'
         `);
 
+        const normaliseArea = (rawArea: string): PermissionAreas => {
+            if (['reports', 'ban-proposals'].includes(rawArea)) {
+                return 'users' as PermissionAreas;
+            }
+            if (rawArea === 'mutual-aid') {
+                return 'community' as PermissionAreas;
+            }
+            return rawArea as PermissionAreas;
+        };
+
         const shouldNotify = (frequency: number) => {
             if (frequency === 0) {
                 return false;
@@ -90,15 +107,15 @@ export default {
             return true;
         };
 
-        const awaitingModerationGrouped: Record<string, { [k: string]: number }> = {};
+        const awaitingModerationGrouped: Record<string, { [k: string]: { [k: string]: number } }> = {};
         let count = 0;
         for (const m of awaitingModeration) {
             for (const admin of admins) {
-                const area = (['reports', 'ban-proposals'].includes(m.type) ? 'users' : m.type) as PermissionAreas;
-                if ((isGrantedForUser(admin, m.locale, area)) &&
-                    shouldNotify(admin.adminNotifications)) {
+                const area = normaliseArea(m.type);
+                if ((isGrantedForUser(admin, m.locale, area)) && shouldNotify(admin.adminNotifications)) {
                     awaitingModerationGrouped[admin.email] ||= {};
-                    awaitingModerationGrouped[admin.email][`${m.locale || '*'}-${m.type}`] = m.c;
+                    awaitingModerationGrouped[admin.email][m.locale || '*'] ||= {};
+                    awaitingModerationGrouped[admin.email][m.locale || '*'][m.type] = m.c;
                 }
             }
             count += m.c;
@@ -111,9 +128,31 @@ export default {
                 continue;
             }
             const stats = awaitingModerationGrouped[email];
+
+            let statsHtml = '<ul>';
+            let countForAdmin = 0;
+            for (const [locale, areas] of Object.entries(awaitingModerationGrouped[email])) {
+                const localeName = locale === '*' ? 'Global' : findLocaleDescription(locale as LocaleCode).name;
+                const localeCount = Object.values(areas).reduce((sum, c) => sum + c, 0);
+                statsHtml += `<li><strong>${localeName} (${localeCount})</strong><ul>`;
+                for (const [area, count] of Object.entries(areas)) {
+                    statsHtml += `<li>${area}: ${count}`;
+                    countForAdmin += count;
+                }
+                statsHtml += `</ul></li>`;
+            }
+
             console.log('Sending email:', email, stats);
 
-            await mailer(email, 'moderationSummary', await loadTranslator('_'), { stats });
+            await mailer(
+                email,
+                'moderationSummary',
+                await loadTranslator('_'),
+                {
+                    count: countForAdmin,
+                    stats: statsHtml,
+                },
+            );
         }
 
         await db.close();

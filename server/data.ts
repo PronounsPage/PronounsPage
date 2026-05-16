@@ -4,22 +4,25 @@ import path from 'path';
 import * as Sentry from '@sentry/nuxt';
 import type { H3Event } from 'h3';
 
+import { loadSuml, loadTsv } from './loader.ts';
+import { rootDir } from './paths.ts';
+import { getLocaleForUrl, getUrlForLocale } from './src/domain.ts';
+
 import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
+import { Example } from '#shared/language/examples.ts';
+import type { ExampleSource } from '#shared/language/examples.ts';
 import { parseEnrichMarkdown } from '#shared/mdc.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { MarkdownPost } from '#shared/types/blog.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
+import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import { loadSuml, loadTsv } from '~~/server/loader.ts';
-import { rootDir } from '~~/server/paths.ts';
-import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
 
 export const loadParseEnrichMarkdown = async (filepath: string): Promise<MarkdownPost | null> => {
     try {
@@ -44,7 +47,7 @@ const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<
 
 export const getLocale = (event: H3Event): LocaleCode => {
     const query = getQuery(event);
-    if (typeof query.locale === 'string') {
+    if (typeof query.locale === 'string' && !query.locale.includes(',')) {
         return query.locale as LocaleCode;
     }
     return getLocaleForUrl(getRequestURL(event)) ?? '_';
@@ -94,10 +97,10 @@ export const loadPronounLibrary = async (locale: LocaleCode): Promise<PronounLib
     });
 };
 
-const pronounExamplesByLocale: Map<LocaleCode, PronounExamplesData[]> = new Map();
-export const loadPronounExamples = async (locale: LocaleCode): Promise<PronounExamplesData[]> => {
+const pronounExamplesByLocale: Map<LocaleCode, Example[]> = new Map();
+export const loadPronounExamples = async (locale: LocaleCode): Promise<Example[]> => {
     return setDefault(pronounExamplesByLocale, locale, async () => {
-        return loadTsv<PronounExamplesData>(`locale/${locale}/pronouns/examples.tsv`);
+        return (await loadSuml<ExampleSource[]>(`locale/${locale}/pronouns/examples.suml`)).map(Example.parse);
     });
 };
 
