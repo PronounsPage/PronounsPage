@@ -12,7 +12,7 @@ const { data: stats } = await useFetch('/api/admin/stats/public');
 const localeNames = Object.fromEntries(buildLocaleList('_', true).map((l) => [l.code, l.name]));
 const titleCase = (key: string) => key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
 
-const MODULES = ['pronouns', 'nouns', 'sources', 'terms', 'inclusive', 'calendar', 'names', 'blog', 'links', 'english', 'census', 'mutualAid'] as const;
+const MODULES = ['translations', 'pronouns', 'nouns', 'sources', 'terms', 'inclusive', 'calendar', 'names', 'blog', 'links', 'english', 'census', 'mutualAid'] as const;
 
 const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number })[] => {
     if (!stats.value) {
@@ -38,9 +38,6 @@ const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number }
                 <thead class="table-dark">
                     <tr>
                         <th>Locale</th>
-                        <th class="text-center">
-                            Translations
-                        </th>
                         <th v-for="mod in MODULES" :key="mod" class="text-center">
                             {{ titleCase(mod) }}
                         </th>
@@ -61,20 +58,20 @@ const rows = computed((): (LocaleStatsData & { code: LocaleCode; users: number }
                                 {{ row.plausible.visitors.toLocaleString() }} vis./mo
                             </div>
                         </th>
-                        <td class="text-center small" :class="row.translations.missing === 0 ? 'table-success' : 'table-warning'">
-                            {{ row.translations.count }}
-                            <br>
-                            <span v-if="row.translations.missing > 0" class="badge" :class="row.translations.missing >= 16 ? 'text-bg-danger' : 'text-bg-warning'">
-                                <Icon v="times" />
-                                {{ row.translations.missing }}
-                            </span>
-                            <span v-if="row.translations.awaitingApproval > 0" class="badge" :class="row.translations.awaitingApproval >= 16 ? 'text-bg-danger' : 'text-bg-warning'">
-                                <Icon v="gavel" />
-                                {{ row.translations.awaitingApproval }}
-                            </span>
-                        </td>
                         <template v-for="mod in MODULES" :key="mod">
-                            <td v-if="!row[mod].enabled" class="text-center small">
+                            <td v-if="mod === 'translations'" class="text-center small" :class="row.translations.missing === 0 ? 'table-success' : 'table-warning'">
+                                {{ row.translations.count }}
+                                <br>
+                                <span v-if="row.translations.missing > 0" class="badge" :class="row.translations.missing >= 16 ? 'text-bg-danger' : 'text-bg-warning'">
+                                    <Icon v="times" />
+                                    {{ row.translations.missing }}
+                                </span>
+                                <span v-if="row.translations.awaitingApproval > 0" class="badge" :class="row.translations.awaitingApproval >= 16 ? 'text-bg-danger' : 'text-bg-warning'">
+                                    <Icon v="gavel" />
+                                    {{ row.translations.awaitingApproval }}
+                                </span>
+                            </td>
+                            <td v-else-if="!row[mod].enabled" class="text-center small">
                                 —
                             </td>
                             <td v-else-if="mod === 'pronouns'" class="text-center small table-success">
