@@ -32,7 +32,7 @@ importers:
         version: git+https://git@gitlab.com:Avris/FontAwesomePro.git#f00db606f659dca78b143b7bcab5671b2cb459a8
       '@inquirer/prompts':
         specifier: ^8.3.2
-        version: 8.4.3(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+        version: 8.4.3(@types/node@22.19.5)
       '@nuxtjs/mdc':
         specifier: 0.22.0
         version: 0.22.0(magicast@0.5.2)
@@ -44,7 +44,7 @@ importers:
         version: 10.39.0
       '@sentry/nuxt':
         specifier: ^10.39.0
-        version: 10.39.0(1df02bd02d8a54bb8f926e64e3fc64b6)
+        version: 10.39.0(ee417debaad9da8be5b19f6004d0cb06)
       abort-controller:
         specifier: ^3.0.0
         version: 3.0.0
@@ -171,10 +171,10 @@ importers:
     devDependencies:
       '@nuxt/eslint':
         specifier: ^1.15.2
-        version: 1.15.2(@typescript-eslint/utils@8.56.1(eslint@9.39.4(jiti@2.6.1))(typescript@5.9.3))(@vue/compiler-sfc@3.5.33)(eslint@9.39.4(jiti@2.6.1))(magicast@0.5.2)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+        version: 1.15.2(@typescript-eslint/utils@8.56.1(eslint@9.39.4(jiti@2.6.1))(typescript@5.9.3))(@vue/compiler-sfc@3.5.33)(eslint@9.39.4(jiti@2.6.1))(magicast@0.5.2)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
       '@nuxt/test-utils':
         specifier: ^4.0.3
-        version: 4.0.3(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)
+        version: 4.0.3(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)
       '@nuxtjs/plausible':
         specifier: ^2.0.1
         version: 2.0.1(magicast@0.5.2)
@@ -212,8 +212,8 @@ importers:
         specifier: ^14.1.2
         version: 14.1.2
       '@types/node':
-        specifier: github:DefinitelyTyped/DefinitelyTyped#master&path:/types/node
-        version: https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+        specifier: ^22.15.28
+        version: 22.19.5
       '@types/nodemailer':
         specifier: ^6.4.14
         version: 6.4.21
@@ -231,7 +231,7 @@ importers:
         version: 17.0.35
       '@vite-pwa/nuxt':
         specifier: ^1.1.1
-        version: 1.1.1(magicast@0.5.2)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0)
+        version: 1.1.1(magicast@0.5.2)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0)
       '@vitest/coverage-v8':
         specifier: ^4.1.6
         version: 4.1.6(vitest@4.1.6)
@@ -306,7 +306,7 @@ importers:
         version: 4.18.1
       nuxt:
         specifier: ^4.4.5
-        version: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
+        version: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
       oxc-minify:
         specifier: 0.102.0
         version: 0.102.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
@@ -330,7 +330,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.6
-        version: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+        version: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@22.19.5)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
       vue-component-type-helpers:
         specifier: ^3.0.3
         version: 3.2.2
@@ -1761,7 +1761,6 @@ packages:
 
   '@inquirer/checkbox@5.1.5':
     resolution: {integrity: sha512-Jmf9tgBHIEK5SAOB7swYfStqmtkZb00xOTpSQmkoGEpdxOTpJi9RS0A8bkfDPHTTItZRJrRdZrEMu25wyj0VfQ==}
-    version: 5.1.5
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1771,7 +1770,6 @@ packages:
 
   '@inquirer/confirm@6.0.13':
     resolution: {integrity: sha512-wkGPC7yJ5WJk1DJ5SX7fzk+gfj4BM8cf5dDDi71B/551xHrdsZVRJOC0WyikXd0pEsb/9cLniuE4atbsMqmFkw==}
-    version: 6.0.13
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1781,7 +1779,6 @@ packages:
 
   '@inquirer/core@11.1.10':
     resolution: {integrity: sha512-a4Q5BXHQAHa9eO202sTaFCHFYVB3x5fauDuThEAdZ9gfn76pSxiKU7wWcEH0N1O0XmQvNfQNU6QXpiRxmYQx+A==}
-    version: 11.1.10
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1791,7 +1788,6 @@ packages:
 
   '@inquirer/editor@5.1.2':
     resolution: {integrity: sha512-Y3Nor7S/DhIPo+8Ym/dSY4efwKI4BsflKDwXh0jNeXJsSF3dteS/3Yf+z4wkibVZDvYMyCgknSTQlNahfunGHg==}
-    version: 5.1.2
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1801,7 +1797,6 @@ packages:
 
   '@inquirer/expand@5.0.14':
     resolution: {integrity: sha512-qyY9zcIX2eKYwaAUiQo9zORd61Lc3sXeM72fVbeHkYnDkqfr8/armcRbmVAIrExeJhI2puk+uomeKtWrpUVUmQ==}
-    version: 5.0.14
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1811,7 +1806,6 @@ packages:
 
   '@inquirer/external-editor@3.0.0':
     resolution: {integrity: sha512-lDSwMgg+M5rq6JKBYaJwSX6T9e/HK2qqZ1oxmOwn4AQoJE5D+7TumsxLGC02PWS//rkIVqbZv3XA3ejsc9FYvg==}
-    version: 3.0.0
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1825,7 +1819,6 @@ packages:
 
   '@inquirer/input@5.0.13':
     resolution: {integrity: sha512-0l0jCHlJnXIV8CTxwQC0C+5Ziq8WP22edWgmciW2xYvoeoSck4v5FvCS1ctKdqLLR0dUo93uAHgWHywgBSoRyw==}
-    version: 5.0.13
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1835,7 +1828,6 @@ packages:
 
   '@inquirer/number@4.0.13':
     resolution: {integrity: sha512-WHmkYnnJAou5gx7RgcvAfUggnHNM1zWfoh0dFPl3dxVssuqt+dK5rIbaOYQXNyOegvFnopbKupjnhw2O8gANNg==}
-    version: 4.0.13
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1845,7 +1837,6 @@ packages:
 
   '@inquirer/password@5.0.13':
     resolution: {integrity: sha512-XDGu64ROHZjOOXLAANvJN7iIxWKhOSCG5VakrZ5kaScVR+snVJCFglD/hL3/677awtWcu4pXoWa280CDIYcBeg==}
-    version: 5.0.13
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1855,7 +1846,6 @@ packages:
 
   '@inquirer/prompts@8.4.3':
     resolution: {integrity: sha512-ai5LseTw9HhegupIgmo4cn7RpnCGznjjXu4OI+7jMR8vu7T1ZCCNMzFFAovUCjL1fl0cceksIN1++yQE59SmZw==}
-    version: 8.4.3
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1865,7 +1855,6 @@ packages:
 
   '@inquirer/rawlist@5.2.9':
     resolution: {integrity: sha512-a1ErXEfgjfPYpyQ89dp+7n2IISjH9oQg3ygvF5adz8B7aHn4n2PjEgu1wpVTp69K3bj3lVLxP0qJ2b1clk1Whw==}
-    version: 5.2.9
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1875,7 +1864,6 @@ packages:
 
   '@inquirer/search@4.1.9':
     resolution: {integrity: sha512-ZlbM28Q9lmLkFPNAIv+ZuY530n5Km8U1WW48oYEvDhe9yc2uL3m3t+JSdRUkQlk5fuIuskgiIVjcb7czFzQpuA==}
-    version: 4.1.9
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1885,7 +1873,6 @@ packages:
 
   '@inquirer/select@5.1.5':
     resolution: {integrity: sha512-6SRg6kHfK/sjLXOsuqNebuir+sjwrf/iWuRUnXgB2slzEewppI1WfzeS16XxDcOQmXBruMmmB9Cgrz7wsAxqMg==}
-    version: 5.1.5
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1895,7 +1882,6 @@ packages:
 
   '@inquirer/type@4.0.5':
     resolution: {integrity: sha512-aetVUNeKNc/VriqXlw1NRSW0zhMBB0W4bNbWRJgzRl/3d0QNDQFfk0GO5SDdtjMZVg6o8ZKEiadd7SCCzoOn5Q==}
-    version: 4.0.5
     engines: {node: '>=23.5.0 || ^22.13.0 || ^21.7.0 || ^20.12.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -1998,13 +1984,11 @@ packages:
 
   '@nuxt/devtools-kit@2.7.0':
     resolution: {integrity: sha512-MIJdah6CF6YOW2GhfKnb8Sivu6HpcQheqdjOlZqShBr+1DyjtKQbAKSCAyKPaoIzZP4QOo2SmTFV6aN8jBeEIQ==}
-    version: 2.7.0
     peerDependencies:
       vite: '>=6.0'
 
   '@nuxt/devtools-kit@3.2.4':
     resolution: {integrity: sha512-Yxy2Xgmq5hf3dQy983V0xh0OJV2mYwRZz9eVIGc3EaribdFGPDNGMMbYqX9qCty3Pbxn/bCF3J0UyPaNlHVayQ==}
-    version: 3.2.4
     peerDependencies:
       vite: '>=6.0'
 
@@ -2014,7 +1998,6 @@ packages:
 
   '@nuxt/devtools@3.2.4':
     resolution: {integrity: sha512-VPbFy7hlPzWpEZk4BsuVpNuHq1ZYGV9xezjb7/NGuePuNLqeNn74YZugU+PCtva7OwKhEeTXmMK0Mqo/6+nwNA==}
-    version: 3.2.4
     hasBin: true
     peerDependencies:
       '@vitejs/devtools': '*'
@@ -2039,7 +2022,6 @@ packages:
 
   '@nuxt/eslint@1.15.2':
     resolution: {integrity: sha512-LwDavQoLl+y0sIDqWEYbOnM6FOmXVIYSEjuvkO1hgAqhb0CvG3hgTnfE1qkf1jOAZp3CZGP+6rxRAJ0dxhueIQ==}
-    version: 1.15.2
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
       eslint-webpack-plugin: ^4.1.0
@@ -2084,7 +2066,6 @@ packages:
 
   '@nuxt/test-utils@4.0.3':
     resolution: {integrity: sha512-HwF3B+GIwzWeIioskhHIjq+TQttP7+g0GUO39hpivGWFZzYXD3lIspzfmliJkgwwA3m5Xl2Z8XXqX1zAolKX6w==}
-    version: 4.0.3
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
       '@cucumber/cucumber': '>=11.0.0'
@@ -3892,10 +3873,6 @@ packages:
   '@types/node@22.19.5':
     resolution: {integrity: sha512-HfF8+mYcHPcPypui3w3mvzuIErlNOh2OAG+BCeBZCEwyiD5ls2SiCwEyT47OELtf7M3nHxBdu0FsmzdKxkN52Q==}
 
-  '@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node':
-    resolution: {path: /types/node, tarball: https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355}
-    version: 25.8.9999
-
   '@types/nodemailer@6.4.21':
     resolution: {integrity: sha512-Eix+sb/Nj28MNnWvO2X1OLrk5vuD4C9SMnb2Vf4itWnxphYeSceqkFX7IdmxTzn+dvmnNz7paMbg4Uc60wSfJg==}
 
@@ -4140,7 +4117,6 @@ packages:
 
   '@vite-pwa/nuxt@1.1.1':
     resolution: {integrity: sha512-8RkdxNJ3NubtwmS96bPVvDclFmysH3VADKWqlaBaUu6PLsoHM3Wq7ThdYBsAT6EpqzWS+iFC2SF6lkJ4xDhKLA==}
-    version: 1.1.1
     peerDependencies:
       '@vite-pwa/assets-generator': ^1.0.0
     peerDependenciesMeta:
@@ -4149,7 +4125,6 @@ packages:
 
   '@vitejs/plugin-vue-jsx@5.1.5':
     resolution: {integrity: sha512-jIAsvHOEtWpslLOI2MeElGFxH7M8pM83BU/Tor4RLyiwH0FM4nUW3xdvbw20EeU9wc5IspQwMq225K3CMnJEpA==}
-    version: 5.1.5
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -4157,7 +4132,6 @@ packages:
 
   '@vitejs/plugin-vue@6.0.6':
     resolution: {integrity: sha512-u9HHgfrq3AjXlysn0eINFnWQOJQLO9WN6VprZ8FXl7A2bYisv3Hui9Ij+7QZ41F/WYWarHjwBbXtD7dKg3uxbg==}
-    version: 6.0.6
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -4177,7 +4151,6 @@ packages:
 
   '@vitest/mocker@4.1.6':
     resolution: {integrity: sha512-MCFc63czMjEInOlcY2cpQCvCN+KgbAn+60xu9cMgP4sKaLC5JNAKw7JH8QdAnoAC88hW1IiSNZ+GgVXlN1UcMQ==}
-    version: 4.1.6
     peerDependencies:
       msw: ^2.4.9
       vite: ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -7258,7 +7231,6 @@ packages:
 
   nuxt@4.4.5:
     resolution: {integrity: sha512-MwTf3wyaEIm1U9/T1VKpqg7rGhhrn5Cx2ZS40lwo8GxsiY9xE7UOj5Cg0eAI0fSbJzyXlzdxspytgqWsgL+nIA==}
-    version: 4.4.5
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -8924,9 +8896,6 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
-  undici-types@7.24.6:
-    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
-
   undici@7.22.0:
     resolution: {integrity: sha512-RqslV2Us5BrllB+JeiZnK4peryVTndy9Dnqq62S3yYRRTj0tFQCwEniUy2167skdGOy3vqRzEvl1Dm4sV2ReDg==}
     engines: {node: '>=20.18.1'}
@@ -9174,25 +9143,21 @@ packages:
 
   vite-dev-rpc@1.1.0:
     resolution: {integrity: sha512-pKXZlgoXGoE8sEKiKJSng4hI1sQ4wi5YT24FCrwrLt6opmkjlqPPVmiPWWJn8M8byMxRGzp1CrFuqQs4M/Z39A==}
-    version: 1.1.0
     peerDependencies:
       vite: ^2.9.0 || ^3.0.0-0 || ^4.0.0-0 || ^5.0.0-0 || ^6.0.1 || ^7.0.0-0
 
   vite-hot-client@2.1.0:
     resolution: {integrity: sha512-7SpgZmU7R+dDnSmvXE1mfDtnHLHQSisdySVR7lO8ceAXvM0otZeuQQ6C8LrS5d/aYyP/QZ0hI0L+dIPrm4YlFQ==}
-    version: 2.1.0
     peerDependencies:
       vite: ^2.6.0 || ^3.0.0 || ^4.0.0 || ^5.0.0-0 || ^6.0.0-0 || ^7.0.0-0
 
   vite-node@5.3.0:
     resolution: {integrity: sha512-8f20COPYJujc3OKPX6OuyBy3ZIv2det4eRRU4GY1y2MjbeGSUmPjedxg1b72KnTagCofwvZ65ThzjxDW2AtQFQ==}
-    version: 5.3.0
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
   vite-plugin-checker@0.13.0:
     resolution: {integrity: sha512-14EkOZmfinVZNxRmg2uCNDwtqGc/33lU/UEJansHgu27+ad+r6mMBf1Xtnq57jGZWiO/xzwtiEKPYsganw7ZFQ==}
-    version: 0.13.0
     engines: {node: '>=16.11'}
     peerDependencies:
       '@biomejs/biome': '>=1.7'
@@ -9230,7 +9195,6 @@ packages:
 
   vite-plugin-inspect@11.3.3:
     resolution: {integrity: sha512-u2eV5La99oHoYPHE6UvbwgEqKKOQGz86wMg40CCosP6q8BkB6e5xPneZfYagK4ojPJSj5anHCrnvC20DpwVdRA==}
-    version: 11.3.3
     engines: {node: '>=14'}
     peerDependencies:
       '@nuxt/kit': '*'
@@ -9241,7 +9205,6 @@ packages:
 
   vite-plugin-pwa@1.2.0:
     resolution: {integrity: sha512-a2xld+SJshT9Lgcv8Ji4+srFJL4k/1bVbd1x06JIkvecpQkwkvCncD1+gSzcdm3s+owWLpMJerG3aN5jupJEVw==}
-    version: 1.2.0
     engines: {node: '>=16.0.0'}
     peerDependencies:
       '@vite-pwa/assets-generator': ^1.0.0
@@ -9254,14 +9217,12 @@ packages:
 
   vite-plugin-vue-tracer@1.3.0:
     resolution: {integrity: sha512-Cgfce6VikzOw5MUJTpeg50s5rRjzU1Vr61ZjuHunVVHLjZZ5AUlgyExHthZ3r59vtoz9W2rDt23FYG81avYBKw==}
-    version: 1.3.0
     peerDependencies:
       vite: ^6.0.0 || ^7.0.0
       vue: ^3.5.0
 
   vite@7.3.2:
     resolution: {integrity: sha512-Bby3NOsna2jsjfLVOHKes8sGwgl4TT0E6vvpYgnAYDIF/tie7MRaFthmKuHx1NSXjiTueXH3do80FMQgvEktRg==}
-    version: 7.3.2
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -9302,11 +9263,9 @@ packages:
 
   vitest-environment-nuxt@2.0.0:
     resolution: {integrity: sha512-zEGFRiCAaRR3fHnqISHKMNTRvCzkQEI1XyFeqNgR2IBD0oYkfZ1rUHwi7C+h3Cns3KPykfB0av1B3MtLEbChDw==}
-    version: 2.0.0
 
   vitest@4.1.6:
     resolution: {integrity: sha512-6lvjbS3p9b4CrdCmguzbh2/4uoXhGE2q71R4OX5sqF9R1bo9Xd6fGrMAfvp5wnCzlBnFVdCOp6onuTQVbo8iUQ==}
-    version: 4.1.6
     engines: {node: ^20.0.0 || ^22.0.0 || >=24.0.0}
     hasBin: true
     peerDependencies:
@@ -11494,122 +11453,122 @@ snapshots:
 
   '@inquirer/ansi@2.0.5': {}
 
-  '@inquirer/checkbox@5.1.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/checkbox@5.1.5(@types/node@22.19.5)':
     dependencies:
       '@inquirer/ansi': 2.0.5
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
       '@inquirer/figures': 2.0.5
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/confirm@6.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/confirm@6.0.13(@types/node@22.19.5)':
     dependencies:
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/core@11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/core@11.1.10(@types/node@22.19.5)':
     dependencies:
       '@inquirer/ansi': 2.0.5
       '@inquirer/figures': 2.0.5
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
       cli-width: 4.1.0
       fast-wrap-ansi: 0.2.0
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/editor@5.1.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/editor@5.1.2(@types/node@22.19.5)':
     dependencies:
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/external-editor': 3.0.0(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/external-editor': 3.0.0(@types/node@22.19.5)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/expand@5.0.14(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/expand@5.0.14(@types/node@22.19.5)':
     dependencies:
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/external-editor@3.0.0(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/external-editor@3.0.0(@types/node@22.19.5)':
     dependencies:
       chardet: 2.1.1
       iconv-lite: 0.7.2
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
   '@inquirer/figures@2.0.5': {}
 
-  '@inquirer/input@5.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/input@5.0.13(@types/node@22.19.5)':
     dependencies:
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/number@4.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/number@4.0.13(@types/node@22.19.5)':
     dependencies:
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/password@5.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
-    dependencies:
-      '@inquirer/ansi': 2.0.5
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-    optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
-
-  '@inquirer/prompts@8.4.3(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
-    dependencies:
-      '@inquirer/checkbox': 5.1.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/confirm': 6.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/editor': 5.1.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/expand': 5.0.14(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/input': 5.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/number': 4.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/password': 5.0.13(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/rawlist': 5.2.9(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/search': 4.1.9(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/select': 5.1.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-    optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
-
-  '@inquirer/rawlist@5.2.9(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
-    dependencies:
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-    optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
-
-  '@inquirer/search@4.1.9(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
-    dependencies:
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/figures': 2.0.5
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-    optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
-
-  '@inquirer/select@5.1.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/password@5.0.13(@types/node@22.19.5)':
     dependencies:
       '@inquirer/ansi': 2.0.5
-      '@inquirer/core': 11.1.10(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
-      '@inquirer/figures': 2.0.5
-      '@inquirer/type': 4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
 
-  '@inquirer/type@4.0.5(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)':
+  '@inquirer/prompts@8.4.3(@types/node@22.19.5)':
+    dependencies:
+      '@inquirer/checkbox': 5.1.5(@types/node@22.19.5)
+      '@inquirer/confirm': 6.0.13(@types/node@22.19.5)
+      '@inquirer/editor': 5.1.2(@types/node@22.19.5)
+      '@inquirer/expand': 5.0.14(@types/node@22.19.5)
+      '@inquirer/input': 5.0.13(@types/node@22.19.5)
+      '@inquirer/number': 4.0.13(@types/node@22.19.5)
+      '@inquirer/password': 5.0.13(@types/node@22.19.5)
+      '@inquirer/rawlist': 5.2.9(@types/node@22.19.5)
+      '@inquirer/search': 4.1.9(@types/node@22.19.5)
+      '@inquirer/select': 5.1.5(@types/node@22.19.5)
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
+
+  '@inquirer/rawlist@5.2.9(@types/node@22.19.5)':
+    dependencies:
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
+    optionalDependencies:
+      '@types/node': 22.19.5
+
+  '@inquirer/search@4.1.9(@types/node@22.19.5)':
+    dependencies:
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/figures': 2.0.5
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
+    optionalDependencies:
+      '@types/node': 22.19.5
+
+  '@inquirer/select@5.1.5(@types/node@22.19.5)':
+    dependencies:
+      '@inquirer/ansi': 2.0.5
+      '@inquirer/core': 11.1.10(@types/node@22.19.5)
+      '@inquirer/figures': 2.0.5
+      '@inquirer/type': 4.0.5(@types/node@22.19.5)
+    optionalDependencies:
+      '@types/node': 22.19.5
+
+  '@inquirer/type@4.0.5(@types/node@22.19.5)':
+    optionalDependencies:
+      '@types/node': 22.19.5
 
   '@ioredis/commands@1.5.1': {}
 
@@ -11755,19 +11714,19 @@ snapshots:
 
   '@nuxt/devalue@2.0.2': {}
 
-  '@nuxt/devtools-kit@2.7.0(magicast@0.5.2)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
+  '@nuxt/devtools-kit@2.7.0(magicast@0.5.2)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
     dependencies:
       '@nuxt/kit': 3.21.2(magicast@0.5.2)
       execa: 8.0.1
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
     transitivePeerDependencies:
       - magicast
 
-  '@nuxt/devtools-kit@3.2.4(magicast@0.5.2)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
+  '@nuxt/devtools-kit@3.2.4(magicast@0.5.2)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
     dependencies:
       '@nuxt/kit': 4.4.5(magicast@0.5.2)
       execa: 8.0.1
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
     transitivePeerDependencies:
       - magicast
 
@@ -11782,9 +11741,9 @@ snapshots:
       pkg-types: 2.3.1
       semver: 7.7.4
 
-  '@nuxt/devtools@3.2.4(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))':
+  '@nuxt/devtools@3.2.4(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))':
     dependencies:
-      '@nuxt/devtools-kit': 3.2.4(magicast@0.5.2)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      '@nuxt/devtools-kit': 3.2.4(magicast@0.5.2)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
       '@nuxt/devtools-wizard': 3.2.4
       '@nuxt/kit': 4.4.5(magicast@0.5.2)
       '@vue/devtools-core': 8.1.0(vue@3.5.33(typescript@5.9.3))
@@ -11812,9 +11771,9 @@ snapshots:
       sirv: 3.0.2
       structured-clone-es: 2.0.0
       tinyglobby: 0.2.16
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
-      vite-plugin-inspect: 11.3.3(@nuxt/kit@4.4.5(magicast@0.5.2))(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-      vite-plugin-vue-tracer: 1.3.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite-plugin-inspect: 11.3.3(@nuxt/kit@4.4.5(magicast@0.5.2))(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      vite-plugin-vue-tracer: 1.3.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
       which: 6.0.1
       ws: 8.19.0
     transitivePeerDependencies:
@@ -11863,10 +11822,10 @@ snapshots:
       - supports-color
       - typescript
 
-  '@nuxt/eslint@1.15.2(@typescript-eslint/utils@8.56.1(eslint@9.39.4(jiti@2.6.1))(typescript@5.9.3))(@vue/compiler-sfc@3.5.33)(eslint@9.39.4(jiti@2.6.1))(magicast@0.5.2)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
+  '@nuxt/eslint@1.15.2(@typescript-eslint/utils@8.56.1(eslint@9.39.4(jiti@2.6.1))(typescript@5.9.3))(@vue/compiler-sfc@3.5.33)(eslint@9.39.4(jiti@2.6.1))(magicast@0.5.2)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
     dependencies:
       '@eslint/config-inspector': 1.4.2(eslint@9.39.4(jiti@2.6.1))
-      '@nuxt/devtools-kit': 3.2.4(magicast@0.5.2)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      '@nuxt/devtools-kit': 3.2.4(magicast@0.5.2)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
       '@nuxt/eslint-config': 1.15.2(@typescript-eslint/utils@8.56.1(eslint@9.39.4(jiti@2.6.1))(typescript@5.9.3))(@vue/compiler-sfc@3.5.33)(eslint@9.39.4(jiti@2.6.1))(typescript@5.9.3)
       '@nuxt/eslint-plugin': 1.15.2(eslint@9.39.4(jiti@2.6.1))(typescript@5.9.3)
       '@nuxt/kit': 4.4.5(magicast@0.5.2)
@@ -11942,7 +11901,7 @@ snapshots:
     transitivePeerDependencies:
       - magicast
 
-  '@nuxt/nitro-server@4.4.5(8a0808c459b9063ecbf6f27587960167)':
+  '@nuxt/nitro-server@4.4.5(@babel/core@7.29.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(ioredis@5.10.1)(magicast@0.5.2)(nuxt@4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0))(oxc-parser@0.128.0)(sqlite3@5.1.7)(typescript@5.9.3)':
     dependencies:
       '@babel/plugin-syntax-typescript': 7.28.6(@babel/core@7.29.0)
       '@nuxt/devalue': 2.0.2
@@ -11961,7 +11920,7 @@ snapshots:
       klona: 2.0.6
       mocked-exports: 0.1.1
       nitropack: 2.13.4(encoding@0.1.13)(oxc-parser@0.128.0)(sqlite3@5.1.7)
-      nuxt: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
+      nuxt: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
       nypm: 0.6.6
       ohash: 2.0.11
       pathe: 2.0.3
@@ -12027,10 +11986,10 @@ snapshots:
       rc9: 3.0.1
       std-env: 4.1.0
 
-  '@nuxt/test-utils@4.0.3(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)':
+  '@nuxt/test-utils@4.0.3(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)':
     dependencies:
       '@clack/prompts': 1.2.0
-      '@nuxt/devtools-kit': 2.7.0(magicast@0.5.2)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      '@nuxt/devtools-kit': 2.7.0(magicast@0.5.2)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
       '@nuxt/kit': 3.21.2(magicast@0.5.2)
       c12: 3.3.4(magicast@0.5.2)
       consola: 3.4.2
@@ -12056,26 +12015,26 @@ snapshots:
       tinyexec: 1.1.1
       ufo: 1.6.4
       unplugin: 3.0.0
-      vitest-environment-nuxt: 2.0.0(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)
+      vitest-environment-nuxt: 2.0.0(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)
       vue: 3.5.33(typescript@5.9.3)
     optionalDependencies:
       '@playwright/test': 1.60.0
       '@vue/test-utils': 2.4.6
       jsdom: 28.1.0(canvas@3.2.1)
       playwright-core: 1.60.0
-      vitest: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      vitest: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@22.19.5)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
     transitivePeerDependencies:
       - crossws
       - magicast
       - typescript
       - vite
 
-  '@nuxt/vite-builder@4.4.5(a2490337e5dcad209fa4a1bfc27ae0b6)':
+  '@nuxt/vite-builder@4.4.5(4d06f225fcb9a1bd9434eece2277e829)':
     dependencies:
       '@nuxt/kit': 4.4.5(magicast@0.5.2)
       '@rollup/plugin-replace': 6.0.3(rollup@4.59.0)
-      '@vitejs/plugin-vue': 6.0.6(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
-      '@vitejs/plugin-vue-jsx': 5.1.5(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
+      '@vitejs/plugin-vue': 6.0.6(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
+      '@vitejs/plugin-vue-jsx': 5.1.5(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
       autoprefixer: 10.5.0(postcss@8.5.14)
       consola: 3.4.2
       cssnano: 7.1.9(postcss@8.5.14)
@@ -12088,7 +12047,7 @@ snapshots:
       magic-string: 0.30.21
       mlly: 1.8.2
       mocked-exports: 0.1.1
-      nuxt: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
+      nuxt: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
       nypm: 0.6.6
       pathe: 2.0.3
       pkg-types: 2.3.1
@@ -12097,9 +12056,9 @@ snapshots:
       std-env: 4.1.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.24
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
-      vite-node: 5.3.0(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
-      vite-plugin-checker: 0.13.0(eslint@9.39.4(jiti@2.6.1))(optionator@0.9.4)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite-node: 5.3.0(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite-plugin-checker: 0.13.0(eslint@9.39.4(jiti@2.6.1))(optionator@0.9.4)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))
       vue: 3.5.33(typescript@5.9.3)
       vue-bundle-renderer: 2.2.0
     optionalDependencies:
@@ -13218,7 +13177,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@sentry/nuxt@10.39.0(1df02bd02d8a54bb8f926e64e3fc64b6)':
+  '@sentry/nuxt@10.39.0(ee417debaad9da8be5b19f6004d0cb06)':
     dependencies:
       '@nuxt/kit': 3.21.2(magicast@0.5.2)
       '@sentry/browser': 10.39.0
@@ -13229,7 +13188,7 @@ snapshots:
       '@sentry/rollup-plugin': 4.9.1(encoding@0.1.13)(rollup@4.59.0)
       '@sentry/vite-plugin': 4.9.1(encoding@0.1.13)
       '@sentry/vue': 10.39.0(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(vue@3.5.33(typescript@5.9.3))
-      nuxt: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
+      nuxt: 4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0)
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@opentelemetry/api'
@@ -13803,10 +13762,6 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node':
-    dependencies:
-      undici-types: 7.24.6
-
   '@types/nodemailer@6.4.21':
     dependencies:
       '@aws-sdk/client-ses': 3.967.0
@@ -14067,12 +14022,12 @@ snapshots:
       - rollup
       - supports-color
 
-  '@vite-pwa/nuxt@1.1.1(magicast@0.5.2)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0)':
+  '@vite-pwa/nuxt@1.1.1(magicast@0.5.2)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0)':
     dependencies:
       '@nuxt/kit': 3.21.2(magicast@0.5.2)
       pathe: 1.1.2
       ufo: 1.6.4
-      vite-plugin-pwa: 1.2.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0)
+      vite-plugin-pwa: 1.2.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0)
     transitivePeerDependencies:
       - magicast
       - supports-color
@@ -14080,22 +14035,22 @@ snapshots:
       - workbox-build
       - workbox-window
 
-  '@vitejs/plugin-vue-jsx@5.1.5(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))':
+  '@vitejs/plugin-vue-jsx@5.1.5(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))':
     dependencies:
       '@babel/core': 7.29.0
       '@babel/plugin-syntax-typescript': 7.28.6(@babel/core@7.29.0)
       '@babel/plugin-transform-typescript': 7.28.6(@babel/core@7.29.0)
       '@rolldown/pluginutils': 1.0.0-rc.13
       '@vue/babel-plugin-jsx': 2.0.1(@babel/core@7.29.0)
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
       vue: 3.5.33(typescript@5.9.3)
     transitivePeerDependencies:
       - supports-color
 
-  '@vitejs/plugin-vue@6.0.6(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))':
+  '@vitejs/plugin-vue@6.0.6(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))':
     dependencies:
       '@rolldown/pluginutils': 1.0.0-rc.13
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
       vue: 3.5.33(typescript@5.9.3)
 
   '@vitest/coverage-v8@4.1.6(vitest@4.1.6)':
@@ -14110,7 +14065,7 @@ snapshots:
       obug: 2.1.1
       std-env: 4.1.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      vitest: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@22.19.5)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
 
   '@vitest/expect@4.1.6':
     dependencies:
@@ -14121,13 +14076,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.6(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
+  '@vitest/mocker@4.1.6(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))':
     dependencies:
       '@vitest/spy': 4.1.6
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
 
   '@vitest/pretty-format@4.1.6':
     dependencies:
@@ -16525,7 +16480,7 @@ snapshots:
       prompts: 2.4.2
       semver: 7.7.4
     optionalDependencies:
-      vitest: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      vitest: 4.1.6(@opentelemetry/api@1.9.0)(@types/node@22.19.5)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
 
   html-void-elements@3.0.0: {}
 
@@ -17893,16 +17848,16 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nuxt@4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0):
+  nuxt@4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0):
     dependencies:
       '@dxup/nuxt': 0.4.1(magicast@0.5.2)(typescript@5.9.3)
       '@nuxt/cli': 3.35.1(@nuxt/schema@4.4.5)(cac@6.7.14)(commander@13.1.0)(magicast@0.5.2)
-      '@nuxt/devtools': 3.2.4(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
+      '@nuxt/devtools': 3.2.4(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3))
       '@nuxt/kit': 4.4.5(magicast@0.5.2)
-      '@nuxt/nitro-server': 4.4.5(8a0808c459b9063ecbf6f27587960167)
+      '@nuxt/nitro-server': 4.4.5(@babel/core@7.29.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(ioredis@5.10.1)(magicast@0.5.2)(nuxt@4.4.5(@babel/core@7.29.0)(@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0))(@parcel/watcher@2.5.6)(@types/node@22.19.5)(@vue/compiler-sfc@3.5.33)(cac@6.7.14)(commander@13.1.0)(db0@0.3.4(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.4(jiti@2.6.1))(ioredis@5.10.1)(magicast@0.5.2)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.59.0))(rollup@4.59.0)(sass-embedded@1.97.3)(sass@1.97.3)(sqlite3@5.1.7)(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3))(yaml@2.9.0))(oxc-parser@0.128.0)(sqlite3@5.1.7)(typescript@5.9.3)
       '@nuxt/schema': 4.4.5
       '@nuxt/telemetry': 2.8.0(@nuxt/kit@4.4.5(magicast@0.5.2))
-      '@nuxt/vite-builder': 4.4.5(a2490337e5dcad209fa4a1bfc27ae0b6)
+      '@nuxt/vite-builder': 4.4.5(4d06f225fcb9a1bd9434eece2277e829)
       '@unhead/vue': 2.1.13(vue@3.5.33(typescript@5.9.3))
       '@vue/shared': 3.5.34
       chokidar: 5.0.0
@@ -17952,7 +17907,7 @@ snapshots:
       vue-router: 5.0.6(@vue/compiler-sfc@3.5.33)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.33(typescript@5.9.3)))(vue@3.5.33(typescript@5.9.3))
     optionalDependencies:
       '@parcel/watcher': 2.5.6
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -20001,8 +19956,6 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  undici-types@7.24.6: {}
-
   undici@7.22.0: {}
 
   unenv@2.0.0-rc.24:
@@ -20269,23 +20222,23 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite-dev-rpc@1.1.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
+  vite-dev-rpc@1.1.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
     dependencies:
       birpc: 2.9.0
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
-      vite-hot-client: 2.1.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite-hot-client: 2.1.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
 
-  vite-hot-client@2.1.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
+  vite-hot-client@2.1.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
     dependencies:
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
 
-  vite-node@5.3.0(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0):
+  vite-node@5.3.0(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0):
     dependencies:
       cac: 6.7.14
       es-module-lexer: 2.0.0
       obug: 2.1.1
       pathe: 2.0.3
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
     transitivePeerDependencies:
       - '@types/node'
       - jiti
@@ -20299,7 +20252,7 @@ snapshots:
       - tsx
       - yaml
 
-  vite-plugin-checker@0.13.0(eslint@9.39.4(jiti@2.6.1))(optionator@0.9.4)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3)):
+  vite-plugin-checker@0.13.0(eslint@9.39.4(jiti@2.6.1))(optionator@0.9.4)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue-tsc@3.2.8(typescript@5.9.3)):
     dependencies:
       '@babel/code-frame': 7.29.0
       chokidar: 4.0.3
@@ -20309,7 +20262,7 @@ snapshots:
       proper-lockfile: 4.1.2
       tiny-invariant: 1.3.3
       tinyglobby: 0.2.16
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
       vscode-uri: 3.1.0
     optionalDependencies:
       eslint: 9.39.4(jiti@2.6.1)
@@ -20317,7 +20270,7 @@ snapshots:
       typescript: 5.9.3
       vue-tsc: 3.2.8(typescript@5.9.3)
 
-  vite-plugin-inspect@11.3.3(@nuxt/kit@4.4.5(magicast@0.5.2))(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
+  vite-plugin-inspect@11.3.3(@nuxt/kit@4.4.5(magicast@0.5.2))(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
     dependencies:
       ansis: 4.2.0
       debug: 4.4.3
@@ -20327,35 +20280,35 @@ snapshots:
       perfect-debounce: 2.1.0
       sirv: 3.0.2
       unplugin-utils: 0.3.1
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
-      vite-dev-rpc: 1.1.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite-dev-rpc: 1.1.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
     optionalDependencies:
       '@nuxt/kit': 4.4.5(magicast@0.5.2)
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-pwa@1.2.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0):
+  vite-plugin-pwa@1.2.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(workbox-build@7.4.0)(workbox-window@7.4.0):
     dependencies:
       debug: 4.4.3
       pretty-bytes: 6.1.1
       tinyglobby: 0.2.16
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
       workbox-build: 7.4.0
       workbox-window: 7.4.0
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-vue-tracer@1.3.0(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3)):
+  vite-plugin-vue-tracer@1.3.0(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vue@3.5.33(typescript@5.9.3)):
     dependencies:
       estree-walker: 3.0.3
       exsolve: 1.0.8
       magic-string: 0.30.21
       pathe: 2.0.3
       source-map-js: 1.2.1
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
       vue: 3.5.33(typescript@5.9.3)
 
-  vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0):
+  vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0):
     dependencies:
       esbuild: 0.27.2
       fdir: 6.5.0(picomatch@4.0.4)
@@ -20364,7 +20317,7 @@ snapshots:
       rollup: 4.59.0
       tinyglobby: 0.2.16
     optionalDependencies:
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
       fsevents: 2.3.3
       jiti: 2.6.1
       sass: 1.97.3
@@ -20373,9 +20326,9 @@ snapshots:
       tsx: 4.21.0
       yaml: 2.9.0
 
-  vitest-environment-nuxt@2.0.0(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6):
+  vitest-environment-nuxt@2.0.0(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6):
     dependencies:
-      '@nuxt/test-utils': 4.0.3(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)
+      '@nuxt/test-utils': 4.0.3(@playwright/test@1.60.0)(@vue/test-utils@2.4.6)(jsdom@28.1.0(canvas@3.2.1))(magicast@0.5.2)(playwright-core@1.60.0)(typescript@5.9.3)(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.6)
     transitivePeerDependencies:
       - '@cucumber/cucumber'
       - '@jest/globals'
@@ -20392,10 +20345,10 @@ snapshots:
       - vite
       - vitest
 
-  vitest@4.1.6(@opentelemetry/api@1.9.0)(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
+  vitest@4.1.6(@opentelemetry/api@1.9.0)(@types/node@22.19.5)(@vitest/coverage-v8@4.1.6)(jsdom@28.1.0(canvas@3.2.1))(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.6
-      '@vitest/mocker': 4.1.6(vite@7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
+      '@vitest/mocker': 4.1.6(vite@7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
       '@vitest/pretty-format': 4.1.6
       '@vitest/runner': 4.1.6
       '@vitest/snapshot': 4.1.6
@@ -20412,11 +20365,11 @@ snapshots:
       tinyexec: 1.1.1
       tinyglobby: 0.2.16
       tinyrainbow: 3.1.0
-      vite: 7.3.2(@types/node@https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
+      vite: 7.3.2(@types/node@22.19.5)(jiti@2.6.1)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@opentelemetry/api': 1.9.0
-      '@types/node': https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/27a8a8cc2105342b140d5b6269ad88c663913355#path:/types/node
+      '@types/node': 22.19.5
       '@vitest/coverage-v8': 4.1.6(vitest@4.1.6)
       jsdom: 28.1.0(canvas@3.2.1)
     transitivePeerDependencies:
