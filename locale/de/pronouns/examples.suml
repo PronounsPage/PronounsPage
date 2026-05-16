@@ -1,0 +1,128 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} liest gerne.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} lesen gerne.}}
+- 'Ist das {#morpheme name=possessive_determiner_m_n /} Hund?'
+- 'Ich bin {#morpheme name=pronoun_d /} erst kürzlich begegnet.'
+- 'Ich verstehe {#morpheme name=pronoun_a /} so gut.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} ist so süß.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} sind so süß.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Darum kümmert sich {#morpheme name=pronoun_n /}.}}
+    plural {{Darum kümmern sich {#morpheme name=pronoun_n /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} hat das Telefon abgehoben.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} haben das Telefon abgehoben.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} spricht während {#morpheme name=pronoun_n /} schläft.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} sprechen während {#morpheme name=pronoun_n /} schläft.}}
+- 'Wir nehmen uns {#morpheme name=pronoun_g /} an.'
+- 'Wir erfreuen uns {#morpheme name=pronoun_g /}.'
+- 'Hast du Lust, mit {#morpheme name=pronoun_d /} ins Kino zu gehen?'
+- 'Ich habe gestern mit {#morpheme name=pronoun_d /} gesprochen.'
+- 'Ich bin mit {#morpheme name=pronoun_d /} zur Schule gegangen.'
+- 'Ich habe {#morpheme name=pronoun_a /} gestern getroffen.'
+- 'Wir haben das letzte Mal über {#morpheme name=pronoun_a /} gesprochen.'
+- '{#morpheme name=pronoun_a capitalise=true /} kenne ich schon lange.'
+- 'Kannst du {#morpheme name=pronoun_d /} Bescheid geben, wenn {#morpheme name=possessive_determiner_f_n /} Katze aufwacht?'
+- '{#morpheme name=possessive_determiner_f_n capitalise=true /} Abschlussfeier beginnt bald.'
+- 'Ich bin gerne in {#morpheme name=possessive_determiner_f_g /} Stadt.'
+- 'Ich glaube {#morpheme name=possessive_determiner_f_d /} Aussage.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} kümmert sich sehr gut um {#morpheme name=possessive_determiner_f_a /} Katze.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} kümmern sich sehr gut um {#morpheme name=possessive_determiner_f_a /} Katze.}}
+- 'Ich habe {#morpheme name=pronoun_a /} gefragt, ob ich {#morpheme name=possessive_determiner_m_a /} Bleistift ausleihen kann.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Heute hat {#morpheme name=pronoun_n /} {#morpheme name=possessive_determiner_m_a /} Apfel, {#morpheme name=possessive_determiner_f_a /} Birne und {#morpheme name=possessive_determiner_n_a /} Törtchen dabei.}}
+    plural {{Heute haben {#morpheme name=pronoun_n /} {#morpheme name=possessive_determiner_m_a /} Apfel, {#morpheme name=possessive_determiner_f_a /} Birne und {#morpheme name=possessive_determiner_n_a /} Törtchen dabei.}}
+- '{#morpheme name=possessive_determiner_n_n capitalise=true /} Kaninchen spielt mit {#morpheme name=possessive_determiner_m_d /} Hund.'
+- 'Gestern fand {#morpheme name=possessive_determiner_n_n /} großes Fest statt.'
+- 'Das ist das Ladekabel {#morpheme name=possessive_determiner_m_g /} Computers.'
+- 'Der Stall {#morpheme name=possessive_determiner_n_g /} Pferdes wird von {#morpheme name=pronoun_d /} wöchentlich besucht.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Mit {#morpheme name=possessive_determiner_n_d /} Fahrrad kommt {#morpheme name=pronoun_n /} sicher ans Ziel.}}
+    plural {{Mit {#morpheme name=possessive_determiner_n_d /} Fahrrad kommen {#morpheme name=pronoun_n /} sicher ans Ziel.}}
+- 'Ich vermisse {#morpheme name=possessive_determiner_n_a /} Lachen.'
+- '{#morpheme name=possessive_determiner_x_n capitalise=true /} Freund*in besucht {#morpheme name=pronoun_a /} morgen.'
+- 'Kennst du die Telefonnummer {#morpheme name=possessive_determiner_x_g /} Ärzt*in?'
+- '{#morpheme name=pronoun_n capitalise=true /} bringt {#morpheme name=possessive_determiner_x_d /} Partner*in ein Geschenk.'
+- 'Hast du {#morpheme name=possessive_determiner_x_a /} Freund*in gesehen?'
+- '{#morpheme name=possessive_determiner_pl_n capitalise=true /} Mitarbeitenden sind hilfsbereit.'
+- 'Den Umfang {#morpheme name=possessive_determiner_pl_g /} Aufgaben kann {#morpheme name=pronoun_n /} leicht bewältigen.'
+- 'Bringe bitte {#morpheme name=possessive_determiner_pl_d /} Haustiere frisches Futter mit.'
+- 'Wir schätzen {#morpheme name=possessive_determiner_pl_a /} Ideen.'
+- 'Meine Lieblingsfarbe ist violett, {#morpheme name=possessive_pronoun_f_n /} ist gelb.'
+- 'Ich hätte gerne eine Schildkröte, die so aussieht wie {#morpheme name=possessive_pronoun_f_n /}.'
+- 'Es bedarf meiner Hilfe, nicht {#morpheme name=possessive_pronoun_f_g /}.'
+- 'Dieses Jahr sind wir in meiner Stadt, nächstes in {#morpheme name=possessive_pronoun_f_d /}.'
+- 'Ich mag meine Arbeit, während {#morpheme name=possessive_pronoun_f_a /} mich überfordern würde.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=possessive_determiner_m_a capitalise=true /} Geburtstag kann {#morpheme name=pronoun_n /} kaum erwarten, {#morpheme name=possessive_pronoun_m_n /} ist aber erst in drei Monaten.}}
+    plural {{{‘possessive_determiner_m_a} Geburtstag können {#morpheme name=pronoun_n /} kaum erwarten, {#morpheme name=possessive_pronoun_m_n /} ist aber erst in drei Monaten.}}
+- 'Mein Kuchen ist sehr lecker, schmeckt {#morpheme name=pronoun_d /} auch {#morpheme name=possessive_pronoun_m_n /}?'
+- 'Wir sind uns unseres Fehlers bewusst, {#morpheme name=pronoun_n /} sich auch {#morpheme name=possessive_pronoun_m_g /}?'
+- 'Ich spiele gerne mit meinem Ball, aber gelegentlich auch mit {#morpheme name=possessive_pronoun_m_d /}.'
+- 'Bei der Suche nach interessanten Artikeln bin ich auf {#morpheme name=possessive_pronoun_m_a /} gestoßen.'
+- '{#morpheme name=pronoun_n capitalise=true /} hat mir gesagt, dieses Haus ist {#morpheme name=possessive_pronoun_n_n /}.'
+- 'Versprechen sind einzuhalten, und ich erinnere mich {#morpheme name=possessive_pronoun_n_g /}.'
+- 'Du trinkst von deinem Glas und {#morpheme name=pronoun_n /} von {#morpheme name=possessive_pronoun_n_d /}.'
+- 'Du kaufst dein neues Outfit und {#morpheme name=pronoun_n /} {#morpheme name=possessive_pronoun_n_a /}.'
+- 'Meine Eltern unterstützen {#morpheme name=pronoun_a /}. Und {#morpheme name=possessive_pronoun_pl_n /}?'
+- 'Wir brauchen noch Geschirr für das Picknick, also bedienen wir uns {#morpheme name=possessive_pronoun_pl_g /}.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Es ist wichtig Kontakt mit Bekannten zu halten, also schreibt {#morpheme name=pronoun_n /} häufig {#morpheme name=possessive_pronoun_pl_d /}.}}
+    plural {{Es ist wichtig Kontakt mit Bekannten zu halten, also schreiben {#morpheme name=pronoun_n /} häufig {#morpheme name=possessive_pronoun_pl_d /}.}}
+- 'Heute sind die Bücher angekommen, bitte gebe {#morpheme name=pronoun_d /} {#morpheme name=possessive_pronoun_pl_a /}.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=relative_n capitalise=true /} Einzige, {#morpheme name=relative_a /} ich kenne, {#morpheme name=relative_d /} wir noch einen Gefallen schulden.}}
+    plural {{{#morpheme name=relative_n capitalise=true /} Einzigen, {#morpheme name=relative_a /} ich kenne, {#morpheme name=relative_d /} wir noch einen Gefallen schulden.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=demonstrative_n capitalise=true /} Studierende kennt alle Lösungen {#morpheme name=possessive_determiner_f_g /} Übungsaufgabe.}}
+    plural {{{#morpheme name=demonstrative_n capitalise=true /} Studierende kennen alle Lösungen {#morpheme name=possessive_determiner_f_g /} Übungsaufgabe.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{‘demonstrative_n} drüben ist hübsch.}}
+    plural {{{‘demonstrative_n} drüben sind hübsch.}}
+- 'Gib das einfach {#morpheme name=demonstrative_d /} da.'
+- 'Mit {#morpheme name=pronoun_equal /} komme ich gut zurecht.'
+- '{#morpheme name=pronoun_equal capitalise=true /} solltest du wie Goldstaub behandeln.'
+- 'Mein Fahrrad ist schneller als das {#morpheme name=possessive_pronoun_substantivized /}.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} möchte nicht, dass wir nur {#morpheme name=adverb_because /} einen Umweg fahren.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} möchten nicht, dass wir nur {#morpheme name=adverb_because /} einen Umweg fahren.}}
+- '{#morpheme name=adverb_because capitalise=true /} sollen wir nicht auf {#morpheme name=pronoun_a /} warten.'
+- '{#morpheme name=adverb_back_then capitalise=true /} wurden {#morpheme name=possessive_determiner_pl_n /} Ideen kontrovers diskutiert.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Mit {#morpheme name=possessive_determiner_f_d /} großer Geduld reagiert {#morpheme name=pronoun_n /} {#morpheme name=adverb_by /} gelassen auf die unruhige Situation.}}
+    plural {{Mit {#morpheme name=possessive_determiner_f_d /} großer Geduld reagieren {#morpheme name=pronoun_n /} {#morpheme name=adverb_by /} gelassen auf die unruhige Situation.}}
+- '{#morpheme name=adverb_by capitalise=true /} bestehen keine weiteren Einwände.'
+- 'Das {#morpheme name=adjective_back_then /}e Motto lautete: „Wir schaffen das!“'

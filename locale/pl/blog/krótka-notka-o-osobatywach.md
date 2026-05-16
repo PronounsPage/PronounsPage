@@ -33,7 +33,7 @@ Najbardziej włączającą formą będą oczywiście osobatyw, jak _osoby nocnoe
 jednak już słyszę narzekania wielu osób, jak to źle, długo się wymawia i jest brzydkie stylistycznie.
 Mała podpowiedź - proponuję skrócić do _nocnoelfickie_ i _[osoba] nocnoelficka_.
 Nikomu penis nie odpadnie, jak użyjemy dla zbiorowości rodzaju niemęskoosobowego lub żeńskiego,
-a przynajmniej będziemy wyrównywać szanse w języku wypełnionym [męską dominacją](https://pl.wikipedia.org/wiki/M%C4%99ska_dominacja_j%C4%99zykowa).
+a przynajmniej będziemy wyrównywać szanse w języku wypełnionym [męską dominacją](https://pl.wikipedia.org/wiki/Seksizm_j%C4%99zykowy).
 
 Ale dzisiaj nie o tym.
 

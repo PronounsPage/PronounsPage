@@ -27,8 +27,6 @@ terminology:
     enabled: false
 names:
     enabled: false
-people:
-    enabled: false
 english:
     enabled: false
 faq:

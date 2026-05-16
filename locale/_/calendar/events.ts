@@ -394,7 +394,6 @@ export default [
         EventLevel.Week,
         ['aids'],
         null,
-        null,
         (year) => year >= 2022,
     ),
     new Event(
@@ -404,7 +403,6 @@ export default [
         weekStarting(21),
         EventLevel.Week,
         ['aids'],
-        null,
         null,
         (year) => year >= 2022,
     ),

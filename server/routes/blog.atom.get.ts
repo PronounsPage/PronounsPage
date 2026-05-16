@@ -1,14 +1,18 @@
 import { Feed } from 'feed';
 
-import { getPosts, renderPost } from '~~/server/blog.ts';
-import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
-import { getUrlForLocale } from '~~/server/src/domain.ts';
+import { getPosts, renderPost } from '#server/blog.ts';
+import { getLocale, loadConfig, loadTranslator } from '#server/data.ts';
+import { getUrlForLocale } from '#server/src/domain.ts';
 
 // TODO restore caching with defineCachedEventHandler: be mindful of which locale gets cached!
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
+
+    if (!config.blog?.enabled) {
+        throw notFound();
+    }
 
     const baseUrl = getUrlForLocale(locale);
     const posts = await getPosts(config);
@@ -26,7 +30,7 @@ export default defineEventHandler(async (event) => {
     });
 
     for (const post of posts) {
-        const url = `${baseUrl}/${config.links.blogRoute}/${post.data.slug}`;
+        const url = `${baseUrl}/${config.blog.route}/${post.data.slug}`;
 
         feed.addItem({
             title: post.data.title,
@@ -43,9 +47,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    return new Response(feed.atom1(), {
-        headers: {
-            'Content-Type': 'application/rss+xml; charset=utf-8',
-        },
-    });
+    setHeader(event, 'Content-Type', 'application/rss+xml; charset=utf-8');
+
+    return feed.atom1();
 });

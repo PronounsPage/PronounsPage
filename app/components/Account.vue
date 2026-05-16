@@ -8,8 +8,8 @@ import useDialogue from '../composables/useDialogue.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
-import type { Profile } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
+import type { V3User } from '#shared/user.ts';
 import { usernameRegex } from '#shared/username.ts';
 import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -31,11 +31,12 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator');
 const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-const { data: profilesData } = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
+const profilesAsyncData = useFetch<V3User>(`/api/public/v3/profile/get/${user.value.username}?props=hide`, {
     lazy: true,
 });
 const { data: socialConnections } = useFetch('/api/user/social-connections', {
     lazy: true,
+    deep: true,
 });
 
 const baseUrl = getUrlForLocale(config.locale);
@@ -66,10 +67,7 @@ const logoutInProgress = ref(false);
 
 const showTermsUpdate = ref(newDate() < new Date(2023, 3, 6) && !termsUpdateDismissed3Cookie.value);
 
-const profiles = computed(() => profilesData.value?.profiles);
-const setProfiles = (profiles: Record<string, Partial<Profile>>) => {
-    profilesData.value.profiles = profiles;
-};
+const profiles = computed(() => profilesAsyncData.data.value?.profiles);
 
 const impersonationActive = computed(() => {
     return !!impersonatorCookie.value;
@@ -513,7 +511,7 @@ const addBrackets = (str: string): string => {
                             :key="locale.code"
                             :class="['list-group-item', locale.code === config.locale ? 'profile-current' : '']"
                         >
-                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @update="setProfiles" />
+                            <ProfileOverview :username :profile="profiles.find((p) => p.locale === locale.code)" :locale @updated="profilesAsyncData.refresh()" />
                         </li>
                     </ul>
                 </Loading>
@@ -549,7 +547,7 @@ const addBrackets = (str: string): string => {
                             </label>
                         </div>
                     </template>
-                    <ul v-if="socialConnections !== null" class="list-group">
+                    <ul v-if="socialConnections !== undefined" class="list-group">
                         <li :class="['list-group-item', hasEmail ? 'profile-current' : '']">
                             <div class="d-md-flex justify-content-between align-items-center">
                                 <h4 class="my-md-0 d-flex align-items-center gap-2">
@@ -585,7 +583,7 @@ const addBrackets = (str: string): string => {
                                 :provider="provider"
                                 :provider-options="providerOptions"
                                 :connection="socialConnections[provider]"
-                                @disconnected="socialConnections[provider] = undefined"
+                                @disconnected="delete socialConnections[provider]"
                                 @set-avatar="setAvatar"
                             />
                         </li>

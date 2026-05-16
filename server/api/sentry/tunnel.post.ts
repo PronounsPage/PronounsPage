@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     if (header.dsn !== process.env.NUXT_PUBLIC_SENTRY_DSN) {
         throw createError({
             status: 400,
-            message: `Invalid Sentry DSN: ${header.dsn}`,
+            statusText: `Invalid Sentry DSN: ${header.dsn}`,
         });
     }
 

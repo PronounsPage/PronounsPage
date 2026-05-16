@@ -28,7 +28,6 @@ const { data: fontHeadingsByLocale } = await useFetch(`/api/locale/font-list`);
                     :style="`--font-headings: ${formatFonts(fontHeadingsByLocale![locale.code])}`"
                 >
                     <div class="h3">
-                        <LocaleIcon :locale class="mx-2" />
                         {{ locale.name }}
                         <small
                             v-if="locale.extra"

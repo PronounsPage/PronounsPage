@@ -3,11 +3,9 @@
 :imprint{published='2026-03-01' :authors='["@andrea"]'}
 
 ![A 3D render of an iceberg. Above water labelled “new features”, below water: “keeping things running, updating dependencies, CI/CD improvements, monitoring and observability, migrating to standard formats, performance optimisations, tech debt”](/img/en/blog/tech-iceberg.png)
-<p style="margin-top: -.75rem"><small class="text-muted">
-  3D render by <a href="https://unsplash.com/@simonppt?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">SIMON LEE</a>
-  on <a href="https://unsplash.com/photos/a-large-iceberg-floating-in-the-water-qjs2R1lMMcw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>;
-  with background for horizontal orientation infilled by NanoBanana2; text added by us.
-</small></p>
+::image-caption
+3D render by [SIMON LEE](https://unsplash.com/@simonppt?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/a-large-iceberg-floating-in-the-water-qjs2R1lMMcw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText); with background for horizontal orientation infilled by NanoBanana2; text added by us.
+::
 
 :table-of-contents{:toc='toc'}
 

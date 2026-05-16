@@ -1,7 +1,9 @@
+import { MessageFormat } from 'messageformat';
+
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
-import type { NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
+import type { NounStemKey, NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
@@ -15,94 +17,107 @@ interface ExamplePartMorpheme {
 interface ExamplePartNoun {
     type: 'noun';
     stems: Record<string, string>;
-    nounClass: string;
-    caseAbbreviation: string;
+    nounClass: NounClassKey;
+    caseAbbreviation: NounCaseKey;
     numerus?: Numerus;
 }
 
 export interface ExampleValues {
     morphemeValues: MorphemeValues;
+    kind?: | 'null';
     plural?: boolean;
+    pluralHonorific?: boolean;
     nounConvention?: NounConvention;
     nounDeclensions?: Record<string, NounDeclension>;
 }
 
-const placeholderRegex = /{([^}]+)}/g;
-const morphemeRegex = /^(?<capitalise>'?)(?<morpheme>[a-z0-9_]+)$/;
-const nounRegex = /^:noun (?<stems>\S+) (?<nounClass>\S+) (?<caseAbbreviation>\w+) (?<numerus>singular|plural)$/;
+export interface ExamplesDefinition {
+    categories?: ExampleCategoryDefinition[];
+    sentences: ExampleSource[];
+}
+
+export type ExampleSource = string | {
+    text: string;
+    categories?: string[];
+    isHonorific?: boolean;
+};
+
+export const parseStems = (stems: string): Record<NounStemKey, string> => {
+    return Object.fromEntries((stems).split(',')
+        .map((chunk) => {
+            if (chunk.includes(':')) {
+                return chunk.split(':', 2);
+            }
+            return ['default', chunk];
+        }));
+};
 
 export class Example {
-    parts: ExamplePart[];
+    messageFormat: MessageFormat;
+    categories: string[];
+    isHonorific: boolean;
 
-    constructor(parts: ExamplePart[]) {
-        this.parts = parts;
+    constructor(text: string, categories: string[] = [], isHonorific: boolean = false) {
+        this.messageFormat = new MessageFormat(undefined, text);
+        this.categories = categories;
+        this.isHonorific = isHonorific;
     }
 
-    static parse(example: string): Example {
-        const parts: ExamplePart[] = [];
-        let lastPosition = 0;
-
-        const processStaticText = (match: RegExpExecArray) => {
-            const textBefore = example.substring(lastPosition, match.index);
-            if (textBefore) {
-                parts.push(textBefore);
-            }
-            lastPosition = match.index + match[0].length;
-        };
-
-        for (const match of example.matchAll(placeholderRegex)) {
-            const morphemeMatch = match[1].match(morphemeRegex);
-            if (morphemeMatch && morphemeMatch.groups) {
-                processStaticText(match);
-                parts.push({
-                    type: 'morpheme',
-                    capitalise: !!morphemeMatch.groups.capitalise,
-                    morpheme: morphemeMatch.groups.morpheme,
-                });
-                continue;
-            }
-            const nounMatch = match[1].match(nounRegex);
-            if (nounMatch && nounMatch.groups) {
-                processStaticText(match);
-                parts.push({
-                    type: 'noun',
-                    stems: Object.fromEntries(nounMatch.groups.stems.split('|').map((stem) => {
-                        const chunks = stem.split(':');
-                        return chunks.length === 1 ? ['default', chunks[0]] : chunks;
-                    })),
-                    nounClass: nounMatch.groups.nounClass,
-                    caseAbbreviation: nounMatch.groups.caseAbbreviation,
-                    numerus: nounMatch.groups.numerus as Numerus | undefined,
-                });
-            }
+    static parse(exampleSource: ExampleSource) {
+        if (typeof exampleSource === 'string') {
+            return new Example(exampleSource);
         }
-
-        const textAfter = example.substring(lastPosition);
-        if (textAfter.length) {
-            parts.push(textAfter);
-        }
-
-        return new Example(parts);
+        return new Example(exampleSource.text, exampleSource.categories, exampleSource.isHonorific);
     }
 
-    hasMorpheme(morpheme: string): boolean {
-        return this.parts.filter((part) => typeof part !== 'string' && part.type === 'morpheme')
+    parts(exampleValues: ExampleValues) {
+        const parts = this.messageFormat.formatToParts({
+            pronoun: {
+                kind: exampleValues.kind ?? '',
+                numerus: exampleValues.plural ? 'plural' : 'singular',
+                numerusHonorific: exampleValues.pluralHonorific ? 'plural' : 'singular',
+            },
+        });
+        return parts.map((part): ExamplePart | undefined => {
+            if (part.type === 'text' || part.type === 'string' || part.type === 'bidiIsolation') {
+                return part.value;
+            }
+            if (part.type === 'markup' && part.kind === 'standalone') {
+                if (part.name === 'morpheme') {
+                    return {
+                        type: 'morpheme',
+                        morpheme: part.options!.name as string,
+                        capitalise: part.options!.capitalise as boolean | undefined,
+                    };
+                } else if (part.name === 'noun') {
+                    return {
+                        type: 'noun',
+                        stems: parseStems(part.options!.stems as string),
+                        nounClass: part.options!.class as NounClassKey,
+                        caseAbbreviation: part.options!.case as NounCaseKey,
+                        numerus: part.options!.numerus as Numerus | undefined,
+                    };
+                }
+            }
+        }).filter((part) => part !== undefined);
+    }
+
+    hasMorpheme(exampleValues: ExampleValues, morpheme: string): boolean {
+        return this.parts(exampleValues).filter((part) => typeof part !== 'string' && part.type === 'morpheme')
             .some((part) => part.morpheme === morpheme);
     }
 
     areRequiredExampleValuesPresent(exampleValues: ExampleValues): boolean {
-        return this.parts.every((part, index) => this.getSpelling(index, exampleValues) !== undefined);
+        return this.parts(exampleValues).every((part) => this.getSpelling(part, exampleValues) !== undefined);
     }
 
-    getSpelling(index: number, exampleValues: ExampleValues): string | undefined {
-        const part = this.parts[index];
-
+    getSpelling(part: ExamplePart, exampleValues: ExampleValues): string | undefined {
         if (typeof part === 'string') {
             return part;
         }
         switch (part.type) {
             case 'morpheme': {
-                const spelling = exampleValues.morphemeValues.getSpelling(part.morpheme);
+                const spelling = exampleValues.morphemeValues[part.morpheme]?.spelling;
                 return spelling !== undefined && part.capitalise ? capitalise(spelling) : spelling;
             }
             case 'noun': {
@@ -126,7 +141,7 @@ export class Example {
     }
 
     toSpellingString(exampleValues: ExampleValues): string {
-        return this.parts.map((part, index) => this.getSpelling(index, exampleValues)).join('');
+        return this.parts(exampleValues).map((part) => this.getSpelling(part, exampleValues)).join('');
     }
 
     toPronunciationString(
@@ -134,7 +149,7 @@ export class Example {
         exampleValues: ExampleValues,
     ): string | undefined {
         const buildPronunciation = (morpheme: string): string | false | undefined => {
-            const pronunciation = exampleValues.morphemeValues.getPronunciation(morpheme);
+            const pronunciation = exampleValues.morphemeValues[morpheme]?.pronunciation;
             if (pronunciation === false) {
                 return false;
             }
@@ -142,7 +157,7 @@ export class Example {
                 return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
             }
 
-            const spelling = exampleValues.morphemeValues.getSpelling(morpheme);
+            const spelling = exampleValues.morphemeValues[morpheme]?.spelling;
             if (config.pronunciation?.ipa && spelling) {
                 return spelling.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c) ? c : `/${c}/`)
                     .join('');
@@ -151,7 +166,7 @@ export class Example {
             return spelling;
         };
 
-        const pronunciationParts = this.parts.map((part, index) => {
+        const pronunciationParts = this.parts(exampleValues).map((part) => {
             if (typeof part === 'string') {
                 return escapePronunciationString(part);
             }
@@ -159,7 +174,7 @@ export class Example {
                 case 'morpheme':
                     return buildPronunciation(part.morpheme);
                 case 'noun':
-                    return this.getSpelling(index, exampleValues);
+                    return this.getSpelling(part, exampleValues);
             }
         });
 
@@ -167,5 +182,48 @@ export class Example {
             return undefined;
         }
         return pronunciationParts.join('');
+    }
+}
+
+export interface ExampleCategoryDefinition {
+    /**
+     * short description of the category (translated)
+     */
+    name: string;
+    /**
+     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme.
+     * if not present, example categories must be assigned to examples using the "categories" field in examples.suml
+     */
+    morphemes?: string[];
+    /**
+     * whether this category is only shown in comprehensive view
+     * @default false
+     */
+    comprehensive?: boolean;
+}
+
+export class ExampleCategory {
+    name: string | undefined;
+    examples: Example[];
+    comprehensive: boolean;
+
+    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
+        this.name = name;
+        this.examples = examples;
+        this.comprehensive = comprehensive;
+    }
+
+    static from(examples: Example[], exampleCategoryDefinitions: ExampleCategoryDefinition[] | undefined): ExampleCategory[] {
+        if (!exampleCategoryDefinitions) {
+            return examples.map((example) => new ExampleCategory(undefined, [example]));
+        }
+        return exampleCategoryDefinitions.map((exampleCategoryDefinition) => {
+            const exampleValues = { morphemeValues: {} };
+            const matchingExamples = examples.filter((example) => {
+                return exampleCategoryDefinition.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
+                    example.categories?.includes(exampleCategoryDefinition.name);
+            });
+            return new ExampleCategory(exampleCategoryDefinition.name, matchingExamples, exampleCategoryDefinition.comprehensive);
+        });
     }
 }

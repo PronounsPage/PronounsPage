@@ -271,14 +271,14 @@ const kinds: SearchKind[] = [
                         content: translator.translateList('links.zine.info').join(' '),
                     });
                 }
+            }
 
-                if (config.links.blog) {
-                    addDocument({
-                        url: `/${encodeURIComponent(config.links.blogRoute)}`,
-                        title: translator.translate('links.blog'),
-                        content: '',
-                    });
-                }
+            if (config.blog?.enabled) {
+                addDocument({
+                    url: `/${encodeURIComponent(config.blog.route)}`,
+                    title: translator.translate('links.blog'),
+                    content: '',
+                });
             }
 
             if (config.english.enabled) {
@@ -336,17 +336,6 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.people.enabled) {
-                addDocument({
-                    url: `/${encodeURIComponent(config.people.route)}`,
-                    title: translator.translate('people.headerLonger'),
-                    content: [
-                        translator.translate('people.description'),
-                        ...translator.translateList('people.info'),
-                    ].join(' '),
-                });
-            }
-
             if (config.contact.enabled && config.contact.team.enabled) {
                 addDocument({
                     url: `/${encodeURIComponent(config.contact.team.route)}`,
@@ -360,7 +349,7 @@ const kinds: SearchKind[] = [
                         translator.translate('home.mission.respect'),
                         translator.translate('home.mission.inclusivity'),
                         `${translator.translate('contact.contribute.intro')}:`,
-                        ...['entries', 'translations', 'version', 'technical'].map((area) => {
+                        ...['entries', 'translations', 'version', 'technical', 'extend', 'content'].map((area) => {
                             const header = translator.translate(`contact.contribute.${area}.header`);
                             const description = translator.translate(`contact.contribute.${area}.description`);
                             return `${header}: ${clearMF2(description)}`;
@@ -453,12 +442,10 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.api?.enabled) {
-                addDocument({
-                    url: `/${encodeURIComponent(config.api.route)}`,
-                    title: translator.translate('api.header'),
-                });
-            }
+            addDocument({
+                url: 'https://docs.api.pronouns.page',
+                title: translator.translate('api.header'),
+            });
 
             {
                 const dom = new JSDOM(await $fetch('/license'));
@@ -741,7 +728,7 @@ const kinds: SearchKind[] = [
                     id,
                     kind: this.kind,
                     url: `/${config.faq.route}#${key}`,
-                    title: question,
+                    title: clearMF2(question),
                     content: answer.map((text) => clearMF2(text)).join(' '),
                 };
             });
@@ -750,7 +737,7 @@ const kinds: SearchKind[] = [
     {
         kind: 'blog',
         async getDocuments(config) {
-            if (!config.links.enabled || !config.links.blog) {
+            if (!config.blog?.enabled) {
                 return [];
             }
 
@@ -758,11 +745,11 @@ const kinds: SearchKind[] = [
             for (const post of (await getPosts(config))) {
                 const content = await renderPost(config.locale, post.data.slug);
                 const text = JSDOM.fragment(content ?? '').textContent;
-                if (text !== null && config.links.enabled && config.links.blog) {
+                if (text !== null) {
                     documents.push({
                         id: documents.length,
                         kind: this.kind,
-                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.data.slug}`,
+                        url: `/${encodeURIComponent(config.blog.route)}/${post.data.slug}`,
                         title: post.data.title,
                         date: post.data.publishedDate,
                         authors: post.data.authors,
@@ -903,7 +890,7 @@ export default defineEventHandler(async (event) => {
     if (queryValidation !== undefined) {
         throw createError({
             status: 400,
-            statusMessage: 'Bad Request',
+            statusText: 'Bad Request',
         });
     }
 

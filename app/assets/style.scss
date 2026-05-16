@@ -50,6 +50,7 @@ $fa-font-path: "~@fortawesome/fontawesome-pro/webfonts";
 @import "~@fortawesome/fontawesome-pro/scss/brands";
 
 @import "./nouns";
+@import "./grid";
 @import "./blog";
 
 @import "./glass";
@@ -227,6 +228,13 @@ form[inert] {
     z-index: 98;
 }
 
+@include media-breakpoint-up('xxl') {
+    .section-wide {
+        margin-left: -5rem;
+        margin-right: -5rem;
+    }
+}
+
 @include media-breakpoint-up('lg') {
     .table-wide {
         margin-left: calc(-50vw + 50% + 3rem);
@@ -349,7 +357,7 @@ form[inert] {
 
 body:not(.reduced-colours) {
     @each $name, $value in $colours {
-        .colour-#{$name} {
+        .colour-#{$name}:not(.spoiler:not(:hover)) {
             color: map.get($value, 'light') !important;
         }
     }
@@ -412,6 +420,10 @@ body:not(.reduced-colours) {
     scroll-margin-top: 6 * $spacer;
 }
 
+.text-inherit {
+    color: inherit !important;
+}
+
 body:has(dialog[open]) {
     overflow: hidden;
 }
@@ -437,4 +449,8 @@ textarea.form-control-sm {
             background-image: none !important;
         }
     }
+}
+
+.cursor-default {
+    cursor: default;
 }

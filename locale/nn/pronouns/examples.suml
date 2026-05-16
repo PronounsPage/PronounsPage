@@ -1,0 +1,57 @@
+- 'Eg synest {#morpheme name=pronoun_subject /} er veldig snill.'
+-
+    text: '{#morpheme name=pronoun_subject capitalise=true /} fortalde meg at huset er {#morpheme name=possessive /}.'
+    categories: ['possessiv']
+-
+    text: |
+        .input {$pronoun.kind :string}
+        .match $pronoun.kind
+        * {{Eg spurde {#morpheme name=pronoun_object /} om eg kunne låne blyanten {#morpheme name=possessive /}.}}
+        null {{Eg spurde {#morpheme name=pronoun_object /} om eg kunne låne blyanten til {#morpheme name=pronoun_object /}.}}
+    categories: ['possessiv']
+-
+    text: |
+        .input {$pronoun.kind :string}
+        .match $pronoun.kind
+        * {{Eg og {#morpheme name=pronoun_subject /} vil jobbe saman med prosjekta {#morpheme name=possessive /}.}}
+        null {{Eg og {#morpheme name=pronoun_subject /} vil jobbe saman med {#morpheme name=pronoun_subject /} sine prosjekt.}}
+    categories: ['possessiv']
+- 'Kan eg ringje {#morpheme name=pronoun_object /} etter at {#morpheme name=pronoun_subject /} har ete middagen sin?'
+-
+    text: |
+        .input {$pronoun.kind :string}
+        .match $pronoun.kind
+        * {{Har du sett {#morpheme name=pronoun_object /}? Eg må levere boka {#morpheme name=possessive /} tilbake til {#morpheme name=pronoun_subject /}.}}
+        null {{Har du sett {#morpheme name=pronoun_object /}? Eg må levere {#morpheme name=pronoun_subject /} si bok tilbake.}}
+    categories: ['possessiv']
+- '{#morpheme name=pronoun_subject capitalise=true /} mista lommeboka si i går.'
+-
+    text: |
+        .input {$pronoun.kind :string}
+        .match $pronoun.kind
+        * {{Eg gav {#morpheme name=pronoun_object /} planta {#morpheme name=possessive /} fordi {#morpheme name=pronoun_subject /} like gjerde den.}}
+        null {{Eg gav {#morpheme name=pronoun_object /} {#morpheme name=possessive /} plante fordi {#morpheme name=pronoun_subject /} like gjerde den.}}
+    categories: ['possessiv']
+- 'Domaren sa at {#morpheme name=pronoun_object /} viser mykje respekt.'
+- 'Etter forelesninga takka {#morpheme name=pronoun_subject /} læraren for hjelpa.'
+- 'Kven meinte du at {#morpheme name=pronoun_subject /} ville ha med på turen?'
+-
+    text: 'Vennene til {#morpheme name=pronoun_object /} hjelpte {#morpheme name=pronoun_object /} med å jobbe på bilen.'
+    categories: ['possessiv']
+-
+    text: 'Kan du overlevere {#morpheme name=possessive /} bok til {#morpheme name=pronoun_object /}?'
+    categories: ['possessiv']
+-
+    text: |
+        .input {$pronoun.kind :string}
+        .match $pronoun.kind
+        * {{Mora til {#morpheme name=pronoun_object /} er meir stolt av {#morpheme name=possessive /} prestasjon.}}
+        null {{{#morpheme name=pronoun_subject /} si mor er meir stolt av {#morpheme name=possessive /} prestasjon.}}
+    categories: ['possessiv']
+-
+    text: |
+        .input {$pronoun.kind :string}
+        .match $pronoun.kind
+        * {{{#morpheme name=pronoun_subject capitalise=true /} grét då {#morpheme name=pronoun_subject /} sa at innsatsen {#morpheme name=possessive /} ikkje var nok.}}
+        null {{{#morpheme name=pronoun_subject /} grét då {#morpheme name=pronoun_subject /} sa at {#morpheme name=possessive /} sin innsats ikkje var nok.}}
+    categories: ['possessiv']

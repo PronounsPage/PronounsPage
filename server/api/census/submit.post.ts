@@ -2,7 +2,6 @@ import type { H3Event } from 'h3';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
 import type { Config } from '~~/locale/config.ts';
 
@@ -46,8 +45,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const config = await loadConfig(locale);
     const body = await readBody(event);
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
-    const { user, rawUser } = await useAuthentication(event);
+    const { user } = await useAuthentication(event);
 
     const answers = JSON.parse(body.answers);
     const writins = JSON.parse(body.writins);
@@ -74,7 +72,7 @@ export default defineEventHandler(async (event: H3Event) => {
             ${buildCensusFingerprint(event)}
         )`);
 
-    await auditLog(auditDb, { user, rawUser }, 'census/submitted_answer');
+    await auditLog(event, 'census/submitted_answer');
 
     return id;
 });

@@ -84,4 +84,5 @@ const nestingMarkups: Record<string, (children: (VNode | string)[], options: Rec
     code: (children) => h('code', children),
     underline: (children) => h('u', children),
     kbd: (children) => h('kbd', children),
+    small: (children) => h('small', children),
 };

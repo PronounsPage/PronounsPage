@@ -93,9 +93,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: false
 
@@ -106,7 +103,6 @@ faq:
 links:
     enabled: false
     route: 'links'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -190,7 +186,6 @@ links:
     mediaMentions: []
     # TODO add https://ingeveb.org/blog/be-yourself-with-a-little-help
     recommended: []
-    blog: false
 
 contact:
     enabled: true

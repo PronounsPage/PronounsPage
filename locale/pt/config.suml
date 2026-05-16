@@ -142,9 +142,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: false
 
@@ -156,7 +153,6 @@ links:
     enabled: true
     split: false
     route: 'ligações'
-    blogRoute: 'blog'
     links:
         -
             icon: 'comment-alt-edit'
@@ -170,7 +166,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
     academic:
         generic:
             name: ~

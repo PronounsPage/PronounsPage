@@ -1,0 +1,7 @@
+- '{#morpheme name=subject /} رسّام{#morpheme name=noun_end /} مبدع{#morpheme name=noun_end /}.'
+- '{#morpheme name=subject /} {#morpheme name=verb_start /}أكل{#morpheme name=present /} التفاحة.'
+- '{#morpheme name=subject /} ذهب{#morpheme name=past /} إلى المعرض.'
+- '{#morpheme name=subject /} سوف {#morpheme name=verb_start /}كتب{#morpheme name=future /} رسالة.'
+- 'اقرئ{#morpheme name=order /} الدرس كي تنجح{#morpheme name=order /} في الإمتحان.'
+- 'سألت{#morpheme name=absent /} إذا كان بإمكاني استعارة قلم{#morpheme name=absent /}.'
+- '{#morpheme name=direct /} قل{#morpheme name=direct_verb /} لي أن الهاتف ل{#morpheme name=direct_possessive /}. '

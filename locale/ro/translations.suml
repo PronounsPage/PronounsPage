@@ -700,7 +700,7 @@ contact:
         technical:
             header: 'Trimite un pull request'
             description: >
-                Sarcinile tehnice sunt gestionate pe {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}această tablă kanban{/link}.
+                Sarcinile tehnice sunt gestionate pe {#link to=|/kanban|}această tablă kanban{/link}.
                 Doar alege o sarcină neasociată din coloana “To Do”, asociază-ți-o și apucă-te să lucrezi la ea.
                 Să nu-ți fie frică să pui întrebări!
             footer: 'Sarcini tehnice'
@@ -907,9 +907,9 @@ profile:
     column: 'Coloana'
     opinions:
         header: 'Legendă/opinii'
-        description: 'Descriere…'
+        description: 'Descriere'
+        colour: 'Culoarea fontului'
         colours:
-            _: '(Culoarea fontului…)'
             pink: 'Roz'
             red: 'Roșu'
             orange: 'Portocaliu'
@@ -920,8 +920,8 @@ profile:
             teal: 'Albastru-verzui'
             purple: 'Mov'
             brown: 'Maro'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
             bold-italics: 'Îngroșat italic'
             bold: 'Îngroșat'
             italics: 'Italic'
@@ -1379,8 +1379,6 @@ table:
 
 api:
     header: 'API public'
-    example: 'Exemplu'
-    query: 'Parametrii' # „Query string parameters”
 
 quotation:
     start: '„'
@@ -1845,7 +1843,7 @@ calendar:
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Ziua Vizibilității Spectrului Aromantic{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Ziua Vizibilității Non-monogamiei{/link}'
         omnisexual_day: 'Ziua Vizibilității Omnisexualității'
-    banner: 'Celebrăm/Comemorăm'
+    banner: 'Celebrăm/​Comemorăm'
     celebrating_custom: 'e celebrat'
     celebrating_day: 'e celebrat pe'
     celebrating_week: 'e celebrat în'

@@ -88,6 +88,10 @@ const LINK_PROVIDERS: Record<string, LinkProvider> = {
         regex: '^https?://(?:www.)?matrix\\.to/#/([^/?]+)',
         icon: 'https://raw.githubusercontent.com/vector-im/logos/master/matrix/matrix-favicon.png',
     },
+    stoat: {
+        regex: '^https?://(?:www.)?stt\\.gg/([^/?]+)',
+        icon: 'https://stoat.chat/favicon-stoat.svg',
+    },
 };
 
 export interface NiceLink extends Omit<LinkProvider, 'icon'> {

@@ -482,7 +482,7 @@ contact:
         technical:
             header: '풀 요청 제출하기'
             description: >
-                기술 작업은 {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}이 칸반 보드{/link}에서 관리됩니다. "To Do"열에서 할당이 돼있지 않은 작업들 중 한 직접 자신에게
+                기술 작업은 {#link to=|/kanban|}이 칸반 보드{/link}에서 관리됩니다. "To Do"열에서 할당이 돼있지 않은 작업들 중 한 직접 자신에게
                 할당하고 작업을 시작하세요. 질문이 있으면 주저하지 말고 물어 주세요.
             footer: '기술 작업'
         design:
@@ -637,17 +637,17 @@ profile:
     wordsColumnHeader: '열 헤더'
     opinions:
         header: '범례/의견'
-        description: '설명…'
+        description: '설명'
+        colour: '글꼴 색깔'
         colours:
-            _: '(글꼴 색깔…)'
             pink: '분홍'
             red: '빨강'
             orange: '주황'
             green: '초록'
             blue: '파랑'
             grey: '회색'
+        style: '스타일'
         styles:
-            _: '(스타일…)'
             bold: '볼드체'
             italics: '이탤릭체'
             small: '작은체'
@@ -868,8 +868,6 @@ table:
 
 api:
     header: '공개 API'
-    example: '예시'
-    query: '쿼리 문자열 매개변수'
 
 quotation:
     start: '“'

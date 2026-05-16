@@ -152,9 +152,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: true
     route: 'english'
@@ -168,7 +165,6 @@ links:
     enabled: true
     split: true
     route: 'ligiloj'
-    blogRoute: 'blogo'
     links:
         -
             icon: 'globe-europe'
@@ -206,9 +202,13 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
     zine:
         enabled: false
+
+blog:
+    enabled: true
+    route: 'blogo'
+    integrateIntoLinks: true
 
 contact:
     enabled: true

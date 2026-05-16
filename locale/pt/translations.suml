@@ -6,6 +6,8 @@ home:
     link: 'Início'
     header: 'Pronomes'
     headerLong: 'Lista de pronomes'
+    welcome: 'Bem-vinde a pronouns.page!'
+    intro: 'Estamos criando uma fonte de informação sobre a linguagem não-binária e neutra em relação ao gênero.'
     skipToContent: 'Pular para o conteúdo'
     why: 'Por que os pronomes importam?'
     about:
@@ -452,7 +454,7 @@ contact:
         technical:
             footer: 'Tarefas Técnicas'
             description: >
-                Trabalhos mais técnicos são gerenciados {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|} neste painel Kanban{/link}.
+                Trabalhos mais técnicos são gerenciados {#link to=|/kanban|} neste painel Kanban{/link}.
                 Basta escolher uma tarefa na coluna "To Do", atribuí-la a si mesme e começar a trabalhar nela. Se tiver
                 alguma dúvida, pergunte-nos.
             header: 'Solicite alterações no código '
@@ -487,6 +489,7 @@ translationMode:
     translate: 'Traduzir {$key}'
     base: 'Texto original'
     translation: 'Tradução'
+    preview: 'Prévia'
     commit: 'Enviar mudanças'
     revert: 'Reverter mudanças'
     pause: 'Pausar Modo de Tradução'
@@ -523,6 +526,9 @@ user:
         instancePlaceholder: 'Instância'
         domainPlaceholder: 'Domain'
         deprecated: 'Método obsoleto'
+        deprecationNotice: >
+            Não damos mais suporte a este fornecedor de autenticação e consequentemente poderemos removê-lo futuramente.
+            Certifique-se de que tenha um método de login alternativo disponível. Para mais detalhes, acesse
         broken: 'Corrompido 😢'
         brokenNotice: >
             Estamos tendo problemas técnicos com o método de autenticação… Por favor, faça login com e-mail ou outro
@@ -646,6 +652,12 @@ profile:
         instruction: 'Você pode bloquear uma pessoa visitando o perfil dela.'
     description: 'Descrição'
     names: 'Nomes'
+    namesInfo: >
+        Você pode inserir seus {#bold}nomes{/bold} ou {#bold}iniciais{/bold} com sua devida grafia e, opcionalmente,
+        junto de sua respectiva pronúncia. Tenha em mente de que precisará especificar a pronunciação em AFI (Alfabeto
+        Fonético Internacional) para que os mesmos sejam reconhecidos em um formato universal. Caso um dos sintetizadores
+        de voz escolhidos não reproduzam a pronúncia correta, você pode tentar trocar para um diferente ou desativar esta
+        opção completamente se ficarem fora de sintonia.
     pronouns: 'Pronomes'
     pronounsInfo: >
         Pode introduzir um {#bold}conjunto{/bold} (p. ex. “ele” ou “ê/elu/e”)
@@ -713,9 +725,9 @@ profile:
     opinions:
         header: 'Legenda/opiniões'
         custom: 'customizados, adicionados por usuárie:'
-        description: 'Descrição…'
+        description: 'Descrição'
+        colour: 'Cor da fonte'
         colours:
-            _: '(Cor da fonte…)'
             pink: 'Rosa'
             red: 'Vermelho'
             orange: 'Laranja'
@@ -726,8 +738,8 @@ profile:
             purple: 'Roxo'
             brown: 'Marrom'
             grey: 'Cinza'
+        style: 'Estilo'
         styles:
-            _: '(Estilo…)'
             bold-italics: 'Negrito e itálico'
             bold: 'Negrito'
             italics: 'Itálico'
@@ -1039,8 +1051,6 @@ table:
 
 api:
     header: 'API pública '
-    example: 'Exemplo'
-    query: 'Query string parameters'
 
 quotation:
     start: '“'
@@ -1208,6 +1218,57 @@ flags_alt:
         Uma bandeira retangular com seis listras horizontais de mesma largura: vermelha, laranja, amarela, verde, azul e
         roxa; uma divisa (triangular) no lado esquerdo, composta pelas seguintes cores (à partir da esquerda): amarela
         com um círculo roxo, branca, rosa, azul clara, marrom, preta
+    Queer: >
+        Uma bandeira retangular com seis listras horizontais de mesma largura: vermelha, laranja, amarela, verde, azul e
+        roxa.
+    Queer_: >
+        Uma bandeira retangular com fundo branco marfim e dois símbolos em V apontados para baixo: rosa claro e roxo
+        desbotado.
+    Queerian: >
+        Uma bandeira retangular com fundo preto e quatro símbolos em V apontados para baixo: branco marfim, rosa claro,
+        roxo azulado e roxo.
+    Queerplatonic: 'Uma bandeira retangular com cinco listras horizontais de mesma largura: amarela, rosa, branca, cinza e preta.'
+    Quoiromantic: 'Uma bandeira retangular com quatro listras horizontais de mesma largura: preta, verde, azul e cinza.'
+    Sapphic: >
+        Uma bandeira retangular com três listras horizontais de mesma largura: rosa, branca e rosa; com a sobreposição do
+        símbolo de uma flor roxa no centro.
+    Sapphic_: 'Uma bandeira retangular com quatro listras horizontais de mesma largura: roxa, rosa, amarela e verde.'
+    Sexuality_Questioning: >
+        Uma bandeira retangular com listras horizontais de diferentes larguras: vermelha, laranja e amarela (menores);
+        branca (maior); verde azulada, rosa clara e rosa (menores).
+    Straight_Ally: >
+        Uma bandeira retangular com seis listras horizontais de mesma largura: vermelha, laranja, amarela, verde, azul e
+        roxa; com a sobreposição de um símbolo em V apontado para cima.
+    Toric: >
+        Uma bandeira retangular com cinco listras horizontais de mesma largura: rosa, rosa clara, azul clara, verde clara
+        e verde; com a sobreposição do símbolo de Marte (♂️) junto à sua versão não-binária (um círculo com um
+        asterisco).
+    Transfeminine: >
+        Uma bandeira retangular com sete listras horizontais criando um gradiente com a cor azul no topo, para um rosa no
+        meio, até o azul em sua base.
+    Transgender: 'Uma bandeira retangular com cinco listras horizontais de mesma largura: azul, rosa, branca, rosa e azul.'
+    Transmasculine: >
+        Uma bandeira retangular com sete listras horizontais criando um gradiente com a cor rosa no topo, para um azul no
+        meio, até o rosa em sua base.
+    Transneutral: >
+        Uma bandeira retangular com sete listras horizontais criando um gradiente com a cor azul no topo, para um amarelo
+        no meio, até o rosa em sua base.
+    Trigender: 'Uma bandeira retangular com cinco listras de mesma largura: rosa, roxa, verde, roxa e rosa.'
+    Trixic: >
+        Uma bandeira retangular com cinco listras horizontais de mesma largura: rosa, rosa clara, rosa alaranjada,
+        laranja clara e laranja; Com a sobreposição do símbolo de Vênus (♀) junto à sua versão não-binária (um círculo
+        com um asterisco).
+    Two_Spirit: >
+        Uma bandeira retangular com seis listras horizontais de mesma largura: preta, branca, amarela, vermelha, azul e
+        verde. No centro há um símbolo de sol na coloração preta, juntamente com o símbolo de uma meia-lua de mesma cor.
+    Two_Spirit_: >
+        Uma bandeira retangular com seis listras horizontais de mesma largura: vermelha, laranja, amarela, verde, azul e
+        roxa; com a sobreposição de duas penas e um círculo em seu centro.
+    Xenogender: >
+        Uma bandeira retangular com sete listras horizontais de mesma largura: vermelha, vermelha clara, laranja,
+        amarela, azul, violeta e roxa. Ao centro, há um símbolo referente a um arco-íris de quatro listras, com suas
+        partes de baixo conectadas à uma linha horizontal. No meio do mesmo símbolo há uma estrela invertida de cinco
+        pontas.
     _black-ribbon: 'Uma fita preta'
     _Butch: >
         Uma bandeira retangular com sete listras horizontais de igual largura, formando um gradiente do azul cinza
@@ -1218,6 +1279,34 @@ flags_alt:
     _sex-work: 'Um guarda-chuva vermelho aberto'
     _yellow-ribbon: 'Uma fita amarela'
     _zaimki: 'Logotipo do pronouns.page: duas letras “P” estilizadas, a primeira girada em 180°'
+    Polyamorous_: >
+        Uma bandeira retangular com três listras horizontais de mesma largura: azul, vermelha e preta; com um emblema no
+        centro: uma letra pi (π) amarela.
+    Polyamorous__: >
+        Uma bandeira retangular com quatro listras horizontais de mesma largura: verde clara, verde escura, azul clara e
+        azul escura; com um emblema no centro: um coração branco entrelaçado ao símbolo do infinito (∞).
+    Polyamorous___: >
+        Uma bandeira retangular com três listras horizontais de mesma largura: azul, vermelha e preta; com um emblema no
+        centro: um coração amarelo entrelaçado ao símbolo do infinito (∞).
+    Polyamorous____: >
+        Uma bandeira retangular com três listras horizontais de mesma largura: azul, vermelha e roxa escura; e um símbolo
+        em V (triangular) nos pontos de seu lado esquerdo entre as listras do topo e do meio; com um emblema de coração
+        amarelo no quadrante superior esquerdo, rotacionado em 90°.
+    Polyromantic: >
+        Uma bandeira retangular com três listras horizontais de mesma largura: rosa, verde e azul; com a sobreposição do
+        símbolo de um coração no meio, que faz com que as cores dentro de si sejam mais vibrantes e, do lado de fora –
+        discretas.
+    Polysexual: 'Uma bandeira retangular com três listras horizontais de mesma largura: rosa, verde e azul.'
+    Pomoromantic: >
+        Uma bandeira retangular com sete listras horizontais de mesma largura: rosa, rosa clara, branca, verde clara,
+        branca, rosa clara e rosa.
+    Pomosexual: >
+        Uma bandeira retangular com sete listras horizontais de mesma largura: rosa, rosa clara, branca, roxa clara,
+        branca, rosa clara e rosa.
+    Progress_Pride: >
+        Uma bandeira retangular com seis listras horizontais de mesma largura: vermelha, laranja, amarela, verde, azul e
+        roxa; com um símbolo em V (triangular) em seu lado esquerdo, composto de listras das seguintes cores (da esquerda
+        para direita): branca, rosa, azul clara, marrom e preta.
 
 calendar:
     header: 'Calendário'
@@ -1374,7 +1463,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Dia da Visibilidade Arromântica{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Dia da Visibilidade da Arromanticidade{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Dia da Visibilidade para a Não-monogamia{/link}'
-    banner: 'Hoje celebramos/comemoramos'
+    banner: 'Hoje celebramos/​comemoramos'
     celebrating_custom: 'celebra-se'
     celebrating_day: 'celebra-se em'
     celebrating_week: 'celebra-se em'

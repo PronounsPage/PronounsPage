@@ -95,9 +95,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: false
 
@@ -108,7 +105,6 @@ faq:
 links:
     enabled: false
     route: 'links'
-    blogRoute: 'blog'
     academic: {}
     links:
         -
@@ -119,7 +115,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
 
 contact:
     enabled: true

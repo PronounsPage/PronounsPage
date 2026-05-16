@@ -1,5 +1,7 @@
 import type { Category } from '#shared/classes.ts';
+import type { ExampleCategoryDefinition } from '#shared/language/examples.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
+import type { MutualAidCategory } from '#shared/mutualAid.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -35,7 +37,6 @@ export interface Config {
     inclusive: Toggable<InclusiveConfig>;
     terminology: Toggable<TerminologyConfig>;
     names: Toggable<NamesConfig>;
-    people: Toggable<PeopleConfig>;
     english: Toggable<EnglishConfig>;
     faq: Toggable<FaqConfig>;
     links: Toggable<LinksConfig>;
@@ -46,10 +47,10 @@ export interface Config {
     profile: Toggable<ProfileConfig>;
     calendar?: Toggable<CalendarConfig>;
     census: Toggable<CensusConfig>;
-    blog?: BlogConfig;
+    blog?: Toggable<BlogConfig>;
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
-    api?: Toggable<ApiConfig>;
+    mutualAid?: Toggable<MutualAidConfig>;
     /**
      * Configuration to be set if this locale represents a macrolanguage. A
      * macrolanguage is a language that has multiple individual languages that
@@ -114,8 +115,8 @@ export interface IndividualLanguageConfig {
 }
 
 export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'
-    | 'people' | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
-    | 'census' | 'ads';
+    | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar' | 'blog'
+    | 'census' | 'ads' | 'mutualAid';
 
 export type ConfigWithEnabled<M extends ConfigModule> = Config & {
     [K in M]: { enabled: true };
@@ -185,7 +186,7 @@ export interface PronounsConfig {
     /**
      * how to group example sentences. if not present, all example sentences are shown
      */
-    exampleCategories?: ExampleCategory[];
+    exampleCategories?: ExampleCategoryDefinition[];
     /**
      * configuration for generated pronouns
      */
@@ -227,23 +228,6 @@ export interface PronounsConfig {
      * configure subdomains and paths so that the link reads like a sentence
      */
     sentence?: PronounsSentenceConfig;
-}
-
-interface ExampleCategory {
-    /**
-     * short description of the category (translated)
-     */
-    name: string;
-    /**
-     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme.
-     * if not present, example categories must be assigned to examples using the comma-separated "categories" column in examples.tsv
-     */
-    morphemes?: string[];
-    /**
-     * whether this category is only shown in comprehensive view
-     * @default false
-     */
-    comprehensive?: boolean;
 }
 
 interface PronounsGeneratorConfig {
@@ -542,13 +526,6 @@ interface NamesConfig {
     namedays: boolean;
 }
 
-interface PeopleConfig {
-    /**
-     * route path for people page (translated)
-     */
-    route: string;
-}
-
 interface EnglishConfig {
     /**
      * route path for english explanation page (typically in english)
@@ -594,10 +571,6 @@ interface LinksConfig {
      */
     route: string;
     /**
-     * route path for blog (translated)
-     */
-    blogRoute: string;
-    /**
      * route path for academic sources (translated)
      */
     academicRoute?: string;
@@ -610,14 +583,9 @@ interface LinksConfig {
      */
     translinguisticsRoute?: string;
     /**
-     * whether blog is enabled
-     */
-    blog: boolean;
-    /**
      * @default false
      */
     split?: boolean;
-    splitBlog?: boolean;
     links: Link[];
     academic: Record<string, LinkCategory>;
     mediaGuests: Link[];
@@ -808,6 +776,11 @@ interface ContactTeamConfig {
      * route path for team (translated)
      */
     route: string;
+    /**
+     * blog slugs for awards received by the collective
+     * @items.format blog-slug
+     */
+    awards?: string[];
 }
 
 interface WorkshopsConfig {
@@ -969,10 +942,13 @@ interface CensusBaseQuestion {
      * configuration for how this question appears in census reports
      */
     report?: boolean | {
-        also_aggregates?: boolean;
+        aggregates?: 'included' | 'separate';
         remove_underscores?: boolean;
         transition_only?: boolean;
-        sentiment?: boolean;
+        sentiment?: boolean | Record<string, number>;
+        groups?: Record<string, unknown>;
+        comparisonKey?: string;
+        comparison?: Record<string, string>;
     };
 }
 
@@ -1016,10 +992,19 @@ export interface Aggregate {
 
 interface BlogConfig {
     /**
-     * shortcuts of blog entries directly accessible from the page route
+     * route path for blog (translated)
+     */
+    route: string;
+    /**
+     * {@code false} or absent: blog has its own navigation item
+     * {@code true}: blog is included as child item under links
+     */
+    integrateIntoLinks?: boolean;
+    /**
+     * shortcuts of blog entries directly accessible from the page root
      * (key is the defined shortcut, value is a valid blog slug)
      */
-    shortcuts: Record<string, string>;
+    shortcuts?: Record<string, string>;
     /**
      * keep the full path (with the blog route path) for a blog entry even though a shortcut exists.
      * items are valid blog slugs
@@ -1037,14 +1022,16 @@ interface RedirectConfig {
     to: string;
 }
 
-interface ApiConfig {
+type MutualAidStaticItem = { title: string; link: string };
+
+interface MutualAidConfig {
+    enabled: boolean;
     /**
-     * route path for api documentation (translated)
+     * route path for the mutual aid page (translated)
      */
     route: string;
     /**
-     * example routes for the api
-     * (key is a predefined endpoint descriptor, value are several route paths with concrete examples)
+     * static content blocks displayed per category (header labels or external links)
      */
-    examples: Record<string, string[]>;
+    static?: Partial<Record<MutualAidCategory, MutualAidStaticItem[]>>;
 }

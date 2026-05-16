@@ -71,9 +71,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: false
 
@@ -85,7 +82,6 @@ links:
     enabled: true
     split: false
     route: 'linkek'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -96,7 +92,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
     zine:
         enabled: false
 

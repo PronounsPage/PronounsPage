@@ -23,14 +23,7 @@ export default defineEventHandler(async (event) => {
 
     const { isGranted } = await useAuthentication(event);
 
-    if (!getRouterParam(event, 'id')?.endsWith('.png')) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
-    }
-
-    const id = getRouterParam(event, 'id')!.replace(/\.png$/, '');
+    const id = getRouterParam(event, 'id')!;
     const db = useDatabase(event);
     const nounRow = await db.get<NounRow>(SQL`
         SELECT * FROM nouns
@@ -41,10 +34,7 @@ export default defineEventHandler(async (event) => {
     `);
 
     if (!nounRow) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     const noun = buildNoun(parseNounRow(nounRow), config, nounsData);
@@ -120,6 +110,7 @@ export default defineEventHandler(async (event) => {
         height - padding + 10,
     );
 
-    setResponseHeader(event, 'content-type', mime);
+    setHeader(event, 'content-type', mime);
+    setHeader(event, 'content-disposition', `inline; filename="noun-${id}.png"`);
     return canvas.toBuffer(mime);
 });

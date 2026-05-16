@@ -6,6 +6,8 @@ home:
     link: 'Hejmpaĝo'
     header: 'Pronomoj'
     headerLong: 'Listo de pronomoj'
+    welcome: 'Bonvenon al pronouns.page!'
+    intro: 'Ni kreas fonton de informoj pri nebinara kaj genroneŭtrala lingvo.'
     skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
@@ -27,7 +29,7 @@ home:
             tutege malamas la nomon kaj pli ŝatas esti Katrino. Kaj same estas pri pronomoj – se vi ne volas esti
             malĝentila al iu, bonvolu alparoli rin ĝuste. La sola malsamo estas, ke ni kutime scias oniajn nomojn, sed ne
             oniajn pronomojn. Ni prezentas nin per nomo, sed ne per pronomo. Ni ŝanĝu tion!
-    pronouns: 'Listo de popularaj pronomoj'
+    pronouns: 'Listo de pronomoj'
     generator:
         header: 'Generilo'
         description: >
@@ -244,27 +246,19 @@ terminology:
     definition: 'Signifo'
     info:
         - >
-            En multaj lingvoj terminoj rilataj al {#link to=|/terminologio?filter=glat|}GLATIK+{/link} ofte venas el la angla. En
-            Esperanto krom vortoj kiel {#link to=|/terminologio?filter=gejo|}gejo{/link}, kiuj enkondukas novajn radikojn, estas ankaŭ
-            tiaj kiel {#link to=|/terminologio?filter=samseksemo|}samseksemo{/link}, kiuj uzas ekzistantajn radikojn. Ĉi tiu glosaro
-            prezentas terminojn, ties difinojn kaj ekvivalentojn en aliaj lingvoj.
+            Ĉi tiu terminaro prezentas kaj difinas esperantajn {#link to=|/terminologio?filter=glat|}GLAT-ajn{/link}
+            terminojn kaj proponatajn de Pronomejo.net kaj jam uzatajn. Ĝi unuavice uzas la {#link
+            to=|/terminologio?filter=iĉismo|}sufikson «-iĉ»{/link} kaj distingas inter {#link
+            to=|/terminologio?filter=genro|}genro{/link} kaj {#link to=|/terminologio?filter=sekso|}sekso{/link}. Multaj
+            terminoj kaj la maniero esperantigi anglalingvajn terminojn venas el la «{#link
+            to=|https://tersiso.net/|}Terminaro pri Seksa Identeco kaj Seksa Orientiĝo{/link}» de Markos KRAMER kaj Robin
+            VAN DER VLIET (kiu mem unuavice uzas la radikon «seks» celante genron).
         - >
-            Memoru, ke pro sia naturo identecoj estas subjektivaj kaj flekseblaj. La komunumo kolektis ĉi tie la plej
-            vaste akceptitajn difinojn de kviraj terminoj, sed la terminaro ne estu traktata kiel aŭtoritato pri la temo.
-            La sola aŭtoritato pri onia identeco kaj vortoj plej taŭge ĝin eksplikantaj estas… oni mem.
-        - >
-            Prezentataj ĉi tie esperantaj {#bold}nomoj de orientiĝoj{/bold}, kaj {#link to=|/terminologio?filter=seksa
-            orientiĝo|}seksaj{/link} kaj {#link to=|/terminologio?filter=romantika orientiĝo|}romantikaj{/link}, finiĝas per «-emo» (ekz.
-            {#link to=|/terminologio?filter=neromantikemo|}neromantikemo{/link}). Ĉiam eblas el ili fari adjektivan formon («-ema», ekz.
-            neromantikema) aŭ uzi la finaĵon «-ulo» por nomi homon apartenantan al iu orientiĝo (ekz. neromantikemulo =
-            neromantikema persono).
-        - >
-            Norma Esperanto ne distingas inter sekso kaj genro, ĝi uzas la vorton «sekso» por ambaŭ, eventuale klarigante
-            la duan kiel «socia sekso» aŭ simile, dum «genro» signifas ne homan sed gramatikan genron (kaj alian
-            nerilatan biologian kategorion, vidu en {#link to=|https://vortaro.net/#genro_kd|}PIV{/link}). Pro tio multe da homoj anstataŭ
-            «{#link to=|/terminologio?filter=transgenreco|}transgenrulo{/link}» diras «transseksulo», kies angla ekvivalento havas
-            {#link to=|/terminologio?filter=transgenreco|}alian, polemikan signifon{/link}. {#bold}Tamen lastatempe ekuziĝis la nova
-            signifo de «genro»{/bold} funkcianta same kiel la angla «gender» kaj ĝi estas uzata en ĉi tiu terminaro.
+            La difinoj estas bazitaj ĉefe sur la anglalingva terminaro de {#link
+            to=|https://en.pronouns.page/terminology|}Pronouns.page{/link}. Memoru, ke pro sia naturo identecoj estas
+            subjektivaj kaj flekseblaj. La komunumo kolektis ĉi tie la plej vaste akceptitajn difinojn de kviraj
+            terminoj, sed la terminaro ne estu traktata kiel aŭtoritato pri la temo. La sola aŭtoritato pri onia identeco
+            kaj vortoj plej taŭge ĝin eksplikantaj estas… oni mem.
 faq:
     header: 'Oftaj demandoj'
     headerLong: 'Oftaj demandoj'
@@ -273,14 +267,14 @@ faq:
             question: 'Kio estas neduumeco?'
             answer:
                 - >
-                    Genro estas multe pli komplika ol simpla distingo inter iĉa (vira) kaj ina (virina). Eĉ el tute
+                    Genro estas multe pli kompleksa ol simpla distingo inter iĉa (vira) kaj ina (virina). Eĉ el tute
                     biologia vidpunkto oni distingas kromosoman sekson, genetikan sekson, hormonan sekson, fenotipan
                     sekson… Tiuj ne necese estas kongruaj kun unu la alia; ili ne devas esti duumecaj. Kaj kiam temas pri
-                    la kultura flanko, «genro» estas socia konstruaĵo. Depende de tempo kaj loko, esti
-                    «{#link to=|/terminologio?filter=ulino|}ulino{/link}» aŭ «{#link to=|/terminologio?filter=uliĉo|}uliĉo{/link}» eble havas tute
-                    malsamajn rajtojn, devojn, normojn… En Eŭropo, viroj iam portis kalkanumojn kaj ŝtrumpojn; la
-                    indiĝenoj de Nordameriko rekonis trian genron dum jarcentoj
-                    ({#link to=|https://eo.wikipedia.org/wiki/Duspiritulo|}duspirituloj{/link}), ktp. ktp.
+                    la kultura flanko, «genro» estas socia konstruaĵo. Depende de tempo kaj loko, esti «{#link
+                    to=|/terminologio?filter=ulino|}ulino{/link}» aŭ «{#link
+                    to=|/terminologio?filter=uliĉo|}uliĉo{/link}» eble havas tute malsamajn rajtojn, devojn, normojn… En
+                    Eŭropo, viroj iam portis kalkanumojn kaj ŝtrumpojn; la indiĝenoj de Nordameriko rekonis trian genron
+                    dum jarcentoj ({#link to=|https://eo.wikipedia.org/wiki/Duspiritulo|}duspirituloj{/link}), ktp. ktp.
                 - >
                     Neduumeco estas vasta termino, kiu priskribas la identecojn de homoj, kiuj ne konformas al la
                     distingo inter ulino kaj uliĉo. Tio ekzemple inkluzivas homojn, kiuj estas sengenraj, genrofluaj,
@@ -310,10 +304,10 @@ faq:
                     Anstataŭe vi povas simple demandi: «kiuj estas viaj pronomoj?»)
                 - >
                     Gravas ankaŭ normaligi simple tion, ke oni diru siajn pronomojn dum sinprezentoado. «Saluton, mi
-                    nomiĝas Miĉjo, mia pronomo estas «{#morpheme name=li/}». Tio ne estas malfacila – tamen tre grava al transgenruloj
+                    nomiĝas Miĉjo, mia pronomo estas «{#link to=|/li|}li{/link}». Tio ne estas malfacila – tamen tre grava al transgenruloj
                     kaj neduumuloj! Kaj tio eĉ pli facilas interrete: simple metu viaj(n) pronomo(j)n (aŭ ligilon al
                     ekzemploj ĉe nia retejo) en priskribon de via socireteja konto. En Esperanto sufiĉas nur la
-                    nominativa formo, ekzemple «{#morpheme name=ri/}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin,
+                    nominativa formo, ekzemple «{#link to=|/ri|}ri{/link}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin,
                     ria, rian, riaj, riajn).
                 - >
                     Memoru ke iuj homoj povas uzi malsamajn nomon kaj pronomojn depende de situacio. Zorgu pri tio, ke ne
@@ -459,6 +453,10 @@ links:
 
     languageVersions: 'Alilingvaj versioj'
     blog: 'Blogo'
+    blogLatest: 'La plej novaj blogaĵoj'
+    blogFeed: 'Fluo'
+    blogReact: 'Reagoj'
+    blogReactAuthRequired: 'Vi devas ensaluti por reagi'
     mediaShort: 'Sociaj retejoj'
     media: 'Pronomejo.net (Pronouns.page) ĉe sociaj retejoj'
 
@@ -478,7 +476,9 @@ contact:
         description: >
             Ni estas kvira kolektivo dediĉanta sin al kolektado, pristudado, formado kaj propagado de genre neŭtrala kaj
             neduuma lingvo. Ni ankaŭ subtenas agadojn por egaleco kaj socia justo.
-        extra: []
+        extra:
+            - '{#link to=|/blogo/historio-de-pronomejo|}Historio de Pronomejo.net{/link}'
+            - '{#link to=|/blogo/nomo-de-la-kolektivo|}Kial la nomo «Konsilio pri Neŭtrala Lingvo»?{/link}'
         logo: >
             La logotipo de la kolektivo estas kombinaĵo de la simbolo de transgenreco kaj parola veziko,
             kiu reprezentas lingvon.
@@ -512,7 +512,7 @@ contact:
         technical:
             header: 'Sendu tirpeton'
             description: >
-                Ni mastrumas teknikajn taskojn per {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ĉi tiu tabulo{/link}.
+                Ni mastrumas teknikajn taskojn per {#link to=|/kanban|}ĉi tiu tabulo{/link}.
                 Simple elektu farendan taskon el la kolumno «To Do» kaj komencu prilabori ĝin. Se vi havas dubojn,
                 demandu.
             footer: 'Teknikaj taskoj'
@@ -696,9 +696,17 @@ profile:
     column: 'Kolumno'
     opinions:
         header: 'Klarigo/opinisignoj'
-        description: 'Priskribo…'
+        info: >
+            Vi povas kategoriigi diversajn aferojn (kiel {#icon name=signature /} nomojn, {#icon name=tags /} pronomojn
+            kaj {#icon name=scroll /} vortojn) ĉe via profilo uzante la opciojn listigitajn ĉi tie. Estas kvin defaŭltaj
+            opcioj, tamen vi povas aldoni viajn proprajn. {#break /} La sentimento helpas la aplikaĵon kompreni, kiel
+            porhoma priskribo estu mapigita je valoroj uzeblaj de komputilo. Ekzemple la unuaj tri pronomoj kun la plej
+            pozitiva sentimento videblos en la antaŭmontro de via profilo.
+        icon: 'Ikono'
+        description: 'Priskribo'
+        colour: 'Tiparkoloro'
         colours:
-            _: '(Tiparkoloro...)'
+            _: 'Defaŭlta'
             pink: 'Roza'
             red: 'Ruĝa'
             orange: 'Oranĝa'
@@ -709,13 +717,20 @@ profile:
             purple: 'Viola'
             brown: 'Bruna'
             grey: 'Griza'
+        style: 'Stilo'
         styles:
-            _: '(Stilo…)'
+            _: 'Normala'
             bold: 'Grasa'
             italics: 'Kursivo'
             bold-italics: 'Grasa ϗ kursiva'
             small: 'Malgranda'
             spoiler: 'Kaŝita (intrig-malkaŝo, averto pri enhavo)'
+        sentiment: 'Sentimento'
+        sentiments:
+            0: 'Neŭtrala'
+            1: 'Pozitiva'
+            2: 'Preferata'
+            -1: 'Negativa'
         validation:
             missingIcon: 'Piktogramo necesas'
             missingDescription: 'Priskribo necesas'
@@ -828,6 +843,8 @@ profile:
             - 'jen ^supra indico^'
             - 'jen ~suba indico~'
             - 'uzu malsuprenstrekojn por \\_nuligi\\_ ĉi tiun marklingvon'
+        examplesLinks:
+            - '[ligilo](https://example.com)'
     calendar:
         header: 'Kalendaro'
         info:
@@ -896,6 +913,7 @@ crud:
     filter: 'Filtro'
     filterLong: 'Filtri la liston'
     resetFilter: 'Restarigi filtrilon'
+    select: 'Elekti…'
     search: 'Serĉi…'
     all: 'Ĉio'
     author: 'Aldonita de'
@@ -954,7 +972,7 @@ english:
         - >
             Esperanto does not have grammatical genders like those in Spanish. However, words describing people can be
             gendered. For example, “actor” is “aktoro” and “actress” is “aktorino”. Initially, such words were masculine
-            by default, so “aktoro” meant a male actor and {#bold}the feminine suffix “-in-”{/bold} was necessary if one
+            by default, so “aktoro” meant a male actor and {#bold}the feminine suffix “-in”{/bold} was necessary if one
             meant a female one. As time went by, most of these words became gender neutral. The ones that didn’t are
             usually related to family, “patro” is “father” and “patrino” is “mother”. There are also diminutive forms:
             “daddy” is “paĉjo” and “mommy” is “panjo”. Another important gendered nouns are “viro” – “man”, “virino” –
@@ -963,15 +981,15 @@ english:
             In standard Esperanto, the prefix "{#bold}ge-{/bold}” can make a plural word have a meaning “…of both genders/sexes”. For example, “gepatroj” means “parents”, either a mother and a father or all parents of all the kids in the class. It is also sometimes used with already gender neutral words to highlight that both/all genders are meant; for example in the word “geesperantistoj” – “esperantists”, although this is rather rare.
             Recently some people started using {#bold}“ge-” meaning “…of any gender/sex” instead{/bold} and not only with plural, but {#bold}with singular words{/bold} as well, making them gender neutral. For example saying “gepatro” meaning a parent of any gender. Despite “amiko” (friend) being considered gender neutral, it is advisable to use “gekoramiko” for a romantic partner as “koramiko” may still be understood as “boyfriend”.
         - |
-            “{#bold}-iĉ-{/bold}” is a non-standard but recently popular masculine suffix that works like “-in-”. In an ideal word, “patriĉo” would mean “father” and “patro” could mean “parent”, however, users of “-iĉ-” know that they would be misunderstood if they started using words like “patro” as neutral today.
-            The intention behind “-iĉ-” is to prevent masculine from being default in the language. When “man” is “viriĉo”, “virino” doesn’t sounds like just an addition to man. Some, including Pronomejo.net go further and avoid the words “viro” and “virino” altogether using “uliĉo” and “ulino” instead (although these do not determine maturity). The suffix “-iĉ-” is not only for people, “bull” can be “boviĉo” instead of “virbovo”.
-            “-iĉ-” is not random, it is based on the diminutive masculine suffix “-ĉj-” in analogy to “-in-” sharing the letter “n” with “-nj-”.
+            “{#bold}-iĉ{/bold}” is a non-standard but recently popular masculine suffix that works like “-in”. In an ideal word, “patriĉo” would mean “father” and “patro” could mean “parent”, however, users of “-iĉ” know that they would be misunderstood if they started using words like “patro” as neutral today.
+            The intention behind “-iĉ” is to prevent masculine from being default in the language. When “man” is “viriĉo”, “virino” doesn’t sounds like just an addition to man. Some (including this website) go further and avoid the words “viro” and “virino” altogether using “uliĉo” and “ulino” instead (although these do not determine maturity). The suffix “-iĉ” is not only for people, “bull” can be “boviĉo” instead of “virbovo”.
+            “-iĉ” is not random, it is based on the diminutive masculine suffix “-ĉj” in analogy to “-in” sharing the letter “n” with “-nj”.
         - |
-            “{#bold}-ip-{/bold}” is a non-standard {#bold}non-binary suffix{/bold}. It is used the same way as “-in-” and “-iĉ-” but for people who don’t identify either as a man or a woman. So “patripo” is a non-binary parent and “amikipo” is a non-binary friend. Mind that it is NOT a gender neutral suffix.
-            Just like “-in-” has “-njo” and “-iĉ-” has “-ĉj-”, there is a non-binary diminutive suffix “-pj-”. So “papjo” is a non-binary version of daddy/mommy. Diminutive suffixes can be also applied to names, so an Alekso can be called “Alepjo” (there are no strict rules where to cut the name).
+            “{#bold}-ip{/bold}” is a non-standard {#bold}non-binary suffix{/bold}. It is used the same way as “-in” and “-iĉ” but for people who don’t identify either as a man or a woman. So “patripo” is a non-binary parent and “amikipo” is a non-binary friend. Mind that it is NOT a gender neutral suffix.
+            Just like “-in” has “-njo” and “-iĉ” has “-ĉj”, there is a non-binary diminutive suffix “-pj”. So “papjo” is a non-binary version of daddy/mommy. Diminutive suffixes can be also applied to names, so an Alekso can be called “Alepjo” (there are no strict rules where to cut the name).
         - >
-            There’s masculine “-ĉj-”, feminine “-nj-”, non-binary “-pj-” and there is also a non-standard gender neutral
-            diminutive suffix “{#bold}-j-{/bold}”, although it is less common then the non-standard features above.
+            There’s masculine “-ĉj”, feminine “-nj”, non-binary “-pj” and there is also a non-standard gender neutral
+            diminutive suffix “{#bold}-j{/bold}”, although it is less common then the non-standard features above.
             Regardless, “pajo” can be a gender neutral way of saying mommy/daddy and a person named Riko can be called
             Rikjo or Rijo if they wish so.
 footer:
@@ -1154,6 +1172,9 @@ privacy:
             la rajton vidi, korekti, ĝisdatigi kaj forigi la konservatajn datumojn rilatan al ili.
         editRemoval: 'Uzanto rajtas redakti aŭ forigi la afiŝitan de si enhavon.'
 
+ai-policy:
+    header: 'Politiko pri AI'
+
 admin:
     header: 'Administrado'
     user:
@@ -1173,7 +1194,6 @@ table:
 
 api:
     header: 'Publika API'
-    example: 'Ekzemplo'
 
 quotation:
     start: '«'
@@ -1232,33 +1252,33 @@ translationMode:
     header: 'Reĝimo de tradukado'
     action: 'Proponado de tradukoj'
     welcome: >
-        Ĉu mankas traduko aŭ ekzistanta bezonas korekton? Oni povas alklaki la bluan butonon en la malsupra dekstra
-        angulo por ŝanĝi la reĝimon de tradukado. En ĉi tiu reĝimo, klakante sur randa teksto malfermos dialogujon, en
-        kiu oni povas modifi la tradukon kaj komparu ĝin kun la angla teksto. Memoru klaki la butonon "fari ŝanĝojn" post
-        kiam oni estas farita.
+        Ĉu mankas traduko aŭ ekzistanta bezonas korekton? Vi povas alklaki la bluan butonon en la malsupra-dekstra angulo
+        por ŝalti kaj malŝalti la reĝimon de tradukado. En ĉi tiu reĝimo klaku tekston en randoj por malfermi dialogujon,
+        en kiu eblos modifi la tradukon kaj kompari ĝin al la angla teksto. Fininte vian tradukadon aŭ korektadon memoru
+        alklaki la butonon «konfirmi la ŝanĝojn».
     logIn: 'Oni devas esti ensalutinta por proponi tradukojn'
     translate: 'Tradukado de {$key}'
     base: 'Fontoteksto'
     translation: 'Traduko'
     preview: 'Antaŭvido'
     changes: 'Ŝanĝoj'
-    commit: 'Faru ŝanĝojn'
+    commit: 'Konfirmi la ŝanĝojn'
     revert: 'Reverti ŝanĝojn'
     pause: 'Paŭzi reĝimon de tradukado'
 
 flags:
     Abroromantic: 'Abroromantikema'
     Abrosexual: 'Abroseksema'
-    Achillean: 'Aĥila'
-    Alloromantic_Asexual: 'Neseksem-romantikema'
+    Achillean: 'Akila'
+    Alloromantic_Asexual: 'Romantikem-neseksema'
     Agender: 'Sengenra'
-    Ambiamorous: 'Ambaŭamorema'
+    Ambiamorous: 'Ambaŭamema'
     Anarcha-Queer: 'Anarki-kvira'
     Androgyne: 'Androgina'
     Androsexual: 'Androseksema'
     Aporagender: 'Aporagenra'
-    Archaeopronouns: 'Arkaikpronomoj'
-    Aroace: 'Tutneema'
+    Archaeopronouns: 'Arkaikpronomoj (archaeopronouns)'
+    Aroace: 'Tutneema (neromantikem-neseksema)'
     Aromantic: 'Neromantikema'
     Aromantic_Allosexual: 'Neromantikem-seksema'
     Asexual: 'Neseksema'
@@ -1268,23 +1288,23 @@ flags:
     Bigender: 'Ambaŭgenra'
     Biromantic: 'Ambaŭromantikema'
     Bisexual: 'Ambaŭseksema'
-    Butch: 'Iĉeca lesbo'
+    Butch: 'Iĉuma (butch)'
     Ceteroromantic: 'Ceteroromantikema'
     Ceterosexual: 'Ceteroseksema'
     Cis_Ally: 'Cisgenra aliancano'
-    Demiboy: 'Duon-uliĉo'
-    Demigender: 'Duon-genra'
-    Demigirl: 'Duon-ulino'
-    Demiromantic: 'Duon-romantikema'
+    Demiboy: 'Duonuliĉo'
+    Demigender: 'Duongenrulo'
+    Demigirl: 'Duonulino'
+    Demiromantic: 'Duonromantikema'
     Demisexual: 'Duonseksema'
-    Diamoric: 'Duamorema'
-    Enbian: 'Ipema ulipo (Enbian)'
+    Diamoric: 'Traamema'
+    Enbian: 'Ipema ulipo (enbian)'
     Fa*afafine: 'Faʻafafine'
     Femme: 'Inuma'
     Gay: 'Gejo'
     Gender_Questioning: 'Esploranta sian genron'
-    Genderfae: 'Faegenra'
-    Genderfaun: 'Faŭngenra'
+    Genderfae: 'Genrofea'
+    Genderfaun: 'Genrofaŭna'
     Genderfluid: 'Genroflua'
     Genderflux: 'Genrofluksa'
     Genderqueer: 'Genrokvira'
@@ -1294,21 +1314,21 @@ flags:
     Heteroromantic: 'Aliromantikema'
     Heterosexual: 'Aliseksema'
     Homoromantic: 'Samromantikema'
-    Heteroflexible: 'Alifleksebla'
+    Heteroflexible: 'Aliseksem-fleksebla'
     Hijra: 'Hiĝro'
-    Homoflexible: 'Samfleksebla'
+    Homoflexible: 'Samseksem-fleksebla'
     Intersex: 'Interseksa'
     LGBTQ: 'GLAT-a'
     Leather_Pride: 'Led-fiero'
     Lesbian: 'Lesbo'
     Lesbiromantic: 'Lesboromantikema'
-    Maverique: 'Maverique'
+    Maverique: 'Maverika'
     Monoamorous: 'Unuamema'
     Monogamous: 'Monogamia'
     Muxe: 'Muŝeo'
     Nebularomantic: 'Nebul-neromantikema'
     Neopronouns: 'Novpronomoj'
-    Neutrois: 'Neŭtrua (Neutrois)'
+    Neutrois: 'Neŭtria (neutrois)'
     Nonbinary: 'Neduuma'
     Omniromantic: 'Omniromantikema'
     Omnisexual: 'Omniseksema'
@@ -1319,23 +1339,23 @@ flags:
     Polyamorous: 'Pluramema'
     Polyromantic: 'Plurromantikema'
     Polysexual: 'Plurseksema'
-    Pomoromantic: 'Postmodernromantikema'
-    Pomosexual: 'Postmodernseksema'
+    Pomoromantic: 'Postmodern-romantikema'
+    Pomosexual: 'Postmodern-seksema'
     Progress_Pride: 'Fier-progresema'
     Queer: 'Kviro'
-    Queerian: 'Kvirema kviro'
+    Queerian: 'Kvirema kviro (queerian)'
     Queerplatonic: 'Kvirplatona'
     Quoiromantic: 'Kjoromantikema'
     Sapphic: 'Sapfa'
-    Sexuality_Questioning: 'Esploranta sian seksemon'
+    Sexuality_Questioning: 'Esploranta sian orientiĝon'
     Straight_Ally: 'Aliseksema aliancano'
-    Toric: 'Iĉema ulipo (Toric)'
+    Toric: 'Iĉema ulipo (toric)'
     Transfeminine: 'Transineca'
     Transgender: 'Transgenra'
     Transmasculine: 'Transiĉeca'
-    Transneutral: 'Transneŭtra'
+    Transneutral: 'Transneŭtrala'
     Trigender: 'Trigenra'
-    Trixic: 'Inema ulipo (Trixic)'
+    Trixic: 'Inema ulipo (trixic)'
     Two_Spirit: 'Duspirita'
     Unlabeled: 'Sen etikedo'
     Xenogender: 'Ksenogenra'

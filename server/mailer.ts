@@ -110,11 +110,11 @@ const templates: Record<string, Template> = {
         `,
     },
     moderationSummary: {
-        subject: 'There are entries awaiting moderation',
+        subject: 'There are {{count}} entries awaiting moderation',
         text: 'Entries awaiting moderation:\n\n{{list:stats}}',
         html: `
-            <p>Entries awaiting moderation</p>
-            <ul>{{list:stats}}</ul>
+            <p>Entries awaiting moderation:</p>
+            {{stats}}
         `,
     },
     confirmCode: {

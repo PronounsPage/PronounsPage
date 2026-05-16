@@ -101,9 +101,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: true
     route: 'english'
@@ -126,7 +123,6 @@ links:
     enabled: true
     split: false
     route: '링크'
-    blogRoute: '블로그'
     links:
         -
             icon: 'globe-europe'
@@ -138,7 +134,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
 
 contact:
     enabled: true

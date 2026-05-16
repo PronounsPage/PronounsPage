@@ -15,7 +15,7 @@ useSimpleHead({
     title: translator.translate('links.headerLong'),
 }, translator);
 
-const blogShown = config.links.blog && !config.links.splitBlog;
+const blogShown = config.blog?.enabled && config.blog.integrateIntoLinks;
 const { data: posts } = useAsyncData('blog-posts', async () => {
     if (!blogShown) {
         return [];

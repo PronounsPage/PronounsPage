@@ -1,9 +1,7 @@
 import { SQL } from 'sql-template-strings';
 
-import { auditLog } from '#server/audit.ts';
-
 export default defineEventHandler(async (event) => {
-    const { isGranted, user: authenticatedUser, rawUser } = await useAuthentication(event);
+    const { isGranted, user } = await useAuthentication(event);
     if (!isGranted()) {
         throw createError({
             status: 401,
@@ -12,7 +10,6 @@ export default defineEventHandler(async (event) => {
     }
 
     const db = useDatabase(event);
-    const auditDb = useAuditDatabase(event);
     const body = await readBody(event);
 
     const frequency = parseInt(body.frequency, 10);
@@ -24,11 +21,10 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    await db.get(SQL`UPDATE users SET adminNotifications = ${frequency} WHERE id = ${authenticatedUser!.id}`);
+    await db.get(SQL`UPDATE users SET adminNotifications = ${frequency} WHERE id = ${user!.id}`);
 
     await auditLog(
-        auditDb,
-        { user: authenticatedUser, rawUser },
+        event,
         'team/changed_notification_frequency',
         { frequency },
     );

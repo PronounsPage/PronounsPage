@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ExampleCategory, Pronoun } from '#shared/classes.ts';
+import { Pronoun } from '#shared/classes.ts';
 import compressor from '#shared/compressor.ts';
+import { ExampleCategory } from '#shared/language/examples.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const config = useConfig();
@@ -13,7 +14,7 @@ const { $translator: translator } = useNuxtApp();
 const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
 const pronouns = pronounLibrary.pronouns;
 
-const exampleCategories = ExampleCategory.from(examples, config);
+const exampleCategories = ExampleCategory.from(examples, config.pronouns.exampleCategories);
 const examplesByHonorific = [false, true].map((isHonorific) => {
     const examples = exampleCategories
         .filter((exampleCategory) => !exampleCategory.comprehensive && exampleCategory.examples.length > 0)
@@ -23,6 +24,8 @@ const examplesByHonorific = [false, true].map((isHonorific) => {
 }).filter(({ examples }) => examples.length > 0);
 
 const selectedPronoun = ref(pronouns[config.pronouns.generator.startPronoun].clone(true));
+const exampleValues = computed(() => selectedPronoun.value.toExampleValues());
+
 const selectedMorpheme = ref('');
 
 const glue = ` ${translator.translate('pronouns.or')} `;
@@ -70,7 +73,7 @@ const longPath = computed((): string => {
         : selectedPronoun.value.toString();
 });
 const path = computed((): string | null => {
-    if (!selectedPronoun.value.pronoun()) {
+    if (!selectedPronoun.value.morphemes[config.pronouns.morphemes![0]]) {
         return null;
     }
 
@@ -146,13 +149,13 @@ const path = computed((): string | null => {
         >
             <ul>
                 <li v-for="(pronounExample, i) in examplesOfHonorific" :key="i">
-                    <template v-for="(part, j) in pronounExample.example(selectedPronoun).parts" :key="j">
+                    <template v-for="(part, j) in pronounExample.parts(exampleValues)" :key="j">
                         <span v-if="typeof part === 'string'"><Spelling :text="part" /></span>
                         <input
                             v-else-if="part.type === 'morpheme'"
                             v-model="selectedPronoun.morphemes[part.morpheme]"
                             :class="['form-control form-input p-0', { active: selectedMorpheme === part.morpheme }]"
-                            :size="selectedPronoun.morphemes[part.morpheme]?.length ?? 0"
+                            :size="selectedPronoun.morphemes[part.morpheme]?.length || 1"
                             maxlength="24"
                             @focus="selectedMorpheme = part.morpheme"
                             @blur="selectedMorpheme = ''"

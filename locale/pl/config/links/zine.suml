@@ -1,0 +1,33 @@
+enabled: true
+route: 'zin'
+open: true
+releases:
+    -
+        title: 'Poczytałosie'
+        cover: 'poczytałosie-2022.png'
+        banner: 'poczytałosie-2022-banner.png'
+        description: >
+            Z dumą prezentujemy stworzony przez polskojęzyczną społeczność osób niebinarnych
+            zin na temat odkrywania swojej płci oraz życia jako osoba niebinarna.
+            Szeroki zakres tematyczny oraz dowolność formy zaowocowały dużą różnorodnością zgłoszeń
+            – od opowiadań i wierszy, przez prozę poetycją, eseje i rysunki, do opowieści-diagramu.
+            Zapraszamy do lektury!
+        downloads:
+            pdf-wide:
+                filename: 'Poczytałosie 2022 spread.pdf'
+                icon: 'laptop'
+            pdf-narrow:
+                filename: 'Poczytałosie 2022 pages.pdf'
+                icon: 'mobile'
+            pdf-print:
+                filename: 'Poczytałosie 2022 booklet.pdf'
+                icon: 'print'
+            epub:
+                filename: 'Poczytałosie 2022.epub'
+                icon: 'tablet-alt'
+            # mobi:
+            #    filename: 'Poczytałosie 2022.mobi'
+            #    icon: 'tablet-alt'
+        extra:
+            - 'ISBN wersji elektronicznej: {#link to=|https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=7417234|}978-83-950468-3-4{/link}'
+            - 'ISBN wersji papierowej: {#link to=|https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=7417232|}978-83-950468-1-0{/link}'

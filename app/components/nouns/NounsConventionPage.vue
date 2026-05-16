@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Example } from '#shared/language/examples.ts';
-import { MorphemeValues } from '#shared/language/morphemes.ts';
+import { Example, ExampleCategory } from '#shared/language/examples.ts';
+import { normaliseMorphemeValues } from '#shared/language/morphemes.ts';
 import type { NounConvention } from '#shared/nouns.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadNounsData } from '~/src/data.ts';
@@ -26,7 +26,7 @@ useSimpleHead({
 
 const exampleValues = computed(() => {
     return {
-        morphemeValues: new MorphemeValues(props.nounConvention.morphemes),
+        morphemeValues: normaliseMorphemeValues(props.nounConvention.morphemes),
         nounConvention: props.nounConvention,
         nounDeclensions: nounsData.declensions,
     };
@@ -36,12 +36,14 @@ const examples = computed(() => {
     if (exampleValues.value === undefined) {
         return undefined;
     }
-    return nounsData.examples?.map((example) => Example.parse(example))
+    return nounsData.examples?.sentences.map((example) => Example.parse(example))
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues.value!));
 });
 
+const exampleCategories = ExampleCategory.from(examples.value ?? [], nounsData.examples?.categories);
+
 const nounConventionGroup = computed(() => {
-    return Object.values(nounsData.groups ?? []).find((nounConventionGroup) => {
+    return Object.values(nounsData.conventionGroups ?? []).find((nounConventionGroup) => {
         return nounConventionGroup.conventions.includes(props.nounConvention.key);
     });
 });
@@ -68,12 +70,12 @@ const nounConventionGroup = computed(() => {
         </h2>
 
         <ul>
-            <li v-for="(example, index) of examples" :key="index">
-                <ExampleItem
-                    :example
+            <template v-for="exampleCategory in exampleCategories" :key="exampleCategory.name">
+                <NounsExampleCategoryListItem
+                    :example-category
                     :example-values
                 />
-            </li>
+            </template>
         </ul>
     </section>
 
@@ -104,14 +106,29 @@ const nounConventionGroup = computed(() => {
     </section>
 
     <section>
-        <div class="row d-flex">
-            <NounsClassItem
-                v-for="(nounClass, key) of nounsData.classes"
-                :key
-                :noun-class="{ ...nounClass, key }"
-                :noun-convention
-            />
-        </div>
+        <details
+            v-for="classGroup of entriesWithKeys(nounsData.classGroups ?? {})"
+            :key="classGroup.key"
+            class="border mb-3"
+            :open="classGroup.open"
+        >
+            <summary class="bg-light p-3">
+                <h4 class="h5 d-inline">
+                    <Spelling :text="classGroup.name" />
+                </h4>
+            </summary>
+            <div class="border-top p-3 pb-0">
+                <p>
+                    <Spelling :text="classGroup.description" />
+                </p>
+                <NounsClassItem
+                    v-for="classKey of classGroup.classes"
+                    :key="classKey"
+                    :noun-class="getWithKey(nounsData.classes, classKey)!"
+                    :noun-convention
+                />
+            </div>
+        </details>
     </section>
 
     <section v-if="nounConventionGroup">

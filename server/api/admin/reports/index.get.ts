@@ -5,12 +5,7 @@ import type { AbuseReport } from '#shared/classes.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Users) && !isGranted(PermissionAreas.Community)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const cutoff = encodeTime(Date.now() - 3 * 31 * 24 * 60 * 60 * 1000, 10) + '0'.repeat(16);
 

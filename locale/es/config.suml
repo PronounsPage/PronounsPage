@@ -182,9 +182,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: false
 
@@ -195,7 +192,6 @@ faq:
 links:
     enabled: true
     route: 'enlaces'
-    blogRoute: 'blog'
     links:
         -
             icon: 'comment-alt-edit'
@@ -262,7 +258,11 @@ links:
             headline: 'El lenguaje inclusivo de lxs polacxs – Ausir y Dante en un podcast {#bold}Proyecto Polonia{/bold}'
     mediaMentions: []
     recommended: []
-    blog: true
+
+blog:
+    enabled: true
+    route: 'blog'
+    integrateIntoLinks: true
 
 contact:
     enabled: true

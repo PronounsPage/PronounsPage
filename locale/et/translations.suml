@@ -456,7 +456,7 @@ contact:
         technical:
             header: 'Esita {#italics}pull request{/italics}'
             description: >
-                Tehnilisi ülesandeid hallatakse {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}sellel kanban-tahvlil{/link}.
+                Tehnilisi ülesandeid hallatakse {#link to=|/kanban|}sellel kanban-tahvlil{/link}.
                 Lihtsalt vali „To Do“ veerust mõni määramata ülesanne, määra see endale ja hakka sellega tegelema.
                 Küsimuste korral küsi julgelt.
             footer: 'Tehnilised tegevused'
@@ -600,9 +600,9 @@ profile:
         ipa: 'Hääldus IPA-tähestikus'
     opinions:
         header: 'Legend/arvamused'
-        description: 'Kirjeldus…'
+        description: 'Kirjeldus'
+        colour: 'Fondi värv'
         colours:
-            _: '(Fondi värv…)'
             pink: 'Roosa'
             red: 'Punane'
             orange: 'Oranž'
@@ -613,8 +613,8 @@ profile:
             teal: 'Sinakasroheline'
             purple: 'Lilla'
             brown: 'Pruun'
+        style: 'Stiil'
         styles:
-            _: '(Stiil…)'
             bold-italics: 'Rasvane ja kursiivis'
             bold: 'Rasvane'
             italics: 'Kursiiv'
@@ -815,7 +815,6 @@ table:
 
 api:
     header: 'Avalik rakendusliides'
-    example: 'Näide'
 
 quotation:
     start: '„'

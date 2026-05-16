@@ -1,0 +1,7 @@
+- 'Penso ke {#morpheme name=pronoun /} es muy kerid{#morpheme name=inflection /}.'
+- 'Mi erman{#morpheme name=inflection /} esta muy okupad{#morpheme name=inflection /} en el mupak.'
+- 'Es {#morpheme name=indefinite_article /} elev{#morpheme name=inflection /} muy meoyud{#morpheme name=inflection /}.'
+- '{#morpheme name=direct_object_pronoun capitalise=true /} visitare amanyana.'
+- 'Es vedra ke {#morpheme name=plural_pronoun /} son tus amig{#morpheme name=inflection /}s?'
+- '{#morpheme name=plural_definite_article capitalise=true /} pomper{#morpheme name=inflection /}s son muy brav{#morpheme name=inflection /}s.'
+- 'Sos {#morpheme name=definite_article /} maestr{#morpheme name=inflection /} de esta orkestra?'

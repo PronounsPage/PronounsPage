@@ -563,9 +563,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: true
     route: 'english'
@@ -574,7 +571,7 @@ english:
             name: 'Normative forms'
             description:
                 - >
-                    Because of the limitations of Polish grammar, or simply because they just prefer it that way,
+                    Because of the limitations of German grammar, or simply because they just prefer it that way,
                     many nonbinary people decide to simply use “he” ({#link to=|/er|}„er”{/link}) or “she” ({#link to=|/sie|}„sie”{/link})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn’t make them any less nonbinary! Pronouns ≠ gender.
@@ -592,7 +589,7 @@ english:
                     to inanimate objects, pets and kids (in a very limited way).
                     To apply it for adults sounds dehumanizing for most cis listeners.
                 - >
-                    In a way, a parallel could be drawn between the Polish neuter forms and the English “it” pronoun.
+                    In a way, a parallel could be drawn between the German neuter forms and the English “it” pronoun.
                     To call someone an “it” is offensive
                     – unless it itself wants us to use “it/its” {#link to=|https://twitter.com/search?q=it%2Fits&f=user|}(and many do){/link}.
                     The main difference is that English has singular “they”,
@@ -634,8 +631,8 @@ english:
                     it can be easily circumvented.
                 - >
                     As German has its specials in grammar, names ending with s, x, z or ß
-                    will not follow the rule to have a s for their possessives appended apostrophe,
-                    but instead an apostrophe.
+                    will not follow the rule that a “s” is appended for their possessives,
+                    instead, an apostrophe is appended to prevent doubling the sibilant consonant.
             table:
                 - { pronoun: ':Toni' }
                 - { pronoun: ':Alex' }
@@ -648,7 +645,7 @@ english:
                     and adding neutral plural forms, a neutral pronoun set can be constructed.
                 - >
                     However, it has some shortcomings with some lesser used forms which might need to be replaced
-                    with our syntax constructs or resorting to a different pronoun set.
+                    with other syntax constructs or resorting to a different pronoun set.
             table:
                 - { pronoun: 'they', description: 'English version' }
                 - { pronoun: 'dey', description: 'Germanized version (A)' }
@@ -710,7 +707,6 @@ links:
     enabled: true
     split: true
     route: 'links'
-    blogRoute: 'blog'
     links:
         -
             icon: 'users'
@@ -802,7 +798,13 @@ links:
             url: 'https://www.all-txt.de/'
             headline: 'all-txt'
             extra: ' – Ein Texteditor, der nicht nur Texte korrigiert, sondern auch Textbeispiele für gender-neutrale Sprache im Deutschen liefert.'
-    blog: true
+
+blog:
+    enabled: true
+    route: 'blog'
+    integrateIntoLinks: true
+    shortcuts:
+        formulare: 'formular-empfehlungen'
 
 contact:
     enabled: true
@@ -884,10 +886,6 @@ calendar:
 
 census:
     enabled: false
-
-blog:
-    shortcuts:
-        formulare: 'formular-empfehlungen'
 
 redirects:
     - { from: '^/substantive/terminologie', to: '/terminologie' }

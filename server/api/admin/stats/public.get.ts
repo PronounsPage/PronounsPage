@@ -1,9 +1,11 @@
+import type { LocaleStatsData } from '#server/buildStats.ts';
 import { getLocale } from '#server/data.ts';
 
 interface PublicStats {
     calculatedAt: number;
     overall: PublicLocaleStats;
     current: Partial<PublicLocaleStats>;
+    locales: Record<string, { users: number } & LocaleStatsData>;
 }
 
 interface PublicLocaleStats {
@@ -21,11 +23,10 @@ export default defineEventHandler(async (event) => {
     const requestedLocale = getLocale(event);
     const db = useDatabase(event);
     const statsAll = await fetchStats(db);
+    const { isGranted } = await useAuthentication(event);
+    const isAdmin = isGranted(PermissionAreas.Panel, '*');
     if (statsAll === null) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+        throw notFound();
     }
 
     const stats: PublicStats = {
@@ -38,9 +39,14 @@ export default defineEventHandler(async (event) => {
             online: statsAll.overall.plausible?.realTimeVisitors || 0,
         },
         current: {},
+        locales: {},
     };
 
     for (const [locale, localeStats] of Object.entries(statsAll.locales)) {
+        if (!localeStats.published && !isAdmin) {
+            continue;
+        }
+        stats.locales[locale] = localeStats;
         stats.overall.cards += localeStats.users;
         if (locale === requestedLocale) {
             stats.current = {

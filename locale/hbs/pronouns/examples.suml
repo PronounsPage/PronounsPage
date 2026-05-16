@@ -1,0 +1,8 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Mislim {#morpheme name=pronoun_subject /} da je jako draga.}}
+    plural {{Mislim da je jako draga (placeholder)}}
+- 'Pitala sam je mogu li posuditi njezinu olovku.'
+- 'Rekla mi je da je kuća njezina.'
+- 'Rekla je da bi to radije sama učinila.'

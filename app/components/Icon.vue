@@ -2,14 +2,14 @@
     <!-- eslint-disable vue/no-v-html -->
     <span
         v-if="v && svgs[v as string] !== undefined"
-        v-html="svgs[v as string].replace('<svg ', `<svg style='height: ${size}em; width: ${size}em;' `)"
+        v-html="svgs[v as string].replace('<svg ', `<svg style='height: ${size}em; width: ${size * 1.25}em;' `)"
     >
     </span>
     <!-- eslint-enable vue/no-v-html -->
     <img
         v-else-if="iconSource"
         :src="iconSource"
-        :style="`height: ${size}em; width: ${size}em; display: inline;`"
+        :style="`height: ${size}em; width: ${size}em; margin-block: ${size / 10}em; display: inline;`"
         alt=""
         :class="['icon', $attrs.class]"
         @error="fallBack"

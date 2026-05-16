@@ -169,9 +169,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: true
     route: 'english'
@@ -195,7 +192,6 @@ links:
     enabled: true
     split: true
     route: 'linkuri'
-    blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
@@ -271,11 +267,6 @@ links:
             extra: ' – folosește API-ul Pronouns.page în profilele utilizatorilor'
         -
             icon: 'cogs'
-            url: 'https://github.com/katacarbix/pronouns.js'
-            headline: 'pronouns.js'
-            extra: ' – o bibliotecă JavaScript pentru analizarea pronumelor'
-        -
-            icon: 'cogs'
             url: 'https://pronoundb.org/'
             headline: 'PronounDB'
             extra: ' – extensii pentru browser ce arată pronumele persoanelor pe diferite platforme'
@@ -291,7 +282,6 @@ links:
             extra: ' – o platformă de social-media ce integrează linkuri la carduri Pronouns.page'
     zine:
         enabled: false
-    blog: false
 
 contact:
     enabled: true

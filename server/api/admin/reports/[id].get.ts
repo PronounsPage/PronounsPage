@@ -4,12 +4,7 @@ import type { AbuseReport } from '#shared/classes.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Users) && !isGranted(PermissionAreas.Community)) {
-        throw createError({
-            status: 401,
-            statusMessage: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const db = useDatabase(event);
     const id = getRouterParam(event, 'id');

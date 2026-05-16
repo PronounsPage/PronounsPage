@@ -16,6 +16,11 @@ const darkMode = store.darkMode;
             icon: 'bookmark',
             condition: config.links.links.length > 0,
         }, {
+            header: 'links.blog',
+            name: 'blog',
+            icon: 'pen-nib',
+            condition: !!(config.blog?.enabled && config.blog.integrateIntoLinks),
+        }, {
             header: 'links.academic.header',
             name: 'links-academic',
             icon: 'vial',

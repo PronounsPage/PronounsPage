@@ -655,7 +655,7 @@ contact:
         technical:
             header: 'Bir pull request gönder'
             description: >
-                Teknik görevler {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}bu kanban tablosunda{/link} yönetilmektedir.
+                Teknik görevler {#link to=|/kanban|}bu kanban tablosunda{/link} yönetilmektedir.
                 "To Do" sütunundan görevlendirilmemiş bir görev seç ve kendini görevlendirip çalışmaya başla.
                 Soru sormaktan çekinme.
             footer: 'Teknik görevler'
@@ -788,6 +788,11 @@ user:
 profile:
     description: 'Açıklama'
     names: 'İsimler'
+    namesInfo: >
+        {#bold}İsimlerinizi{/bold} ya da {#bold}baş harflerini(?){/bold} heceleyerek ya da isteğe bağlı okunuşuyla
+        yazabilirsiniz. Okunuşu evrensel olarak anlaşılması için Uluslararası Fonetik Alfabe'yle (Türkçede genel olarak
+        çalışmayabilir) yazmanız önerilir. Kullanılan ses örnekleri uymuyorsa değiştirmeyi ya da hiçbiri uymuyorsa
+        kapatmayı deneyebilirsiniz.
     pronunciation:
         ipa: 'IPA''yı kullanarak telaffuz'
     pronouns: 'Zamirler'
@@ -804,14 +809,14 @@ profile:
     words: 'Kelimeler'
     wordsColumnHeader: 'Sütun başlığı'
     birthday: 'Yaş'
-    birthdayInfo: 'Doğum tarihini yayınlamayacağız. Sadece hesaplanan yaşını.'
+    birthdayInfo: 'Doğum tarihinizi değil sadece hesaplanan yaşınızı yayınlayacağız.'
     timezone:
         header: 'Saat dilimi'
         placeholder: 'Saat diliminizi seçin'
         info: >
             Eğer bu kısmı doldurursan kartın insanlara {#bold}yaşadığın yerdeki zamanı{/bold} söyleyecektir.
             İsteğe bağlı olarak, yaşadığın yerin yaklaşık konumunu paylaşabilirsin
-        detect: 'Tespit etmek'
+        detect: 'Tespit et'
         publishArea: 'Kıtayı kartınızda yayınlayın'
         publishLocation: 'Alanı kartınızda yayınlayın'
         time: 'Benim saat dilimimde {$weekday} günü saat {$time}'
@@ -846,12 +851,20 @@ profile:
             Profilinize herkese açık olarak koyduğunuz bağlantılar, verilen kimlik doğrulama sağlayıcısını kullanarak oturum
             açarak veya karta geri işaret eden bir {#code}rel="me"{/code} etiketiyle doğrulanırsa kalkan simgesiyle işaretlenir.
             Bağlantılarımız ayrıca bir {#code}rel="me"{/code} etiketi içerir, böylece harici web siteleri de kartınızı tam tersi şekilde doğrulayabilir.
-    column: 'Kolon'
+    column: 'Sütun'
     opinions:
         header: 'Kitabe/görüşler'
-        description: 'Açıklama…'
+        info: >
+            Profilinizde burada listelenmiş fikirleri kullanarak tercihinize göre çeşitli şeyleri kategorilere
+            ayırabilirsiniz ({#icon name=signature /} İsimler, {#icon name=tags /} Zamirler ve {#icon name=scroll /}
+            Kelimeler) Beş varsayılan seçenek var ama kendinize özel de oluşturabilirsiniz. {#break /} Duyarlılık
+            uygulamaya insana uygun açıklamaların nasıl olduğunu bilgisayar değerlerine dönüştürür. Örnek olarak
+            duyarlılığa göre en sık kullanılan üç zamir (he, she, they) profil öngörünümünde çıkar. {#break /} Türkçede
+            zamir seçeneği olmadığından zamirlerde bu çalışmayabilir.
+        icon: 'Simge'
+        description: 'Açıklama'
+        colour: 'Yazı rengi'
         colours:
-            _: '(Yazı rengi…)'
             pink: 'Pembe'
             red: 'Kırmızı'
             orange: 'Turuncu'
@@ -862,12 +875,13 @@ profile:
             purple: 'Mor'
             brown: 'Kahverengi'
             grey: 'Gri'
+        style: 'Yazı stili'
         styles:
-            _: '(Yazı stili…)'
             bold-italics: 'Kalın ve italik'
             bold: 'Kalın'
             italics: 'Italik'
             small: 'Küçük'
+        sentiment: 'Hassasiyet'
         validation:
             missingIcon: 'Simge gerekli'
             missingDescription: 'Açıklama gerekli'
@@ -917,28 +931,31 @@ profile:
     sensitive:
         header: 'İçerik Uyarısı'
         info: >
-            Bazı içerikler {#link to=|/koşullar|}Hizmet Şartlarımıza{/link} uygun olabilir ama küçükler için uygun olmayabilir, bazı travmaları olan insanlar için tetikleyici olabilir, vb.
-            Kartını ziyaret eden insanlara saygı duy ve onları önceden uyar.
-            Bazı İçreik Uyarıları; alkolden bahsetmek, cinsel imalar, queerfobik içeriklerin paylaşılması
+            Bazı içerikler {#link to=|/koşullar|}Hizmet Şartlarımıza{/link} uygun olabilir ama küçükler için uygun
+            olmayabilir, bazı travmaları olan insanlar için tetikleyici olabilir, vb. Kartını ziyaret eden insanlara
+            saygı duy ve onları önceden uyar. Bazı içerik uyarıları alkolden bahsetmek, cinsel imalar, queerfobik
+            içeriklerin paylaşılması vb. olabilir.
         display: 'Karta devam et'
         hide: 'Kartı bulanıklaştır'
         email:
             subject: 'Profilinize uygulanan içerik uyarısı'
             content: 'Bir moderatör, kartınıza aşağıdaki içerik uyarılarını uyguladı:'
     circles:
-        header: 'Benim çevrem'
+        header: 'Çevrem'
         info: >
-            Bu bölümde {#bold}sana yakın olan insanları{/bold} onlara seslenmeyi tercih ettiğin kelimelerle (ör. "eş", "karı" ve "koca") etiketleyebilirsin.
-            Biz bir sosyal ortam değiliz, bu bir {#bold}arkadaş/takipçi listesi değil{/bold}. Bu yüzden bu bölümün uzunluğu baya kısıtlı.
-            Bu kısımda etiketlediğin kişilerin {#bold}etiketlendiklerini görebileceğini{/bold} ve seni onlar hakkında yazdığın negatif kelimelerin verdiği rahatsızlıktan dolayı şikayet edebileceklerini unutma.
-            Eğer çevrendeki bir bağlantı karşılıklıysa {#icon name=|s:shield-check|/} ile işaretlenecektir
+            Bu bölümde {#bold}sana yakın olan insanları{/bold} onlara seslenmeyi tercih ettiğin kelimelerle (ör. "eş",
+            "karı" ve "koca") etiketleyebilirsin. Biz bir sosyal ortam değiliz, bu bir {#bold}arkadaş/takipçi listesi
+            değil{/bold}. Bu yüzden bu bölümün uzunluğu baya kısıtlı. Bu kısımda etiketlediğin kişilerin
+            {#bold}etiketlendiklerini görebileceğini{/bold} ve seni onlar hakkında yazdığın negatif kelimelerin verdiği
+            rahatsızlıktan dolayı şikayet edebileceklerini unutma. Eğer çevrendeki bir bağlantı karşılıklıysa {#icon
+            name=|s:shield-check|/} ile işaretlenecektir.
         relationship: 'İlişkiler (ör. "eş", "en iyi arkadaş")'
         mutual: 'Bu bağlantı karşılıklı'
         yourMentions:
             header: 'Çevrende etiketlediklerin'
             description: >
-                Seni çevresine eklemiş insanların listesi.
-                Eğer onları geri eklersen, bir onay işareti {#icon name=|s:shield-check|/} ikinizinde kartında belirecek
+                Seni çevresine eklemiş insanların listesi. Eğer onları geri eklersen, bir onay işareti {#icon
+                name=|s:shield-check|/} ikinizin de kartında belirecek.
         validation:
             userNotFound: 'Bu kullanıcı bulunamadı'
             required: 'İlişkiler kısmı zorunludur'
@@ -964,8 +981,8 @@ profile:
         error:
             signature: 'Geçersiz imza, dosya bütünlüğü doğrulanamıyor'
     markdown:
-        enable: 'İşaretleme sözdizimini kartında aç'
-        features: 'Tıklayarak desteklenen işaretleme sözdiminlerini göt'
+        enable: 'Kartta yazı düzenlemelerine izin ver'
+        features: 'Desteklenen yazı düzenlemelerini görmek için tıkla'
         examples:
             - '**kalın** yazı'
             - '_eğik_ yazı'
@@ -978,11 +995,11 @@ profile:
     calendar:
         header: 'Takvim'
         info:
+            - 'Bu kısımda kartında ve takvim uygulamanda görünecek kendi takvmini oluşturabilirsin.'
             - >
-                Bu kısımda kartında ve takvim uygulamanda gözükecek kendi takvmini oluşturabilirsin.
-            - >
-                Queer takviminde herkes tarafından kutlanan/​hatırlanan olayları seçebilir veya kendi kişisel queer kutlamalarınızı ekleyebilirsiniz:
-                dolaptan çıkma gününüz, HRT'ye başlamanız, adınızı değiştirmeniz, ilişkilerinizin yıl dönümü vb.
+                Queer takviminde herkes tarafından kutlanan/​hatırlanan olayları seçebilir veya kendi kişisel queer
+                kutlamalarınızı ekleyebilirsiniz: açılma gününüz, HRT'ye başlamanız, adınızı değiştirmeniz,
+                ilişkilerinizin yıl dönümü vb.
         customEvents:
             header: 'Özel/​kişisel etkinlikler'
             disclaimer: 'Bu kart sahibi tarafından eklenen özel bir etkinlik.'
@@ -1010,7 +1027,7 @@ profile:
             Internal:
                 header: 'Dahili'
                 description: 'Sadece giriş yapan üyeler bütün kartı görebilir.'
-        always: 'Kullanıcı ismin, avatarın ve zamirlerin görünürlük ayarlarına aldırış etmeden herkese açık olucak'
+        always: 'Kullanıcı ismin, avatarın ve zamirlerin görünürlük ayarları fark etmeksizin herkese açık olacak.'
         accessDenied: 'Bu kart sadece giriş yapan üyelere görünür.'
     blocks:
         header: 'Engellenen kullanıcılar'
@@ -1261,8 +1278,6 @@ table:
 
 api:
     header: 'Genel API'
-    example: 'Örnek'
-    query: 'Sorgu dizisi parametreleri'
 
 quotation:
     start: '“'
@@ -1289,7 +1304,7 @@ captcha:
     invalid: 'Geçersiz CAPTCHA, Lütfen tekrar deneyin.'
 
 mode:
-    dark: 'Karanlık mod'
+    dark: 'Koyu mod'
     automatic: 'Otomatik'
     light: 'Aydınlık Mod'
     accessibility: 'Erişilebilirlik Ayarları'

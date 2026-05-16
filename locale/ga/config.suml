@@ -154,9 +154,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 # optional, but would be nice to have
 english:
     enabled: true
@@ -180,7 +177,6 @@ links:
     enabled: true
     split: false
     route: 'nascanna'
-    blogRoute: 'blag'
     links:
         -
             icon: 'globe-europe'
@@ -191,7 +187,6 @@ links:
     mediaGuests: []
     mediaMentions: []
     recommended: []
-    blog: false
     zine:
         enabled: false
 

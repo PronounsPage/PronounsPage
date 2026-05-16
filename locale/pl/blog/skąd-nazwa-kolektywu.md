@@ -4,6 +4,8 @@
 
 ![Logo RJN](/img/pl/logo/logo-full.png){.hero .invertible .my-4}
 
+:translations{:v='{"en": "/name", "ar": "/المدونة/لماذا-الاسم", "eo": "/blogo/nomo-de-la-kolektivo"}'}
+
 Nie jest tajemnicą ani zagadką, że nazwa [naszego kolektywu](/kolektyw-rjn) nawiązuje do
 [Rady Języka Polskiego przy Polskiej Akademii Nauk](https://pl.wikipedia.org/wiki/Rada_J%C4%99zyka_Polskiego).
 Warto jednak wyjaśnić, co nami przy tym wyborze kierowało.

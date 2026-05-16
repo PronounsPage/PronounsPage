@@ -1,0 +1,12 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Je pense qu'{#morpheme name=pronoun_subject /} est très genti{#morpheme name=inflection_l /}.}}
+    plural {{Je pense qu'{#morpheme name=pronoun_subject /} sont très genti{#morpheme name=inflection_l /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_subject capitalise=true /} est {#morpheme name=pronoun_possessive /} voisi{#morpheme name=inflection_n /}.}}
+    plural {{{#morpheme name=pronoun_subject capitalise=true /} sont {#morpheme name=pronoun_possessive /} voisi{#morpheme name=inflection_n /}.}}
+- 'Je vais {#morpheme name=pronoun_object /} rencontrer bientôt.'
+- 'Je me fie à {#morpheme name=pronoun_disjunctive /}.'

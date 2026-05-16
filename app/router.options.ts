@@ -1,8 +1,37 @@
 import type { RouterOptions } from '@nuxt/schema';
+import { nextTick } from 'vue';
 
 import { loadConfig } from '~/src/data.ts';
 
+const LG_BREAKPOINT = 992;
+
+let fromNavOrSubmenu = false;
+if (import.meta.client) {
+    document.addEventListener('mousedown', (e: MouseEvent) => {
+        fromNavOrSubmenu = !!(e.target as Element).closest('header, [data-submenu]');
+    }, true);
+}
+
 const routerOptions: RouterOptions = {
+    scrollBehavior(to, from, savedPosition) {
+        // scroll to just below the (sub)menu, unless hash specified or menu used
+        if (savedPosition) {
+            return savedPosition;
+        }
+        if (to.hash) {
+            return { el: to.hash };
+        }
+        if (import.meta.client && window.innerWidth < LG_BREAKPOINT && !fromNavOrSubmenu && from.matched.length > 0) {
+            fromNavOrSubmenu = false;
+            return nextTick().then(() => {
+                const header = document.querySelector<HTMLElement>('header');
+                const submenu = document.querySelector<HTMLElement>('[data-submenu]');
+                return { top: (header?.offsetHeight ?? 0) + (submenu?.offsetHeight ?? 0) };
+            });
+        }
+        fromNavOrSubmenu = false;
+        return { top: 0 };
+    },
     routes: async (routes) => {
         if (process.env.TEST) {
             // workaround as there is no way to retrieve the original page routes

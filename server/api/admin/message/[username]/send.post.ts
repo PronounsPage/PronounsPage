@@ -1,18 +1,12 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '#server/audit.ts';
 import { getLocale, loadTranslator } from '#server/data.ts';
 import mailer from '#server/mailer.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted, user: moderatorUser } = await useAuthentication(event);
-    if (!isGranted(PermissionAreas.Users) && !isGranted(PermissionAreas.Community)) {
-        throw createError({
-            status: 401,
-            statusText: 'Unauthorised',
-        });
-    }
+    checkPermission(isGranted, [PermissionAreas.Users, PermissionAreas.Community]);
 
     const body = await readBody(event);
 
@@ -48,10 +42,14 @@ export default defineEventHandler(async (event) => {
         modUsername: moderatorUser!.username,
     });
 
-    await auditLog(event.context.auditDb, { user: moderatorUser }, 'mod/sent_mod_message', {
-        userId: user.id,
-        message: body.message,
-    });
+    await auditLog(
+        event,
+        'mod/sent_mod_message',
+        {
+            userId: user.id,
+            message: body.message,
+        },
+    );
 
     return await fetchModMessages(db, user);
 });

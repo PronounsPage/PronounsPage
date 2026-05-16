@@ -26,7 +26,7 @@ const isActiveRoute = (name: string, namesExtra?: string[]): boolean => {
 </script>
 
 <template>
-    <section v-if="visibleLinks.length" class="mt-4 mt-lg-0 d-print-none">
+    <section v-if="visibleLinks.length" class="mt-4 mt-lg-0 d-print-none" data-submenu>
         <div class="d-none d-md-inline-flex btn-group btn-block mb-2 w-100">
             <nuxt-link
                 v-for="{ header, name, icon, iconInverse, namesExtra } in visibleLinks"
@@ -34,7 +34,9 @@ const isActiveRoute = (name: string, namesExtra?: string[]): boolean => {
                 :to="{ name }"
                 :class="['btn', isActiveRoute(name, namesExtra) ? 'btn-primary' : 'btn-outline-primary']"
             >
-                <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(name)" />
+                <div class="my-2">
+                    <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(name)" :size="1.5" />
+                </div>
                 <T>{{ header }}</T>
             </nuxt-link>
         </div>

@@ -14,13 +14,11 @@ export default defineEventHandler(async (event: H3Event) => {
 
     const filename = getRouterParam(event, 'filename');
 
-    const filepath = `${rootDir}/locale/${locale}/files/${filename}`;
+    const baseDir = path.resolve(rootDir, 'locale', locale, 'files');
+    const filepath = path.resolve(baseDir, filename ?? '');
 
-    if (!fs.existsSync(filepath)) {
-        throw createError({
-            statusCode: 404,
-            message: 'Not Found',
-        });
+    if (!filepath.startsWith(baseDir + path.sep) || !fs.existsSync(filepath)) {
+        throw notFound();
     }
 
     await db.get(SQL`INSERT INTO downloads (id, locale, filename) VALUES (${ulid()}, ${locale}, ${filename});`);

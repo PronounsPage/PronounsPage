@@ -822,7 +822,7 @@ contact:
             header: 'Send ein “pull request”'
             description: >
                 Tekniskar uppgávur eru samskipaðar á
-                {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}hesari kanban talvuni{/link}.
+                {#link to=|/kanban|}hesari kanban talvuni{/link}.
                 Vel bara eina ótillutað uppgávu frá “To Do” súluni,
                 tillutað tað til tínsjálvs og byrja at arbeiða uppá uppgávuna. Ikki ver bangin fyri at spyrja spurningar.
             footer: 'Tekniskar uppgávur'
@@ -1041,9 +1041,17 @@ profile:
     column: 'Súla'
     opinions:
         header: 'Frágreiðingar/meiningar'
-        description: 'Lýsing…'
+        info: >
+            Tú kanst flokka ymiskar lutir á tínum vanga (so sum {#icon name=signature /} Nøvn, {#icon name=tags /}
+            Fornøvn og {#icon name=scroll /} Orð) við at nýta áskoðanirnar, ið standa her. Tað eru fimm sjálvsettar
+            áskoðanir, men tú kanst leggja tínar egnu afturat. {#break /} Hugburðurin hjálpir forritinum at skilja,
+            hvussu tann menniskjavinarliga lýsingin skal knýtast at virðum, sum teldur kunnu nýta. T.d. verða tey trý
+            fyrstu fornøvnini, sum eru raðfest hægst sambært hugburðinum, víst saman við undansýningini av tínum vanga.
+        icon: 'Ímynd'
+        description: 'Lýsing'
+        colour: 'Lit á stavsnið'
         colours:
-            _: '(Lit á stavsnið…)'
+            _: 'Sjálvsett'
             pink: 'Ljósareytt'
             red: 'Reytt'
             orange: 'Appilsingult'
@@ -1054,13 +1062,20 @@ profile:
             purple: 'Bláreytt'
             brown: 'Brúnt'
             grey: 'Grátt'
+        style: 'Stavir'
         styles:
-            _: '(Stavir…)'
+            _: 'Vanligt'
             bold-italics: 'Feitar stavir & skákskrift'
             bold: 'Feitar stavir'
             italics: 'Skákskrift'
             small: 'Lítlir'
             spoiler: 'Fjalt (spoylari, innihaldsávaring)'
+        sentiment: 'Hugburður'
+        sentiments:
+            0: 'Nevtralt'
+            1: 'Jaligt'
+            2: 'Ynskt'
+            -1: 'Neiligt'
         validation:
             missingIcon: 'Ein ímynd er kravd'
             missingDescription: 'Ein lýsing er kravd'
@@ -1101,7 +1116,7 @@ profile:
         description: 'Bert tú kanst síggja hendan partin'
     language:
         header: 'Mál'
-        description: 'Kortið hja @{$username} er eisini á fylgjandi málunum'
+        description: 'Kortið hjá @{$username} er eisini á fylgjandi málunum'
     circles:
         header: 'Mín skari'
         info: >
@@ -1262,7 +1277,7 @@ census:
             Fyri at sleppa undan skeivleikum er {#bold}raðfylgjan av møguleikunum tilvildarlig{/bold}.
     # Update to say when the next census will be held. It currently just says later this year.
     descriptionClosed: >
-        Spurnakanningin letur upp seinni í ár. 
+        Spurnakanningin letur upp seinni í ár.
     agree: >
         Eg gevi samtykki til, at míni svar verða viðgjørd, og at Fornøvn.fo kann goyma 
         eitt dulnevnt eyðmerkingarnummar fyri at forða fyri herverki og spamm. 
@@ -1328,6 +1343,7 @@ crud:
     filter: 'Leita…'
     filterLong: 'Leita…'
     resetFilter: 'Tómstilla filtur'
+    select: 'Vel...'
     search: 'Leita…'
     all: 'Øll'
     author: 'Lagt aftrat av'
@@ -1563,6 +1579,9 @@ privacy:
         reject: 'Reject'
         revoke: 'Revoke personalised ads consent'
 
+ai-policy:
+    header: 'Vitlíkispolitikkur'
+
 admin:
     header: 'Liðpanel'
     user:
@@ -1582,8 +1601,6 @@ table:
 
 api:
     header: 'Almenn API'
-    example: 'Dømi'
-    query: 'Fyrispurningsstreingjaparametrar'
 
 quotation:
     # Taken from the Language Council: https://malrad.fo/stavsetingarreglur-teknseting
@@ -2251,7 +2268,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Sjónligheitsdagur fyri aromantisk{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Sjónligheitsdagur fyri aromantiska spektrum{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Sjónligheitsdagur fyri non-monogami{/link}'
-    banner: 'Vit hátíðarhalda/minnast'
+    banner: 'Vit hátíðarhalda/​minnast'
     celebrating_custom: 'er hátíðarhildið'
     celebrating_day: 'er hátíðarhildið tann'
     celebrating_week: 'er hátíðarhilið í'

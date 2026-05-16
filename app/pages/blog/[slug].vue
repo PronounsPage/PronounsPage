@@ -7,17 +7,17 @@ import { loadParseEnrichMarkdown } from '~/src/data.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
-        if (!config.links.enabled || !config.links.blog) {
+        if (!config.blog?.enabled) {
             return [];
         }
-        const shortcuts = Object.entries(config.blog?.shortcuts ?? {})
+        const shortcuts = Object.entries(config.blog.shortcuts ?? {})
             .filter(([_shortcut, slug]) => !(config.blog?.keepFullPath ?? []).includes(slug))
             .map(([shortcut, slug]) => {
                 const shortcutRoute = { paths: [`/${encodeURIComponent(shortcut)}`], meta: { slug } };
                 return [`blogEntryShortcut:${shortcut}`, shortcutRoute] as const;
             });
         return {
-            blogEntry: { paths: [`/${encodeURIComponent(config.links.blogRoute)}/:slug`] },
+            blogEntry: { paths: [`/${encodeURIComponent(config.blog.route)}/:slug`] },
             ...Object.fromEntries(shortcuts),
         };
     },
@@ -45,8 +45,8 @@ useSimpleHead({ title, description, banner }, translator);
         <Loading :value="ast">
             <NotFound v-if="!ast" />
             <div v-else>
-                <p v-if="!config.links.split">
-                    <nuxt-link v-if="config.links.blog" :to="{ name: 'blog' }">
+                <p>
+                    <nuxt-link :to="{ name: 'blog' }">
                         <Icon v="pen-nib" />
                         <T>links.blog</T>
                     </nuxt-link>

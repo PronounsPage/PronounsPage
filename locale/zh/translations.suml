@@ -10,6 +10,8 @@ home:
     link: '主頁'
     header: '代詞'
     headerLong: '代詞的清單'
+    welcome: '歡迎來到 pronouns.page！'
+    intro: '我們正在建立一個關於非二元性別和性別中立語言的資訊來源。'
     why: '代詞是什麼意思？'
     about:
         - '代詞是在基本文法中代替名字的詞語。 大部份人都使用 {#link to=|/他|}“他/你”{/link} 和 {#link to=|/她|}“她/你”{/link}， 所以我們通常也會根據其樣貌而自動假定使用哪一個代詞。 然而，這與生活中每一件事情都一樣，實際上並不是那麼簡單。'
@@ -377,7 +379,7 @@ contact:
         technical:
             header: '提交合併請求'
             description: >
-                技術相關的工作可在{#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}此看板{/link}上找到。
+                技術相關的工作可在{#link to=|/kanban|}此看板{/link}上找到。
                 只需在“To-Do”欄上挑選一項任務，把自己指派到該任務即可開始。如有問題請盡管問。
             footer: '技術任務'
         design:
@@ -538,17 +540,17 @@ profile:
         no: '不好'
     opinions:
         header: '圖例及意見'
-        description: '描述…'
+        description: '描述'
+        colour: '字體顏色'
         colours:
-            _: '(字體顏色…)'
             pink: '粉紅色'
             red: '紅色'
             orange: '橙色'
             green: '綠色'
             blue: '藍色'
             grey: '灰色'
+        style: '字形'
         styles:
-            _: '(字形…)'
             bold-italics: '粗體及斜體'
             bold: '粗體'
             italics: '斜體'
@@ -721,9 +723,6 @@ table:
 
 api:
     header: '公開API'
-    example: '例子'
-    query: '查詢字符串參數'
-    source: '源代碼'
 
 quotation:
     start: '“' # TODO: 「」, 『』, etc are usually more commonly used than ""s, unsure whether to replace or not.

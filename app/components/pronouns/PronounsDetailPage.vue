@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import { ExampleCategory, SourceLibrary } from '#shared/classes.ts';
+import { SourceLibrary } from '#shared/classes.ts';
 import type { Pronoun } from '#shared/classes.ts';
+import { ExampleCategory } from '#shared/language/examples.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
@@ -31,7 +32,7 @@ useSimpleHead({
 
 const { data: sources } = useFetch('/api/sources', { lazy: true });
 
-const exampleCategories = ExampleCategory.from(pronounExamples, config);
+const exampleCategories = ExampleCategory.from(pronounExamples, config.pronouns.exampleCategories);
 const nameOptions = props.pronoun.nameOptions();
 const pronounGroup = pronounLibrary.find(props.pronoun);
 
@@ -159,7 +160,7 @@ const counterFast = () => {
 
         <ul>
             <template v-for="exampleCategory in exampleCategories" :key="exampleCategory.name">
-                <ExampleCategoryListItem
+                <PronounsExampleCategoryListItem
                     v-if="!exampleCategory.comprehensive || comprehensive"
                     :example-category="exampleCategory"
                     :pronouns-choice="[pronoun]"
@@ -173,7 +174,7 @@ const counterFast = () => {
     <CensusStat :types="['pronouns']" :items="[pronoun.name(glue)]" colour="info" />
 
     <section v-if="pronoun.history">
-        <template v-for="(part, index) in pronoun.history.split('{#break/}')" :key="index">
+        <template v-for="(part, index) in pronoun.history.split(/{#break\s*\/}/)" :key="index">
             <template v-if="part === '__generator__'">
                 <div v-if="config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
                     <Icon v="exclamation-triangle" />
@@ -189,7 +190,7 @@ const counterFast = () => {
 
     <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-    <PronounsGrammarTables :pronoun :counter :comprehensive :pronoun-examples />
+    <PronounsGrammarTables :pronoun :counter :comprehensive :examples="pronounExamples" />
 
     <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 

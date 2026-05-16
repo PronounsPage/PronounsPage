@@ -483,7 +483,7 @@ contact:
         technical:
             header: 'Pull request beküldése'
             description: >
-                A technikai feladatokat {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ezen a kanban táblán kezelheted{/link}. Csak válassz ki egy hozzá nem rendelt feladatot a
+                A technikai feladatokat {#link to=|/kanban|}ezen a kanban táblán kezelheted{/link}. Csak válassz ki egy hozzá nem rendelt feladatot a
                 „Teendők” oszlopból, rendeld hozzá magadhoz, és kezdj el dolgozni rajta. Ne habozz kérdéseket feltenni.
             footer: 'Technikai feladatok'
         design:
@@ -660,9 +660,9 @@ profile:
     column: 'Oszlop'
     opinions:
         header: 'Legend/opinions'
-        description: 'Leírás…'
+        description: 'Leírás'
+        colour: 'Betűtípus színe'
         colours:
-            _: '(Betűtípus színe…)'
             pink: 'Rózsaszín'
             red: 'Piros'
             orange: 'Narancssárga'
@@ -673,8 +673,8 @@ profile:
             purple: 'Lila'
             brown: 'Barna'
             grey: 'Szürke'
+        style: 'Stílus'
         styles:
-            _: '(Stílus…)'
             bold-italics: 'Félkövér és dőlt'
             bold: 'Félkövér'
             italics: 'Dőlt'
@@ -1077,8 +1077,6 @@ table:
 
 api:
     header: 'Nyilvános API'
-    example: 'Példa'
-    query: 'Lekérdezési karakterlánc-paraméterek'
 
 quotation:
     start: '“'
@@ -1689,7 +1687,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Aromantikus Láthatóság Nap{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantikus Spectrum Láthatoság Napja{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Nap a Nem-monogámia számára{/link}'
-    banner: 'Megemlékezünk/ünnepelünk'
+    banner: 'Megemlékezünk/​ünnepelünk'
     celebrating_custom: 'ünneplik'
     celebrating_day: ' ünneplik'
     celebrating_week: ' ünneplik'

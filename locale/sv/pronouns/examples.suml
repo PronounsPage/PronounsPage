@@ -1,0 +1,4 @@
+- 'Jag tycker att {#morpheme name=pronoun_nominative /} är väldigt snäll.'
+- 'Jag frågade {#morpheme name=pronoun_object /} om jag fick låna {#morpheme name=possessive /} penna.'
+- '{#morpheme name=pronoun_nominative capitalise=true /} sa att huset är {#morpheme name=possessive /}.'
+- '{#morpheme name=pronoun_nominative capitalise=true /} sa att {#morpheme name=pronoun_nominative /} hellre ville göra det själv.'

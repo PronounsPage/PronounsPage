@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
-import { useCookie } from 'nuxt/app';
+import { useCookie, useRequestHeaders } from 'nuxt/app';
 
 import { ENABLED_ADS_PROVIDERS, prepareAdsInternal } from '#shared/ads.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
@@ -34,6 +34,8 @@ const config = useConfig();
 const runtimeConfig = useRuntimeConfig();
 
 const store = useMainStore();
+
+const userCountry = useState('userCountry', () => useRequestHeaders(['x-country'])['x-country'] ?? null);
 
 useDark();
 
@@ -183,6 +185,7 @@ const loadAds = async (): Promise<void> => {
         prepareAdsInternal(
             config.locale,
             await $fetch('/api/admin/adsinternal'),
+            userCountry.value,
         ),
     );
 

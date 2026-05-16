@@ -774,11 +774,25 @@ contact:
                 vorschlagen“ und folge den Anweisungen.
         technical:
             description: >
-                Technische Aufgaben werden auf {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}diesem kanban board{/link} verwaltet.
+                Technische Aufgaben werden auf {#link to=|/kanban|}diesem kanban board{/link} verwaltet.
                 Wählen einfach eine nicht zugewiesene Aufgabe aus der Spalte „To Do“ aus, weise sie dir selbst zu und
                 beginne mit der Arbeit daran. Zögere nicht, Fragen zu stellen.
             header: 'Reiche eine Pull-Anfrage ein'
             footer: 'Technische Aufgaben'
+        extend:
+            header: 'Erweitere eine bestehende Sprachversion'
+            description: >
+                Finde über {#link to=|https://pronouns.page/completeness|}diese Übersicht{/link} heraus,
+                für welche von dir gesprochenen Sprachen
+                in welchen Bereichen Inhalte fehlen oder Inhalte auf Moderation warten.
+                Wenn du in diesen Bereichen mitwirken möchtest, {#link to=|/kontakt|}lass es uns wissen{/link}.
+        content:
+            header: 'Erstelle informative oder werbende Inhalte'
+            description: >
+                Wenn du eine Idee, die Bereitschaft und Fähigkeit hast,
+                etwas zu kreieren, welches zu unserer Mission passt –
+                ob ein Meme für Social Media oder einen Flyer für ein Nichenthema –
+                gucke dir gerne {#link to=|/brand|}unsere Gestaltungsrichtlinien{/link} an und {#link to=|/kontakt|}kontaktiere uns{/link}.
         design:
             header: 'Gestaltungsrichtlinien und Assets'
 
@@ -944,9 +958,21 @@ profile:
     column: 'Spalte'
     opinions:
         header: 'Legende/Optionen'
-        description: 'Beschreibung…'
+        info: >
+            Du kannst die unterschiedlichen Einträge auf deiner Visitenkarte
+            wie {#icon name=signature /} Namen, {#icon name=tags /} Pronomen und {#icon name=scroll /} Wörter
+            in unterschiedliche Optionen kategorisieren.
+            Standardmäßig gibt es fünf verfügbare Optionen, du kannst allerdings auch eigene hinzufügen.
+            {#break /}
+            Der Wert bei Empfindung hilft der Anwendung die menschenlesbare Beschreibung
+            auf eine maschinenauswertbare Zahl abzubilden.
+            Beispielsweise werden die drei ersten Pronomen mit dem besten Empfindungswert
+            in der Vorschau deiner Visitenkarte gezeigt.
+        icon: 'Symbol'
+        description: 'Beschreibung'
+        colour: 'Schriftfarbe'
         colours:
-            _: '(Schriftfarbe…)'
+            _: 'Standard'
             pink: 'Rosa'
             red: 'Rot'
             orange: 'Orange'
@@ -957,13 +983,20 @@ profile:
             purple: 'Violett'
             brown: 'Braun'
             grey: 'Grau'
+        style: 'Stil'
         styles:
-            _: '(Stil…)'
+            _: 'Normal'
             bold: 'Fett'
             bold-italics: 'Fett & kursiv'
             italics: 'Kursiv'
             small: 'Klein'
             spoiler: 'Versteckt (Spoiler, Content-/Triggerwarnung)'
+        sentiment: 'Empfinden'
+        sentiments:
+            2: 'Bevorzugt'
+            1: 'Positiv'
+            0: 'Neutral'
+            -1: 'Negativ'
         validation:
             missingIcon: 'Symbol ist erforderlich'
             missingDescription: 'Beschreibung ist erforderlich'
@@ -974,6 +1007,7 @@ profile:
     expendableList:
         more: '… und {$count} weitere Einträge'
         show: '(klicke hier zum Zeigen)'
+    header: 'Visitenkarten'
     list: 'Deine Visitenkarten'
     init: 'Eine Visitenkarte erstellen'
     show: 'Anzeigen'
@@ -1181,6 +1215,7 @@ crud:
     filter: 'Filter'
     filterLong: 'Liste filtern…'
     resetFilter: 'Filter zurücksetzen'
+    select: 'Auswählen…'
     search: 'Suchen…'
     all: 'Alle'
     author: 'Hinzugefügt von'
@@ -1277,8 +1312,6 @@ table:
 
 api:
     header: 'Öffentliche API'
-    example: 'Beispiel'
-    query: 'Abfrage-String-Parameter'
 
 quotation:
     start: '„'
@@ -1397,7 +1430,7 @@ flags:
     Demisexual: 'Demisexuell'
     Diamoric: 'Diamorös'
     Enbian: 'Enbisch'
-    Fa*afafine: 'Fa''afafine'
+    Fa*afafine: 'Fa’afafine'
     Femme: 'Femme'
     Gay: 'Schwul'
     Gender_Questioning: 'Hinterfragen des Geschlechts'

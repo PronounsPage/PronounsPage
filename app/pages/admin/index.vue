@@ -190,8 +190,8 @@ const impersonate = async (email: string) => {
                 <AdminDashboardCard
                     v-show="!filterAttention && $isGranted(PermissionAreas.Panel)"
                     icon="palette"
-                    link="/design"
-                    header="Design guidelines"
+                    link="/brand"
+                    header="Brand guidelines & assets"
                 />
                 <AdminDashboardCard
                     v-show="!filterAttention && $multiIsGranted([PermissionAreas.Panel, PermissionAreas.External])"
@@ -218,6 +218,17 @@ const impersonate = async (email: string) => {
                             { count: stats.locales[locale].users },
                         ]"
                     />
+                    <AdminDashboardCard
+                        v-if="stats && config.pronouns.enabled"
+                        :locale
+                        icon="tags"
+                        header="Pronouns"
+                        :link="`/${encodeURIComponent(config.pronouns.route)}`"
+                    >
+                        <LocaleLink link="/admin/pronouns/stats" class="btn btn-sm btn-secondary text-white" :locale>
+                            Statistics
+                        </LocaleLink>
+                    </AdminDashboardCard>
                     <AdminDashboardCard
                         v-if="stats &&
                             config.nouns &&
@@ -307,8 +318,7 @@ const impersonate = async (email: string) => {
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.links.enabled &&
-                            config.links.blog &&
+                        v-if="config.blog?.enabled &&
                             $isGranted(PermissionAreas.Blog, locale)"
                         v-show="!filterAttention"
                         :locale

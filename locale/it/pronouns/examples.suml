@@ -1,0 +1,55 @@
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=article capitalise=true /} volontar{#morpheme name=i /}{#morpheme name=inflection /} è molto soddisfatt{#morpheme name=inflection /}.}}
+    plural {{{#morpheme name=article capitalise=true /} volontar{#morpheme name=i /}{#morpheme name=inflection /} sono molto soddisfatt{#morpheme name=inflection /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Sono stanc{#morpheme name=h /}{#morpheme name=inflection /}, ma molto felice.}}
+    plural {{Siamo stanc{#morpheme name=h /}{#morpheme name=inflection /}, ma molto felici.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} è arrivat{#morpheme name=inflection /}.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} sono arrivat{#morpheme name=inflection /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=article capitalise=true /} mi{#morpheme name=possessive_m /} bambin{#morpheme name=inflection /} ha due anni; {#morpheme name=article /} tu{#morpheme name=possessive /}?}}
+    plural {{{#morpheme name=plural_article capitalise=true /} mi{#morpheme name=plural_possessive_m /} bambin{#morpheme name=plural_inflection /} hanno due anni; {#morpheme name=plural_article /} tu{#morpheme name=plural_possessive /}?}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Sei stat{#morpheme name=inflection /} a casa?}}
+    plural {{Siete stat{#morpheme name=inflection /} a casa?}}
+- 'Ho visto {#morpheme name=indefinite_article /} ragazz{#morpheme name=inflection /} bell{#morpheme name=inflection /}.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Sono {#morpheme name=indefinite_article_v /}artista.}}
+    plural {{Siamo de{#morpheme name=articled_preposition /} artist{#morpheme name=plural_inflection /}.}}
+- 'Ale è andat{#morpheme name=inflection /} da Andrea e Giò, {#morpheme name=plural_article /} su{#morpheme name=plural_possessive /} cugin{#morpheme name=plural_inflection /}'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=pronoun_n capitalise=true /} canta a{#morpheme name=articled_preposition /} su{#morpheme name=possessive /} amic{#morpheme name=h /}{#morpheme name=inflection /}.}}
+    plural {{{#morpheme name=pronoun_n capitalise=true /} cantano a{#morpheme name=plural_articled_preposition /} loro amic{#morpheme name=h /}{#morpheme name=plural_inflection /}.}}
+- '{#morpheme name=pronoun_d capitalise=true /} ho dato un regalo.'
+- '{#morpheme name=pronoun_a capitalise=true /} vedo.'
+- 'Per iniziare bisogna aspettare {#morpheme name=pronoun_t /}'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Chiama{#morpheme name=pronoun_a /} e chiedi{#morpheme name=pronoun_d /} di venire qui.}}
+    plural {{Chiama{#morpheme name=pronoun_a /} e chiedi{#morpheme name=pronoun_d /} di venire qui.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{{#morpheme name=article_s capitalise=true /} psicanalista da cui vado è molto brav{#morpheme name=inflection /}.}}
+    plural {{{#morpheme name=plural_article_vs capitalise=true /} psicanalist{#morpheme name=plural_inflection /} da cui vado sono molto brav{#morpheme name=plural_inflection /}.}}
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Fiore ha chiesto a{#morpheme name=articled_preposition_s /} zi{#morpheme name=inflection /} di Sole di aiutar{#morpheme name=pronoun_a /}.}}
+    plural {{Fiore e Max hanno chiesto a{#morpheme name=plural_articled_preposition_s /} zi{#morpheme name=plural_inflection /} di Sole di aiutarl{#morpheme name=plural_inflection /}.}}

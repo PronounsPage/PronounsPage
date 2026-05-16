@@ -6,9 +6,9 @@ import { importPKCS8, importSPKI, jwtVerify, SignJWT } from 'jose';
 import type { KeyLike, JWTPayload } from 'jose';
 
 import { rootDir } from './paths.ts';
+import { getUrlForLocale, getUrlsForAllLocales } from './src/domain.ts';
 
 import type { LocaleCode } from '~~/locale/locales.ts';
-import { getUrlForLocale, getUrlsForAllLocales } from '~~/server/src/domain.ts';
 
 class Jwt {
     constructor(private privateKey: KeyLike, private publicKey: KeyLike) {}

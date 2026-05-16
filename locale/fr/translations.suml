@@ -6,6 +6,8 @@ home:
     link: 'Page d’accueil'
     header: 'Des pronoms personnels'
     headerLong: 'Liste de pronoms personnels'
+    welcome: 'Bienvenue sur pronouns.page !'
+    intro: 'Nous créons une source d''informations sur le langage non-binaire et neutre en genre.'
     why: 'Pourquoi est-ce que les pronoms sont importants ?'
     about:
         - >
@@ -426,7 +428,7 @@ contact:
         technical:
             header: 'Soumettre une demande de modification'
             description: >
-                Les tâches techniques sont gérées sur {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ce tableau
+                Les tâches techniques sont gérées sur {#link to=|/kanban|}ce tableau
                 kanban{/link}. Tout simplement choisissez une tâche non assignée dans la colonne "À faire", assignez-la à
                 vous-même et commencez à travailler dessus. N'hésitez pas à poser des questions.
             footer: 'Tâches techniques'
@@ -739,8 +741,6 @@ table:
 
 api:
     header: 'API publique'
-    example: 'Exemple'
-    query: 'Paramètres chaîne de requête'
 
 quotation:
     start: '« '

@@ -4,6 +4,8 @@
 
 ![Logo of the collective](/img/en/logo/logo-full.png){.hero .invertible .my-4}
 
+:translations{:v='{"pl": "/blog/skąd-nazwa-kolektywu", "ar": "/المدونة/لماذا-الاسم", "eo": "/blogo/nomo-de-la-kolektivo"}'}
+
 For Polish speakers the name of our collective is a very clear reference – but not necessarily to anyone else.
 So here's a short explanation, if you're interested:
 

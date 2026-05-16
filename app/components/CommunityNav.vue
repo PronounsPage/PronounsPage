@@ -27,6 +27,12 @@ const darkMode = store.darkMode;
             icon: 'calendar-star',
             condition: communityRoutes.includes('calendar'),
         }, {
+            header: 'mutualAid.header',
+            name: 'mutualAid',
+            namesExtra: ['mutualAid-submit'],
+            icon: 'hand-holding-heart',
+            condition: communityRoutes.includes('mutualAid'),
+        }, {
             header: 'names.header',
             name: 'names',
             icon: 'signature',
@@ -36,11 +42,6 @@ const darkMode = store.darkMode;
             name: 'census',
             icon: 'user-chart',
             condition: communityRoutes.includes('census'),
-        }, {
-            header: 'people.header',
-            name: 'people',
-            icon: 'user-friends',
-            condition: communityRoutes.includes('people'),
         }, {
             header: 'contact.team.nameShort',
             name: 'team',

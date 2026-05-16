@@ -6,7 +6,7 @@ import type { TermsEntryBasics } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import { sleep, PermissionAreas } from '#shared/helpers.ts';
-import opinions from '#shared/opinions.ts';
+import { resolveOpinion } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
 import type { UserWithProfiles, Profile } from '#shared/profile.ts';
 import type { MarkdownPostData } from '#shared/types/blog.ts';
@@ -37,7 +37,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 const usernameFromRoute = route.params.username as string;
-const userAsyncData = useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(usernameFromRoute)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
+const userAsyncData = await useFetch<UserWithProfiles>(`/api/public/v2/profile/get/${encodeURIComponent(usernameFromRoute)}?props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
 const profile = ref<Partial<Profile> | null>(null);
 watchEffect(() => {
     if (!userAsyncData.data.value) {
@@ -110,7 +110,7 @@ const verifiedLinks = computed(() => {
 });
 
 const icsLink = computed(() => {
-    return `${getUrlForLocale(config.locale)}/api/queer-calendar-${config.locale}-@${username.value}.ics`;
+    return `${getUrlForLocale(config.locale)}/api/public/v3/user/calendar/${username.value}`;
 });
 
 onMounted(async () => {
@@ -167,31 +167,19 @@ const selectMainPronouns = (profile: Partial<Profile>) => {
         return [];
     }
 
-    const best = [];
-    for (const { value: pronoun, opinion } of profile.pronouns) {
-        const opinionValue = opinions[opinion]?.value;
-        if (opinionValue !== undefined) {
-            if (opinionValue >= 0) {
-                best.push(pronoun);
-            }
-        } else {
-            const customOpinion = profile.opinions?.[opinion];
-            if (customOpinion !== undefined &&
-                customOpinion.colour !== 'grey' &&
-                customOpinion.style !== 'small' &&
-                !['ban', 'slash'].includes(customOpinion.icon) &&
-                !(customOpinion.icon || '').endsWith('-slash')
-            ) {
-                best.push(pronoun);
-            }
-        }
-    }
-
-    return best.slice(0, 3);
+    return profile.pronouns
+        .map(({ value: pronoun, opinion: opinionKey }) => ({
+            pronoun,
+            opinion: resolveOpinion(opinionKey, profile.opinions, translator),
+        }))
+        .filter(({ opinion }) => opinion !== undefined && (opinion.sentiment ?? 0) >= 0)
+        .toSorted((a, b) => (b.opinion!.sentiment ?? 0) - (a.opinion!.sentiment ?? 0))
+        .map(({ pronoun }) => pronoun)
+        .slice(0, 3);
 };
 const impersonate = async () => {
     // For some reason, nitro is having issues pulling the return type here
-    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`) as { token: string };
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
     impersonatorCookie.value = tokenCookie.value;
     tokenCookie.value = token;
     await router.push(`/${config.user.route}`);
@@ -214,10 +202,10 @@ const authenticatorIcon = (type: string) => {
 };
 
 const { data: latestPosts } = useAsyncData('latest-posts', async () => {
-    if (!config.blog) {
+    if (!config.blog?.enabled) {
         return [];
     }
-    return (await $fetch<MarkdownPostData[]>('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
+    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
 }, {
     lazy: true,
 });
@@ -259,20 +247,7 @@ const embedCode = computed(() => {
                     />
                 </div>
 
-                <!--
-                <MarkSus @hasSus="hasSus = true">
-                    <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
-                </MarkSus>
-                -->
-
-                <!-- <ClientOnly> -->
                 <Profile :user="user" :profile="profile" :terms="terms" />
-                <!-- <template #placeholder>
-                        <div class="d-flex align-items-center justify-content-center" style="min-height: 400px">
-                            <Spinner size="5rem" />
-                        </div>
-                    </template>
-                </ClientOnly> -->
 
                 <div v-if="profile.sensitive && profile.sensitive.length && contentWarningDismissed" class="text-center">
                     <ContentWarning
@@ -285,8 +260,9 @@ const embedCode = computed(() => {
             </div>
 
             <Separator icon="heart" />
-            <section v-if="config.blog" class="row">
+            <section v-if="config.blog?.enabled" class="row">
                 <div class="col-12 col-lg-6">
+                    <Socials />
                     <ShopifyEmbed :col="6" />
                 </div>
                 <div class="col-12 col-lg-6">
@@ -297,7 +273,7 @@ const embedCode = computed(() => {
                                 <T>links.blogLatest</T>
                             </h2>
                         </template>
-                        <BlogEntriesList :posts="latestPosts!" :col="6" />
+                        <BlogEntriesList :posts="latestPosts! as MarkdownPostData[]" :col="6" />
                     </Loading>
                 </div>
             </section>

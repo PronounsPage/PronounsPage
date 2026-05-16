@@ -1,14 +1,10 @@
 import { getPostReactions } from '#server/blog.ts';
 import { getLocale, loadConfig } from '#server/data.ts';
-import { useAuthentication } from '#server/utils/auth.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));
-    if (!config.links.enabled || !config.links.blog) {
-        throw createError({
-            status: 404,
-            statusMessage: 'Not Found',
-        });
+    if (!config.blog?.enabled) {
+        throw notFound();
     }
 
     const db = useDatabase(event);

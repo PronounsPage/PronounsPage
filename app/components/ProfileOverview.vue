@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { Profile } from '#shared/profile.ts';
+import type { V3Profile } from '#shared/profile.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 
 const props = defineProps<{
     username: string;
-    profile?: Profile | undefined;
+    profile?: V3Profile | undefined;
     locale: LocaleDescription;
 }>();
 
 const emit = defineEmits<{
-    update: [Record<string, Partial<Profile>>];
+    updated: [];
 }>();
 
 const { $translator: translator } = useNuxtApp();
@@ -23,8 +23,8 @@ const removeProfile = async () => {
 
     deleting.value = true;
     try {
-        const response = await dialogue.postWithAlertOnError<Record<string, Partial<Profile>>>(`/api/profile/delete/${props.locale.code}`);
-        emit('update', response);
+        await dialogue.postWithAlertOnError(`/api/profile/delete/${props.locale.code}`);
+        emit('updated');
     } finally {
         deleting.value = false;
     }
