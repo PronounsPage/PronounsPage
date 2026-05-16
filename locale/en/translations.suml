@@ -897,7 +897,7 @@ user:
         change: 'Change your avatar'
         failed: 'Please reconnect your social media to fix the missing avatar.'
         social: 'You can also copy an avatar from your connected social media accounts – just click on it in the list below.'
-        alt: '{$username}''s Avatar'
+        alt: '@{$username}’s Avatar'
     deleteAccount: 'Delete account @{$username}'
     deleteAccountConfirm: 'Are you sure you want to remove your account? This will be irreversible!'
     socialConnection:

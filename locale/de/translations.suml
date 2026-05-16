@@ -853,6 +853,7 @@ user:
         social: >
             Du kannst deinen Avatar auch von einem verbundenen Social Media Account kopieren
             – wähle dazu unter dem Reiter Anmeldemöglichkeiten den gewünschten Avatar aus.
+        alt: 'Avatar von @{$username}'
     deleteAccount: 'Account @{$username} löschen'
     deleteAccountConfirm: 'Bist sicher, dass du dein Account löschen möchtest? Dies ist nicht rückgängig zu machen!'
     socialConnection:
