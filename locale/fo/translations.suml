@@ -1116,7 +1116,7 @@ profile:
         description: 'Bert tú kanst síggja hendan partin'
     language:
         header: 'Mál'
-        description: 'Kortið hja @{$username} er eisini á fylgjandi málunum'
+        description: 'Kortið hjá @{$username} er eisini á fylgjandi málunum'
     circles:
         header: 'Mín skari'
         info: >
