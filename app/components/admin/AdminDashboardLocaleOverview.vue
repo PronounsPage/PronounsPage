@@ -33,6 +33,7 @@ defineProps<{
         />
         <AdminDashboardCard
             v-if="stats && locale.config.pronouns.enabled"
+            v-show="!filterAttention"
             :locale="locale.code"
             icon="tags"
             header="Pronouns"
