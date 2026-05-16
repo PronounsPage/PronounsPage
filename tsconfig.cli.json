@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "allowImportingTsExtensions": true,
+        "paths": {
+            "#bin/*": ["./bin/*"],
+            "#server": ["./server"],
+            "#server/*": ["./server/*"],
+            "#shared": ["./shared"],
+            "#shared/*": ["./shared/*"],
+            "~~/*": ["./*"]
+        }
+    },
+    "include": [
+        "bin/**/*",
+        "locale/**/*",
+        "server/**/*",
+        "shared/**/*"
+    ]
+}
