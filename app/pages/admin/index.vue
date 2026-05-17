@@ -197,6 +197,18 @@ const impersonate = async (email: string) => {
                     link="/admin/timesheets"
                     header="Volunteering timesheets"
                 />
+                <AdminDashboardCard
+                    v-show="!filterAttention && $isGranted(PermissionAreas.Code)"
+                    icon="tasks"
+                    link="/kanban"
+                    header="Kanban board"
+                />
+                <AdminDashboardCard
+                    v-show="!filterAttention && $isGranted(PermissionAreas.Code)"
+                    icon="file-code"
+                    link="https://bump.sh/pronounspage/docs/4c8d1a3a-ae61-4965-b61d-22ceec897599/versions/new"
+                    header="Deploy API docs"
+                />
             </div>
 
             <AdminDashboardLocaleOverview
