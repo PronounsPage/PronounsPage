@@ -42,6 +42,7 @@ servers:
           - ua
           - ja
           - zh
+          - hu
         description: The language/region of the server to use.
   - url: https://pronomen.net/api/public/v3
     description: Deutsch (German) server
