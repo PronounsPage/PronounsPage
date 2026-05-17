@@ -42,9 +42,6 @@ export const configWithPronouns: ConfigWithEnabled<'pronouns'> = {
     names: {
         enabled: false,
     },
-    people: {
-        enabled: false,
-    },
     english: {
         enabled: false,
     },

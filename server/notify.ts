@@ -145,7 +145,8 @@ async function notify() {
         let countForAdmin = 0;
         for (const [locale, areas] of Object.entries(awaitingModerationGrouped[email])) {
             const localeName = locale === '*' ? 'Global' : findLocaleDescription(locale as LocaleCode).name;
-            statsHtml += `<li><strong>${localeName}</strong><ul>`;
+            const localeCount = Object.values(areas).reduce((sum, c) => sum + c, 0);
+            statsHtml += `<li><strong>${localeName} (${localeCount})</strong><ul>`;
             for (const [area, count] of Object.entries(areas)) {
                 statsHtml += `<li>${area}: ${count}`;
                 countForAdmin += count;

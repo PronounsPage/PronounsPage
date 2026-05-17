@@ -6,7 +6,7 @@ home:
     link: 'Hemsida'
     header: 'Pronomen'
     headerLong: 'Lista över pronomen'
-    # welcome: 'Välkommen till pronouns.page!'
+    welcome: 'Välkommen till pronouns.page!'
     intro: >
         Vi skapar en informationskälla om ickebinärt och könsneutralt språk.
     why: 'Vad innebär pronomen?'
@@ -474,7 +474,7 @@ contact:
         technical:
             header: 'Skicka in pull requests'
             description: >
-                Tekniska sysslor hanteras på {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}denna kanbantavla{/link}.
+                Tekniska sysslor hanteras på {#link to=|/kanban|}denna kanbantavla{/link}.
                 Välj bara en otilldelad syssla från “To Do”-kolumnen, tilldela dig själv den och börja arbeta med den.
                 Var inte rädd för att fråga frågor.
             footer: 'Tekniska sysslor'

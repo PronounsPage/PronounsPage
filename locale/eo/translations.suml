@@ -6,6 +6,8 @@ home:
     link: 'Hejmpaĝo'
     header: 'Pronomoj'
     headerLong: 'Listo de pronomoj'
+    welcome: 'Bonvenon al pronouns.page!'
+    intro: 'Ni kreas fonton de informoj pri nebinara kaj genroneŭtrala lingvo.'
     skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
@@ -510,7 +512,7 @@ contact:
         technical:
             header: 'Sendu tirpeton'
             description: >
-                Ni mastrumas teknikajn taskojn per {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ĉi tiu tabulo{/link}.
+                Ni mastrumas teknikajn taskojn per {#link to=|/kanban|}ĉi tiu tabulo{/link}.
                 Simple elektu farendan taskon el la kolumno «To Do» kaj komencu prilabori ĝin. Se vi havas dubojn,
                 demandu.
             footer: 'Teknikaj taskoj'

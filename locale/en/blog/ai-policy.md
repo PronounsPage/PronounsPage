@@ -18,9 +18,9 @@ of coding agents is driving a massive transition in how software is being develo
 
 **And we’re terrified of many aspects of this transformation.** Tech giants are wasting massive amounts of electricity
 and water, disrupting ecosystems and communities. They’re exploiting vulnerable people for labour required to manually
-train their models. They’re wasting unimaginable wealth, which was stolen surplus value in the first place, on
-technologies that are used for misinformation, warfare, further consolidation of economic and political power, and
-consolidation of means of production. Generative AI models are prone to hallucinations and often produce code that’s
+train their models. They’re wasting unimaginable wealth, which was [stolen surplus value](https://en.wikipedia.org/wiki/Surplus_value)
+in the first place, on technologies that are used for misinformation, warfare, further consolidation of economic and political power,
+and consolidation of the means of production. Generative AI models are prone to hallucinations and often produce code that’s
 overengineered, overcomplicated, inefficient, unmaintainable, insecure and inconsistent. The list of complaints can be
 long, but let’s try to keep this document short.
 
@@ -40,7 +40,7 @@ collective can, compared to the tech giants) nudge those developments in the rig
 transparent** about how we try to navigate those dilemmas.
 
 Just like there’s no ethical consumption under capitalism, there can’t be ethical use of generative AI. In this crazy,
-complex world, we’re forced to chose our battles.
+complex world, we’re forced to choose our battles.
 
 ## Goals
 
@@ -73,12 +73,13 @@ What’s the point of writing down this AI policy?
   something that LLMs would even have enough training data on. We’re a living community – not a random string generator.
 - **Maintainability.** Writing code is easy, especially for an LLM. The hard part is making sure that whatever changes
   you might need to make to your code a year from now don’t become a logistical nightmare.
-- **Complete mental model.** We don’t want a codebase that no one actually understands. [Cognitive
-  debt](https://www.youtube.com/watch?v=Tk0hIOAwf6M) is a danger hiding in the shadows of LLMs.
+- **Complete mental model.** We don’t want a codebase that no one actually understands. [Cognitive debt](https://www.youtube.com/watch?v=Tk0hIOAwf6M)
+  is a danger hiding in the shadows of LLMs.
 - **Privacy, safety and security.** If we don’t care about getting those aspects right, why even bother creating this
   project?
-- **Sustainable pace.** AI makes a lot of things way faster – but we see value in actually slowing down and reassessing
-  whether we do the right thing and in the right way.
+- **Sustainable pace.** AI makes a lot of things way faster – but we see value in actually
+  [slowing down](https://theengineeringmanager.substack.com/p/slow-down-to-speed-up)
+  and reassessing whether we do the right thing and in the right way.
 - **Simplicity.** Principles like [KISS](https://en.wikipedia.org/wiki/KISS_principle),
   [DRY](https://en.wikipedia.org/wiki/Don't_repeat_yourself) or
   [YAGNI]([https://en.wikipedia.org/wiki/You_aren't_gonna_need_it](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it))

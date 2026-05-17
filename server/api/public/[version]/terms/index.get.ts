@@ -7,9 +7,11 @@ export default defineEventHandler(async (event) => {
     checkIsConfigEnabled(await loadConfig(locale), 'terminology');
 
     const db = useDatabase(event);
-    return await getTermsEntries(
+    const terms = await getTermsEntries(
         db,
         isGranted,
         locale
     );
+
+    return terms;
 });

@@ -43,11 +43,6 @@ const darkMode = store.darkMode;
             icon: 'user-chart',
             condition: communityRoutes.includes('census'),
         }, {
-            header: 'people.header',
-            name: 'people',
-            icon: 'user-friends',
-            condition: communityRoutes.includes('people'),
-        }, {
             header: 'contact.team.nameShort',
             name: 'team',
             icon: 'collective-logo.svg',

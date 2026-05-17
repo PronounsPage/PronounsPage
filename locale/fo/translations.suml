@@ -822,7 +822,7 @@ contact:
             header: 'Send ein “pull request”'
             description: >
                 Tekniskar uppgávur eru samskipaðar á
-                {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}hesari kanban talvuni{/link}.
+                {#link to=|/kanban|}hesari kanban talvuni{/link}.
                 Vel bara eina ótillutað uppgávu frá “To Do” súluni,
                 tillutað tað til tínsjálvs og byrja at arbeiða uppá uppgávuna. Ikki ver bangin fyri at spyrja spurningar.
             footer: 'Tekniskar uppgávur'
@@ -1116,7 +1116,7 @@ profile:
         description: 'Bert tú kanst síggja hendan partin'
     language:
         header: 'Mál'
-        description: 'Kortið hja @{$username} er eisini á fylgjandi málunum'
+        description: 'Kortið hjá @{$username} er eisini á fylgjandi málunum'
     circles:
         header: 'Mín skari'
         info: >
@@ -2268,7 +2268,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Sjónligheitsdagur fyri aromantisk{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Sjónligheitsdagur fyri aromantiska spektrum{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Sjónligheitsdagur fyri non-monogami{/link}'
-    banner: 'Vit hátíðarhalda/minnast'
+    banner: 'Vit hátíðarhalda/​minnast'
     celebrating_custom: 'er hátíðarhildið'
     celebrating_day: 'er hátíðarhildið tann'
     celebrating_week: 'er hátíðarhilið í'

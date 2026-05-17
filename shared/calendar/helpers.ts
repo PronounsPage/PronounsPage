@@ -93,7 +93,6 @@ export class Event {
     generator: (monthDays: Generator<Day, void>) => Generator<Day, void>;
     level: EventLevelValue;
     terms: string[];
-    timeDescription: string | null;
     localCalendar: string | null;
     yearCondition: ((year: number) => boolean) | null;
     daysMemoise?: Record<number, Day[]>;
@@ -106,7 +105,6 @@ export class Event {
         generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
         level: EventLevelValue,
         terms: string[] = [],
-        timeDescription: string | null = null,
         localCalendar: string | null = null,
         yearCondition: ((year: number) => boolean) | null = null,
         comment: string | null = null,
@@ -123,7 +121,6 @@ export class Event {
         this.generator = generator;
         this.level = level;
         this.terms = terms;
-        this.timeDescription = timeDescription;
         this.localCalendar = localCalendar;
         this.yearCondition = yearCondition;
         this.daysMemoise = {};
@@ -212,7 +209,6 @@ export class Event {
             day(customSettings.day),
             EventLevel.CustomDay,
             [],
-            null,
             null,
             null,
             customSettings.comment,

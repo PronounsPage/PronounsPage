@@ -559,7 +559,7 @@ contact:
             header: 'Отправить запрос на изменения'
             footer: 'Технические задачи'
             description: >
-                Технические задания перечислены {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}здесь{/link}. Просто
+                Технические задания перечислены {#link to=|/kanban|}здесь{/link}. Просто
                 выберите невыполненные задания в списке “To Do” и займитесь ими. Не стесняйтесь задавать вопросы!
         design:
             header: 'Рекомендации по дизайну и другие ресурсы'
@@ -1492,7 +1492,7 @@ calendar:
         aromantic_spectrum_visibility_day: >
             {#link to=|https://aromanticspectrumday.net/en/home-english|}День Видимости Людей на Аромантическом Спектре{/link}
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}День видимости немоногамии{/link}'
-    banner: 'Мы празднуем/вспоминаем'
+    banner: 'Мы празднуем/​вспоминаем'
     celebrating_custom: 'отмечается'
     celebrating_day: 'отмечается'
     celebrating_week: 'отмечается'

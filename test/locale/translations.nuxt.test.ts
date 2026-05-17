@@ -1,10 +1,9 @@
 import { parseMessage, visit } from 'messageformat';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test } from 'vitest';
 
 import { parsePronounGroups } from '#shared/buildPronoun.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import { Translator } from '#shared/translations/translator.ts';
-import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import locales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
@@ -34,9 +33,6 @@ const getVariantLiteralKeys = (source: unknown): string[] => {
     });
     return keys;
 };
-
-vi.mock('~/src/data.ts');
-vi.mocked(loadConfig).mockImplementation(async () => await loadSuml<Config>('locale/_base/config.suml'));
 
 const codes = ['_base', ...locales.map((locale) => locale.code)] as const;
 
