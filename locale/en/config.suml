@@ -500,10 +500,6 @@ workshops:
     route: 'workshops'
     email: 'workshops@pronouns.page'
 
-supporter:
-    enabled: true
-    route: 'supporter'
-
 support:
     enabled: true
 
