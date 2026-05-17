@@ -363,7 +363,7 @@ links:
     mediaShort: 'Media'
     media: 'Pronouns.page a médiaban'
 
-    social: 'Kozösségi Média'
+    social: 'Közösségi Média'
 
     languageVersions: 'Más nyelvi változatok'
 
@@ -458,7 +458,7 @@ contact:
                     Ne habozz kérdéseket feltenni.
                 footer: 'Technikai feladatok'
     contribute:
-        header: 'Közreműködik'
+        header: 'Közreműködés'
         intro: >
             A Pronouns.page egy közösségi, nyílt forráskódú projekt, amelyet önkéntesek hoztak létre. Te is
             hozzájárulhatsz! Íme néhány terület, ahol szívesen fogadjuk a segítségedet. Az aktív közreműködőket meghívjuk
@@ -1718,7 +1718,7 @@ calendar:
         lesbian_aunts_day: 'Leszbikus Nénik Napja'
         aplatonic_visibility_day: 'Aplatonikus Láthatóság Nap'
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Aromantikus Láthatóság Nap{/link}'
-        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantikus Spectrum Láthatoság Napja{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantikus Spektrum Láthatoság Napja{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Nap a Nem-monogámia számára{/link}'
     banner: 'Megemlékezünk/​ünnepelünk'
     celebrating_custom: 'ünneplik'
