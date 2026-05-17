@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import useConfig from '~/composables/useConfig.ts';
 import type { SubscriptionManagementData } from '~~/shared/supporter.ts';
-
-const config = useConfig();
 
 const pricing = {
     monthly: '€3',
@@ -24,10 +21,9 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div v-if="config.supporter?.enabled">
+    <div>
         <div class="row my-3">
             <div class="col-md-6">
-                <!-- TODO if supporter, say thanks instead -->
                 <div v-if="managementData?.hasActiveSubscription">
                     <p class="thank-you-hearts">
                         🩷🖤
@@ -50,12 +46,9 @@ onMounted(async () => {
                     <li class="my-1">
                         ✅ <T>supporter.benefits.noAdsVisitors</T>
                     </li>
-                    <!--
-                    <li class="my-1">
-                        ⬜️ <T>supporter.benefits.discordChannel</T>
-                        <small class="text-muted"><T>supporter.benefits.comingSoon</T></small>
+                    <li v-if="$te('supporter.benefits.adsDisclaimer')" class="my-1 small text-muted">
+                        <T>supporter.benefits.adsDisclaimer</T>
                     </li>
-                    -->
                     <li class="my-1">
                         ✅ <T>supporter.benefits.satisfaction</T>
                     </li>

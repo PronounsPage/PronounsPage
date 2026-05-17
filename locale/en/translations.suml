@@ -2223,7 +2223,7 @@ supporter:
             We're just a silly queer website that tries to be helpful, but is held together with duct tape and love…
         - >
             You can help us become independent from big tech and advertisers: 
-            with a simple subscription you can disable ads and get other perks!
+            with a simple subscription you can disable ads (in English version) and get other perks!
         - >
             Running Pronouns.page requires money: for servers, domains, services, tools,
             compensation for contributors' time, effort and talent, travel expenses, and more.
@@ -2250,14 +2250,12 @@ supporter:
         badgeAfter: 'badge on your profile'
         noAds: 'No ads for you on the entire page'
         noAdsVisitors: 'No ads for visitors of your card'
-        discordChannel: 'Access to supporters channel on our {#icon name=|b:discord|/} {#link to=|https://discord.pronouns.page|}Community Discord{/link}'
-        comingSoon: '(coming soon…)'
         satisfaction: 'Satisfaction of supporting fellow queers!'
 
     cost:
         header: 'What does it cost?'
         price:
-            - > 
+            - >
                 {$monthly}/month or {$yearly}/year. Simple as that!
             - >
                 But if you want to {#italics}further{/italics} support the project, you may also order multiple subscriptions per account.
