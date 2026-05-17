@@ -568,17 +568,9 @@ paths:
       description: Get a list of all Queer Terminology definitions.
       parameters:
         - $ref: '#/components/parameters/Accept'
-        - name: format
-          in: query
-          required: false
-          description: >
-            Set to `md` to receive the definitions as a Markdown document instead of JSON.
-          schema:
-            type: string
-            enum: [md]
       responses:
         '200':
-          description: A JSON array of terminology definitions (or a Markdown document when `format=md` is specified)
+          description: A JSON array of terminology definitions
           content:
             application/json:
               schema:
@@ -625,11 +617,27 @@ paths:
                       images: 01EX5FA37QHQCEEBBC0W889ZEH,01F8JVNH9FH9DKCJDW1R5J7B0E
                       key: aspec
                       author: szymon
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
+  /terms/terms.md:
+    get:
+      tags:
+        - Terminology
+      summary: Retrieve Queer Terminology definitions as Markdown
+      description: >
+        Queer Terminology dictionary formatted as a Markdown document.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
+      responses:
+        '200':
+          description: A Markdown document containing all approved terminology definitions.
+          content:
             text/markdown; charset=utf-8:
               schema:
                 type: string
               example: |
-                ## A-spectrum, aspec
+                ## A-spectrum, aspec (Asexual, Aromantic)
 
                 an umbrella term referring to the aromantic spectrum and the asexual spectrum...
         default:
