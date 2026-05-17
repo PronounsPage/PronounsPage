@@ -2661,3 +2661,57 @@ mutualAid:
             Osoby muszą wiedzieć, kogo wspierają.
     flyer:
         basics: 'Wrzucone {$submittedAt} przez'
+
+supporter:
+    badge: 'Osoba wspierająca'
+    header: 'Wsparcie subskrypcją'
+    description:
+        - >
+            Jesteśmy tylko grupką queerów, które starają się być pomocne, ale nas projekt trzyma się tylko dzięki
+            taśmie klejącej i miłości…
+        - >
+            Możesz pomóc nam uniezależnić się od big techu i reklamodawców:
+            w zamian za drobną miesięczną składkę, możesz wyłączyć reklamy (na angielskiej stronie)
+            i uzyskać inne korzyści!
+        - >
+            Utrzymanie projektu Zaimki.pl wymaga środków: na serwery, domeny, usługi, narzędzia,
+            wynagrodzenie za czas, wysiłek i talent osób współtworzących, koszty podróży i wiele więcej.
+            A reklamy ssą – nie tylko dla Was, {#link to=|https://avris.it/blog/ads-suck|}ale też i dla nas{/link} –
+            zwłaszcza że reklamodawcy niezbyt sobie cenią naszą queerową społeczność…
+            (więcej {#link to=|https://en.pronouns.page/blog/happy-little-accident|}tutaj{/link})
+        - >
+            Są jednak inne sposoby na finansowanie projektu!
+            Przystępna subskrypcja w stylu patreona
+            pozwala na bezpośrednie wsparcie projektu.
+    thanks:
+        - >
+            Dziękujemy z całego serca za wspieranie projektu!
+        - >
+            Pomagasz nam uniezależnić się od big techu i reklamodawców.
+    cta:
+        button: 'Kup subskrypcję'
+        user: 'Zostanie powiązana z kontem {#bold}@{$username}{/bold}'
+        anonymous: 'Subskrypcje są powiązane z kontem. Aby kontynuować, {#link to=|/konto|}zaloguj się{/link}.'
+
+    benefits:
+        header: 'Co otrzymujesz?'
+        badgeBefore: 'Piękną etykietkę'
+        badgeAfter: 'na swojej wizytówce'
+        noAds: 'Brak reklam na całej stronie'
+        noAdsVisitors: 'Brak reklam dla osób odwiedzających Twoją wizytówkę'
+        adsDisclaimer: '(chodzi o wersję angielskojęzyczną – pozostałe i tak nie mają reklam)'
+        satisfaction: 'Satysfakcję ze wspierania queerowej społeczności!'
+
+    cost:
+        header: 'Ile to kosztuje?'
+        price:
+            - >
+                {$monthly}/miesiąc lub {$yearly}/rok. Proste!
+            - >
+                Jeśli chcesz {#italics}jeszcze mocniej{/italics} wesprzeć projekt, możesz wykupić kilka subskrypcji na jedno konto.
+            - >
+                Możesz oczywiście zrezygnować w dowolnym momencie.
+        monthly: '{$price}/miesiąc'
+        yearly: '{$price}/rok'
+
+    manage: 'Zarządzaj subskrypcją'
