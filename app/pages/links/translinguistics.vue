@@ -10,7 +10,7 @@ definePageMeta({
         if (!config.links.enabled || !config.links.translinguisticsRoute) {
             return [];
         }
-        return [`/${encodeURIComponentOnClient(config.links.translinguisticsRoute)}`];
+        return [`/${encodeURIComponent(config.links.translinguisticsRoute)}`];
     },
 });
 

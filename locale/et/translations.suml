@@ -456,7 +456,7 @@ contact:
         technical:
             header: 'Esita {#italics}pull request{/italics}'
             description: >
-                Tehnilisi ülesandeid hallatakse {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}sellel kanban-tahvlil{/link}.
+                Tehnilisi ülesandeid hallatakse {#link to=|/kanban|}sellel kanban-tahvlil{/link}.
                 Lihtsalt vali „To Do“ veerust mõni määramata ülesanne, määra see endale ja hakka sellega tegelema.
                 Küsimuste korral küsi julgelt.
             footer: 'Tehnilised tegevused'

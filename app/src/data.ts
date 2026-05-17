@@ -1,6 +1,6 @@
 import { parsePronouns, parsePronounGroups } from '#shared/buildPronoun.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
-import { NounTemplate, PronounLibrary, Person } from '#shared/classes.ts';
+import { NounTemplate, PronounLibrary } from '#shared/classes.ts';
 import { buildList } from '#shared/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
 import type { ExampleSource } from '#shared/language/examples.ts';
@@ -83,20 +83,6 @@ export const loadNounAbbreviations = async (): Promise<Record<string, string>> =
     } catch (error) {
         return {};
     }
-};
-
-export const loadPeople = async () => {
-    const peopleRaw = (await import(`~~/locale/${getLocale()}/people/people.tsv`)).default;
-    return buildList(function* () {
-        for (const p of peopleRaw) {
-            yield new Person(
-                p.name,
-                p.description,
-                p.pronouns.split(','),
-                p.sources ? p.sources.split(',') : [],
-            );
-        }
-    });
 };
 
 export const loadNameCount = async () => {

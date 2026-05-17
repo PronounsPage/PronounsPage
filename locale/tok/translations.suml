@@ -156,7 +156,7 @@ contact:
         technical:
             header: 'o pana e toki ilo'
             description: >
-                pali ilo la pali wile li lon {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}lipu ni{/link}. pali li lon
+                pali ilo la pali wile li lon {#link to=|/kanban|}lipu ni{/link}. pali li lon
                 lipu "To Do" la jan ala li pali e ona la sina wile pali la o toki e wile o pali a! sina wile sona e ijo
                 la o toki.
             footer: 'o pali tawa ilo lipu'

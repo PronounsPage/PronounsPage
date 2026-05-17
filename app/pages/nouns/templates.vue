@@ -9,7 +9,7 @@ definePageMeta({
         if (!config.nouns.enabled || !config.nouns.templates.enabled || !config.nouns.templates.route) {
             return [];
         }
-        return [`/${encodeURIComponentOnClient(config.nouns.templates.route)}`];
+        return [`/${encodeURIComponent(config.nouns.templates.route)}`];
     },
 });
 

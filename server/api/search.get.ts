@@ -336,17 +336,6 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.people.enabled) {
-                addDocument({
-                    url: `/${encodeURIComponent(config.people.route)}`,
-                    title: translator.translate('people.headerLonger'),
-                    content: [
-                        translator.translate('people.description'),
-                        ...translator.translateList('people.info'),
-                    ].join(' '),
-                });
-            }
-
             if (config.contact.enabled && config.contact.team.enabled) {
                 addDocument({
                     url: `/${encodeURIComponent(config.contact.team.route)}`,
@@ -360,7 +349,7 @@ const kinds: SearchKind[] = [
                         translator.translate('home.mission.respect'),
                         translator.translate('home.mission.inclusivity'),
                         `${translator.translate('contact.contribute.intro')}:`,
-                        ...['entries', 'translations', 'version', 'technical'].map((area) => {
+                        ...['entries', 'translations', 'version', 'technical', 'extend', 'content'].map((area) => {
                             const header = translator.translate(`contact.contribute.${area}.header`);
                             const description = translator.translate(`contact.contribute.${area}.description`);
                             return `${header}: ${clearMF2(description)}`;

@@ -7,6 +7,7 @@ import { loadCalendar } from '~/src/data.ts';
 const props = withDefaults(defineProps<{
     day?: Day;
     link?: boolean;
+    compact?: boolean;
 }>(), {
     day: () => Day.today(),
 });
@@ -22,7 +23,16 @@ const events = calendar.getCurrentYear()!.eventsByDate[props.day.toString()];
         v-if="config.calendar && config.calendar.enabled && events !== undefined"
         class="alert alert-light border"
     >
-        <div class="d-flex flex-column-reverse flex-md-row justify-content-between">
+        <div v-if="compact">
+            <p class="h4">
+                <Icon v="calendar-star" />
+                <DateWords :day="day" inline />
+            </p>
+            <p>
+                <T>calendar.banner</T><T>quotation.colon</T>
+            </p>
+        </div>
+        <div v-else class="d-flex flex-column-reverse flex-md-row justify-content-between">
             <p class="h3">
                 <Icon v="calendar-star" />
                 <T>calendar.banner</T><T>quotation.colon</T>

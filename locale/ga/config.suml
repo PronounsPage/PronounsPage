@@ -154,9 +154,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 # optional, but would be nice to have
 english:
     enabled: true
@@ -183,7 +180,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            url: 'https://pronoun.is'
             headline: 'Pronoun.is'
             extra: '– inspioráid don suíomh seo.'
     academic: {}

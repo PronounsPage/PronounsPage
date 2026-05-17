@@ -1,5 +1,5 @@
 import { parseMessage, visit } from 'messageformat';
-import { beforeAll, expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
 import { loadSuml, loadTsv } from '#server/loader.ts';
@@ -8,8 +8,7 @@ import { parseStems } from '#shared/language/examples.ts';
 import { availableNumeri } from '#shared/nouns';
 import type { NounsData } from '#shared/nouns';
 import { Translator } from '#shared/translations/translator.ts';
-import routerOptions from '~/router.options.ts';
-import { loadConfig } from '~/src/data.ts';
+import { translatePathsInRoutes } from '~/router.options.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -39,11 +38,6 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
         nounsData = undefined;
     }
     const nounConventions = nounsData?.conventions ?? {};
-
-    beforeAll(() => {
-        // for router.options.ts
-        vi.mocked(loadConfig).mockImplementation(async () => config);
-    });
 
     const makeKey = (item: T, valueKey: string) => displayValueKey ? `${item.key}.${valueKey}` : item.key;
 
@@ -174,7 +168,7 @@ export const testValidMessageFormat2 = async <T extends { key: string } & Partia
     });
 
     test('contain valid internal links', async () => {
-        const routes = await routerOptions.routes!(global.originalRoutes);
+        const routes = translatePathsInRoutes(global.originalRoutes, config);
         const router = createRouter({ routes, history: createMemoryHistory() });
 
         for (const { key, value } of iterate()) {

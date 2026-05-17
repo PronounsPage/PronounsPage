@@ -6,6 +6,8 @@ home:
     link: 'Início'
     header: 'Pronomes'
     headerLong: 'Lista de pronomes'
+    welcome: 'Bem-vinde a pronouns.page!'
+    intro: 'Estamos criando uma fonte de informação sobre a linguagem não-binária e neutra em relação ao gênero.'
     skipToContent: 'Pular para o conteúdo'
     why: 'Por que os pronomes importam?'
     about:
@@ -452,7 +454,7 @@ contact:
         technical:
             footer: 'Tarefas Técnicas'
             description: >
-                Trabalhos mais técnicos são gerenciados {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|} neste painel Kanban{/link}.
+                Trabalhos mais técnicos são gerenciados {#link to=|/kanban|} neste painel Kanban{/link}.
                 Basta escolher uma tarefa na coluna "To Do", atribuí-la a si mesme e começar a trabalhar nela. Se tiver
                 alguma dúvida, pergunte-nos.
             header: 'Solicite alterações no código '
@@ -1461,7 +1463,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Dia da Visibilidade Arromântica{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Dia da Visibilidade da Arromanticidade{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Dia da Visibilidade para a Não-monogamia{/link}'
-    banner: 'Hoje celebramos/comemoramos'
+    banner: 'Hoje celebramos/​comemoramos'
     celebrating_custom: 'celebra-se'
     celebrating_day: 'celebra-se em'
     celebrating_week: 'celebra-se em'

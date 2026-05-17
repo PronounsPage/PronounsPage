@@ -1247,27 +1247,6 @@ export class Name implements Entry {
     }
 }
 
-export class Person {
-    name: string;
-    description: string;
-    pronouns: Partial<Record<LocaleCode, { display: string; link: string }[]>>;
-    sources: string[];
-
-    constructor(name: string, description: string, pronouns: string[], sources: string[] = []) {
-        this.name = name;
-        this.description = description;
-        this.pronouns = {};
-        for (const p of pronouns) {
-            const [locale, display, link] = p.split(':') as [LocaleCode, string, string];
-            if (this.pronouns[locale] === undefined) {
-                this.pronouns[locale] = [];
-            }
-            this.pronouns[locale].push({ display, link });
-        }
-        this.sources = sources;
-    }
-}
-
 export interface AbuseReport {
     id: string;
     profiles: string;

@@ -30,7 +30,6 @@ export default [
         EventLevel.Month,
         ['nonbinary'],
         null,
-        null,
         (year) => [2021, 2022, 2023, 2024, 2025, 2028].includes(year),
     ),
     new Event(
@@ -40,7 +39,6 @@ export default [
         month,
         EventLevel.Month,
         [],
-        null,
         null,
         (year) => year === 2024,
     ),

@@ -79,7 +79,7 @@ const awards = computed(() => config.contact?.team?.awards ?? []);
                     =
                     <Icon v="collective-logo.svg" class="invertible" />
                 </p>
-                <nuxt-link to="/design" class="mt-3 btn btn-outline-primary btn-sm w-100">
+                <nuxt-link to="/brand" class="mt-3 btn btn-outline-primary btn-sm w-100">
                     <Icon v="palette" />
                     <T>contact.contribute.design.header</T>
                 </nuxt-link>

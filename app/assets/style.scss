@@ -228,6 +228,13 @@ form[inert] {
     z-index: 98;
 }
 
+@include media-breakpoint-up('xxl') {
+    .section-wide {
+        margin-left: -5rem;
+        margin-right: -5rem;
+    }
+}
+
 @include media-breakpoint-up('lg') {
     .table-wide {
         margin-left: calc(-50vw + 50% + 3rem);
