@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import { useMainStore } from '~/store/index.ts';
 import type { SubscriptionManagementData } from '~~/shared/supporter.ts';
+
+const { $setToken: setToken } = useNuxtApp();
+const store = useMainStore();
 
 const pricing = {
     monthly: '€3',
@@ -17,6 +21,10 @@ const init = async () => {
 const managementData = ref<SubscriptionManagementData | undefined>(undefined);
 onMounted(async () => {
     managementData.value = await $fetch('/api/supporter/manage');
+    if (managementData.value?.hasActiveSubscription && !store.user?.activeSubscription) {
+        const fresh = await $fetch('/api/user/current');
+        await setToken(fresh?.token ?? null);
+    }
 });
 </script>
 

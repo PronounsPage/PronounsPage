@@ -84,9 +84,19 @@ onMounted(executeUnlessPrerendering(async () => {
         () => store.adsVisible,
         () => loadAds(),
     );
-    watch(route, async () => {
-        store.setAdsVisibility(await decideShowAds());
-    }, { deep: true, immediate: true });
+    watch(
+        route,
+        async () => {
+            store.setAdsVisibility(await decideShowAds());
+        },
+        { deep: true, immediate: true },
+    );
+    watch(
+        () => store.user?.activeSubscription,
+        async () => {
+            store.setAdsVisibility(await decideShowAds());
+        },
+    );
 
     let needsRefresh = false;
     const bc = new BroadcastChannel('account_switch');
