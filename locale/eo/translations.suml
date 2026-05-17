@@ -516,6 +516,18 @@ contact:
                 Simple elektu farendan taskon el la kolumno «To Do» kaj komencu prilabori ĝin. Se vi havas dubojn,
                 demandu.
             footer: 'Teknikaj taskoj'
+        extend:
+            header: 'Pliriĉigu ekzistantan lingvoversion'
+            description: >
+                Rigardu {#link to=|https://pronouns.page/completeness|}ĉi tiun tabelon{/link} por vidi, kiuj moduloj
+                mankas en lingvoj, kiujn vi parolas, en kiuj versioj okazas prokrastado je moderigado ktp. Se vi volas
+                prilabori ion el tio, {#link to=|/kontakto|}sciigu nin {/link} (en la angla aŭ la pola).
+        content:
+            header: 'Kreu edukantan kaj propagantan enhavon'
+            description: >
+                Se vi havas iun ideon, emon kaj scipovon, por krei ion kongruantan al nia misio, ion ajn el memeo por
+                sociretejoj al flugfolio pri malmulte konata temo – rigardu {#link to=|/brand|}nian gvidilon por projektado{/link} (en
+                la angla) kaj {#link to=|/kontakto|}kontaktu nin{/link} (en la angla aŭ la pola).
         design:
             header: 'Objektoj kaj gvidilo por projektado'
 
