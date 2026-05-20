@@ -355,10 +355,11 @@ export const clearQuotes = (text: string): string => {
 export const sortClearedEntryKeys = <T extends Record<K, string>, K extends string>(
     items: T[],
     key: K,
-): T[] => items.sort(
-    (a, b) => clearQuotes(clearMD(a[key].toLowerCase()))
-        .localeCompare(clearQuotes(clearMD(b[key].toLowerCase()))),
-);
+    locale: LocaleCode,
+): T[] => {
+    const collator = Intl.Collator(locale, { sensitivity: 'accent' });
+    return items.sort((a, b) => collator.compare(clearQuotes(clearMD(a[key])), clearQuotes(clearMD(b[key]))));
+};
 
 export const clearKey = (key: string | null): string | null => key
     ? key.replace(/'/g, '_').toLowerCase()

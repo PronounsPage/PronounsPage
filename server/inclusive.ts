@@ -4,6 +4,7 @@ import type { Database } from './db.ts';
 
 import { PermissionAreas, sortClearedEntryKeys } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 interface InclusiveRow {
     id: string;
@@ -25,7 +26,7 @@ export type InclusiveRowWithAuthor = InclusiveRow & { author: User['username'] }
 export const getInclusiveEntries = defineCachedFunction(async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
 ) => {
     return sortClearedEntryKeys(await db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
@@ -33,7 +34,7 @@ export const getInclusiveEntries = defineCachedFunction(async (
             WHERE i.locale = ${locale}
             AND i.approved >= ${isGranted(PermissionAreas.Inclusive) ? 0 : 1}
             AND i.deleted = 0
-        `), 'insteadOf');
+        `), 'insteadOf', locale);
 }, {
     name: 'inclusive',
     getKey: (db, isGranted, locale) => locale,
@@ -41,7 +42,7 @@ export const getInclusiveEntries = defineCachedFunction(async (
     maxAge: 24 * 60 * 60,
 });
 
-export const approveInclusiveEntry = async (db: Database, id: string, locale: string) => {
+export const approveInclusiveEntry = async (db: Database, id: string, locale: LocaleCode) => {
     const { base_id } = await db.get(SQL`
         SELECT base_id FROM inclusive WHERE id=${id}
     `) as Pick<InclusiveRow, 'base_id'>;
