@@ -52,7 +52,7 @@ typecheck:
         reports:
             junit: junit.xml
             coverage_report:
-                path: 'coverage/cobertura-coverage.xml'
+                path: coverage/cobertura-coverage.xml
                 coverage_format: cobertura
 
 test unit:
