@@ -2,3 +2,4 @@
 - 'Mi demandis {#morpheme name=pronoun_a /}, ĉu mi povas prunti {#morpheme name=possessive_s_a /} skribilon.'
 - '{#morpheme name=pronoun_n capitalise=true /} diris, ke la libroj estas {#morpheme name=possessive_pl_n /}.'
 - '{#morpheme name=pronoun_n capitalise=true /} diris, ke {#morpheme name=pronoun_n /} preferas mem fari tion.'
+- 'Ĉu vi legis {#morpheme name=possessive_pl_a /} librojn?'
