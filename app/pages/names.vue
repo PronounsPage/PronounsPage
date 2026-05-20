@@ -68,7 +68,7 @@ onMounted(async () => {
 });
 
 const visibleNames = computed(() => {
-    return Object.values(names.value).filter((n) => n.matches(filter.value));
+    return Object.values(names.value).filter((n) => n.matches({ text: filter.value }));
 });
 
 // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
