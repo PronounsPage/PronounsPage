@@ -157,9 +157,9 @@
             w części czwartej następuje podsuwmowanie rozważań i wskazanie możliwych kierunków dalszych badań.
     tags: ['badania kwestionariuszowe', 'neutratywy', 'niebinarność']
 -
-    year: 2021
+    year: 2022
     reference: >
-        Majewska, Matylda. 2021. {#link to=|/docs/pl/Praca%20Licencjacka%20Matylda%20Majewska.pdf|} Oddziaływanie języka na poczucie tożsamości płciowej osób niebinarnych.{/link}
+        Majewska, Matylda. 2022. {#link to=|/docs/pl/Praca%20Licencjacka%20Matylda%20Majewska.pdf|} Oddziaływanie języka na poczucie tożsamości płciowej osób niebinarnych.{/link}
         Praca licencjacka. Uniwersytet Gdański.
     abstract:
         - >
@@ -224,7 +224,7 @@
 -
     year: 2021
     reference: >
-        Kujawa, Ewa. 2022. {#bold}„Postpłciowe deklinacje” – nowe formy gramatyczne w powieści Jacka Dukaja „Perfekcyjna Niedoskonałość”.{/bold}
+        Kujawa, Ewa. 2021. {#bold}„Postpłciowe deklinacje” – nowe formy gramatyczne w powieści Jacka Dukaja „Perfekcyjna Niedoskonałość”.{/bold}
         [w:] Tomasz Korpysz i Anna Kozłowska (red.) {#italics}Język pisarzy: problemy gramatyki.{/italics} Warszawa: Wydawnictwo Naukowe Uniwersytetu Kardynała Stefana Wyszyńskiego. 175-190.
     abstract:
         - >
@@ -919,7 +919,7 @@
 -
     year: 2024
     reference: >
-        Jagnyziak, Natalia. {#link to=|https://czasopisma.uni.lodz.pl/ws/article/view/24160/24172|}Odbiór metafory „niebinarny-nieludzki” przez osoby niebinarne w dyskusjach online.{/link} {#italics}Władza Sądzenia.{/italics} 26: 24-39. DOI: 10.18778/2300-1690.26.02
+        Jagnyziak, Natalia. 2024. {#link to=|https://czasopisma.uni.lodz.pl/ws/article/view/24160/24172|}Odbiór metafory „niebinarny-nieludzki” przez osoby niebinarne w dyskusjach online.{/link} {#italics}Władza Sądzenia.{/italics} 26: 24-39. DOI: 10.18778/2300-1690.26.02
     abstract:
         - >
             Tematem artykułu jest opis jednego z typów reprezentacji medialnej niebinarności w mediach.
@@ -1163,7 +1163,7 @@
             a produktywnością polskiej gramatyki.
     tags: ['badania dyskursu', 'język mediów', 'przekład', 'transpłciowość', 'tranzycja']
 -
-    year: 2023
+    year: 2024
     reference: >
         Chojnicka, Joanna. 2024 {#link to=|https://academic.oup.com/ccc/article/17/3/177/7745435|}Trans (on) YouTube: Localizing transnational narratives on two Polish trans YouTube channels{/link} {#italics}Communication, Culture and Critique.{/italics} 17.3: 177-184. DOI: 10.1093/ccc/tcae026
     abstract:
@@ -1303,3 +1303,103 @@
             z osobami członkowskimi Rady Języka Neutralnego, autorki podają nazwisko Szymon Misiak zamiast
             Misiek, choć w bibliografii nazwisko zapisane jest poprawnie.
     tags: ['język literatury', 'język mediów', 'niebinarność', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny', 'wywiady']
+-
+    year: 2024
+    reference: >
+        Wtorkowska, Maria Zofia. 2024 {#link to=|https://ebooks.uni-lj.si/ZalozbaUL/catalog/book/664/chapter/3946|}Nevtralne oblike (polj. {#italics}neutratywy{/italics}) kot predlog jezikovnega izražanja spolne nebinarnosti v poljščini.{/link}
+        [w:] Štumberger Saška (red.) {#italics}Predpis in norma v jeziku.{/italics} 407-415. DOI: 10.4312/Obdobja.43.407-415
+    abstract:
+        - >
+            V prispevku bomo predstavili jezikovne prakse, ki jih predlagajo spolno nebinarne osebe za
+            izražanje lastnih identitet v poljščini. Obravnava temelji na jezikovnem gradivu s spletne
+            strani zaimki.pl. Na njej so predstavljeni predlogi novih oblik – inovacij, ki se nanašajo
+            na različne besedne vrste: samostalnike, pridevnike, zaimke in glagole. Osebe, katerih spol
+            se ne umešča v moško-ženski (binarni) spolni sistem, ponujajo možnosti različnih oblik kot
+            odraz vključujoče rabe jezika. Analizo omejujemo na t. i. nevtralne oblike
+            (polj. {#italics}neutratywy{/italics}). Proučujemo postopke njihovega nastajanja in vzorce
+            pregibanja ter možnosti uresničevanja te prakse v vsakodnevni jezikovni rabi.
+    tags: ['neutratywy', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+-
+    year: 2025
+    reference: >
+        Ziemińska, Renata. 2025 {#link to=|https://czaskultury.pl/sklep/niebinarne-tozsamosci-plciowe-na-przykladach-z-polskiej-prasy/|}Niebinarne tożsamości płciowe na przykładach z polskiej prasy.{/link}
+        {#italics}Czas Kultury.{/italics} 61: 227–240. DOI: 10.61269/r25n3aca/HGSZ6831
+    abstract:
+        - >
+            Artykuł zawiera tezę, że odczuwana tożsamość płciowa nabiera treści ze społecznych wzorców,
+            ale ma taką przewagę nad nimi, że może je wszystkie odrzucić, rozmontować i skonstruować
+            na nowo. Artykuł jest próbą analizy tego, jak konstruowana jest oddolna kategoria tożsamościowa
+            osób niebinarnych w sytuacji braku społecznych wzorców. Osoby identyfikujące się jako niebinarne
+            płciowo najczęściej określają się przez negację kobiecości i męskości (bycie poza, bycie pomiędzy).
+            Teza jest także efektem dyskusji z filozoficznymi teoriami (Bettcher, Jenkins, Barnes) na temat
+            konstruowania tożsamości płciowej. Przedmiotem analizy są opublikowane wypowiedzi polskich osób
+            niebinarnych.
+    tags: ['badania dyskursu', 'język mediów', 'niebinarnośc']
+-
+    year: 2011
+    reference: >
+        Migalska, Aleksandra. 2011. {#link to=|https://ruj.uj.edu.pl/entities/publication/b476a8f5-47a0-41ae-9b54-0d7ce8754df9|}Transseksualna opowieść o władzy, czyli czego nie wiemy o kobiecości.{/link}
+        [w:] Slany, Krystyna, Beata Kowalska i Magdalena Ślusarczyk (red.)
+        {#italics}Kalejdoskop genderowy. W drodze do poznania płci społeczno-kulturowej w Polsce.{/italics}
+        Kraków: Wydawnictwo Uniwersytetu Jagiellońskiego. 475-503.
+    abstract:
+        - >
+            Choć zjawisko transseksualizmu dotyczy ze statystycznego punktu widzenia bardzo niewielkiego
+            wycinka społeczeństwa, nie można uznać go za problem marginalny dla nauk społecznych. Pomijam
+            już fakt, że socjologia dopiero od stosunkowo niedawna odkrywa znaczenie głosów grup do tej pory
+            marginalizowanych, których nie można pominąć, chcąc uzyskać pełny i zróżnicowany obraz życia
+            społecznego. Chodzi raczej o to, że, w moim przekonaniu, doświadczenie, z jakim mierzą się osoby
+            transseksualne, jest w stanie nie tylko opowiadać o samym sobie, ale wnieść zupełnie nowe spojrzenie
+            na pewne bardziej ogólne zjawiska społeczne, między innymi na funkcjonowanie gender, na którym
+            chciałabym się skupić. Najogólniejszym celem, jaki postawiłam sobie w moim projekcie badawczym,
+            było prześledzenie sposobu funkcjonowania konstruktu kobiecości w kulturze zachodniej, zwłaszcza
+            zaś usytuowanie kobiet w społecznym systemie rozdziału władzy i prestiżu. Doszłam do wniosku,
+            że skonfrontowanie kulturowych wymogów kobiecości z sytuacją kobiet transseksualnych pozwoli na
+            dostrzeżenie pewnych aspektów tego fenomenu, na które dotychczasowe badania nad kobiecością nie
+            były uwrażliwione. Badanie zjawiska transseksualizmu wydaje się dawać możliwość obserwowania,
+            w jaki sposób produkowane jest – jak nazywał to Garfinkel (por. Kessler i McKenna 2000) – naturalne
+            podejście do gender, w jaki sposób wszystkie normy związane z płcią są naturalizowane przez osoby
+            transseksualne w sposób zamierzony, świadomy i planowy, a zatem taki, jaki nie jest najczęściej
+            dany pozostałym. Garfinkel zakładał, że to, co uznawane jest za oczywiste, daje się najlepiej
+            poznać wtedy, gdy występują w tej „oczywistości” zakłócenia, a w przypadku systemu reprodukcji
+            gender transseksualista bez wątpienia takie zakłócenie stanowi. Niezwykle interesującym w tym
+            kontekście problemem badawczym były dla mnie doświadczenia kobiet transseksualnych wynikające
+            z ich transgresji, czyli przejścia od jednej roli społecznej do drugiej, i związane z nimi zmiany
+            w ich odczuwaniu swojego usytuowania w społecznym systemie dystrybucji władzy, która – jak postaram
+            za chwilę udowodnić – jest nierozdzielnie związana z podziałem genderowym.
+    tags: ['badania dyskursu', 'język literatury', 'transpłciowość']
+-
+    year: 2025
+    reference: >
+        Krzyszkowski, Hubert. 2025. {#link-to=|https://www.polskietowarzystwologopedyczne.pl/wp-content/uploads/2025/11/307-323-Krzyszkowski-LOGOP-54-INTERNET-25.11.2025.pdf|}Logopedyczne działania afirmujące głos i komunikację osób transpłciowych – zarys problematyki.{/link}
+        {#italics}Logopedia.{/italics} 54: 307-323. DOI: 10.24335/yvyp-ey03
+    abstract:
+        - >
+            Osoby transpłciowe i różnorodne płciowo, których tożsamość płciowa nie jest zgodna z płcią
+            przypisaną im przy urodzeniu, mogą doświadczać dysforii głosu, czyli poczucia niedopasowania
+            głosu (i/lub wyuczonych wzorców komunikacji) do pożądanej ekspresji płciowej. Logopedyczne
+            działania afirmujące głos i komunikację mogą pomóc osobom transpłciowym w redukcji dysforii
+            głosu. Proces afirmacji głosu polega na zmianie cech głosu i mowy kojarzonych z płcią
+            (m.in. wysokości, rezonansu i barwy głosu, cech prozodycznych mowy i ogólnych wzorców zachowań
+            komunikacyjnych) w taki sposób, by korespondowały z tożsamością płciową osoby pacjenckiej
+            (najczęściej obejmuje feminizację, maskulinizację lub neutralizację głosu i komunikacji).
+    tags: ['głos', 'niebinarność', 'transpłciowość', 'tranzycja']
+-
+    year: 2020
+    reference: >
+        Dynarski, Wiktor. 2020. {#link-to=|https://czasopisma.uwr.edu.pl/dzm/article/view/12712|}Gdy dezinformacja znajduje podatny grunt. TERF-izm, antynaukowość, teorie spiskowe i zawłaszczanie dyskursu praw człowieka.{/link}
+        {#italics}Dziennikarstwo i media.{/italics} 14: 147-151. DOI: 0.19195/2082-8322.14.12
+    abstract:
+        - >
+            W 2020 roku, gdy cały świat musiał zmierzyć się z pandemią wirusa SARS-CoV-2 i wywoływanej przez
+            niego choroby COVID-19, również sama dezinformacja2 urosła do miary swojej własnej, specyficznej
+            pandemii, a wraz z nią wzrosły też niechęć oraz brak zaufania do świata nauki. (...)
+            Pandemia nie była jednakże w stanie powstrzymać innych teorii spiskowych oraz dezinformacji
+            związanych z kwestiami zdrowotnymi czy prawami człowieka. W niektórych przypadkach — jak się
+            wydaje — pozwoliła fałszywym informacjom szerzyć się o wiele szybciej i jeszcze łatwiej znajdować
+            podatny grunt. Tak stało się z antytranspłciowym aktywizmem, którego propagatorki (w większości,
+            choć nie tylko, cispłciowe kobiety) pod osłoną troski o prawa i bezpieczeństwo kobiet, a także
+            poprzez zawłaszczanie elementów dyskursu praw człowieka oraz historycznych aspektów radykalnego
+            feminizmu drugiej fali, dały się poznać światu jako TERF-ki.
+    tags: ['badnia dyskursu', 'język mediów', 'transfobia']
+
