@@ -48,7 +48,7 @@ typecheck:
 .vitest: &vitest
     <<: *test
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
-    artifacts: &vitest_art
+    artifacts:
         reports:
             junit: junit.xml
             coverage_report:
