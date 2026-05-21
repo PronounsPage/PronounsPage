@@ -9,6 +9,10 @@ const props = defineProps<{
     filter?: Filter;
 }>();
 
+const { $translator: translator } = useNuxtApp();
+
+const glue = ` ${translator.translate('pronouns.or')} `;
+
 const sourcesUnique = computed(() => {
     const sourcesMap: Record<string, Source> = {};
     for (const source of props.sources) {
@@ -35,7 +39,7 @@ const listId = makeId(6);
             <Icon v="info-circle" />
             <RenderMF2 :text="pronoun.sourcesInfo" />
         </div>
-        <SourcesChart :sources="sources" :label="pronoun ? pronoun.name('') : ''" />
+        <SourcesChart :sources="sources" :label="pronoun ? pronoun.name(glue) : ''" />
         <ul class="list-unstyled">
             <li v-for="source in visibleSources" :key="`${source.id}-${listId}`" class="my-2 clearfix">
                 <SourceItem :source="source" />
