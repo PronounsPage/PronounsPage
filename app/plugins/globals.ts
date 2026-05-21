@@ -43,7 +43,9 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         store.showTranslationMode();
     }
 
-    await useSpellingStore(nuxtApp.$pinia as Pinia).loadSpelling();
+    if (import.meta.client) {
+        await useSpellingStore(nuxtApp.$pinia as Pinia).loadSpelling();
+    }
 
     const awaitLoadedClass = (node: Element): Promise<void> => {
         return new Promise((resolve) => {
