@@ -332,7 +332,7 @@ importers:
         specifier: ^3.0.3
         version: 3.2.2
       vue-tsc:
-        specifier: ^3.3.0
+        specifier: ^3.3.1
         version: 3.3.1(typescript@5.9.3)
       vuedraggable:
         specifier: ^4.1.0
