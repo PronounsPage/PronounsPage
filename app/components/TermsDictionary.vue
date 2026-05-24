@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { TermsEntry } from '#shared/classes.ts';
-import { buildDict, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
+import { buildDict, PermissionAreas } from '#shared/helpers.ts';
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
 import { loadCalendar } from '~/src/data.ts';
@@ -23,6 +23,7 @@ watch(filter, () => {
 });
 
 const entriesAsyncData = useAsyncData('terms', async () => {
+    const collator = Intl.Collator(config.locale, { sensitivity: 'accent' });
     const entriesRaw = await $fetch('/api/terms');
 
     return buildDict(function* () {
@@ -33,8 +34,7 @@ const entriesAsyncData = useAsyncData('terms', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return clearQuotes(clearMD(a.term.toLowerCase()))
-                .localeCompare(clearQuotes(clearMD(b.term.toLowerCase())));
+            return collator.compare(a.term, b.term);
         });
         for (const w of sorted) {
             yield [w.id, new TermsEntry(w)];
@@ -57,6 +57,7 @@ const { reloadEntries, entries, edit, approve, hide, remove } = useDictionary<Te
 const visibleEntries = computed((): TermsEntry[] => {
     const values = Object.values(entries.value).filter((n) => n.matches(filter.value));
     if (filter.value.text) {
+        const collator = Intl.Collator(config.locale, { sensitivity: 'accent' });
         return values.sort((a, b) => {
             if (a.key && a.key.toLowerCase() === filter.value.text.toLowerCase()) {
                 return -1;
@@ -70,7 +71,7 @@ const visibleEntries = computed((): TermsEntry[] => {
             if (b.term[0].toLowerCase() === filter.value.text.toLowerCase()) {
                 return 1;
             }
-            return a.term[0].localeCompare(b.term[0]);
+            return collator.compare(a.term[0], b.term[0]);
         });
     }
     return values;

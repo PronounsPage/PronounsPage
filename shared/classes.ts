@@ -19,9 +19,8 @@ export const moderationFilters = ['unapproved', 'no key', 'no image', 'no catego
 
 export interface Filter {
     text: string;
-    /** {@link Category.key} */
-    category: string;
-    moderation: typeof moderationFilters[number] | undefined;
+    category?: Category['key'];
+    moderation?: typeof moderationFilters[number] | undefined;
 }
 
 export interface Entry {
@@ -29,7 +28,7 @@ export interface Entry {
     approved: boolean;
     base: string | null;
 
-    matches(filter: Filter | string): boolean;
+    matches(filter: Filter): boolean;
 }
 
 export type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
@@ -143,8 +142,7 @@ export class Source implements Entry {
         return Source.TYPES[this.type];
     }
 
-    matches(filter: Filter | string) {
-        filter = filter as Filter;
+    matches(filter: Filter) {
         return (!filter.text || !!this.index?.includes(filter.text.toLowerCase())) &&
             (!filter.category || this.type === filter.category) &&
             this.matchesModeration(filter.moderation);
@@ -382,8 +380,7 @@ export class Noun implements Entry {
             .map((word) => word.stems.default);
     }
 
-    matches(filter: Filter | string) {
-        filter = filter as Filter;
+    matches(filter: Filter) {
         return this.matchesText(filter.text) &&
             (!filter.category || this.categories.includes(filter.category)) &&
             this.matchesModeration(filter.moderation);
@@ -534,8 +531,7 @@ export class InclusiveEntry implements Entry {
         this.clarification = clarification || null;
     }
 
-    matches(filter: Filter | string) {
-        filter = filter as Filter;
+    matches(filter: Filter) {
         return this.matchesText(filter.text) &&
             (!filter.category || this.categories.includes(filter.category)) &&
             this.matchesModeration(filter.moderation);
@@ -627,8 +623,7 @@ export class TermsEntry implements Entry {
         this.versions = versions.map((v) => new TermsEntry(v));
     }
 
-    matches(filter: Filter | string) {
-        filter = filter as Filter;
+    matches(filter: Filter) {
         return this.matchesText(filter.text) &&
             (!filter.category || this.categories.includes(filter.category)) &&
             this.matchesModeration(filter.moderation);
@@ -727,14 +722,13 @@ export class Name implements Entry {
         this.author = author;
     }
 
-    matches(filter: Filter | string) {
-        filter = filter as string;
-        if (!filter) {
+    matches(filter: Filter) {
+        if (!filter.text) {
             return true;
         }
 
         for (const field of ['name', 'meaning'] as const) {
-            if ((this[field] || '').toLowerCase().indexOf(filter.toLowerCase()) > -1) {
+            if ((this[field] || '').toLowerCase().includes(filter.text.toLowerCase())) {
                 return true;
             }
         }
