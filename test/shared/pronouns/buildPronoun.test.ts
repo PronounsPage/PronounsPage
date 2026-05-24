@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import { buildPronoun, buildPronounUsage } from '#shared/buildPronoun.ts';
-import { PronounGroup, Pronoun, PronounLibrary } from '#shared/classes.ts';
 import { deepSet } from '#shared/helpers.ts';
+import { buildPronoun, buildPronounUsage } from '#shared/pronouns/buildPronoun.ts';
+import { InterchangeablePronoun, Pronoun } from '#shared/pronouns/pronoun.ts';
+import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
+import { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { NullPronounsConfig } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';
@@ -84,21 +86,21 @@ describe('when configured that emojiself pronouns are available', () => {
         const actual = buildPronoun(pronouns, '💙', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'emoji',
             '💙',
             'Emojiself pronouns',
             false,
             {
-                pronoun_subject: '💙',
-                pronoun_object: '💙',
-                possessive_determiner: '💙\'s',
-                possessive_pronoun: '💙\'s',
-                reflexive: '💙self',
+                pronoun_subject: [{ spelling: '💙', pronunciation: false }],
+                pronoun_object: [{ spelling: '💙', pronunciation: false }],
+                possessive_determiner: [{ spelling: '💙\'s', pronunciation: false }],
+                possessive_pronoun: [{ spelling: '💙\'s', pronunciation: false }],
+                reflexive: [{ spelling: '💙self', pronunciation: false }],
             },
-            [false],
-            [false],
+            false,
+            false,
             [],
             'Emojiself pronouns are intended for online communication and not supposed to be pronounced{#break/}__generator__',
-            false,
         ));
     });
 });
@@ -130,26 +132,24 @@ describe('when configured that null pronouns are available', () => {
         const actual = buildPronoun(pronouns, ':S', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'null',
             'S',
             expectedDescription,
             false,
             {
-                pronoun_subject: 'S',
-                pronoun_object: 'S',
-                possessive_determiner: 'S\'s',
-                possessive_pronoun: 'S\'s',
-                reflexive: 'Sself',
+                pronoun_subject: [{ spelling: 'S', pronunciation: false }],
+                pronoun_object: [{ spelling: 'S', pronunciation: false }],
+                possessive_determiner: [{ spelling: 'S\'s', pronunciation: false }],
+                possessive_pronoun: [{ spelling: 'S\'s', pronunciation: false }],
+                reflexive: [{ spelling: 'Sself', pronunciation: false }],
             },
-            [false],
-            [false],
+            false,
+            false,
             [],
             'Some people prefer not using any pronouns{#break/}__generator__',
-            false,
             null,
             null,
             null,
-            false,
-            true,
         ));
     });
     test('builds nothing if name too long', () => {
@@ -162,12 +162,12 @@ describe('when configured that null pronouns are available', () => {
         });
 
         test.each(['S', 'Ringelnatz', 'Max', 'X'])('builds morpheme conditionally if name matches', (name) => {
-            expect(buildPronoun(pronouns, `:${name}`, config, translator)!.morphemes.possessive_pronoun)
-                .toBe(`${name}’`);
+            expect((buildPronoun(pronouns, `:${name}`, config, translator) as Pronoun).morphemes.possessive_pronoun)
+                .toEqual([{ spelling: `${name}’`, pronunciation: false }]);
         });
         test.each(['Sofi', 'Xavier'])('builds morpheme by default if name does not match', (name) => {
-            expect(buildPronoun(pronouns, `:${name}`, config, translator)!.morphemes.possessive_pronoun)
-                .toBe(`${name}s`);
+            expect((buildPronoun(pronouns, `:${name}`, config, translator) as Pronoun).morphemes.possessive_pronoun)
+                .toEqual([{ spelling: `${name}s`, pronunciation: false }]);
         });
     });
 
@@ -180,30 +180,28 @@ describe('when configured that null pronouns are available', () => {
                 possessive_pronoun: '#\'s',
             };
         });
-        test('they become null', () => {
+        test('they are left empty', () => {
             const actual = buildPronoun(pronouns, ':S', config, translator);
             expect(actual).toEqual(new Pronoun(
                 config,
+                'null',
                 'S',
                 expectedDescription,
                 false,
                 {
-                    pronoun_subject: 'S',
-                    pronoun_object: 'S',
-                    possessive_determiner: 'S\'s',
-                    possessive_pronoun: 'S\'s',
-                    reflexive: null,
+                    pronoun_subject: [{ spelling: 'S', pronunciation: false }],
+                    pronoun_object: [{ spelling: 'S', pronunciation: false }],
+                    possessive_determiner: [{ spelling: 'S\'s', pronunciation: false }],
+                    possessive_pronoun: [{ spelling: 'S\'s', pronunciation: false }],
+                    reflexive: [],
                 },
-                [false],
-                [false],
+                false,
+                false,
                 [],
                 'Some people prefer not using any pronouns{#break/}__generator__',
-                false,
                 null,
                 null,
                 null,
-                false,
-                true,
             ));
         });
     });
@@ -261,10 +259,9 @@ describe('when configured that slashes contain all morphemes', () => {
         expect(actual).toEqual(generatedPronouns.aerWithEmptyPossessivePronoun(config));
     });
     test('builds generated pronoun with morpheme at end empty', () => {
-        // ! Test fails for no known reason, needs to be debugged
-        // const actual = buildPronoun(pronouns, 'ae/aer/aer/aers/', config, translator);
-        // expect(actual).toBeDefined();
-        // expect(actual).toEqual(generatedPronouns.aerWithEmptyReflexive(config));
+        const actual = buildPronoun(pronouns, 'ae/aer/aer/aers/', config, translator);
+        expect(actual).toBeDefined();
+        expect(actual).toEqual(generatedPronouns.aerWithEmptyReflexive(config));
     });
     test('builds generated pronoun with some morphemes unset', () => {
         const actual = buildPronoun(pronouns, 'ae/aer/aer/~/aerself', config, translator);
@@ -333,21 +330,21 @@ describe('building generated pronouns from commas', () => {
         const actual = buildPronoun(pronouns, 'they,!2,aers,!2,', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
+            'custom',
             'they/them',
             '',
             false,
             {
-                pronoun_subject: 'they',
-                pronoun_object: 'them',
-                possessive_determiner: 'their',
-                possessive_pronoun: 'aers',
-                reflexive: 'themselves',
+                pronoun_subject: [{ spelling: 'they', pronunciation: false }],
+                pronoun_object: [{ spelling: 'them', pronunciation: false }],
+                possessive_determiner: [{ spelling: 'their', pronunciation: false }],
+                possessive_pronoun: [{ spelling: 'aers', pronunciation: false }],
+                reflexive: [{ spelling: 'themselves', pronunciation: false }],
             },
-            [true],
-            [false],
+            true,
+            false,
             [],
             '__generator__',
-            false,
         ));
     });
     test('fails when too few parts are given', () => {
@@ -364,45 +361,11 @@ describe('building generated pronouns from commas', () => {
 describe('builds interchangeable pronouns from ampersand', () => {
     test('two interchangeable pronouns', () => {
         const actual = buildPronoun(pronouns, 'he&she', config, translator);
-        expect(actual).toEqual(new Pronoun(
-            config,
-            'he&she',
-            ['Normative “he/him”', 'Normative “she/her”'],
-            true,
-            {
-                pronoun_subject: 'he&she',
-                pronoun_object: 'him&her',
-                possessive_determiner: 'his&her',
-                possessive_pronoun: 'his&hers',
-                reflexive: 'himself&herself',
-            },
-            [false, false],
-            [false, false],
-            [],
-            '',
-            false,
-        ));
+        expect(actual).toEqual(new InterchangeablePronoun([pronounsFactory.he(config), pronounsFactory.she(config)]));
     });
     test('three interchangeable pronouns', () => {
         const actual = buildPronoun(pronouns, 'he&she&they', config, translator);
-        expect(actual).toEqual(new Pronoun(
-            config,
-            'he&she&they',
-            ['Normative “he/him”', 'Normative “she/her”', 'Singular “they”'],
-            true,
-            {
-                pronoun_subject: 'he&she&they',
-                pronoun_object: 'him&her&them',
-                possessive_determiner: 'his&her&their',
-                possessive_pronoun: 'his&hers&theirs',
-                reflexive: 'himself&herself&themselves',
-            },
-            [false, false, true],
-            [false, false, true],
-            [],
-            '',
-            false,
-        ));
+        expect(actual).toEqual(new InterchangeablePronoun([pronounsFactory.he(config), pronounsFactory.she(config), pronounsFactory.they(config)]));
     });
 });
 
@@ -412,14 +375,14 @@ describe('building the short of a pronoun usage', () => {
 
     test('of a canonical pronoun', () => {
         const actual = buildPronounUsage(pronounLibrary, 'she', config, translator);
-        expect(actual).toEqual({ short: { options: ['she/her'], glue: ' or ' }, pronoun: pronouns.she });
+        expect(actual).toEqual({ short: { options: ['she/her'] }, pronoun: pronouns.she });
     });
     test('of a generated pronoun in slash format', () => {
         config.pronouns.honorifics = true;
         config.pronouns.generator!.slashes = true;
 
         const actual = buildPronounUsage(pronounLibrary, 'ae/aer/aer/aers/aerself', config, translator);
-        expect(actual).toEqual({ short: { options: ['ae/aer'], glue: ' or ' }, pronoun: generatedPronouns.aer(config) });
+        expect(actual).toEqual({ short: { options: ['ae/aer'] }, pronoun: generatedPronouns.aer(config) });
     });
     test('of interchangeable', () => {
         const actual = buildPronounUsage(pronounLibrary, 'he&they', config, translator);
@@ -429,7 +392,7 @@ describe('building the short of a pronoun usage', () => {
         config.pronouns.null = nullPronounsConfig;
 
         const actual = buildPronounUsage(pronounLibrary, ':A', config, translator);
-        expect(actual).toMatchObject({ short: { options: ['A/A\'s'], glue: ' or ' } });
+        expect(actual).toMatchObject({ short: { options: ['A/A\'s'] } });
     });
     describe('of null route', () => {
         beforeEach(() => {

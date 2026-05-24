@@ -1,13 +1,14 @@
-import { isEnabled } from '../locale/config.ts';
-import type { Config, ConfigWithEnabled } from '../locale/config.ts';
-import type { PronounData, PronounGroupData } from '../locale/data.ts';
-
-import { Pronoun, PronounGroup } from './classes.ts';
-import type { PronounLibrary, PronounUsage } from './classes.ts';
-import compressor from './compressor.ts';
-import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
-
+import compressor from '#shared/compressor.ts';
+import { isEmoji, splitByEscapableSeparator, unescapeControlSymbols } from '#shared/helpers.ts';
+import type { MorphemeValue } from '#shared/language/morphemes.ts';
+import { InterchangeablePronoun, Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounOrInterchangeablePronoun, PronounUsage } from '#shared/pronouns/pronoun.ts';
+import { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
+import type { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import type { Translator } from '#shared/translations/translator.ts';
+import { isEnabled } from '~~/locale/config.ts';
+import type { Config, ConfigWithEnabled } from '~~/locale/config.ts';
+import type { PronounData, PronounGroupData } from '~~/locale/data.ts';
 
 export const normaliseKey = (key: string): string => {
     return key.toLowerCase();
@@ -46,30 +47,30 @@ export const getPronoun = (pronouns: Record<string, Pronoun>, key: string): Pron
 const conditionalKeyPlaceHolder = /#\/([^/]+)\/(\w+)?#/;
 const unconditionalKeyPlaceholder = /#/g;
 
-const buildMorphemeFromTemplate = (key: string, template: string): string => {
+const buildMorphemeFromTemplate = (key: string, template: string): MorphemeValue => {
     const variants = template.split('|');
     for (const variant of variants) {
         const conditionalMatch = variant.match(conditionalKeyPlaceHolder);
         if (conditionalMatch) {
             if (key.match(new RegExp(conditionalMatch[1], conditionalMatch[2]))) {
-                return variant.replace(conditionalKeyPlaceHolder, key);
+                return { spelling: variant.replace(conditionalKeyPlaceHolder, key), pronunciation: false };
             }
         } else {
-            return variant.replace(unconditionalKeyPlaceholder, key);
+            return { spelling: variant.replace(unconditionalKeyPlaceholder, key), pronunciation: false };
         }
     }
-    return template;
+    return { spelling: template, pronunciation: false };
 };
 
 interface PronounTemplate {
     description: string;
+    kind: 'null' | 'emoji';
     normative?: boolean;
     morphemes: Record<string, string>;
     plural?: boolean;
     pluralHonorific?: boolean;
     aliases?: string[];
     history?: string;
-    nullPronoun?: boolean;
 }
 
 const buildPronounFromTemplate = (
@@ -79,24 +80,21 @@ const buildPronounFromTemplate = (
 ): Pronoun => {
     return new Pronoun(
         config,
+        template.kind,
         key,
         template.description,
         template.normative || false,
-        buildDict(function* (morphemes) {
-            for (const m of config.pronouns.morphemes) {
-                yield [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
-            }
-        }, template.morphemes),
-        [template.plural || false],
-        [template.pluralHonorific || false],
+        Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
+            return [morpheme, Object.hasOwn(template.morphemes, morpheme) ? [buildMorphemeFromTemplate(key, template.morphemes[morpheme])] : []];
+        })),
+        template.plural ?? false,
+        template.pluralHonorific ?? false,
         template.aliases || [],
         `${template.history || ''}{#break/}__generator__`.replace(/^\{#break\/}/, ''),
-        false,
         null,
         null,
         null,
         false,
-        template.nullPronoun || false,
     );
 };
 
@@ -126,7 +124,7 @@ const buildPronounFromSlashes = (
     if (!config.pronouns.generator.enabled) {
         return null;
     }
-    const chunks = splitSlashes(path);
+    const chunks = splitByEscapableSeparator(path, '/');
     let plural = false;
     let pluralHonorific = false;
     let description = '';
@@ -164,20 +162,24 @@ const buildPronounFromSlashes = (
     if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
         return new Pronoun(
             config,
+            'custom',
             `${morphemeChunks[0]}/${morphemeChunks[1]}`,
             description,
             false,
-            buildDict(function* () {
-                for (const m of config.pronouns.morphemes) {
-                    const index = slashMorphemes.indexOf(m);
-                    yield [m, index === -1 ? null : morphemeChunks[index]];
+            Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
+                const index = slashMorphemes.indexOf(morpheme);
+                let values: MorphemeValue[];
+                if (index === -1 || morphemeChunks[index] === null) {
+                    values = [];
+                } else {
+                    values = [{ spelling: morphemeChunks[index], pronunciation: false }];
                 }
-            }),
-            [plural],
-            [pluralHonorific],
+                return [morpheme, values];
+            })),
+            plural,
+            pluralHonorific,
             [],
             '__generator__',
-            false,
         );
     }
     return null;
@@ -188,7 +190,7 @@ export const buildPronoun = (
     path: string | null,
     config: Config,
     translator: Translator,
-): Pronoun | null => {
+): PronounOrInterchangeablePronoun | null => {
     if (!path || !isEnabled(config, 'pronouns')) {
         return null;
     }
@@ -204,16 +206,14 @@ export const buildPronoun = (
 
     let pronounStr: (string | null)[] = path.split(',');
 
-    let base: Pronoun | null | undefined = null;
-    for (const key of pronounStr[0]!.split('&')) {
-        const normalisedKey = normaliseKey(key);
-        if (!base) {
-            base = pronounsByNormalisedAlias[normalisedKey] ?? null;
-        } else if (pronounsByNormalisedAlias[normalisedKey]) {
-            base = base.merge(pronounsByNormalisedAlias[normalisedKey]);
-        }
-    }
-    let baseArray = base ? base.toArray() : null;
+    const memberPronouns = splitByEscapableSeparator(pronounStr[0]!, '&')
+        .map((key) => normaliseKey(key))
+        .map((key) => pronounsByNormalisedAlias[key])
+        .filter((pronoun) => pronoun !== undefined);
+
+    const base = memberPronouns.length > 1 ? new InterchangeablePronoun(memberPronouns) : memberPronouns[0] ?? null;
+
+    let baseArray = base instanceof Pronoun ? base.toArray() : null;
     // i know, it's ugly… didn't think about BC much and now it's a huge mess…
     const pronounStrLen = pronounStr.map((x) => x!.startsWith('!') ? parseInt(x!.substring(1)) : 1).reduce((c, a) => c + a, 0);
     if (config.locale === 'de') {
@@ -221,7 +221,7 @@ export const buildPronoun = (
         const oldMorphemeVersions = [
             ['pronoun_n', 'pronoun_d', 'pronoun_a', 'possessive_determiner_m_n'],
             ['pronoun_n', 'pronoun_d', 'pronoun_a', 5, 'possessive_determiner_m_n', 15]
-                .flatMap((morphemeOrIgnoredCount) => {
+                .flatMap((morphemeOrIgnoredCount): (string | null)[] => {
                     if (typeof morphemeOrIgnoredCount === 'string') {
                         return [morphemeOrIgnoredCount];
                     }
@@ -234,7 +234,7 @@ export const buildPronoun = (
                     if (morpheme === null || !base) {
                         return null;
                     }
-                    return base.morphemes[morpheme];
+                    return (base as Pronoun).morphemes[morpheme].map((morphemeValue) => morphemeValue.spelling).join('&');
                 }).concat(baseArray ? baseArray.slice(baseArray.length - 2) : ['0', '']);
                 const uncompressed = compressor.uncompress(pronounStr, baseArrayWithDowngradedMorphemes, config.locale);
                 pronounStr = config.pronouns.morphemes.map((morpheme) => {
@@ -274,18 +274,21 @@ export const buildPronoun = (
         : Pronoun.from(compressor.uncompress(pronounStr, baseArray, config.locale), config);
 
     if (!pronoun && config.pronouns.emoji !== false && isEmoji(path)) {
-        pronoun = buildPronounFromTemplate(config, path, config.pronouns.emoji);
+        pronoun = buildPronounFromTemplate(config, path, {
+            ...config.pronouns.emoji,
+            kind: 'emoji',
+        });
     }
 
     if (!pronoun && config.pronouns.null && config.pronouns.null.morphemes && path.startsWith(':') &&
         path.length <= NULL_PRONOUNS_MAXLENGTH + 1) {
         pronoun = buildPronounFromTemplate(config, path.substring(1), {
+            kind: 'null',
             description: config.pronouns.null.routes.map((variant) => {
                 return `{#link to=|/${variant}|}${translator.translate('pronouns.null.header', { variant })}{/link}`;
             }).join(' / '),
             history: translator.translate('pronouns.null.description'),
             morphemes: config.pronouns.null.morphemes,
-            nullPronoun: true,
         });
     }
 
@@ -327,10 +330,15 @@ export const buildPronounUsage = (
     }
 
     const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);
-    if (pronoun) {
-        return { short: { options: pronoun.nameOptions(), glue: ` ${translator.translate('pronouns.or')} ` }, pronoun };
+    if (pronoun === null) {
+        return null;
     }
-    return null;
+    if (pronoun.kind === 'interchangeable') {
+        const options = pronoun.memberPronouns.map((memberPronoun) => memberPronoun.name());
+        return { short: { options, glue: ` ${translator.translate('pronouns.or')} ` }, pronoun };
+    } else {
+        return { short: { options: [pronoun.name()] }, pronoun };
+    }
 };
 
 export const buildAnyPronounsList = (config: Config, pronounLibrary: PronounLibrary): string[] => {
@@ -343,65 +351,62 @@ export const buildAnyPronounsList = (config: Config, pronounLibrary: PronounLibr
 
 export const parsePronouns = (
     config: Config,
-    pronounsRaw: PronounData<string>[],
+    pronounsData: PronounData<string>[],
 ): Record<string, Pronoun> => {
     if (!isEnabled(config, 'pronouns')) {
         return {};
     }
 
-    return buildDict(function* () {
-        for (const t of pronounsRaw) {
-            const aliases = t.key.replace(/،/g, ',').split(',');
+    return Object.fromEntries(pronounsData.map((pronounData) => {
+        const aliases = pronounData.key.replace(/،/g, ',').split(',');
 
-            yield [
-                aliases[0],
-                new Pronoun(
-                    config,
-                    aliases[0],
-                    t.description,
-                    t.normative,
-                    buildDict(function* () {
-                        for (const morpheme of config.pronouns.morphemes) {
-                            let value;
-                            if (t[morpheme] === null) {
-                                // empty cells are parsed as null in dynamic parse mode,
-                                // but most of the time an empty string is intended
-                                value = '';
-                            } else if (t[morpheme] === '~') {
-                                // to really describe that a pronoun does not support a morpheme,
-                                // tilde is used to describe null as in yaml.
-                                value = null;
-                            } else {
-                                value = t[morpheme];
-                            }
-                            yield [morpheme, value];
-                        }
-                    }),
-                    [t.plural],
-                    [t.pluralHonorific],
-                    aliases.slice(1),
-                    t.history ?? '',
-                    t.pronounceable,
-                    t.thirdForm,
-                    t.smallForm,
-                    t.sourcesInfo,
-                    t.hidden ?? false,
-                ),
-            ];
-        }
-    });
+        const pronoun = new Pronoun(
+            config,
+            'canonical',
+            aliases[0],
+            pronounData.description,
+            pronounData.normative,
+            Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
+                let chunks: string[];
+                if (pronounData[morpheme] === null) {
+                    // empty cells are parsed as null in dynamic parse mode,
+                    // but it should be treated as an empty string for simplicity in the table
+                    chunks = [''];
+                } else if (pronounData[morpheme] === '~') {
+                    // to really describe that a pronoun does not support a morpheme,
+                    // tilde is used to describe it as missing (similar to null in yaml)
+                    chunks = [];
+                } else {
+                    chunks = pronounData[morpheme].split('&');
+                }
+                const values = chunks.map((chunk): MorphemeValue => {
+                    const [spelling, pronunciation] = chunk.split('|');
+                    return { spelling, pronunciation: pronounData.pronounceable ? pronunciation : false };
+                });
+
+                return [morpheme, values];
+            })),
+            pronounData.plural,
+            pronounData.pluralHonorific,
+            aliases.slice(1),
+            pronounData.history ?? '',
+            pronounData.thirdForm,
+            pronounData.smallForm,
+            pronounData.sourcesInfo,
+            pronounData.hidden ?? false,
+        );
+        return [aliases[0], pronoun];
+    }));
 };
 
-export const parsePronounGroups = (pronounGroupsRaw: PronounGroupData[]): PronounGroup[] => {
-    return buildList(function* () {
-        for (const g of pronounGroupsRaw) {
-            yield new PronounGroup(
-                g.name,
-                g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
-                g.description,
-                g.key || null,
-                g.hidden ?? false,
-            );
-        }
+export const parsePronounGroups = (pronounGroupsData: PronounGroupData[]): PronounGroup[] => {
+    return pronounGroupsData.map((pronounGroupData) => {
+        return new PronounGroup(
+            pronounGroupData.name,
+            pronounGroupData.pronouns ? pronounGroupData.pronouns.replace(/،/g, ',').split(',') : [],
+            pronounGroupData.description,
+            pronounGroupData.key || null,
+            pronounGroupData.hidden ?? false,
+        );
     });
 };

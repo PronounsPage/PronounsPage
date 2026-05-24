@@ -29,27 +29,27 @@ const pronouns = await loadPronouns(config);
                             <small>{{ description }}</small>
                         </nuxt-link>
                     </th>
-                    <td v-if="pronouns[pronoun].plural[0]">
-                        Eg eri tyst<strong>{{ pronouns[pronoun].morphemes.adjective_ur__ }}</strong>
+                    <td v-if="pronouns[pronoun].plural">
+                        Eg eri tyst<strong>{{ pronouns[pronoun].morphemes.adjective_ur__[0].spelling }}</strong>
                     </td>
                     <td v-else>
-                        Eg eri tyst<strong>{{ pronouns[pronoun].morphemes.adjective_ur__ }}</strong>
+                        Eg eri tyst<strong>{{ pronouns[pronoun].morphemes.adjective_ur__[0].spelling }}</strong>
                     </td>
-                    <td v-if="pronouns[pronoun].plural[0]">
+                    <td v-if="pronouns[pronoun].plural">
                         Vilt tú gera tað
-                        sjálv<strong>{{ pronouns[pronoun].morphemes.adjective_ur__t }}</strong>?
+                        sjálv<strong>{{ pronouns[pronoun].morphemes.adjective_ur__t[0].spelling }}</strong>?
                     </td>
                     <td v-else>
                         Vilt tú gera tað
-                        sjálv<strong>{{ pronouns[pronoun].morphemes.adjective_ur__t }}</strong>?
+                        sjálv<strong>{{ pronouns[pronoun].morphemes.adjective_ur__t[0].spelling }}</strong>?
                     </td>
-                    <td v-if="pronouns[pronoun].plural[0]">
-                        Onkur segði at [<strong>{{ pronouns[pronoun].morphemes.pronoun_nominative }}</strong>] eru
-                        v<strong>{{ pronouns[pronoun].morphemes.adjective_a_oe_a }}</strong>k<strong>{{ pronouns[pronoun].morphemes.adjective_ur_ur_urt }}</strong>
+                    <td v-if="pronouns[pronoun].plural">
+                        Onkur segði at [<strong>{{ pronouns[pronoun].morphemes.pronoun_nominative[0].spelling }}</strong>] eru
+                        v<strong>{{ pronouns[pronoun].morphemes.adjective_a_oe_a[0].spelling }}</strong>k<strong>{{ pronouns[pronoun].morphemes.adjective_ur_ur_urt[0].spelling }}</strong>
                     </td>
                     <td v-else>
-                        Onkur segði at [<strong>{{ pronouns[pronoun].morphemes.pronoun_nominative }}</strong>] er
-                        v<strong>{{ pronouns[pronoun].morphemes.adjective_a_oe_a }}</strong>k<strong>{{ pronouns[pronoun].morphemes.adjective_ur_ur_urt }}</strong>
+                        Onkur segði at [<strong>{{ pronouns[pronoun].morphemes.pronoun_nominative[0].spelling }}</strong>] er
+                        v<strong>{{ pronouns[pronoun].morphemes.adjective_a_oe_a[0].spelling }}</strong>k<strong>{{ pronouns[pronoun].morphemes.adjective_ur_ur_urt[0].spelling }}</strong>
                     </td>
                 </tr>
             </tbody>

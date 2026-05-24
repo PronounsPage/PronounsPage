@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { buildPronounUsage } from '#shared/buildPronoun.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
 import { sentiments, sumSentiments } from '#shared/opinions.ts';
+import { buildPronounUsage } from '#shared/pronouns/buildPronoun.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 
 const config = useConfig();
