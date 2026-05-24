@@ -2,6 +2,7 @@ export type SubscriptionData = {
     orderId: string;
     customerId: string;
     active?: boolean;
+    plan?: 'monthly' | 'yearly';
 };
 
 export type SubscriptionManagementData = {

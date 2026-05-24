@@ -22,10 +22,18 @@ export default defineEventHandler(async (event) => {
         return 'No user match';
     }
 
+    const variantId = payload.data.attributes.variant_id?.toString();
+    const plan = variantId === process.env.LEMONSQUEEZY_MONTHLY_VARIANT_ID
+        ? 'monthly'
+        : variantId === process.env.LEMONSQUEEZY_YEARLY_VARIANT_ID
+            ? 'yearly'
+            : undefined;
+
     const newSubscriptionData: SubscriptionData = {
         orderId: payload.data.id.toString(),
         customerId: payload.data.attributes.customer_id.toString(),
         active: undefined,
+        plan,
     };
 
     const subscriptionData = JSON.parse(user.subscriptionData || '{}') as Record<string, SubscriptionData>;
