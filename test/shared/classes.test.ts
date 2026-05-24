@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
-import { MergedPronounGroup, PronounGroup, PronounLibrary } from '#shared/classes.ts';
 import { Example } from '#shared/language/examples.ts';
+import { MergedPronounGroup, PronounGroup } from '#shared/pronouns/pronounGroup.ts';
+import { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { configWithPronouns } from '~~/test/fixtures/config.ts';

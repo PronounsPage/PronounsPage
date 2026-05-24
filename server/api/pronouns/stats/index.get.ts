@@ -2,11 +2,11 @@ import SQL from 'sql-template-strings';
 
 import { getLocale, loadPronouns, loadTranslator } from '#server/data.ts';
 import { checkPermission } from '#server/utils/auth.ts';
-import { getPronounsByNormalisedAlias, normalisePronounPath } from '#shared/buildPronoun.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
 import { normaliseSentiment, resolveOpinion, sumSentiments } from '#shared/opinions.ts';
 import type { KeyableSentiment } from '#shared/opinions.ts';
 import type { Profile } from '#shared/profile.ts';
+import { getPronounsByNormalisedAlias, normalisePronounPath } from '#shared/pronouns/buildPronoun.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 
 export default defineEventHandler(async (event) => {
