@@ -1,8 +1,9 @@
+import type { AsyncData } from '#app/composables/asyncData';
 import type { Entry } from '#shared/classes';
 
 export default <T extends Entry>(
     entryType: string,
-    entriesAsyncData: any, // eslint-disable-line @typescript-eslint/no-explicit-any -- TODO
+    entriesAsyncData: AsyncData<Record<T['id'], T> | undefined, unknown>,
     loadOnMount: boolean,
     form: Ref<InstanceType<any> | null>, // eslint-disable-line @typescript-eslint/no-explicit-any
 ) => {

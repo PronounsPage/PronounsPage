@@ -22,6 +22,7 @@ watch(filter, () => {
 });
 
 const entriesAsyncData = useAsyncData('inclusive', async () => {
+    const collator = Intl.Collator(config.locale, { sensitivity: 'accent' });
     const entriesRaw = await $fetch('/api/inclusive');
 
     return buildDict(function* () {
@@ -32,8 +33,7 @@ const entriesAsyncData = useAsyncData('inclusive', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return clearQuotes(clearMD(a.insteadOf.toLowerCase()))
-                .localeCompare(clearQuotes(clearMD(b.insteadOf.toLowerCase())));
+            return collator.compare(clearQuotes(clearMD(a.insteadOf)), clearQuotes(clearMD(b.insteadOf)));
         });
         for (const w of sorted) {
             yield [w.id, new InclusiveEntry(w)];
