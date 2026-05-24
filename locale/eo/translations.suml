@@ -595,6 +595,7 @@ user:
         failed: 'Por ripari la mankon de profilbildo, bonvolu rekonekti al viaj sociaj retejoj.'
         social: >
             Vi povas ankaŭ kopii profilbildon el via konektita socireteja konto – simple alklaku ĝin en la listo sube.
+        alt: 'Profilbildo de de @{$username}'
     deleteAccount: 'Forigi la konton @{$username}'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
     socialConnection:
