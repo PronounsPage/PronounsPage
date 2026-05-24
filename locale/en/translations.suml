@@ -2265,3 +2265,8 @@ supporter:
         yearly: '{$price}/year'
 
     manage: 'Manage your subscription'
+
+    goals:
+        next: 'Next goal: {$target} supporters'
+        half-ads: 'Disable half of the ads placeholders – for everyone'
+        most-ads: 'Disable most of the ads placeholders – for everyone'

@@ -5,7 +5,7 @@ import type { SubscriptionManagementData } from '~~/shared/supporter.ts';
 const { $setToken: setToken } = useNuxtApp();
 const store = useMainStore();
 
-const pricing = {
+const PRICING = {
     monthly: '€3',
     yearly: '€30',
 };
@@ -62,7 +62,7 @@ onMounted(async () => {
                     </li>
                 </ul>
                 <h3><T>supporter.cost.header</T></h3>
-                <p><T :params="pricing">supporter.cost.price</T></p>
+                <p><T :params="PRICING">supporter.cost.price</T></p>
             </div>
         </div>
 
@@ -70,7 +70,7 @@ onMounted(async () => {
             <div class="row text-center my-5">
                 <div v-if="!managementData?.hasActiveSubscription" class="col">
                     <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                        <template v-for="(price, planName) in pricing" :key="planName">
+                        <template v-for="(price, planName) in PRICING" :key="planName">
                             <input
                                 :id="`plan-${planName}`"
                                 v-model="plan"
@@ -122,6 +122,8 @@ onMounted(async () => {
                 </div>
             </div>
         </Loading>
+
+        <SupporterGoalsWidget />
     </div>
 </template>
 
