@@ -1,3 +1,32 @@
+<script setup lang="ts">
+import { DateTime } from 'luxon';
+
+import type { Timezone } from '#shared/profile.ts';
+import useTimezone from '~/composables/useTimezone.ts';
+
+const props = defineProps<{
+    value: Timezone;
+    isStatic?: boolean;
+}>();
+
+const { getTimezoneInfo } = useTimezone();
+const timezone = ref(props.value ? getTimezoneInfo(props.value.tz) : null);
+const dt = ref<DateTime | undefined>(undefined);
+
+onMounted(() => {
+    if (!props.value) {
+        return;
+    }
+
+    update();
+    setInterval(update, 500);
+});
+
+const update = () => {
+    dt.value = DateTime.local().setZone(props.value.tz);
+};
+</script>
+
 <template>
     <div v-if="timezone && dt">
         <p v-if="!isStatic">
@@ -27,54 +56,3 @@
         </p>
     </div>
 </template>
-
-<script lang="ts">
-import { DateTime } from 'luxon';
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import useTimezone from '../composables/useTimezone.ts';
-import type { TimezoneInfo } from '../composables/useTimezone.ts';
-
-import type { Timezone } from '#shared/profile.ts';
-
-interface Data {
-    timezone: TimezoneInfo | null;
-    DateTime: typeof DateTime;
-    dt: DateTime | undefined;
-}
-
-export default defineComponent({
-    props: {
-        value: { required: true, type: Object as PropType<Timezone> },
-        isStatic: { type: Boolean },
-    },
-    setup() {
-        const { getTimezoneInfo } = useTimezone();
-        return {
-            getTimezoneInfo,
-        };
-    },
-    data(): Data {
-        return {
-            timezone: this.value ? this.getTimezoneInfo(this.value.tz) : null,
-            DateTime,
-            dt: undefined,
-        };
-    },
-    mounted() {
-        if (!this.value) {
-            return;
-        }
-
-        this.update();
-        setInterval(this.update, 500);
-    },
-    methods: {
-        update(): void {
-            this.dt = DateTime.local().setZone(this.value.tz);
-            this.$forceUpdate();
-        },
-    },
-});
-</script>
