@@ -5,6 +5,7 @@ import { clearHtml, fromUnionEntries, removeSuffix } from './helpers.ts';
 import { genders, numeri } from '#shared/nouns.ts';
 import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase, NounClassInstance, NounConvention, Gender, Numerus, NounWordRaw } from '#shared/nouns.ts';
 import type { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
+import type { Comparator } from '#shared/translations/intl.ts';
 import type { WithKey } from '#shared/utils/entriesWithKeys.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -420,14 +421,14 @@ export class Noun implements Entry {
         }
     }
 
-    compare(other: Noun, collator: Intl.Collator): number {
+    compare(other: Noun, comparator: Comparator): number {
         if (this.approved && !other.approved) {
             return 1;
         }
         if (!this.approved && other.approved) {
             return -1;
         }
-        return collator.compare(this.key, other.key);
+        return comparator(this.key, other.key);
     }
 }
 

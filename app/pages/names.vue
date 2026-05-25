@@ -3,6 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { Name } from '#shared/classes.ts';
 import { buildDict, PermissionAreas } from '#shared/helpers.ts';
+import { buildComparator } from '#shared/translations/intl.ts';
 import type NameSubmitForm from '~/components/NameSubmitForm.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useHash from '~/composables/useHash.ts';
@@ -20,7 +21,7 @@ useSimpleHead({
 const { handleHash, setHash } = useHash();
 
 const namesAsyncData = useAsyncData('names', async () => {
-    const collator = Intl.Collator(config.locale, { sensitivity: 'accent' });
+    const comparator = buildComparator(config.locale, translator);
     const namesRaw = await $fetch('/api/names');
 
     return buildDict(function* () {
@@ -31,7 +32,7 @@ const namesAsyncData = useAsyncData('names', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return collator.compare(a.name, b.name);
+            return comparator(a.name, b.name);
         });
         for (const n of sorted) {
             yield [n.id, new Name(n)];

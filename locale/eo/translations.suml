@@ -1213,6 +1213,8 @@ quotation:
     end: '»'
     colon: ':'
 
+alphabet: 'abcĉdefgĝhĥijĵklmnoprsŝtuŭvz'
+
 localise:
     shorter: 'Aldoni pli'
     short: 'Aldonado de novaj lingvoversioj'

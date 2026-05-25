@@ -5,6 +5,7 @@ import { PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
 import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '#shared/nouns.ts';
 import type { NounConvention } from '#shared/nouns.ts';
+import { buildComparator } from '#shared/translations/intl.ts';
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { loadNounsData } from '~/src/data.ts';
 
@@ -16,6 +17,7 @@ const props = defineProps<{
 provide(collapseNounWordsInjectionKey, props.nounConvention === undefined);
 
 const config = useConfig();
+const { $translator: translator } = useNuxtApp();
 const filter = useFilterWithCategory();
 
 const showSubmitForm = computed(() => props.nounConvention === undefined);
@@ -32,7 +34,7 @@ const nounsAsyncData = useAsyncData(
     () => props.nounConvention ? `nouns-${props.nounConvention.key}` : 'nouns',
     async () => {
         const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
-        const collator = Intl.Collator(config.locale);
+        const comparator = buildComparator(config.locale, translator);
         const response = await $fetch('/api/public/v2/nouns') ?? [];
         return Object.fromEntries(
             response
@@ -47,7 +49,7 @@ const nounsAsyncData = useAsyncData(
                 .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
                 .filter((nounRaw) => nounRaw !== undefined)
                 .map((nounRaw) => new Noun(config, nounRaw))
-                .toSorted((a, b) => a.compare(b, collator))
+                .toSorted((a, b) => a.compare(b, comparator))
                 .map((noun) => [noun.id, noun]),
         );
     },
