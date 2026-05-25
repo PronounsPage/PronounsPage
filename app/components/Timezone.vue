@@ -2,6 +2,7 @@
 import { DateTime } from 'luxon';
 
 import type { Timezone } from '#shared/profile.ts';
+import { buildWeekdayFormatter } from '#shared/translations/intl.ts';
 import useTimezone from '~/composables/useTimezone.ts';
 
 const props = defineProps<{
@@ -9,9 +10,14 @@ const props = defineProps<{
     isStatic?: boolean;
 }>();
 
+const config = useConfig();
+const { $translator: translator } = useNuxtApp();
+
 const { getTimezoneInfo } = useTimezone();
 const timezone = ref(props.value ? getTimezoneInfo(props.value.tz) : null);
 const dt = ref<DateTime | undefined>(undefined);
+
+const formatWeekday = buildWeekdayFormatter(config.locale, translator);
 
 onMounted(() => {
     if (!props.value) {
@@ -34,7 +40,7 @@ const update = () => {
             <T
                 :params="{
                     time: dt.toLocaleString(DateTime.TIME_SIMPLE),
-                    weekday: dt.toFormat('cccc'),
+                    weekday: formatWeekday(dt.weekday),
                 }"
             >
                 profile.timezone.time

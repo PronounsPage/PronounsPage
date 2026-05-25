@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Info } from 'luxon';
 import { setPageLayout, useNuxtApp, useRoute } from 'nuxt/app';
 
 import { Day, iterateMonth } from '#shared/calendar/helpers.ts';
+import { buildWeekdayFormatter } from '#shared/translations/intl.ts';
 import useConfig from '~/composables/useConfig.ts';
 import { loadCalendar } from '~/src/data.ts';
 
@@ -24,6 +24,8 @@ const config = useConfig();
 
 const year = parseInt(route.params.year as string);
 const month = parseInt(route.params.month as string);
+
+const formatWeekday = buildWeekdayFormatter(config.locale, translator);
 
 const startingDayOfWeek = new Day(year, month, 1).dayOfWeek;
 
@@ -52,9 +54,9 @@ const calendarYear = (await loadCalendar()).getYear(year);
         </h1>
 
         <div class="calendar">
-            <div v-for="dayName in Info.weekdays('long', { locale: config.locale })" :key="dayName">
+            <div v-for="weekday of [...Array(7).keys()].map(index => index + 1)" :key="weekday">
                 <h3 class="h5 text-muted text-center m-2">
-                    {{ dayName }}
+                    {{ formatWeekday(weekday) }}
                 </h3>
             </div>
         </div>

@@ -1390,6 +1390,14 @@ flags_alt:
 
 calendar:
     header: 'Kalendaro'
+    weekdays:
+        1: 'lundo'
+        2: 'mardo'
+        3: 'merkredo'
+        4: 'ĵaŭdo'
+        5: 'vendredo'
+        6: 'sabato'
+        7: 'dimanĉo'
     months:
         1: 'Januaro'
         2: 'Februaro'
