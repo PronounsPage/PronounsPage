@@ -151,9 +151,9 @@ const path = computed((): string | null => {
                         <span v-if="typeof part === 'string'"><Spelling :text="part" /></span>
                         <input
                             v-else-if="part.type === 'morpheme'"
-                            v-model="selectedPronoun.morphemes[part.morpheme]"
+                            v-model="selectedPronoun.morphemes[part.morpheme][0].spelling"
                             :class="['form-control form-input p-0', { active: selectedMorpheme === part.morpheme }]"
-                            :size="selectedPronoun.morphemes[part.morpheme]?.length || 1"
+                            :size="selectedPronoun.morphemes[part.morpheme][0]?.spelling.length || 1"
                             maxlength="24"
                             @focus="selectedMorpheme = part.morpheme"
                             @blur="selectedMorpheme = ''"
