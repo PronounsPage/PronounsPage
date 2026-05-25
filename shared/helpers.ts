@@ -414,6 +414,7 @@ export const escapeControlSymbols = (text: string | null): string | null => {
     if (text === null) {
         return null;
     }
+    text = text.replaceAll(/[#?%]/g, encodeURIComponent);
     // a backtick is used because browsers replace backslashes
     // with forward slashes if they are not url-encoded
     return text.replaceAll(/[`&/|,:]/g, '`$&');
