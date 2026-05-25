@@ -548,11 +548,7 @@ export const fetchProfilesRoute = async (
     ));
 
     for (const [locale, profile] of Object.entries(profiles)) {
-        profiles[locale] = applyProfileVisibilityRules(
-            authUser!,
-            profile as Partial<Profile>,
-            true,
-        ) as Profile;
+        profiles[locale] = applyProfileVisibilityRules(authUser, profile, true);
     }
 
     return { ...profileUser, profiles };
