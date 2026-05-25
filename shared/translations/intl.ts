@@ -28,7 +28,7 @@ export const buildComparator = (locale: LocaleCode, translator: Translator): Com
                     continue;
                 }
                 if (alphabet.includes(a[i]) && alphabet.includes(b[i])) {
-                    return alphabet.indexOf(a[1]) - alphabet.indexOf(b[i]);
+                    return alphabet.indexOf(a[i]) - alphabet.indexOf(b[i]);
                 }
                 return alphabet.includes(a[i]) ? 1 : -1;
             }
