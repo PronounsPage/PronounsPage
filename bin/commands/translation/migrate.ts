@@ -1,6 +1,6 @@
 import type { CommandModule } from 'yargs';
 
-import { migrateTranslationFiles, convertExampleSentences } from './shared/migrate.ts';
+import { migrateTranslationFiles } from './shared/migrate.ts';
 
 import locales from '~~/locale/locales.ts';
 
@@ -12,7 +12,6 @@ export default {
         await migrateTranslationFiles('_base');
         for (const locale of locales) {
             await migrateTranslationFiles(locale.code);
-            await convertExampleSentences(locale.code);
         }
     },
 } as CommandModule;

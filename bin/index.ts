@@ -7,6 +7,7 @@ import CleanupAudit from './commands/cleanup/audit.ts';
 import CleanupImages from './commands/cleanup/images.ts';
 import JwtDecrypt from './commands/jwt/decrypt.ts';
 import JwtEncrypt from './commands/jwt/encrypt.ts';
+import PronounsMigrate from './commands/pronouns/migrate.ts';
 import SentryRelease from './commands/sentry/release.ts';
 import TranslationCreate from './commands/translation/create.ts';
 import TranslationMerge from './commands/translation/merge.ts';
@@ -48,6 +49,9 @@ yargs(hideBin(process.argv))
         TranslationCreate,
         TranslationMerge,
         TranslationMigrate,
+    ]))
+    .command(GroupedCommands('pronouns', 'Pronoun example sentence utilities', [
+        PronounsMigrate,
     ]))
     .command(GroupedCommands('cleanup', 'Cleanup utility commands', [
         CleanupAccount,
