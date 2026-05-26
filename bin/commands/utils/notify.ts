@@ -5,8 +5,8 @@ import type { CommandModule } from 'yargs';
 
 import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
-import type { UserRow } from '#server/express/user.ts';
 import mailer from '#server/mailer.ts';
+import type { UserRow } from '#server/utils/user.ts';
 import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';

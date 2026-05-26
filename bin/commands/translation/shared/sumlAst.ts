@@ -92,7 +92,7 @@ export class SingleLineScalarNode {
     constructor(
         public value: null | boolean | number | string | Date,
         public formatting: FormattingNode[],
-        public comment: string | undefined,
+        public comment: string | undefined = undefined,
     ) { }
 
     get separator() {
@@ -178,6 +178,7 @@ export class FoldedStringNode {
     }
 }
 
+// TODO handle !!include in usages
 export const parse = (value: string): Node => {
     value = value.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
     const parser = new Parser();

@@ -4,9 +4,6 @@ import path from 'path';
 import * as Sentry from '@sentry/nuxt';
 import type { H3Event } from 'h3';
 
-import { loadSuml, loadTsv } from './loader.ts';
-import { getLocaleForUrl, getUrlForLocale } from './src/domain.ts';
-
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { Example } from '#shared/language/examples.ts';

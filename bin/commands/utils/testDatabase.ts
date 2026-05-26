@@ -6,8 +6,8 @@ import type { CommandModule } from 'yargs';
 
 import { MainDatabase } from '#server/db.ts';
 import { env } from '#server/env.ts';
-import type { UserRow } from '#server/express/user.ts';
 import jwt from '#server/jwt.ts';
+import type { UserRow } from '#server/utils/user.ts';
 
 export default {
     command: 'init-test',

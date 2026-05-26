@@ -15,6 +15,7 @@ import CalendarBot from './commands/utils/calendarBot.ts';
 import Generate from './commands/utils/generate.ts';
 import Migrate from './commands/utils/migrate.ts';
 import Notify from './commands/utils/notify.ts';
+import NounTemplates from './commands/utils/nounTemplates.ts';
 import Stats from './commands/utils/stats.ts';
 import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
@@ -55,6 +56,7 @@ yargs(hideBin(process.argv))
     ]))
     .command(GroupedCommands('utils', 'Utility commands', [
         Subscriptions,
+        NounTemplates,
     ]))
     .command(GroupedCommands('calendar', 'Calendar utility commands', [
         CalendarBot,

@@ -119,12 +119,12 @@ export default defineNuxtConfig({
                 compilerOptions: {
                     ...compilerOptions,
                     paths: {
-                        '#bin/*': ['../bin/*'],
-                    },
+                        "#bin/*": ["../bin/*"],
+                    }
                 },
                 include: [
                     '../sentry.server.config.ts',
-                    '../bin/**/*',
+                    '../bin/**/*'
                 ],
             },
         },
@@ -246,7 +246,6 @@ export default defineNuxtConfig({
                 '../sentry.scripts.config.ts',
                 '../vitest.config.ts',
                 '../shared/types/*.d.ts',
-                '../helpers/**/*',
             ],
         },
         sharedTsConfig: {

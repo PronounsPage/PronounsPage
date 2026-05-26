@@ -5,10 +5,10 @@ import type { CommandModule } from 'yargs';
 
 import { s3, s3BucketParams, s3Config } from '#server/cloudServices.ts';
 import { MainDatabase } from '#server/db.ts';
-import type { ProfileRow } from '#server/express/profile.ts';
-import type { UserRow } from '#server/express/user.ts';
 import type { SourceRow } from '#server/sources.ts';
 import type { TermRow } from '#server/terms.ts';
+import type { ProfileRow } from '#server/utils/profile.ts';
+import type { UserRow } from '#server/utils/user.ts';
 import type { Profile } from '#shared/profile.ts';
 
 const validateIds = (type: string, data: Record<string, boolean>, expectedMinimumSize: number = 0): void => {
