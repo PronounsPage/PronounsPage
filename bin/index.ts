@@ -21,7 +21,8 @@ import Stats from './commands/utils/stats.ts';
 import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
 
-// FIXME any
+// TODO: fix any type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const GroupedCommands = (name: string, description: string, commands: CommandModule<object, any>[]) => ({
     command: name,
     describe: description,
