@@ -20,6 +20,7 @@ import NounTemplates from './commands/utils/nounTemplates.ts';
 import Stats from './commands/utils/stats.ts';
 import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
+import WorkerAnalyseLinks from './commands/worker/analyseLinks.ts';
 import WorkerCalendar from './commands/worker/calendar.ts';
 
 // TODO: fix any type
@@ -77,6 +78,7 @@ yargs(hideBin(process.argv))
     ]))
     .command(Generate)
     .command(GroupedCommands('worker', 'Background Workers', [
+        WorkerAnalyseLinks,
         WorkerCalendar,
     ]))
     .demandCommand(1)
