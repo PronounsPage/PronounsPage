@@ -1,4 +1,4 @@
-import './setup.ts';
+import '#server/setup.ts';
 
 import fs from 'fs';
 
@@ -6,9 +6,9 @@ import * as Sentry from '@sentry/node';
 import { createEvents } from 'ics';
 import { JSDOM } from 'jsdom';
 
-import { loadTranslator } from './data.ts';
-import mailer from './mailer.ts';
-
+import { defineCommand } from '#bin/commands/command.ts';
+import { loadTranslator } from '#server/data.ts';
+import mailer from '#server/mailer.ts';
 import { Day } from '#shared/calendar/helpers.ts';
 import type { MiastamaszerujaceEvent } from '#shared/calendar/helpers.ts';
 
@@ -66,46 +66,50 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     return events;
 };
 
-(async (): Promise<void> => {
-    const events = await fetchEvents();
-    console.log(events);
+export default defineCommand({
+    command: 'fetch-miastamaszerujace',
+    describe: 'Fetches events for the Polish calendar',
+    handler: async () => {
+        const events = await fetchEvents();
+        console.log(events);
 
-    const dir = `${__dirname}/../calendar/pl`;
-    const path = `${dir}/miastamaszerujace-${year}.json`;
-    const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path).toString('utf-8')) : [];
-    if (JSON.stringify(events) !== JSON.stringify(previous)) {
-        console.log('wykryto zmiany, wysyłam maila');
-        await mailer('kontakt@zaimki.pl', 'miastamaszerujace', await loadTranslator('_'), {
-            before: JSON.stringify(previous, null, 4),
-            after: JSON.stringify(events, null, 4),
-            maxwidth: '100%',
-        });
-    }
-    if (previous.length > events.length) {
-        console.error('stopping execution, number of events decreased');
-        return;
-    }
-    console.log(`Saving to ${path}`);
-    fs.writeFileSync(path, JSON.stringify(events, null, 4));
+        const dir = `${__dirname}/../../../calendar/pl`;
+        const path = `${dir}/miastamaszerujace-${year}.json`;
+        const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path).toString('utf-8')) : [];
+        if (JSON.stringify(events) !== JSON.stringify(previous)) {
+            console.log('wykryto zmiany, wysyłam maila');
+            await mailer('kontakt@zaimki.pl', 'miastamaszerujace', await loadTranslator('_'), {
+                before: JSON.stringify(previous, null, 4),
+                after: JSON.stringify(events, null, 4),
+                maxwidth: '100%',
+            });
+        }
+        if (previous.length > events.length) {
+            console.error('stopping execution, number of events decreased');
+            return;
+        }
+        console.log(`Saving to ${path}`);
+        fs.writeFileSync(path, JSON.stringify(events, null, 4));
 
-    createEvents(
-        events.map((e, i) => {
-            return {
-                title: e.name,
-                start: [e.date.year, e.date.month, e.date.day],
-                end: [e.date.year, e.date.month, e.date.day],
-                calName: `Marsze Równości ${year}`,
-                sequence: i,
-            };
-        }),
-        (error, value) => {
-            if (error) {
-                Sentry.captureException(error);
-                return;
-            }
+        createEvents(
+            events.map((e, i) => {
+                return {
+                    title: e.name,
+                    start: [e.date.year, e.date.month, e.date.day],
+                    end: [e.date.year, e.date.month, e.date.day],
+                    calName: `Marsze Równości ${year}`,
+                    sequence: i,
+                };
+            }),
+            (error, value) => {
+                if (error) {
+                    Sentry.captureException(error);
+                    return;
+                }
 
-            console.log(`Saving to ${dir}/miastamaszerujace.ics`);
-            fs.writeFileSync(`${dir}/miastamaszerujace.ics`, value);
-        },
-    );
-})();
+                console.log(`Saving to ${dir}/miastamaszerujace.ics`);
+                fs.writeFileSync(`${dir}/miastamaszerujace.ics`, value);
+            },
+        );
+    },
+});

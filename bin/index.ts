@@ -23,6 +23,7 @@ import TestDatabase from './commands/utils/testDatabase.ts';
 import WorkerAnalyseLinks from './commands/worker/analyseLinks.ts';
 import WorkerCalendar from './commands/worker/calendar.ts';
 import WorkerGenerateCards from './commands/worker/generateCards.ts';
+import WorkerMiastamaszerujace from './commands/worker/miastamaszerujace.ts';
 
 // TODO: fix any type
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -82,6 +83,7 @@ yargs(hideBin(process.argv))
         WorkerAnalyseLinks,
         WorkerCalendar,
         WorkerGenerateCards,
+        WorkerMiastamaszerujace,
     ]))
     .demandCommand(1)
     .strict()
