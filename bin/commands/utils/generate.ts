@@ -6,7 +6,7 @@ import { defineCommand } from '#bin/commands/command.ts';
 
 export default defineCommand({
     command: 'generate',
-    describe: 'Generate locale-related files',
+    describe: 'Generate json schema files from typescript types',
     handler: async () => {
         const __dirname = process.cwd();
 

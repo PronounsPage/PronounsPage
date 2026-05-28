@@ -3,7 +3,7 @@ import { MainDatabase } from '#server/db.ts';
 
 export default defineCommand({
     command: 'migrate',
-    describe: 'Migrate database scripts',
+    describe: 'Migrate database schema and data',
     handler: async () => {
         const __dirname = process.cwd();
         const db = new MainDatabase();

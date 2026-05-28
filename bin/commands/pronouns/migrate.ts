@@ -117,7 +117,7 @@ export const convertText = (text: string) => {
 
 export default defineCommand({
     command: 'migrate',
-    describe: 'Migrate pronoun example sentences',
+    describe: 'Migrate pronoun example sentences to MF2 syntax',
     handler: async () => {
         for (const locale of locales) {
             await convertExampleSentences(locale.code);

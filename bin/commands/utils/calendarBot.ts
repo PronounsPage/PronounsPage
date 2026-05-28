@@ -151,19 +151,19 @@ const isPublisher = (value: string): value is keyof PublisherIds => {
 
 export default defineCommand({
     command: 'bot',
-    describe: 'Post calendar entries to social media',
+    describe: 'Post calendar events of today to social media',
     builder: (yargs) => yargs
         .option('locales', {
             alias: 'l',
             demandOption: true,
-            describe: 'The locale(s) to used to index the calendar entries, comma separated',
+            describe: 'The locale(s) to used to index the calendar events, comma separated',
             type: 'string',
         })
         .option('publishers', {
             alias: 'p',
             choices: Object.keys(publishers),
             demandOption: true,
-            describe: 'The platforms to publish the calendar entries to, comma separated.',
+            describe: 'The platforms to publish the calendar events to, comma separated',
             type: 'string',
         })
         .usage('Usage: $0 calendar bot -l [locales] -p [publishers]'),

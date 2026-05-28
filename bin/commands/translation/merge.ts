@@ -10,14 +10,14 @@ export default defineCommand({
         .option('locale', {
             alias: 'l',
             demandOption: true,
-            describe: 'The locale to use for translation',
+            describe: 'The locale code with pending translation changes',
             type: 'string',
             choices: locales.map((locale) => locale.code),
         })
         .option('file', {
             alias: 'f',
             demandOption: true,
-            describe: 'The file to use for translation',
+            describe: 'The .suml file containing the pending translation changes',
             type: 'string',
         })
         .usage('Usage: $0 translation merge -l <locale> -f <file>'),
