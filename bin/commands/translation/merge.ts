@@ -1,10 +1,9 @@
-import type { CommandModule } from 'yargs';
-
 import { mergeTranslationProposals } from './shared/functions.ts';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import locales from '~~/locale/locales.ts';
 
-export default {
+export default defineCommand({
     command: 'merge',
     describe: 'Merge in pending translation changes',
     builder: (yargs) => yargs
@@ -25,4 +24,4 @@ export default {
     handler: async (argv) => {
         await mergeTranslationProposals(argv.locale, argv.file);
     },
-} as CommandModule<object, { locale: string; file: string }>;
+});

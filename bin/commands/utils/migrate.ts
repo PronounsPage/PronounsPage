@@ -1,8 +1,7 @@
-import type { CommandModule } from 'yargs';
-
+import { defineCommand } from '#bin/commands/command.ts';
 import { MainDatabase } from '#server/db.ts';
 
-export default {
+export default defineCommand({
     command: 'migrate',
     describe: 'Migrate database scripts',
     handler: async () => {
@@ -11,4 +10,4 @@ export default {
         await db.migrate({ migrationsPath: `${__dirname}/migrations` });
         await db.close();
     },
-} as CommandModule;
+});

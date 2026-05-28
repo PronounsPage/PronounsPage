@@ -1,12 +1,11 @@
 import '#server/setup.ts';
 
-import type { CommandModule } from 'yargs';
-
+import { defineCommand } from '#bin/commands/command.ts';
 import { calculateStats } from '#server/buildStats.ts';
 import { MainDatabase } from '#server/db.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 
-export default {
+export default defineCommand({
     command: 'stats',
     describe: 'Calculate and display statistics',
     handler: async () => {
@@ -17,4 +16,4 @@ export default {
 
         console.log(JSON.stringify(stats, null, 2));
     },
-} as CommandModule;
+});

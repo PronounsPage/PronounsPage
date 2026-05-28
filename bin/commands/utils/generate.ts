@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';
 
 import { createGenerator } from 'ts-json-schema-generator';
-import type { CommandModule } from 'yargs';
 
-export default {
+import { defineCommand } from '#bin/commands/command.ts';
+
+export default defineCommand({
     command: 'generate',
     describe: 'Generate locale-related files',
     handler: async () => {
@@ -30,4 +31,4 @@ export default {
             generateJsonSchema(`${__dirname}/shared/nouns.ts`, 'NounsData'),
         ]);
     },
-} as CommandModule;
+});

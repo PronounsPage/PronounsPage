@@ -2,11 +2,11 @@ import childProcess from 'node:child_process';
 import { promisify } from 'node:util';
 
 import SentryCli from '@sentry/cli';
-import type { CommandModule } from 'yargs';
 
 import '#server/setup.ts';
+import { defineCommand } from '#bin/commands/command.ts';
 
-export default {
+export default defineCommand({
     command: 'release',
     describe: 'Create a release with Sentry for the current state of the codebase',
     handler: async () => {
@@ -25,4 +25,4 @@ export default {
         });
         await sentryCli.releases.finalize(version);
     },
-} as CommandModule;
+});

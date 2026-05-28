@@ -2,14 +2,14 @@ import '#server/dotenv.ts';
 
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import { MainDatabase } from '#server/db.ts';
 import { env } from '#server/env.ts';
 import jwt from '#server/jwt.ts';
 import type { UserRow } from '#server/utils/user.ts';
 
-export default {
+export default defineCommand({
     command: 'init-test',
     describe: 'Initializes the test database with a test user and prints an authentication token for that user.',
     handler: async () => {
@@ -57,4 +57,4 @@ export default {
 
         console.log(token);
     },
-} as CommandModule;
+});

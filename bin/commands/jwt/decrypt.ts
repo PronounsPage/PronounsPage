@@ -1,10 +1,10 @@
 import { password } from '@inquirer/prompts';
-import type { CommandModule } from 'yargs';
 
 import '#server/setup.ts';
+import { defineCommand } from '#bin/commands/command.ts';
 import jwt from '#server/jwt.ts';
 
-export default {
+export default defineCommand({
     command: 'decrypt',
     describe: 'Decrypt a JWT token',
     handler: async () => {
@@ -16,4 +16,4 @@ export default {
 
         console.dir(await jwt.validate('_', input, domainBase), { depth: null });
     },
-} as CommandModule;
+});

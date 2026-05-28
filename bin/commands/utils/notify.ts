@@ -1,8 +1,8 @@
 import '#server/setup.ts';
 
 import SQL from 'sql-template-strings';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
 import mailer from '#server/mailer.ts';
@@ -11,7 +11,7 @@ import { newDate, isGrantedForUser } from '#shared/helpers.ts';
 import type { PermissionAreas } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
-export default {
+export default defineCommand({
     command: 'notify',
     describe: 'Notify admins of pending moderation items',
     handler: async () => {
@@ -118,4 +118,4 @@ export default {
 
         await db.close();
     },
-} as CommandModule;
+});

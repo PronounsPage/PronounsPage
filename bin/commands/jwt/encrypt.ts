@@ -1,10 +1,10 @@
 import { editor } from '@inquirer/prompts';
-import type { CommandModule } from 'yargs';
 
 import '#server/setup.ts';
+import { defineCommand } from '#bin/commands/command.ts';
 import jwt from '#server/jwt.ts';
 
-export default {
+export default defineCommand({
     command: 'encrypt',
     describe: 'Encrypt a JWT token',
     handler: async () => {
@@ -31,4 +31,4 @@ export default {
 
         console.log(await jwt.sign('_', JSON.parse(input), '365d', domainBase));
     },
-} as CommandModule;
+});

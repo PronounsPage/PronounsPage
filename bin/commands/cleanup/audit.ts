@@ -2,11 +2,11 @@ import '#server/setup.ts';
 
 import { DateTime } from 'luxon';
 import { ulid } from 'ulid';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import { AuditDatabase } from '#server/db.ts';
 
-export default {
+export default defineCommand({
     command: 'audit',
     describe: 'Cleanup audit logs',
     builder: (yargs) => yargs
@@ -46,4 +46,4 @@ export default {
             await db.exec(`DELETE FROM audit_log WHERE id < ?`, [cutoffId]);
         }
     },
-} as CommandModule<object, { execute: boolean; months: number }>;
+});

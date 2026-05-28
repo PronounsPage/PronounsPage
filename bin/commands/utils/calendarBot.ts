@@ -6,8 +6,8 @@ import type { ReadStream } from 'node:fs';
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 import { createRestAPIClient as Mastodon } from 'masto';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -149,24 +149,24 @@ const isPublisher = (value: string): value is keyof PublisherIds => {
     return value in publishers;
 };
 
-export default {
+export default defineCommand({
     command: 'bot',
     describe: 'Post calendar entries to social media',
     builder: (yargs) => yargs
         .option('locales', {
             alias: 'l',
-            demandOption: false,
+            demandOption: true,
             describe: 'The locale(s) to used to index the calendar entries, comma separated',
             type: 'string',
         })
         .option('publishers', {
             alias: 'p',
             choices: Object.keys(publishers),
-            demandOption: false,
+            demandOption: true,
             describe: 'The platforms to publish the calendar entries to, comma separated.',
             type: 'string',
         })
-        .usage('Usage: $0 calendar bot [-l [locales]] [-p [publishers]]'),
+        .usage('Usage: $0 calendar bot -l [locales] -p [publishers]'),
     handler: async (argv) => {
         const localeList = buildLocaleList('_');
         using temp = fs.mkdtempDisposableSync('calendar-bot-');
@@ -247,4 +247,4 @@ export default {
             }
         }
     },
-} as CommandModule<object, { locales: string; publishers: string }>;
+});

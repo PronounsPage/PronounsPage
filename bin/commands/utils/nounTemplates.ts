@@ -1,12 +1,12 @@
 import fs from 'node:fs/promises';
 
 import Suml from 'suml';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import locales from '~~/locale/locales.ts';
 import { loadTsv } from '~~/server/loader.ts';
 
-export default {
+export default defineCommand({
     command: 'nounTemplates',
     describe: 'Generate noun templates',
     handler: async () => {
@@ -37,4 +37,4 @@ export default {
             await fs.appendFile(`locale/${locale.code}/nouns/nounsData.suml`, suml.dump(templates));
         }
     },
-} as CommandModule;
+});

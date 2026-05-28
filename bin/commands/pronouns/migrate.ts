@@ -1,7 +1,5 @@
 import fs from 'node:fs/promises';
 
-import type { CommandModule } from 'yargs';
-
 import {
     DictEntry,
     DictNode, ListItem, InlineListNode,
@@ -10,6 +8,7 @@ import {
     VerbatimStringNode,
 } from '../translation/shared/sumlAst.ts';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import locales from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadTsv } from '~~/server/loader.ts';
@@ -116,7 +115,7 @@ export const convertText = (text: string) => {
     return converted;
 };
 
-export default {
+export default defineCommand({
     command: 'migrate',
     describe: 'Migrate pronoun example sentences',
     handler: async () => {
@@ -124,4 +123,4 @@ export default {
             await convertExampleSentences(locale.code);
         }
     },
-} as CommandModule;
+});

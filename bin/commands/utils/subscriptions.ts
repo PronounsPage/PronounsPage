@@ -3,8 +3,8 @@ import '#server/setup.ts';
 
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
 import mailer from '#server/mailer.ts';
@@ -173,7 +173,7 @@ interface SubscriptionMessage {
     campaign: string;
 }
 
-export default {
+export default defineCommand({
     command: 'subscriptions',
     describe: 'Send subscription messages',
     handler: async () => {
@@ -216,4 +216,4 @@ export default {
 
         await db.close();
     },
-} as CommandModule;
+});

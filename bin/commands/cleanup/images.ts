@@ -1,8 +1,8 @@
 import '#server/setup.ts';
 
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import { s3, s3BucketParams, s3Config } from '#server/cloudServices.ts';
 import { MainDatabase } from '#server/db.ts';
 import type { SourceRow } from '#server/sources.ts';
@@ -33,7 +33,7 @@ const validateIds = (type: string, data: Record<string, boolean>, expectedMinimu
     }
 };
 
-export default {
+export default defineCommand({
     command: 'images',
     describe: 'Cleanup unused images from accounts, sources, and terms',
     builder: (yargs) => yargs
@@ -293,4 +293,4 @@ export default {
             { depth: null, colors: true },
         );
     },
-} as CommandModule<object, { execute: boolean; cutoff: number }>;
+});

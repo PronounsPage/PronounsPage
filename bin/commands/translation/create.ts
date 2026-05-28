@@ -1,8 +1,8 @@
-import type { CommandModule } from 'yargs';
-
 import { createTranslationFiles } from './shared/functions.ts';
 
-export default {
+import { defineCommand } from '#bin/commands/command.ts';
+
+export default defineCommand({
     command: 'create',
     describe: 'Create translation files for a specific locale',
     builder: (yargs) => yargs
@@ -16,4 +16,4 @@ export default {
     handler: async (argv) => {
         await createTranslationFiles(argv.locale);
     },
-} as CommandModule<object, { locale: string }>;
+});

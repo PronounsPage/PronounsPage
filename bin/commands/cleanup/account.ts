@@ -3,15 +3,15 @@ import '#server/setup.ts';
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import type { CommandModule } from 'yargs';
 
+import { defineCommand } from '#bin/commands/command.ts';
 import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
 import mailer from '#server/mailer.ts';
 import { newDate } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 
-export default {
+export default defineCommand({
     command: 'accounts',
     describe: 'Cleanup inactive accounts',
     builder: (yargs) => yargs
@@ -149,4 +149,4 @@ export default {
 
         await db.close();
     },
-} as CommandModule<object, { execute: boolean }>;
+});
