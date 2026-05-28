@@ -585,6 +585,9 @@ user:
         instancePlaceholder: 'Instancia'
         domainPlaceholder: 'Dominio'
         deprecated: 'Desacreditado'
+        deprecationNotice: >
+            Ya no ofrecemos soporte para este proveedor de autenticación y podríamos eliminarlo en el futuro. Asegúrate
+            de tener disponible un método de inicio de sesión diferente. Consulta este enlace para más información:
         broken: 'Roto 😢'
         brokenNotice: >
             Estamos experimentando problemas técnicos con el método de autenticación... Si no te funciona, por favor
@@ -672,6 +675,12 @@ user:
 profile:
     description: 'Descripción'
     names: 'Nombres'
+    namesInfo: >
+        Puedes ingresar tus {#bold}nombres{/bold} o {#bold}iniciales{/bold} con la ortografía y, opcionalmente, con su
+        pronunciación. Tenga en cuenta que debe especificar la pronunciación en AFI (Alfabeto Fonético Internacional)
+        para que esté en un formato reconocido universalmente. Si los sintetizadores de voz utilizados no producen la
+        pronunciación correcta, puedes intentar cambiar a uno diferente o desactivar la voz por completo si está
+        demasiado lejos.
     pronouns: 'Pronombres'
     pronounsInfo: >
         Puedes introducir un {#bold}pronombre{/bold} (p. ej. “elle” o “ella”)
@@ -733,6 +742,7 @@ profile:
             bold: 'Negritas'
             italics: 'Itálica'
             small: 'Pequeño'
+            spoiler: 'Oculto (spoiler, advertencia de contenido)'
             bold-italics: 'Negritas y cursiva'
         validation:
             missingIcon: 'Se requiere icono'
@@ -868,6 +878,8 @@ profile:
             - 'algún ^^'
             - 'algún ~subíndice~'
             - 'use barra invertida para \\_salir\\_ esta sintaxis'
+        examplesLinks:
+            - '[link](https://example.com)'
     calendar:
         header: 'Calendario'
         info:
@@ -893,6 +905,8 @@ profile:
     example: 'Ver una tarjeta @example'
     pronunciation:
         ipa: 'Pronunciación usando el AFI'
+        voice:
+            without: '(sin voz)'
     lastUpdate: 'Última actualización de la tarjeta'
     visibility:
         header: 'Visibilidad'
@@ -912,6 +926,8 @@ profile:
             Tu nombre de usuarie, avatar y pronombres permanecerán públicos independientemente de la configuración de
             visibilidad.
         accessDenied: 'Esta carta sólo es visible para usuaries que hayan iniciado sesión.'
+    embed:
+        header: 'Embed code'
 
 share: 'Compartir'
 
@@ -1783,6 +1799,10 @@ translationMode:
         fragmento de texto con borde se abrirá un cuadro de diálogo en el que podrá modificar la traducción y compararla
         con el texto en inglés. Recuerde hacer clic en el botón "Confirmar cambios" una vez que haya terminado.
     logIn: 'Debes iniciar sesión para proponer traducciones.'
+    translate: 'Traducir {$key}'
+    base: 'Texto fuente'
+    translation: 'Traducción'
+    preview: 'Vista previa'
     commit: 'Cometer cambios'
 
 supportBanner:
