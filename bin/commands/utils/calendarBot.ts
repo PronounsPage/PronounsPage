@@ -161,10 +161,10 @@ export default defineCommand({
             alias: 'p',
             choices: Object.keys(publishers),
             demandOption: true,
-            describe: 'The platforms to publish the calendar events to, comma separated',
-            type: 'string',
+            describe: 'The platforms to publish the calendar events to (can be given multiple times)',
+            type: 'array',
         })
-        .usage('Usage: $0 calendar bot -l [locales] -p [publishers]'),
+        .usage('Usage: $0 calendar bot -l [locales] [-p [publisher]]+'),
     handler: async (argv) => {
         const localeList = buildLocaleList('_');
         using temp = fs.mkdtempDisposableSync('calendar-bot-');
@@ -172,10 +172,6 @@ export default defineCommand({
 
         const rootPostId: Partial<PublisherIds> = {};
         const previousId: Partial<PublisherIds> = {};
-
-        // Default to all locales and publishers if not specified
-        argv.locales ||= '';
-        argv.publishers ||= '';
 
         if (!argv.locales) {
             console.error('No locales specified, exiting');
@@ -234,7 +230,7 @@ export default defineCommand({
                     { encoding: 'binary' },
                 );
 
-                for (const publisher of argv.publishers.split(',')) {
+                for (const publisher of argv.publishers) {
                     if (isPublisher(publisher)) {
                         await publish(publisher, message, locale.code, imageTmpPath);
                     }
