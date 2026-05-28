@@ -2,6 +2,8 @@ import yargs from 'yargs';
 import type { Argv, CommandModule } from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
+import '#server/dotenv.ts';
+
 import CleanupAccount from './commands/cleanup/account.ts';
 import CleanupAudit from './commands/cleanup/audit.ts';
 import CleanupImages from './commands/cleanup/images.ts';

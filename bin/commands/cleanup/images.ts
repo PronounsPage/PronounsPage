@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 import { defineCommand } from '#bin/commands/command.ts';

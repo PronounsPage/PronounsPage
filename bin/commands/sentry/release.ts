@@ -3,7 +3,6 @@ import { promisify } from 'node:util';
 
 import SentryCli from '@sentry/cli';
 
-import '#server/setup.ts';
 import { defineCommand } from '#bin/commands/command.ts';
 
 export default defineCommand({

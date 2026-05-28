@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';

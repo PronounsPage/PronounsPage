@@ -1,6 +1,5 @@
 import { password } from '@inquirer/prompts';
 
-import '#server/setup.ts';
 import { defineCommand } from '#bin/commands/command.ts';
 import jwt from '#server/jwt.ts';
 

@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import { defineCommand } from '#bin/commands/command.ts';
 import { calculateStats } from '#server/buildStats.ts';
 import { MainDatabase } from '#server/db.ts';

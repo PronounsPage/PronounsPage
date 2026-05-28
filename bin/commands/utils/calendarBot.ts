@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import fs from 'node:fs';
 import type { ReadStream } from 'node:fs';
 

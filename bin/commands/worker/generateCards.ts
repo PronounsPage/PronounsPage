@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import * as Sentry from '@sentry/node';
 import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';

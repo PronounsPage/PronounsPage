@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import { DateTime } from 'luxon';
 import { ulid } from 'ulid';
 

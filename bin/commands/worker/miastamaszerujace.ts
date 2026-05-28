@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import fs from 'fs';
 
 import * as Sentry from '@sentry/node';

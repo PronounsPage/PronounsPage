@@ -1,5 +1,3 @@
-import '#server/setup.ts';
-
 import SQL from 'sql-template-strings';
 
 import { defineCommand } from '#bin/commands/command.ts';

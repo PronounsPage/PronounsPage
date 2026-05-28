@@ -1,5 +1,4 @@
 /* eslint-disable camelcase */
-import '#server/setup.ts';
 
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
