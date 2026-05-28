@@ -22,6 +22,7 @@ import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
 import WorkerAnalyseLinks from './commands/worker/analyseLinks.ts';
 import WorkerCalendar from './commands/worker/calendar.ts';
+import WorkerGenerateCards from './commands/worker/generateCards.ts';
 
 // TODO: fix any type
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -80,6 +81,7 @@ yargs(hideBin(process.argv))
     .command(GroupedCommands('worker', 'Background Workers', [
         WorkerAnalyseLinks,
         WorkerCalendar,
+        WorkerGenerateCards,
     ]))
     .demandCommand(1)
     .strict()

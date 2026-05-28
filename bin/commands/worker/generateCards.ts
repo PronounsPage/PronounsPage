@@ -1,16 +1,16 @@
-import './setup.ts';
+import '#server/setup.ts';
 
 import * as Sentry from '@sentry/node';
 import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import { s3, s3Config, s3BucketParams } from './cloudServices.ts';
-import { MainDatabase } from './db.ts';
-import type { Database } from './db.ts';
-import jwt from './jwt.ts';
-import { printMemoryUsage } from './memory.ts';
-
+import { defineCommand } from '#bin/commands/command.ts';
+import { s3, s3Config, s3BucketParams } from '#server/cloudServices.ts';
+import { MainDatabase } from '#server/db.ts';
+import type { Database } from '#server/db.ts';
+import jwt from '#server/jwt.ts';
+import { printMemoryUsage } from '#server/memory.ts';
 import { getLocaleUrls } from '#shared/domain.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -121,13 +121,17 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
     }
 };
 
-(async (): Promise<void> => {
-    const db = new MainDatabase();
-    while (true) {
-        for (const mode of modes) {
-            await sleep(3000);
-            await shoot(db, mode);
-            printMemoryUsage();
+export default defineCommand({
+    command: 'generate-cards',
+    describe: 'Generate cards for which a screenshot is requested',
+    handler: async () => {
+        const db = new MainDatabase();
+        while (true) {
+            for (const mode of modes) {
+                await sleep(3000);
+                await shoot(db, mode);
+                printMemoryUsage();
+            }
         }
-    }
-})();
+    },
+});
