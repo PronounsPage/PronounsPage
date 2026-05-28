@@ -160,7 +160,6 @@ export default defineCommand({
         .option('publishers', {
             alias: 'p',
             choices: Object.keys(publishers),
-            demandOption: true,
             describe: 'The platforms to publish the calendar events to (can be given multiple times)',
             type: 'array',
         })
@@ -230,7 +229,7 @@ export default defineCommand({
                     { encoding: 'binary' },
                 );
 
-                for (const publisher of argv.publishers) {
+                for (const publisher of argv.publishers ?? []) {
                     if (isPublisher(publisher)) {
                         await publish(publisher, message, locale.code, imageTmpPath);
                     }
