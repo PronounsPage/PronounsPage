@@ -8,6 +8,7 @@ import { rootDir } from '#server/paths.ts';
 import { deepListKeys } from '#shared/helpers.ts';
 import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
 import type { Config } from '~~/locale/config.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 
 export const loadDocument = async (name: string) => {
@@ -18,7 +19,7 @@ export const saveDocument = async (name: string, document: Node) => {
     await fs.writeFile(`${rootDir}/${name}`, `${document.toString()}\n`);
 };
 
-export const mergeTranslationProposals = async (locale: string, proposalsFile: string) => {
+export const mergeTranslationProposals = async (locale: LocaleCode, proposalsFile: string) => {
     const baseTranslationsDocument = await loadDocument('locale/_base/translations.suml');
     const localeTranslationsDocument = await loadDocument(`locale/${locale}/translations.suml`);
     const proposalsDocument = await loadDocument(proposalsFile);

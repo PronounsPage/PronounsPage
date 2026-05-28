@@ -24,7 +24,7 @@ type Publishers = {
         image: ReadStream | null,
         rootId: PublisherIds[P] | undefined,
         previousId: PublisherIds[P] | undefined,
-        locale: string,
+        locale: LocaleCode,
     ) => Promise<PublisherIds[P] | undefined>;
 };
 
@@ -34,7 +34,7 @@ const publishers: Publishers = {
         image: ReadStream | null,
         _rootId: string | undefined,
         previousId: string | undefined,
-        locale: string,
+        locale: LocaleCode,
     ) {
         const client = Mastodon({
             url: `https://${process.env.MASTODON_CALENDAR_INSTANCE}`,
@@ -88,7 +88,7 @@ const publishers: Publishers = {
         image: ReadStream | null,
         rootId: BlueskyId | undefined,
         previousId: BlueskyId | undefined,
-        locale: string,
+        locale: LocaleCode,
     ) {
         const agent = new AtpAgent({ service: 'https://bsky.social' });
         await agent.login({

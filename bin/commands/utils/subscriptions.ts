@@ -9,6 +9,7 @@ import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
 import mailer from '#server/mailer.ts';
 import { newDate } from '#shared/helpers.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 const CAMPAIGNS = [
     {
@@ -162,7 +163,7 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2025, a wersja skr
 
 interface Subscription {
     id: string;
-    locale: string;
+    locale: LocaleCode;
     type: string;
     email: string;
 }
