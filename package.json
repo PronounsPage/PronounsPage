@@ -23,7 +23,7 @@
         "@floating-ui/vue": "^1.1.9",
         "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
         "@inquirer/prompts": "^8.3.2",
-        "@nuxtjs/mdc": "0.20.2",
+        "@nuxtjs/mdc": "0.22.0",
         "@sentry/cli": "^2.31.0",
         "@sentry/node": "^10.39.0",
         "@sentry/nuxt": "^10.39.0",
@@ -138,7 +138,6 @@
         "onlyBuiltDependencies": [
             "@parcel/watcher",
             "@sentry/cli",
-            "@types/node",
             "canvas",
             "esbuild",
             "puppeteer",
