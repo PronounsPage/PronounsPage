@@ -1,17 +1,16 @@
-import './setup.ts';
+import '#server/setup.ts';
 
 import fs from 'fs';
 import path from 'path';
 
 import Pageres from 'pageres';
 
-import type { Config } from '../locale/config.ts';
-
-import { loadConfig } from './data.ts';
-import { MainDatabase } from './db.ts';
-
+import { defineCommand } from '#bin/commands/command.ts';
+import { loadConfig } from '#server/data.ts';
+import { MainDatabase } from '#server/db.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import { getLocaleUrls } from '#shared/domain.ts';
+import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
@@ -48,15 +47,28 @@ const dumpNameDays = async (config: Config): Promise<void> => {
     for (const { name, namedays } of names) {
         output[name] = namedays.split('|');
     }
-    fs.writeFileSync(`${__dirname}/../locale/${config.locale}/names/namedays.json`, JSON.stringify(output));
+    fs.writeFileSync(`${__dirname}/../../../locale/${config.locale}/names/namedays.json`, JSON.stringify(output));
 };
 
-const run = async (config: Config, baseUrl: string): Promise<void> => {
+export default defineCommand({
+    command: 'calendar',
+    describe: 'Creates screenshots of the calendar and a list of name days',
+    handler: async () => {
+        const localeUrls = getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE);
+        for (const localeDescription of localeDescriptions) {
+            const config = await loadConfig(localeDescription.code);
+            await createCalendarScreenshots(config, localeUrls[config.locale]);
+            await dumpNameDays(config);
+        }
+    },
+});
+
+const createCalendarScreenshots = async (config: Config, baseUrl: string): Promise<void> => {
     if (!config.calendar?.enabled) {
         return;
     }
 
-    const dir = `${__dirname}/../calendar/${config.locale}`;
+    const dir = `${__dirname}/../../../calendar/${config.locale}`;
 
     const prevPath = `${dir}/generated.json`;
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
@@ -87,14 +99,4 @@ const run = async (config: Config, baseUrl: string): Promise<void> => {
     }
 
     fs.writeFileSync(prevPath, JSON.stringify(current, null, 4));
-
-    await dumpNameDays(config);
 };
-
-(async () => {
-    const localeUrls = getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE);
-    for (const localeDescription of localeDescriptions) {
-        const config = await loadConfig(localeDescription.code);
-        await run(config, localeUrls[config.locale]);
-    }
-})();

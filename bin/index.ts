@@ -20,6 +20,7 @@ import NounTemplates from './commands/utils/nounTemplates.ts';
 import Stats from './commands/utils/stats.ts';
 import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
+import WorkerCalendar from './commands/worker/calendar.ts';
 
 // TODO: fix any type
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -75,6 +76,9 @@ yargs(hideBin(process.argv))
         Stats,
     ]))
     .command(Generate)
+    .command(GroupedCommands('worker', 'Background Workers', [
+        WorkerCalendar,
+    ]))
     .demandCommand(1)
     .strict()
     .parseAsync();
