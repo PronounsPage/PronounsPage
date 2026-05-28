@@ -4,13 +4,11 @@ import * as Sentry from '@sentry/node';
 import { createEvents } from 'ics';
 import { JSDOM } from 'jsdom';
 
-import { defineCommand } from '#bin/commands/command.ts';
+import { defineCommand, projectDir } from '#bin/commands/command.ts';
 import { loadTranslator } from '#server/data.ts';
 import mailer from '#server/mailer.ts';
 import { Day } from '#shared/calendar/helpers.ts';
 import type { MiastamaszerujaceEvent } from '#shared/calendar/helpers.ts';
-
-const __dirname = new URL('.', import.meta.url).pathname;
 
 const year = Day.today().year;
 
@@ -71,7 +69,7 @@ export default defineCommand({
         const events = await fetchEvents();
         console.log(events);
 
-        const dir = `${__dirname}/../../../calendar/pl`;
+        const dir = `${projectDir}/calendar/pl`;
         const path = `${dir}/miastamaszerujace-${year}.json`;
         const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path).toString('utf-8')) : [];
         if (JSON.stringify(events) !== JSON.stringify(previous)) {

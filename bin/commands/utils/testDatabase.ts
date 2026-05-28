@@ -3,7 +3,7 @@ import '#server/dotenv.ts';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { defineCommand } from '#bin/commands/command.ts';
+import { defineCommand, projectDir } from '#bin/commands/command.ts';
 import { MainDatabase } from '#server/db.ts';
 import { env } from '#server/env.ts';
 import jwt from '#server/jwt.ts';
@@ -13,15 +13,13 @@ export default defineCommand({
     command: 'init-test',
     describe: 'Initializes the test database with a test user and prints an authentication token for that user.',
     handler: async () => {
-        const __dirname = process.cwd();
-
         if (env !== 'development') {
             console.error('This script should only be run in development mode');
             process.exit(1);
         }
 
         const db = new MainDatabase();
-        await db.migrate({ migrationsPath: `${__dirname}/../migrations` });
+        await db.migrate({ migrationsPath: `${projectDir}/migrations` });
         await db.get(SQL`
             INSERT OR IGNORE INTO users (id, username, usernameNorm, email, roles, avatarSource, lastActive)
             VALUES (

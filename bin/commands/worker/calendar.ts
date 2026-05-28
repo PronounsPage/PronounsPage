@@ -3,15 +3,13 @@ import path from 'path';
 
 import Pageres from 'pageres';
 
-import { defineCommand } from '#bin/commands/command.ts';
+import { defineCommand, projectDir } from '#bin/commands/command.ts';
 import { loadConfig } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import { getLocaleUrls } from '#shared/domain.ts';
 import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
-
-const __dirname = new URL('.', import.meta.url).pathname;
 
 const force = process.argv[2] === '-f' || process.argv[2] === '--force';
 
@@ -45,7 +43,7 @@ const dumpNameDays = async (config: Config): Promise<void> => {
     for (const { name, namedays } of names) {
         output[name] = namedays.split('|');
     }
-    fs.writeFileSync(`${__dirname}/../../../locale/${config.locale}/names/namedays.json`, JSON.stringify(output));
+    fs.writeFileSync(`${projectDir}/locale/${config.locale}/names/namedays.json`, JSON.stringify(output));
 };
 
 export default defineCommand({
@@ -66,12 +64,12 @@ const createCalendarScreenshots = async (config: Config, baseUrl: string): Promi
         return;
     }
 
-    const dir = `${__dirname}/../../../calendar/${config.locale}`;
+    const dir = `${projectDir}/calendar/${config.locale}`;
 
     const prevPath = `${dir}/generated.json`;
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
 
-    const localEvents = (await import(`../locale/${config.locale}/calendar/events.ts`)).default;
+    const localEvents = (await import(`${projectDir}/locale/${config.locale}/calendar/events.ts`)).default;
     const current = await buildCalendar(localEvents, process.env.NUXT_PUBLIC_BASE_URL!).buildSummary();
     const changedYears = new Set();
     for (const day of Object.keys(current)) {
