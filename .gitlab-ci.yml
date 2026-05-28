@@ -9,7 +9,7 @@ workflow:
         - if: $CI_COMMIT_TAG
 
 default:
-    image: node:24.14.0
+    image: node:24.16.0
 
 .test: &test
     stage: test

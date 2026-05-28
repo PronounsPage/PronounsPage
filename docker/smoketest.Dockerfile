@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.4
-FROM node:22.16.0 as base
+FROM node:24.16.0 as base
 
 RUN apt-get update && apt-get install -y openssh-client tini sudo
 
