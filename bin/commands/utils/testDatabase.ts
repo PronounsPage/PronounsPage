@@ -9,6 +9,13 @@ import { env } from '#server/env.ts';
 import jwt from '#server/jwt.ts';
 import type { UserRow } from '#server/utils/user.ts';
 
+// This module creates a test user in the database with the username "admin"
+// that has the "*" role. It also creates an authentication token for the user,
+// and returns the token. This token can be used to authenticate as the admin
+// user in tests.
+
+// This module should never be used in production code. It is only for testing
+// purposes.
 export default defineCommand({
     command: 'init-test',
     describe: 'Initializes the test database with a test user and prints an authentication token for that user.',
