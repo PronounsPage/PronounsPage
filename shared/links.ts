@@ -1,4 +1,3 @@
-import AbortController from 'abort-controller';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
 export const normaliseUrl = (url: string): string | null => {
@@ -16,7 +15,6 @@ export class LinkAnalyser {
         try {
             const controller = new AbortController();
             setTimeout(() => controller.abort(), 10000);
-            // @ts-expect-error: signal does not validate
             const htmlString = await (await fetch(url, { signal: controller.signal })).text();
             $document = new JSDOM(htmlString, { virtualConsole: new VirtualConsole() });
         } catch (e) {
@@ -69,7 +67,6 @@ export class LinkAnalyser {
             const fallback = new URL('/favicon.ico', url);
             const controller = new AbortController();
             setTimeout(() => controller.abort(), 1000);
-            // @ts-expect-error: signal does not validate
             const res = await fetch(fallback, { signal: controller.signal });
             if (res.ok) {
                 return fallback;

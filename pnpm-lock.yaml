@@ -42,9 +42,6 @@ importers:
       '@sentry/nuxt':
         specifier: ^10.39.0
         version: 10.39.0(93e02c2aa5fb2a0a817fcfe49b54feb5)
-      abort-controller:
-        specifier: ^3.0.0
-        version: 3.0.0
       canvas:
         specifier: ^3.2.0
         version: 3.2.1
