@@ -123,7 +123,7 @@ onMounted(async () => {
             </div>
         </Loading>
 
-        <SupporterGoalsWidget />
+        <!-- <SupporterGoalsWidget /> -->
     </div>
 </template>
 
