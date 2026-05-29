@@ -105,23 +105,24 @@ export default defineCommand({
                 FROM profiles
                 WHERE card is not null AND card != ''
             `)) {
-            cards[row.card!.match(
-                `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
-            )![1]] = true;
+            const match = row.card!.match(`${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\\.png`);
+            if (!match) {
+                console.error(row.card);
+                continue;
+            }
+            cards[match[1]] = true;
         }
         for (const row of await db.all<Pick<Profile, 'cardDark'>>(`
                 SELECT cardDark
                 FROM profiles
                 WHERE cardDark is not null AND cardDark != ''
             `)) {
-            const m = row.cardDark!.match(
-                `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`, // eslint-disable-line no-useless-escape -- false positive, \. is warranted
-            );
-            if (!m) {
+            const match = row.cardDark!.match(`${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\\.png`);
+            if (!match) {
                 console.error(row.cardDark);
                 continue;
             }
-            cards[m[1]] = true;
+            cards[match[1]] = true;
         }
 
         validateIds('Avatars', avatars, 500_000);
