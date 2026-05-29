@@ -252,6 +252,42 @@ const convertGroupShortToMatch = (): Migration => {
     };
 };
 
+const convertLabel = (from: string, to: string = from): Migration => {
+    return async (translationDocument) => {
+        const fromPath = from.split('.');
+        const toPath = to.split('.');
+        const node = traverse(translationDocument, fromPath);
+        if (node === undefined || !(node instanceof SingleLineScalarNode) || typeof node.value !== 'string') {
+            return undefined;
+        }
+        const value = removeParenthesisAndEllipsis(node.value);
+        if ((from === to && value === node.value) || (from !== to && traverse(translationDocument, toPath) !== undefined)) {
+            return undefined;
+        }
+        node.value = value;
+        if (from !== to) {
+            const fromParent = traverse(translationDocument, fromPath.slice(0, -1));
+            if (fromParent === undefined || !(fromParent instanceof DictNode)) {
+                return undefined;
+            }
+            fromParent.items = fromParent.items.filter((entry) => entry.key !== fromPath[fromPath.length - 1]);
+
+            const toParent = traverse(translationDocument, toPath.slice(0, -1));
+            if (toParent === undefined || !(toParent instanceof DictNode)) {
+                return undefined;
+            }
+            // assumes that we go one level up, if from and to are in a different relationship, requires change
+            const index = toParent.items.findIndex((entry) => entry.key === fromPath[fromPath.length - 2]);
+            toParent.items.splice(index, 0, new DictEntry(toPath[toPath.length - 1], node, []));
+        }
+        return `converted label ${from} → ${to}`;
+    };
+};
+
+const removeParenthesisAndEllipsis = (text: string) => {
+    return text.replace(/^\((.+)\)$/, '$1').replace(/(?:…|\.{3})$/, '');
+};
+
 const migrations: Migration[] = [
     appendToEnd('user.logout', '%username%', ' @'),
     appendToEnd('user.deleteAccount', '%username%', ' @'),
@@ -267,6 +303,9 @@ const migrations: Migration[] = [
     convertToMatch('pronouns.ask.header'),
     convertToMatch('pronouns.ask.short'),
     convertGroupShortToMatch(),
+    convertLabel('profile.opinions.description'),
+    convertLabel('profile.opinions.colours._', 'profile.opinions.colour'),
+    convertLabel('profile.opinions.styles._', 'profile.opinions.style'),
 ];
 
 const migrateTranslationFiles = async (locale: LocaleCode | '_base') => {
