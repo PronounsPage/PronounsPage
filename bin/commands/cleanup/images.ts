@@ -142,21 +142,21 @@ export default defineCommand({
         };
 
         const chunkSize = 1000;
-        let ContinuationToken: string | undefined = undefined;
+        let continuationToken: string | undefined = undefined;
         while (true) {
             console.log('Making a request');
             stats.awsRequests++;
             const objects: ListObjectsV2Output = await s3.listObjectsV2({
                 Prefix: 'images/',
                 MaxKeys: chunkSize,
-                ContinuationToken,
+                ContinuationToken: continuationToken,
                 ...s3BucketParams,
             });
             if (!objects.Contents) {
                 break;
             }
 
-            ContinuationToken = objects.NextContinuationToken;
+            continuationToken = objects.NextContinuationToken;
 
             const toRemove: ObjectIdentifier[] = [];
             const remove = async (object: _Object, reason: string): Promise<void> => {
@@ -176,8 +176,8 @@ export default defineCommand({
 
                 const [, id, size] = object.Key!.match('images/(.*)-(.*).png')!;
 
-                if (avatars[id] && ['thumb', 'avatar'].includes(size)) {
-                    if (!['thumb', 'avatar'].includes(size)) {
+                if (avatars[id]) {
+                    if (size !== 'thumb' && size !== 'avatar') {
                         await remove(object, 'avatar');
                     }
                     continue;
@@ -224,20 +224,20 @@ export default defineCommand({
         }
 
         console.log('--- Cleaning up S3: Cards ---');
-        ContinuationToken = undefined;
+        continuationToken = undefined;
         while (true) {
             console.log('Making a request');
             stats.awsRequests++;
             const objects: ListObjectsV2Output = await s3.listObjectsV2({
                 Prefix: 'card/',
                 MaxKeys: chunkSize,
-                ContinuationToken,
+                ContinuationToken: continuationToken,
                 ...s3BucketParams,
             });
             if (!objects.Contents) {
                 break;
             }
-            ContinuationToken = objects.NextContinuationToken;
+            continuationToken = objects.NextContinuationToken;
 
             const toRemove = [];
 
