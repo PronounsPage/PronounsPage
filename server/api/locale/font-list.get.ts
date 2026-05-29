@@ -13,5 +13,5 @@ export default defineEventHandler(async () => {
                     ] as const;
                 }),
         ),
-    ) as Record<string, string[]>;
+    );
 });
