@@ -430,7 +430,7 @@ classGroups:
             Dies ist mit dem Zeichen ¨ notiert.
     seltenere:
         name: 'seltenere Klassen'
-        classes: ['erer,erer,erin', 'ier,ier,ierin', 'yer,yer,yerin', '∅,s,in', '∅,∅,in', 'er,er,e', 'i,is,in', 'o,os,a']
+        classes: ['erer,erer,erin', 'ier,ier,ierin', 'yer,yer,yerin', '∅,s,in', '∅,n,in', '∅,∅,in', 'er,er,e', 'i,is,in', 'o,os,a']
         description: >
             In einigen Substantivkonventionen führen einzelne Buchstaben vor einer häufigen Endung dazu,
             dass diese nicht dem Schema einer häufigen Klasse folgen, sondern eine eigene Form bilden.
@@ -495,6 +495,10 @@ classes:
         name: '–∅, –s, –in'
         exampleStems:
             default: 'Chef'
+    ∅,n,in:
+        name: '–∅, –n, –in'
+        exampleStems:
+            default: 'Nachbar'
     ∅,∅,in:
         name: '–∅, –∅, –in'
         exampleStems:
@@ -636,6 +640,9 @@ conventions:
             ∅,s,in:
                 suffix: ''
                 declension: 's,s'
+            ∅,n,in:
+                suffix: ''
+                declension: 's,n'
             ∅,∅,in:
                 suffix: ''
                 declension: 's,∅'
@@ -723,6 +730,9 @@ conventions:
                 suffix: 'yerin'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: 'in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: 'in'
                 declension: '∅,nen'
             ∅,∅,in:
@@ -835,6 +845,10 @@ conventions:
                 stem: 'flucht'
                 suffix: 'person'
                 declension: '∅,en'
+            ∅,n,in:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: '∅,en'
             o,os,a:
                 stem: 'flucht'
                 suffix: 'person'
@@ -890,6 +904,10 @@ conventions:
                 suffix: 'mensch'
                 declension: 'en,en'
             ∅,s,in:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'en,en'
+            ∅,n,in:
                 stem: 'flucht'
                 suffix: 'mensch'
                 declension: 'en,en'
@@ -967,6 +985,9 @@ conventions:
                 suffix: 'yerchen'
                 declension: 's,∅'
             ∅,s,in:
+                suffix: 'chen'
+                declension: 's,∅'
+            ∅,n,in:
                 suffix: 'chen'
                 declension: 's,∅'
             ∅,∅,in:
@@ -1054,6 +1075,9 @@ conventions:
                 suffix: 'yry'
                 declension: 's,s'
             ∅,s,in:
+                suffix: 'y'
+                declension: 's,s'
+            ∅,n,in:
                 suffix: 'y'
                 declension: 's,s'
             ∅,∅,in:
@@ -1154,6 +1178,9 @@ conventions:
             ∅,s,in:
                 suffix: 'i'
                 declension: 's,s'
+            ∅,n,in:
+                suffix: 'i'
+                declension: 's,s'
             er,ern,¨erin:
                 suffix: 'ri'
                 declension: 's,s'
@@ -1241,6 +1268,9 @@ conventions:
             ∅,s,in:
                 suffix: 'e'
                 declension: 's,rne'
+            ∅,n,in:
+                suffix: ''
+                declension: 'es,ne'
             er,ern,¨erin:
                 suffix: 'er'
                 declension: 'es,ne'
@@ -1320,6 +1350,9 @@ conventions:
             ∅,s,in:
                 suffix: 'nin'
                 declension: 's,nen'
+            ∅,n,in:
+                suffix: 'nin'
+                declension: 's,nen'
             er,ern,¨erin:
                 stem: 'umlaut'
                 suffix: 'ernin'
@@ -1388,6 +1421,9 @@ conventions:
             ∅,s,in:
                 suffix: 'ens'
                 declension: '∅,∅'
+            ∅,n,in:
+                suffix: 'ens'
+                declension: '∅,∅'
             er,ern,¨erin:
                 suffix: 'ens'
                 declension: '∅,∅'
@@ -1450,6 +1486,9 @@ conventions:
                 suffix: 'ex'
                 declension: '∅,/'
             ∅,s,in:
+                suffix: 'ex'
+                declension: '∅,/'
+            ∅,n,in:
                 suffix: 'ex'
                 declension: '∅,/'
             er,ern,¨erin:
@@ -1519,6 +1558,9 @@ conventions:
                 suffix: ''
                 declension: 'us,oj'
             ∅,s,in:
+                suffix: ''
+                declension: 'us,oj' # auch ∅
+            ∅,n,in:
                 suffix: ''
                 declension: 'us,oj' # auch ∅
             er,ern,¨erin:
@@ -1595,6 +1637,9 @@ conventions:
                 suffix: 'e*r'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: '*in'
                 declension: '∅,nen'
             er,ern,¨erin:
@@ -1681,6 +1726,9 @@ conventions:
                 suffix: 'e:r'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: ':in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: ':in'
                 declension: '∅,nen'
             er,ern,¨erin:
@@ -1771,6 +1819,9 @@ conventions:
             ∅,s,in:
                 suffix: '_in'
                 declension: '∅,nen'
+            ∅,n,in:
+                suffix: '_in'
+                declension: '∅,nen'
             er,ern,¨erin:
                 stem: 'umlaut'
                 suffix: 'er_in'
@@ -1855,6 +1906,9 @@ conventions:
                 suffix: 'e*r'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: '*in'
                 declension: '∅,nen'
             er,ern,¨erin:
@@ -1943,6 +1997,9 @@ conventions:
             ∅,s,in:
                 suffix: '·in'
                 declension: '∅,nen'
+            ∅,n,in:
+                suffix: '·in'
+                declension: '∅,nen'
             er,ern,¨erin:
                 stem: 'umlaut'
                 suffix: 'er·in'
@@ -2029,6 +2086,9 @@ conventions:
                 suffix: 'eR'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: 'In'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: 'In'
                 declension: '∅,nen'
             er,ern,¨erin:
