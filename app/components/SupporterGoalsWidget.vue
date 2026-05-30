@@ -42,7 +42,7 @@ const goalProgress = computed(() => {
             <div class="text-end mt-2 goal-label small">
                 <T :params="{ target: nextGoal.target }">supporter.goals.next</T>
                 <Icon v="chevron-up" />
-                <br/>
+                <br>
                 <T>supporter.goals.{{ nextGoal.label }}</T>
             </div>
         </div>
