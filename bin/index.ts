@@ -54,12 +54,12 @@ yargs(hideBin(process.argv))
         './commands/calendar/generateImages.ts',
     ]))
     .command(LazyCommandGroup('db', 'Migration utility commands', [
-        './commands/utils/migrate.ts',
-        './commands/utils/initTest.ts',
+        './commands/db/migrate.ts',
+        './commands/db/initTest.ts',
     ]))
     .command(LazyCommandGroup('admin', 'Admin utility commands', [
-        './commands/utils/notify.ts',
-        './commands/utils/stats.ts',
+        './commands/admin/notify.ts',
+        './commands/admin/stats.ts',
     ]))
     .command(LazyCommandGroup('worker', 'Background Workers', [
         './commands/worker/analyseLinks.ts',
