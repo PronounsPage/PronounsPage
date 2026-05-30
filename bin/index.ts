@@ -1,38 +1,14 @@
 import yargs from 'yargs';
-import type { Argv, CommandModule } from 'yargs';
+import type { Argv } from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
 import '#server/dotenv.ts';
 
-import CalendarBot from './commands/calendar/bot.ts';
-import CalendarFetchMiastamaszerujace from './commands/calendar/fetchMiastamaszerujace.ts';
-import CalendarGenerateImages from './commands/calendar/generateImages.ts';
-import CleanupAccount from './commands/cleanup/account.ts';
-import CleanupAudit from './commands/cleanup/audit.ts';
-import CleanupImages from './commands/cleanup/images.ts';
-import JwtDecrypt from './commands/jwt/decrypt.ts';
-import JwtEncrypt from './commands/jwt/encrypt.ts';
-import PronounsMigrate from './commands/pronouns/migrate.ts';
-import SentryRelease from './commands/sentry/release.ts';
-import SubscriptionsSendMessages from './commands/subscriptions/sendMessages.ts';
-import TranslationCreate from './commands/translation/create.ts';
-import TranslationMerge from './commands/translation/merge.ts';
-import TranslationMigrate from './commands/translation/migrate.ts';
-import Generate from './commands/utils/generate.ts';
-import Migrate from './commands/utils/migrate.ts';
-import Notify from './commands/utils/notify.ts';
-import NounTemplates from './commands/utils/nounTemplates.ts';
-import Stats from './commands/utils/stats.ts';
-import TestDatabase from './commands/utils/testDatabase.ts';
-import WorkerAnalyseLinks from './commands/worker/analyseLinks.ts';
-import WorkerGenerateCards from './commands/worker/generateCards.ts';
-
-// TODO: fix any type
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const GroupedCommands = (name: string, description: string, commands: CommandModule<object, any>[]) => ({
+const LazyCommandGroup = (name: string, describe: string, subcommandsPaths: string[]) => ({
     command: name,
-    describe: description,
-    builder: (yargs: Argv) => {
+    describe,
+    builder: async (yargs: Argv) => {
+        const commands = await Promise.all(subcommandsPaths.map((p) => import(p).then((m) => m.default)));
         for (const command of commands) {
             yargs = yargs.command(command);
         }
@@ -45,49 +21,49 @@ yargs(hideBin(process.argv))
     .scriptName('pnpm cli')
     .help()
     .alias({ h: 'help' })
-    .command(GroupedCommands('jwt', 'JSON Web Token utilities', [
-        JwtDecrypt,
-        JwtEncrypt,
+    .command(LazyCommandGroup('jwt', 'JSON Web Token utilities', [
+        './commands/jwt/decrypt.ts',
+        './commands/jwt/encrypt.ts',
     ]))
-    .command(GroupedCommands('sentry', 'Sentry utilities', [
-        SentryRelease,
+    .command(LazyCommandGroup('sentry', 'Sentry utilities', [
+        './commands/sentry/release.ts',
     ]))
-    .command(GroupedCommands('translation', 'Translation utilities', [
-        TranslationCreate,
-        TranslationMerge,
-        TranslationMigrate,
+    .command(LazyCommandGroup('translation', 'Translation utilities', [
+        './commands/translation/create.ts',
+        './commands/translation/merge.ts',
+        './commands/translation/migrate.ts',
     ]))
-    .command(GroupedCommands('pronouns', 'Pronoun example sentence utilities', [
-        PronounsMigrate,
+    .command(LazyCommandGroup('pronouns', 'Pronoun example sentence utilities', [
+        './commands/pronouns/migrate.ts',
     ]))
-    .command(GroupedCommands('cleanup', 'Cleanup utility commands', [
-        CleanupAccount,
-        CleanupAudit,
-        CleanupImages,
+    .command(LazyCommandGroup('cleanup', 'Cleanup utility commands', [
+        './commands/cleanup/account.ts',
+        './commands/cleanup/audit.ts',
+        './commands/cleanup/images.ts',
     ]))
-    .command(GroupedCommands('utils', 'Utility commands', [
-        NounTemplates,
+    .command(LazyCommandGroup('utils', 'Utility commands', [
+        './commands/utils/generate.ts',
+        './commands/utils/nounTemplates.ts',
     ]))
-    .command(GroupedCommands('subscriptions', 'Subscription utilities', [
-        SubscriptionsSendMessages,
+    .command(LazyCommandGroup('subscriptions', 'Subscription utilities', [
+        './commands/subscriptions/sendMessages.ts',
     ]))
-    .command(GroupedCommands('calendar', 'Calendar utility commands', [
-        CalendarBot,
-        CalendarFetchMiastamaszerujace,
-        CalendarGenerateImages,
+    .command(LazyCommandGroup('calendar', 'Calendar utility commands', [
+        './commands/calendar/bot.ts',
+        './commands/calendar/fetchMiastamaszerujace.ts',
+        './commands/calendar/generateImages.ts',
     ]))
-    .command(GroupedCommands('db', 'Migration utility commands', [
-        Migrate,
-        TestDatabase,
+    .command(LazyCommandGroup('db', 'Migration utility commands', [
+        './commands/utils/migrate.ts',
+        './commands/utils/testDatabase.ts',
     ]))
-    .command(GroupedCommands('admin', 'Admin utility commands', [
-        Notify,
-        Stats,
+    .command(LazyCommandGroup('admin', 'Admin utility commands', [
+        './commands/utils/notify.ts',
+        './commands/utils/stats.ts',
     ]))
-    .command(Generate)
-    .command(GroupedCommands('worker', 'Background Workers', [
-        WorkerAnalyseLinks,
-        WorkerGenerateCards,
+    .command(LazyCommandGroup('worker', 'Background Workers', [
+        './commands/worker/analyseLinks.ts',
+        './commands/worker/generateCards.ts',
     ]))
     .demandCommand(1)
     .strict()
