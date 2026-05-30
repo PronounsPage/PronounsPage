@@ -75,6 +75,7 @@ lint:
     <<: *test
     before_script:
         - *test_before_script
+        # on production, no dev dependencies are installed, so install again to simulate this environment
         - pnpm install -P
 
 smoketest script 1/6:
