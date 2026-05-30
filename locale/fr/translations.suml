@@ -366,9 +366,8 @@ contact:
         name: 'Le collectif du « Conseil du Langage Neutre »'
         nameShort: 'Le collectif'
         description: >
-            Nous sommes un collectif dédié au rassemblement, à la recherche, à la mise en forme et visé à promouvoir
-            le langage non-genré et non binaire.
-            Nous supportons également les actions pour l'égalité et la justice sociale.
+            Nous sommes un collectif dédié au rassemblement, à la recherche, à la mise en forme et visé à promouvoir le
+            langage non-genré et non binaire. Nous soutenons également les actions pour l'égalité et la justice sociale.
         logo: 'Le logo du collectif est une combinaison du symbole transgenre et une bulle de parole symbolisant le langage.'
         members: 'Membres actuels'
         member: 'Membre du collectif'
@@ -615,17 +614,17 @@ profile:
 
     bannerButton: 'Créer une carte'
     card:
-        link: 'Photo de la carte'
+        link: 'Image de la carte'
         generate: 'Générer'
         generating: 'En cours de création...'
     empty: 'Cette personne n''a pas encore créé de carte'
 
     personal:
         header: 'Personnel'
-        description: 'Seulement vous voyez cette section'
+        description: 'Seulement vous pouvez voir cette section'
     language:
-        header: 'Langage'
-        description: 'La carte de @{$username} est aussi disponible dans ces langages'
+        header: 'Langue'
+        description: 'La carte de @{$username} est aussi disponible dans ces langues'
     timezone:
         approximate: 'C’est juste un emplacement approximatif'
         time: 'Il est {$time} un {$weekday} dans mon fuseau horaire'
@@ -650,6 +649,10 @@ profile:
         atAlternative: 'Utiliser l''annotation /u/'
         pronouns: 'Inclure les pronoms'
         customise: 'Personaliser le lien'
+    creation: 'Carte créée le'
+    lastUpdate: 'Dernière modification le'
+    embed:
+        header: 'Intégrer un code'
 
 share: 'Partager'
 
@@ -687,8 +690,8 @@ footer:
         keys:
             users: 'Utilisateurs enregistrés'
             realTimeVisitors: 'Actuellement en ligne'
-            pageviews: 'Pages vues'
-            visitors: 'Visiteurs unique'
+            pageviews: 'Pages visionnées'
+            visitors: 'Visiteurs uniques'
             cards: 'Cartes'
         month: 'mois'
         current: 'seulement cette version'
@@ -1045,6 +1048,12 @@ calendar:
         list: 'Liste des événements'
     link: 'Liens'
     full: 'Calendrier complet'
+supportBanner:
+    statement: 'Nous condamnons les crimes de guerre.'
+    links: >
+        Voici comment venir en aide aux innocent.e.s {#link to=|https://supportukrainenow.org|}en Ukraine{/link}, {#link
+        to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}à Gaza{/link} et {#link
+        to=|https://donate.unhcr.org/int/en/general|}dans d'autres zones de conflits militaires{/link}.
 
 translationMode:
     action: 'Proposer des traductions'
