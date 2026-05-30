@@ -7,7 +7,6 @@ import { createRestAPIClient as Mastodon } from 'masto';
 
 import { defineCommand } from '#bin/commands/command.ts';
 import { loadSuml } from '#server/loader.ts';
-import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
 import type { Config } from '~~/locale/config.ts';
 import locales from '~~/locale/locales.ts';
