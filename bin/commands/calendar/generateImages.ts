@@ -47,7 +47,7 @@ const dumpNameDays = async (config: Config): Promise<void> => {
 };
 
 export default defineCommand({
-    command: 'calendar',
+    command: 'generate-images',
     describe: 'Creates screenshots of the calendar and a list of name days',
     handler: async () => {
         const localeUrls = getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE);

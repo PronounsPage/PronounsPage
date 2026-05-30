@@ -174,7 +174,7 @@ interface SubscriptionMessage {
 }
 
 export default defineCommand({
-    command: 'subscriptions',
+    command: 'send-messages',
     describe: 'Send subscription messages',
     handler: async () => {
         const db = new MainDatabase();

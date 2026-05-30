@@ -106,7 +106,7 @@ smoketest script 5/6:
 smoketest script 6/6:
     <<: *smoketest_script
     script:
-        - pnpm cli utils subscriptions
+        - pnpm cli subscriptions send-messages
 
 build:
     stage: build

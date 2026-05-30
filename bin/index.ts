@@ -4,6 +4,9 @@ import { hideBin } from 'yargs/helpers';
 
 import '#server/dotenv.ts';
 
+import CalendarBot from './commands/calendar/bot.ts';
+import CalendarFetchMiastamaszerujace from './commands/calendar/fetchMiastamaszerujace.ts';
+import CalendarGenerateImages from './commands/calendar/generateImages.ts';
 import CleanupAccount from './commands/cleanup/account.ts';
 import CleanupAudit from './commands/cleanup/audit.ts';
 import CleanupImages from './commands/cleanup/images.ts';
@@ -11,21 +14,18 @@ import JwtDecrypt from './commands/jwt/decrypt.ts';
 import JwtEncrypt from './commands/jwt/encrypt.ts';
 import PronounsMigrate from './commands/pronouns/migrate.ts';
 import SentryRelease from './commands/sentry/release.ts';
+import SubscriptionsSendMessages from './commands/subscriptions/sendMessages.ts';
 import TranslationCreate from './commands/translation/create.ts';
 import TranslationMerge from './commands/translation/merge.ts';
 import TranslationMigrate from './commands/translation/migrate.ts';
-import CalendarBot from './commands/utils/calendarBot.ts';
 import Generate from './commands/utils/generate.ts';
 import Migrate from './commands/utils/migrate.ts';
 import Notify from './commands/utils/notify.ts';
 import NounTemplates from './commands/utils/nounTemplates.ts';
 import Stats from './commands/utils/stats.ts';
-import Subscriptions from './commands/utils/subscriptions.ts';
 import TestDatabase from './commands/utils/testDatabase.ts';
 import WorkerAnalyseLinks from './commands/worker/analyseLinks.ts';
-import WorkerCalendar from './commands/worker/calendar.ts';
 import WorkerGenerateCards from './commands/worker/generateCards.ts';
-import WorkerMiastamaszerujace from './commands/worker/miastamaszerujace.ts';
 
 // TODO: fix any type
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -66,11 +66,15 @@ yargs(hideBin(process.argv))
         CleanupImages,
     ]))
     .command(GroupedCommands('utils', 'Utility commands', [
-        Subscriptions,
         NounTemplates,
+    ]))
+    .command(GroupedCommands('subscriptions', 'Subscription utilities', [
+        SubscriptionsSendMessages,
     ]))
     .command(GroupedCommands('calendar', 'Calendar utility commands', [
         CalendarBot,
+        CalendarFetchMiastamaszerujace,
+        CalendarGenerateImages,
     ]))
     .command(GroupedCommands('db', 'Migration utility commands', [
         Migrate,
@@ -83,9 +87,7 @@ yargs(hideBin(process.argv))
     .command(Generate)
     .command(GroupedCommands('worker', 'Background Workers', [
         WorkerAnalyseLinks,
-        WorkerCalendar,
         WorkerGenerateCards,
-        WorkerMiastamaszerujace,
     ]))
     .demandCommand(1)
     .strict()
