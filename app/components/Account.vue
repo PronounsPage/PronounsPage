@@ -217,7 +217,7 @@ const logoutAll = () => {
 const doLogout = async () => {
     await removeToken();
     logoutInProgress.value = false;
-    setTimeout(() => window.location.reload(), 300);
+    await navigateTo(`${getUrlForLocale('_')}/logout/${config.locale}`, { external: true });
 };
 
 const deleteAccount = async () => {
