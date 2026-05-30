@@ -1,7 +1,7 @@
 import { useCookie } from '#app';
-import type { NuxtApp } from '#app';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { escapeHtml } from '#shared/helpers.ts';
+import { loadScript, loadStylesheet } from '~/utils/loadAsset.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 declare global {
@@ -15,7 +15,7 @@ interface Spelling {
     wrapperClass?: string;
 }
 
-const spellings: Partial<Record<LocaleCode, Record<string, (app: NuxtApp) => Promise<Spelling>>>> = {
+const spellings: Partial<Record<LocaleCode, Record<string, () => Promise<Spelling>>>> = {
     zh: {
         simplified: async () => {
             const { convertToSimplifiedChinese } = await import('zh_cn_zh_tw');
@@ -47,10 +47,10 @@ const spellings: Partial<Record<LocaleCode, Record<string, (app: NuxtApp) => Pro
         },
     },
     en: {
-        shavian: async (app) => {
+        shavian: async () => {
             await Promise.all([
-                app.$loadStylesheet('shavian', 'https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap'),
-                app.$loadScript('shavian', 'https://unpkg.com/to-shavian@0.3.1/dist/index.js'),
+                loadStylesheet('shavian', 'https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap'),
+                loadScript('shavian', 'https://unpkg.com/to-shavian@0.3.1/dist/index.js'),
             ]);
             return {
                 apply: (text) => {
@@ -91,7 +91,6 @@ const spellings: Partial<Record<LocaleCode, Record<string, (app: NuxtApp) => Pro
 };
 
 export const useSpellingStore = defineStore('spelling', () => {
-    const app = useNuxtApp();
     const config = useConfig();
 
     const spellingCode = useCookie('spelling', longtimeCookieSetting);
@@ -102,7 +101,7 @@ export const useSpellingStore = defineStore('spelling', () => {
             spelling.value = undefined;
             return;
         }
-        spelling.value = await spellings[config.locale]![spellingCode.value](app);
+        spelling.value = await spellings[config.locale]![spellingCode.value]();
     };
 
     watch(spellingCode, loadSpelling);
