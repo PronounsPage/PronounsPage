@@ -8,11 +8,11 @@
         "./server/dotenv.ts"
     ],
     "scripts": {
-        "prepare-dev": "nuxt prepare && pnpm run-file locale/generate.ts",
+        "cli": "tsx --tsconfig bin/tsconfig.json --import ./sentry.scripts.config.ts --env-file=.env bin/index.ts",
+        "prepare-dev": "nuxt prepare && pnpm cli generate schemas",
         "dev": "NODE_OPTIONS=\"--max-old-space-size=4096\" nuxt dev",
         "dev:check": "TYPE_CHECK=true NODE_OPTIONS=\"--max-old-space-size=4096\" nuxt dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
-        "run-file": "tsx --tsconfig .nuxt/tsconfig.server.json --import ./sentry.scripts.config.ts --env-file=.env",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
         "test": "vitest"
@@ -23,6 +23,7 @@
         "@aws-sdk/client-s3": "^3.525.0",
         "@floating-ui/vue": "^1.1.9",
         "@fortawesome/fontawesome-pro": "https://gitlab.com/Avris/FontAwesomePro",
+        "@inquirer/prompts": "^8.3.2",
         "@nuxtjs/mdc": "0.22.0",
         "@sentry/cli": "^2.31.0",
         "@sentry/node": "^10.39.0",
@@ -60,6 +61,7 @@
         "sqlite": "^4.0.12",
         "sqlite3": "^5.1.6",
         "suml": "^0.2.3",
+        "ts-json-schema-generator": "^2.5.0",
         "tsx": "^4.21.0",
         "ufo": "^1.6.4",
         "ulid": "^2.3.0",
@@ -120,7 +122,6 @@
         "qr-code-styling": "1.6.0-rc.1",
         "sass-embedded": "^1.97.3",
         "tree-kill": "^1.2.2",
-        "ts-json-schema-generator": "^2.5.0",
         "typescript": "^5.9.3",
         "vitest": "^4.1.7",
         "vue-component-type-helpers": "^3.0.3",
