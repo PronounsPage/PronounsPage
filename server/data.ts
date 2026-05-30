@@ -4,9 +4,6 @@ import path from 'path';
 import * as Sentry from '@sentry/nuxt';
 import type { H3Event } from 'h3';
 
-import { loadSuml, loadTsv } from './loader.ts';
-import { getLocaleForUrl, getUrlForLocale } from './src/domain.ts';
-
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
@@ -24,6 +21,8 @@ import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
+import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
 
 export const loadParseEnrichMarkdown = async (filepath: string): Promise<MarkdownPost | null> => {
     try {
