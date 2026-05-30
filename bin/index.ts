@@ -33,9 +33,6 @@ yargs(hideBin(process.argv))
         './commands/translation/merge.ts',
         './commands/translation/migrate.ts',
     ]))
-    .command(LazyCommandGroup('pronouns', 'Pronoun example sentence utilities', [
-        './commands/pronouns/migrate.ts',
-    ]))
     .command(LazyCommandGroup('cleanup', 'Cleanup utility commands', [
         './commands/cleanup/accounts.ts',
         './commands/cleanup/audit.ts',
