@@ -6,7 +6,7 @@ import { defineCommand, projectDir } from '#bin/commands/command.ts';
 import localeDescriptions from '~~/locale/locales.ts';
 
 export default defineCommand({
-    command: 'generate',
+    command: 'schemas',
     describe: 'Generate json schema files from typescript types and other dynamic-imports files',
     handler: async () => {
         await Promise.all([

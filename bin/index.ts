@@ -21,14 +21,14 @@ yargs(hideBin(process.argv))
     .scriptName('pnpm cli')
     .help()
     .alias({ h: 'help' })
-    .command(LazyCommandGroup('jwt', 'JSON Web Token utilities', [
+    .command(LazyCommandGroup('jwt', 'JSON Web Token utility commands', [
         './commands/jwt/decrypt.ts',
         './commands/jwt/encrypt.ts',
     ]))
-    .command(LazyCommandGroup('sentry', 'Sentry utilities', [
+    .command(LazyCommandGroup('sentry', 'Sentry utility commands', [
         './commands/sentry/release.ts',
     ]))
-    .command(LazyCommandGroup('translation', 'Translation utilities', [
+    .command(LazyCommandGroup('translation', 'Translation utility commands', [
         './commands/translation/create.ts',
         './commands/translation/merge.ts',
         './commands/translation/migrate.ts',
@@ -41,11 +41,11 @@ yargs(hideBin(process.argv))
         './commands/cleanup/audit.ts',
         './commands/cleanup/images.ts',
     ]))
-    .command(LazyCommandGroup('utils', 'Utility commands', [
-        './commands/utils/generate.ts',
-        './commands/utils/nounTemplates.ts',
+    .command(LazyCommandGroup('generate', 'Generate utility commands', [
+        './commands/generate/schemas.ts',
+        './commands/generate/nounTemplates.ts',
     ]))
-    .command(LazyCommandGroup('subscriptions', 'Subscription utilities', [
+    .command(LazyCommandGroup('subscriptions', 'Subscription utility commands', [
         './commands/subscriptions/sendMessages.ts',
     ]))
     .command(LazyCommandGroup('calendar', 'Calendar utility commands', [
@@ -53,7 +53,7 @@ yargs(hideBin(process.argv))
         './commands/calendar/fetchMiastamaszerujace.ts',
         './commands/calendar/generateImages.ts',
     ]))
-    .command(LazyCommandGroup('db', 'Migration utility commands', [
+    .command(LazyCommandGroup('db', 'Database utility commands', [
         './commands/db/migrate.ts',
         './commands/db/initTest.ts',
     ]))
