@@ -37,7 +37,7 @@ yargs(hideBin(process.argv))
         './commands/pronouns/migrate.ts',
     ]))
     .command(LazyCommandGroup('cleanup', 'Cleanup utility commands', [
-        './commands/cleanup/account.ts',
+        './commands/cleanup/accounts.ts',
         './commands/cleanup/audit.ts',
         './commands/cleanup/images.ts',
     ]))
@@ -55,7 +55,7 @@ yargs(hideBin(process.argv))
     ]))
     .command(LazyCommandGroup('db', 'Migration utility commands', [
         './commands/utils/migrate.ts',
-        './commands/utils/testDatabase.ts',
+        './commands/utils/initTest.ts',
     ]))
     .command(LazyCommandGroup('admin', 'Admin utility commands', [
         './commands/utils/notify.ts',

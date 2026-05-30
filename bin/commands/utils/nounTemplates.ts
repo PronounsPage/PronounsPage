@@ -7,7 +7,7 @@ import locales from '~~/locale/locales.ts';
 import { loadTsv } from '~~/server/loader.ts';
 
 export default defineCommand({
-    command: 'nounTemplates',
+    command: 'noun-templates',
     describe: 'Generate noun templates',
     handler: async () => {
         for (const locale of locales) {
