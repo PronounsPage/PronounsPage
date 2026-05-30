@@ -50,7 +50,8 @@ export default defineCommand({
         const awaitingModeration: { type: string; locale: LocaleCode | null; c: number }[] = [];
 
         if (!stats) {
-            throw new Error("No stats calculated, cannot send out emails!")
+            console.error('No stats calculated, cannot send out emails!');
+            return;
         }
 
         if (stats.overall.userReports > 0) {
