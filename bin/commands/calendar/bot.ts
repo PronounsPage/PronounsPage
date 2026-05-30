@@ -6,8 +6,11 @@ import * as Sentry from '@sentry/node';
 import { createRestAPIClient as Mastodon } from 'masto';
 
 import { defineCommand } from '#bin/commands/command.ts';
+import { loadSuml } from '#server/loader.ts';
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
+import type { Config } from '~~/locale/config.ts';
+import locales from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 type BlueskyId = { uri: string; cid: string };
@@ -147,16 +150,27 @@ const isPublisher = (value: string): value is keyof PublisherIds => {
     return value in publishers;
 };
 
+const prioritisedLocales: LocaleCode[] = ['en', 'pl'];
+const sortKeyForLocale = (locale: LocaleCode) => {
+    const index = prioritisedLocales.indexOf(locale);
+    return index !== -1 ? index : prioritisedLocales.length;
+};
+
+const localesWithCalendar = async () => {
+    const localesWithConfig = await Promise.all(locales
+        .map(async (locale) => ({ ...locale, config: await loadSuml<Config>(`locale/${locale.code}/config.suml`) })));
+    return localesWithConfig
+        .filter((locale) => locale.published)
+        .filter(({ config }) => config.calendar?.enabled)
+        .toSorted((a, b) => {
+            return sortKeyForLocale(a.code) - sortKeyForLocale(b.code);
+        });
+};
+
 export default defineCommand({
     command: 'bot',
     describe: 'Post calendar events of today to social media',
     builder: (yargs) => yargs
-        .option('locales', {
-            alias: 'l',
-            demandOption: true,
-            describe: 'The locale(s) to used to index the calendar events, comma separated',
-            type: 'string',
-        })
         .option('publishers', {
             alias: 'p',
             choices: Object.keys(publishers),
@@ -165,17 +179,11 @@ export default defineCommand({
         })
         .usage('Usage: $0 calendar bot -l [locales] [-p [publisher]]+'),
     handler: async (argv) => {
-        const localeList = buildLocaleList('_');
         using temp = fs.mkdtempDisposableSync('calendar-bot-');
         const imageTmpPath = `${temp.path}/calendar-tmp.png`;
 
         const rootPostId: Partial<PublisherIds> = {};
         const previousId: Partial<PublisherIds> = {};
-
-        if (!argv.locales) {
-            console.error('No locales specified, exiting');
-            return;
-        }
 
         const publish = async <P extends keyof PublisherIds>(
             publisher: P,
@@ -204,12 +212,7 @@ export default defineCommand({
             previousId[publisher] = postId;
         };
 
-        for (const code of argv.locales.split(',')) {
-            const locale = localeList.find((locale) => locale.code === code);
-            if (!locale) {
-                console.error(`unknown locale ${code}`);
-                continue;
-            }
+        for (const locale of await localesWithCalendar()) {
             console.log('------------');
             console.log(locale.name);
 
