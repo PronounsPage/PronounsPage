@@ -86,7 +86,7 @@ smoketest script 1/6:
 smoketest script 2/6:
     <<: *smoketest_script
     script:
-        - pnpm cli calendar bot -l en,pl
+        - pnpm cli calendar bot
 
 smoketest script 3/6:
     <<: *smoketest_script
