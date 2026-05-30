@@ -19,7 +19,7 @@ export class LinkAnalyser {
             $document = new JSDOM(htmlString, { virtualConsole: new VirtualConsole() });
         } catch (e) {
             return {
-                url: url.toString(),
+                url: urlString,
                 error: e,
             };
         }
@@ -27,7 +27,7 @@ export class LinkAnalyser {
         const favicon = await this._findFavicon(url, $document);
 
         return {
-            url: url.toString(),
+            url: urlString,
             relMe: await this._findRelMe($document),
             favicon: favicon ? favicon.toString() : null,
             nodeinfo: await this._fetchNodeInfo(url),
