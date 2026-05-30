@@ -4,9 +4,9 @@ import { defineCommand } from '#bin/commands/command.ts';
 import { loadTranslator } from '#server/data.ts';
 import { MainDatabase } from '#server/db.ts';
 import mailer from '#server/mailer.ts';
+import { fetchStats } from '#server/utils/admin.ts';
 import type { UserRow } from '#server/utils/user.ts';
-import { newDate, isGrantedForUser } from '#shared/helpers.ts';
-import type { PermissionAreas } from '#shared/helpers.ts';
+import { newDate, isGrantedForUser, PermissionAreas } from '#shared/helpers.ts';
 import { findLocaleDescription } from '~~/locale/locales.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -24,10 +24,16 @@ const shouldNotify = (frequency: number) => {
 
 const normaliseArea = (rawArea: string): PermissionAreas => {
     if (['reports', 'ban-proposals'].includes(rawArea)) {
-        return 'users' as PermissionAreas;
+        return PermissionAreas.Users;
     }
     if (rawArea === 'mutual-aid') {
-        return 'community' as PermissionAreas;
+        return PermissionAreas.Community;
+    }
+    if (['translations-missing', 'translations-awaiting'].includes(rawArea)) {
+        return PermissionAreas.Translations;
+    }
+    if (rawArea === 'translations-unmerged') {
+        return PermissionAreas.Code;
     }
     return rawArea as PermissionAreas;
 };
@@ -39,76 +45,43 @@ export default defineCommand({
     handler: async (_argv) => {
         const db = new MainDatabase();
 
-        const awaitingModeration = [
-            ...await db.all<{ type: 'reports'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'reports' as type, null as locale, count(*) as c
-            FROM reports
-            WHERE isHandled = 0
-        `),
-            ...await db.all<{ type: 'ban-proposals'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'ban-proposals' as type, null as locale, (
-                SELECT count(*)
-                FROM ban_proposals p
-                         LEFT JOIN users u ON p.userId = u.id
-                WHERE u.bannedBy IS NULL
-            ) as c
-        `),
-            ...await db.all<{ type: 'nouns'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'nouns' as type, locale, count(*) as c
-            FROM nouns
-            WHERE approved = 0 AND deleted=0
-            GROUP BY locale
-        `),
-            ...await db.all<{ type: 'inclusive'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'inclusive' as type, locale, count(*) as c
-            FROM inclusive
-            WHERE approved = 0 AND deleted=0
-            GROUP BY locale
-        `),
-            ...await db.all<{ type: 'terms'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'terms' as type, locale, count(*) as c 
-            FROM terms
-            WHERE approved = 0 AND deleted=0
-            GROUP BY locale
-        `),
-            ...await db.all<{ type: 'sources'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'sources' as type, locale, count(*) as c
-            FROM sources
-            WHERE approved = 0 AND deleted=0
-            GROUP BY locale
-        `),
-            ...await db.all<{ type: 'names'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'names' as type, locale, count(*) as c
-            FROM names
-            WHERE approved = 0 AND deleted=0
-            GROUP BY locale
-        `),
-            ...await db.all<{ type: 'translations'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'translations' as type, locale, count(*) as c
-            FROM translations
-            WHERE status = 0 OR status = 1
-            GROUP BY locale
-        `),
-            ...await db.all<{ type: 'reports'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'reports' as type, null as locale, count(*) as c
-            FROM reports
-            WHERE isHandled = 0
-        `),
-            ...await db.all<{ type: 'ban-proposals'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'ban-proposals' as type, null as locale, (
-                SELECT count(*)
-                FROM ban_proposals p
-                    LEFT JOIN users u ON p.userId = u.id
-                WHERE u.bannedBy IS NULL
-            ) as c
-        `),
-            ...await db.all<{ type: 'mutual-aid'; locale: LocaleCode; c: number }>(SQL`
-            SELECT 'mutual-aid' as type, locale, count(*) as c
-            FROM aid_flyer
-            WHERE approved = 0 AND deleted = 0
-            GROUP BY locale
-        `),
-        ].filter((r) => r.c > 0);
+        const stats = await fetchStats(db);
+
+        const awaitingModeration: { type: string; locale: LocaleCode | null; c: number }[] = [];
+
+        if (!stats) {
+            throw new Error("No stats calculated, cannot send out emails!")
+        }
+
+        if (stats.overall.userReports > 0) {
+            awaitingModeration.push({ type: 'reports', locale: null, c: stats.overall.userReports });
+        }
+        if (stats.overall.bansPending > 0) {
+            awaitingModeration.push({ type: 'ban-proposals', locale: null, c: stats.overall.bansPending });
+        }
+
+        for (const [localeCode, localeStats] of Object.entries(stats.locales)) {
+            if (!localeStats.published) {
+                continue;
+            }
+            const locale = localeCode as LocaleCode;
+            const items: { type: string; c: number }[] = [
+                { type: 'nouns', c: localeStats.nouns.awaiting },
+                { type: 'inclusive', c: localeStats.inclusive.awaiting },
+                { type: 'terms', c: localeStats.terms.awaiting },
+                { type: 'sources', c: localeStats.sources.awaiting },
+                { type: 'names', c: localeStats.names.awaiting },
+                { type: 'mutual-aid', c: localeStats.mutualAid.awaiting },
+                { type: 'translations-missing', c: localeStats.translations.missing },
+                { type: 'translations-awaiting', c: localeStats.translations.awaitingApproval },
+                { type: 'translations-unmerged', c: localeStats.translations.awaitingMerge },
+            ];
+            for (const item of items) {
+                if (item.c > 0) {
+                    awaitingModeration.push({ type: item.type, locale, c: item.c });
+                }
+            }
+        }
 
         if (!awaitingModeration.length) {
             console.log('No entries awaiting moderation');
@@ -116,10 +89,10 @@ export default defineCommand({
         }
 
         const admins = await db.all<Pick<UserRow, 'email' | 'roles' | 'adminNotifications'>>(SQL`
-        SELECT email, roles, adminNotifications
-        FROM users
-        WHERE roles != '' AND roles != '*-external'
-    `);
+            SELECT email, roles, adminNotifications
+            FROM users
+            WHERE roles != '' AND roles != '*-external'
+        `);
 
         const awaitingModerationGrouped: Record<string, { [k: string]: { [k: string]: number } }> = {};
         let count = 0;
