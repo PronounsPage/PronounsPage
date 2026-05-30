@@ -6,8 +6,11 @@ import copyImage from '#server/imageCopy.ts';
 import { printMemoryUsage } from '#server/memory.ts';
 import { newDate, random } from '#shared/helpers.ts';
 import { LinkAnalyser } from '#shared/links.ts';
+import type { LinkAnalyserResult } from '#shared/links.ts';
 
 const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
+
+type LinkAnalyseResultWithFaviconCache = LinkAnalyserResult & { faviconCache?: string | null };
 
 export default defineCommand({
     command: 'analyse-links',
@@ -31,17 +34,17 @@ export default defineCommand({
             }
             const results = await Promise.all(
                 chunk.map(({ url }) => Promise.race([
-                    analyser.analyse(url!).then(async (result) => ({
+                    analyser.analyse(url).then(async (result): Promise<LinkAnalyseResultWithFaviconCache> => ({
                         ...result,
-                        faviconCache: result.favicon ? await copyImage('favicon-cache', result.favicon!, 30) : null,
+                        faviconCache: !('error' in result) && result.favicon ? await copyImage('favicon-cache', result.favicon!, 30) : null,
                     })),
-                    new Promise((resolve) => setTimeout(() => resolve({ url, error: new Error('timeout') }), 12000)),
+                    new Promise<LinkAnalyseResultWithFaviconCache>((resolve) => setTimeout(() => resolve({ url, error: new Error('timeout') }), 12000)),
                 ])),
-            ) as { [k: string]: string }[];
+            );
             for (const result of results) {
                 // random TTL (0-30 days) in order to spread out the legacy load
                 const expireAt = (newDate().getTime() / 1000) + Math.floor(30 * 24 * 60 * 60 * random());
-                if (result.error) {
+                if ('error' in result) {
                     console.error(result);
                     await db.get(SQL`UPDATE links
                                      SET expiresAt = ${expireAt}

@@ -8,8 +8,18 @@ export const normaliseUrl = (url: string): string | null => {
     }
 };
 
+export type LinkAnalyserResult = {
+    url: string;
+    relMe: string[];
+    favicon: string | null;
+    nodeinfo: unknown;
+} | {
+    url: string;
+    error: unknown;
+};
+
 export class LinkAnalyser {
-    async analyse(urlString: string) {
+    async analyse(urlString: string): Promise<LinkAnalyserResult> {
         const url = new URL(urlString);
         let $document;
         try {
@@ -35,7 +45,7 @@ export class LinkAnalyser {
     }
 
     async _findRelMe($document: JSDOM) {
-        const links = new Set();
+        const links = new Set<string>();
         for (const $el of $document.window.document.querySelectorAll('[rel=me]')) {
             if (!['A', 'LINK'].includes($el.tagName)) {
                 continue;

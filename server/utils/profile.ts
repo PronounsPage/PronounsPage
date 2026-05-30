@@ -19,7 +19,8 @@ import allLocales from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 
 export interface LinkRow {
-    url: string | null;
+    // this field is in the database schema actually nullable, but in practice it is always set
+    url: string;
     expiresAt: number | null;
     favicon: string | null;
     faviconCache: string | null;
