@@ -1,12 +1,12 @@
 title: 'Pronoms.fr'
 domain: 'pronoms.fr'
-description: 'Exemples d’usage de pronoms personnels et de langage neutre.'
+description: 'Exemples d’utilisation des pronoms personnels et du langage neutre et inclusif.'
 
 home:
     link: 'Page d’accueil'
     header: 'Des pronoms personnels'
     headerLong: 'Liste de pronoms personnels'
-    welcome: 'Bienvenue sur pronouns.page !'
+    welcome: 'Bienvenue sur Pronoms.fr !'
     intro: 'Nous créons une source d''informations sur le langage non-binaire et neutre en genre.'
     why: 'Pourquoi est-ce que les pronoms sont importants ?'
     about:
@@ -674,6 +674,8 @@ crud:
     copy: 'Copier'
     download: 'Télécharger {$name}'
     alt: 'Texte alternatif'
+search:
+    header: 'Barre de recherche'
 
 footer:
     license: >
