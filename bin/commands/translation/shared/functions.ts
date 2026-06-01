@@ -3,13 +3,7 @@ import fs from 'node:fs/promises';
 import { DictEntry, DictNode, parse } from './sumlAst.ts';
 import type { Node } from './sumlAst.ts';
 
-import { loadSuml } from '#server/loader.ts';
 import { rootDir } from '#server/paths.ts';
-import { deepListKeys } from '#shared/helpers.ts';
-import { listMissingTranslations } from '#shared/translations/missingTranslations.ts';
-import type { Config } from '~~/locale/config.ts';
-import type { LocaleCode } from '~~/locale/locales.ts';
-import type { Translations } from '~~/locale/translations.ts';
 
 export const loadDocument = async (name: string) => {
     return parse(await fs.readFile(`${rootDir}/${name}`, 'utf-8'));
@@ -17,21 +11,6 @@ export const loadDocument = async (name: string) => {
 
 export const saveDocument = async (name: string, document: Node) => {
     await fs.writeFile(`${rootDir}/${name}`, `${document.toString()}\n`);
-};
-
-export const mergeTranslationProposals = async (locale: LocaleCode, proposalsFile: string) => {
-    const baseTranslationsDocument = await loadDocument('locale/_base/translations.suml');
-    const localeTranslationsDocument = await loadDocument(`locale/${locale}/translations.suml`);
-    const proposalsDocument = await loadDocument(proposalsFile);
-
-    if (!(proposalsDocument instanceof DictNode) ||
-        !(baseTranslationsDocument instanceof DictNode) ||
-        !(localeTranslationsDocument instanceof DictNode)) {
-        throw new Error('input nodes must be DictNode');
-    }
-
-    merge(proposalsDocument, baseTranslationsDocument, localeTranslationsDocument);
-    await saveDocument(`locale/${locale}/translations.suml`, localeTranslationsDocument);
 };
 
 export const merge = (source: DictNode, base: DictNode, target: DictNode) => {
@@ -65,25 +44,6 @@ export const merge = (source: DictNode, base: DictNode, target: DictNode) => {
             targetEntry.value = sourceEntry.value;
         }
     }
-};
-
-export const createTranslationFiles = async (locale: string) => {
-    const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
-    const config = await loadSuml<Config>('locale/_base/config.suml');
-
-    const configDocument = await loadDocument('locale/_base/config.suml');
-    const translationsDocument = await loadDocument('locale/_base/translations.suml');
-
-    const requiredTranslationKeys = listMissingTranslations({}, baseTranslations, config);
-    for (const key of deepListKeys(baseTranslations)) {
-        if (!requiredTranslationKeys.includes(key)) {
-            remove(translationsDocument, key.split('.'));
-        }
-    }
-
-    await fs.mkdir(`${rootDir}/locale/${locale}`, { recursive: true });
-    await saveDocument(`locale/${locale}/config.suml`, configDocument);
-    await saveDocument(`locale/${locale}/translations.suml`, translationsDocument);
 };
 
 export const traverse = (node: Node, path: string[]): Node | undefined => {
