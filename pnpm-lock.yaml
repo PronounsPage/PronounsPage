@@ -82,8 +82,8 @@ importers:
         specifier: ^28.1.0
         version: 28.1.0(canvas@3.2.1)
       luxon:
-        specifier: ^1.28.1
-        version: 1.28.1
+        specifier: ^3.7.2
+        version: 3.7.2
       markdown-it:
         specifier: ^14.1.1
         version: 14.1.1
@@ -203,8 +203,8 @@ importers:
         specifier: ^4.17.12
         version: 4.17.12
       '@types/luxon':
-        specifier: ^1.27.1
-        version: 1.27.1
+        specifier: ^3.7.1
+        version: 3.7.1
       '@types/markdown-it':
         specifier: ^14.1.2
         version: 14.1.2
@@ -3896,8 +3896,8 @@ packages:
   '@types/lodash@4.17.24':
     resolution: {integrity: sha512-gIW7lQLZbue7lRSWEFql49QJJWThrTFFeIMJdp3eH4tKoxm1OvEPg02rm4wCCSHS0cL3/Fizimb35b7k8atwsQ==}
 
-  '@types/luxon@1.27.1':
-    resolution: {integrity: sha512-cPiXpOvPFDr2edMnOXlz3UBDApwUfR+cpizvxCy0n3vp9bz/qe8BWzHPIEFcy+ogUOyjKuCISgyq77ELZPmkkg==}
+  '@types/luxon@3.7.1':
+    resolution: {integrity: sha512-H3iskjFIAn5SlJU7OuxUmTEpebK6TKB8rxZShDslBMZJ5u9S//KM1sbdAisiSrqwLQncVjnpi2OK2J51h+4lsg==}
 
   '@types/markdown-it@14.1.2':
     resolution: {integrity: sha512-promo4eFwuiW+TfGxhi+0x3czqTYJkG8qB17ZUJiVF10Xm7NLVRSLUsfRTU/6h1e24VvRnXCx+hG7li58lkzog==}
@@ -6798,8 +6798,9 @@ packages:
     resolution: {integrity: sha512-jumlc0BIUrS3qJGgIkWZsyfAM7NCWiBcCDhnd+3NNM5KbBmLTgHVfWBcg6W+rLUsIpzpERPsvwUP7CckAQSOoA==}
     engines: {node: '>=12'}
 
-  luxon@1.28.1:
-    resolution: {integrity: sha512-gYHAa180mKrNIUJCbwpmD0aTu9kV0dREDrwNnuyFAsO1Wt0EVYSZelPnJlbj9HplzXX/YWXHFTL45kvZ53M0pw==}
+  luxon@3.7.2:
+    resolution: {integrity: sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==}
+    engines: {node: '>=12'}
 
   magic-regexp@0.11.0:
     resolution: {integrity: sha512-LG77Z/gVnwz7oaDpD4heX6ryl+lcr4l1B2gnP4MMvt2pGhGC1Dfj7dl1pXpP4ih+VQFLuAadeKVa+lARAzfW+Q==}
@@ -13850,7 +13851,7 @@ snapshots:
 
   '@types/lodash@4.17.24': {}
 
-  '@types/luxon@1.27.1': {}
+  '@types/luxon@3.7.1': {}
 
   '@types/markdown-it@14.1.2':
     dependencies:
@@ -17210,7 +17211,7 @@ snapshots:
 
   lru-cache@7.18.3: {}
 
-  luxon@1.28.1: {}
+  luxon@3.7.2: {}
 
   magic-regexp@0.11.0:
     dependencies:
