@@ -32,14 +32,7 @@ export class Pronoun {
     canonicalName: string;
     description: string;
     normative: boolean;
-    /**
-     * morpheme values describing how this pronoun behaves in different gendered grammar contexts
-     * for a given morpheme as a key:
-     * - can be a single value TODO
-     * - can be multiple values
-     * - can be empty when the pronoun does not support it (a sentence using that morpheme requires rephrasing)
-     */
-    morphemes: Record<string, MorphemeValue[]>;
+    morphemes: MorphemeValues;
     plural: boolean;
     pluralHonorific: boolean;
     aliases: string[];
@@ -56,7 +49,7 @@ export class Pronoun {
         canonicalName: string,
         description: string,
         normative: boolean,
-        morphemes: Record<string, MorphemeValue[]>,
+        morphemes: MorphemeValues,
         plural: boolean,
         pluralHonorific: boolean,
         aliases: string[] = [],
@@ -129,20 +122,17 @@ export class Pronoun {
         return this.toString() === other.clone(ignoreBaseDescription).toString();
     }
 
-    toMorphemeValues(counter = 0): MorphemeValues {
-        return Object.fromEntries(Object.entries(this.morphemes)
-            .filter(([_morpheme, spelling]) => spelling !== null)
-            .map(([morpheme, morphemeValues]) => {
-                return [morpheme, morphemeValues[counter % morphemeValues.length]];
-            }));
+    toMorphemeValues(): MorphemeValues {
+        return this.morphemes;
     }
 
     toExampleValues(counter = 0): ExampleValues {
         return {
-            morphemeValues: this.toMorphemeValues(counter),
+            morphemeValues: this.morphemes,
             kind: this.kind,
             plural: this.plural,
             pluralHonorific: this.pluralHonorific,
+            counter,
         };
     }
 
@@ -327,7 +317,7 @@ export class InterchangeablePronoun {
     }
 
     toMorphemeValues(counter = 0): MorphemeValues {
-        return this.getMemberPronounForCounter(counter).toMorphemeValues(Math.floor(counter / this.memberPronouns.length));
+        return this.getMemberPronounForCounter(counter).morphemes;
     }
 
     toExampleValues(counter = 0): ExampleValues {
@@ -336,6 +326,7 @@ export class InterchangeablePronoun {
             kind: this.kind,
             plural: this.getMemberPronounForCounter(counter).plural,
             pluralHonorific: this.getMemberPronounForCounter(counter).pluralHonorific,
+            counter: Math.floor(counter / this.memberPronouns.length),
         };
     }
 

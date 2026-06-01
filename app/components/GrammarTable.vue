@@ -19,7 +19,7 @@ const buildVariantsForSection = (
     return expandVariantsForSection(sectionVariants, variantsFromBaseConverter, props.exampleValues)
         .filter((variant) => {
             return variant.cells.flatMap((cell) => cell).some((cellPart) => {
-                return props.exampleValues.morphemeValues[cellPart.morpheme] !== undefined;
+                return props.exampleValues.morphemeValues[cellPart.morpheme].length > 0;
             });
         });
 };
@@ -108,7 +108,7 @@ const rowHeaderCount = computed(() => {
                                 <template v-if="cellPartIndex > 0">
                                     /
                                 </template>
-                                <MorphemeWithPronunciation
+                                <MorphemeVariantsWithPronunciation
                                     :morpheme="cellPart.morpheme"
                                     :example-values
                                     :prefix="cellPart.prefix"

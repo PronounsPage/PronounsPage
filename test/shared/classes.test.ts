@@ -35,7 +35,7 @@ const inlineMorphemeExample = new Example('This house is {#morpheme name=possess
 const capitalizedMorphemeExample = new Example('{#morpheme name=pronoun_subject/} is very nice.');
 
 describe('morphemes of examples', () => {
-    const exampleValues = { morphemeValues: {} };
+    const exampleValues = { morphemeValues: {}, counter: 0 };
     test('are contained when present as variable', () => {
         expect(inlineMorphemeExample.hasMorpheme(exampleValues, 'possessive_pronoun')).toBe(true);
     });

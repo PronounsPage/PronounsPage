@@ -20,9 +20,16 @@ export interface MorphemeValue {
     pronunciation?: string | false;
 }
 
-export type MorphemeValues = Record<string, MorphemeValue | undefined>;
+/**
+ * morpheme values describing how a language construct behaves in different gendered grammar contexts
+ * for a given morpheme as a key:
+ * - can be a single value when there is only one form (most typical case)
+ * - can be multiple values when several forms can be used roughly interchangeably
+ * - can be empty when there is no way to express it (a sentence using that morpheme requires rephrasing)
+ */
+export type MorphemeValues = Record<string, MorphemeValue[]>;
 
 export const normaliseMorphemeValues = (values: Record<string, MorphemeValue | string | undefined>): MorphemeValues => {
     return Object.fromEntries(Object.entries(values)
-        .map(([morpheme, value]) => [morpheme, value !== undefined ? toMorphemeValue(value) : undefined]));
+        .map(([morpheme, value]) => [morpheme, value !== undefined ? [toMorphemeValue(value)] : []]));
 };
