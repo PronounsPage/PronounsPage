@@ -52,7 +52,7 @@ home:
     whatisit: 'Hvat er alt hettar við fornøvnum?'
     mission:
         header: 'Okkara endamál'
-        summary: 'Vit stríða fyri frælsi, virðing og inklusjón í máli.'
+        summary: 'Vit stríðast fyri frælsi, virðing og inklusjón í málinum.'
         freedom: '{#bold}Frælsi{/bold} – so at øll {#italics}sjálv kunnu gera av{/italics} hvørji fornøvn tey føla lýsir teimum best.'
         respect: '{#bold}Virðing{/bold} – so at fornøvnini hjá {#italics}øðrum{/italics} eru vird.'
         inclusivity: >
