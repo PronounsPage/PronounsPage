@@ -37,7 +37,7 @@ const resolvedSrc = computedAsync(async () => {
         <img
             :src="resolvedSrc"
             :alt="$t('user.avatar.alt', { username: props.user.username })"
-            class="rounded-circle"
+            class="rounded-circle d-inline-block"
             :style="`width: ${dsize};height: ${dsize};`"
             @error="failedToLoad = true"
         >
