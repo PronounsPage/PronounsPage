@@ -133,25 +133,5 @@
         "@oxc-parser/binding-darwin-arm64": "^0.102.0",
         "@oxc-transform/binding-darwin-arm64": "^0.102.0"
     },
-    "packageManager": "pnpm@10.28.2",
-    "pnpm": {
-        "onlyBuiltDependencies": [
-            "@parcel/watcher",
-            "@sentry/cli",
-            "canvas",
-            "esbuild",
-            "puppeteer",
-            "sharp",
-            "sqlite3",
-            "unrs-resolver",
-            "vue-demi"
-        ],
-        "overrides": {
-            "basic-ftp": "^5.3.1",
-            "minimatch": "^10.2.3",
-            "fast-xml-parser": "^5.7.0",
-            "qs": "^6.15.2",
-            "rollup": "^4.59.0"
-        }
-    }
+    "packageManager": "pnpm@11.5.1"
 }
