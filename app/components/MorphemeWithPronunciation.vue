@@ -31,6 +31,8 @@ const pronunciation = computed(() => {
     }
     return `/${props.prefix?.pronunciation ?? ''}${pronunciation}${props.suffix?.pronunciation ?? ''}/`;
 });
+
+const exampleValuesWithFixedMorpheme = computed(() => ({ ...props.exampleValues, counter: props.morphemeIndex }));
 </script>
 
 <template>
@@ -40,7 +42,7 @@ const pronunciation = computed(() => {
         <template v-if="examples !== undefined && examples.length > 0" #content>
             <ul class="my-0 ps-3">
                 <li v-for="(example, index) in examples" :key="index" class="my-1">
-                    <ExampleItem :example :example-values />
+                    <ExampleItem :example :example-values="exampleValuesWithFixedMorpheme" />
                 </li>
             </ul>
         </template>
