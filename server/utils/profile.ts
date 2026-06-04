@@ -555,6 +555,13 @@ export const fetchProfilesRoute = async (
         profiles[locale] = applyProfileVisibilityRules(authUser, profile, true);
     }
 
+    if (isAdmin) {
+        const row = await db.get<{ subscriptionData: string | null }>(SQL`
+            SELECT subscriptionData FROM users WHERE id = ${user.id}
+        `);
+        profileUser.subscriptionData = row?.subscriptionData ? JSON.parse(row.subscriptionData) : null;
+    }
+
     return { ...profileUser, profiles };
 };
 
