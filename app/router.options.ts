@@ -59,7 +59,9 @@ const routerOptions: RouterOptions = {
             });
         }
         fromNavOrSubmenu = false;
-        return { top: 0 };
+        if (from.path !== to.path) {
+            return { top: 0 };
+        }
     },
     routes: async (routes) => {
         if (process.env.TEST) {

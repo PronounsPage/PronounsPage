@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Pronoun } from '#shared/classes.ts';
 import compressor from '#shared/compressor.ts';
 import { ExampleCategory } from '#shared/language/examples.ts';
+import { Pronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const config = useConfig();
@@ -28,21 +28,19 @@ const exampleValues = computed(() => selectedPronoun.value.toExampleValues());
 
 const selectedMorpheme = ref('');
 
-const glue = ` ${translator.translate('pronouns.or')} `;
-
 const deduplicatePronounGroup = (pronounGroup: Pronoun[]): Pronoun[] => {
     const dict: Record<string, Pronoun> = {};
     for (const pronoun of pronounGroup) {
-        if (Object.hasOwn(dict, pronoun.name(glue))) {
+        if (Object.hasOwn(dict, pronoun.name())) {
             continue;
         }
-        dict[pronoun.name(glue)] = pronoun;
+        dict[pronoun.name()] = pronoun;
     }
     return Object.values(dict);
 };
 
 const usedBase = computed((): string | null => {
-    const name = selectedPronoun.value.name(glue);
+    const name = selectedPronoun.value.name();
     for (const key in pronouns) {
         if (Object.hasOwn(pronouns, key)) {
             if (key === name) {
@@ -63,7 +61,7 @@ const usedBaseEquals = computed((): boolean => {
 });
 
 const longPath = computed((): string => {
-    const base = pronouns[selectedPronoun.value.morphemes[config.pronouns.morphemes![0]]!];
+    const base = pronouns[selectedPronoun.value.morphemes[config.pronouns.morphemes![0]][0].spelling];
 
     return base
         ? compressor.compress(
@@ -113,10 +111,10 @@ const path = computed((): string | null => {
                                 <li v-if="!pronoun.hidden" class="list-inline-item">
                                     <button
                                         type="button"
-                                        :class="['btn', pronoun.name(glue) === selectedPronoun.name(glue) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
+                                        :class="['btn', pronoun.name() === selectedPronoun.name() ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
                                         @click="selectedPronoun = pronoun.clone(true)"
                                     >
-                                        <Spelling :text="pronoun.name(glue)" />
+                                        <Spelling :text="pronoun.name()" />
                                     </button>
                                 </li>
                             </template>
@@ -127,7 +125,7 @@ const path = computed((): string | null => {
         </div>
         <div class="alert alert-primary">
             <p class="h3 mb-0 text-center">
-                <Spelling escape :text="selectedPronoun.name(glue)" />
+                <Spelling escape :text="selectedPronoun.name()" />
                 <template v-if="config.pronouns.generator.description ?? true">
                     <br>
                     <input
@@ -153,9 +151,9 @@ const path = computed((): string | null => {
                         <span v-if="typeof part === 'string'"><Spelling :text="part" /></span>
                         <input
                             v-else-if="part.type === 'morpheme'"
-                            v-model="selectedPronoun.morphemes[part.morpheme]"
+                            v-model="selectedPronoun.morphemes[part.morpheme][0].spelling"
                             :class="['form-control form-input p-0', { active: selectedMorpheme === part.morpheme }]"
-                            :size="selectedPronoun.morphemes[part.morpheme]?.length || 1"
+                            :size="selectedPronoun.morphemes[part.morpheme][0]?.spelling.length || 1"
                             maxlength="24"
                             @focus="selectedMorpheme = part.morpheme"
                             @blur="selectedMorpheme = ''"
@@ -167,7 +165,7 @@ const path = computed((): string | null => {
                 <div v-if="isHonorific" class="custom-control custom-switch">
                     <input
                         id="pluralHonorific"
-                        v-model="selectedPronoun.pluralHonorific[0]"
+                        v-model="selectedPronoun.pluralHonorific"
                         type="checkbox"
                         class="custom-control-input"
                     >
@@ -179,7 +177,7 @@ const path = computed((): string | null => {
                 <div v-else class="custom-control custom-switch">
                     <input
                         id="plural"
-                        v-model="selectedPronoun.plural[0]"
+                        v-model="selectedPronoun.plural"
                         type="checkbox"
                         class="custom-control-input"
                     >

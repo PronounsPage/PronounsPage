@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Pronoun } from '#shared/classes.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronounExamples } from '~/src/data.ts';
 
 withDefaults(defineProps<{

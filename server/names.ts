@@ -4,6 +4,7 @@ import type { Database } from './db.ts';
 
 import { PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 interface NameRow {
     id: string;
@@ -30,7 +31,7 @@ type NameRowWithAuthor = NameRow & { author: User['username'] };
 export const getNameEntries = defineCachedFunction(async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
 ) => {
     return await db.all<NameRowWithAuthor>(SQL`
             SELECT n.*, u.username AS author FROM names n
@@ -47,7 +48,7 @@ export const getNameEntries = defineCachedFunction(async (
     maxAge: 24 * 60 * 60,
 });
 
-export const approveNameEntry = async (db: Database, id: string, locale: string) => {
+export const approveNameEntry = async (db: Database, id: string, locale: LocaleCode) => {
     const { base_id } = (await db.get<Pick<NameRow, 'base_id'>>(SQL`SELECT base_id FROM names WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`

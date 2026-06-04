@@ -19,5 +19,5 @@ export default defineEventHandler(async (event) => {
         AND i.deleted = 0
         AND (i.insteadOf like ${term} OR i.say like ${term})
         ORDER BY i.approved, i.insteadOf
-    `), 'insteadOf');
+    `), 'insteadOf', locale);
 });

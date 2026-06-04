@@ -34,7 +34,7 @@ export type TermRowWithAuthor = TermRow & { author: User['username'] };
 export const linkOtherVersions = async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
     terms: TermRowWithAuthor[],
 ) => {
     const keys = new Set(terms.filter((s) => !!s && s.key).map((s) => `'${clearKey(s.key)}'`));
@@ -65,7 +65,7 @@ export const linkOtherVersions = async (
 export const getTermsEntries = defineCachedFunction(async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
 ) => {
     return await linkOtherVersions(
         db,
@@ -77,7 +77,7 @@ export const getTermsEntries = defineCachedFunction(async (
                 WHERE i.locale = ${locale}
                 AND i.approved >= ${isGranted(PermissionAreas.Terms) ? 0 : 1}
                 AND i.deleted = 0
-            `), 'term'),
+            `), 'term', locale),
     );
 }, {
     name: 'terms',
@@ -88,26 +88,23 @@ export const getTermsEntries = defineCachedFunction(async (
 
 export const getTermsEntriesBasics = defineCachedFunction(async (
     db: Database,
-    locale: string,
+    locale: LocaleCode,
 ): Promise<TermRowBasics[]> => {
-    return sortClearedEntryKeys(
-        await db.all<TermRowBasics>(
-            SQL`
+    return sortClearedEntryKeys(await db.all<TermRowBasics>(
+        SQL`
             SELECT id, key, term, original FROM terms
             WHERE locale = ${locale}
             AND approved = 1
             AND deleted = 0
         `,
-        ),
-        'term',
-    );
+    ), 'term', locale);
 }, {
     name: 'terms-basics',
     getKey: (db, locale) => locale,
     maxAge: 24 * 60 * 60,
 });
 
-export const approveTermEntry = async (db: Database, id: string, locale: string) => {
+export const approveTermEntry = async (db: Database, id: string, locale: LocaleCode) => {
     const { base_id } = (await db.get<Pick<TermRow, 'base_id'>>(SQL`SELECT base_id FROM terms WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`

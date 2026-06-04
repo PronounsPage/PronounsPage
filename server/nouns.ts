@@ -12,6 +12,7 @@ import { addWordsFromClassInstance } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export interface NounRow {
     id: string;
@@ -63,7 +64,7 @@ const parseNounRowWithAuthor = (nounRow: NounRowWithAuthor, isGranted: IsGranted
 export const addVersions = async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
     nouns: Omit<NounRaw, 'sourcesData'>[],
 ) => {
     const keys = new Set(nouns.flatMap((nounsRaw) => nounsRaw.sources ?? [])
@@ -113,7 +114,7 @@ const selectFragment = (sourcesMap: Record<string, SourceRow>, keyAndFragment: s
 export const getNounEntries = defineCachedFunction(async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
 ): Promise<NounRaw[]> => {
     const nouns = (await db.all<NounRowWithAuthor>(SQL`
             SELECT n.*, u.username AS author FROM nouns n
@@ -131,7 +132,7 @@ export const getNounEntries = defineCachedFunction(async (
     maxAge: 24 * 60 * 60,
 });
 
-export const approveNounEntry = async (db: Database, id: string, locale: string) => {
+export const approveNounEntry = async (db: Database, id: string, locale: LocaleCode) => {
     const { base_id } = (await db.get<Pick<NounRow, 'base_id'>>(SQL`SELECT base_id FROM nouns WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`

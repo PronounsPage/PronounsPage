@@ -382,6 +382,9 @@ export default [
     ),
     new Event('Dissociative Identity Disorder Awareness Day', '_plurality', 3, day(5), EventLevel.Day),
     new Event('{#link to=|https://worldngoday.org/|}World NGO Day{/link}', { type: 'flag', name: '_law', class: 'invertible' }, 2, day(27), EventLevel.Day),
+    new Event('{#link to=|/terminology#abrosexual|}Abrosexuality{/link} Awareness Day', 'Abrosexual', 7, day(2), EventLevel.Day),
+    new Event('{#link to=|https://en.wikipedia.org/wiki/International_Women%27s_Day|}International Women\'s Day{/link}', null, 3, day(8), EventLevel.Day),
+    new Event('{#link to=|https://www.womenshistory.org/womens-history/womens-history-month|}Women’s History Month{/link}', null, 3, month, EventLevel.Month),
 
     // --- dynamic date ---
 

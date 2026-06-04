@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
         if (missingSlugs.length > 0) {
             const extra = (await Promise.all(
                 missingSlugs.map((slug) => loadParseEnrichMarkdown(`${rootDir}/locale/${config.locale}/blog/${slug}.md`)),
-            )).filter(Boolean) as MarkdownPost[];
+            )).filter((post) => post !== null);
 
             if (extra.length > 0) {
                 await invalidateCache('blog', config.locale);

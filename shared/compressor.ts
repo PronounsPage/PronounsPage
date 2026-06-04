@@ -1,3 +1,5 @@
+import type { LocaleCode } from '~~/locale/locales.ts';
+
 class Compressor {
     compress(data: string[], base: string[]): string[] {
         const dataFirst = data[0];
@@ -30,7 +32,7 @@ class Compressor {
         return [dataFirst, ...compressed];
     }
 
-    uncompress(data: (string | null)[], base: (string | null)[] | null, locale: string): (string | null)[] {
+    uncompress(data: (string | null)[], base: (string | null)[] | null, locale: LocaleCode): (string | null)[] {
         if (!base) {
             return data;
         }

@@ -23,6 +23,6 @@ export default defineEventHandler(async (event) => {
                 AND i.approved >= ${isGranted(PermissionAreas.Terms) ? 0 : 1}
                 AND i.deleted = 0
                 AND (i.term like ${term} OR i.original like ${term})
-            `), 'term'),
+            `), 'term', locale),
     );
 });

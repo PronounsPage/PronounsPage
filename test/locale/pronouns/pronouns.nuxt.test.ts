@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { normaliseKey } from '#shared/buildPronoun.ts';
+import { normaliseKey } from '#shared/pronouns/buildPronoun.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import { loadTsv } from '~~/server/loader.ts';
 import { localesWithConfig } from '~~/test/locale/locales.ts';

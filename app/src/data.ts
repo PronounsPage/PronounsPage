@@ -1,11 +1,12 @@
-import { parsePronouns, parsePronounGroups } from '#shared/buildPronoun.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
-import { NounTemplate, PronounLibrary } from '#shared/classes.ts';
+import { NounTemplate } from '#shared/classes.ts';
 import { buildList } from '#shared/helpers.ts';
 import { Example } from '#shared/language/examples.ts';
 import type { ExampleSource } from '#shared/language/examples.ts';
 import type { VariantsFromBaseConverter } from '#shared/language/grammarTables.ts';
 import type { NounsData } from '#shared/nouns.ts';
+import { parsePronouns, parsePronounGroups } from '#shared/pronouns/buildPronoun.ts';
+import { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import type { MarkdownPost } from '#shared/types/blog.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';

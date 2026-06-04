@@ -2,11 +2,12 @@ import { computed } from 'vue';
 
 import useConfig from './useConfig.ts';
 
-import { buildPronoun, buildPronounUsage, normalisePronounPath } from '#shared/buildPronoun.ts';
-import type { Pronoun, PronounLibrary, PronounUsage } from '#shared/classes.ts';
 import { resolveOpinion } from '#shared/opinions.ts';
 import type { OpinionWithDescription } from '#shared/opinions.ts';
 import type { Profile } from '#shared/profile.ts';
+import { buildPronoun, buildPronounUsage, normalisePronounPath } from '#shared/pronouns/buildPronoun.ts';
+import type { PronounUsage, PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 
@@ -42,7 +43,7 @@ export default (
             })
             .filter((usage) => usage !== undefined);
     });
-    const mainPronoun = computed((): Pronoun | null => {
+    const mainPronoun = computed((): PronounOrInterchangeablePronoun | null => {
         if (!config.profile.editorEnabled || !config.profile.flags?.defaultPronoun) {
             return null;
         }

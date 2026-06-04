@@ -64,7 +64,7 @@ onUnmounted(() => {
                     </p>
                     <p>
                         <a href="https://futurysci.avris.it" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="Więcej informacji" /></a>
-                        <button type="button" class="btn btn-outline-danger btn-sm" @click="spellingCode = null">
+                        <button type="button" class="btn btn-danger btn-sm" @click="spellingCode = null">
                             <Spelling text="Wyłącz" />
                         </button>
                     </p>
@@ -79,7 +79,7 @@ onUnmounted(() => {
                     </p>
                     <p>
                         <a href="https://www.shavian.info/" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="More info" /></a>
-                        <button type="button" class="btn btn-outline-danger btn-sm" @click="spellingCode = null">
+                        <button type="button" class="btn btn-danger btn-sm" @click="spellingCode = null">
                             <Spelling text="Disable" />
                         </button>
                     </p>

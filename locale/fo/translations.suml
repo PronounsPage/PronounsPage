@@ -52,7 +52,7 @@ home:
     whatisit: 'Hvat er alt hettar við fornøvnum?'
     mission:
         header: 'Okkara endamál'
-        summary: 'Vit stríða fyri frælsi, virðing og inklusjón í máli.'
+        summary: 'Vit stríðast fyri frælsi, virðing og inklusjón í málinum.'
         freedom: '{#bold}Frælsi{/bold} – so at øll {#italics}sjálv kunnu gera av{/italics} hvørji fornøvn tey føla lýsir teimum best.'
         respect: '{#bold}Virðing{/bold} – so at fornøvnini hjá {#italics}øðrum{/italics} eru vird.'
         inclusivity: >
@@ -826,6 +826,19 @@ contact:
                 Vel bara eina ótillutað uppgávu frá “To Do” súluni,
                 tillutað tað til tínsjálvs og byrja at arbeiða uppá uppgávuna. Ikki ver bangin fyri at spyrja spurningar.
             footer: 'Tekniskar uppgávur'
+        extend:
+            description: >
+                Hygg eftir {#link to=|https://pronouns.page/completeness|}hendan yvirlitsskíggjan{/link} fyri at finna
+                útav hvørji modulir mangla í málunum tú tosar, sum hava óavgreidd ting, o.s.fr.. Um tú vilt hjálpa til
+                við nøkrum av hesum, {#link to=|/samband|}sig okkum frá{/link}.
+            header: 'Gera eina málútgávu betri'
+        content:
+            header: 'Framleið læru- og lýsingartilfar'
+            description: >
+                Um tú hevur eitt hugskot, viljan og evnini til at framleiða okkurt ið samsvarar við okkara endamál,
+                hettar kann vera alt frá eitt meme til sosialir miðlar og heilt til ein bókling um eitt serstakt evni,
+                hygg so eftir {#link to=|/brand|}okkara sniðgevingarleiðreglur{/link} og {#link to=|/samband|}set teg í
+                samband við okkum{/link}.
         design:
             header: 'Sniðgevingarleiðreglur og fílar'
 
@@ -904,6 +917,7 @@ user:
         social: >
             Tú kanst eisini kopiera eina vangamynd frá tínum tilknýttu sosialu miðlakontum
             - trýst bara á vangamyndina í listanum niðanfyri.'
+        alt: 'Vangamyndin hjá @{$username}'
     deleteAccount: 'Sletta @{$username} brúkaran'
     deleteAccountConfirm: 'Ert tú sikkur í at tú vilt sletta tín brúkara? Hettar kann ikki takast aftur!'
     socialConnection:

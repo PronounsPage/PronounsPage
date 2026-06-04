@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Pronoun } from '#shared/classes.ts';
 import { randomItem } from '#shared/helpers.ts';
 import type { Example, ExampleCategory } from '#shared/language/examples.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 
 const props = withDefaults(defineProps<{
     exampleCategory: ExampleCategory;
@@ -59,7 +59,9 @@ const selectPronounForExample = (forceDifferent: boolean): void => {
     pronoun.value = randomItem(suitablePronouns);
 };
 
-selectPronounForExample(false);
+watchEffect(() => {
+    selectPronounForExample(false);
+});
 </script>
 
 <template>

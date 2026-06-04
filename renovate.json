@@ -11,7 +11,7 @@
         "census/**"
     ],
     "labels": [
-        "Updates/Upgrades"
+        "type::chore"
     ],
     "osvVulnerabilityAlerts": true,
     "packageRules": [

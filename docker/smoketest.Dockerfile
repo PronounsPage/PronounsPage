@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.4
-FROM node:22.16.0 as base
+FROM node:24.16.0 as base
 
 RUN apt-get update && apt-get install -y openssh-client tini sudo
 
@@ -70,7 +70,7 @@ ENV APP_ENV=development
 ENV RUN_SNAPSHOT_TESTS=true
 
 # Initialize the database with a test user, then set up the entrypoint script.
-RUN export TEST_JWT_TOKEN=$(pnpm --silent run-file server/initTestDatabase.ts) \
+RUN export TEST_JWT_TOKEN=$(pnpm --silent cli db init-test) \
     && echo "export TEST_JWT_TOKEN=$TEST_JWT_TOKEN" > /app/entrypoint.sh \
     && echo "pnpm test -- --no-watch test/snapshot.test.ts \$@" >> /app/entrypoint.sh \
     && chmod +x /app/entrypoint.sh

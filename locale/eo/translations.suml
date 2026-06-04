@@ -516,6 +516,18 @@ contact:
                 Simple elektu farendan taskon el la kolumno «To Do» kaj komencu prilabori ĝin. Se vi havas dubojn,
                 demandu.
             footer: 'Teknikaj taskoj'
+        extend:
+            header: 'Pliriĉigu ekzistantan lingvoversion'
+            description: >
+                Rigardu {#link to=|https://pronouns.page/completeness|}ĉi tiun tabelon{/link} por vidi, kiuj moduloj
+                mankas en lingvoj, kiujn vi parolas, en kiuj versioj okazas prokrastado je moderigado ktp. Se vi volas
+                prilabori ion el tio, {#link to=|/kontakto|}sciigu nin {/link} (en la angla aŭ la pola).
+        content:
+            header: 'Kreu edukantan kaj propagantan enhavon'
+            description: >
+                Se vi havas iun ideon, emon kaj scipovon, por krei ion kongruantan al nia misio, ion ajn el memeo por
+                sociretejoj al flugfolio pri malmulte konata temo – rigardu {#link to=|/brand|}nian gvidilon por projektado{/link} (en
+                la angla) kaj {#link to=|/kontakto|}kontaktu nin{/link} (en la angla aŭ la pola).
         design:
             header: 'Objektoj kaj gvidilo por projektado'
 
@@ -583,6 +595,7 @@ user:
         failed: 'Por ripari la mankon de profilbildo, bonvolu rekonekti al viaj sociaj retejoj.'
         social: >
             Vi povas ankaŭ kopii profilbildon el via konektita socireteja konto – simple alklaku ĝin en la listo sube.
+        alt: 'Profilbildo de de @{$username}'
     deleteAccount: 'Forigi la konton @{$username}'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
     socialConnection:
@@ -1200,6 +1213,8 @@ quotation:
     end: '»'
     colon: ':'
 
+alphabet: 'abcĉdefgĝhĥijĵklmnoprsŝtuŭvz'
+
 localise:
     shorter: 'Aldoni pli'
     short: 'Aldonado de novaj lingvoversioj'
@@ -1377,6 +1392,14 @@ flags_alt:
 
 calendar:
     header: 'Kalendaro'
+    weekdays:
+        1: 'lundo'
+        2: 'mardo'
+        3: 'merkredo'
+        4: 'ĵaŭdo'
+        5: 'vendredo'
+        6: 'sabato'
+        7: 'dimanĉo'
     months:
         1: 'Januaro'
         2: 'Februaro'

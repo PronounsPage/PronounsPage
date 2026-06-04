@@ -70,7 +70,7 @@ export const getPosts = defineCachedFunction(async (config: Config): Promise<Mar
 
 export const getPostReactions = async (
     db: Database,
-    locale: string,
+    locale: LocaleCode,
     slug: string,
     userId: UserRow['id'] | undefined,
 ): Promise<BlogReactions> => {

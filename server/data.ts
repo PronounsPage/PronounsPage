@@ -4,18 +4,16 @@ import path from 'path';
 import * as Sentry from '@sentry/nuxt';
 import type { H3Event } from 'h3';
 
-import { loadSuml, loadTsv } from './loader.ts';
-import { getLocaleForUrl, getUrlForLocale } from './src/domain.ts';
-
-import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
 import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
-import { PronounLibrary } from '#shared/classes.ts';
-import type { Pronoun, PronounGroup } from '#shared/classes.ts';
 import { Example } from '#shared/language/examples.ts';
 import type { ExampleSource } from '#shared/language/examples.ts';
 import { parseEnrichMarkdown } from '#shared/mdc.ts';
 import type { NounsData } from '#shared/nouns.ts';
+import { parsePronounGroups, parsePronouns } from '#shared/pronouns/buildPronoun.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
+import { PronounLibrary } from '#shared/pronouns/pronounLibrary.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { MarkdownPost } from '#shared/types/blog.ts';
 import { calendarEventsByLocale } from '~~/locale/calendar.ts';
@@ -23,6 +21,8 @@ import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
+import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
 
 export const loadParseEnrichMarkdown = async (filepath: string): Promise<MarkdownPost | null> => {
     try {

@@ -19,7 +19,8 @@ import allLocales from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 
 export interface LinkRow {
-    url: string | null;
+    // this field is in the database schema actually nullable, but in practice it is always set
+    url: string;
     expiresAt: number | null;
     favicon: string | null;
     faviconCache: string | null;
@@ -514,7 +515,7 @@ export const isUserBlocked = async (
 
 export const fetchProfilesRoute = async (
     event: H3Event,
-    user: ProfileRouteUserParam,
+    user: User,
 ): Promise<Partial<ProfileRouteReturn>> => {
     const { user: authUser, isGranted } = await useAuthentication(event);
     const query = getQuery(event);
@@ -523,7 +524,7 @@ export const fetchProfilesRoute = async (
     const isSelf = !!authUser && authUser.username === user.username;
     const isAdmin = isGranted([PermissionAreas.Users, PermissionAreas.Community]);
     const opts = new ProfileOptions(query, allLocales);
-    const isBlocked = await isUserBlocked(db, authUser, user as User);
+    const isBlocked = await isUserBlocked(db, authUser, user);
 
     if (
         (!user || isBlocked || user.bannedReason !== null) &&
@@ -533,30 +534,28 @@ export const fetchProfilesRoute = async (
         return { profiles: {} };
     }
 
-    user.emailHash = await sha256(user.email!);
-    user.avatar = await avatar(db, user as User);
-    user.bannedTerms = user.bannedTerms
-        ? (user.bannedTerms as string).split(',')
-        : [];
-
-    delete user.email;
+    user.emailHash = await sha256(user.email);
+    const profileUser: ProfileRouteUserParam = {
+        ...user,
+        avatar: await avatar(db, user),
+        bannedTerms: user.bannedTerms
+            ? user.bannedTerms.split(',')
+            : [],
+    };
+    delete profileUser.email;
 
     const profiles = (await fetchProfiles(
         db,
-        user.username!,
+        user.username,
         isSelf,
         opts,
     ));
 
     for (const [locale, profile] of Object.entries(profiles)) {
-        profiles[locale] = applyProfileVisibilityRules(
-            authUser!,
-            profile as Partial<Profile>,
-            true,
-        ) as Profile;
+        profiles[locale] = applyProfileVisibilityRules(authUser, profile, true);
     }
 
-    return { ...user, profiles };
+    return { ...profileUser, profiles };
 };
 
 export const findCircleMentions = async (db: Database, userId: string) => {
@@ -650,7 +649,7 @@ export interface SaveProfileRequest {
 
 export const saveProfile = async (
     event: H3Event,
-    locale: string,
+    locale: LocaleCode,
     {
         opinions,
         names,
@@ -751,7 +750,7 @@ export const saveProfile = async (
 
 export interface ProfileExportData {
     version: 1;
-    profiles: Record<string, ProfileExportProfile>;
+    profiles: Partial<Record<LocaleCode, ProfileExportProfile>>;
     images: Record<string, { flag: string }>;
 }
 

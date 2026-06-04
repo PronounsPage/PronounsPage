@@ -12,6 +12,8 @@ import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import { createRouter, createMemoryHistory } from 'vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 
+import type { LocaleCode } from '~~/locale/locales.ts';
+
 const kill = promisify(tkKill);
 
 /**
@@ -178,7 +180,7 @@ function getLocales() {
         mkdirSync(snapshotDir, { recursive: true });
     }
 
-    return localesToTest;
+    return localesToTest as LocaleCode[];
 }
 
 // If the test suite is interrupted, kill the servers.
@@ -198,7 +200,7 @@ process
     .on('uncaughtException', killHandler);
 
 // Initialize.
-let locales: string[] = [];
+let locales: LocaleCode[] = [];
 const shouldRunSnapshotTests = process.env.RUN_SNAPSHOT_TESTS === 'true';
 
 if (!shouldRunSnapshotTests) {
@@ -228,7 +230,7 @@ const runningServers: Array<ResultPromise<{ stdio: 'inherit' }> | null> = [];
 /**
  * Runs tests for a specific locale.
  */
-function runTestsForLocale(locale: string, index: number) {
+function runTestsForLocale(locale: LocaleCode, index: number) {
     describe(`Snapshot tests for locale: ${locale}`, () => {
         let browser: Browser;
         let page: Page;
