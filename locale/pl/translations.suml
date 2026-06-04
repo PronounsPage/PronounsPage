@@ -2714,4 +2714,5 @@ supporter:
         monthly: '{$price}/miesiąc'
         yearly: '{$price}/rok'
 
-    manage: 'Zarządzaj subskrypcją'
+    manage:
+        header: 'Zarządzaj subskrypcją'

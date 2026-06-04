@@ -2238,7 +2238,7 @@ supporter:
         - >
             Thank you so much for supporting the project!
         - >
-            You're helping us become independent on big tech and advertisers.
+            You're helping us become independent from big tech and advertisers.
     cta:
         button: 'Get the subscription'
         user: 'It will be connected to account {#bold}@{$username}{/bold}'
@@ -2264,7 +2264,11 @@ supporter:
         monthly: '{$price}/month'
         yearly: '{$price}/year'
 
-    manage: 'Manage your subscription'
+    manage:
+        header: 'Manage your subscription'
+        createdAt: 'Started on {$date}'
+        renewsAt: 'Renews on {$date}'
+        endsAt: 'Ends on {$date}'
 
     goals:
         next: 'Next goal: {$target} supporters'
