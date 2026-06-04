@@ -3,8 +3,8 @@ import crypto from 'node:crypto';
 import type { H3Event } from 'h3';
 import SQL from 'sql-template-strings';
 
-import { SUBSCRIPTION_PLANS } from '~~/shared/supporter.ts';
 import type { UserRow } from '~~/server/utils/user.ts';
+import { SUBSCRIPTION_PLANS } from '~~/shared/supporter.ts';
 import type { SubscriptionData } from '~~/shared/supporter.ts';
 
 export default defineEventHandler(async (event) => {
@@ -74,7 +74,8 @@ const validateWebhookCall = async (event: H3Event) => {
     return JSON.parse(rawBody.toString());
 };
 
-const extractSubscriptionData = (payload: any): SubscriptionData =>  {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const extractSubscriptionData = (payload: any): SubscriptionData => {
     // https://docs.lemonsqueezy.com/api/subscriptions/the-subscription-object
     return {
         id: payload.data.id,
@@ -86,5 +87,5 @@ const extractSubscriptionData = (payload: any): SubscriptionData =>  {
         createdAt: payload.data.attributes.created_at,
         renewsAt: payload.data.attributes.renews_at,
         endsAt: payload.data.attributes.ends_at,
-    }
-}
+    };
+};

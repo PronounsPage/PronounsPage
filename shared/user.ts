@@ -27,8 +27,8 @@ export interface User {
     authenticated?: boolean;
     code?: null;
     codeKey?: string | null;
-    subscriptionData?: string;
-    activeSubscription?: 0 | 1;
+    subscriptionData?: string | null;
+    activeSubscription?: number;
 }
 
 export interface ProfileUser extends Omit<User, 'bannedTerms' | 'email'> {
