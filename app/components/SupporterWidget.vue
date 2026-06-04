@@ -2,7 +2,7 @@
 import { useMainStore } from '~/store/index.ts';
 import type { SubscriptionManagementData } from '~~/shared/supporter.ts';
 
-const { $setToken: setToken } = useNuxtApp();
+const { $setToken: setToken, $translator: translator } = useNuxtApp();
 const store = useMainStore();
 
 const PRICING = {
@@ -131,6 +131,18 @@ onMounted(async () => {
                 </div>
             </div>
         </Loading>
+
+        <section itemscope itemtype="https://schema.org/FAQPage">
+            <Answer
+                v-for="question in translator.keys('supporter.faq')"
+                :id="question"
+                :key="question"
+                :ref="question.replace(/-/g, '_')"
+                :question="question"
+                base="supporter.faq"
+            />
+        </section>
+
 
         <!-- <SupporterGoalsWidget /> -->
     </div>
