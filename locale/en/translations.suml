@@ -2274,3 +2274,73 @@ supporter:
         next: 'Next goal: {$target} supporters'
         half-ads: 'Disable half of the ads placeholders – for everyone'
         most-ads: 'Disable most of the ads placeholders – for everyone'
+
+    # TODO base
+    faq:
+        why:
+            question: 'What is a Pronouns.Page supporter subscription?'
+            answer:
+                - >
+                    It's a way for you to support our mission and help us gain financial stability
+                    and independence from big tech and advertisers.
+                    It's a way for the queer community to {#italics}directly{/italics} fund queer initiatives.
+                    It empowers us to build on our years of experience and keep fighting for a more inclusive world.
+                - >
+                    Your subscription gives you a {#bold}pretty profile badge{/bold} and an {#bold}ad-free experience{/bold}, while enabling us to:{#break/}
+                    • {#bold}Keep the project running{/bold}
+                    • {#bold}Grow our educational offerings{/bold} to foster understanding and inclusion.{#break/}
+                    • {#bold}Advance queer rights activism.{/bold}{#break/}
+                    • {#bold}Provide mutual support{/bold} for our community through dedicated initiatives.{#break/}
+                    • {#bold}Push for progressive legislation{/bold}, leveraging our firsthand experience from Poland and beyond.
+        multiple:
+            question: 'Can i buy multiple subscriptions?'
+            answer:
+                - >
+                    Yes! You can purchase as many as you’d like. Simply click the + button next to the plan
+                    and select your desired quantity. Every additional subscription
+                    directly fuels our mission of education and activism.
+                - >
+                    For now, all subscriptions are tied to your account.
+                    We’re working on a gifting feature, so you’ll soon be able to share subscriptions with others.
+        gift:
+            question: 'Can I gift a subscription to someone else?'
+            answer:
+                - >
+                    Soon™️. Implementation of this tool is on our TODO list.
+                    If it’s important for you, contact us and let us know! If there is a demand for it,
+                    we will move it up the priorities list.
+        cancel:
+            question: 'How do I cancel my subscription?'
+            answer:
+                - >
+                    After you purchasing a subscription, you’ll see a {#bold}"Manage your subscription"{/bold} button
+                    where you selected your plan. Clicking on it will take you to your LemonSqueezy account page,
+                    where you can view all subscription details. 
+                    At the top, under the {#bold}Subscription{/bold} tab, 
+                    click the {#bold}three dots (…){/bold} on the right.
+                    From there, you can choose to update or cancel your subscription.
+        pause:
+            question: 'Can I pause my subscription instead of canceling?'
+            answer:
+                - >
+                    No, pausing is not available. However, you can always update your subscription 
+                    (e.g. switch between monthly/yearly or adjust the number of subscriptions)
+                    using the same process as canceling.
+                    Our perks aren't very time-sensitive, you can simply resubscribe whenever you’re ready.
+        proration:
+            question: 'Do you offer refunds for unused portions of my subscription?'
+            answer:
+                - >
+                    After you cancel, your subscription remains active until the end of the current billing period.
+                    We don’t issue refunds for unused time. Given the low cost of the subscription,
+                    the administrative effort for partial refunds would outweigh the benefit for both of us.
+                - >
+                    If you’re facing an tough situation, we can make exceptions; don’t hesitate to contact us directly.
+        privacy:
+            question: 'How is my personal and payment data handled?'
+            answer:
+                - >
+                    We use {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link}, 
+                    which is owned by a trusted payments provider {#link to=|https://stripe.com/|}Stripe{/link}.
+                - >
+                    You can read their privacy policy {#link to=|https://www.lemonsqueezy.com/privacy|}here{/link}.
