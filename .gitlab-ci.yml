@@ -9,7 +9,7 @@ workflow:
         - if: $CI_COMMIT_TAG
 
 default:
-    image: node:22.16.0
+    image: node:24.16.0
 
 .test: &test
     stage: test
@@ -75,38 +75,38 @@ lint:
     <<: *test
     before_script:
         - *test_before_script
-        # on production, no dev dependencies are installed
+        # on production, no dev dependencies are installed, so install again to simulate this environment
         - pnpm install -P
 
 smoketest script 1/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/migrate.ts
+        - pnpm cli db migrate
 
 smoketest script 2/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/calendarBot.ts en,pl ""
+        - pnpm cli calendar bot
 
 smoketest script 3/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/cleanupAccounts.ts
+        - pnpm cli cleanup accounts
 
 smoketest script 4/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/notify.ts
+        - pnpm cli admin notify
 
 smoketest script 5/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/stats.ts
+        - pnpm cli admin stats
 
 smoketest script 6/6:
     <<: *smoketest_script
     script:
-        - pnpm run-file server/subscriptions.ts
+        - pnpm cli subscriptions send-messages
 
 build:
     stage: build
@@ -135,6 +135,7 @@ build:
             - 'public/logo'
             - 'public/bg.png'
             - 'server'
+            - 'bin'
             - 'shared'
             - '.npmrc'
             - '.nvmrc'

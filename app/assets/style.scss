@@ -443,12 +443,6 @@ textarea.form-control-sm {
     html {
         scroll-behavior: initial !important;
     }
-    body {
-        background-image: none !important;
-        &[data-theme="dark"] {
-            background-image: none !important;
-        }
-    }
 }
 
 .cursor-default {

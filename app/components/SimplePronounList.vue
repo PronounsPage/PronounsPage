@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { buildPronounUsage } from '#shared/buildPronoun.ts';
-import type { Pronoun } from '#shared/classes.ts';
+import { buildPronounUsage } from '#shared/pronouns/buildPronoun.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 
 const props = defineProps<{
@@ -11,8 +11,6 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
 const pronounLibrary = await loadPronounLibrary(config);
-
-const glue = ` ${translator.translate('pronouns.or')} `;
 
 const visiblePronouns = computed(() => {
     return props.pronouns
@@ -28,10 +26,10 @@ const visiblePronouns = computed(() => {
             } else if (!pronoun.hidden) {
                 return {
                     path: pronoun.canonicalName,
-                    short: pronoun.name(glue),
+                    short: pronoun.name(),
                     description: pronoun.description,
                     normative: pronoun.normative,
-                    smallForm: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm] : undefined,
+                    smallForm: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm][0].spelling : undefined,
                 };
             }
         })

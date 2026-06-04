@@ -1,11 +1,12 @@
-import { getLocale, loadConfig, loadPronounExamples, loadPronouns } from '#server/data.ts';
+import { getLocale, loadConfig, loadPronounExamples, loadPronouns, loadTranslator } from '#server/data.ts';
 import { makePublicPronoun } from '#server/pronouns.ts';
 import type { PublicPronoun } from '#server/pronouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    const [config, pronouns, examples] = await Promise.all([
+    const [config, translator, pronouns, examples] = await Promise.all([
         loadConfig(locale),
+        loadTranslator(locale),
         loadPronouns(locale),
         loadPronounExamples(locale),
     ]);
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
         if (pronoun.hidden) {
             continue;
         }
-        publicPronouns[name] = makePublicPronoun(pronoun, examples);
+        publicPronouns[name] = makePublicPronoun(pronoun, examples, translator);
     }
 
     return event.context.apiVersion === 'v3'

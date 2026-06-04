@@ -1,7 +1,9 @@
+import type { LocaleCode } from '~~/locale/locales.ts';
+
 const cache = new Map<string, unknown>();
 const inflight = new Map<string, Promise<unknown>>();
 
-const doFetchJsonCached = async (locale: string, filename: string) => {
+const doFetchJsonCached = async (locale: LocaleCode, filename: string) => {
     if (cache.has(filename)) {
         return cache.get(filename);
     }
@@ -23,7 +25,7 @@ const doFetchJsonCached = async (locale: string, filename: string) => {
     return p;
 };
 
-export const fetchJson = async (locale: string, filename: string, key: string): Promise<string> => {
+export const fetchJson = async (locale: LocaleCode, filename: string, key: string): Promise<string> => {
     let c = await doFetchJsonCached(locale, filename);
 
     // terrible conventions, i know… i'm so tired…

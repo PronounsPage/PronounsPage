@@ -3,6 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { Name } from '#shared/classes.ts';
 import { buildDict, PermissionAreas } from '#shared/helpers.ts';
+import { buildComparator } from '#shared/translations/intl.ts';
 import type NameSubmitForm from '~/components/NameSubmitForm.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useHash from '~/composables/useHash.ts';
@@ -20,6 +21,7 @@ useSimpleHead({
 const { handleHash, setHash } = useHash();
 
 const namesAsyncData = useAsyncData('names', async () => {
+    const comparator = buildComparator(config.locale, translator);
     const namesRaw = await $fetch('/api/names');
 
     return buildDict(function* () {
@@ -30,7 +32,7 @@ const namesAsyncData = useAsyncData('names', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+            return comparator(a.name, b.name);
         });
         for (const n of sorted) {
             yield [n.id, new Name(n)];
@@ -68,7 +70,7 @@ onMounted(async () => {
 });
 
 const visibleNames = computed(() => {
-    return Object.values(names.value).filter((n) => n.matches(filter.value));
+    return Object.values(names.value).filter((n) => n.matches({ text: filter.value }));
 });
 
 // those must be methods, not computed, because when modified, they don't get updated in the view for some reason

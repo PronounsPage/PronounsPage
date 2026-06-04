@@ -1,8 +1,8 @@
 import { parseMessage, visit } from 'messageformat';
 import { describe, expect, test } from 'vitest';
 
-import { parsePronounGroups } from '#shared/buildPronoun.ts';
 import { deepGet, deepListKeys } from '#shared/helpers.ts';
+import { parsePronounGroups } from '#shared/pronouns/buildPronoun.ts';
 import { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import locales from '~~/locale/locales.ts';

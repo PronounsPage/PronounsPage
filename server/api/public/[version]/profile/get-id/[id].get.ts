@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
         throw notFound();
     }
 
-    const profile = await fetchProfilesRoute(event, user as User);
+    const profile = await fetchProfilesRoute(event, user);
 
     const queryLocales = decodeURI(query.req_locale || '').split(',').map((l) => l.trim()).filter((l) => l.length > 0);
 

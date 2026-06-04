@@ -34,7 +34,7 @@ const keyGetMain = (key: string): string => {
 export const linkOtherVersions = async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
     sources: SourceRow[],
 ) => {
     const keys = new Set(sources.filter((s) => !!s && s.key).map((s) => keyGetMain(clearKey(s.key)!)));
@@ -71,7 +71,7 @@ export const linkOtherVersions = async (
 export const getSourcesEntries = defineCachedFunction(async (
     db: Database,
     isGranted: IsGrantedFn,
-    locale: string,
+    locale: LocaleCode,
     pronounsFilter: string | undefined,
 ) => {
     const sql = SQL`
@@ -94,7 +94,7 @@ export const getSourcesEntries = defineCachedFunction(async (
     maxAge: 24 * 60 * 60,
 });
 
-export const approveSourceEntry = async (db: Database, id: string, locale: string) => {
+export const approveSourceEntry = async (db: Database, id: string, locale: LocaleCode) => {
     const { base_id } = (await db.get<Pick<SourceRow, 'base_id'>>(SQL`SELECT base_id FROM sources WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`

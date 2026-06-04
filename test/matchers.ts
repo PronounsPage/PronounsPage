@@ -5,9 +5,9 @@ import { parseMessage, validate } from 'messageformat';
 import { expect } from 'vitest';
 import type { Router } from 'vue-router';
 
-import { buildPronoun } from '#shared/buildPronoun.ts';
-import type { Pronoun } from '#shared/classes.ts';
 import type { NounConvention } from '#shared/nouns.ts';
+import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 import type { Translator } from '#shared/translations/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Translations } from '~~/locale/translations.ts';

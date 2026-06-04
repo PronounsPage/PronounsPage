@@ -24,10 +24,12 @@ export interface UserRow {
     avatarSource: string | null;
     bannedReason: string | null;
     suspiciousChecked: number;
-    usernameNorm: string | null;
+    // this field is in the database schema actually nullable, but in practice it is always set
+    usernameNorm: string;
     bannedTerms: string | null;
     bannedBy: string | null;
-    lastActive: number | null;
+    // this field is in the database schema actually nullable, but in practice it is always set
+    lastActive: number;
     banSnapshot: string | null;
     inactiveWarning: number | null;
     adminNotifications: number;

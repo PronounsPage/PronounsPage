@@ -12,7 +12,7 @@ type AdminInfoRow = Pick<UserRow, 'username' | 'id' | 'email' | 'avatarSource'>
     & Pick<ProfileRow, 'teamName' | 'locale' | 'credentials' | 'credentialsLevel' | 'credentialsName'>
     & Pick<AuthenticatorRow, 'payload'>;
 
-const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
+const getAdminList = defineCachedFunction(async (db: Database, locale: LocaleCode) => {
     const admins = await db.all<AdminInfoRow>(SQL`
         SELECT u.username,
                u.id,

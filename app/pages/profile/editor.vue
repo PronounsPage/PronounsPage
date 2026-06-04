@@ -3,12 +3,12 @@ import datepicker from '@vuepic/vue-datepicker';
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
-import { buildPronounUsage, normalisePronounPath } from '#shared/buildPronoun.ts';
 import { isValidLink, PermissionAreas } from '#shared/helpers.ts';
 import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
 import opinions, { addDescriptionToDefaultOpinion } from '#shared/opinions.ts';
 import { ProfileVisibility } from '#shared/profile.ts';
 import type { Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '#shared/profile.ts';
+import { buildPronounUsage, normalisePronounPath } from '#shared/pronouns/buildPronoun.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';

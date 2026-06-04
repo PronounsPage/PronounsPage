@@ -121,8 +121,9 @@ const deduplicateAdminMail = (projectDir: string, type: string, seconds: number)
 };
 
 export interface LocaleStats {
-    locale: string;
+    locale: LocaleCode;
     users: number;
+    monthlyActiveUsers?: number;
     data: OverallStatsData | LocaleStatsData;
 }
 
@@ -186,7 +187,7 @@ export const calculateStats = async (
         await mailer('technical@pronouns.page', 'linksWarning', translator, { count: linksQueue });
     }
 
-    const stats = [];
+    const stats: LocaleStats[] = [];
     stats.push({
         locale: '_',
         users: (await db.get('SELECT count(*) AS c FROM users') as { c: number }).c,

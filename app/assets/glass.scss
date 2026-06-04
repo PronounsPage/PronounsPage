@@ -1,5 +1,4 @@
-// disable glass effects on safari
-@supports (backdrop-filter: blur($glass-blur)) and (not (font: -apple-system-body)) {
+@supports (backdrop-filter: blur($glass-blur)) {
     .hamburger-menu .bg {
         backdrop-filter: blur($glass-blur);
         background-color: transparent !important;
