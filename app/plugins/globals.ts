@@ -47,8 +47,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         await useSpellingStore(nuxtApp.$pinia as Pinia).loadSpelling();
     }
 
-    const fromTimestamp = (timestamp: number | string): DateTime =>
-        typeof timestamp === 'string' ? DateTime.fromISO(timestamp) : DateTime.fromSeconds(timestamp);
+    const fromTimestamp = (timestamp: number | string): DateTime => typeof timestamp === 'string' ? DateTime.fromISO(timestamp) : DateTime.fromSeconds(timestamp);
 
     const datetime = (timestamp: number | string): string => {
         return fromTimestamp(timestamp).toFormat('y-MM-dd HH:mm');

@@ -143,7 +143,6 @@ onMounted(async () => {
             />
         </section>
 
-
         <!-- <SupporterGoalsWidget /> -->
     </div>
 </template>

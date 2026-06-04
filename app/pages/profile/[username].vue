@@ -462,7 +462,7 @@ const embedCode = computed(() => {
                                     <li><strong>Subscription ID:</strong> {{ subscription.id }}</li>
                                     <li><strong>Order ID:</strong> {{ subscription.orderId }}</li>
                                     <li><strong>Customer ID: </strong> {{ subscription.customerId }}</li>
-                                    <li><strong>Status:</strong> <span :class="`badge bg-${subscription.status === 'active' ? 'success': 'danger'}`">{{ subscription.status }}</span></li>
+                                    <li><strong>Status:</strong> <span :class="`badge bg-${subscription.status === 'active' ? 'success' : 'danger'}`">{{ subscription.status }}</span></li>
                                     <li><strong>Active:</strong> {{ subscription.active ? '✅' : '❌' }}</li>
                                     <li><strong>Started on:</strong> {{ subscription.createdAt ? $date(subscription.createdAt) : '—' }}</li>
                                     <li><strong>Renews on:</strong> {{ subscription.renewsAt ? $date(subscription.renewsAt) : '—' }}</li>
