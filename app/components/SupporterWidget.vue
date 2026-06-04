@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { DateTime } from 'luxon';
 import { useMainStore } from '~/store/index.ts';
 import type { SubscriptionManagementData } from '~~/shared/supporter.ts';
 
@@ -115,10 +116,19 @@ onMounted(async () => {
                     </p>
                 </div>
                 <div v-if="managementData?.portalUrl" class="col">
-                    <a :href="managementData!.portalUrl!" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                    <a :href="managementData!.portalUrl!" target="_blank" rel="noopener" class="btn btn-primary btn-lg mb-2">
                         <Icon v="wrench" />
-                        <T>supporter.manage</T>
+                        <T>supporter.manage.header</T>
                     </a>
+                    <p v-if="managementData?.subscriptionData?.createdAt" class="small text-muted mb-1">
+                        <T :params="{date: $date(DateTime.fromISO(managementData!.subscriptionData!.createdAt).toSeconds())}">supporter.manage.createdAt</T>
+                    </p>
+                    <p v-if="managementData?.subscriptionData?.renewsAt" class="small text-muted mb-1">
+                        <T :params="{date: $date(DateTime.fromISO(managementData!.subscriptionData!.renewsAt).toSeconds())}">supporter.manage.renewsAt</T>
+                    </p>
+                    <p v-if="managementData?.subscriptionData?.endsAt" class="small text-danger mb-1">
+                        <T :params="{date: $date(DateTime.fromISO(managementData!.subscriptionData!.endsAt).toSeconds())}">supporter.manage.endsAt</T>
+                    </p>
                 </div>
             </div>
         </Loading>
