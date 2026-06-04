@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { DateTime } from 'luxon';
-
 import { useMainStore } from '~/store/index.ts';
 import type { SubscriptionManagementData } from '~~/shared/supporter.ts';
 
@@ -122,13 +120,13 @@ onMounted(async () => {
                         <T>supporter.manage.header</T>
                     </a>
                     <p v-if="managementData?.subscriptionData?.createdAt" class="small text-muted mb-1">
-                        <T :params="{ date: $date(DateTime.fromISO(managementData!.subscriptionData!.createdAt).toSeconds()) }">supporter.manage.createdAt</T>
+                        <T :params="{ date: $date(managementData!.subscriptionData!.createdAt) }">supporter.manage.createdAt</T>
                     </p>
                     <p v-if="managementData?.subscriptionData?.endsAt" class="small text-danger mb-1">
-                        <T :params="{ date: $date(DateTime.fromISO(managementData!.subscriptionData!.endsAt).toSeconds()) }">supporter.manage.endsAt</T>
+                        <T :params="{ date: $date(managementData!.subscriptionData!.endsAt) }">supporter.manage.endsAt</T>
                     </p>
                     <p v-else-if="managementData?.subscriptionData?.renewsAt" class="small text-muted mb-1">
-                        <T :params="{ date: $date(DateTime.fromISO(managementData!.subscriptionData!.renewsAt).toSeconds()) }">supporter.manage.renewsAt</T>
+                        <T :params="{ date: $date(managementData!.subscriptionData!.renewsAt) }">supporter.manage.renewsAt</T>
                     </p>
                 </div>
             </div>

@@ -1,5 +1,6 @@
 import type { CustomEvent } from './calendar/helpers.ts';
 import type { OpinionWithDescription } from './opinions.ts';
+import type { SubscriptionData } from './supporter.ts';
 import type { ProfileUser, User, V3User } from './user.ts';
 
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
@@ -16,6 +17,7 @@ export interface UserWithProfiles {
     team: string;
     profiles: Record<LocaleCode, Profile>;
     personally: string | null;
+    subscriptionData?: Record<string, SubscriptionData> | null;
 }
 
 export type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linksMetadata' | 'verifiedLinks'> & {
