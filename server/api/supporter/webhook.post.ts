@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import type { H3Event } from 'h3';
 import SQL from 'sql-template-strings';
 
+import { SUBSCRIPTION_PLANS } from '~~/shared/supporter.ts';
 import type { UserRow } from '~~/server/utils/user.ts';
 import type { SubscriptionData } from '~~/shared/supporter.ts';
 
@@ -16,47 +17,28 @@ export default defineEventHandler(async (event) => {
         user = await db.get(SQL`SELECT id, username, subscriptionData FROM users WHERE id = ${userId}`);
     }
 
-    await auditLog(event, 'supporter/webhook', payload);
+    await auditLog(event, 'supporter/webhook', {
+        userId: user?.id,
+        ...payload,
+    });
 
     if (!user) {
         return 'No user match';
     }
 
-    const variantId = payload.data.attributes.variant_id?.toString();
-    const plan = variantId === process.env.LEMONSQUEEZY_MONTHLY_VARIANT_ID
-        ? 'monthly'
-        : variantId === process.env.LEMONSQUEEZY_YEARLY_VARIANT_ID
-            ? 'yearly'
-            : undefined;
-
-    const newSubscriptionData: SubscriptionData = {
-        orderId: payload.data.id.toString(),
-        customerId: payload.data.attributes.customer_id.toString(),
-        active: undefined,
-        plan,
-    };
-
-    const subscriptionData = JSON.parse(user.subscriptionData || '{}') as Record<string, SubscriptionData>;
-
-    switch (payload.meta.event_name) {
-        case 'subscription_created':
-        case 'subscription_resumed':
-            newSubscriptionData.active = true;
-            break;
-        case 'subscription_expired':
-            newSubscriptionData.active = false;
-            break;
-        default:
-            return 'No action';
+    if (payload.data.type !== 'subscriptions') {
+        return 'No action needed';
     }
 
-    subscriptionData[newSubscriptionData.orderId] = newSubscriptionData;
+    const userSubscriptions = JSON.parse(user.subscriptionData || '{}') as Record<string, SubscriptionData>;
+    const newSubscription = extractSubscriptionData(payload);
+    userSubscriptions[newSubscription.id] = newSubscription;
 
-    const hasActiveSubscription = Object.values(subscriptionData).some((sub: SubscriptionData) => sub.active === true);
+    const hasActiveSubscription = Object.values(userSubscriptions).some((sub: SubscriptionData) => sub.active === true);
 
     await db.get(SQL`
         UPDATE users
-        SET subscriptionData = ${JSON.stringify(subscriptionData)},
+        SET subscriptionData = ${JSON.stringify(userSubscriptions)},
             activeSubscription = ${hasActiveSubscription ? 1 : 0}
         WHERE id = ${user.id}
     `);
@@ -91,3 +73,18 @@ const validateWebhookCall = async (event: H3Event) => {
 
     return JSON.parse(rawBody.toString());
 };
+
+const extractSubscriptionData = (payload: any): SubscriptionData =>  {
+    // https://docs.lemonsqueezy.com/api/subscriptions/the-subscription-object
+    return {
+        id: payload.data.id,
+        orderId: payload.data.attributes.order_id.toString(),
+        customerId: payload.data.attributes.customer_id.toString(),
+        plan: SUBSCRIPTION_PLANS[payload.data.attributes.variant_id.toString()],
+        status: payload.data.attributes.status,
+        active: payload.data.attributes.status !== 'expired',
+        createdAt: payload.data.attributes.created_at,
+        renewsAt: payload.data.attributes.renews_at,
+        endsAt: payload.data.attributes.ends_at,
+    }
+}

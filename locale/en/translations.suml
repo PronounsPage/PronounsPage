@@ -2264,7 +2264,11 @@ supporter:
         monthly: '{$price}/month'
         yearly: '{$price}/year'
 
-    manage: 'Manage your subscription'
+    manage:
+        header: 'Manage your subscription'
+        createdAt: 'Started on {$date}'
+        renewsAt: 'Renews on {$date}'
+        endsAt: 'Ends on {$date}'
 
     goals:
         next: 'Next goal: {$target} supporters'
