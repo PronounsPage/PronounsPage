@@ -176,7 +176,7 @@ export default defineCommand({
             describe: 'The platforms to publish the calendar events to (can be given multiple times)',
             type: 'array',
         })
-        .usage('Usage: $0 calendar bot -l [locales] [-p [publisher]]+'),
+        .usage('Usage: $0 calendar bot [-p [publisher]]+'),
     handler: async (argv) => {
         using temp = fs.mkdtempDisposableSync('calendar-bot-');
         const imageTmpPath = `${temp.path}/calendar-tmp.png`;
