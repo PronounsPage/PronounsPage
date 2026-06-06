@@ -149,7 +149,6 @@ if (provider.value === null || !Object.values(ENABLED_ADS_PROVIDERS).includes(pr
 }
 
 const adsEnabled = computed((): boolean => {
-    return true; // FIXME
     if (isGranted(PermissionAreas.Null) && provider.value === 'none') {
         return false;
     }

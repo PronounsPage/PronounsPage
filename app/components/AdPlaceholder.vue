@@ -1,10 +1,6 @@
 <template>
-    <div v-if="adsVisible" class="ad-placeholder-preview text-center">
-        Ad placeholder for testing
-    </div>
-    <!-- FIXME
     <div
-        v-if="adConfig?.active"
+        v-if="adConfig?.active && adsVisible"
         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']"
         :style="adConfig?.sticky ? 'height: 100%' : null"
         :data-phkey="currentKey"
@@ -39,7 +35,6 @@
             </a>
         </div>
     </div>
-    -->
 </template>
 
 <script>
