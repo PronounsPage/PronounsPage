@@ -2275,7 +2275,6 @@ supporter:
         half-ads: 'Disable half of the ads placeholders – for everyone'
         most-ads: 'Disable most of the ads placeholders – for everyone'
 
-    # TODO base
     faq:
         why:
             question: 'What is a Pronouns.Page supporter subscription?'
@@ -2309,6 +2308,15 @@ supporter:
                     Soon™️. Implementation of this tool is on our TODO list.
                     If it’s important for you, contact us and let us know! If there is a demand for it,
                     we will move it up the priorities list.
+        currency:
+            question: 'How does it work with currencies different than EUR?'
+            answer:
+                - >
+                    We had to pick a single {#italics}main{/italics} currency for the shop,
+                    but you should be able to pay using your local currency –
+                    it will be converted on checkout using real-time conversion rate.
+                - >
+                    Keep in mind that conversion rates change over time!
         cancel:
             question: 'How do I cancel my subscription?'
             answer:
