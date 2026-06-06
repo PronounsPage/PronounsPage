@@ -38,6 +38,9 @@ home:
         header2: 'Generi ligilon'
         base: 'Surbaze de'
         alt: 'Vi povas ankaŭ enigi interŝanĝeblajn formojn en ĉiun kampo aparte, ekz. {#code}li&ŝi{/code} = «li» aŭ «ŝi».'
+        pronunciation: >
+            Vi povas ankaŭ provizi elparolon post vertikala linio uzante IFA, ekz {#code}ĵi|ʒi{/code} = «ĵi» elparolata
+            kiel /ʒi/.
         compressedAlternative: 'Uzi kompaktigitan format-alternativon'
     whatisit: 'Pri kio temas ĉiuj ĉi pronomoj?'
     mission:
@@ -62,7 +65,7 @@ pronouns:
     intro: 'Miaj pronomoj estas'
     normative: 'Norma'
     alt:
-        button: 'Generu ligilon al interŝanĝeblaj formoj'
+        button: 'Generi ligilon al interŝanĝeblaj formoj'
         header: 'Interŝanĝeblaj formoj'
         raw: 'interŝanĝeblaj'
     generated: 'Ĉi tiuj pronomoj estas kreitaj per generilo. La teamo de Pronomejo.net ne respondecas pri ili.'
@@ -251,8 +254,8 @@ terminology:
             to=|/terminologio?filter=iĉismo|}sufikson «-iĉ»{/link} kaj distingas inter {#link
             to=|/terminologio?filter=genro|}genro{/link} kaj {#link to=|/terminologio?filter=sekso|}sekso{/link}. Multaj
             terminoj kaj la maniero esperantigi anglalingvajn terminojn venas el la «{#link
-            to=|https://tersiso.net/|}Terminaro pri Seksa Identeco kaj Seksa Orientiĝo{/link}» de Markos KRAMER kaj Robin
-            VAN DER VLIET (kiu mem unuavice uzas la radikon «seks» celante genron).
+            to=|https://tersiso.net/|}Terminaro pri Seksa Identeco kaj Seksa Orientiĝo{/link}» de Markos Malke KRAMER kaj
+            Robin VAN DER VLIET (kiu mem unuavice uzas la radikon «seks» celante genron).
         - >
             La difinoj estas bazitaj ĉefe sur la anglalingva terminaro de {#link
             to=|https://en.pronouns.page/terminology|}Pronouns.page{/link}. Memoru, ke pro sia naturo identecoj estas
@@ -1526,7 +1529,7 @@ calendar:
         xenogender_day: 'Tago de Videbleco de Ksenogenruloj'
         hate_crime_awareness_week: 'Semajno de Scio pri Malam-Krimo'
         deaf_awareness_week: 'Semajno de Scio pri Surdaj GLAT-uloj'
-        stonewall_day: 'Datreveno de la {#link to=|https://eo.wikipedia.org/wiki/Ribelo_de_Stonewall|}Ribelo de Stonewall{/link}'
+        stonewall_day: 'La datreveno de la {#link to=|https://eo.wikipedia.org/wiki/Ribelo_de_Stonewall|}ribelo de Stonewall{/link}'
         bi_creators_day: 'Tago de Ambaŭseksemaj Aŭtoroj'
         genderfluid_day: 'Tago de Videbleco de Genrofluuloj'
         mena_lesbian_day: 'Fiertago de Okcident-Aziaj kaj Nord-Afrikaj Lesboj kaj Kvirulinoj'
@@ -1547,7 +1550,7 @@ calendar:
     image:
         header: 'Elŝutu bildon'
     headerLong: 'Kvirkalendaro'
-    banner: 'Hodiaŭ estas jenaj celebrindaj aŭ memorindaj okazaĵoj'
+    banner: 'Hodiaŭ estas jenaj festindaj aŭ memorindaj okazaĵoj'
     celebrating_custom: 'okazas'
     celebrating_day: 'okazas je la'
     celebrating_week: 'okazas inter la'
