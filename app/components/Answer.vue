@@ -25,7 +25,7 @@ defineExpose({ focus });
 
 <template>
     <details
-        v-if="$te(`${base}.${question}`)"
+        v-if="$te(`${base}.${question}`) || $te(`${base}.${question}`, true)"
         ref="details"
         :class="['border mb-3', small ? 'small' : '']"
         itemscope

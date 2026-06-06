@@ -1,0 +1,3 @@
+<template>
+    <SupporterBadge link />
+</template>

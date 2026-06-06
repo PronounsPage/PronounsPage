@@ -153,6 +153,17 @@ const impersonate = async (email: string) => {
                     ]"
                 />
                 <AdminDashboardCard
+                    v-if="stats && $isGranted(PermissionAreas.Superuser)"
+                    v-show="!filterAttention"
+                    icon="gem"
+                    header="Supporters"
+                    :counts="[
+                        { name: 'monthly', count: stats.overall.subscriptions.activeMonthly },
+                        { name: 'yearly', count: stats.overall.subscriptions.activeYearly },
+                        { name: 'expired', count: stats.overall.subscriptions.expired },
+                    ]"
+                />
+                <AdminDashboardCard
                     v-show="!filterAttention && $isGranted(PermissionAreas.Panel)"
                     icon="bell"
                     header="Email notifications"

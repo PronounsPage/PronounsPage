@@ -296,7 +296,7 @@ const addBrackets = (str: string): string => {
         </div>
 
         <TabsNav
-            :tabs="['general', 'cards', 'socials', 'circles', 'blocks', 'backup']"
+            :tabs="['general', 'cards', 'socials', 'supporter', 'circles', 'blocks', 'backup']"
             pills
             showheaders
             navclass="mb-3 border-bottom-0"
@@ -592,6 +592,14 @@ const addBrackets = (str: string): string => {
                         </li>
                     </ul>
                 </Loading>
+            </template>
+
+            <template #supporter-header>
+                <Icon v="gem" />
+                <T>supporter.header</T>
+            </template>
+            <template #supporter>
+                <SupporterWidget />
             </template>
 
             <template #circles-header>

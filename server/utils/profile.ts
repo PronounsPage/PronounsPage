@@ -263,8 +263,10 @@ export const fetchProfiles = async (
     optsArg: ProfileOptions | undefined = undefined,
 ): Promise<Record<string, Partial<Profile>>> => {
     const opts = optsArg ?? new ProfileOptions({});
-    const user = await db.get<Pick<UserRow, 'id'>>(SQL`
-        SELECT id FROM users WHERE usernameNorm = ${Normalise.profile(username)}
+    const user = await db.get<Pick<UserRow, 'id' | 'activeSubscription'>>(SQL`
+        SELECT id, activeSubscription
+        FROM users
+        WHERE usernameNorm = ${Normalise.profile(username)}
     `);
     if (!user) {
         return {};
@@ -370,6 +372,7 @@ export const fetchProfiles = async (
                 );
             }),
             visibility: profile.visibility,
+            supporter: propv('activeSubscription', () => !!user.activeSubscription),
             access: true,
             lastUpdate: propv('lastUpdate', () => profile.lastUpdate),
         };
@@ -552,6 +555,13 @@ export const fetchProfilesRoute = async (
         profiles[locale] = applyProfileVisibilityRules(authUser, profile, true);
     }
 
+    if (isAdmin) {
+        const row = await db.get<{ subscriptionData: string | null }>(SQL`
+            SELECT subscriptionData FROM users WHERE id = ${user.id}
+        `);
+        profileUser.subscriptionData = row?.subscriptionData ? JSON.parse(row.subscriptionData) : null;
+    }
+
     return { ...profileUser, profiles };
 };
 
@@ -633,6 +643,7 @@ export type SaveProfile = Omit<
     | 'lastUpdate'
     | 'id'
     | 'access'
+    | 'supporter'
 >
 & Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
@@ -762,5 +773,6 @@ export type ProfileExportProfile = Omit<
     | 'lastUpdate'
     | 'id'
     | 'access'
+    | 'supporter'
 >
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;

@@ -21,7 +21,7 @@ import { useMainStore } from '~/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks'
-    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access' | 'supporter'> {
     birthday: Date | null;
 }
 
