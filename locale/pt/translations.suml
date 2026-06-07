@@ -443,8 +443,8 @@ contact:
                 - 'as áreas em que você gostaria de contribuir.'
     header: 'Contato'
     groups:
-        calendar: 'Bot Calendário Queer'
-        shop: 'Merchandising'
+        calendar: 'Bot do Calendário Queer'
+        shop: 'Produtos'
     contribute:
         header: 'Contribua'
         intro: >
@@ -695,7 +695,7 @@ profile:
         defaults: 'Restaurar valores padrão'
         propagate: 'Salvar alterações em seus cartões em todas as línguas'
     timezone:
-        time: 'São {$time} de um(a) {$weekday} em meu fuso horário'
+        time: 'São {$time} de um(a) {$weekday} no meu fuso horário'
         areas:
             America: 'América'
             Africa: 'África'
@@ -715,7 +715,7 @@ profile:
             Se você preencher este campo, seu cartão mostrará para as pessoas {#bold}o horário atual de onde você
             mora{/bold}. Opcionalmente, você também pode escolher mostrar sua localização aproximada.
         publishLocation: 'Publicar a área em seu cartão'
-        approximate: 'É apenas uma localização aproximada'
+        approximate: 'Localização aproximada'
     opinion:
         yes: 'Claro'
         jokingly: 'Na brincadeira'
@@ -724,6 +724,14 @@ profile:
         no: 'Não'
     opinions:
         header: 'Legenda/opiniões'
+        info: >
+            Você pode categorizar vários itens de seu perfil (como {#icon name=signature /} Nomes, {#icon name=tags /}
+            Pronomes e {#icon name=scroll /} Palavras) usando opiniões usadas aqui. Existem cinco por padrão, porém você
+            pode adicionar opiniões customizadas. {#break /} O sentimento ajuda o aplicativo a entender como a descrição
+            em linguagem acessível deve ser traduzida em valores que os computadores possam usar. Por exemplo, os três
+            primeiros usos de pronomes que obtiverem a classificação mais alta, de acordo com o sentimento, serão
+            exibidos junto com a pré-visualização do seu perfil.
+        icon: 'Ícone'
         custom: 'customizados, adicionados por usuárie:'
         description: 'Descrição'
         colour: 'Cor da fonte'
@@ -745,6 +753,7 @@ profile:
             italics: 'Itálico'
             small: 'Pequeno'
             spoiler: 'Ocultado (spoiler, aviso de conteúdo) '
+        sentiment: 'Sentimento'
         validation:
             missingIcon: 'Ícone é necessário'
             missingDescription: 'Descrição é necessária'
@@ -773,7 +782,7 @@ profile:
         description: 'Só você pode ver esta seção'
     language:
         header: 'Idioma'
-        description: 'O cartão de @{$username} também está disponível nas seguintes linguagens'
+        description: 'O cartão de @{$username} também está disponível nos seguintes idiomas'
     sensitive:
         header: 'Aviso de conteúdo'
         info: >
@@ -793,10 +802,10 @@ profile:
         description: '(opcional) Uma pequena descrição do rótulo'
         label: 'Nome do rótulo'
     share:
-        customise: 'Customize o link'
+        customise: 'Personalize o endereço'
         atAlternative: 'Use a notação /u/'
         pronouns: 'Incluir pronomes'
-        local: 'Linkar para esta versão de linguagem'
+        local: 'Atalho para a versão deste idioma'
     backup:
         header: 'Backup de cartões'
         headerShort: 'Backup'
@@ -1031,6 +1040,9 @@ terms:
 
 privacy:
     header: 'Política de Privacidade' # TODO
+
+ai-policy:
+    header: 'Política de IA'
 
 admin:
     header: 'Painel de Admins'
