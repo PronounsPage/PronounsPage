@@ -296,7 +296,7 @@ const addBrackets = (str: string): string => {
         </div>
 
         <TabsNav
-            :tabs="['general', 'cards', 'socials', $isGranted(PermissionAreas.Superuser) ? 'supporter' : undefined, 'circles', 'blocks', 'backup']"
+            :tabs="['general', 'cards', 'socials', 'supporter', 'circles', 'blocks', 'backup']"
             pills
             showheaders
             navclass="mb-3 border-bottom-0"

@@ -2292,7 +2292,7 @@ supporter:
                     • {#bold}Provide mutual support{/bold} for our community through dedicated initiatives.{#break/}
                     • {#bold}Push for progressive legislation{/bold}, leveraging our firsthand experience from Poland and beyond.
         multiple:
-            question: 'Can i buy multiple subscriptions?'
+            question: 'Can I buy multiple subscriptions?'
             answer:
                 - >
                     Yes! You can purchase as many as you’d like. Simply click the + button next to the plan

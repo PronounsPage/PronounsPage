@@ -4,7 +4,7 @@ import { computed } from 'vue';
 
 import type { TermsEntryBasics } from '#shared/classes.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
-import { buildImageUrl, PermissionAreas } from '#shared/helpers.ts';
+import { buildImageUrl } from '#shared/helpers.ts';
 import { resolveOpinion } from '#shared/opinions.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
@@ -99,7 +99,7 @@ const usedOpinions = computed(() => {
                                     <T>contact.team.member</T>
                                 </nuxt-link>
                             </li>
-                            <li v-if="profile.supporter && $isGranted(PermissionAreas.Superuser)" class="list-inline-item">
+                            <li v-if="profile.supporter" class="list-inline-item">
                                 <SupporterBadge link />
                             </li>
                             <li v-if="user.personally" class="list-inline-item">
