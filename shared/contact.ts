@@ -78,6 +78,12 @@ export const socialLinks: GroupedLinks = {
         //     url: 'https://twitter.com/PronounsPage',
         //     headline: '@PronounsPage',
         // },
+        tiktok: {
+            icon: 'tiktok',
+            iconSet: 'b',
+            url: 'https://tiktok.com/@en.pronouns.page',
+            headline: 'tiktok.com/@en.pronouns.page',
+        },
     },
 
     polish: {
@@ -110,12 +116,12 @@ export const socialLinks: GroupedLinks = {
             url: 'https://facebook.com/neutratywy',
             headline: 'fb.com/neutratywy',
         },
-        tiktok: {
-            icon: 'tiktok',
-            iconSet: 'b',
-            url: 'https://tiktok.com/@neutratywy',
-            headline: 'tiktok.com/@neutratywy',
-        },
+        // tiktok: {
+        //     icon: 'tiktok',
+        //     iconSet: 'b',
+        //     url: 'https://tiktok.com/@neutratywy',
+        //     headline: 'tiktok.com/@neutratywy',
+        // },
     },
 
     calendar: {
