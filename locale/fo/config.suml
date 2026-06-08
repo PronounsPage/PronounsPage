@@ -321,6 +321,10 @@ links:
     zine:
         enabled: false
 
+blog:
+    enabled: true
+    route: 'bloggur'
+
 contact:
     enabled: true
     route: 'samband'
