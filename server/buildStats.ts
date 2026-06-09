@@ -135,6 +135,7 @@ export interface OverallStatsData {
     plausible: PlausibleData | undefined;
     cardsQueue: number;
     linksQueue: number;
+    subscriptions: { activeMonthly: number; activeYearly: number; expired: number };
 }
 
 interface LocaleModuleStats {
@@ -205,6 +206,11 @@ export const calculateStats = async (
             plausible: await checkPlausible('https://pronouns.page'),
             cardsQueue,
             linksQueue,
+            subscriptions: {
+                activeMonthly: (await db.get('SELECT count(*) AS c FROM users WHERE activeSubscription = 1 AND subscriptionData LIKE \'%"plan":"monthly"%\'') as { c: number }).c,
+                activeYearly: (await db.get('SELECT count(*) AS c FROM users WHERE activeSubscription = 1 AND subscriptionData LIKE \'%"plan":"yearly"%\'') as { c: number }).c,
+                expired: (await db.get('SELECT count(*) AS c FROM users WHERE activeSubscription = 0 AND subscriptionData IS NOT NULL AND subscriptionData != \'{}\'') as { c: number }).c,
+            },
         },
     });
 

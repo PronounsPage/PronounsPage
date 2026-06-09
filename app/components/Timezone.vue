@@ -40,7 +40,7 @@ const update = () => {
             <T
                 :params="{
                     time: dt.toLocaleString(DateTime.TIME_SIMPLE),
-                    weekday: formatWeekday(dt.weekday),
+                    weekday: formatWeekday(dt),
                 }"
             >
                 profile.timezone.time

@@ -47,6 +47,9 @@ export default () => {
             return null;
         }
         const dt = DateTime.local().setZone(tz);
+        if (!dt.isValid) {
+            return null;
+        }
 
         return {
             timezone,
@@ -55,8 +58,7 @@ export default () => {
             displayLocation,
             icon: CONTINENT_ICONS[area],
             offset: dt.offset,
-            // @ts-expect-error: DateTime.ts: number not in typings but in code (probably version mismatch)
-            offsetFormatted: tz.formatOffset(dt.ts, 'short'),
+            offsetFormatted: tz.formatOffset(dt.toMillis(), 'short'),
             short: dt.offsetNameShort,
             long: dt.offsetNameLong,
         };

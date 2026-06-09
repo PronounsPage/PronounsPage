@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { fetchJson } from '#shared/fetchJson.ts';
 import { blogCensusGroupInjectionKey } from '#shared/injectionKeys.ts';
-import { fetchJson } from '~~/src/fetchJson.ts';
 
 const props = defineProps<{
     filename: string;
