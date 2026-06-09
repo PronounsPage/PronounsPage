@@ -62,11 +62,12 @@ export default defineCommand({
 
         console.log('--- Fetching ids to warn ---');
 
-        const usersA = await db.all<Pick<User, 'id' | 'username' | 'email' | 'bannedReason'>>(`
+        const usersToWarn = await db.all<Pick<User, 'id' | 'username' | 'email' | 'bannedReason'>>(`
             SELECT u.id, u.username, u.email, u.bannedReason
             FROM users u
             WHERE
                 inactiveWarning IS NULL
+                AND u.activeSubscription = 0
                 AND (
                     (
                         u.id NOT IN (SELECT DISTINCT p.userId FROM profiles p)
@@ -76,11 +77,11 @@ export default defineCommand({
                 )
         `);
 
-        console.log(usersA.length);
+        console.log(usersToWarn.length);
 
         const translator = await loadTranslator('en');
 
-        for (const user of usersA) {
+        for (const user of usersToWarn) {
             console.log('warn', user);
             if (argv.execute) {
                 try {
@@ -118,7 +119,7 @@ export default defineCommand({
 
         console.log('--- Fetching ids to remove ---');
 
-        const usersB = await db.all<Pick<User, 'id' | 'username' | 'email'>>(`
+        const usersToRemove = await db.all<Pick<User, 'id' | 'username' | 'email'>>(`
             SELECT u.id, u.username, u.email
             FROM users u
             WHERE (
@@ -136,9 +137,9 @@ export default defineCommand({
                 )
         `);
 
-        console.log(usersB.length);
+        console.log(usersToRemove.length);
 
-        for (const user of usersB) {
+        for (const user of usersToRemove) {
             console.log('remove', user);
             if (argv.execute) {
                 await db.get(`DELETE FROM users WHERE id = '${user.id}'`);

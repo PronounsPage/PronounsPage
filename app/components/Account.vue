@@ -223,6 +223,10 @@ const doLogout = async () => {
 const deleteAccount = async () => {
     await dialogue.confirm(translator.translate('user.deleteAccountConfirm'), 'danger');
 
+    if (user.value?.activeSubscription) {
+        await dialogue.confirm(translator.translate('user.deleteAccountSubscriptionConfirm'), 'danger');
+    }
+
     await dialogue.postWithAlertOnError('/api/user/delete');
 
     if (impersonationActive.value) {

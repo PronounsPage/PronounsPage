@@ -234,7 +234,7 @@ const embedCode = computed(() => {
                 </div>
             </section>
 
-            <AdPlaceholder :phkey="['header', null]" />
+            <AdPlaceholder :phkey="['header', 'content-mobile-0']" />
 
             <div class="position-relative">
                 <div
@@ -283,7 +283,7 @@ const embedCode = computed(() => {
 
             <CardsBanner />
 
-            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-1']" />
         </template>
 
         <template #aside-left>

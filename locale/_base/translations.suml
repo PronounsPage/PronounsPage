@@ -705,6 +705,10 @@ user:
         alt: '@{$username}’s Avatar'
     deleteAccount: 'Delete account @{$username}'
     deleteAccountConfirm: 'Are you sure you want to remove your account? This will be irreversible!'
+    deleteAccountSubscriptionConfirm: >
+        You have an active supporter subscription. It will NOT be cancelled automatically – in order to cancel it,
+        go to the “Supporter” tab or click a link from the payment confirmation email.
+        Are you sure you want to remove your Pronouns.page account without having your subscription expire?
     socialConnection:
         header: 'Login methods'
         list: 'Social media connections'
