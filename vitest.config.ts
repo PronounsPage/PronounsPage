@@ -5,37 +5,35 @@ const setupFiles = [
     './test/matchers.ts',
 ];
 
+function defineProjectConfig(name: string, environment: string, miscConfig: Record<string, any> = {}) {
+    return {
+        test: {
+            name,
+            include: [`test/${name}/**/*.test.ts`],
+            environment,
+            alias: {
+                '~~': import.meta.dirname,
+                '~': `${import.meta.dirname}/app`,
+                '#shared': `${import.meta.dirname}/shared`,
+            },
+            hookTimeout: 30_000,
+            setupFiles,
+            ...miscConfig,
+        },
+    };
+}
+
 export default defineConfig({
     test: {
         projects: [
-            {
-                test: {
-                    name: 'unit',
-                    include: ['test/scripts/**/*.test.ts'],
-                    environment: 'node',
-                    alias: {
-                        '~~': import.meta.dirname,
-                        '~': `${import.meta.dirname}/app`,
-                        '#shared': `${import.meta.dirname}/shared`,
-                    },
-                    hookTimeout: 30_000,
-                    setupFiles,
-                },
-            },
-            await defineVitestProject({
-                test: {
-                    name: 'nuxt',
-                    include: ['test/nuxt/**/*.test.ts'],
-                    environment: 'nuxt',
-                    environmentOptions: {
-                        nuxt: {
-                            domEnvironment: 'jsdom',
-                        },
-                    },
+            defineProjectConfig('unit', 'node'),
+            defineProjectConfig('snapshot', 'node'),
+            await defineVitestProject(
+                defineProjectConfig('nuxt', 'nuxt', {
+                    environmentOptions: { nuxt: { domEnvironment: 'jsdom' } },
                     hookTimeout: 45_000,
-                    setupFiles,
-                },
-            }),
+                }),
+            ),
         ],
         reporters: ['default', 'junit'],
         outputFile: 'junit.xml',

@@ -58,12 +58,12 @@ typecheck:
 test unit:
     <<: *vitest
     script:
-        - pnpm vitest --run --coverage --silent --project=unit
-            
+        - pnpm test:ci:unit
+
 test nuxt:
     <<: *vitest
     script:
-        - pnpm vitest --run --coverage --silent --project=nuxt
+        - pnpm test:ci:nuxt
 
 lint:
     <<: *test

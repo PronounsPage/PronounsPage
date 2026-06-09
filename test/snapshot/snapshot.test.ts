@@ -165,7 +165,7 @@ function getLocales() {
         console.debug(`Locales specified via TEST_LOCALES: ${localesToTest.join(', ')}`);
     } else {
         // Discover all locales in the locale directory.
-        const localeDir = join(__dirname, '..', 'locale');
+        const localeDir = join(__dirname, '..', '..', 'locale');
         const localeDirs = readdirSync(localeDir, { withFileTypes: true })
             .filter((name) => {
                 return name.isDirectory() && !name.name.startsWith('_');
@@ -249,7 +249,7 @@ function runTestsForLocale(locale: LocaleCode, index: number) {
                 await rm(join(__dirname, '__snapshots__', locale, file));
             }
 
-            serverProcess = execa('node', [join(__dirname, '..', `.output`, 'server', 'index.mjs')], {
+            serverProcess = execa('node', [join(__dirname, '..', '..', `.output`, 'server', 'index.mjs')], {
                 env: {
                     ...process.env,
                     PORT: port.toString(),
