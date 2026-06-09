@@ -1,11 +1,16 @@
 import { defineVitestProject } from '@nuxt/test-utils/config';
 import { defineConfig } from 'vitest/config';
+import type { TestProjectInlineConfiguration } from 'vitest/config';
 
 const setupFiles = [
     './test/matchers.ts',
 ];
 
-function defineProjectConfig(name: string, environment: string, miscConfig: Record<string, any> = {}) {
+function defineProjectConfig(
+    name: string,
+    environment: string,
+    miscConfig: Partial<TestProjectInlineConfiguration['test']> = {},
+): TestProjectInlineConfiguration {
     return {
         test: {
             name,
