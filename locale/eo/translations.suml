@@ -6,8 +6,11 @@ home:
     link: 'Hejmpaĝo'
     header: 'Pronomoj'
     headerLong: 'Listo de pronomoj'
-    welcome: 'Bonvenon al pronouns.page!'
-    intro: 'Ni kreas fonton de informoj pri nebinara kaj genroneŭtrala lingvo.'
+    welcome: 'Bonvenon al Pronomejo.net!'
+    intro: >
+        Jen esperanta versio de Pronouns.page. Ĉi tie ni kreas fonton de informoj pri genre neŭtrala kaj inkluziva
+        lingvo.
+
     skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
@@ -914,9 +917,8 @@ profile:
         {#link to=|/pronomoj#generator|}la generilo{/link}.
     banner: >
         Vi povas uzi ĉi tiun retejon por krei personan multlingvan karton kun viaj nomoj, pronomoj, identeco, fierflagoj
-        ktp. Vi povos ligi al la karto en viaj sociretejaj priskriboj aŭ en piedlionioj de viaj retpoŝtmesaĝoj. Jen
-        facila maniero por igi onin scii, kiel priparoli vin!
-
+        ktp. Vi povos ligi al la karto en viaj sociretejaj priskriboj aŭ en piedlinioj de viaj retpoŝtmesaĝoj. Jen facila
+        maniero por igi onin scii, kiel priparoli vin!
 share: 'Diskonigi'
 
 crud:
