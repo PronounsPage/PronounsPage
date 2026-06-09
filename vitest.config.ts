@@ -6,12 +6,8 @@ const setupFiles = [
     './test/matchers.ts',
 ];
 
-function defineProjectConfig(
-    name: string,
-    environment: string,
-    miscConfig: Partial<TestProjectInlineConfiguration['test']> = {},
-): TestProjectInlineConfiguration {
-    return {
+function defineProjectConfig(name: string, environment: string): TestProjectInlineConfiguration {
+    const config: TestProjectInlineConfiguration = {
         test: {
             name,
             include: [`test/${name}/**/*.test.ts`],
@@ -21,11 +17,21 @@ function defineProjectConfig(
                 '~': `${import.meta.dirname}/app`,
                 '#shared': `${import.meta.dirname}/shared`,
             },
-            hookTimeout: 30_000,
             setupFiles,
-            ...miscConfig,
+
+            // Changes for the nuxt environment
+            hookTimeout: environment === 'nuxt' ? 45_000 : 30_000,
+            environmentOptions: environment === 'nuxt'
+                ? {
+                        nuxt: {
+                            domEnvironment: 'jsdom',
+                        },
+                    }
+                : undefined,
         },
     };
+
+    return config;
 }
 
 export default defineConfig({
@@ -33,12 +39,7 @@ export default defineConfig({
         projects: [
             defineProjectConfig('unit', 'node'),
             defineProjectConfig('snapshot', 'node'),
-            await defineVitestProject(
-                defineProjectConfig('nuxt', 'nuxt', {
-                    environmentOptions: { nuxt: { domEnvironment: 'jsdom' } },
-                    hookTimeout: 45_000,
-                }),
-            ),
+            await defineVitestProject(defineProjectConfig('nuxt', 'nuxt')),
         ],
         reporters: ['default', 'junit'],
         outputFile: 'junit.xml',
