@@ -11,6 +11,7 @@ install:
 	if [ ! -d "${KEYS_DIR}" ]; then mkdir -p ${KEYS_DIR}; openssl genrsa  -out ${KEYS_DIR}/private.pem 2048; openssl rsa -in ${KEYS_DIR}/private.pem -outform PEM -pubout -out ${KEYS_DIR}/public.pem; fi
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md
+	pnpm store prune
 	pnpm install
 	pnpm prepare-dev
 	pnpm cli db migrate
@@ -37,7 +38,8 @@ build: install
 	pnpm cli sentry release
 
 deploy:
-	pnpm install -P
+	pnpm store prune
+	pnpm install -P --ignore-scripts=false
 	pnpm cli db migrate
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
 
