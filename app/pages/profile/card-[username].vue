@@ -23,6 +23,8 @@ useSimpleHead({
     banner: `api/banner/@${username}.png`,
 }, translator);
 
+const isEmbed = route.query.embed === 'true';
+
 const { data: user } = await useFetch<UserWithProfiles>(`/api/public/v2/profile/get/${encodeURIComponent(username)}?lprops[${config.locale}]=all`, {
     headers: {
         authorization: `Bearer ${route.query.token}`,
@@ -41,7 +43,7 @@ const profile = computed(() => {
 </script>
 
 <template>
-    <Profile v-if="user && profile" :user="user" :profile="profile" is-static>
+    <Profile v-if="user && profile" :user="user" :profile="profile" :is-static="!isEmbed">
         <nuxt-link to="/">
             <h1 class="text-nowrap h5">
                 <span style="font-size: 1.3em;"><Logo /></span>

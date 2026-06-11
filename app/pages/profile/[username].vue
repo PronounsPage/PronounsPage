@@ -211,7 +211,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
 });
 
 const embedCode = computed(() => {
-    return `<iframe src="${getUrlForLocale(config.locale)}/card/@${username.value}" style="border:0; width:100%; height:400px;" loading="lazy" referrerpolicy="no-referrer"><a href="${getUrlForLocale(config.locale)}/@${username.value}" target="_blank" rel="noopener">@${username.value}</a></iframe>`;
+    return `<iframe src="${getUrlForLocale(config.locale)}/card/@${username.value}?embed=true" style="border:0; width:100%; height:400px;" loading="lazy" referrerpolicy="no-referrer"><a href="${getUrlForLocale(config.locale)}/@${username.value}" target="_blank" rel="noopener">@${username.value}</a></iframe>`;
 });
 </script>
 
