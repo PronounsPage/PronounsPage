@@ -8,9 +8,8 @@ home:
     headerLong: 'Listo de pronomoj'
     welcome: 'Bonvenon al Pronomejo.net!'
     intro: >
-        Jen esperanta versio de Pronouns.page. Ĉi tie ni kreas fonton de informoj pri genre neŭtrala kaj inkluziva
+        Jen esperanta versio de Pronouns.Page. Ĉi tie ni kreas fonton de informoj pri genre neŭtrala kaj inkluziva
         lingvo.
-
     skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
@@ -1561,6 +1560,122 @@ calendar:
     full: 'Plena kalendaro'
     onlyFirstDays: 'versio kun markitaj nur la unuaj tagoj de longdaŭraj eventoj'
     start: 'komenco'
+supporter:
+    cta:
+        button: 'Ekabonu'
+        user: 'La abono estos konektita al la konto {#bold}@{$username}{/bold}'
+        anonymous: 'Abonoj estas ligitaj al kontoj. Bonvolu {#link to=|/konto|}ensaluti{/link} por kontinui.'
+    benefits:
+        header: 'Kion donas abono?'
+        noAds: 'Forigon de ĉiuj reklamoj el la angla versio'
+        satisfaction: 'Ĝojon pro subtenado de aliaj kviroj!'
+        noAdsVisitors: 'Forigon de reklamoj el via angla karto por ĉiuj vizitantaj ĝin'
+        adsDisclaimer: '(aliaj lingvoversioj ne havas reklamojn, tamen abonado helpas al ĉiu versio)'
+        badgeAfter: 'ĉe via profilo'
+        badgeBefore: 'Belan insignon de'
+    cost:
+        header: 'Kiom tio kostas?'
+        monthly: '{$price} monate'
+        yearly: '{$price} jare'
+        price:
+            - 'Simple {$monthly} monate aŭ {$yearly} jare!'
+            - 'Kaj se vi volas subteni la projekton {#bold}eĉ pli{/bold}, vi povas ekhavi plurajn abonojn ĉe unu konto.'
+            - 'Kompreneble vi povos nuligi ilin iam ajn.'
+    badge: 'Subtenanto'
+    header: 'Subtena abono'
+    manage:
+        header: 'Priagordu viajn abonojn'
+        createdAt: 'Komenciĝis je la {$date}'
+        renewsAt: 'Rekomenciĝos je la {$date}'
+        endsAt: 'Finiĝos je la {$date}'
+    faq:
+        why:
+            question: 'Kio estas la subtena abono de Pronomejo.net/Pronouns.Page?'
+            answer:
+                - >
+                    Ĝi ebligas al vi subteni nian agadon kaj helpi al ni akiri financan stabilecon kaj sendepenecon disde
+                    teknologiaj firmaegoj kaj komercaj reklamistoj. Ĝi ebligas al la kvira komunumo {#bold}direkte{/bold}
+                    financi kvirajn iniciatojn. Ĝi donas al ni la povon uzi nian plurjaran sperton kaj daŭre batali por
+                    pli inkluziva mondo.
+                - >
+                    Abonantoj {#bold}ricevas belan insignon{/bold} ĉe siaj profiloj kaj {#bold}ne vidas reklamojn{/bold}
+                    ĉe la angla versio de la retejo. Samtempe ili ebligas al ni:{#break/} • {#bold}daŭrigi la
+                    projekton{/bold}{#break/} • {#bold}plivastigi niajn edukajn materialojn{/bold}, por subteni
+                    interkromprenon kaj inkluzivecon{#break/} • {#bold}antaŭenigi aktivismon por kviraj
+                    rajtoj{/bold}{#break/} • {#bold}provizi reciprokan subtenon{/bold} al nia komunumo per diligentaj
+                    iniciatoj{#break/} • {#bold}puŝi leĝdonantoj al enkonduko de progresemaj leĝoj{/bold} utiligante nian
+                    propran sperton el Pollando kaj aliaj lokoj.
+        gift:
+            question: 'Ĉu mi povas donaci abonon al iu alia?'
+            answer:
+                - >
+                    Baldaŭ™️. Ebligo de tio estas ĉe nia listo de farendaĵoj. Se tio gravas al vi, kontaktu nin por
+                    sciigi nin pri tio! Se estos multaj petoj, ni donos al ĉi tiu tasko plian prioritaton.
+        currency:
+            question: 'Kiel tio funkcias por monunuoj malsamaj ol EUR?'
+            answer:
+                - >
+                    Ni devis elekti unu ĉefan monunuon por la vendejo, sed plej probable vi povas pagi per via loka mono
+                    – dum aĉeto ĝi simple konvertiĝos laŭ realtempa kurzo.
+                - 'Memoru, ke kurzoj ŝanĝiĝas kun tempo!'
+        multiple:
+            question: 'Ĉu mi povas aĉeti plurajn abonojn?'
+            answer:
+                - >
+                    Jes! Vi povas aĉeti tiom, kiom vi volas. Simple alklaku la plus-butonon apud la abonoplano kaj elektu
+                    deziratan kvanton. Ĉiu aldona abono direkte kreskigas nian aktivisman kaj edukan agadon.
+                - >
+                    Nuntempe oni povas pagi nur por abono por sia propra konto, tamen ni prilaboras la eblecon donaci
+                    abonon, do baldaŭ oni povos kunhavigi abonojn kun aliaj.
+        cancel:
+            question: 'Kiel nuligi abonon?'
+            answer:
+                - >
+                    Aĉetinte abonon vi vidos la butonon «{#bold}Priagordu viajn abonojn{/bold}» tie, kie vi elektis vian
+                    abonplanon. Ĝi irigos vin al la paĝo de via LemonSqueezy-konto, kie vi povas vidi ĉiujn detalojn de
+                    viaj abonoj. Supre ĉe la langeto «{#bold}Subscription{/bold}» («Abonoj»), alklaku la {#bold}tripunkton
+                    (…){/bold}, kiu estas desktre. Tie vi povas ŝanĝi aŭ nuligi vian abonon.
+        pause:
+            question: 'Ĉu mi povas paŭzigi mian abonon anstataŭ nuligi ĝin?'
+            answer:
+                - >
+                    Ne, paŭzigo ne eblas. Tamen vi ĉiam povas redakti vian abonon (ekz. ŝanĝi inter «monate» kaj «jare»
+                    aŭ ŝanĝi la kvanton de abonoj) same, kiel vi povas nuligi ĝin. La profitoj ne estas tre influataj de
+                    tempo, do vi povas reaboni iam ajn, kiam vi sentos vin preta.
+        proration:
+            question: 'Ĉu vi repagas por neuzita abon-tempo?'
+            answer:
+                - >
+                    Nuligita abono restas aktiva ĝis la fino de la aktuala pag-periodo. Ni ne repagas por neuzita tempo.
+                    Konsiderante la malaltan koston de la abono la administracia peno de parta repago superprezus siajn
+                    utilojn por ambaŭ flankoj.
+                - 'Se vi troviĝas en malbona situacio, ni povus fari escepton; ne hezitu kontakti nin direkte.'
+        privacy:
+            question: 'Kiel estas pritraktataj miaj personaj kaj pagaj datumoj?'
+            answer:
+                - >
+                    Ni uzas {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link} posedatan de la fidinta
+                    pag-provizanto {#link to=|https://stripe.com/|}Stripe{/link}.
+                - >
+                    Eblas legi ties politikon pri privateco {#link to=|https://www.lemonsqueezy.com/privacy|}ĉi
+                    tie{/link} (angle).
+    thanks:
+        - 'Dankegon por subtenado de nia projekto!'
+        - 'Vi helpas al ni sendependiĝi disde teknologiaj firmaegoj kaj komercaj reklamistoj.'
+    description:
+        - 'Ni estas nur kvira retejeto, kiu provas esti helpa, tamen estas kuntenata per glubendo kaj amo…'
+        - >
+            Vi povas helpi nin sendependiĝi disde teknologiaj firmaegoj kaj komercaj reklamistoj: per simpla abono vi
+            povas forigi reklamojn el la angla versio kaj pli!
+        - >
+            Funkciigado de Pronomejo.net/Pronouns.Page konstas monon: kontray serviloj, domajnaj nomoj, servoj, iloj,
+            kompensoj por la tempo de kontribuantoj, peno kaj talento, veturkosto kaj pli. Kaj reklamoj aĉegas – kaj por
+            vi {#link to=|https://avris.it/blog/ads-suck|}kaj por ni{/link} – percipe, ke al la reklamistoj nia komunumo
+            ne tre valoras… (pli pri tio {#link to=|https://en.pronouns.page/blog/happy-little-accident|}ĉi tie{/link}
+            angle)
+        - >
+            Tamen nun estas pliaj eblecoj financi la projekton! Per malmultekosta Patreon-eca abono vi povas subteni la
+            projekton kaj ricevi kelkajn mojosajn profitojn.
 
 supportBanner:
     statement: 'Ni kondamnas militkrimojn.'
