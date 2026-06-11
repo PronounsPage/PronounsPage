@@ -39,7 +39,7 @@ build: install
 
 deploy:
 	pnpm store prune
-	pnpm install -P --ignore-scripts=false
+	pnpm install -P
 	pnpm cli db migrate
 	-redis-cli --scan --pattern "${NUXT_PUBLIC_ENV}:cache:*" | xargs --delimiter "\n" redis-cli DEL
 

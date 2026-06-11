@@ -139,7 +139,7 @@ build:
             - 'server'
             - 'bin'
             - 'shared'
-            - '.npmrc'
+            - 'pnpm-workspace.yaml'
             - '.nvmrc'
             - 'LICENSE.md'
             - 'Makefile'
