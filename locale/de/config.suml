@@ -890,7 +890,8 @@ census:
 supporter:
     badgeOptions:
         - 'Unterstützer*in'
-        - 'Ich unterstütze den Projekt'
+        - 'Ich unterstütze das Projekt'
+        - 'Ich unterstütze Pronomen.net'
         - 'Unterstützer'
         - 'Unterstützerin'
         - 'Unterstützer:in'
