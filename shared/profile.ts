@@ -59,6 +59,7 @@ export interface Profile {
     events: string[];
     customEvents: CustomEvent[];
     visibility: ProfileVisibility;
+    supporterBadge: string | null;
     supporter: boolean;
     access: boolean;
     /**
