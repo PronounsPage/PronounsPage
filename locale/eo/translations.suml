@@ -8,7 +8,7 @@ home:
     headerLong: 'Listo de pronomoj'
     welcome: 'Bonvenon al Pronomejo.net!'
     intro: >
-        Jen esperanta versio de Pronouns.Page. Ĉi tie ni kreas fonton de informoj pri genre neŭtrala kaj inkluziva
+        Jen esperanta versio de Pronouns.page. Ĉi tie ni kreas fonton de informoj pri genre neŭtrala kaj inkluziva
         lingvo.
     skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
@@ -603,6 +603,10 @@ user:
         alt: 'Profilbildo de de @{$username}'
     deleteAccount: 'Forigi la konton @{$username}'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
+    deleteAccountSubscriptionConfirm: >
+        Vi havas aktivan subtenan abonon. Ĝi NE nuliĝos aŭtomate – por nuligi ĝin, iru al la langeto «Subtena abono» aŭ
+        alklaku la ligilon en la pag-konfirma retpoŝtmesaĝo. Ĉu vi certas, ke vi volas forigi vian
+        Pronomejo.net/Pronouns.page-konton ne eksvalidigante vian abonon?
     socialConnection:
         header: 'Ensalutmetodoj'
         list: 'Konekto al sociaj retejoj'
@@ -807,7 +811,7 @@ profile:
             ke vi enlistigis onin. Se vi enskribos ion negativan pri iu, ri povos raporti vin pro ĉikanado. Se konekto en
             via ĉirkaŭularo estas reciproka, ĝi estos markita per la signo {#icon name=|s:shield-check|/}.
     blocks:
-        header: 'Baritaj uzantoj'
+        header: 'Blokitaj uzantoj'
         action: 'Bari ĉi tiun uzanton'
         unblock:
             action: 'Malbloki ĉi tiun personon'
@@ -817,8 +821,8 @@ profile:
         confirm: >
             Ĉu vi certas, ke vi volas bloki la uzanton @{$username}? Vi ne povos vidi viajn kartojn nek aldoni unu la
             alian al viaj ĉirkaŭularoj. Vi povos malbari rin ĉe via konto-paĝo.
-        empty: 'Vi havas neniujn blokitajn kontojn.'
-        instruction: 'Vi povas bloki onin vizitante ties profilon.'
+        empty: 'Nuntempe mankas kontoj blokitaj de vi.'
+        instruction: 'Vi povas bloki personon vizitante ties profilon.'
     sensitive:
         header: 'Averto pri enhavo'
         hide: 'Svagigi la karton'
@@ -1380,20 +1384,110 @@ flags:
     Xenogender: 'Ksenogenra'
 
 flags_alt:
+    -Drag: >
+        Rektangula flago kun tri samlarĝaj vertikalaj strioj: helviola, blanka kaj blua; emblemo sur la blanka kampo:
+        roza krono kun tri pintoj.
     _black-ribbon: 'Nigra rubando'
+    _Butch: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el malhelgriz-blua supre tra
+        blanka meze al viola malsupre.
+    _hrc: 'Kvadrata logotipo kun ruĝa fono kaj roza egalsigno «=»'
     _law: 'Simbolo de paragrafo: «§»'
+    _mspec_lesbians: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: helroza, fuksina, viola, blua, turkisa'
     _red-ribbon: 'Ruĝa rubando'
     _sex-work: 'Malfermita ruĝa ombrelo'
+    Unlabeled: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: helverda, blanka, helblua, heloranĝa'
     _yellow-ribbon: 'Flava rubando'
-    Aromantic: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, griza, nigra'
-    Aromantic_Allosexual: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, flava kaj oranĝa'
-    Asexual: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: nigra, griza, blanka, viola'
-    Sapphic: 'Rektangula flago kun tri egale larĝaj horizontalaj strioj: roza, blanka, roza. En la centro estas viola floro.'
-    Sapphic_: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: viola, roza, flava, verda'
+    _zaimki: 'La logotipo de Pronomejo.net/Pronouns.page: du stiligitaj literoj «P», la unua turnita 180 gradojn'
+    Abroromantic: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: turkiseca verda, pipromenta verda, blanka, roza kaj
+        rozeca ruĝa; videblas kor-formo, ekster kiu ĉiu koloro estas malpli brila.
+    Abrosexual: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: turkiseca verda, pipromenta verda, blanka, roza kaj
+        rozeca ruĝa
+    Achillean: >
+        Rektangula flago kun tri samlarĝaj horizontalaj strioj. La supra kaj la malsupra estas helbluaj kaj la meza estas
+        blanka. En la centro estas helverda floro kun unu verda folio apud ĝi ambaŭflanke
+    Agender: 'Rektangula flago kun sep samlarĝaj horizontalaj strioj: nigra, griza, blanka, citronverda, blanka, griza, nigra'
+    Alloromantic_Asexual: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: ruĝa, helruĝa, blanka, malhelfuksina'
+    Ambiamorous: >
+        Rektangula flago kun tri samlarĝaj horizontalaj strioj formantaj kolortransiron el blua supre tra nigra meze al
+        reuĝa malsupre. En la centro troviĝas la greka simbolo «alfa».
+    Ambiamorous_: >
+        Rektangula flago kun tri samlarĝaj horizontalaj strioj: helblua, nigra, helruĝa. La plej supra kaj malsupraj
+        strioj estas pli brilaj pli proksime al la meza strio. En la centro troviĝas la greka simbolo «alfa».
+    Anarcha-Queer: >
+        Rektangula flago disigita diagonale el la supra-dekstra angulo al la malsupra-maldekstra; la supra-maldekstra
+        parto estas roza kaj la malsupra-dekstra estas nigra
+    Androgyne: 'Rektangula flago kun tri samlarĝaj vertikalaj strioj: roza, viola, blua'
+    Aromantic: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: verda, helverda, blanka, griza, nigra'
+    Aromantic_Allosexual: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: verda, helverda, blanka, flava kaj oranĝa'
+    Asexual: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: nigra, griza, blanka, viola'
+    Biromantic: >
+        Rektangula flago kun jenaj horizontalaj strioj: larĝa roza strio, mallarĝa viola strio kaj larĝa blua strio;
+        videblas kor-formo, ekster kiu ĉiu koloro estas malpli brila.
+    Bisexual: 'Rektangula flago kun jenaj horizontalaj strioj: larĝa roza strio, mallarĝa viola strio kaj larĝa blua strio'
+    Cis_Ally: >
+        Rektangula flago kun kvin samlarĝaj horizontaj strioj: blua, roza, blanka, roza, blua; sur ili estas nigra supren
+        direktita ĉevrono
+    Demiboy: 'Rektangula flago kun sep samlarĝaj horizontalaj strioj: malhelgriza, helgriza, cejana, helgriza, malhelgriza'
+    Demigender: 'Rektangula flago kun sep samlarĝaj horizontalaj strioj: griza, helgriza, helflava, blanka, helgriza, griza'
+    Demigirl: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj: malhelgriza, helgriza, roza, blanka, roza, helgriza,
+        malhelgriza
+    Gay: 'Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola'
+    Greyaromantic: 'Rektangula horizontala flago kun kvin samlarĝaj horizontalaj strioj: verda, griza, blanka, griza, verda'
+    Gynesexual: 'Rektangula flago kun tri samlarĝaj horizontalaj strioj: roza, bruna, verda'
+    LGBTQ: 'Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola'
+    Progress_Pride: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; ĉevrono
+        (triangulo) maldekstre konsistas el de jenaj strioj (el maldekstro): blanka, roza, helblua, bruna nigra
+    Progress_Pride_: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; ĉevrono
+        (triangulo) maldekstre konsistas el malpligranda flava triangulo kun viola malplena cirklo kaj el jenaj strioj
+        (el maldekstro): blanka, roza, helblua, bruna nigra
+    Queer: 'Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola'
+    Queer_: 'Rektangula flago kun ebur-blanka fono kaj du malsupren direktitaj ĉevronoj: helroza kaj iom senkolorigita viola'
+    Queerian: >
+        Rektangula flago kun nigra fono kaj kvar malsupren direktitaj ĉevronoj: ebur-blanka, helroza, blueca viola kaj
+        viola
+    Queerplatonic: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: flava, roza, blanka, griza, nigra'
+    Sapphic: 'Rektangula flago kun tri egale samhorizontalaj strioj: roza, blanka, roza. En la centro estas viola floro.'
+    Sapphic_: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: viola, roza, flava, verda'
     Sexuality_Questioning: >
         Rektangula flago kun horizontalaj strioj: mallarĝaj ruĝa, oranĝa kaj flava, larĝa blanka, mallarĝa turkisa,
         helroza kaj roza
 
+    Straight_Ally: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; sur ili estas
+        supren direktita blanka ĉevrono
+    Toric: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: roza, helroza, helblua, helverda, verda; sur ili estas
+        la Mars-simbolo (♂) kune kun ties neduuma versio (cirklo kaj asterisko)
+    Transfeminine: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el blua supre tra roza meze al
+        blua malsupre
+    Transgender: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: blua, roza, blanka, roza, blua'
+    Transmasculine: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el roza supre tra blua meze al
+        roza malsupre
+    Transneutral: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el blua supre tra flava meze al
+        roza malsupre
+    Trigender: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: roza, viola, verda, viola, roza'
+    Trixic: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: roza, helroza, roz-oranĝa, heloranĝa, oranĝa; sur ili
+        estas la Venus-simbolo (♀) kune kun ties neduuma versio (cirklo kaj asterisko)
+    Two_Spirit: >
+        Rektangula flago kun ses samlarĝaj strioj: nigra, blanka, flava, ruĝa, blua, verda. En la centro troviĝas nigraj
+        simboloj de suno kaj duonluno.
+    Two_Spirit_: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; sur ili du plumoj
+        kaj cirklo
+    Xenogender: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj: ruĝa, helruĝa, oranĝa, flava, blua, helviola, viola. En
+        la centro troviĝas simbolo el nigraj linioj simila al kvar-stria ĉielarko, ties malsupraj flankoj estas
+        konektitaj per nigra horizontala linio. Centre de la simbolo troviĝas samstila invresita kvin-pinta stelo.
 calendar:
     header: 'Kalendaro'
     weekdays:
@@ -1593,10 +1687,10 @@ supporter:
             question: 'Kio estas la subtena abono de Pronomejo.net/Pronouns.Page?'
             answer:
                 - >
-                    Ĝi ebligas al vi subteni nian agadon kaj helpi al ni akiri financan stabilecon kaj sendepenecon disde
-                    teknologiaj firmaegoj kaj komercaj reklamistoj. Ĝi ebligas al la kvira komunumo {#bold}direkte{/bold}
-                    financi kvirajn iniciatojn. Ĝi donas al ni la povon uzi nian plurjaran sperton kaj daŭre batali por
-                    pli inkluziva mondo.
+                    Al vi ĝi estas eblo subteni nian agadon kaj helpi al ni akiri financan stabilecon kaj sendepenecon
+                    disde teknologiaj firmaegoj kaj komercaj reklamistoj. Al la kvira komunumo ĝi estas eblo
+                    {#bold}direkte{/bold} financi kvirajn iniciatojn. Al ni ĝi donas la povon uzi nian plurjaran sperton
+                    kaj daŭre batali por pli inkluziva mondo.
                 - >
                     Abonantoj {#bold}ricevas belan insignon{/bold} ĉe siaj profiloj kaj {#bold}ne vidas reklamojn{/bold}
                     ĉe la angla versio de la retejo. Samtempe ili ebligas al ni:{#break/} • {#bold}daŭrigi la
@@ -1639,7 +1733,7 @@ supporter:
             question: 'Ĉu mi povas paŭzigi mian abonon anstataŭ nuligi ĝin?'
             answer:
                 - >
-                    Ne, paŭzigo ne eblas. Tamen vi ĉiam povas redakti vian abonon (ekz. ŝanĝi inter «monate» kaj «jare»
+                    Ne, paŭzigo ne eblas. Tamen vi ĉiam povas redakti vian abonon (ekz. ŝanĝi inter «monate» kaj «jare»,
                     aŭ ŝanĝi la kvanton de abonoj) same, kiel vi povas nuligi ĝin. La profitoj ne estas tre influataj de
                     tempo, do vi povas reaboni iam ajn, kiam vi sentos vin preta.
         proration:
@@ -1654,7 +1748,7 @@ supporter:
             question: 'Kiel estas pritraktataj miaj personaj kaj pagaj datumoj?'
             answer:
                 - >
-                    Ni uzas {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link} posedatan de la fidinta
+                    Ni uzas {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link} posedatan de la fidinda
                     pag-provizanto {#link to=|https://stripe.com/|}Stripe{/link}.
                 - >
                     Eblas legi ties politikon pri privateco {#link to=|https://www.lemonsqueezy.com/privacy|}ĉi
@@ -1668,15 +1762,14 @@ supporter:
             Vi povas helpi nin sendependiĝi disde teknologiaj firmaegoj kaj komercaj reklamistoj: per simpla abono vi
             povas forigi reklamojn el la angla versio kaj pli!
         - >
-            Funkciigado de Pronomejo.net/Pronouns.Page konstas monon: kontray serviloj, domajnaj nomoj, servoj, iloj,
-            kompensoj por la tempo de kontribuantoj, peno kaj talento, veturkosto kaj pli. Kaj reklamoj aĉegas – kaj por
+            Funkciigado de Pronomejo.net/Pronouns.page konstas monon: por serviloj, domajnaj nomoj, servoj, iloj,
+            kompensoj por la tempo, peno kaj talento de kontribuantoj, veturkostoj kaj pli. Kaj reklamoj aĉegas – kaj por
             vi {#link to=|https://avris.it/blog/ads-suck|}kaj por ni{/link} – percipe, ke al la reklamistoj nia komunumo
             ne tre valoras… (pli pri tio {#link to=|https://en.pronouns.page/blog/happy-little-accident|}ĉi tie{/link}
             angle)
         - >
             Tamen nun estas pliaj eblecoj financi la projekton! Per malmultekosta Patreon-eca abono vi povas subteni la
             projekton kaj ricevi kelkajn mojosajn profitojn.
-
 supportBanner:
     statement: 'Ni kondamnas militkrimojn.'
     links: >
