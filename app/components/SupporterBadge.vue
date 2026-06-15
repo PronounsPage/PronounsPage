@@ -1,7 +1,7 @@
 <script setup lang="ts">
 defineProps<{
     link?: boolean;
-    label?: string;
+    label?: string | null;
 }>();
 </script>
 
