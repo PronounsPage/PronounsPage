@@ -48,7 +48,7 @@ onMounted(async () => {
 <template>
     <div v-if="detected && !dismissed" class="container">
         <div class="alert alert-primary position-relative">
-            <button type="button" class="btn-close position-absolute top-0 end-0 m-2" @click="dismissed = true" style="height: 0.5em; width: 0.5em"/>
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-2" @click="dismissed = true"></button>
             <p>
                 It looks like you might be using an ad blocker. That's totally understandable, nobody likes ads!
                 But they <em>are</em> what keeps this project running… If only one could
@@ -57,7 +57,7 @@ onMounted(async () => {
             <p>
                 Well, good news, we've come up with a different solution!
                 For a small monthly contribution you can not only get rid of ads,
-                but also adorn your card with a pretty <SupporterBadge link/> badge and support our collective's mission
+                but also adorn your card with a pretty <SupporterBadge link /> badge and support our collective's mission
                 of making the language more inclusive and wholesome.
             </p>
             <p class="mb-0">
@@ -69,3 +69,13 @@ onMounted(async () => {
         </div>
     </div>
 </template>
+
+<style scoped lang="scss">
+@import "assets/variables";
+.alert-primary {
+    border-top: 4px solid $primary;
+}
+.btn-close {
+    height: 0.5em; width: 0.5em
+}
+</style>
