@@ -57,6 +57,7 @@ export interface ProfileRow {
     customEvents: string | null;
     lastUpdate: string | null;
     visibility: ProfileVisibility;
+    supporterBadge: string | null;
 }
 
 export interface UserConnectionRow {
