@@ -162,6 +162,9 @@ export default defineEventHandler(async (event) => {
             credentialsLevel: profile.credentialsLevel,
             credentialsName: profile.credentialsName,
             visibility: profile.visibility,
+            supporterBadge: user.activeSubscription && config.supporter?.badgeOptions?.includes(profile.supporterBadge!)
+                ? profile.supporterBadge
+                : null,
         },
     );
 

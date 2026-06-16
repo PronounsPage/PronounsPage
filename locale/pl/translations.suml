@@ -2695,7 +2695,7 @@ supporter:
 
     benefits:
         header: 'Co otrzymujesz?'
-        badgeBefore: 'Piękną etykietkę'
+        badgeBefore: 'Piękną odznakę'
         badgeAfter: 'na swojej wizytówce'
         noAds: 'Brak reklam na całej stronie'
         noAdsVisitors: 'Brak reklam dla osób odwiedzających Twoją wizytówkę'
@@ -2718,6 +2718,12 @@ supporter:
         createdAt: 'Rozpoczęta: {$date}'
         renewsAt: 'Odnowienie: {$date}'
         endsAt: 'Wygaśnie: {$date}'
+
+    card:
+        header: 'Odznaka wsparcia'
+        description: >
+            Jeśli wspierasz Zaimki.pl subskrypcją, tutaj możesz wybrać, którą formę wolisz dla swojej wizytówki.
+
     faq:
         why:
             question: 'Czym jest wspieranie Zaimków subskrypcją?'
@@ -2728,7 +2734,7 @@ supporter:
                     {#italics}bezpośrednie{/italics} finansowanie queerowych inicjatyw. A nam daje siłę, aby rozwijać
                     się, bazując na naszym wieloletnim doświadczeniu, i walczyć o bardziej inkluzywny świat.
                 - >
-                    Subskrypcja daje Ci {#bold}piękną etykietę{/bold} oraz {#bold}brak reklam{/bold} na wersji
+                    Subskrypcja daje Ci {#bold}piękną odznakę{/bold} oraz {#bold}brak reklam{/bold} na wersji
                     anglojęzycznej. A my dzięki temu możemy:{#break/} • {#bold}kontynuować projekt{/bold}{#break/} •
                     {#bold}rozszerzać naszą ofertę edukacyjną{/bold}, aby promować zrozumienie i inkluzywność.{#break/} •
                     {#bold}pchać do przodu aktywizm na rzecz praw osób queerowych{/bold}{#break/} • {#bold}zapewniać

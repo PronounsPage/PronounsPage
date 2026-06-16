@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
     link?: boolean;
+    label?: string | null;
 }>();
 </script>
 
@@ -11,7 +12,8 @@ defineProps<{
         class="badge bg-primary-gradient badge-lg text-white"
     >
         <Icon v="gem" />
-        <T>supporter.badge</T>
+        <span v-if="label">{{ label }}</span>
+        <T v-else>supporter.badge</T>
     </nuxt-link>
 
     <span
@@ -19,7 +21,8 @@ defineProps<{
         class="badge bg-primary-gradient badge-lg text-white"
     >
         <Icon v="gem" />
-        <T>supporter.badge</T>
+        <span v-if="label">{{ label }}</span>
+        <T v-else>supporter.badge</T>
     </span>
 </template>
 

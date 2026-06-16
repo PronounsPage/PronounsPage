@@ -51,6 +51,7 @@ export interface Config {
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
     mutualAid?: Toggable<MutualAidConfig>;
+    supporter?: SupporterConfig;
     /**
      * Configuration to be set if this locale represents a macrolanguage. A
      * macrolanguage is a language that has multiple individual languages that
@@ -796,6 +797,10 @@ interface WorkshopsConfig {
 
 interface SupportConfig {
     enabled: boolean;
+}
+
+interface SupporterConfig {
+    badgeOptions?: string[];
 }
 
 interface UserConfig {

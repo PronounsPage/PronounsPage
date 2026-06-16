@@ -577,6 +577,14 @@ census:
 ads:
     enabled: true
 
+supporter:
+    badgeOptions:
+        - 'Supporter'
+        - 'I support the project'
+        - 'I support Pronouns.page'
+        - 'Supporting the project'
+        - 'Supporting Pronouns.page'
+
 redirects:
     - { from: '^/blog/neutral-language-council$', to: '/team' }
     - { from: '^/dictionary/terminology', to: '/terminology' }
