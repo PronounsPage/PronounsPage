@@ -2085,6 +2085,12 @@ supporter:
         renewsAt: 'Erneut sich am {$date}'
         endsAt: 'Endet am {$date}'
 
+    card:
+        header: 'Emblem'
+        description: >
+            Wenn du Pronomen.net mit einem Abo unterstützt,
+            kannst du auswählen, welche Bezeichnung du für dein Emblem bevorzugst.
+
     faq:
         why:
             question: 'Was ist eine Pronomen.net Unterstützung?'

@@ -1992,6 +1992,12 @@ supporter:
         renewsAt: 'Renews on {$date}'
         endsAt: 'Ends on {$date}'
 
+    card:
+        header: 'Supporter badge'
+        description: >
+            If you're supporting Pronouns.page with a subscription,
+            you can pick which wording you prefer for your badge.
+
     faq:
         why:
             question: 'What is a Pronouns.Page supporter subscription?'
