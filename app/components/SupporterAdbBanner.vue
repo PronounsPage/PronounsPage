@@ -69,3 +69,13 @@ onMounted(async () => {
         </div>
     </div>
 </template>
+
+<style scoped lang="scss">
+@import "assets/variables";
+.alert-primary {
+    border-top: 4px solid $primary;
+}
+.btn-close {
+    height: 0.5em; width: 0.5em
+}
+</style>
