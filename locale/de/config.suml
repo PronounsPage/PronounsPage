@@ -887,6 +887,17 @@ calendar:
 census:
     enabled: false
 
+supporter:
+    badgeOptions:
+        - 'Unterstützer*in'
+        - 'Ich unterstütze das Projekt'
+        - 'Ich unterstütze Pronomen.net'
+        - 'Unterstützer'
+        - 'Unterstützerin'
+        - 'Unterstützer:in'
+        - 'Unterstützery'
+        - 'Unterstützere'
+
 redirects:
     - { from: '^/substantive/terminologie', to: '/terminologie' }
     - { from: '^/deklinationsmuster', to: '/substantive' }

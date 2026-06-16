@@ -57,6 +57,7 @@ export interface ProfileRow {
     customEvents: string | null;
     lastUpdate: string | null;
     visibility: ProfileVisibility;
+    supporterBadge: string | null;
 }
 
 export interface UserConnectionRow {
@@ -372,6 +373,7 @@ export const fetchProfiles = async (
                 );
             }),
             visibility: profile.visibility,
+            supporterBadge: propv('activeSubscription', () => profile.supporterBadge),
             supporter: propv('activeSubscription', () => !!user.activeSubscription),
             access: true,
             lastUpdate: propv('lastUpdate', () => profile.lastUpdate),
@@ -676,6 +678,7 @@ export const saveProfile = async (
         credentialsLevel,
         credentialsName,
         visibility,
+        supporterBadge = null,
         markdown = false,
         events = [],
         customEvents = [],
@@ -715,6 +718,7 @@ export const saveProfile = async (
                 credentialsLevel = ${isGranted() ? credentialsLevel || null : null},
                 credentialsName = ${isGranted() ? credentialsName || null : null},
                 visibility = ${visibility},
+                supporterBadge = ${supporterBadge},
                 card = NULL,
                 cardDark = NULL,
                 lastUpdate = ${ulid()}

@@ -48,7 +48,7 @@ onMounted(async () => {
 <template>
     <div v-if="detected && !dismissed" class="container">
         <div class="alert alert-primary position-relative">
-            <button type="button" class="btn-close position-absolute top-0 end-0 m-2" @click="dismissed = true"></button>
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-2" style="height: 0.5em; width: 0.5em" @click="dismissed = true"></button>
             <p>
                 It looks like you might be using an ad blocker. That's totally understandable, nobody likes ads!
                 But they <em>are</em> what keeps this project running… If only one could

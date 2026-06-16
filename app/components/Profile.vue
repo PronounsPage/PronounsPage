@@ -100,7 +100,7 @@ const usedOpinions = computed(() => {
                                 </nuxt-link>
                             </li>
                             <li v-if="profile.supporter" class="list-inline-item">
-                                <SupporterBadge link />
+                                <SupporterBadge link :label="profile.supporterBadge" />
                             </li>
                             <li v-if="user.personally" class="list-inline-item">
                                 <a

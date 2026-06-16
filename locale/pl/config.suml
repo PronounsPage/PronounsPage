@@ -662,6 +662,16 @@ census:
         2022: !!include config/census/census-2022.suml
         2021: !!include config/census/census-2021.suml
 
+supporter:
+    badgeOptions:
+        - 'Osoba wspierająca'
+        - 'Wspieram Zaimki.pl'
+        - 'Wspierające'
+        - 'Wspierający'
+        - 'Wspierająca'
+        - 'Wspierającu'
+        - 'Wspierającx'
+
 redirects:
     - { from: '^/slowniki/neutratywy$', to: '/neutratywy' }
     - { from: '^/slowniki/dukatywy$', to: '/dukatywy' }
