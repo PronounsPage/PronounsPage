@@ -114,6 +114,49 @@ paths:
         default:
           description: Request/Response Error
           $ref: '#/components/responses/BaseError'
+  /locales:
+    get:
+      tags:
+        - Metadata
+      summary: Retrieve a list of supported locales
+      description: Get a list of all locales supported by the API.
+      parameters:
+        - $ref: '#/components/parameters/Accept'
+      responses:
+        '200':
+          description: A JSON array of supported locales
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  $ref: '#/components/schemas/Locale'
+              example:
+                - code: en
+                  name: English
+                  nameEnglish: English
+                  url: https://en.pronouns.page
+                  published: true
+                  family: germanic
+                  extra: null
+                - code: pl
+                  name: Polski
+                  nameEnglish: Polish
+                  url: https://zaimki.pl
+                  published: true
+                  family: slavic
+                  extra: null
+                - code: lad
+                  name: Ladino
+                  nameEnglish: Ladin
+                  url: https://lad.pronouns.page
+                  published: true
+                  family: romance
+                  extra: Djudezmo
+        default:
+          description: Request/Response Error
+          $ref: '#/components/responses/BaseError'
   /pronouns:
     get:
       tags:
@@ -2329,3 +2372,54 @@ components:
         - message
         - events
         - eventsRaw
+    Locale:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The locale code, typically in the format of a two-letter language code followed by an optional two-letter country code (e.g., "en", "en-US", "fr", "fr-CA").
+          example: en
+        name:
+          type: string
+          description: The name of the locale in its own language.
+          example: English
+        nameEnglish:
+          type: string
+          description: The name of the locale in English.
+          example: English
+        url:
+          type: string
+          description: The URL for this locale
+          example: https://en.pronouns.page/
+        published:
+          type: boolean
+          description: Indicates if the locale is published and available for use.
+          const: true
+        family:
+          type: string
+          description: The language family that the locale belongs to (e.g., "romance", "germanic", "slavic").
+          example: germanic
+          enum: # This is current set but may change in the future as more locales are added
+            - romance
+            - germanic
+            - slavic
+            - constructed
+            - japonic
+            - semitic
+            - vietic
+            - turkic
+            - uralic
+            - finnish
+        extra:
+          type: string
+          description: Any extra information about the locale that may be relevant for display or categorization purposes.
+          example: "Djudezmo"
+          nullable: true
+      required:
+        - code
+        - name
+        - nameEnglish
+        - url
+        - published
+        - family
+        - extra
