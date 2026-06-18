@@ -251,7 +251,7 @@ class Parser {
 
     private parse(): Node {
         let node: Node | undefined = undefined;
-        let match: RegExpMatchArray | null = null;
+        let match: RegExpMatchArray | null;
 
         while (this.isCurrentLineValid) {
             if (this.currentLine.trim().length === 0) {
