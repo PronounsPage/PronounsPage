@@ -2377,7 +2377,7 @@ components:
       properties:
         code:
           type: string
-          description: The locale code, typically in the format of a two-letter language code followed by an optional two-letter country code (e.g., "en", "en-US", "fr", "fr-CA").
+          description: A two-letter language code according to ISO 639-1 or a three-letter language code if no suitable code is assigned by this standard.
           example: en
         name:
           type: string
