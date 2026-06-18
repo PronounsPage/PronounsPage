@@ -200,7 +200,7 @@ process
     .on('uncaughtException', killHandler);
 
 // Initialize.
-let locales: LocaleCode[] = [];
+let locales: LocaleCode[];
 const shouldRunSnapshotTests = process.env.RUN_SNAPSHOT_TESTS === 'true';
 
 if (!shouldRunSnapshotTests) {
