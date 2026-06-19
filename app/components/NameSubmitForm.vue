@@ -77,7 +77,7 @@ defineExpose({ edit, focus });
 </script>
 
 <template>
-    <section v-if="$user()" ref="section" class="px-md-3 scroll-mt-7">
+    <section v-if="$user()" ref="section" class="px-md-3 scroll-mt">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
