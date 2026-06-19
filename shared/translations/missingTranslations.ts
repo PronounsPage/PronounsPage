@@ -125,6 +125,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.exercise?.enabled && keyMatches('pronouns.exercise.')) {
+            return false;
+        }
+
         // locale specific flags
         const match = k.match(localeSpecificFlagAlt);
         if (match && match[1] !== config.locale) {

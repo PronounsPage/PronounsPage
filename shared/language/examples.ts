@@ -9,13 +9,13 @@ import type { Config } from '~~/locale/config.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
 
-interface ExamplePartMorpheme {
+export interface ExamplePartMorpheme {
     type: 'morpheme';
     morpheme: string;
     capitalise?: boolean;
 }
 
-interface ExamplePartNoun {
+export interface ExamplePartNoun {
     type: 'noun';
     stems: Record<string, string>;
     nounClass: NounClassKey;

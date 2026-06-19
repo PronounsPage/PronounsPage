@@ -157,6 +157,45 @@ pronouns:
     grammarTable: 'Table'
     sentence: >
         You can modify the default links so that the URL reads like a sentence; for example:
+    exercise:
+        header: 'Exercise'
+        intro:
+            - >
+                Sometimes, it takes some time and exercise to get adjusted to a new pronoun.
+            - >
+                With this simple game you can fill in the blanks to check and improve your knowledge.
+            - >
+                Changing our speaking and writing habits takes some effort,
+                so don’t be discouraged when you slip up.
+                That’s totally normal, especially in the hustle and bustle of everyday life.
+                But most people will appreciate your efforts of learning,
+                and no learning without some mistakes.
+            - >
+                Practice makes perfect, so let’s go!
+        evaluation:
+            perfect:
+                - 'Perfect!'
+                - >
+                    All of your answers were correct, showing that you have a strong knowledge of that pronoun set!
+                - 'Keep up the good work!'
+            good:
+                - 'Good Job!'
+                - >
+                    Most of your answers were correct, showing that you already know some of this pronoun set which will get even better when you keep practicing!
+            poor:
+                - 'Keep Practicing!'
+                - >
+                    Even though you still make a lot of mistakes,
+                    it shows that you are interested in learning how to speak about the people you care about.
+        tasks:
+            correct: '{$count} correct'
+            left: ', {$count} left'
+        action:
+            start: 'Start'
+            check: 'Check'
+            next: 'Next'
+            finish: 'Finish'
+            restart: 'Restart'
 
 pronunciation:
     play: 'Play audio sample'

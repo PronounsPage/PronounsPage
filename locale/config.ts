@@ -34,6 +34,7 @@ export interface Config {
     pronunciation?: Toggable<PronunciationConfig>;
     sources: Toggable<SourcesConfig>;
     nouns: Toggable<NounsConfig>;
+    exercise?: Toggable<ExerciseConfig>;
     inclusive: Toggable<InclusiveConfig>;
     terminology: Toggable<TerminologyConfig>;
     names: Toggable<NamesConfig>;
@@ -446,6 +447,13 @@ interface NounsConfig {
      * whether the configured locale uses noun conventions in `nouns/nounConventions.suml`
      */
     conventions?: { enabled: boolean };
+}
+
+interface ExerciseConfig {
+    /**
+     * route path for practise (translated)
+     */
+    route: string;
 }
 
 interface NounsDeclensionConfig {

@@ -521,6 +521,10 @@ nouns:
     conventions:
         enabled: true
 
+exercise:
+    enabled: true
+    route: 'üben'
+
 inclusive:
     enabled: false
 
