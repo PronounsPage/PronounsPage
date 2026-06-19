@@ -231,10 +231,10 @@ export const buildPronoun = (
         for (const oldMorphemeVersion of oldMorphemeVersions) {
             if (pronounStrLen === oldMorphemeVersion.length + 2) {
                 const baseArrayWithDowngradedMorphemes = oldMorphemeVersion.map((morpheme) => {
-                    if (morpheme === null || !base) {
+                    if (morpheme === null || !base || base instanceof InterchangeablePronoun) {
                         return null;
                     }
-                    return (base as Pronoun).morphemes[morpheme].map((morphemeValue) => morphemeValue.spelling).join('&');
+                    return base.morphemes[morpheme].map((morphemeValue) => morphemeValue.spelling).join('&');
                 }).concat(baseArray ? baseArray.slice(baseArray.length - 2) : ['0', '']);
                 const uncompressed = compressor.uncompress(pronounStr, baseArrayWithDowngradedMorphemes, config.locale);
                 pronounStr = config.pronouns.morphemes.map((morpheme) => {
