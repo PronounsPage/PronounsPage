@@ -17,10 +17,7 @@ const filter = useFilterWithCategory();
 
 const dictionarytable = useTemplateRef<ComponentExposed<typeof Table>>('dictionarytable');
 watch(filter, () => {
-    if (dictionarytable.value) {
-        dictionarytable.value.reset();
-        dictionarytable.value.focus();
-    }
+    dictionarytable.value?.reset();
 });
 
 const entriesAsyncData = useAsyncData('inclusive', async () => {

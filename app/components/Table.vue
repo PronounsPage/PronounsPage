@@ -56,7 +56,6 @@ defineExpose({
     reset() {
         navigateToPage(0);
     },
-    focus,
 });
 </script>
 
