@@ -50,6 +50,9 @@ const routerOptions: RouterOptions = {
         if (to.hash) {
             return { el: to.hash };
         }
+        if (from.path === to.path) {
+            return undefined;
+        }
         if (import.meta.client && window.innerWidth < LG_BREAKPOINT && !fromNavOrSubmenu && from.matched.length > 0) {
             fromNavOrSubmenu = false;
             return nextTick().then(() => {
@@ -59,9 +62,7 @@ const routerOptions: RouterOptions = {
             });
         }
         fromNavOrSubmenu = false;
-        if (from.path !== to.path) {
-            return { top: 0 };
-        }
+        return { top: 0 };
     },
     routes: async (routes) => {
         if (process.env.TEST) {
