@@ -133,5 +133,5 @@
         "@oxc-parser/binding-darwin-arm64": "^0.102.0",
         "@oxc-transform/binding-darwin-arm64": "^0.102.0"
     },
-    "packageManager": "pnpm@11.5.1"
+    "packageManager": "pnpm@11.8.0"
 }
