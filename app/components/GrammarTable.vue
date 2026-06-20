@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { expandVariantsForSection } from '#shared/language/grammarTables.ts';
-import type { GrammarTableDefinition, Variant, SectionDefinition } from '#shared/language/grammarTables.ts';
+import type { Cell, GrammarTableDefinition, Variant, SectionDefinition } from '#shared/language/grammarTables.ts';
 import { symbolsByNumeri } from '#shared/nouns.ts';
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 
@@ -12,6 +12,8 @@ const props = defineProps<{
 }>();
 
 const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
+
+const config = useConfig();
 
 const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
@@ -32,6 +34,10 @@ const sections = computed(() => {
         return section.variants.length > 0;
     });
 });
+
+const maxMorphemeValueCount = (cell: Cell) => {
+    return Math.max(...cell.map((cp) => props.exampleValues.morphemeValues[cp.morpheme].length));
+};
 
 const rowHeaderCount = computed(() => {
     return Math.max(...sections.value.map((section) => {
@@ -104,18 +110,35 @@ const rowHeaderCount = computed(() => {
                             </template>
                         </template>
                         <td v-for="(cell, index) in variant.cells" :key="index">
-                            <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
-                                <template v-if="cellPartIndex > 0">
-                                    /
+                            <template v-if="config.locale === 'pl' && cell.length > 1">
+                                <template v-for="valueIndex in maxMorphemeValueCount(cell)" :key="valueIndex">
+                                    <br v-if="valueIndex > 1" />
+                                    <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
+                                        <template v-if="cellPartIndex > 0"> / </template>
+                                        <MorphemeVariantsWithPronunciation
+                                            :morpheme="cellPart.morpheme"
+                                            :example-values
+                                            :prefix="cellPart.prefix"
+                                            :suffix="cellPart.suffix"
+                                            :highlights-morphemes="cellPart.highlightsMorphemes"
+                                            :examples
+                                            :fixed-index="valueIndex - 1"
+                                        />
+                                    </template>
                                 </template>
-                                <MorphemeVariantsWithPronunciation
-                                    :morpheme="cellPart.morpheme"
-                                    :example-values
-                                    :prefix="cellPart.prefix"
-                                    :suffix="cellPart.suffix"
-                                    :highlights-morphemes="cellPart.highlightsMorphemes"
-                                    :examples
-                                />
+                            </template>
+                            <template v-else>
+                                <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
+                                    <template v-if="cellPartIndex > 0"> / </template>
+                                    <MorphemeVariantsWithPronunciation
+                                        :morpheme="cellPart.morpheme"
+                                        :example-values
+                                        :prefix="cellPart.prefix"
+                                        :suffix="cellPart.suffix"
+                                        :highlights-morphemes="cellPart.highlightsMorphemes"
+                                        :examples
+                                    />
+                                </template>
                             </template>
                         </td>
                         <td
