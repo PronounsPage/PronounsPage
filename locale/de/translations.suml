@@ -199,6 +199,10 @@ pronouns:
                 wenn du dir sichtbar Mühe machst.
             - >
                 Übung macht Meister*innen, also los geht’s!
+        sound:
+            name: 'Ton'
+            muted: 'Stumm'
+            read: 'Sätze vorlesen'
         evaluation:
             perfect:
                 - 'Perfekt!'

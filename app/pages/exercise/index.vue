@@ -7,7 +7,7 @@ import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.t
 import ExerciseEvaluation from '~/components/exercise/ExerciseEvaluation.vue';
 import { loadPronounExamples } from '~/src/data.ts';
 import { totalTasks } from '~/src/exercise.ts';
-import type { ProcessedExamplePart, Task } from '~/src/exercise.ts';
+import type { SoundSetting, ProcessedExamplePart, Task } from '~/src/exercise.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.exercise),
@@ -18,12 +18,14 @@ const pronounExamples = await loadPronounExamples();
 const pronounPath = useRouteQuery('pronoun');
 
 const pronoun = shallowRef<PronounOrInterchangeablePronoun | undefined>();
+const soundSetting = ref<SoundSetting>('muted');
 
 const tasks = ref<Task[]>([]);
 const isFinished = ref(false);
 
-const start = (selectedPronoun: PronounOrInterchangeablePronoun) => {
+const start = (selectedPronoun: PronounOrInterchangeablePronoun, selectedSoundSetting: SoundSetting) => {
     pronoun.value = selectedPronoun;
+    soundSetting.value = selectedSoundSetting;
     const exampleValues = pronoun.value.toExampleValues();
     const suitableExamples = pronounExamples
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues));
@@ -68,8 +70,18 @@ const restart = () => {
         </h2>
 
         <section>
-            <ExerciseStart v-if="tasks.length === 0" v-model:pronoun-path="pronounPath" @start="pronoun => start(pronoun)" />
-            <ExerciseCard v-else-if="!isFinished" :pronoun="pronoun!" :tasks @finish="isFinished = true" />
+            <ExerciseStart
+                v-if="tasks.length === 0"
+                v-model:pronoun-path="pronounPath"
+                @start="(pronoun, soundSetting) => start(pronoun, soundSetting)"
+            />
+            <ExerciseCard
+                v-else-if="!isFinished"
+                :pronoun="pronoun!"
+                :tasks
+                :sound-setting
+                @finish="isFinished = true"
+            />
             <ExerciseEvaluation v-else :pronoun="pronoun!" :tasks @restart="restart()" />
         </section>
     </Page>

@@ -19,3 +19,6 @@ export const calculateCorrectTasks = (tasks: Task[]) => {
 };
 
 export const totalTasks = 10;
+
+export const soundSettings = ['muted', 'read'];
+export type SoundSetting = typeof soundSettings[number];

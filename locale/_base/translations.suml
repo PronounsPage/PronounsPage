@@ -154,6 +154,10 @@ pronouns:
                 and no learning without some mistakes.
             - >
                 Practise makes perfect, so let’s go!
+        sound:
+            name: 'Sound'
+            muted: 'Muted'
+            read: 'Read sentences aloud'
         evaluation:
             perfect:
                 - 'Perfect!'

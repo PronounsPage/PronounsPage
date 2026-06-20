@@ -2,14 +2,16 @@
 import { onKeyStroke } from '@vueuse/core';
 
 import { useNuxtApp } from '#app';
+import { autoplayPronunciationInjectionKey } from '#shared/injectionKeys.ts';
 import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import ExerciseTask from '~/components/exercise/ExerciseTask.vue';
 import { calculateCorrectTasks } from '~/src/exercise.ts';
-import type { Task } from '~/src/exercise.ts';
+import type { SoundSetting, Task } from '~/src/exercise.ts';
 
 const props = defineProps<{
     pronoun: PronounOrInterchangeablePronoun;
     tasks: Task[];
+    soundSetting: SoundSetting;
 }>();
 
 const emit = defineEmits<{
@@ -17,6 +19,8 @@ const emit = defineEmits<{
 }>();
 
 const { $translator: translator } = useNuxtApp();
+
+provide(autoplayPronunciationInjectionKey, props.soundSetting === 'read');
 
 const glue = ` ${translator.translate('pronouns.or')} `;
 
