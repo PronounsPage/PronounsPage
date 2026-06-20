@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { onKeyStroke } from '@vueuse/core';
+
+import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
+import { calculateCorrectTasks, totalTasks } from '~/src/exercise.ts';
+import type { Task } from '~/src/exercise.ts';
+
+const props = defineProps<{
+    pronoun: PronounOrInterchangeablePronoun;
+    tasks: Task[];
+}>();
+
+const emit = defineEmits<{
+    restart: [];
+}>();
+
+const tasksAnsweredCorrectly = computed(() => calculateCorrectTasks(props.tasks));
+
+onKeyStroke('Enter', () => emit('restart'));
+</script>
+
+<template>
+    <div class="card">
+        <div class="card-header">
+            <T v-if="tasks.length > 0" :params="{ count: tasksAnsweredCorrectly }">pronouns.exercise.tasks.correct</T>
+        </div>
+        <div ref="form" class="card-body">
+            <PronounsShortBanner :pronoun />
+            <T v-if="tasksAnsweredCorrectly === totalTasks">pronouns.exercise.evaluation.perfect</T>
+            <T v-else-if="tasksAnsweredCorrectly >= totalTasks / 2">pronouns.exercise.evaluation.good</T>
+            <T v-else>pronouns.exercise.evaluation.poor</T>
+        </div>
+        <div class="card-footer">
+            <button
+                type="button"
+                class="btn btn-outline-primary w-100"
+                @click="emit('restart')"
+            >
+                <T>pronouns.exercise.action.restart</T>
+            </button>
+        </div>
+    </div>
+</template>
