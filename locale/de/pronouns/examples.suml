@@ -65,7 +65,7 @@
 - 'Hast du {#morpheme name=possessive_determiner_x_a /} Freund*in gesehen?'
 - '{#morpheme name=possessive_determiner_pl_n capitalise=true /} Mitarbeitenden sind hilfsbereit.'
 - 'Den Umfang {#morpheme name=possessive_determiner_pl_g /} Aufgaben kann {#morpheme name=pronoun_n /} leicht bewältigen.'
-- 'Bringe bitte {#morpheme name=possessive_determiner_pl_d /} Haustiere frisches Futter mit.'
+- 'Bringe bitte {#morpheme name=possessive_determiner_pl_d /} Haustieren frisches Futter mit.'
 - 'Wir schätzen {#morpheme name=possessive_determiner_pl_a /} Ideen.'
 - 'Meine Lieblingsfarbe ist violett, {#morpheme name=possessive_pronoun_f_n /} ist gelb.'
 - 'Ich hätte gerne eine Schildkröte, die so aussieht wie {#morpheme name=possessive_pronoun_f_n /}.'
