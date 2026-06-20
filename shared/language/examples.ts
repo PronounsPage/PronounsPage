@@ -1,6 +1,7 @@
 import { MessageFormat } from 'messageformat';
 
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
+import { getPronunciationStringFromMorphemeValue } from '#shared/language/morphemes.ts';
 import type { MorphemeValue, MorphemeValues } from '#shared/language/morphemes.ts';
 import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
 import type { NounStemKey, NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
@@ -158,31 +159,13 @@ export class Example {
         config: Config,
         exampleValues: ExampleValues,
     ): string | undefined {
-        const buildPronunciation = (morpheme: string): string | false | undefined => {
-            const pronunciation = getMorphemeValue(exampleValues, morpheme)?.pronunciation;
-            if (pronunciation === false) {
-                return false;
-            }
-            if (pronunciation !== undefined) {
-                return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
-            }
-
-            const spelling = getMorphemeValue(exampleValues, morpheme)?.spelling;
-            if (config.pronunciation?.ipa && spelling) {
-                return spelling.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c) ? c : `/${c}/`)
-                    .join('');
-            }
-
-            return spelling;
-        };
-
         const pronunciationParts = this.parts(exampleValues).map((part) => {
             if (typeof part === 'string') {
                 return escapePronunciationString(part);
             }
             switch (part.type) {
                 case 'morpheme':
-                    return buildPronunciation(part.morpheme);
+                    return getPronunciationStringFromMorphemeValue(config, getMorphemeValue(exampleValues, part.morpheme));
                 case 'noun':
                     return this.getSpelling(part, exampleValues);
             }

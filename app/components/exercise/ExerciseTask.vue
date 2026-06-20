@@ -1,11 +1,35 @@
 <script setup lang="ts">
+import { escapePronunciationString } from '#shared/helpers.ts';
+import { getPronunciationStringFromMorphemeValue } from '#shared/language/morphemes.ts';
 import type { Task } from '~/src/exercise.ts';
 
-defineProps<{
+const props = defineProps<{
     task: Task;
 }>();
 
 const answers = defineModel<string[]>();
+
+const config = useConfig();
+
+const pronunciation = computed(() => {
+    const pronunciationParts = props.task.parts.map((part) => {
+        if (typeof part === 'string') {
+            return escapePronunciationString(part);
+        }
+        switch (part.type) {
+            case 'morpheme': {
+                const answer = props.task.answers?.[part.inputKey];
+                return getPronunciationStringFromMorphemeValue(config, answer?.solution);
+            }
+            case 'noun':
+                return false;
+        }
+    });
+    if (pronunciationParts.some((part) => part === false)) {
+        return undefined;
+    }
+    return pronunciationParts.join('');
+});
 </script>
 
 <template>
@@ -29,4 +53,5 @@ const answers = defineModel<string[]>();
             <Icon v="times" />
         </span>
     </template>
+    <Pronunciation v-if="task.answers !== undefined && pronunciation" :pronunciation />
 </template>
