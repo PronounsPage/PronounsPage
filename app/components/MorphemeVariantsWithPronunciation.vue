@@ -9,6 +9,7 @@ const props = withDefaults(defineProps<{
     suffix?: MorphemeValue;
     highlightsMorphemes?: Set<string>;
     examples?: Example[];
+    fixedIndex?: number;
 }>(), {
     highlightsMorphemes: (props) => {
         return new Set([props.morpheme]);
@@ -28,16 +29,18 @@ const visibleExamples = computed(() => {
         v-for="(_, morphemeIndex) of exampleValues.morphemeValues[morpheme]"
         :key="morphemeIndex"
     >
-        <template v-if="morphemeIndex > 0">
-            /
+        <template v-if="fixedIndex === undefined || morphemeIndex === fixedIndex">
+            <template v-if="morphemeIndex > 0 && fixedIndex === undefined">
+                /
+            </template>
+            <MorphemeWithPronunciation
+                :morpheme
+                :morpheme-index
+                :example-values
+                :prefix
+                :suffix
+                :examples="visibleExamples"
+            />
         </template>
-        <MorphemeWithPronunciation
-            :morpheme
-            :morpheme-index
-            :example-values
-            :prefix
-            :suffix
-            :examples="visibleExamples"
-        />
     </template>
 </template>
