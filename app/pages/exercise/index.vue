@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { useRouteQuery } from '@vueuse/router';
 
-import { useNuxtApp } from '#app';
 import { randomNumber } from '#shared/helpers.ts';
 import type { Example } from '#shared/language/examples.ts';
-import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
 import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import ExerciseEvaluation from '~/components/exercise/ExerciseEvaluation.vue';
-import { loadPronounExamples, loadPronouns } from '~/src/data.ts';
+import { loadPronounExamples } from '~/src/data.ts';
 import { totalTasks } from '~/src/exercise.ts';
 import type { ProcessedExamplePart, Task } from '~/src/exercise.ts';
 
@@ -15,24 +13,17 @@ definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.exercise),
 });
 
-const { $translator: translator } = useNuxtApp();
-const config = useConfig();
-
-const [pronouns, pronounExamples] = await Promise.all([loadPronouns(config), loadPronounExamples()]);
+const pronounExamples = await loadPronounExamples();
 
 const pronounPath = useRouteQuery('pronoun');
 
-const pronoun = computed(() => {
-    return buildPronoun(pronouns, pronounPath.value as string, config, translator);
-});
+const pronoun = shallowRef<PronounOrInterchangeablePronoun | undefined>();
 
 const tasks = ref<Task[]>([]);
 const isFinished = ref(false);
 
-const start = () => {
-    if (pronoun.value === null) {
-        return;
-    }
+const start = (selectedPronoun: PronounOrInterchangeablePronoun) => {
+    pronoun.value = selectedPronoun;
     const exampleValues = pronoun.value.toExampleValues();
     const suitableExamples = pronounExamples
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues));
@@ -77,9 +68,9 @@ const restart = () => {
         </h2>
 
         <section>
-            <ExerciseStart v-if="tasks.length === 0" @start="start()" />
+            <ExerciseStart v-if="tasks.length === 0" v-model:pronoun-path="pronounPath" @start="pronoun => start(pronoun)" />
             <ExerciseCard v-else-if="!isFinished" :pronoun="pronoun!" :tasks @finish="isFinished = true" />
-            <ExerciseEvaluation :pronoun="pronoun!" :tasks @restart="restart()" />
+            <ExerciseEvaluation v-else :pronoun="pronoun!" :tasks @restart="restart()" />
         </section>
     </Page>
 </template>

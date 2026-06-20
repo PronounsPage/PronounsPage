@@ -1,11 +1,44 @@
 <script setup lang="ts">
 import { onKeyStroke } from '@vueuse/core';
 
+import { useNuxtApp } from '#app';
+import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
+import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
+import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
+import { loadPronouns } from '~/src/data.ts';
+
+const pronounPath = defineModel<string | string[] | undefined | null>('pronounPath', { required: true });
+
 const emit = defineEmits<{
-    start: [];
+    start: [pronoun: PronounOrInterchangeablePronoun];
 }>();
 
-onKeyStroke('Enter', () => emit('start'));
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
+const pronouns = await loadPronouns(config);
+
+const pronoun = computed(() => {
+    if (typeof pronounPath.value !== 'string') {
+        return null;
+    }
+    return buildPronoun(pronouns, pronounPath.value, config, translator);
+});
+
+provide(addPronounInjectionKey, (selectedPronoun) => pronounPath.value = selectedPronoun);
+
+const start = () => {
+    if (pronoun.value) {
+        emit('start', pronoun.value);
+    }
+};
+
+onKeyStroke('Enter', start);
+
+const pronounHeader = useTemplateRef('pronounHeader');
+watch(pronounPath, async () => {
+    pronounHeader.value?.scrollIntoView();
+});
 </script>
 
 <template>
@@ -13,11 +46,28 @@ onKeyStroke('Enter', () => emit('start'));
         <div class="card-body">
             <T>pronouns.exercise.intro</T>
         </div>
+        <div class="px-4">
+            <h3 ref="pronounHeader">
+                <Icon v="tags" />
+                <T>pronouns.header</T>
+            </h3>
+            <template v-if="pronoun === null">
+                <PronounsIndex kinds="with-morphemes" />
+            </template>
+            <div v-else class="d-grid grid-cols-2 align-items-center py-2 gap-2">
+                <PronounsShortBanner :pronoun class="mb-0" />
+                <button type="button" class="btn btn-secondary" @click="pronounPath = null">
+                    <Icon v="redo" />
+                    <T>pronouns.exercise.action.change</T>
+                </button>
+            </div>
+        </div>
         <div class="card-footer">
             <button
                 type="button"
                 class="btn btn-primary w-100"
-                @click="emit('start')"
+                :disabled="pronoun === null"
+                @click="start"
             >
                 <T>pronouns.exercise.action.start</T>
             </button>

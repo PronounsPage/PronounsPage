@@ -173,6 +173,7 @@ pronouns:
             correct: '{$count} correct'
             left: ', {$count} left'
         action:
+            change: 'Change'
             start: 'Start'
             check: 'Check'
             next: 'Next'

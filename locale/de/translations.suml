@@ -220,6 +220,7 @@ pronouns:
             correct: '{$count} richtig'
             left: ', {$count} übrig'
         action:
+            change: 'Ändern'
             start: 'Start'
             check: 'Überprüfen'
             next: 'Weiter'
