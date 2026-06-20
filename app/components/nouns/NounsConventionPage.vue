@@ -29,6 +29,7 @@ const exampleValues = computed(() => {
         morphemeValues: normaliseMorphemeValues(props.nounConvention.morphemes),
         nounConvention: props.nounConvention,
         nounDeclensions: nounsData.declensions,
+        counter: 0,
     };
 });
 

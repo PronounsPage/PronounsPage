@@ -38,7 +38,7 @@ export const checkContainsValidMorphemes = (
     morphemes: string[],
 ) => {
     for (const plural of [false, true]) {
-        const exampleValues = { morphemeValues: {}, plural };
+        const exampleValues = { morphemeValues: {}, plural, counter: 0 };
         const cellParts = getCellParts(grammarTablesDefinition, variantsFromBaseConverter, exampleValues);
         for (const cellPart of cellParts) {
             expect(morphemes).toContain(cellPart.morpheme);
