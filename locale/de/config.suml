@@ -731,6 +731,11 @@ links:
             url: 'https://nibi.space/pronomen'
             headline: 'Nichtbinär-Wiki: Pronomen'
         -
+            icon: 'gamepad-alt'
+            url: 'https://neopronomen.nrw/'
+            headline: 'Dreo – Deutsche Grammatik mit Neopronomen'
+            extra: 'Spielerisches Üben von Neopronomen mit Lückentexten'
+        -
             icon: 'newspaper'
             url: 'https://www.luebeck.de/de/presse/pressemeldungen/view/134698'
             headline: 'Lübeck führt einheitliche geschlechtergerechte Sprache ein'
@@ -886,6 +891,17 @@ calendar:
 
 census:
     enabled: false
+
+supporter:
+    badgeOptions:
+        - 'Unterstützer*in'
+        - 'Ich unterstütze das Projekt'
+        - 'Ich unterstütze Pronomen.net'
+        - 'Unterstützer'
+        - 'Unterstützerin'
+        - 'Unterstützer:in'
+        - 'Unterstützery'
+        - 'Unterstützere'
 
 redirects:
     - { from: '^/substantive/terminologie', to: '/terminologie' }

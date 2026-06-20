@@ -180,6 +180,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.supporter?.badgeOptions && keyMatches('supporter.card.')) {
+            return false;
+        }
+
         if (!config.blog?.enabled && keyMatches('links.blogLatest', 'links.blogFeed', 'links.blogReact', 'links.blogReactAuthRequired')) {
             return false;
         }

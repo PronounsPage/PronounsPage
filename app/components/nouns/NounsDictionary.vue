@@ -24,10 +24,7 @@ const showSubmitForm = computed(() => props.nounConvention === undefined);
 
 const dictionarytable = useTemplateRef('dictionarytable');
 watch(filter, () => {
-    if (dictionarytable.value) {
-        dictionarytable.value.reset();
-        dictionarytable.value.focus();
-    }
+    dictionarytable.value?.reset();
 });
 
 const nounsAsyncData = useAsyncData(

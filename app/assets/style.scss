@@ -226,6 +226,7 @@ form[inert] {
 
 .sticky-top {
     z-index: 98;
+    top: 0.5 * $spacer;
 }
 
 @include media-breakpoint-up('xxl') {
@@ -416,8 +417,11 @@ body:not(.reduced-colours) {
     --bs-badge-font-size: 1rem;
 }
 
-.scroll-mt-7 {
-    scroll-margin-top: 6 * $spacer;
+.scroll-mt {
+    scroll-margin-top: $spacer;
+    @include media-breakpoint-up('lg', $grid-breakpoints) {
+        scroll-margin-top: 6 * $spacer;
+    }
 }
 
 .text-inherit {

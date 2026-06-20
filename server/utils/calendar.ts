@@ -77,7 +77,7 @@ export const eventsSummary = async (config: Config, day: Day, locale: LocaleDesc
     const link = `${locale.url}/${encodeURIComponent(config.calendar!.route!)}/${day}`;
     const image = `${locale.url}/calendar/${locale.code}/${day}.png`;
 
-    let message = null;
+    let message;
     const events = [];
     if (eventsRaw !== undefined && eventsRaw.length > 0) {
         for (const event of eventsRaw) {

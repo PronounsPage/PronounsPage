@@ -1,5 +1,6 @@
 import type { CustomEvent } from './calendar/helpers.ts';
 import type { OpinionWithDescription } from './opinions.ts';
+import type { SubscriptionData } from './supporter.ts';
 import type { ProfileUser, User, V3User } from './user.ts';
 
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
@@ -16,6 +17,7 @@ export interface UserWithProfiles {
     team: string;
     profiles: Record<LocaleCode, Profile>;
     personally: string | null;
+    subscriptionData?: Record<string, SubscriptionData> | null;
 }
 
 export type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linksMetadata' | 'verifiedLinks'> & {
@@ -57,6 +59,8 @@ export interface Profile {
     events: string[];
     customEvents: CustomEvent[];
     visibility: ProfileVisibility;
+    supporterBadge: string | null;
+    supporter: boolean;
     access: boolean;
     /**
      * @format ulid
@@ -107,7 +111,7 @@ export interface RelatedPerson {
     username: string;
 }
 
-export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags'> {
+export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags' | 'supporter'> {
     names: Record<string, number>;
     pronouns: Record<string, number>;
     words: Record<string, number>[];
@@ -115,7 +119,7 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
 }
 
 export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks'
-    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access' | 'supporter'> {
     username: string;
     propagate: string[];
 }

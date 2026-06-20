@@ -29,10 +29,10 @@ export class PronounLibrary {
 
         const pronounGroups: [PronounGroup, Pronoun[]][] = [];
 
-        const pronounKeysLeft = Object.keys(this.pronouns);
+        let pronounKeysLeft = Object.keys(this.pronouns);
 
         for (const group of this.groups) {
-            pronounKeysLeft.filter((key) => !group.pronouns.includes(key));
+            pronounKeysLeft = pronounKeysLeft.filter((key) => !group.pronouns.includes(key));
             pronounGroups.push([group, retrievePronounsFromKeys(group.pronouns)]);
         }
 

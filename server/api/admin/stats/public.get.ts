@@ -6,6 +6,7 @@ interface PublicStats {
     overall: PublicLocaleStats;
     current: Partial<PublicLocaleStats>;
     locales: Record<string, { users: number } & LocaleStatsData>;
+    subscriptions: number;
 }
 
 interface PublicLocaleStats {
@@ -40,6 +41,8 @@ export default defineEventHandler(async (event) => {
         },
         current: {},
         locales: {},
+        subscriptions: (statsAll.overall.subscriptions?.activeMonthly || 0) +
+            (statsAll.overall.subscriptions?.activeYearly || 0),
     };
 
     for (const [locale, localeStats] of Object.entries(statsAll.locales)) {

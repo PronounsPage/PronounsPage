@@ -26,7 +26,7 @@ const examplesByHonorific = [false, true].map((isHonorific) => {
 const selectedPronoun = ref(pronouns[config.pronouns.generator.startPronoun].clone(true));
 const exampleValues = computed(() => selectedPronoun.value.toExampleValues());
 
-const selectedMorpheme = ref('');
+const selectedMorpheme = ref<string | undefined>();
 
 const deduplicatePronounGroup = (pronounGroup: Pronoun[]): Pronoun[] => {
     const dict: Record<string, Pronoun> = {};
@@ -149,15 +149,13 @@ const path = computed((): string | null => {
                 <li v-for="(pronounExample, i) in examplesOfHonorific" :key="i">
                     <template v-for="(part, j) in pronounExample.parts(exampleValues)" :key="j">
                         <span v-if="typeof part === 'string'"><Spelling :text="part" /></span>
-                        <input
+                        <MorphemeValueListInput
                             v-else-if="part.type === 'morpheme'"
-                            v-model="selectedPronoun.morphemes[part.morpheme][0].spelling"
-                            :class="['form-control form-input p-0', { active: selectedMorpheme === part.morpheme }]"
-                            :size="selectedPronoun.morphemes[part.morpheme][0]?.spelling.length || 1"
-                            maxlength="24"
+                            v-model="selectedPronoun.morphemes[part.morpheme]"
+                            :selected="selectedMorpheme === part.morpheme"
                             @focus="selectedMorpheme = part.morpheme"
-                            @blur="selectedMorpheme = ''"
-                        >
+                            @blur="selectedMorpheme = undefined"
+                        />
                     </template>
                 </li>
             </ul>
@@ -188,10 +186,6 @@ const path = computed((): string | null => {
                 </div>
             </div>
         </template>
-        <p class="small">
-            <Icon v="info-circle" />
-            <T>home.generator.alt</T>
-        </p>
         <!-- TODO #136
         <p class="small" v-if="config.pronunciation.enabled && $te('home.generator.pronunciation')">
             <Icon v="info-circle"/>

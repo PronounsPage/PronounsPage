@@ -1,0 +1,18 @@
+overrides:
+  basic-ftp: ^5.3.1
+  minimatch: ^10.2.3
+  fast-xml-parser: ^5.7.0
+  h3: ^1.15.11
+  qs: ^6.15.2
+  rollup: ^4.59.0
+shamefullyHoist: true
+allowBuilds:
+  '@parcel/watcher': true
+  '@sentry/cli': true
+  canvas: true
+  esbuild: true
+  puppeteer: true
+  sharp: true
+  sqlite3: true
+  unrs-resolver: true
+  vue-demi: true

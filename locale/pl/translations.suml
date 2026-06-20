@@ -2661,3 +2661,142 @@ mutualAid:
             Osoby muszą wiedzieć, kogo wspierają.
     flyer:
         basics: 'Wrzucone {$submittedAt} przez'
+
+supporter:
+    badge: 'Osoba wspierająca'
+    header: 'Wsparcie subskrypcją'
+    description:
+        - >
+            Jesteśmy tylko grupką queerów, które starają się być pomocne, ale nas projekt trzyma się tylko dzięki
+            taśmie klejącej i miłości…
+        - >
+            Możesz pomóc nam uniezależnić się od big techu i reklamodawców:
+            w zamian za drobną miesięczną składkę, możesz wyłączyć reklamy (na angielskiej stronie)
+            i uzyskać inne korzyści!
+        - >
+            Utrzymanie projektu Zaimki.pl wymaga środków: na serwery, domeny, usługi, narzędzia,
+            wynagrodzenie za czas, wysiłek i talent osób współtworzących, koszty podróży i wiele więcej.
+            A reklamy ssą – nie tylko dla Was, {#link to=|https://avris.it/blog/ads-suck|}ale też i dla nas{/link} –
+            zwłaszcza że reklamodawcy niezbyt sobie cenią naszą queerową społeczność…
+            (więcej {#link to=|https://en.pronouns.page/blog/happy-little-accident|}tutaj{/link})
+        - >
+            Są jednak inne sposoby na finansowanie projektu!
+            Przystępna subskrypcja w stylu patreona
+            pozwala na bezpośrednie wsparcie projektu.
+    thanks:
+        - >
+            Dziękujemy z całego serca za wspieranie projektu!
+        - >
+            Pomagasz nam uniezależnić się od big techu i reklamodawców.
+    cta:
+        button: 'Kup subskrypcję'
+        user: 'Zostanie powiązana z kontem {#bold}@{$username}{/bold}'
+        anonymous: 'Subskrypcje są powiązane z kontem. Aby kontynuować, {#link to=|/konto|}zaloguj się{/link}.'
+
+    benefits:
+        header: 'Co otrzymujesz?'
+        badgeBefore: 'Piękną odznakę'
+        badgeAfter: 'na swojej wizytówce'
+        noAds: 'Brak reklam na całej stronie'
+        noAdsVisitors: 'Brak reklam dla osób odwiedzających Twoją wizytówkę'
+        adsDisclaimer: '(chodzi o wersję angielskojęzyczną – pozostałe i tak nie mają reklam)'
+        satisfaction: 'Satysfakcję ze wspierania queerowej społeczności!'
+
+    cost:
+        header: 'Ile to kosztuje?'
+        price:
+            - '{$monthly} miesięcznie lub {$yearly} rocznie. To proste!'
+            - >
+                Jeśli chcesz {#italics}jeszcze mocniej{/italics} wesprzeć projekt, możesz wykupić kilka subskrypcji na
+                jedno konto.
+            - 'Możesz oczywiście zrezygnować w dowolnym momencie.'
+        monthly: '{$price}/miesiąc'
+        yearly: '{$price}/rok'
+
+    manage:
+        header: 'Zarządzaj subskrypcją'
+        createdAt: 'Rozpoczęta: {$date}'
+        renewsAt: 'Odnowienie: {$date}'
+        endsAt: 'Wygaśnie: {$date}'
+
+    card:
+        header: 'Odznaka wsparcia'
+        description: >
+            Jeśli wspierasz Zaimki.pl subskrypcją, tutaj możesz wybrać, którą formę wolisz dla swojej wizytówki.
+
+    faq:
+        why:
+            question: 'Czym jest wspieranie Zaimków subskrypcją?'
+            answer:
+                - >
+                    Dla Ciebie to sposób na wsparcie naszej misji oraz na pomoc nam w osiągnięciu finansowej stabilności
+                    i niezależności od gigantów technologicznych i reklamodawców. Dla społeczności queerowej to sposób na
+                    {#italics}bezpośrednie{/italics} finansowanie queerowych inicjatyw. A nam daje siłę, aby rozwijać
+                    się, bazując na naszym wieloletnim doświadczeniu, i walczyć o bardziej inkluzywny świat.
+                - >
+                    Subskrypcja daje Ci {#bold}piękną odznakę{/bold} oraz {#bold}brak reklam{/bold} na wersji
+                    anglojęzycznej. A my dzięki temu możemy:{#break/} • {#bold}kontynuować projekt{/bold}{#break/} •
+                    {#bold}rozszerzać naszą ofertę edukacyjną{/bold}, aby promować zrozumienie i inkluzywność.{#break/} •
+                    {#bold}pchać do przodu aktywizm na rzecz praw osób queerowych{/bold}{#break/} • {#bold}zapewniać
+                    wzajemną pomoc{/bold} naszej społeczności poprzez dedykowane jej inicjatywy{#break/} •
+                    {#bold}naciskać na wprowadzenie progresywnych praw{/bold}, korzystając z naszego bezpośredniego
+                    doświadczenia z Polski i innych miejsc.
+        multiple:
+            question: 'Czy mogę kupić wiele subskrypcji?'
+            answer:
+                - >
+                    Oczywiście! Możesz kupić ich tyle, ile chcesz. Po prostu wybierz przycisk + obok planu i wybierz
+                    pożądaną kwotę. Każda dodatkowa subskrypcja bezpośrednio wspiera naszą edukacyjno-aktywistyczną
+                    misję.
+                - >
+                    Na razie wszystkie subskrypcje są powiązane z Twoim kontem. Pracujemy nad możliwością podarowywania
+                    subskrypcji, aby możliwe było dzielenie się nią z innymi.
+        gift:
+            answer:
+                - >
+                    Wkrótce™️. Implementacja tej funkcji jest na naszej liście zadań. Jeśli to dla ciebie ważne, odezwij
+                    się do nas! Jeśli zapotrzebowanie będzie duże, nadamy temu zadaniu większy priorytet.
+            question: 'Czy mogę sprezentować subskrypcję komuś innemu?'
+        currency:
+            question: 'Jak to działa w przypadku walut innych niż EUR?'
+            answer:
+                - >
+                    Musieliśmy wybrać jedną {#italics}główną{/italics} walutę dla naszego sklepu, ale zakup powinien być
+                    możliwy również w Twojej lokalnej walucie – zostanie ona przeliczona według aktualnego kursu.
+                - 'Pamiętaj, że kursy wymiany walut zmieniają się w czasie!'
+        privacy:
+            question: 'Co dzieje się z moimi prywatnymi danymi i informacjami o płatności?'
+            answer:
+                - >
+                    Używamy {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link}, należącego do {#link
+                    to=|https://stripe.com/|}Stripe{/link} – zaufanego dostawcy usług płatniczych.
+                - >
+                    Możesz zapoznać się z ich polityką prywatności {#link
+                    to=|https://www.lemonsqueezy.com/privacy|}tutaj{/link} (po angielsku).
+        cancel:
+            question: 'Jak zrezygnować z subskrypcji?'
+            answer:
+                - >
+                    Po kupieniu subskrypcji obok swojego planu zobaczyć przycisk {#bold}„Zarządzaj subskrypcją”{/bold}.
+                    Kliknięcie go zabierze Cię do strony Twojego konta LemonSqueezy, gdzie możesz podejrzeć wszystkie
+                    szczegóły swoich subskrypcji. U góry, pod zakładką {#bold}Subscription{/bold}, wybierz {#bold}trzy
+                    kropki (…){/bold} po prawej. Stamtąd możesz zdecydować, czy zaktualizować swoją subskrypcję, czy
+                    zrezygnować z niej.
+        pause:
+            question: 'Czy mogę wstrzymać moją subskrypcję zamiast rezygnowania z niej?'
+            answer:
+                - >
+                    Nie, wstrzymywanie subskrypcji nie jest dostępne. Za to zawsze możesz zaktualizować swoją subskrypcję
+                    (na przykład przełączając ją z miesięcznej na roczną i na odwrót, czy zmieniając liczbę subskrypcji)
+                    w tym samym miejscu, gdzie możesz z niej zrezygnować. Oferowane przez nas korzyści nie są wrażliwe na
+                    czas, po prostu zasubskrybujesz ponownie w odpowiednim dla Ciebie momencie.
+        proration:
+            question: 'Czy oferujecie zwroty pieniędzy za niewykorzystany czas?'
+            answer:
+                - >
+                    Po zrezygnowaniu z subskrypcji jest ona aktywna do końca opłaconego okresu. Nie zwracamy pieniędzy za
+                    niewykorzystany czas. Biorąc pod uwagę niskie koszta subskrypcji, koszty administracyjne częściowych
+                    zwrotów przewyższyłyby korzyści dla nas wszystkich.
+                - >
+                    Jeśli jesteś w trudnej sytuacji, możemy zrobić dla Ciebie wyjątek, nie wstydź się z nami
+                    skontaktować.

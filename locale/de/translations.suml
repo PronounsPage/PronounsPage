@@ -869,7 +869,12 @@ user:
             – wähle dazu unter dem Reiter Anmeldemöglichkeiten den gewünschten Avatar aus.
         alt: 'Avatar von @{$username}'
     deleteAccount: 'Account @{$username} löschen'
-    deleteAccountConfirm: 'Bist sicher, dass du dein Account löschen möchtest? Dies ist nicht rückgängig zu machen!'
+    deleteAccountConfirm: 'Bist sicher, dass du deinen Account löschen möchtest? Dies ist nicht rückgängig zu machen!'
+    deleteAccountSubscriptionConfirm: >
+        Du hast eine aktive Unterstützung. Diese wird NICHT automatisch gekündigt.
+        Um diese zu kündigen, befolge die Hinweise unter „Unterstützung“ in deinem Account
+        oder folge dem Link in der Zahlungsbestätigungsmail.
+        Bist du sicher, dass du deinen Account löschen möchtest ohne deine Unterstützung zu beenden?
     socialConnection:
         header: 'Anmeldemöglichkeiten'
         list: 'Social Media Verbindungen'
@@ -2021,6 +2026,152 @@ calendar:
     full: 'Ganzer Kalender'
     onlyFirstDays: 'bei mehrtägigen Ereignissen nur den jeweils ersten Tag eingetragen'
     start: 'Beginn'
+
+supporter:
+    badge: 'Unterstützer*in'
+    header: 'Unterstützen'
+    description:
+        - >
+            Wir sind bloß eine kleine queere Website, die hoffentlich dir und anderen hilft,
+            allerdings ist sie mit viel Klebeband und Liebe zusammengehalten…
+        - >
+            Durch deinen Beitrag kannst du helfen, uns von großen Tech-Unternehmen und Werbetreibenden unabhängig zu werden
+            – und dabei Werbung (in der englischen Variante) zu deaktivieren und weitere Vorteile zu erhalten!
+        - >
+            Pronomen.net zu betreiben benötigt Geld: für Server, Domänen, Services, Programme,
+            Aufwandsentschädigungen für Zeit und Talent unserer Mitwirkenden, Reisekosten, und vieles mehr.
+            Und Werbung nervt – sowohl für dich {#link to=|https://avris.it/blog/ads-suck|}als auch für uns{/link} –
+            insbesondere, da Werbetreibende unsere Community nicht wertschätzen…
+            (mehr dazu {#link to=|https://en.pronouns.page/blog/happy-little-accident|}in diesem englischen Blogbeitrag{/link})
+        - >
+            Allerdings gibt es jetzt weitere Wege, um dieses Projekt finanziell am Leben zu halten!
+            Mit einem bezahlbaren Beitrag, ähnlich zu Patreon,
+            kannst du sowohl dem Projekt etwas Gutes tun und für dich coole Vorteile erhalten.
+    thanks:
+        - >
+            Vielen Dank für deine Unterstützung des Projekts!
+        - >
+            Du hilfst uns dabei, von großen Tech-Unternehmen und Werbetreibenden unabhängig zu werden.
+    cta:
+        button: 'Unterstützen'
+        user: 'Dies wird mit dem Account {#bold}@{$username}{/bold} verknüpft'
+        anonymous: 'Unterstützungen sind mit einem Account verknüpft. Bitte {#link to=|/account|}logge dich ein{/link}, um fortzufahren.'
+
+    benefits:
+        header: 'Was erhältst du?'
+        badgeBefore: 'Ein hübsches'
+        badgeAfter: 'Emblem für deine Karte'
+        noAds: 'Keine Werbung für dich auf der gesamten Seite'
+        noAdsVisitors: 'Keine Werbung für Besuchende deiner Karte'
+        adsDisclaimer: '(in der englischen Version – alle anderen Sprachen haben ohnehin keine Werbung)'
+        satisfaction: 'Das gute Gefühl, queere Mitmenschen zu unterstützen!'
+
+    cost:
+        header: 'Was kostet es?'
+        price:
+            - >
+                {$monthly}/Monat oder {$yearly}/Jahr. So einfach!
+            - >
+                Wenn du {#italics}darüber hinaus{/italics} das Projekt unterstützen möchtest,
+                kannst du pro Account auch mehrere Unterstützungen erwerben.
+            - >
+                Du kannst, wie es selbstverständlich sein sollte, jederzeit kündigen.
+        monthly: '{$price}/Monat'
+        yearly: '{$price}/Jahr'
+
+    manage:
+        header: 'Verwalte deine Unterstützung'
+        createdAt: 'Startete am {$date}'
+        renewsAt: 'Erneut sich am {$date}'
+        endsAt: 'Endet am {$date}'
+
+    card:
+        header: 'Emblem'
+        description: >
+            Wenn du Pronomen.net mit einem Abo unterstützt,
+            kannst du auswählen, welche Bezeichnung du für dein Emblem bevorzugst.
+
+    faq:
+        why:
+            question: 'Was ist eine Pronomen.net Unterstützung?'
+            answer:
+                - >
+                    Unterstützungen sind eine Möglichkeit, unsere Mission zu fördern,
+                    finanzielle Stabilität zu erlangen und dabei unabhängig von großen Tech-Unternehmen und Werbetreibenden zu werden.
+                    Es ist ein Weg, über dem die queere Community {#italics}direkt{/italics} queere Initiativen finanzieren.
+                    Es befähigt uns auf unserer jahrelangen Erfahrung aufzubauen und für eine inklusivere Welt zu kämpfen.
+                - >
+                    Deine Unterstützung gibt dir ein {#bold}hübsches Emblem{/bold} auf deiner Karte und eine {#bold}werbefreie Erfahrung{/bold}, während wir befähigt werden:{#break/}
+                    • {#bold}Das Projekt am Laufen zu halten{/bold}{#break/}
+                    • {#bold}Unsere Bildungsangebote auszubauen{/bold}, um Verständnis und Inklusion zu fördern.{#break/}
+                    • {#bold}Queeren Aktivismus voranzutreiben.{/bold}{#break/}
+                    • {#bold}Gegenseitige Unterstützung{/bold} für unsere Community durch spezifische Initiativen anzubieten.{#break/}
+                    • {#bold}Uns für progressive Gesetzgebung einzusetzen{/bold}, aufbauend auf unserer Erfahrung aus Polen und darüberhinaus.
+        multiple:
+            question: 'Kann ich mehrere Unterstützungen erwerben?'
+            answer:
+                - >
+                    Ja! Du kannst so viele erwerben wie du möchtest.
+                    Klicke dazu auf die + Schaltfläche direkt neben deinem Beitrag
+                    und wähle die gewünschte Menge.
+                    Jede weitere Unterstützung hilft uns direkt in unserer Mission für Bildung und Aktivismus.
+                - >
+                    Derzeit sind alle Unterstützungen direkt mit deinem Account geknüpft.
+                    Wir arbeiten an einer Option, Unterstützungen zu verschenken,
+                    sodass du bald deine Unterstützung mit anderen teilen kannst.
+        gift:
+            question: 'Kann ich eine Unterstützung verschenken?'
+            answer:
+                - >
+                    Bald™. Dieses Feature ist auf unserer Todo-Liste.
+                    Wenn es für dich wichtig ist, kontaktiere uns und lass es uns wissen!
+                    Wenn Bedarf besteht, werden wir das auch früher angehen.
+        currency:
+            question: 'Wie funktioniert es mit anderen Währungen als EUR?'
+            answer:
+                - >
+                    Wir mussten eine {#italics}hauptsächliche{/italics} Währung für den Shop wählen,
+                    aber du solltest in deiner lokalen Währung bezahlen können –
+                    es wird dann umgerechnet mit einem Echtzeit-Wechselkurs.
+                - >
+                    Bedenke allerdings, dass sich Wechselkurse jederzeit ändern können!
+        cancel:
+            question: 'Wie kündige ich meine Unterstützung?'
+            answer:
+                - >
+                    Nach Erwerb einer Unterstützung siehst du eine Schaltfläche {#bold}„Verwalte deine Unterstützung“{/bold} wo du deinen Plan ausgewählt hast.
+                    Darüber kannst du auf der LemonSqueezy Seite
+                    deine Unterstützungsdetails einsehen.
+                    Wähle oben bei {#bold}Subscriptions{/bold} die {#bold}drei Punkte (…){/bold} rechts an.
+                    Dort kannst du deine Unterstützung ändern oder kündigen.
+        pause:
+            question: 'Kann ich meine Unterstützung auch pausieren anstatt gleich zu kündigen?'
+            answer:
+                - >
+                    Nein, Pausieren ist nicht möglich.
+                    Allerdings kannst du den Turnus und Menge deiner Unterstützung
+                    über den gleichen Weg ändern, wie du kündigen würdest.
+                    Unsere Vorteile sind nicht sehr zeitkritisch,
+                    sodass du jederzeit eine neue Unterstützung abschließen kannst, wenn du dafür bereit bist.
+        proration:
+            question: 'Kann ich eine Erstattung auf den ungenutzten Zeitraum für meine Unterstützung erhalten?'
+            answer:
+                - >
+                    Wenn du kündigst, bleibt deine Unterstützung bis zum Ende des aktuellen Zahlturnus aktiv.
+                    Wir zahlen keine Erstattungen für ungenutzte Zeit aus.
+                    Wegen der geringen Beitragshöhe wäre der administrative Aufwand dafür
+                    größer als der Vorteil für beide Seiten.
+                - >
+                    Im Falle von finanziellen Notlagen, können wir allerdings davon Ausnahmen machen;
+                    bitte kontaktiere uns dazu direkt.
+        privacy:
+            question: 'Wie werden meine persönlichen Daten, insbesondere Zahlungsdaten, behandelt?'
+            answer:
+                - >
+                    Wir nutzen {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link},
+                    welches zu dem vertrauenswürdigen Zahlungsdienstleister {#link to=|https://stripe.com/|}Stripe{/link} gehört.
+                - >
+                    Auf ihrer Seite kannst du ihre {#link to=|https://www.lemonsqueezy.com/privacy|}Datenschutzerklärung{/link} lesen.
 
 supportBanner:
     statement: 'Wir verurteilen Kriegsverbrechen auf das Schärfste.'

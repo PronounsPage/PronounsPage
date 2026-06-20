@@ -705,6 +705,10 @@ user:
         alt: '@{$username}’s Avatar'
     deleteAccount: 'Delete account @{$username}'
     deleteAccountConfirm: 'Are you sure you want to remove your account? This will be irreversible!'
+    deleteAccountSubscriptionConfirm: >
+        You have an active supporter subscription. It will NOT be cancelled automatically – in order to cancel it,
+        go to the “Supporter” tab or click a link from the payment confirmation email.
+        Are you sure you want to remove your Pronouns.page account without having your subscription expire?
     socialConnection:
         header: 'Login methods'
         list: 'Social media connections'
@@ -1931,6 +1935,146 @@ calendar:
     full: 'Full calendar'
     onlyFirstDays: 'version with only the first days of long events marked'
     start: 'start'
+
+supporter:
+    badge: 'Supporter'
+    header: 'Supporter subscription'
+    description:
+        - >
+            We're just a silly queer website that tries to be helpful, but is held together with duct tape and love…
+        - >
+            You can help us become independent from big tech and advertisers:
+            with a simple subscription you can disable ads and get other perks!
+        - >
+            Running Pronouns.page requires money: for servers, domains, services, tools,
+            compensation for contributors' time, effort and talent, travel expenses, and more.
+            And ads suck so much – both for you {#link to=|https://avris.it/blog/ads-suck|}and for us{/link} –
+            especially since advertisers don't value our community too highly…
+            (more on that {#link to=|https://en.pronouns.page/blog/happy-little-accident|}here{/link})
+        - >
+            However, there are now other ways to fund the project!
+            With an affordable patreon-like subscription,
+            you can support the project and get some cool perks in return.
+    thanks:
+        - >
+            Thank you so much for supporting the project!
+        - >
+            You're helping us become independent from big tech and advertisers.
+    cta:
+        button: 'Get the subscription'
+        user: 'It will be connected to account {#bold}@{$username}{/bold}'
+        anonymous: 'Subscription is bound to an account. Please {#link to=|/account|}log in{/link} to continue.'
+
+    benefits:
+        header: 'What you get?'
+        badgeBefore: 'A pretty'
+        badgeAfter: 'badge on your profile'
+        noAds: 'No ads for you on the entire page'
+        noAdsVisitors: 'No ads for visitors of your card'
+        adsDisclaimer: '(in the English version – as all others don’t have ads anyway)'
+        satisfaction: 'Satisfaction of supporting fellow queers!'
+
+    cost:
+        header: 'What does it cost?'
+        price:
+            - >
+                {$monthly}/month or {$yearly}/year. Simple as that!
+            - >
+                But if you want to {#italics}further{/italics} support the project, you may also order multiple subscriptions per account.
+            - >
+                You can, of course, cancel any time.
+        monthly: '{$price}/month'
+        yearly: '{$price}/year'
+
+    manage:
+        header: 'Manage your subscription'
+        createdAt: 'Started on {$date}'
+        renewsAt: 'Renews on {$date}'
+        endsAt: 'Ends on {$date}'
+
+    card:
+        header: 'Supporter badge'
+        description: >
+            If you're supporting Pronouns.page with a subscription,
+            you can pick which wording you prefer for your badge.
+
+    faq:
+        why:
+            question: 'What is a Pronouns.Page supporter subscription?'
+            answer:
+                - >
+                    It's a way for you to support our mission and help us gain financial stability
+                    and independence from big tech and advertisers.
+                    It's a way for the queer community to {#italics}directly{/italics} fund queer initiatives.
+                    It empowers us to build on our years of experience and keep fighting for a more inclusive world.
+                - >
+                    Your subscription gives you a {#bold}pretty profile badge{/bold} and an {#bold}ad-free experience{/bold}, while enabling us to:{#break/}
+                    • {#bold}Keep the project running{/bold}{#break/}
+                    • {#bold}Grow our educational offerings{/bold} to foster understanding and inclusion.{#break/}
+                    • {#bold}Advance queer rights activism.{/bold}{#break/}
+                    • {#bold}Provide mutual support{/bold} for our community through dedicated initiatives.{#break/}
+                    • {#bold}Push for progressive legislation{/bold}, leveraging our firsthand experience from Poland and beyond.
+        multiple:
+            question: 'Can I buy multiple subscriptions?'
+            answer:
+                - >
+                    Yes! You can purchase as many as you’d like. Simply click the + button next to the plan
+                    and select your desired quantity. Every additional subscription
+                    directly fuels our mission of education and activism.
+                - >
+                    For now, all subscriptions are tied to your account.
+                    We’re working on a gifting feature, so you’ll soon be able to share subscriptions with others.
+        gift:
+            question: 'Can I gift a subscription to someone else?'
+            answer:
+                - >
+                    Soon™️. Implementation of this tool is on our TODO list.
+                    If it’s important for you, contact us and let us know! If there is a demand for it,
+                    we will move it up the priorities list.
+        currency:
+            question: 'How does it work with currencies different than EUR?'
+            answer:
+                - >
+                    We had to pick a single {#italics}main{/italics} currency for the shop,
+                    but you should be able to pay using your local currency –
+                    it will be converted on checkout using real-time conversion rate.
+                - >
+                    Keep in mind that conversion rates change over time!
+        cancel:
+            question: 'How do I cancel my subscription?'
+            answer:
+                - >
+                    After you purchasing a subscription, you’ll see a {#bold}"Manage your subscription"{/bold} button
+                    where you selected your plan. Clicking on it will take you to your LemonSqueezy account page,
+                    where you can view all subscription details. 
+                    At the top, under the {#bold}Subscription{/bold} tab, 
+                    click the {#bold}three dots (…){/bold} on the right.
+                    From there, you can choose to update or cancel your subscription.
+        pause:
+            question: 'Can I pause my subscription instead of canceling?'
+            answer:
+                - >
+                    No, pausing is not available. However, you can always update your subscription 
+                    (e.g. switch between monthly/yearly or adjust the number of subscriptions)
+                    using the same process as canceling.
+                    Our perks aren't very time-sensitive, you can simply resubscribe whenever you’re ready.
+        proration:
+            question: 'Do you offer refunds for unused portions of my subscription?'
+            answer:
+                - >
+                    After you cancel, your subscription remains active until the end of the current billing period.
+                    We don’t issue refunds for unused time. Given the low cost of the subscription,
+                    the administrative effort for partial refunds would outweigh the benefit for both of us.
+                - >
+                    If you’re facing an tough situation, we can make exceptions; don’t hesitate to contact us directly.
+        privacy:
+            question: 'How is my personal and payment data handled?'
+            answer:
+                - >
+                    We use {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link}, 
+                    which is owned by a trusted payments provider {#link to=|https://stripe.com/|}Stripe{/link}.
+                - >
+                    You can read their privacy policy {#link to=|https://www.lemonsqueezy.com/privacy|}here{/link}.
 
 supportBanner:
     statement: 'We condemn war crimes.'

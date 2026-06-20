@@ -223,6 +223,10 @@ const doLogout = async () => {
 const deleteAccount = async () => {
     await dialogue.confirm(translator.translate('user.deleteAccountConfirm'), 'danger');
 
+    if (user.value?.activeSubscription) {
+        await dialogue.confirm(translator.translate('user.deleteAccountSubscriptionConfirm'), 'danger');
+    }
+
     await dialogue.postWithAlertOnError('/api/user/delete');
 
     if (impersonationActive.value) {
@@ -296,7 +300,7 @@ const addBrackets = (str: string): string => {
         </div>
 
         <TabsNav
-            :tabs="['general', 'cards', 'socials', 'circles', 'blocks', 'backup']"
+            :tabs="['general', 'cards', 'socials', 'supporter', 'circles', 'blocks', 'backup']"
             pills
             showheaders
             navclass="mb-3 border-bottom-0"
@@ -592,6 +596,14 @@ const addBrackets = (str: string): string => {
                         </li>
                     </ul>
                 </Loading>
+            </template>
+
+            <template #supporter-header>
+                <Icon v="gem" />
+                <T>supporter.header</T>
+            </template>
+            <template #supporter>
+                <SupporterWidget />
             </template>
 
             <template #circles-header>

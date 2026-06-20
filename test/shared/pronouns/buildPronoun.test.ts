@@ -268,6 +268,11 @@ describe('when configured that slashes contain all morphemes', () => {
         expect(actual).toBeDefined();
         expect(actual).toEqual(generatedPronouns.aerWithUnsetPossessivePronoun(config));
     });
+    test('builds generated pronoun with interchangeable morphemes', () => {
+        const actual = buildPronoun(pronouns, 'ae/aer/aer/aers/aerself&aerselves', config, translator);
+        expect(actual).toBeDefined();
+        expect(actual).toEqual(generatedPronouns.aerWithInterchangeableReflexive(config));
+    });
     test('builds nothing if morphemes are missing', () => {
         expect(buildPronoun(pronouns, 'ae/aer/aer/aerself', config, translator)).toBeNull();
     });

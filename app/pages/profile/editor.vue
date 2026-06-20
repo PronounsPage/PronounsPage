@@ -21,7 +21,7 @@ import { useMainStore } from '~/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks'
-    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access' | 'supporter'> {
     birthday: Date | null;
 }
 
@@ -84,6 +84,7 @@ const buildProfile = (profiles: Record<string, Profile>, config: Config): Profil
                 events: profile.events,
                 customEvents: profile.customEvents,
                 visibility: profile.visibility,
+                supporterBadge: profile.supporterBadge ?? config.supporter?.badgeOptions?.[0] ?? null,
             };
         }
     }
@@ -117,6 +118,7 @@ const buildProfile = (profiles: Record<string, Profile>, config: Config): Profil
             events: [],
             customEvents: [],
             visibility: profile.visibility,
+            supporterBadge: profile.supporterBadge ?? config.supporter?.badgeOptions?.[0] ?? null,
         };
     }
 
@@ -144,6 +146,7 @@ const buildProfile = (profiles: Record<string, Profile>, config: Config): Profil
         events: [],
         customEvents: [],
         visibility: ProfileVisibility.Public,
+        supporterBadge: null,
     };
 };
 
@@ -257,6 +260,8 @@ const save = async (): Promise<void> => {
             credentialsLevel: formData.value.credentialsLevel,
             credentialsName: formData.value.credentialsName,
 
+            supporterBadge: formData.value.supporterBadge,
+
             visibility: formData.value.visibility,
 
             propagate: propagate.value,
@@ -323,6 +328,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         'calendar',
                         'sensitive',
                         'visibility',
+                        config.supporter?.badgeOptions?.length ? 'supporter' : undefined,
                         $isGranted(PermissionAreas.Null) ? 'admin' : undefined,
                     ]"
                     pills
@@ -738,6 +744,37 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 @add="(event: string) => formData.events.push(event)"
                             />
                         </section>
+                    </template>
+
+                    <template #supporter-header>
+                        <Icon v="gem" />
+                        <T>supporter.card.header</T>
+                    </template>
+                    <template #supporter>
+                        <p class="small text-muted">
+                            <T>supporter.card.description</T>
+                        </p>
+
+                        <ul class="list-unstyled" :class="{ 'text-muted': !user?.activeSubscription }">
+                            <li
+                                v-for="option in config.supporter!.badgeOptions"
+                                :key="option"
+                                class="my-3"
+                                :style="{ opacity: formData.supporterBadge !== option ? 0.5 : 1 }"
+                            >
+                                <label class="form-check-label">
+                                    <input v-model="formData.supporterBadge" type="radio" :value="option" class="form-check-input" :disabled="!user?.activeSubscription">
+                                    <SupporterBadge :label="option" class="ms-2" />
+                                </label>
+                            </li>
+                        </ul>
+
+                        <p v-if="!user?.activeSubscription">
+                            <nuxt-link :to="{ name: 'supporter' }" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <Icon v="gem" />
+                                <T>supporter.cta.button</T>
+                            </nuxt-link>
+                        </p>
                     </template>
                 </TabsNav>
 

@@ -22,7 +22,7 @@ home:
             Hogy miért is fontos ez? Egyszerű emberi tiszteletből. Nem hívnád Katit "Julcsinak" csak azért, mert neked az a név jobban tetszik, vagy mert "szerinted úgy néz ki, mint egy Julcsi". Még ha a születési anyakönyvében valóban "Julcsi" szerepel, de ő nem szereti, és inkább Katinak szeretné, hogy szólítsuk. Pont ugyanígy van ez a névmásokkal is. Ha nem akarsz tiszteletlen lenni, kérlek, használd a neki megfelelő névmásokat. A különbség csupán az, hogy általában a neveket ismerjük, míg a névmásokat nem. Nevekkel mutatkozunk be, nem névmásokkal — változtassunk ezen!
     pronouns: 'népszerű kifejezések listája'
     generator:
-        header: 'Generator'
+        header: 'Generátor'
         description: >
             Ezt az eszközt arra is használhatod, hogy kitöltsd a mondatok üres részeit, és létrehozz egy linket, amelyet megoszthatsz másokkal.
         button: 'Mutasd a generátort'
@@ -566,6 +566,7 @@ user:
         failed: 'Kérlek, csatlakozz újra a közösségi oldalaidhoz, hogy kijavíthasd a hiányzó avatárt.'
         social: >
             Az összekapcsolt közösségi média fiókjaidból is másolhatsz egy avatárt – csak kattints rá az alábbi listában.
+        alt: '@{$username}nek az Avatar-ja'
     deleteAccount: 'Fiók törlése {$username}'
     deleteAccountConfirm: 'Biztosan eltávolítja a fiókját? Ez visszafordíthatatlan!'
     socialConnection:
@@ -1734,6 +1735,13 @@ calendar:
     full: 'Teljes naptár'
     onlyFirstDays: 'csak a hosszú események első napjait jelölő verzió'
     start: 'kezd'
+
+supporter:
+    benefits:
+        header: 'Mit kap Ön?'
+        badgeBefore: 'Egy szép'
+    cost:
+        header: 'Mennyiben kerül?'
 
 supportBanner:
     links: >

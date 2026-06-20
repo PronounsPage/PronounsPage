@@ -211,7 +211,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
 });
 
 const embedCode = computed(() => {
-    return `<iframe src="${getUrlForLocale(config.locale)}/card/@${username.value}" style="border:0; width:100%; height:400px;" loading="lazy" referrerpolicy="no-referrer"><a href="${getUrlForLocale(config.locale)}/@${username.value}" target="_blank" rel="noopener">@${username.value}</a></iframe>`;
+    return `<iframe src="${getUrlForLocale(config.locale)}/card/@${username.value}?embed=true" style="border:0; width:100%; height:400px;" loading="lazy" referrerpolicy="no-referrer"><a href="${getUrlForLocale(config.locale)}/@${username.value}" target="_blank" rel="noopener">@${username.value}</a></iframe>`;
 });
 </script>
 
@@ -234,7 +234,7 @@ const embedCode = computed(() => {
                 </div>
             </section>
 
-            <AdPlaceholder :phkey="['header', null]" />
+            <AdPlaceholder :phkey="['header', 'content-mobile-0']" />
 
             <div class="position-relative">
                 <div
@@ -283,7 +283,7 @@ const embedCode = computed(() => {
 
             <CardsBanner />
 
-            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-1']" />
         </template>
 
         <template #aside-left>
@@ -451,6 +451,25 @@ const embedCode = computed(() => {
                                 </ul>
                             </Loading>
                         </div>
+                        <template v-if="user.subscriptionData">
+                            <div class="list-group-item pt-3">
+                                <h6>
+                                    <Icon v="gem" /> Supporter subscriptions
+                                </h6>
+                            </div>
+                            <div v-for="subscription in user.subscriptionData" :key="subscription.id" class="list-group-item pt-3">
+                                <ul>
+                                    <li><strong>Subscription ID:</strong> {{ subscription.id }}</li>
+                                    <li><strong>Order ID:</strong> {{ subscription.orderId }}</li>
+                                    <li><strong>Customer ID: </strong> {{ subscription.customerId }}</li>
+                                    <li><strong>Status:</strong> <span :class="`badge bg-${subscription.status === 'active' ? 'success' : 'danger'}`">{{ subscription.status }}</span></li>
+                                    <li><strong>Active:</strong> {{ subscription.active ? '✅' : '❌' }}</li>
+                                    <li><strong>Started on:</strong> {{ subscription.createdAt ? $date(subscription.createdAt) : '—' }}</li>
+                                    <li><strong>Renews on:</strong> {{ subscription.renewsAt ? $date(subscription.renewsAt) : '—' }}</li>
+                                    <li><strong>Ends on:</strong> {{ subscription.endsAt ? $date(subscription.endsAt) : '—' }}</li>
+                                </ul>
+                            </div>
+                        </template>
                     </div>
                 </div>
 

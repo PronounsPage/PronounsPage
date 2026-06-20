@@ -1,6 +1,6 @@
-import { mergeTranslationProposals } from './shared/functions.ts';
-
-import { defineCommand } from '#bin/commands/command.ts';
+import { defineCommand, editor } from '#bin/commands/command.ts';
+import { loadDocument, merge, saveDocument } from '#bin/commands/translation/shared/functions.ts';
+import { DictNode, parse } from '#bin/commands/translation/shared/sumlAst.ts';
 import locales from '~~/locale/locales.ts';
 
 export default defineCommand({
@@ -14,14 +14,23 @@ export default defineCommand({
             type: 'string',
             choices: locales.map((locale) => locale.code),
         })
-        .option('file', {
-            alias: 'f',
-            demandOption: true,
-            describe: 'The .suml file containing the pending translation changes',
-            type: 'string',
-        })
-        .usage('Usage: $0 translation merge -l <locale> -f <file>'),
+        .usage('Usage: $0 translation merge -l <locale>'),
     handler: async (argv) => {
-        await mergeTranslationProposals(argv.locale, argv.file);
+        const proposals = await editor('Paste the proposed translations:');
+        const proposalsDocument = parse(proposals);
+
+        const baseTranslationsDocument = await loadDocument('locale/_base/translations.suml');
+        const localeTranslationsFilename = `locale/${argv.locale}/translations.suml`;
+        const localeTranslationsDocument = await loadDocument(localeTranslationsFilename);
+
+        if (!(proposalsDocument instanceof DictNode) ||
+            !(baseTranslationsDocument instanceof DictNode) ||
+            !(localeTranslationsDocument instanceof DictNode)) {
+            throw new Error('input nodes must be DictNode');
+        }
+
+        merge(proposalsDocument, baseTranslationsDocument, localeTranslationsDocument);
+        await saveDocument(localeTranslationsFilename, localeTranslationsDocument);
+        console.log(`Merged proposals into ${localeTranslationsFilename}`);
     },
 });

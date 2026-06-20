@@ -108,6 +108,7 @@ const drawDefault = async (context: CanvasRenderingContext2D, fontName: string, 
 
 const MODULE_ICONS: Record<string, string> = {
     mutualAid: 'hand-holding-heart',
+    supporter: 'gem',
 };
 
 const drawModule = async (context: CanvasRenderingContext2D, fontName: string, translator: Translator, module: string) => {

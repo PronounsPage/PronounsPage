@@ -9,6 +9,6 @@ export default defineNuxtRouteMiddleware((to) => {
         return new RegExp(redirectConfig.from).test(to.path);
     });
     if (redirect) {
-        return navigateTo(redirect.to);
+        return navigateTo(redirect.to, { external: /^https?:\/\//.test(redirect.to) });
     }
 });
