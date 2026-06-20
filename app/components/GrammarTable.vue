@@ -13,8 +13,6 @@ const props = defineProps<{
 
 const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
 
-const config = useConfig();
-
 const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
 ): Variant[] => {
@@ -110,11 +108,23 @@ const rowHeaderCount = computed(() => {
                             </template>
                         </template>
                         <td v-for="(cell, index) in variant.cells" :key="index">
-                            <template v-if="config.locale === 'pl' && cell.length > 1">
+                            <template v-if="cell.length === 1">
+                                <MorphemeVariantsWithPronunciation
+                                    :morpheme="cell[0].morpheme"
+                                    :example-values
+                                    :prefix="cell[0].prefix"
+                                    :suffix="cell[0].suffix"
+                                    :highlights-morphemes="cell[0].highlightsMorphemes"
+                                    :examples
+                                />
+                            </template>
+                            <template v-else>
                                 <template v-for="valueIndex in maxMorphemeValueCount(cell)" :key="valueIndex">
-                                    <br v-if="valueIndex > 1" />
+                                    <br v-if="valueIndex > 1">
                                     <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
-                                        <template v-if="cellPartIndex > 0"> / </template>
+                                        <template v-if="cellPartIndex > 0">
+                                            /
+                                        </template>
                                         <MorphemeVariantsWithPronunciation
                                             :morpheme="cellPart.morpheme"
                                             :example-values
@@ -125,19 +135,6 @@ const rowHeaderCount = computed(() => {
                                             :fixed-index="valueIndex - 1"
                                         />
                                     </template>
-                                </template>
-                            </template>
-                            <template v-else>
-                                <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
-                                    <template v-if="cellPartIndex > 0"> / </template>
-                                    <MorphemeVariantsWithPronunciation
-                                        :morpheme="cellPart.morpheme"
-                                        :example-values
-                                        :prefix="cellPart.prefix"
-                                        :suffix="cellPart.suffix"
-                                        :highlights-morphemes="cellPart.highlightsMorphemes"
-                                        :examples
-                                    />
                                 </template>
                             </template>
                         </td>

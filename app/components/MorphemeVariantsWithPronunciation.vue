@@ -16,6 +16,13 @@ const props = withDefaults(defineProps<{
     },
 });
 
+const morphemeIndices = computed(() => {
+    if (props.fixedIndex !== undefined) {
+        return [props.fixedIndex];
+    }
+    return props.exampleValues.morphemeValues[props.morpheme].keys().toArray();
+});
+
 const visibleExamples = computed(() => {
     return props.examples?.filter((example) => {
         return example.areRequiredExampleValuesPresent(props.exampleValues) &&
@@ -26,21 +33,19 @@ const visibleExamples = computed(() => {
 
 <template>
     <template
-        v-for="(_, morphemeIndex) of exampleValues.morphemeValues[morpheme]"
+        v-for="(_, morphemeIndex) of morphemeIndices"
         :key="morphemeIndex"
     >
-        <template v-if="fixedIndex === undefined || morphemeIndex === fixedIndex">
-            <template v-if="morphemeIndex > 0 && fixedIndex === undefined">
-                /
-            </template>
-            <MorphemeWithPronunciation
-                :morpheme
-                :morpheme-index
-                :example-values
-                :prefix
-                :suffix
-                :examples="visibleExamples"
-            />
+        <template v-if="morphemeIndex > 0">
+            /
         </template>
+        <MorphemeWithPronunciation
+            :morpheme
+            :morpheme-index
+            :example-values
+            :prefix
+            :suffix
+            :examples="visibleExamples"
+        />
     </template>
 </template>
