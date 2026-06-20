@@ -144,7 +144,7 @@ export const translateFlag = (
         if (part.type === 'text' || part.type === 'string') {
             result += part.value;
         } else if (part.type === 'markup' && part.kind === 'standalone' && part.name === 'morpheme') {
-            result += morphemeValues?.[part.options!.name as string]?.spelling ?? '';
+            result += morphemeValues?.[part.options!.name as string][0]?.spelling ?? '';
         }
     }
     return result;

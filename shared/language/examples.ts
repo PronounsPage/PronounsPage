@@ -1,7 +1,7 @@
 import { MessageFormat } from 'messageformat';
 
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
-import type { MorphemeValues } from '#shared/language/morphemes.ts';
+import type { MorphemeValue, MorphemeValues } from '#shared/language/morphemes.ts';
 import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
 import type { NounStemKey, NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
 import type { PronounKind } from '#shared/pronouns/pronoun.ts';
@@ -30,7 +30,16 @@ export interface ExampleValues {
     pluralHonorific?: boolean;
     nounConvention?: NounConvention;
     nounDeclensions?: Record<string, NounDeclension>;
+    /**
+     * specifies which morpheme should be selected when interchangeable morphemes are defined
+     */
+    counter: number;
 }
+
+const getMorphemeValue = (exampleValues: ExampleValues, morpheme: string): MorphemeValue | undefined => {
+    const morphemeValues = exampleValues.morphemeValues[morpheme];
+    return morphemeValues[exampleValues.counter % morphemeValues.length];
+};
 
 export interface ExamplesDefinition {
     categories?: ExampleCategoryDefinition[];
@@ -118,7 +127,7 @@ export class Example {
         }
         switch (part.type) {
             case 'morpheme': {
-                const spelling = exampleValues.morphemeValues[part.morpheme]?.spelling;
+                const spelling = getMorphemeValue(exampleValues, part.morpheme)?.spelling;
                 return spelling !== undefined && part.capitalise ? capitalise(spelling) : spelling;
             }
             case 'noun': {
@@ -150,7 +159,7 @@ export class Example {
         exampleValues: ExampleValues,
     ): string | undefined {
         const buildPronunciation = (morpheme: string): string | false | undefined => {
-            const pronunciation = exampleValues.morphemeValues[morpheme]?.pronunciation;
+            const pronunciation = getMorphemeValue(exampleValues, morpheme)?.pronunciation;
             if (pronunciation === false) {
                 return false;
             }
@@ -158,7 +167,7 @@ export class Example {
                 return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
             }
 
-            const spelling = exampleValues.morphemeValues[morpheme]?.spelling;
+            const spelling = getMorphemeValue(exampleValues, morpheme)?.spelling;
             if (config.pronunciation?.ipa && spelling) {
                 return spelling.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c) ? c : `/${c}/`)
                     .join('');
@@ -219,7 +228,7 @@ export class ExampleCategory {
             return examples.map((example) => new ExampleCategory(undefined, [example]));
         }
         return exampleCategoryDefinitions.map((exampleCategoryDefinition) => {
-            const exampleValues = { morphemeValues: {} };
+            const exampleValues = { morphemeValues: {}, counter: 0 };
             const matchingExamples = examples.filter((example) => {
                 return exampleCategoryDefinition.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
                     example.categories?.includes(exampleCategoryDefinition.name);
