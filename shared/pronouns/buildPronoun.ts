@@ -128,7 +128,7 @@ const buildPronounFromSlashes = (
     let plural = false;
     let pluralHonorific = false;
     let description = '';
-    const morphemeChunks: (string | null)[] = [];
+    const morphemeValues: MorphemeValue[][] = [];
     for (const chunk of chunks) {
         if (chunk.startsWith(':')) {
             if (config.pronouns.plurals && isModifier(chunk, 'pronouns.slashes.plural', translator)) {
@@ -145,11 +145,15 @@ const buildPronounFromSlashes = (
             }
         } else {
             if (chunk === '~') {
-                morphemeChunks.push(null);
+                morphemeValues.push([]);
             } else if (chunk === ' ') {
-                morphemeChunks.push('');
+                morphemeValues.push([{ spelling: '', pronunciation: false }]);
             } else {
-                morphemeChunks.push(unescapeControlSymbols(chunk));
+                const values = splitByEscapableSeparator(chunk, '&');
+                morphemeValues.push(values.map((value) => ({
+                    spelling: unescapeControlSymbols(value)!,
+                    pronunciation: false,
+                })));
             }
         }
     }
@@ -159,22 +163,16 @@ const buildPronounFromSlashes = (
     const slashMorphemes = config.pronouns.generator.slashes === true
         ? config.pronouns.morphemes
         : config.pronouns.generator.slashes;
-    if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
+    if (slashMorphemes && morphemeValues.length === slashMorphemes.length) {
         return new Pronoun(
             config,
             'custom',
-            `${morphemeChunks[0]}/${morphemeChunks[1]}`,
+            `${morphemeValues[0]?.[0]?.spelling ?? ''}/${morphemeValues[1]?.[0]?.spelling ?? ''}`,
             description,
             false,
             Object.fromEntries(config.pronouns.morphemes.map((morpheme) => {
                 const index = slashMorphemes.indexOf(morpheme);
-                let values: MorphemeValue[];
-                if (index === -1 || morphemeChunks[index] === null) {
-                    values = [];
-                } else {
-                    values = [{ spelling: morphemeChunks[index], pronunciation: false }];
-                }
-                return [morpheme, values];
+                return [morpheme, morphemeValues[index] ?? []];
             })),
             plural,
             pluralHonorific,

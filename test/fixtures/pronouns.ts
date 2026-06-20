@@ -210,6 +210,24 @@ const aerWithUnsetPossessivePronoun = (config: ConfigWithEnabled<'pronouns'>): P
     [],
     '__generator__',
 );
+const aerWithInterchangeableReflexive = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
+    config,
+    'custom',
+    'ae/aer',
+    '',
+    false,
+    {
+        pronoun_subject: [{ spelling: 'ae', pronunciation: false }],
+        pronoun_object: [{ spelling: 'aer', pronunciation: false }],
+        possessive_determiner: [{ spelling: 'aer', pronunciation: false }],
+        possessive_pronoun: [{ spelling: 'aers', pronunciation: false }],
+        reflexive: [{ spelling: 'aerself', pronunciation: false }, { spelling: 'aerselves', pronunciation: false }],
+    },
+    false,
+    false,
+    [],
+    '__generator__',
+);
 
 const sSlashHe = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
@@ -239,5 +257,6 @@ export const generated = {
     aerWithEmptyPossessivePronoun,
     aerWithEmptyReflexive,
     aerWithUnsetPossessivePronoun,
+    aerWithInterchangeableReflexive,
     sSlashHe,
 };
