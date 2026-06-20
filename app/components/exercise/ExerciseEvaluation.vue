@@ -30,6 +30,11 @@ onKeyStroke('Enter', () => emit('restart'));
             <T v-else-if="tasksAnsweredCorrectly >= totalTasks / 2">pronouns.exercise.evaluation.good</T>
             <T v-else>pronouns.exercise.evaluation.poor</T>
         </div>
+        <ul>
+            <li v-for="(task, index) of tasks" :key="index" class="py-1">
+                <ExerciseTask :task />
+            </li>
+        </ul>
         <div class="card-footer">
             <button
                 type="button"

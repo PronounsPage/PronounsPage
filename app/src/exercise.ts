@@ -9,6 +9,7 @@ export interface Task {
 }
 
 interface Answer {
+    value: string;
     isCorrect: boolean;
     solution?: MorphemeValue;
 }

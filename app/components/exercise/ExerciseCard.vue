@@ -3,6 +3,7 @@ import { onKeyStroke } from '@vueuse/core';
 
 import { useNuxtApp } from '#app';
 import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
+import ExerciseTask from '~/components/exercise/ExerciseTask.vue';
 import { calculateCorrectTasks } from '~/src/exercise.ts';
 import type { Task } from '~/src/exercise.ts';
 
@@ -46,12 +47,12 @@ const check = () => {
             return typeof part !== 'string' && part.inputKey === index;
         });
         if (typeof part !== 'object' || part.type !== 'morpheme') {
-            return { isCorrect: false };
+            return { value: answer, isCorrect: false };
         }
         const values = props.pronoun.toMorphemeValues()[part.morpheme];
         const isCorrect = values.some((value) => value.spelling.toLowerCase() === answer.toLowerCase());
         const solution = values[0];
-        return { isCorrect, solution };
+        return { value: answer, isCorrect, solution };
     });
 };
 
@@ -87,24 +88,7 @@ onKeyStroke('Enter', () => buttonAction.value.run());
             <T :params="{ count: tasksAnsweredCorrectly }">pronouns.exercise.tasks.correct</T><T :params="{ count: tasks.length - tasksAnswered }">pronouns.exercise.tasks.left</T>
         </div>
         <div v-if="currentTask" ref="form" class="card-body">
-            <template v-for="(part, index) of currentTask.parts" :key="index">
-                <Spelling v-if="typeof part === 'string'" :text="part" />
-                <input
-                    v-else-if="currentTask.answers === undefined"
-                    v-model="answers[part.inputKey]"
-                    class="form-control form-input p-0"
-                    maxlength="24"
-                >
-                <span v-else-if="currentTask.answers[part.inputKey].isCorrect" class="text-bg-success p-1 rounded">
-                    <Spelling :text="answers[part.inputKey]" />
-                    <Icon v="check" />
-                </span>
-                <span v-else class="text-bg-danger p-1 rounded">
-                    <Spelling :text="answers[part.inputKey]" class="text-decoration-line-through" />
-                    <Spelling v-if="currentTask.answers[part.inputKey].solution" :text="currentTask.answers[part.inputKey].solution!.spelling" />
-                    <Icon v="times" />
-                </span>
-            </template>
+            <ExerciseTask v-model="answers" :task="currentTask" />
         </div>
         <div class="card-footer">
             <button
