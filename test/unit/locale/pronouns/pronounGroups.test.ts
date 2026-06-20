@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import type { PronounData, PronounGroupData } from '~~/locale/data.ts';
 import { loadTsv } from '~~/server/loader.ts';
-import { localesWithConfig } from '~~/test/locale/locales.ts';
+import { localesWithConfig } from '~~/test/src/locales.ts';
 
 const localesWithPronouns = localesWithConfig.filter(({ config }) => config.pronouns.enabled);
 

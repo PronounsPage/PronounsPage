@@ -46,17 +46,25 @@ typecheck:
     script:
         - pnpm typecheck
 
-test:
+.vitest: &vitest
     <<: *test
-    script:
-        - pnpm vitest --run --coverage --silent
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
         reports:
             junit: junit.xml
             coverage_report:
-                coverage_format: cobertura
                 path: coverage/cobertura-coverage.xml
+                coverage_format: cobertura
+
+test unit:
+    <<: *vitest
+    script:
+        - pnpm test:ci:unit
+
+test nuxt:
+    <<: *vitest
+    script:
+        - pnpm test:ci:nuxt
 
 lint:
     <<: *test

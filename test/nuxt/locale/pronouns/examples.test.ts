@@ -5,8 +5,8 @@ import { describe, expect, test } from 'vitest';
 import type { ExampleSource } from '#shared/language/examples.ts';
 import type { Config } from '~~/locale/config.ts';
 import { loadSuml } from '~~/server/loader.ts';
-import { localesWithConfig } from '~~/test/locale/locales.ts';
-import { testValidMessageFormat2 } from '~~/test/locale/mf2.ts';
+import { localesWithConfig } from '~~/test/src/locales.ts';
+import { testValidMessageFormat2 } from '~~/test/src/mf2.ts';
 
 const localesWithPronouns = localesWithConfig.filter(({ config }) => config.pronouns.enabled);
 

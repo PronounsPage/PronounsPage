@@ -1,42 +1,45 @@
 import { defineVitestProject } from '@nuxt/test-utils/config';
 import { defineConfig } from 'vitest/config';
+import type { TestProjectInlineConfiguration } from 'vitest/config';
 
 const setupFiles = [
     './test/matchers.ts',
 ];
 
-export default defineConfig({
-    test: {
-        projects: [
-            {
-                test: {
-                    name: 'unit',
-                    include: ['test/**/*.test.ts'],
-                    exclude: ['test/**/*.nuxt.test.ts'],
-                    environment: 'node',
-                    alias: {
-                        '~~': import.meta.dirname,
-                        '~': `${import.meta.dirname}/app`,
-                        '#shared': `${import.meta.dirname}/shared`,
-                    },
-                    hookTimeout: 30_000,
-                    setupFiles,
-                },
+function defineProjectConfig(name: string, environment: string): TestProjectInlineConfiguration {
+    const config: TestProjectInlineConfiguration = {
+        test: {
+            name,
+            include: [`test/${name}/**/*.test.ts`],
+            environment,
+            alias: {
+                '~~': import.meta.dirname,
+                '~': `${import.meta.dirname}/app`,
+                '#shared': `${import.meta.dirname}/shared`,
             },
-            await defineVitestProject({
-                test: {
-                    name: 'nuxt',
-                    include: ['test/**/*.nuxt.test.ts'],
-                    environment: 'nuxt',
-                    environmentOptions: {
+            setupFiles,
+
+            // Changes for the nuxt environment
+            hookTimeout: environment === 'nuxt' ? 45_000 : 30_000,
+            environmentOptions: environment === 'nuxt'
+                ? {
                         nuxt: {
                             domEnvironment: 'jsdom',
                         },
-                    },
-                    hookTimeout: 45_000,
-                    setupFiles,
-                },
-            }),
+                    }
+                : undefined,
+        },
+    };
+
+    return config;
+}
+
+export default defineConfig({
+    test: {
+        projects: [
+            defineProjectConfig('unit', 'node'),
+            defineProjectConfig('snapshot', 'node'),
+            await defineVitestProject(defineProjectConfig('nuxt', 'nuxt')),
         ],
         reporters: ['default', 'junit'],
         outputFile: 'junit.xml',

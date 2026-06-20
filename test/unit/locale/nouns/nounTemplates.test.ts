@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { availableGenders, gendersWithNumerus } from '#shared/nouns.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
 import { loadTsv } from '~~/server/loader.ts';
-import { localesWithConfig } from '~~/test/locale/locales.ts';
+import { localesWithConfig } from '~~/test/src/locales.ts';
 
 const localesWithNounTemplates = localesWithConfig.filter(({ config }) => config.nouns.templates?.enabled);
 

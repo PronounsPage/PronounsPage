@@ -15,7 +15,13 @@
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
         "typecheck": "nuxt typecheck",
         "lint": "eslint . --format gitlab --color --fix",
-        "test": "vitest"
+        "test": "vitest",
+        "test:unit": "vitest run --project unit",
+        "test:ci:unit": "vitest run --coverage --silent --project unit",
+        "test:nuxt": "vitest run --project nuxt",
+        "test:ci:nuxt": "vitest run --coverage --silent --project nuxt",
+        "test:snapshot": "vitest run --project snapshot",
+        "test:ci:snapshot": "vitest run --coverage --silent --project snapshot"
     },
     "dependencies": {
         "@atproto/api": "^0.13.16",
