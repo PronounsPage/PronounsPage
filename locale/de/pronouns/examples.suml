@@ -64,7 +64,11 @@
 - '{#morpheme name=pronoun_n capitalise=true /} bringt {#morpheme name=possessive_determiner_x_d /} Partner*in ein Geschenk.'
 - 'Hast du {#morpheme name=possessive_determiner_x_a /} Freund*in gesehen?'
 - '{#morpheme name=possessive_determiner_pl_n capitalise=true /} Mitarbeitenden sind hilfsbereit.'
-- 'Den Umfang {#morpheme name=possessive_determiner_pl_g /} Aufgaben kann {#morpheme name=pronoun_n /} leicht bewältigen.'
+- |
+    .input {$pronoun.numerus :string}
+    .match $pronoun.numerus
+    * {{Den Umfang {#morpheme name=possessive_determiner_pl_g /} Aufgaben kann {#morpheme name=pronoun_n /} leicht bewältigen.}}
+    plural {{Den Umfang {#morpheme name=possessive_determiner_pl_g /} Aufgaben können {#morpheme name=pronoun_n /} leicht bewältigen.}}
 - 'Bringe bitte {#morpheme name=possessive_determiner_pl_d /} Haustieren frisches Futter mit.'
 - 'Wir schätzen {#morpheme name=possessive_determiner_pl_a /} Ideen.'
 - 'Meine Lieblingsfarbe ist violett, {#morpheme name=possessive_pronoun_f_n /} ist gelb.'
@@ -76,7 +80,7 @@
     .input {$pronoun.numerus :string}
     .match $pronoun.numerus
     * {{{#morpheme name=possessive_determiner_m_a capitalise=true /} Geburtstag kann {#morpheme name=pronoun_n /} kaum erwarten, {#morpheme name=possessive_pronoun_m_n /} ist aber erst in drei Monaten.}}
-    plural {{{‘possessive_determiner_m_a} Geburtstag können {#morpheme name=pronoun_n /} kaum erwarten, {#morpheme name=possessive_pronoun_m_n /} ist aber erst in drei Monaten.}}
+    plural {{{#morpheme name=possessive_determiner_m_a capitalise=true /} Geburtstag können {#morpheme name=pronoun_n /} kaum erwarten, {#morpheme name=possessive_pronoun_m_n /} ist aber erst in drei Monaten.}}
 - 'Mein Kuchen ist sehr lecker, schmeckt {#morpheme name=pronoun_d /} auch {#morpheme name=possessive_pronoun_m_n /}?'
 - 'Wir sind uns unseres Fehlers bewusst, {#morpheme name=pronoun_n /} sich auch {#morpheme name=possessive_pronoun_m_g /}?'
 - 'Ich spiele gerne mit meinem Ball, aber gelegentlich auch mit {#morpheme name=possessive_pronoun_m_d /}.'
@@ -106,8 +110,8 @@
 - |
     .input {$pronoun.numerus :string}
     .match $pronoun.numerus
-    * {{{‘demonstrative_n} drüben ist hübsch.}}
-    plural {{{‘demonstrative_n} drüben sind hübsch.}}
+    * {{{#morpheme name=demonstrative_n capitalise=true /} drüben ist hübsch.}}
+    plural {{{#morpheme name=demonstrative_n capitalise=true /} drüben sind hübsch.}}
 - 'Gib das einfach {#morpheme name=demonstrative_d /} da.'
 - 'Mit {#morpheme name=pronoun_equal /} komme ich gut zurecht.'
 - '{#morpheme name=pronoun_equal capitalise=true /} solltest du wie Goldstaub behandeln.'
