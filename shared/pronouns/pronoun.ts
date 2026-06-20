@@ -35,8 +35,8 @@ export class Pronoun {
     /**
      * morpheme values describing how this pronoun behaves in different gendered grammar contexts
      * for a given morpheme as a key:
-     * - can be a single value TODO
-     * - can be multiple values
+     * - can be a single value when there is just one form (most common case)
+     * - can be multiple values when several formes can be used interchangeably
      * - can be empty when the pronoun does not support it (a sentence using that morpheme requires rephrasing)
      */
     morphemes: Record<string, MorphemeValue[]>;
