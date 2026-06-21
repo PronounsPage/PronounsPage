@@ -129,6 +129,7 @@ const links = computed((): HeaderLink[] => {
                 blogIntegratedIntoLinks ? 'blogEntryShortcut' : '',
                 config.links.mediaRoute ? `/${config.links.mediaRoute}` : '',
                 config.links.split ? 'faq' : '',
+                config.exercise?.enabled ? 'exercise' : '',
                 config.english && config.english.enabled ? 'english' : '',
                 config.links.zine && config.links.zine.enabled ? `/${config.links.zine.route}` : '',
             ],

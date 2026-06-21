@@ -47,6 +47,11 @@ const darkMode = store.darkMode;
             icon: 'map-marker-question',
             condition: config.faq.enabled,
         }, {
+            header: 'exercise.header',
+            name: 'exercise',
+            icon: 'dumbbell',
+            condition: config.exercise?.enabled,
+        }, {
             header: 'english.header',
             name: 'english',
             icon: 'globe-americas',
