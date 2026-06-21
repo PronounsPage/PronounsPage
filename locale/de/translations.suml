@@ -224,6 +224,7 @@ pronouns:
             correct: '{$count} richtig'
             left: ', {$count} übrig'
         action:
+            exercisePronoun: 'Übe dieses Pronomen'
             change: 'Ändern'
             start: 'Start'
             check: 'Überprüfen'

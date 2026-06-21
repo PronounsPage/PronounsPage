@@ -177,6 +177,7 @@ pronouns:
             correct: '{$count} correct'
             left: ', {$count} left'
         action:
+            exercisePronoun: 'Exercise this pronoun'
             change: 'Change'
             start: 'Start'
             check: 'Check'

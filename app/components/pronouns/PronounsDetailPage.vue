@@ -180,6 +180,10 @@ const activePronoun = computed(() => {
     <Avoiding v-if="pronoun.kind === 'null'" />
 
     <section>
+        <NuxtLink v-if="config.exercise?.enabled" :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }" class="btn btn-secondary text-bg-secondary mb-2">
+            <Icon v="dumbbell" />
+            <T>pronouns.exercise.action.exercisePronoun</T>
+        </NuxtLink>
         <Share :title="`${$t('pronouns.intro')}: ${pronoun.name(glue)}`" />
     </section>
 
