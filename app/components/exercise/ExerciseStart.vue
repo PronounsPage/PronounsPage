@@ -52,7 +52,7 @@ watch(pronounPath, async () => {
 <template>
     <div class="card">
         <div class="card-body">
-            <T>pronouns.exercise.intro</T>
+            <T>exercise.intro</T>
         </div>
         <div class="px-4">
             <h3 ref="pronounHeader">
@@ -66,12 +66,12 @@ watch(pronounPath, async () => {
                 <PronounsShortBanner :pronoun class="mb-0" />
                 <button type="button" class="btn btn-secondary" @click="pronounPath = null">
                     <Icon v="redo" />
-                    <T>pronouns.exercise.action.change</T>
+                    <T>exercise.action.change</T>
                 </button>
             </div>
             <h3>
                 <Icon v="volume" />
-                <T>pronouns.exercise.sound.name</T>
+                <T>exercise.sound.name</T>
             </h3>
             <div class="btn-group w-100 py-2" role="group">
                 <button
@@ -84,7 +84,7 @@ watch(pronounPath, async () => {
                     @click="soundSetting = value"
                 >
                     <Icon :v="soundSettingIcons[value]" />
-                    <T>pronouns.exercise.sound.{{ value }}</T>
+                    <T>exercise.sound.{{ value }}</T>
                 </button>
             </div>
         </div>
@@ -95,7 +95,7 @@ watch(pronounPath, async () => {
                 :disabled="pronoun === null"
                 @click="start"
             >
-                <T>pronouns.exercise.action.start</T>
+                <T>exercise.action.start</T>
             </button>
         </div>
     </div>

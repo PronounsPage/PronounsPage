@@ -66,7 +66,7 @@ const restart = () => {
     <Page>
         <h2>
             <Icon v="dumbbell" />
-            <T>pronouns.exercise.header</T>
+            <T>exercise.header</T>
         </h2>
 
         <section>

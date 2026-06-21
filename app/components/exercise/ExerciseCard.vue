@@ -89,7 +89,7 @@ onKeyStroke('Enter', () => buttonAction.value.run());
                     <span v-if="index < pronoun.memberPronouns.length - 1"><Spelling :text="glue" /></span>
                 </template>
             </template>
-            <T :params="{ count: tasksAnsweredCorrectly }">pronouns.exercise.tasks.correct</T><T :params="{ count: tasks.length - tasksAnswered }">pronouns.exercise.tasks.left</T>
+            <T :params="{ count: tasksAnsweredCorrectly }">exercise.tasks.correct</T><T :params="{ count: tasks.length - tasksAnswered }">exercise.tasks.left</T>
         </div>
         <div v-if="currentTask" ref="form" class="card-body">
             <ExerciseTask v-model="answers" :task="currentTask" />
@@ -101,7 +101,7 @@ onKeyStroke('Enter', () => buttonAction.value.run());
                 :class="buttonAction.type !== 'restart' ? 'btn-primary' : 'btn-outline-primary'"
                 @click="buttonAction.run()"
             >
-                <T>pronouns.exercise.action.{{ buttonAction.type }}</T>
+                <T>exercise.action.{{ buttonAction.type }}</T>
             </button>
         </div>
     </div>

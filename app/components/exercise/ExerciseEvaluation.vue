@@ -22,13 +22,13 @@ onKeyStroke('Enter', () => emit('restart'));
 <template>
     <div class="card">
         <div class="card-header">
-            <T v-if="tasks.length > 0" :params="{ count: tasksAnsweredCorrectly }">pronouns.exercise.tasks.correct</T>
+            <T v-if="tasks.length > 0" :params="{ count: tasksAnsweredCorrectly }">exercise.tasks.correct</T>
         </div>
         <div ref="form" class="card-body">
             <PronounsShortBanner :pronoun />
-            <T v-if="tasksAnsweredCorrectly === totalTasks">pronouns.exercise.evaluation.perfect</T>
-            <T v-else-if="tasksAnsweredCorrectly >= totalTasks / 2">pronouns.exercise.evaluation.good</T>
-            <T v-else>pronouns.exercise.evaluation.poor</T>
+            <T v-if="tasksAnsweredCorrectly === totalTasks">exercise.evaluation.perfect</T>
+            <T v-else-if="tasksAnsweredCorrectly >= totalTasks / 2">exercise.evaluation.good</T>
+            <T v-else>exercise.evaluation.poor</T>
         </div>
         <ul>
             <li v-for="(task, index) of tasks" :key="index" class="py-1">
@@ -41,7 +41,7 @@ onKeyStroke('Enter', () => emit('restart'));
                 class="btn btn-outline-primary w-100"
                 @click="emit('restart')"
             >
-                <T>pronouns.exercise.action.restart</T>
+                <T>exercise.action.restart</T>
             </button>
         </div>
     </div>

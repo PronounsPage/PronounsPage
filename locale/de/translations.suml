@@ -183,54 +183,6 @@ pronouns:
     grammarTable: 'Tabelle'
     sentence: >
         Du kannst alle Links so ändern, dass sich die URL wie ein Satz liest, z.B.:
-    exercise:
-        header: 'Übungen'
-        intro:
-            - >
-                Manchmal braucht es etwas Zeit und Übung, um sich an neue Pronomen zu gewöhnen.
-            - >
-                Mit diesem einfachen Spiel kannst du mit einem Lückentext dein Wissen überprüfen und verbessern.
-            - >
-                Unsere Sprachgewohnheiten zu ändern benötigt etwas Mühe,
-                sei daher bitte nicht entmutigt, sollte dir doch mal ein Fehler unterlaufen.
-                Gerade im Trubel des Alltags passiert das schnell.
-                Doch viele Menschen werden dir dankbar sein, wenn du dir die Zeit nimmst,
-                ihre Pronomen zu lernen und werden über kleine Fehler hinwegsehen,
-                wenn du dir sichtbar Mühe machst.
-            - >
-                Übung macht Meister*innen, also los geht’s!
-        sound:
-            name: 'Ton'
-            muted: 'Stumm'
-            read: 'Sätze vorlesen'
-        evaluation:
-            perfect:
-                - 'Perfekt!'
-                - >
-                    Alle Antworten waren richtig, was zeigt, dass du dieses Pronomen bereits sehr gut beherrschst!
-                - 'Mach weiter so!'
-            good:
-                - 'Gut gemacht!'
-                - >
-                    Die meisten Antworten waren richtig, womit du dieses Pronomen schon in vielen Fällen gut benutzen kannst!
-                    Das wird sich sicherlich noch weiter verbessern, wenn du weiter übst!
-            poor:
-                - 'Bleib dran!'
-                - >
-                    Auch wenn du noch viele Fehler machst,
-                    zeigst du deine Lernbereitschaft und Interesse,
-                    um die Personen in deinem Umfeld richtig anzusprechen.
-        tasks:
-            correct: '{$count} richtig'
-            left: ', {$count} übrig'
-        action:
-            exercisePronoun: 'Übe dieses Pronomen'
-            change: 'Ändern'
-            start: 'Start'
-            check: 'Überprüfen'
-            next: 'Weiter'
-            finish: 'Beenden'
-            restart: 'Erneut starten'
 
 pronunciation:
     play: 'Hörbeispiel abspielen'
@@ -362,6 +314,55 @@ nouns:
     categories: 'Kategorie'
 
     image: 'Bild'
+
+exercise:
+    header: 'Übungen'
+    intro:
+        - >
+            Manchmal braucht es etwas Zeit und Übung, um sich an neue Pronomen zu gewöhnen.
+        - >
+            Mit diesem einfachen Spiel kannst du mit einem Lückentext dein Wissen überprüfen und verbessern.
+        - >
+            Unsere Sprachgewohnheiten zu ändern benötigt etwas Mühe,
+            sei daher bitte nicht entmutigt, sollte dir doch mal ein Fehler unterlaufen.
+            Gerade im Trubel des Alltags passiert das schnell.
+            Doch viele Menschen werden dir dankbar sein, wenn du dir die Zeit nimmst,
+            ihre Pronomen zu lernen und werden über kleine Fehler hinwegsehen,
+            wenn du dir sichtbar Mühe machst.
+        - >
+            Übung macht Meister*innen, also los geht’s!
+    sound:
+        name: 'Ton'
+        muted: 'Stumm'
+        read: 'Sätze vorlesen'
+    evaluation:
+        perfect:
+            - 'Perfekt!'
+            - >
+                Alle Antworten waren richtig, was zeigt, dass du dieses Pronomen bereits sehr gut beherrschst!
+            - 'Mach weiter so!'
+        good:
+            - 'Gut gemacht!'
+            - >
+                Die meisten Antworten waren richtig, womit du dieses Pronomen schon in vielen Fällen gut benutzen kannst!
+                Das wird sich sicherlich noch weiter verbessern, wenn du weiter übst!
+        poor:
+            - 'Bleib dran!'
+            - >
+                Auch wenn du noch viele Fehler machst,
+                zeigst du deine Lernbereitschaft und Interesse,
+                um die Personen in deinem Umfeld richtig anzusprechen.
+    tasks:
+        correct: '{$count} richtig'
+        left: ', {$count} übrig'
+    action:
+        exercisePronoun: 'Übe dieses Pronomen'
+        change: 'Ändern'
+        start: 'Start'
+        check: 'Überprüfen'
+        next: 'Weiter'
+        finish: 'Beenden'
+        restart: 'Erneut starten'
 
 community:
     header: 'Gemeinschaft'

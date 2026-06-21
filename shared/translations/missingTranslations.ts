@@ -125,10 +125,6 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (!config.exercise?.enabled && keyMatches('pronouns.exercise.')) {
-            return false;
-        }
-
         // locale specific flags
         const match = k.match(localeSpecificFlagAlt);
         if (match && match[1] !== config.locale) {
@@ -173,6 +169,10 @@ export function listMissingTranslations(
         }
 
         if (!config.nouns.declension?.enabled && keyMatches('nouns.declension.')) {
+            return false;
+        }
+
+        if (!config.exercise?.enabled && keyMatches('exercise.')) {
             return false;
         }
 
