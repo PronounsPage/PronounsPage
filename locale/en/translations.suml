@@ -2368,6 +2368,17 @@ supporter:
                     Soon™️. Implementation of this tool is on our TODO list.
                     If it’s important for you, contact us and let us know! If there is a demand for it,
                     we will move it up the priorities list.
+        once:
+            question: 'Can I support you one-time, not as a subscription?'
+            answer:
+                - >
+                    That's also appreciated! Recurring revenue helps us with stability and predictability,
+                    but we understand that's not something we can expect from everyone that wants to support the project.
+                - >
+                    The subscription system is designed for, well, recurring subscriptions – 
+                    but you can cancel any time you want (including right after subscribing)
+                    and the benefits will continue until the end of period.
+                    That effectively allows you to subscribe for just one month or one year.
         currency:
             question: 'How does it work with currencies different than EUR?'
             answer:
