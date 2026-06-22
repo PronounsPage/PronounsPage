@@ -21,9 +21,9 @@ onKeyStroke('Enter', () => emit('restart'));
 
 <template>
     <div class="card">
-        <div class="card-header d-flex justify-content-center">
+        <div class="card-header">
             <div
-                class="d-flex gap-1"
+                class="d-flex gap-1 flex-wrap justify-content-center"
                 :title="$t('exercise.tasks.correct', { count: tasksAnsweredCorrectly })"
             >
                 <ExerciseTaskStatus v-for="(task, index) of tasks" :key="index" :task />

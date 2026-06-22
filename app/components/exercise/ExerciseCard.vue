@@ -89,7 +89,7 @@ const activeTaskIndex = computed(() => {
 
 <template>
     <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-center">
+        <div class="card-header d-grid grid-cols-2 grid-cols-lg-4 gap-2 align-items-center grid-flow-dense">
             <div class="basis-0 flex-grow-1">
                 <template v-if="pronoun.kind !== 'interchangeable'">
                     <NuxtLink :to="`/${pronoun.canonicalName}`">
@@ -106,12 +106,12 @@ const activeTaskIndex = computed(() => {
                 </template>
             </div>
             <div
-                class="d-flex gap-1"
+                class="d-flex col-span-2 gap-1 flex-wrap justify-content-center"
                 :title="$t('exercise.tasks.correct', { count: tasksAnsweredCorrectly }) + $t('exercise.tasks.left', { count: tasks.length - tasksAnswered })"
             >
                 <ExerciseTaskStatus v-for="(task, index) of tasks" :key="index" :task :active="index === activeTaskIndex" />
             </div>
-            <div class="basis-0 flex-grow-1 text-end">
+            <div class="basis-0 flex-grow-1 text-end" style="order: 1">
                 <ExerciseSoundSettingSwitch v-model="soundSetting" small />
             </div>
         </div>

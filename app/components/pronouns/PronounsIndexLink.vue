@@ -19,10 +19,8 @@ const link = computed(() => {
     <nuxt-link v-if="addPronoun === undefined" :to="link">
         <slot></slot>
     </nuxt-link>
-    <template v-else>
-        <button type="button" class="btn p-0 text-primary fa-hover" @click="addPronoun(path)">
-            <slot></slot>
-            <Icon v="plus-circle" class="small text-success" />
-        </button>
-    </template>
+    <button v-else type="button" class="btn p-0 text-primary fa-hover text-start" @click="addPronoun(path)">
+        <slot></slot>
+        <Icon v="plus-circle" class="small text-success" />
+    </button>
 </template>

@@ -57,18 +57,18 @@ watch(pronounPath, async () => {
             <template v-if="pronoun === null">
                 <PronounsIndex kinds="with-morphemes" />
             </template>
-            <div v-else class="d-grid grid-cols-2 align-items-center py-2 gap-2">
-                <PronounsShortBanner :pronoun class="mb-0" />
-                <button type="button" class="btn btn-secondary" @click="pronounPath = null">
+            <template v-else>
+                <PronounsShortBanner :pronoun class="mb-2" />
+                <button type="button" class="d-block btn btn-secondary mb-2 w-50 mx-auto" @click="pronounPath = null">
                     <Icon v="redo" />
                     <T>exercise.action.change</T>
                 </button>
-            </div>
+            </template>
             <h3>
                 <Icon v="volume" />
                 <T>exercise.sound.name</T>
             </h3>
-            <ExerciseSoundSettingSwitch v-model="soundSetting" />
+            <ExerciseSoundSettingSwitch v-model="soundSetting" class="mb-2" />
         </div>
         <div class="card-footer">
             <button
