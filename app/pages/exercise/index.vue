@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocalStorage } from '@vueuse/core';
 import { useRouteQuery } from '@vueuse/router';
 
 import { randomNumber } from '#shared/helpers.ts';
@@ -19,14 +20,13 @@ const pronounExamples = await loadPronounExamples();
 const pronounPath = useRouteQuery('pronoun');
 
 const pronoun = shallowRef<PronounOrInterchangeablePronoun | undefined>();
-const soundSetting = ref<SoundSetting>('muted');
+const soundSetting = useLocalStorage<SoundSetting>('exercise.soundSetting', 'muted', { initOnMounted: true });
 
 const tasks = ref<Task[]>([]);
 const isFinished = ref(false);
 
-const start = (selectedPronoun: PronounOrInterchangeablePronoun, selectedSoundSetting: SoundSetting) => {
+const start = (selectedPronoun: PronounOrInterchangeablePronoun) => {
     pronoun.value = selectedPronoun;
-    soundSetting.value = selectedSoundSetting;
     const exampleValues = pronoun.value.toExampleValues();
     const excludedMorphemes = config.exercise?.pronouns?.excludedMorphemes ?? [];
     const suitableExamples = pronounExamples
@@ -58,7 +58,8 @@ const restart = () => {
             <ExerciseStart
                 v-if="tasks.length === 0"
                 v-model:pronoun-path="pronounPath"
-                @start="(pronoun, soundSetting) => start(pronoun, soundSetting)"
+                v-model:sound-setting="soundSetting"
+                @start="(pronoun) => start(pronoun)"
             />
             <ExerciseCard
                 v-else-if="!isFinished"

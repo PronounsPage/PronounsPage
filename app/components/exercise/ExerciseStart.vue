@@ -9,9 +9,10 @@ import { loadPronouns } from '~/src/data.ts';
 import type { SoundSetting } from '~/src/exercise.ts';
 
 const pronounPath = defineModel<string | string[] | undefined | null>('pronounPath', { required: true });
+const soundSetting = defineModel<SoundSetting>('soundSetting');
 
 const emit = defineEmits<{
-    start: [pronoun: PronounOrInterchangeablePronoun, soundSetting: SoundSetting];
+    start: [pronoun: PronounOrInterchangeablePronoun];
 }>();
 
 const { $translator: translator } = useNuxtApp();
@@ -26,13 +27,11 @@ const pronoun = computed(() => {
     return buildPronoun(pronouns, pronounPath.value, config, translator);
 });
 
-const soundSetting = ref<SoundSetting>('muted');
-
 provide(addPronounInjectionKey, (selectedPronoun) => pronounPath.value = selectedPronoun);
 
 const start = () => {
     if (pronoun.value) {
-        emit('start', pronoun.value, soundSetting.value);
+        emit('start', pronoun.value);
     }
 };
 
