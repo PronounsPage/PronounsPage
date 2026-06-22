@@ -77,9 +77,9 @@ const restart = () => {
             />
             <ExerciseCard
                 v-else-if="!isFinished"
+                v-model:sound-setting="soundSetting"
                 :pronoun="pronoun!"
                 :tasks
-                :sound-setting
                 @finish="isFinished = true"
             />
             <ExerciseEvaluation v-else :pronoun="pronoun!" :tasks @restart="restart()" />

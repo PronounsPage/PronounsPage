@@ -77,7 +77,7 @@ const voiceLabel = computed((): string | null => {
 });
 
 onMounted(() => {
-    if (inject(autoplayPronunciationInjectionKey, false)) {
+    if (inject(autoplayPronunciationInjectionKey, undefined)?.value) {
         pronounce();
     }
 });

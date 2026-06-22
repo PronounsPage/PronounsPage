@@ -6,7 +6,6 @@ import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
 import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
 import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronouns } from '~/src/data.ts';
-import { soundSettings } from '~/src/exercise.ts';
 import type { SoundSetting } from '~/src/exercise.ts';
 
 const pronounPath = defineModel<string | string[] | undefined | null>('pronounPath', { required: true });
@@ -28,10 +27,6 @@ const pronoun = computed(() => {
 });
 
 const soundSetting = ref<SoundSetting>('muted');
-const soundSettingIcons: Record<SoundSetting, string> = {
-    muted: 'volume-mute',
-    read: 'volume-up',
-};
 
 provide(addPronounInjectionKey, (selectedPronoun) => pronounPath.value = selectedPronoun);
 
@@ -73,20 +68,7 @@ watch(pronounPath, async () => {
                 <Icon v="volume" />
                 <T>exercise.sound.name</T>
             </h3>
-            <div class="btn-group w-100 py-2" role="group">
-                <button
-                    v-for="value of soundSettings"
-                    :key="value"
-                    type="button"
-                    class="btn basis-0"
-                    :class="soundSetting === value ? 'btn-secondary' : 'btn-outline-secondary'"
-                    :aria-pressed="soundSetting === value"
-                    @click="soundSetting = value"
-                >
-                    <Icon :v="soundSettingIcons[value]" />
-                    <T>exercise.sound.{{ value }}</T>
-                </button>
-            </div>
+            <ExerciseSoundSettingSwitch v-model="soundSetting" />
         </div>
         <div class="card-footer">
             <button

@@ -1,4 +1,4 @@
-import type { InjectionKey } from 'vue';
+import type { ComputedRef, InjectionKey } from 'vue';
 
 import type { Source } from '#shared/classes.ts';
 
@@ -11,7 +11,7 @@ export const changeSourceInjectionKey = Symbol() as InjectionKey<{
 }>;
 export const collapseNounWordsInjectionKey = Symbol() as InjectionKey<boolean>;
 export const neutralGenderNameInjectionKey = Symbol() as InjectionKey<string>;
-export const autoplayPronunciationInjectionKey = Symbol() as InjectionKey<boolean>;
+export const autoplayPronunciationInjectionKey = Symbol() as InjectionKey<ComputedRef<boolean>>;
 
 export const blogCensusGroupInjectionKey = Symbol() as InjectionKey<string>;
 

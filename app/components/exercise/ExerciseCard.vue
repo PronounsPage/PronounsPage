@@ -11,16 +11,17 @@ import type { SoundSetting, Task } from '~/src/exercise.ts';
 const props = defineProps<{
     pronoun: PronounOrInterchangeablePronoun;
     tasks: Task[];
-    soundSetting: SoundSetting;
 }>();
 
 const emit = defineEmits<{
     finish: [];
 }>();
 
+const soundSetting = defineModel<SoundSetting>('soundSetting');
+
 const { $translator: translator } = useNuxtApp();
 
-provide(autoplayPronunciationInjectionKey, props.soundSetting === 'read');
+provide(autoplayPronunciationInjectionKey, computed(() => soundSetting.value === 'read'));
 
 const glue = ` ${translator.translate('pronouns.or')} `;
 
@@ -75,21 +76,24 @@ onKeyStroke('Enter', () => buttonAction.value.run());
 
 <template>
     <div class="card">
-        <div class="card-header">
-            <template v-if="pronoun.kind !== 'interchangeable'">
-                <NuxtLink :to="`/${pronoun.canonicalName}`">
-                    <Spelling escape :text="pronoun.name()" /><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm][0].spelling" /></small>
-                </NuxtLink>
-            </template>
-            <template v-else-if="pronoun">
-                <template v-for="(memberPronoun, index) of pronoun.memberPronouns" :key="index">
-                    <NuxtLink :to="`/${memberPronoun.canonicalName}`">
-                        <Spelling :text="memberPronoun.name()" escape />
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <template v-if="pronoun.kind !== 'interchangeable'">
+                    <NuxtLink :to="`/${pronoun.canonicalName}`">
+                        <Spelling escape :text="pronoun.name()" /><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm][0].spelling" /></small>
                     </NuxtLink>
-                    <span v-if="index < pronoun.memberPronouns.length - 1"><Spelling :text="glue" /></span>
                 </template>
-            </template>
-            <T :params="{ count: tasksAnsweredCorrectly }">exercise.tasks.correct</T><T :params="{ count: tasks.length - tasksAnswered }">exercise.tasks.left</T>
+                <template v-else-if="pronoun">
+                    <template v-for="(memberPronoun, index) of pronoun.memberPronouns" :key="index">
+                        <NuxtLink :to="`/${memberPronoun.canonicalName}`">
+                            <Spelling :text="memberPronoun.name()" escape />
+                        </NuxtLink>
+                        <span v-if="index < pronoun.memberPronouns.length - 1"><Spelling :text="glue" /></span>
+                    </template>
+                </template>
+                <T :params="{ count: tasksAnsweredCorrectly }">exercise.tasks.correct</T><T :params="{ count: tasks.length - tasksAnswered }">exercise.tasks.left</T>
+            </div>
+            <ExerciseSoundSettingSwitch v-model="soundSetting" small />
         </div>
         <div v-if="currentTask" ref="form" class="card-body">
             <ExerciseTask v-model="answers" :task="currentTask" />
