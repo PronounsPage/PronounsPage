@@ -79,11 +79,9 @@ const playSoundEffect = () => {
         return;
     }
     const isCorrect = currentTask.value.answers.every((answer) => answer.isCorrect);
-    if (isCorrect) {
-        sounds.correct.play();
-    } else {
-        sounds.wrong.play();
-    }
+    const sound = isCorrect ? sounds.correct : sounds.wrong;
+    sound.currentTime = 0;
+    sound.play();
 };
 
 const buttonAction = computed(() => {
