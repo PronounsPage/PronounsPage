@@ -119,7 +119,8 @@ const links = computed((): HeaderLink[] => {
         links.push({
             name: 'links',
             icon: 'sitemap',
-            text: translator.translate('resources.header'),
+            text: translator.has('resources.header') ? translator.translate('resources.header') : translator.translate('links.header'),
+            textLong: translator.has('resources.header') ? undefined : translator.translate('links.headerLong'),
             extra: [
                 config.links.academicRoute ? `/${config.links.academicRoute}` : '',
                 config.links.translinguisticsRoute ? `/${config.links.translinguisticsRoute}` : '',
