@@ -4,7 +4,7 @@ import { loadPronounLibrary } from '~/src/data.ts';
 
 withDefaults(defineProps<{
     examples?: boolean;
-    kinds?: 'with-morphemes' | 'all';
+    kinds?: 'exercise' | 'all';
 }>(), {
     kinds: 'all',
 });
@@ -39,7 +39,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             </p>
             <PronounsCustomGenerator />
         </li>
-        <li id="multiple" class="list-group-item">
+        <li v-if="kinds === 'all'" id="multiple" class="list-group-item">
             <p class="h5">
                 <Spelling :text="config.pronouns.multiple.name" />
             </p>

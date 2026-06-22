@@ -180,7 +180,11 @@ const activePronoun = computed(() => {
     <Avoiding v-if="pronoun.kind === 'null'" />
 
     <section>
-        <NuxtLink v-if="config.exercise?.enabled" :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }" class="btn btn-secondary text-bg-secondary mb-2">
+        <NuxtLink
+            v-if="config.exercise?.enabled && pronoun.kind !== 'interchangeable'"
+            :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }"
+            class="btn btn-secondary text-bg-secondary mb-2"
+        >
             <Icon v="dumbbell" />
             <T>exercise.action.exercisePronoun</T>
         </NuxtLink>

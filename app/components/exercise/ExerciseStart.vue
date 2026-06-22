@@ -55,7 +55,7 @@ watch(pronounPath, async () => {
                 <T>exercise.pronouns.select</T><T>quotation.colon</T>
             </p>
             <template v-if="pronoun === null">
-                <PronounsIndex class="mb-2" kinds="with-morphemes" />
+                <PronounsIndex class="mb-2" kinds="exercise" />
             </template>
             <template v-else>
                 <PronounsShortBanner :pronoun class="mb-2" />
