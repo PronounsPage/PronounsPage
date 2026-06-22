@@ -47,7 +47,12 @@ const route = useRoute();
 
 const mode = useDark();
 
-mode.setMode(query.theme as 'light' | 'dark' | 'automatic' || 'automatic');
+const theme = query.theme as string | undefined;
+
+// Only set the theme if it is valid, otherwise, disregard the value
+if (theme && ['light', 'dark', 'automatic'].includes(theme)) {
+    mode.setMode(theme as 'light' | 'dark' | 'automatic');
+}
 
 const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
 const testerPassword = ref('');
