@@ -33,13 +33,21 @@ const { $translator: translator, $isGranted: isGranted, $locales: locales, $load
 const config = useConfig();
 const runtimeConfig = useRuntimeConfig();
 
+const query = useRoute().query;
+
+if (import.meta.client && query.background === 'transparent') {
+    document.querySelector('body')?.classList.add('transparent');
+}
+
 const store = useMainStore();
 
 const userCountry = useState('userCountry', () => useRequestHeaders(['x-country'])['x-country'] ?? null);
 
 const route = useRoute();
 
-useDark();
+const mode = useDark();
+
+mode.setMode(query.theme as 'light' | 'dark' | 'automatic' || 'automatic');
 
 const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
 const testerPassword = ref('');
