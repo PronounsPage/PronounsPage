@@ -51,7 +51,7 @@ const theme = query.theme as string | undefined;
 
 // Only set the theme if it is valid, otherwise, disregard the value
 if (theme && ['light', 'dark', 'automatic'].includes(theme)) {
-    mode.setMode(theme as 'light' | 'dark' | 'automatic');
+    mode.setMode(theme as Mode);
 }
 
 const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
