@@ -39,7 +39,7 @@ const pronunciation = computed(() => {
             <input
                 v-if="answers"
                 v-model="answers[part.inputKey]"
-                class="form-control form-input p-0"
+                class="form-control d-inline text-center w-auto p-0"
                 maxlength="24"
             >
         </template>

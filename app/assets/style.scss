@@ -445,17 +445,6 @@ textarea.form-control-sm {
     min-height: 5rem;
 }
 
-.form-input {
-    text-align: center;
-    &.form-control {
-        width: auto;
-        display: inline;
-    }
-    &[size="0"] {
-        width: .5rem !important;
-    }
-}
-
 // safari overrides (performance experiment)
 @supports (font: -apple-system-body) {
     :root {
