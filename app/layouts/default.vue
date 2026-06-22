@@ -39,15 +39,8 @@ const userCountry = useState('userCountry', () => useRequestHeaders(['x-country'
 
 const route = useRoute();
 
-const query = route.query;
-
-const background = query.background as string | undefined;
-const theme = query.theme as string | undefined;
-
-const mode = useDark();
-
 useHead(() => {
-    if (background) {
+    if (route.query.background === 'transparent') {
         return {
             bodyAttrs: {
                 class: 'transparent',
@@ -56,6 +49,15 @@ useHead(() => {
     }
     return {};
 });
+
+const theme = route.query.theme as string | undefined;
+
+const mode = useDark();
+
+// Only set the theme if it is valid, otherwise, disregard the value
+if (theme && ['light', 'dark', 'automatic'].includes(theme)) {
+    mode.setMode(theme as Mode);
+}
 
 // Only set the theme if it is valid, otherwise, disregard the value
 if (theme && ['light', 'dark', 'automatic'].includes(theme)) {
