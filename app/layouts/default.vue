@@ -50,7 +50,7 @@ useHead(() => {
     if (background) {
         return {
             bodyAttrs: {
-                'body-transparent': true,
+                class: 'transparent',
             },
         };
     }
