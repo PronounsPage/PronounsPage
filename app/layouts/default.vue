@@ -39,7 +39,28 @@ const userCountry = useState('userCountry', () => useRequestHeaders(['x-country'
 
 const route = useRoute();
 
-useDark();
+const query = route.query;
+
+const background = query.background as string | undefined;
+const theme = query.theme as string | undefined;
+
+const mode = useDark();
+
+useHead(() => {
+    if (background) {
+        return {
+            bodyAttrs: {
+                class: 'transparent',
+            },
+        };
+    }
+    return {};
+});
+
+// Only set the theme if it is valid, otherwise, disregard the value
+if (theme && ['light', 'dark', 'automatic'].includes(theme)) {
+    mode.setMode(theme as Mode);
+}
 
 const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
 const testerPassword = ref('');
