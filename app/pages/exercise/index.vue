@@ -49,6 +49,8 @@ const restart = () => {
 
 <template>
     <Page>
+        <LinksNav />
+
         <h2>
             <Icon v="dumbbell" />
             <T>exercise.header</T>
