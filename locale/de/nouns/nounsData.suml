@@ -1907,7 +1907,7 @@ conventions:
         templates:
             er,er,erin:
                 note: >
-                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
                     wobei vor dem –in Suffix ein Doppelpunkt eingeschoben wird
                 suffix: 'er:in'
                 declension: '∅,nen'
@@ -2013,7 +2013,7 @@ conventions:
         templates:
             er,er,erin:
                 note: >
-                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
                     wobei vor dem –in Suffix ein Unterstrich eingeschoben wird
                 suffix: 'er_in'
                 declension: '∅,nen'
@@ -2117,7 +2117,7 @@ conventions:
         templates:
             er,er,erin:
                 note: >
-                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
                     wobei vor dem –in Suffix ein Sternchen eingeschoben wird
                 suffix: 'er*in'
                 declension: '∅,nen'
