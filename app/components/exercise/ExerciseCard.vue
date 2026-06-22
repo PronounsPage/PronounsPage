@@ -81,12 +81,16 @@ onKeyStroke('Enter', () => {
         buttonAction.value.run();
     }
 });
+
+const activeTaskIndex = computed(() => {
+    return tasksAnswered.value - (currentTask.value?.answers === undefined ? 0 : 1);
+});
 </script>
 
 <template>
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <div>
+            <div class="basis-0 flex-grow-1">
                 <template v-if="pronoun.kind !== 'interchangeable'">
                     <NuxtLink :to="`/${pronoun.canonicalName}`">
                         <Spelling escape :text="pronoun.name()" /><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm][0].spelling" /></small>
@@ -100,9 +104,16 @@ onKeyStroke('Enter', () => {
                         <span v-if="index < pronoun.memberPronouns.length - 1"><Spelling :text="glue" /></span>
                     </template>
                 </template>
-                <T :params="{ count: tasksAnsweredCorrectly }">exercise.tasks.correct</T><T :params="{ count: tasks.length - tasksAnswered }">exercise.tasks.left</T>
             </div>
-            <ExerciseSoundSettingSwitch v-model="soundSetting" small />
+            <div
+                class="d-flex gap-1"
+                :title="$t('exercise.tasks.correct', { count: tasksAnsweredCorrectly }) + $t('exercise.tasks.left', { count: tasks.length - tasksAnswered })"
+            >
+                <ExerciseTaskStatus v-for="(task, index) of tasks" :key="index" :task :active="index === activeTaskIndex" />
+            </div>
+            <div class="basis-0 flex-grow-1 text-end">
+                <ExerciseSoundSettingSwitch v-model="soundSetting" small />
+            </div>
         </div>
         <div v-if="currentTask" class="card-body">
             <ExerciseTask
