@@ -364,7 +364,6 @@ exercise:
         next: 'Weiter'
         finish: 'Beenden'
         again: 'Nochmal'
-    attributions: 'Lizenz- und Urheberangaben'
 
 resources:
     header: 'Ressourcen'

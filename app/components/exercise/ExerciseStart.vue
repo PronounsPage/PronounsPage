@@ -69,14 +69,6 @@ watch(pronounPath, async () => {
                 <T>exercise.sound.name</T>
             </h3>
             <ExerciseSoundSettingSwitch v-model="soundSetting" class="mb-2" />
-            <details class="mb-2 small">
-                <summary>
-                    <Icon set="b" v="creative-commons" />
-                    <T>exercise.attributions</T>
-                </summary>
-                <a href="https://freesound.org/people/Bertrof/sounds/131662/">Game Sound Correct_v2.wav</a> by <a href="https://freesound.org/people/Bertrof/">Bertrof</a> | License: <a href="http://creativecommons.org/licenses/by/3.0/">Attribution 3.0</a><br>
-                <a href="https://freesound.org/people/Bertrof/sounds/131657/">Game Sound Wrong.wav</a> by <a href="https://freesound.org/people/Bertrof/">Bertrof</a> | License: <a href="http://creativecommons.org/licenses/by/3.0/">Attribution 3.0</a>
-            </details>
         </div>
         <div class="card-footer">
             <button

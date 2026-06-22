@@ -310,7 +310,6 @@ exercise:
         next: 'Next'
         finish: 'Finish'
         again: 'Again'
-    attributions: 'License Attributions'
 
 resources:
     header: 'Resources'
