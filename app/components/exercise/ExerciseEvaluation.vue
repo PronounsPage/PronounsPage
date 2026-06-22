@@ -31,8 +31,8 @@ onKeyStroke('Enter', () => emit('restart'));
         </div>
         <div ref="form" class="card-body">
             <PronounsShortBanner :pronoun />
-            <T v-if="tasksAnsweredCorrectly === totalTasks">exercise.evaluation.perfect</T>
-            <T v-else-if="tasksAnsweredCorrectly >= totalTasks / 2">exercise.evaluation.good</T>
+            <T v-if="tasksAnsweredCorrectly >= 0.8 * totalTasks">exercise.evaluation.great</T>
+            <T v-else-if="tasksAnsweredCorrectly >= 0.4 * totalTasks">exercise.evaluation.good</T>
             <T v-else>exercise.evaluation.poor</T>
         </div>
         <ul>

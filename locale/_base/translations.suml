@@ -290,15 +290,13 @@ exercise:
         sound: 'With sounds'
         read: 'Read sentences aloud'
     evaluation:
-        perfect:
-            - 'Perfect!'
-            - >
-                All of your answers were correct, showing that you have a strong knowledge of that pronoun set!
+        great:
+            - 'Great!'
+            - 'You have a strong knowledge of that pronoun set!'
             - 'Keep up the good work!'
         good:
             - 'Good Job!'
-            - >
-                Most of your answers were correct, showing that you already know some of this pronoun set which will get even better when you keep practicing!
+            - 'You already know some of this pronoun set – keep practicing and you’ll get even better!'
         poor:
             - 'Keep Practicing!'
             - >
