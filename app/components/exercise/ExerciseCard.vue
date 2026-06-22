@@ -29,10 +29,11 @@ const tasksAnswered = computed(() => props.tasks.filter((task) => task.answers !
 const tasksAnsweredCorrectly = computed(() => calculateCorrectTasks(props.tasks));
 
 const answers = ref<string[]>([]);
+const focussedAnswerIndex = ref<number | undefined>(undefined);
 
 const currentTask = ref<Task | undefined>();
 
-const form = useTemplateRef('form');
+const taskForm = useTemplateRef('taskForm');
 
 const nextTask = async () => {
     if (props.tasks.length <= tasksAnswered.value) {
@@ -41,7 +42,7 @@ const nextTask = async () => {
     currentTask.value = props.tasks[tasksAnswered.value];
     answers.value = currentTask.value.parts.filter((part) => typeof part !== 'string').map(() => '');
     await nextTick();
-    form.value?.querySelector('input')?.focus();
+    taskForm.value?.focusInput(0);
 };
 
 onMounted(() => nextTask());
@@ -73,7 +74,13 @@ const buttonAction = computed(() => {
     }
 });
 
-onKeyStroke('Enter', () => buttonAction.value.run());
+onKeyStroke('Enter', () => {
+    if (focussedAnswerIndex.value !== undefined && focussedAnswerIndex.value < answers.value.length - 1) {
+        taskForm.value?.focusInput(focussedAnswerIndex.value + 1);
+    } else {
+        buttonAction.value.run();
+    }
+});
 </script>
 
 <template>
@@ -97,8 +104,13 @@ onKeyStroke('Enter', () => buttonAction.value.run());
             </div>
             <ExerciseSoundSettingSwitch v-model="soundSetting" small />
         </div>
-        <div v-if="currentTask" ref="form" class="card-body">
-            <ExerciseTask v-model="answers" :task="currentTask" />
+        <div v-if="currentTask" class="card-body">
+            <ExerciseTask
+                ref="taskForm"
+                v-model:answers="answers"
+                v-model:focussed-answer-index="focussedAnswerIndex"
+                :task="currentTask"
+            />
         </div>
         <div class="card-footer">
             <button

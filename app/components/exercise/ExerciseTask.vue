@@ -7,7 +7,8 @@ const props = defineProps<{
     task: Task;
 }>();
 
-const answers = defineModel<string[]>();
+const answers = defineModel<string[]>('answers');
+const focussedAnswerIndex = defineModel<number | undefined>('focussedAnswerIndex');
 
 const config = useConfig();
 
@@ -30,6 +31,14 @@ const pronunciation = computed(() => {
     }
     return pronunciationParts.join('');
 });
+
+const answerInputs = useTemplateRef('answerInputs');
+
+defineExpose({
+    focusInput(answerIndex: number) {
+        answerInputs.value?.[answerIndex]?.focus();
+    },
+});
 </script>
 
 <template>
@@ -38,9 +47,13 @@ const pronunciation = computed(() => {
         <template v-else-if="task.answers === undefined">
             <input
                 v-if="answers"
+                ref="answerInputs"
                 v-model="answers[item.answerIndex]"
                 class="form-control d-inline text-center w-auto p-0"
                 maxlength="24"
+                :enterkeyhint="item.answerIndex < answers.length - 1 ? 'next' : 'enter'"
+                @focus="focussedAnswerIndex = item.answerIndex"
+                @blur="focussedAnswerIndex = undefined"
             >
         </template>
         <span v-else-if="task.answers[item.answerIndex].isCorrect" class="text-bg-success p-1 rounded">
