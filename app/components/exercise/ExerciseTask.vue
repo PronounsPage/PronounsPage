@@ -62,7 +62,7 @@ defineExpose({
         </span>
         <span v-else class="text-bg-danger p-1 rounded text-nowrap">
             <Spelling :text="task.answers[item.answerIndex].value" class="text-decoration-line-through" />
-            <Spelling v-if="task.answers[item.answerIndex].solution" :text="item.part.getSpelling(task.answers[item.answerIndex].solution)" />
+            <Spelling v-if="item.part.type === 'morpheme'" :text="item.part.getSpelling(task.answers[item.answerIndex].solution)" />
             <Icon v="times" />
         </span>
     </template>
