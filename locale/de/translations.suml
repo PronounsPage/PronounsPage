@@ -361,7 +361,7 @@ exercise:
         check: 'Überprüfen'
         next: 'Weiter'
         finish: 'Beenden'
-        restart: 'Erneut starten'
+        again: 'Nochmal'
     attributions: 'Lizenz- und Urheberangaben'
 
 resources:

@@ -46,7 +46,7 @@ onKeyStroke('Enter', () => emit('restart'));
                 class="btn btn-outline-primary w-100"
                 @click="emit('restart')"
             >
-                <T>exercise.action.restart</T>
+                <T>exercise.action.again</T>
             </button>
         </div>
     </div>

@@ -307,7 +307,7 @@ exercise:
         check: 'Check'
         next: 'Next'
         finish: 'Finish'
-        restart: 'Restart'
+        again: 'Again'
     attributions: 'License Attributions'
 
 resources:
