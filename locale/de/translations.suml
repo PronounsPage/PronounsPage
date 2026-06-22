@@ -366,6 +366,9 @@ exercise:
         restart: 'Erneut starten'
     attributions: 'Lizenz- und Urheberangaben'
 
+resources:
+    header: 'Ressourcen'
+
 community:
     header: 'Gemeinschaft'
     headerLong: 'Queere Gemeinschaft'

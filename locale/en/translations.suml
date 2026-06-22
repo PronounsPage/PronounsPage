@@ -312,6 +312,9 @@ exercise:
         restart: 'Restart'
     attributions: 'License Attributions'
 
+resources:
+    header: 'Resources'
+
 community:
     header: 'Community'
     headerLong: 'Queer community'

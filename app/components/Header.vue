@@ -118,9 +118,8 @@ const links = computed((): HeaderLink[] => {
         const blogIntegratedIntoLinks = config.blog?.enabled && config.blog.integrateIntoLinks;
         links.push({
             name: 'links',
-            icon: 'bookmark',
-            text: translator.translate('links.header'),
-            textLong: translator.translate('links.headerLong'),
+            icon: 'sitemap',
+            text: translator.translate('resources.header'),
             extra: [
                 config.links.academicRoute ? `/${config.links.academicRoute}` : '',
                 config.links.translinguisticsRoute ? `/${config.links.translinguisticsRoute}` : '',
