@@ -1,11 +1,25 @@
-import type { ExamplePartMorpheme, ExamplePartNoun } from '#shared/language/examples.ts';
+import type { ExamplePart } from '#shared/language/examples.ts';
 import type { MorphemeValue } from '#shared/language/morphemes.ts';
 
-export type ProcessedExamplePart = string | ExamplePartMorpheme & { inputKey: number } | ExamplePartNoun & { inputKey: number };
-
-export interface Task {
-    parts: ProcessedExamplePart[];
+export class Task {
+    parts: ExamplePart[];
     answers?: Answer[];
+
+    constructor(parts: ExamplePart[]) {
+        this.parts = parts;
+    }
+
+    get partsWithAnswerIndex(): ({ part: string; answerIndex?: undefined } | { part: Exclude<ExamplePart, string>; answerIndex: number })[] {
+        let answerIndex = 0;
+        return this.parts.map((part) => {
+            if (typeof part === 'string') {
+                return { part };
+            }
+            const answerIndexForPart = answerIndex;
+            answerIndex += 1;
+            return { part, answerIndex: answerIndexForPart };
+        });
+    }
 }
 
 interface Answer {

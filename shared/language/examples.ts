@@ -10,18 +10,29 @@ import type { Config } from '~~/locale/config.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
 
-export interface ExamplePartMorpheme {
-    type: 'morpheme';
-    morpheme: string;
-    capitalise?: boolean;
+class ExamplePartMorpheme {
+    type = 'morpheme' as const;
+
+    constructor(
+        public morpheme: string,
+        public capitalise?: boolean,
+    ) {}
+
+    getSpelling(morphemeValue: MorphemeValue | undefined) {
+        const spelling = morphemeValue?.spelling;
+        return spelling !== undefined && this.capitalise ? capitalise(spelling) : spelling;
+    }
 }
 
-export interface ExamplePartNoun {
-    type: 'noun';
-    stems: Record<string, string>;
-    nounClass: NounClassKey;
-    caseAbbreviation: NounCaseKey;
-    numerus?: Numerus;
+class ExamplePartNoun {
+    type = 'noun' as const;
+
+    constructor(
+        public stems: Record<string, string>,
+        public nounClass: NounClassKey,
+        public caseAbbreviation: NounCaseKey,
+        public numerus?: Numerus,
+    ) {}
 }
 
 export interface ExampleValues {
@@ -95,19 +106,17 @@ export class Example {
             }
             if (part.type === 'markup' && part.kind === 'standalone') {
                 if (part.name === 'morpheme') {
-                    return {
-                        type: 'morpheme',
-                        morpheme: part.options!.name as string,
-                        capitalise: part.options!.capitalise as boolean | undefined,
-                    };
+                    return new ExamplePartMorpheme(
+                        part.options!.name as string,
+                        part.options!.capitalise as boolean | undefined,
+                    );
                 } else if (part.name === 'noun') {
-                    return {
-                        type: 'noun',
-                        stems: parseStems(part.options!.stems as string),
-                        nounClass: part.options!.class as NounClassKey,
-                        caseAbbreviation: part.options!.case as NounCaseKey,
-                        numerus: part.options!.numerus as Numerus | undefined,
-                    };
+                    return new ExamplePartNoun(
+                        parseStems(part.options!.stems as string),
+                        part.options!.class as NounClassKey,
+                        part.options!.case as NounCaseKey,
+                        part.options!.numerus as Numerus | undefined,
+                    );
                 }
             }
         }).filter((part) => part !== undefined);
@@ -127,10 +136,8 @@ export class Example {
             return part;
         }
         switch (part.type) {
-            case 'morpheme': {
-                const spelling = getMorphemeValue(exampleValues, part.morpheme)?.spelling;
-                return spelling !== undefined && part.capitalise ? capitalise(spelling) : spelling;
-            }
+            case 'morpheme':
+                return part.getSpelling(getMorphemeValue(exampleValues, part.morpheme));
             case 'noun': {
                 if (exampleValues.nounConvention === undefined || exampleValues.nounDeclensions === undefined) {
                     return undefined;

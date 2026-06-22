@@ -12,13 +12,13 @@ const answers = defineModel<string[]>();
 const config = useConfig();
 
 const pronunciation = computed(() => {
-    const pronunciationParts = props.task.parts.map((part) => {
-        if (typeof part === 'string') {
-            return escapePronunciationString(part);
+    const pronunciationParts = props.task.partsWithAnswerIndex.map((item) => {
+        if (item.answerIndex === undefined) {
+            return escapePronunciationString(item.part);
         }
-        switch (part.type) {
+        switch (item.part.type) {
             case 'morpheme': {
-                const answer = props.task.answers?.[part.inputKey];
+                const answer = props.task.answers?.[item.answerIndex];
                 return getPronunciationStringFromMorphemeValue(config, answer?.solution);
             }
             case 'noun':
@@ -33,23 +33,23 @@ const pronunciation = computed(() => {
 </script>
 
 <template>
-    <template v-for="(part, index) of task.parts" :key="index">
-        <Spelling v-if="typeof part === 'string'" :text="part" />
+    <template v-for="(item, index) of task.partsWithAnswerIndex" :key="index">
+        <Spelling v-if="item.answerIndex === undefined" :text="item.part" />
         <template v-else-if="task.answers === undefined">
             <input
                 v-if="answers"
-                v-model="answers[part.inputKey]"
+                v-model="answers[item.answerIndex]"
                 class="form-control d-inline text-center w-auto p-0"
                 maxlength="24"
             >
         </template>
-        <span v-else-if="task.answers[part.inputKey].isCorrect" class="text-bg-success p-1 rounded">
-            <Spelling :text="task.answers[part.inputKey].value" />
+        <span v-else-if="task.answers[item.answerIndex].isCorrect" class="text-bg-success p-1 rounded">
+            <Spelling v-if="item.part.type === 'morpheme'" :text="item.part.getSpelling(task.answers[item.answerIndex].solution)" />
             <Icon v="check" />
         </span>
         <span v-else class="text-bg-danger p-1 rounded">
-            <Spelling :text="task.answers[part.inputKey].value" class="text-decoration-line-through" />
-            <Spelling v-if="task.answers[part.inputKey].solution" :text="task.answers[part.inputKey].solution!.spelling" />
+            <Spelling :text="task.answers[item.answerIndex].value" class="text-decoration-line-through" />
+            <Spelling v-if="task.answers[item.answerIndex].solution" :text="task.answers[item.answerIndex].solution!.spelling" />
             <Icon v="times" />
         </span>
     </template>

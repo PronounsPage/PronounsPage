@@ -2,12 +2,11 @@
 import { useRouteQuery } from '@vueuse/router';
 
 import { randomNumber } from '#shared/helpers.ts';
-import type { Example } from '#shared/language/examples.ts';
 import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import ExerciseEvaluation from '~/components/exercise/ExerciseEvaluation.vue';
 import { loadPronounExamples } from '~/src/data.ts';
-import { totalTasks } from '~/src/exercise.ts';
-import type { SoundSetting, ProcessedExamplePart, Task } from '~/src/exercise.ts';
+import { Task, totalTasks } from '~/src/exercise.ts';
+import type { SoundSetting } from '~/src/exercise.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.exercise),
@@ -34,26 +33,8 @@ const start = (selectedPronoun: PronounOrInterchangeablePronoun, selectedSoundSe
         const index = randomNumber(0, suitableExamples.length - 1);
         chosenExamples.push(...suitableExamples.splice(index, 1));
     }
-    tasks.value = chosenExamples.map((example) => ({ parts: processExample(example, pronoun.value!) }));
-};
-
-const processExample = (example: Example, pronoun: PronounOrInterchangeablePronoun) => {
-    const parts = example.parts({
-        ...pronoun.toExampleValues(),
-        morphemeValues: {},
-    });
-    let morphemeCount = 0;
-    return parts.map((part): ProcessedExamplePart => {
-        if (typeof part === 'string') {
-            return part;
-        }
-        const processedPart = {
-            ...part,
-            inputKey: morphemeCount,
-        };
-        morphemeCount += 1;
-        return processedPart;
-    });
+    const exampleValuesWithClearedMorphemes = { ...exampleValues, morphemeValues: {} };
+    tasks.value = chosenExamples.map((example) => new Task(example.parts(exampleValuesWithClearedMorphemes)));
 };
 
 const restart = () => {

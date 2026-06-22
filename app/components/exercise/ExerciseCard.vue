@@ -48,16 +48,18 @@ onMounted(() => nextTask());
 
 const check = () => {
     currentTask.value!.answers = answers.value.map((answer, index) => {
-        const part = currentTask.value?.parts.find((part) => {
-            return typeof part !== 'string' && part.inputKey === index;
+        const item = currentTask.value?.partsWithAnswerIndex.find(({ answerIndex }) => {
+            return answerIndex === index;
         });
-        if (typeof part !== 'object' || part.type !== 'morpheme') {
+        if (item?.answerIndex === undefined) {
             return { value: answer, isCorrect: false };
         }
-        const values = props.pronoun.toMorphemeValues()[part.morpheme];
-        const isCorrect = values.some((value) => value.spelling.toLowerCase() === answer.toLowerCase());
-        const solution = values[0];
-        return { value: answer, isCorrect, solution };
+        if (item.part.type !== 'morpheme') {
+            return { value: answer, isCorrect: false };
+        }
+        const values = props.pronoun.toMorphemeValues()[item.part.morpheme];
+        const matching = values.find((value) => value.spelling.toLowerCase() === answer.toLowerCase());
+        return { value: answer, isCorrect: matching !== undefined, solution: matching ?? values[0] };
     });
 };
 
