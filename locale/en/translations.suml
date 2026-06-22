@@ -279,6 +279,11 @@ exercise:
             and no learning without some mistakes.
         - >
             Practice makes perfect, so let’s go!
+    sound:
+        name: 'Sound'
+        muted: 'Muted'
+        sound: 'With sounds'
+        read: 'Read sentences aloud'
     evaluation:
         perfect:
             - 'Perfect!'
@@ -305,6 +310,7 @@ exercise:
         next: 'Next'
         finish: 'Finish'
         restart: 'Restart'
+    attributions: 'License Attributions'
 
 community:
     header: 'Community'

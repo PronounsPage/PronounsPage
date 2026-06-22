@@ -10,7 +10,8 @@ const soundSetting = defineModel<SoundSetting>();
 
 const soundSettingIcons: Record<SoundSetting, string> = {
     muted: 'volume-mute',
-    read: 'volume-up',
+    sound: 'volume-up',
+    read: 'headphones',
 };
 </script>
 

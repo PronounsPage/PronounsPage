@@ -334,6 +334,7 @@ exercise:
     sound:
         name: 'Ton'
         muted: 'Stumm'
+        sound: 'mit Ton'
         read: 'Sätze vorlesen'
     evaluation:
         perfect:
@@ -363,6 +364,7 @@ exercise:
         next: 'Weiter'
         finish: 'Beenden'
         restart: 'Erneut starten'
+    attributions: 'Lizenz- und Urheberangaben'
 
 community:
     header: 'Gemeinschaft'

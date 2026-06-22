@@ -4,6 +4,8 @@ import { onKeyStroke } from '@vueuse/core';
 import { useNuxtApp } from '#app';
 import { autoplayPronunciationInjectionKey } from '#shared/injectionKeys.ts';
 import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
+import correctSoundUrl from '~/assets/sounds/correct.wav';
+import wrongSoundUrl from '~/assets/sounds/wrong.wav';
 import ExerciseTask from '~/components/exercise/ExerciseTask.vue';
 import { calculateCorrectTasks } from '~/src/exercise.ts';
 import type { SoundSetting, Task } from '~/src/exercise.ts';
@@ -47,6 +49,11 @@ const nextTask = async () => {
 
 onMounted(() => nextTask());
 
+const sounds = {
+    correct: new Audio(correctSoundUrl),
+    wrong: new Audio(wrongSoundUrl),
+};
+
 const check = () => {
     currentTask.value!.answers = answers.value.map((answer, index) => {
         const item = currentTask.value?.partsWithAnswerIndex.find(({ answerIndex }) => {
@@ -62,6 +69,21 @@ const check = () => {
         const matching = values.find((value) => value.spelling.toLowerCase() === answer.toLowerCase());
         return { value: answer, isCorrect: matching !== undefined, solution: matching ?? values[0] };
     });
+    if (soundSetting.value !== 'muted') {
+        playSoundEffect();
+    }
+};
+
+const playSoundEffect = () => {
+    if (currentTask.value?.answers === undefined) {
+        return;
+    }
+    const isCorrect = currentTask.value.answers.every((answer) => answer.isCorrect);
+    if (isCorrect) {
+        sounds.correct.play();
+    } else {
+        sounds.wrong.play();
+    }
 };
 
 const buttonAction = computed(() => {
