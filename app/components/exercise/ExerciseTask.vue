@@ -50,6 +50,7 @@ defineExpose({
                 ref="answerInputs"
                 v-model="answers[item.answerIndex]"
                 class="form-control d-inline text-center w-auto p-0"
+                :size="answers[item.answerIndex].length || 1"
                 maxlength="24"
                 :enterkeyhint="item.answerIndex < answers.length - 1 ? 'next' : 'enter'"
                 @focus="focussedAnswerIndex = item.answerIndex"
