@@ -33,21 +33,29 @@ const { $translator: translator, $isGranted: isGranted, $locales: locales, $load
 const config = useConfig();
 const runtimeConfig = useRuntimeConfig();
 
-const query = useRoute().query;
-
-if (import.meta.client && query.background === 'transparent') {
-    document.querySelector('body')?.classList.add('transparent');
-}
-
 const store = useMainStore();
 
 const userCountry = useState('userCountry', () => useRequestHeaders(['x-country'])['x-country'] ?? null);
 
 const route = useRoute();
 
+const query = route.query;
+
+const background = query.background as string | undefined;
+const theme = query.theme as string | undefined;
+
 const mode = useDark();
 
-const theme = query.theme as string | undefined;
+useHead(() => {
+    if (background) {
+        return {
+            bodyAttrs: {
+                'body-transparent': true,
+            },
+        };
+    }
+    return {};
+});
 
 // Only set the theme if it is valid, otherwise, disregard the value
 if (theme && ['light', 'dark', 'automatic'].includes(theme)) {
