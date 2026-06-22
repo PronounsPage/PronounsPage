@@ -16,7 +16,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
 </script>
 
 <template>
-    <ul v-if="config.pronouns.enabled" class="list-group mt-4">
+    <ul v-if="config.pronouns.enabled" class="list-group">
         <template v-for="[group, groupPronouns] in pronounLibrary.split()" :key="group.key">
             <li v-if="!group.hidden" class="list-group-item">
                 <p class="h5">

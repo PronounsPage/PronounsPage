@@ -47,14 +47,15 @@ watch(pronounPath, async () => {
     <div class="card">
         <div class="card-body">
             <T>exercise.intro</T>
-        </div>
-        <div class="px-4">
             <h3 ref="pronounHeader">
                 <Icon v="tags" />
                 <T>pronouns.header</T>
             </h3>
+            <p class="text-muted mb-1">
+                <T>exercise.pronouns.select</T><T>quotation.colon</T>
+            </p>
             <template v-if="pronoun === null">
-                <PronounsIndex kinds="with-morphemes" />
+                <PronounsIndex class="mb-2" kinds="with-morphemes" />
             </template>
             <template v-else>
                 <PronounsShortBanner :pronoun class="mb-2" />

@@ -284,6 +284,8 @@ exercise:
             and no learning without some mistakes.
         - >
             Practise makes perfect, so let’s go!
+    pronouns:
+        select: 'Select the pronoun set you’d like to train'
     sound:
         name: 'Sound'
         muted: 'Muted'

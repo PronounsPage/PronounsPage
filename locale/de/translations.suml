@@ -331,6 +331,8 @@ exercise:
             wenn du dir sichtbar Mühe machst.
         - >
             Übung macht Meister*innen, also los geht’s!
+    pronouns:
+        select: 'Wähle das Pronomen, welches du üben möchtest'
     sound:
         name: 'Ton'
         muted: 'Stumm'
