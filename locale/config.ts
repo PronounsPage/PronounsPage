@@ -454,6 +454,15 @@ interface ExerciseConfig {
      * route path for practise (translated)
      */
     route: string;
+    pronouns?: ExercisePronounsConfig;
+}
+
+interface ExercisePronounsConfig {
+    /**
+     * filters example sentences to only exclude declared morphemes
+     * when empty, all morphemes are available
+     */
+    excludedMorphemes?: string[];
 }
 
 interface NounsDeclensionConfig {

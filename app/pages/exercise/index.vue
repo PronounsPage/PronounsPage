@@ -12,6 +12,8 @@ definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.exercise),
 });
 
+const config = useConfig();
+
 const pronounExamples = await loadPronounExamples();
 
 const pronounPath = useRouteQuery('pronoun');
@@ -26,7 +28,9 @@ const start = (selectedPronoun: PronounOrInterchangeablePronoun, selectedSoundSe
     pronoun.value = selectedPronoun;
     soundSetting.value = selectedSoundSetting;
     const exampleValues = pronoun.value.toExampleValues();
+    const excludedMorphemes = config.exercise?.pronouns?.excludedMorphemes ?? [];
     const suitableExamples = pronounExamples
+        .filter((example) => excludedMorphemes.every((morpheme) => !example.hasMorpheme(exampleValues, morpheme)))
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues));
     const chosenExamples = [];
     for (let i = 0; i < totalTasks; i++) {
