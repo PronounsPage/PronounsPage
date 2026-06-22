@@ -521,6 +521,26 @@ nouns:
     conventions:
         enabled: true
 
+exercise:
+    enabled: true
+    route: 'üben'
+    pronouns:
+        excludedMorphemes:
+            - 'relative_n'
+            - 'relative_d'
+            - 'relative_a'
+            - 'relative_g'
+            - 'demonstrative_n'
+            - 'demonstrative_d'
+            - 'demonstrative_a'
+            - 'demonstrative_g'
+            - 'pronoun_equal'
+            - 'possessive_pronoun_substantivized'
+            - 'adverb_because'
+            - 'adverb_back_then'
+            - 'adverb_by'
+            - 'adjective_back_then'
+
 inclusive:
     enabled: false
 

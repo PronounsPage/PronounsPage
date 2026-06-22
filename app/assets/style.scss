@@ -173,6 +173,12 @@ img.icon, svg.icon {
     height: 1em;
 }
 
+.fa-hover:hover {
+    &:where(.fal, .fas, .fab), :where(.fal, .fas, .fab) {
+        font-weight: 900;
+    }
+}
+
 @each $breakpoint in map.keys($grid-breakpoints) {
     @include media-breakpoint-up($breakpoint) {
         $infix: breakpoint-infix($breakpoint, $grid-breakpoints);

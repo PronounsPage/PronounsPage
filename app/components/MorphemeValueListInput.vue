@@ -32,7 +32,7 @@ const remove = () => {
             </span>
             <input
                 v-model="value.spelling"
-                class="form-control form-input p-0"
+                class="form-control d-inline text-center p-0"
                 :class="selected ? 'border-primary-subtle' : ''"
                 :size="value.spelling.length || 1"
                 maxlength="24"

@@ -130,7 +130,7 @@ const path = computed((): string | null => {
                     <br>
                     <input
                         v-model="selectedPronoun.description"
-                        class="form-control form-input p-0 form-control-sm"
+                        class="form-control form-control-sm d-inline text-center p-0 w-auto"
                         :size="selectedPronoun.description.length ? selectedPronoun.description.length + 3 : 16"
                         :maxlength="Pronoun.DESCRIPTION_MAXLENGTH"
                         :placeholder="$t('profile.description')"

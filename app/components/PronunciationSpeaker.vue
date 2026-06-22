@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Base64 } from 'js-base64';
 
+import { autoplayPronunciationInjectionKey } from '#shared/injectionKeys.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 
 const props = withDefaults(defineProps<{
@@ -73,6 +74,12 @@ const voiceLabel = computed((): string | null => {
     }
 
     return props.voice.toUpperCase();
+});
+
+onMounted(() => {
+    if (inject(autoplayPronunciationInjectionKey, undefined)?.value) {
+        pronounce();
+    }
 });
 </script>
 

@@ -173,8 +173,10 @@ useSimpleHead({
 const { isDark } = useDark();
 const { recommendedLinkProviders } = useLinkUtils();
 
+const pronounsAlert = useTemplateRef('pronounsAlert');
 provide(addPronounInjectionKey, (pronoun) => {
     formData.value.pronouns.push({ value: pronoun, opinion: 'meh' });
+    pronounsAlert.value?.scrollIntoView();
 });
 
 let profilesData;
@@ -490,7 +492,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <T>profile.pronouns</T>
                     </template>
                     <template #pronouns>
-                        <div v-if="$t('profile.pronounsInfo')" class="alert alert-info">
+                        <div v-if="$t('profile.pronounsInfo')" ref="pronounsAlert" class="alert alert-info">
                             <p class="small mb-0">
                                 <Icon v="info-circle" />
                                 <T>profile.pronounsInfo</T>

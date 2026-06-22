@@ -2,9 +2,12 @@
 import { buildAnyPronounsList } from '#shared/pronouns/buildPronoun.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 
-defineProps<{
+withDefaults(defineProps<{
     examples?: boolean;
-}>();
+    kinds?: 'exercise' | 'all';
+}>(), {
+    kinds: 'all',
+});
 
 const config = useConfig();
 const pronounLibrary = await loadPronounLibrary(config);
@@ -13,7 +16,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
 </script>
 
 <template>
-    <ul v-if="config.pronouns.enabled" class="list-group mt-4">
+    <ul v-if="config.pronouns.enabled" class="list-group">
         <template v-for="[group, groupPronouns] in pronounLibrary.split()" :key="group.key">
             <li v-if="!group.hidden" class="list-group-item">
                 <p class="h5">
@@ -36,7 +39,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             </p>
             <PronounsCustomGenerator />
         </li>
-        <li id="multiple" class="list-group-item">
+        <li v-if="kinds === 'all'" id="multiple" class="list-group-item">
             <p class="h5">
                 <Spelling :text="config.pronouns.multiple.name" />
             </p>
@@ -51,9 +54,10 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             <p class="h5">
                 <template v-for="(variant, i) in config.pronouns.null.routes" :key="variant">
                     {{ i === 0 ? '' : ' / ' }}
-                    <PronounsIndexLink :path="variant">
+                    <PronounsIndexLink v-if="kinds === 'all'" :path="variant">
                         <T :params="{ variant }">pronouns.null.header</T>
                     </PronounsIndexLink>
+                    <T v-else :params="{ variant }">pronouns.null.header</T>
                 </template>
                 <NormativeBadge />
             </p>
@@ -75,7 +79,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             <SimplePronounList v-if="examples" :pronouns="config.pronouns.emoji.examples" class="mb-3" />
             <PronounsEmojiGenerator />
         </li>
-        <li v-if="config.pronouns.mirror" id="mirror" class="list-group-item">
+        <li v-if="config.pronouns.mirror && kinds === 'all'" id="mirror" class="list-group-item">
             <p class="h5">
                 <template v-for="(variant, i) in config.pronouns.mirror.routes" :key="variant">
                     {{ i === 0 ? '' : ' / ' }}
@@ -89,7 +93,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
                 <T>pronouns.mirror.description</T>
             </p>
         </li>
-        <li v-if="config.pronouns.any" class="list-group-item">
+        <li v-if="config.pronouns.any && kinds === 'all'" class="list-group-item">
             <p class="h5">
                 <PronounsIndexLink :path="config.pronouns.any">
                     <T>pronouns.any.header</T>
@@ -101,7 +105,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             </p>
             <SimplePronounList :pronouns="anyPronouns" />
         </li>
-        <li v-if="config.pronouns.ask" class="list-group-item">
+        <li v-if="config.pronouns.ask && kinds === 'all'" class="list-group-item">
             <p class="h5">
                 <template v-for="(variant, i) in config.pronouns.ask.routes" :key="variant">
                     {{ i === 0 ? '' : ' / ' }}

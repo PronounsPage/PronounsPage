@@ -110,9 +110,3 @@ export default defineComponent({
     },
 });
 </script>
-
-<style lang="scss">
-.fa-hover:hover {
-    font-weight: 900;
-}
-</style>
