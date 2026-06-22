@@ -1374,6 +1374,10 @@ conventions:
             article_g: 'dens'
             article_d: 'dens'
             article_a: 'dens'
+            indefinite_article_n: 'ens'
+            indefinite_article_g: 'ens'
+            indefinite_article_d: 'ens'
+            indefinite_article_a: 'ens'
             adjective_weak_n: 'e'
             adjective_weak_g: 'e'
             adjective_weak_d: 'e'
@@ -1444,7 +1448,19 @@ conventions:
             - >
                 „ex“ steht für Exit Gender und soll in Abgrenzung zu anderen Formen explizit beschreiben,
                 dass sich eine Person nicht über Gender versteht.
-        morphemes: {}
+        morphemes:
+            article_n: 'dex'
+            article_g: 'dex'
+            article_d: 'dex'
+            article_a: 'dex'
+            indefinite_article_n: 'ex'
+            indefinite_article_g: 'ex'
+            indefinite_article_d: 'ex'
+            indefinite_article_a: 'ex'
+            adjective_strong_n: 'ex'
+            adjective_strong_g: 'ex'
+            adjective_strong_d: 'ex'
+            adjective_strong_a: 'ex'
         templates:
             er,er,erin:
                 note: >
