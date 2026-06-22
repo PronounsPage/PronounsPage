@@ -219,6 +219,14 @@ const kinds: SearchKind[] = [
                 });
             }
 
+            if (config.exercise?.enabled) {
+                addDocument({
+                    url: `/${encodeURIComponent(config.exercise.route)}`,
+                    title: translator.translate('exercise.header'),
+                    content: translator.translateList('exercise.intro').join(' '),
+                });
+            }
+
             if (config.sources.enabled) {
                 addDocument({
                     url: `/${encodeURIComponent(config.sources.route)}`,
