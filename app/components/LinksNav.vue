@@ -50,7 +50,7 @@ const darkMode = store.darkMode;
             header: 'exercise.header',
             name: 'exercise',
             icon: 'dumbbell',
-            condition: config.exercise?.enabled,
+            condition: !!config.exercise?.enabled,
         }, {
             header: 'english.header',
             name: 'english',
