@@ -118,9 +118,9 @@ const links = computed((): HeaderLink[] => {
         const blogIntegratedIntoLinks = config.blog?.enabled && config.blog.integrateIntoLinks;
         links.push({
             name: 'links',
-            icon: 'bookmark',
-            text: translator.translate('links.header'),
-            textLong: translator.translate('links.headerLong'),
+            icon: 'sitemap',
+            text: translator.has('resources.header') ? translator.translate('resources.header') : translator.translate('links.header'),
+            textLong: translator.has('resources.header') ? undefined : translator.translate('links.headerLong'),
             extra: [
                 config.links.academicRoute ? `/${config.links.academicRoute}` : '',
                 config.links.translinguisticsRoute ? `/${config.links.translinguisticsRoute}` : '',
@@ -129,6 +129,7 @@ const links = computed((): HeaderLink[] => {
                 blogIntegratedIntoLinks ? 'blogEntryShortcut' : '',
                 config.links.mediaRoute ? `/${config.links.mediaRoute}` : '',
                 config.links.split ? 'faq' : '',
+                config.exercise?.enabled ? 'exercise' : '',
                 config.english && config.english.enabled ? 'english' : '',
                 config.links.zine && config.links.zine.enabled ? `/${config.links.zine.route}` : '',
             ],

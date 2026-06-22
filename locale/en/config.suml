@@ -179,6 +179,10 @@ nouns:
     templates:
         enabled: true
 
+exercise:
+    enabled: true
+    route: 'exercise'
+
 inclusive:
     enabled: true
     categories:

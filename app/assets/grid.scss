@@ -28,6 +28,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.grid-cols-lg-4 {
+    @include media-breakpoint-up('lg', $grid-breakpoints) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.grid-flow-dense {
+    grid-auto-flow: dense;
+}
+
 .col-span-2 {
     grid-column: span 2;
 }
@@ -44,4 +54,8 @@
     @include media-breakpoint-up('md', $grid-breakpoints) {
         grid-column-start: auto;
     }
+}
+
+.basis-0 {
+    flex-basis: 0 !important;
 }

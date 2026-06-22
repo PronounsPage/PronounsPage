@@ -172,6 +172,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.exercise?.enabled && keyMatches('exercise.')) {
+            return false;
+        }
+
         if (!config.terminology.enabled && keyMatches('terminology.')) {
             return false;
         }

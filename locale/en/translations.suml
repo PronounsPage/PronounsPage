@@ -264,6 +264,56 @@ nouns:
 
     image: 'Picture'
 
+exercise:
+    header: 'Exercise'
+    intro:
+        - >
+            Sometimes, it takes some time and exercise to get adjusted to a new pronoun.
+        - >
+            With this simple game you can fill in the blanks to check and improve your knowledge.
+        - >
+            Changing our speaking and writing habits takes some effort,
+            so don’t be discouraged when you slip up.
+            That’s totally normal, especially in the hustle and bustle of everyday life.
+            But most people will appreciate your efforts of learning,
+            and no learning without some mistakes.
+        - >
+            Practice makes perfect, so let’s go!
+    pronouns:
+        select: 'Select the pronoun set you’d like to train'
+    sound:
+        name: 'Sound'
+        muted: 'Muted'
+        sound: 'With sounds'
+        read: 'Read sentences aloud'
+    evaluation:
+        great:
+            - 'Great!'
+            - 'You have a strong knowledge of that pronoun set!'
+            - 'Keep up the good work!'
+        good:
+            - 'Good Job!'
+            - 'You already know some of this pronoun set – keep practicing and you’ll get even better!'
+        poor:
+            - 'Keep Practicing!'
+            - >
+                Even though you still make a lot of mistakes,
+                it shows that you are interested in learning how to speak about the people you care about.
+    tasks:
+        correct: '{$count} correct'
+        left: ', {$count} left'
+    action:
+        exercisePronoun: 'Exercise this pronoun'
+        change: 'Change'
+        start: 'Start'
+        check: 'Check'
+        next: 'Next'
+        finish: 'Finish'
+        again: 'Again'
+
+resources:
+    header: 'Resources'
+
 community:
     header: 'Community'
     headerLong: 'Queer community'

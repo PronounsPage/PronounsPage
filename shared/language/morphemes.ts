@@ -1,3 +1,5 @@
+import type { Config } from '~~/locale/config.ts';
+
 export const toMorphemeValue = (value: MorphemeValue | string): MorphemeValue => {
     if (typeof value === 'string') {
         return { spelling: value };
@@ -19,6 +21,24 @@ export interface MorphemeValue {
      */
     pronunciation?: string | false;
 }
+
+export const getPronunciationStringFromMorphemeValue = (config: Config, morphemeValue: MorphemeValue | undefined) => {
+    const pronunciation = morphemeValue?.pronunciation;
+    if (pronunciation === false) {
+        return false;
+    }
+    if (pronunciation !== undefined) {
+        return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
+    }
+
+    const spelling = morphemeValue?.spelling;
+    if (config.pronunciation?.ipa && spelling) {
+        return spelling.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c) ? c : `/${c}/`)
+            .join('');
+    }
+
+    return spelling;
+};
 
 /**
  * morpheme values describing how a language construct behaves in different gendered grammar contexts

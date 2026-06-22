@@ -315,6 +315,59 @@ nouns:
 
     image: 'Bild'
 
+exercise:
+    header: 'Übungen'
+    intro:
+        - >
+            Manchmal braucht es etwas Zeit und Übung, um sich an neue Pronomen zu gewöhnen.
+        - >
+            Mit diesem einfachen Spiel kannst du mit einem Lückentext dein Wissen überprüfen und verbessern.
+        - >
+            Unsere Sprachgewohnheiten zu ändern benötigt etwas Mühe,
+            sei daher bitte nicht entmutigt, sollte dir doch mal ein Fehler unterlaufen.
+            Gerade im Trubel des Alltags passiert das schnell.
+            Doch viele Menschen werden dir dankbar sein, wenn du dir die Zeit nimmst,
+            ihre Pronomen zu lernen und werden über kleine Fehler hinwegsehen,
+            wenn du dir sichtbar Mühe machst.
+        - >
+            Übung macht Meister*innen, also los geht’s!
+    pronouns:
+        select: 'Wähle das Pronomen, welches du üben möchtest'
+    sound:
+        name: 'Ton'
+        muted: 'Stumm'
+        sound: 'mit Ton'
+        read: 'Sätze vorlesen'
+    evaluation:
+        great:
+            - 'Großartig!'
+            - 'Du beherrscht dieses Pronomen bereits sehr gut!'
+            - 'Mach weiter so!'
+        good:
+            - 'Gut gemacht!'
+            - 'Du kannst dieses Pronomen schon in vielen Fällen gut benutzen.'
+            - 'Das wird sich sicherlich noch weiter verbessern, wenn du weiter übst!'
+        poor:
+            - 'Bleib dran!'
+            - >
+                Auch wenn du noch viele Fehler machst,
+                zeigst du deine Lernbereitschaft und Interesse,
+                um die Personen in deinem Umfeld richtig anzusprechen.
+    tasks:
+        correct: '{$count} richtig'
+        left: ', {$count} übrig'
+    action:
+        exercisePronoun: 'Übe dieses Pronomen'
+        change: 'Ändern'
+        start: 'Start'
+        check: 'Überprüfen'
+        next: 'Weiter'
+        finish: 'Beenden'
+        again: 'Nochmal'
+
+resources:
+    header: 'Ressourcen'
+
 community:
     header: 'Gemeinschaft'
     headerLong: 'Queere Gemeinschaft'
