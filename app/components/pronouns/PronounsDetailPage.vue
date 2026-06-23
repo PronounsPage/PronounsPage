@@ -171,25 +171,26 @@ const activePronoun = computed(() => {
 
     <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
+    <Avoiding v-if="pronoun.kind === 'null'" />
+
+    <section class="d-flex justify-content-between align-items-center">
+        <Share :title="`${$t('pronouns.intro')}: ${pronoun.name(glue)}`" />
+        <div v-if="config.exercise?.enabled && pronoun.kind !== 'interchangeable'">
+            <NuxtLink
+                :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }"
+                class="btn btn-primary"
+            >
+                <Icon v="dumbbell" />
+                <T>exercise.action.exercisePronoun</T>
+            </NuxtLink>
+        </div>
+    </section>
+
     <PronounGroup
         v-if="pronounGroup"
         :pronoun-group="pronounGroup.group"
         :pronouns="pronounGroup.groupPronouns"
     />
-
-    <Avoiding v-if="pronoun.kind === 'null'" />
-
-    <section>
-        <NuxtLink
-            v-if="config.exercise?.enabled && pronoun.kind !== 'interchangeable'"
-            :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }"
-            class="btn btn-secondary text-bg-secondary mb-2"
-        >
-            <Icon v="dumbbell" />
-            <T>exercise.action.exercisePronoun</T>
-        </NuxtLink>
-        <Share :title="`${$t('pronouns.intro')}: ${pronoun.name(glue)}`" />
-    </section>
 
     <section v-if="Object.values(groupedSources).filter(x => !!x).length">
         <Literature :pronoun="pronoun" :sources="groupedSources" />

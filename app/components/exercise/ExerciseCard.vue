@@ -135,7 +135,7 @@ const activeTaskIndex = computed(() => {
                 <ExerciseSoundSettingSwitch v-model="soundSetting" small />
             </div>
         </div>
-        <div v-if="currentTask" class="card-body">
+        <div v-if="currentTask" class="card-body py-5">
             <ExerciseTask
                 ref="taskForm"
                 v-model:answers="answers"
