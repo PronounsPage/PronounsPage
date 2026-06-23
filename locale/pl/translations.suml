@@ -373,6 +373,52 @@ nouns:
         edit: 'edytuj odmianę'
         none: '(bez odmiany)'
 
+exercise:
+    header: 'Trening zaimków'
+    intro:
+        - >
+            Czasem potrzeba sporo czasu, by przestawić się na nowe zaimki.
+        - >
+            Dzięki tej prostej grze polegającej na wypełnianiu luk w zdaniach
+            możesz sprawdzić swoje siły i poprawić swoją wiedzę na temat niestandardowych form gramatycznych.
+        - >
+            Zmiana naszych nawyków w mowie i piśmie wymaga wysiłku,
+            więc nie przejmuj się jeśli zdarzają ci się pomyłki. 
+            To zupełnie normalne, zwłaszcza w bieganinie codziennego życia.
+            Większość osób doceni twoje wysiłki w nauce – 
+            a nie uczy się, kto nie robi błędów.
+        - >
+            Trening prowadzi do mistrzostwa, więc do dzieła!
+    pronouns:
+        select: 'Wybierz formy gramatyczne, które chcesz poćwiczyć'
+    sound:
+        name: 'Dźwięk'
+        muted: 'Wyciszony'
+        sound: 'Z dźwiękami'
+        read: 'Czytaj zdania na głos'
+    evaluation:
+        great:
+            - 'Świetnie!'
+            - 'Posiadasz silną znajomość tych form gramatycznych!'
+            - 'Tak trzymaj!'
+        good:
+            - 'Dobra robota!'
+            - 'Wiesz już co nie co o tych formach gramatycznych – ćwicz dalej, a będzie jeszcze lepiej!'
+        poor:
+            - 'Ćwicz dalej!'
+            - 'Choć wciąż robisz wiele błędów, to pokazujesz motywację, by zwracać się do osób tak, jak sobie tego życzą.'
+    tasks:
+        correct: '{$count} poprawnie'
+        left: ', {$count} pozostało'
+    action:
+        exercisePronoun: 'Poćwicz te zaimki'
+        change: 'Zmień zaimki'
+        start: 'Start'
+        check: 'Sprawdź'
+        next: 'Następne'
+        finish: 'Zakończ'
+        again: 'Od początku'
+
 community:
     header: 'Społeczność'
     headerLong: 'Społeczność queerowa'

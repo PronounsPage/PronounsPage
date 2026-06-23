@@ -350,6 +350,10 @@ nouns:
         - 'osobatywy'
         - 'iksatywy'
 
+exercise:
+    enabled: true
+    route: 'trening'
+
 inclusive:
     enabled: true
     categories:
