@@ -90,7 +90,7 @@
 - 'Du trinkst von deinem Glas und {#morpheme name=pronoun_n /} von {#morpheme name=possessive_pronoun_n_d /}.'
 - 'Du kaufst dein neues Outfit und {#morpheme name=pronoun_n /} {#morpheme name=possessive_pronoun_n_a /}.'
 - 'Meine Eltern unterstützen {#morpheme name=pronoun_a /}. Und {#morpheme name=possessive_pronoun_pl_n /}?'
-- 'Wir brauchen noch Geschirr für das Picknick, also bedienen wir uns {#morpheme name=possessive_pronoun_pl_g /}.'
+- 'Wir brauchen noch Gläser für das Picknick, also bedienen wir uns {#morpheme name=possessive_pronoun_pl_g /}.'
 - |
     .input {$pronoun.numerus :string}
     .match $pronoun.numerus
