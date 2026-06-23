@@ -526,6 +526,17 @@ exercise:
     route: 'üben'
     pronouns:
         excludedMorphemes:
+            - 'pronoun_g'
+            - 'possessive_determiner_f_g'
+            - 'possessive_determiner_m_g'
+            - 'possessive_determiner_n_g'
+            - 'possessive_determiner_x_g'
+            - 'possessive_determiner_pl_g'
+            - 'possessive_pronoun_f_g'
+            - 'possessive_pronoun_m_g'
+            - 'possessive_pronoun_n_g'
+            - 'possessive_pronoun_x_g'
+            - 'possessive_pronoun_pl_g'
             - 'relative_n'
             - 'relative_d'
             - 'relative_a'
