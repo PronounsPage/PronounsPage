@@ -49,7 +49,7 @@ export interface ExampleValues {
 }
 
 const getMorphemeValue = (exampleValues: ExampleValues, morpheme: string): MorphemeValue | undefined => {
-    const morphemeValues = exampleValues.morphemeValues[morpheme];
+    const morphemeValues = exampleValues.morphemeValues[morpheme] ?? [];
     return morphemeValues[exampleValues.counter % morphemeValues.length];
 };
 
