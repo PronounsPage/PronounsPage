@@ -106,20 +106,20 @@ declensions:
             g: ['']
             d: ['']
             a: ['']
-    ∅,∅:
-        name: '–∅, –∅'
+    ∅,e:
+        name: '–∅, –e'
         singular:
             n: ['']
             g: ['']
             d: ['']
             a: ['']
         plural:
-            n: ['']
-            g: ['']
-            d: ['']
-            a: ['']
-    ∅,¨∅:
-        name: '–∅, –¨∅'
+            n: ['e']
+            g: ['e']
+            d: ['e']
+            a: ['e']
+    ∅,¨e:
+        name: '–∅, –¨e'
         singular:
             n: ['']
             g: ['']
@@ -128,16 +128,16 @@ declensions:
         plural:
             n:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
             g:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
             d:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
             a:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
     (e)s,e:
         name: '–(e)s, –e'
         singular:
@@ -1536,70 +1536,70 @@ conventions:
                     Im Regelfall werden ens-Formen durch das Suffix –ens direkt nach dem Stamm gebildet,
                     d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,en,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,en,¨in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             e,en,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             e,en,¨in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,e,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,¨e,¨in:
                 suffix: 'ens'
-                declension: '∅,¨∅'
+                declension: '∅,¨e'
             ler,ler,lerin:
                 suffix: 'lens'
-                declension: '∅,∅'
+                declension: '∅,e'
             erer,erer,erin:
                 suffix: 'erens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ier,ier,ierin:
                 suffix: 'iens'
-                declension: '∅,∅'
+                declension: '∅,e'
             yer,yer,yerin:
                 suffix: 'yens'
-                declension: '∅,∅'
+                declension: '∅,e'
             t,ten,tin:
                 suffix: 'tens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ist,isten,istin:
                 suffix: 'istens'
-                declension: '∅,∅'
+                declension: '∅,e'
             or,oren,orin:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             är,äre,ärin:
                 suffix: 'ärens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,∅,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             er,er,e:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,s,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,n,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             er,ern,¨erin:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             i,is,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             o,os,a:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
     ex-formen:
         name: 'ex-Formen'
         normative: false
