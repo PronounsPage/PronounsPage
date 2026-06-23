@@ -2257,7 +2257,7 @@ conventions:
                 suffix: '*lerin'
                 declension: '∅,nen'
             ier,ier,ierin:
-                suffix: 'ier*in'
+                suffix: '*ierin'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yer*in'
