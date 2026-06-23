@@ -173,17 +173,16 @@ const activePronoun = computed(() => {
 
     <Avoiding v-if="pronoun.kind === 'null'" />
 
-    <section class="d-flex justify-content-between align-items-center">
+    <section class="d-md-flex justify-content-between align-items-center">
         <Share :title="`${$t('pronouns.intro')}: ${pronoun.name(glue)}`" />
-        <div v-if="config.exercise?.enabled && pronoun.kind !== 'interchangeable'">
-            <NuxtLink
-                :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }"
-                class="btn btn-primary"
-            >
-                <Icon v="dumbbell" />
-                <T>exercise.action.exercisePronoun</T>
-            </NuxtLink>
-        </div>
+        <NuxtLink
+            v-if="config.exercise?.enabled && pronoun.kind !== 'interchangeable'"
+            :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }"
+            class="btn btn-primary"
+        >
+            <Icon v="dumbbell" />
+            <T>exercise.action.exercisePronoun</T>
+        </NuxtLink>
     </section>
 
     <PronounGroup
