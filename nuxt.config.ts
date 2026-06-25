@@ -288,6 +288,9 @@ export default defineNuxtConfig({
             }]))).flat());
         },
     },
+    auth: {
+        webAuthn: true,
+    },
     eslint: {
         config: {
             stylistic: {
