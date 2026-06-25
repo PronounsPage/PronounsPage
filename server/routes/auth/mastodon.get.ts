@@ -1,5 +1,6 @@
 export default defineOAuthMastodonEventHandler({
     config: {
+        scope: ['read:accounts'],
     },
     async onSuccess(event, { user, tokens }) {
         await setUserSession(event, {

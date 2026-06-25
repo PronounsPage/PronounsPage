@@ -1,5 +1,8 @@
 export default defineOAuthIndieAuthEventHandler({
-    config: {},
+    config: {
+        serverURL: 'https://indieauth.com/auth',
+        clientId: 'https://pronouns.page',
+    },
     async onSuccess(event, { user, tokens }) {
         await setUserSession(event, {
             user: {
