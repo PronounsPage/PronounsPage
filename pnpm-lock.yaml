@@ -270,8 +270,8 @@ importers:
         specifier: ^10.5.0
         version: 10.5.0(jiti@2.7.0)
       eslint-formatter-gitlab:
-        specifier: ^7.1.0
-        version: 7.1.0(eslint@10.5.0(jiti@2.7.0))
+        specifier: ^7.2.0
+        version: 7.2.0(eslint@10.5.0(jiti@2.7.0))
       eslint-plugin-json-schema-validator:
         specifier: ^6.2.0
         version: 6.2.0(eslint@10.5.0(jiti@2.7.0))
@@ -5588,8 +5588,8 @@ packages:
     peerDependencies:
       eslint: ^9.0.0
 
-  eslint-formatter-gitlab@7.1.0:
-    resolution: {integrity: sha512-Nh03meTqLc4BgYRVdcKB3Hy+xwA6APpidFHq3gvRgzpwplMDXiQyLqSlTUuNeImiGm1YagoLTfsSPa7XQM/H2g==}
+  eslint-formatter-gitlab@7.2.0:
+    resolution: {integrity: sha512-9Sjquvp+eaVehYyHk10FO24Zgw2Xotu5sgiIjt0o1EKo2KHfd2umFa99prxd5OvaTlMmFLRYbFkF4PvJTZ3A2Q==}
     peerDependencies:
       eslint: '>=9'
 
@@ -15824,7 +15824,7 @@ snapshots:
       codeclimate-types: 0.3.1
       eslint: 10.5.0(jiti@2.7.0)
 
-  eslint-formatter-gitlab@7.1.0(eslint@10.5.0(jiti@2.7.0)):
+  eslint-formatter-gitlab@7.2.0(eslint@10.5.0(jiti@2.7.0)):
     dependencies:
       eslint: 10.5.0(jiti@2.7.0)
       eslint-formatter-codeclimate: 2.0.0(eslint@10.5.0(jiti@2.7.0))
