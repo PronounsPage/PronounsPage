@@ -3,7 +3,6 @@ import type { Day, Year } from '#shared/calendar/helpers.ts';
 import { socialLinks } from '#shared/contact.ts';
 import { clearUrl, newDate } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
 
 const props = defineProps<{
     day?: Day;
@@ -21,8 +20,8 @@ const icsLink = computed(() => {
     if (!props.year) {
         return undefined;
     }
-    const yearSuffix = props.year.year === newDate().getFullYear() ? '' : `-${props.year.year}`;
-    return `${getUrlForLocale(config.locale)}/api/queer-calendar-${config.locale}${yearSuffix}.ics`;
+    const year = props.year.year === newDate().getFullYear() ? '' : `/${props.year.year}`;
+    return `/api/public/v3/calendar/queer${year}`;
 });
 </script>
 

@@ -156,8 +156,8 @@ provide(changeSourceInjectionKey, {
                                         v-if="config.sources.mergePronouns?.[pronoun.canonicalName] === undefined"
                                         :key="pronoun.canonicalName"
                                     >
-                                        <a :href="`#${toId(pronoun.name(glue))}`">
-                                            <strong>{{ pronoun.name(glue) }}</strong>
+                                        <a :href="`#${toId(pronoun.name())}`">
+                                            <strong>{{ pronoun.name() }}</strong>
                                             –
                                             <small>{{ pronoun.description }}</small>
                                         </a>
@@ -205,10 +205,10 @@ provide(changeSourceInjectionKey, {
                             :pronoun="pronoun"
                             :filter="filter"
                         >
-                            <h2 :id="toId(pronoun.name(glue))" class="h4">
+                            <h2 :id="toId(pronoun.name())" class="h4">
                                 <nuxt-link :to="`/${pronoun.canonicalName}`">
                                     {{ pronoun.description }}
-                                    <small>({{ pronoun.name(glue) }})</small>
+                                    <small>({{ pronoun.name() }})</small>
                                 </nuxt-link>
                             </h2>
                         </SourceList>

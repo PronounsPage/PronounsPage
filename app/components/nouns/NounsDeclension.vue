@@ -46,7 +46,7 @@ const firstDeclension = computed(() => {
             <strong class="text-end">{{ capitalise(caseAbbreviation) }}</strong>
             <strong v-if="!condense" class="small">({{ nounsData.cases?.[caseAbbreviation] }})</strong>
             <span class="text-nowrap">
-                <template v-for="(spelling, index) of decline(word.stems, declensionVariant)" :key="word">
+                <template v-for="(spelling, index) of decline(word.stems, declensionVariant)" :key="`${spelling}-${index}`">
                     <template v-if="index > 0">
                         /
                     </template>

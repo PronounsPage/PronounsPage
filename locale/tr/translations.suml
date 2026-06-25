@@ -655,7 +655,7 @@ contact:
         technical:
             header: 'Bir pull request gönder'
             description: >
-                Teknik görevler {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}bu kanban tablosunda{/link} yönetilmektedir.
+                Teknik görevler {#link to=|/kanban|}bu kanban tablosunda{/link} yönetilmektedir.
                 "To Do" sütunundan görevlendirilmemiş bir görev seç ve kendini görevlendirip çalışmaya başla.
                 Soru sormaktan çekinme.
             footer: 'Teknik görevler'
@@ -1278,8 +1278,6 @@ table:
 
 api:
     header: 'Genel API'
-    example: 'Örnek'
-    query: 'Sorgu dizisi parametreleri'
 
 quotation:
     start: '“'

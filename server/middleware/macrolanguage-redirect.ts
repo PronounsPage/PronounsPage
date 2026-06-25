@@ -2,7 +2,7 @@ import { sendRedirect } from 'h3';
 
 import { getLocale, loadConfig } from '#server/data.ts';
 import locales from '~~/locale/locales.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
+import type { LocaleDescription, LocaleCode } from '~~/locale/locales.ts';
 
 /**
  * When the current locale represents a macrolanguage, redirects the user to the
@@ -71,7 +71,7 @@ export default defineEventHandler(async (event) => {
         }
 
         const profiles =
-            (await db.all<{ id: string; locale: string; username: string }>(`
+            (await db.all<{ id: string; locale: LocaleCode; username: string }>(`
                 SELECT profiles.id, profiles.locale, users.username
                 FROM profiles
                 LEFT JOIN users on profiles.userId = users.id

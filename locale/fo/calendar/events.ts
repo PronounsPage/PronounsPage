@@ -6,6 +6,6 @@ export default [
         'pride parade',
         'gay',
         'homosexual',
-    ], null, null, (year) => year >= 2012),
+    ], null, (year) => year >= 2012),
     new Event('Hjúnabandsjavnstøðudagurin', '_hrc', 7, day(1), EventLevel.Day),
 ];

@@ -1,6 +1,6 @@
 title: 'fornøvn.fo'
 domain: 'fornovn.fo'
-description: 'Dømi av hvussu man brúkar persónlig fornøvn og kynsnevtralt mál.'
+description: 'Dømi av hvussu man brúkar persónlig fornøvn og kynsneutralt mál.'
 
 home:
     link: 'Forsíða'
@@ -8,31 +8,28 @@ home:
     headerLong: 'Listi av fornøvnum'
     skipToContent: 'Far til innihaldið'
     welcome: 'Vælkomin til fornøvn.fo!'
-    intro: >
-        Vit gera eina keldu við upplýsingum um ikki-biner og kynsnevtralt mál.
+    intro: 'Vit gera eina keldu við upplýsingum um ikki-biner og kynsneutralt mál.'
     why: 'Hvat eru fornøvn og hvat brúka vit tey til?'
     about:
         - >
             Fornøvn eru orðini vit brúka ístaðin fyri at brúka navnið hjá onkrum, hvørja ferð vit tosa við tey. Flest
-            fólk brúka {#link to=|/hann|}“hann/hansara”{/link} ella {#link to=|/hon|}”hon/hennara”{/link}, tí gita vit automatiskt hvat fornavn onkur
-            brúkar útfrá teirra útsjónd. Men tað er faktiskt ikki so einfalt…
+            fólk brúka {#link to=|/hann|}“hann/hansara”{/link} ella {#link to=|/hon|}”hon/hennara”{/link}, tí gita vit
+            automatiskt hvat fornavn onkur brúkar útfrá teirra útsjónd. Men tað er faktiskt ikki so einfalt…
         - >
-            Kyn er nokkso fløkt. Onkur fólk “síggja ikki út sum” teirra kyn. Summi ynskja at vera kallað okkurt annað
-            enn hvat man kanska fyrst hevði gitt. Nøkur fólk passað ikki inn í kassarnar “maður” ella “kvinna” og vilja
-            heldur brúka meira nevtralt mál.
+            Kyn er nokkso fløkt. Onkur fólk “síggja ikki út sum” teirra kyn. Summi ynskja at vera kallað okkurt annað enn
+            hvat man kanska fyrst hevði gitt. Nøkur fólk passað ikki inn í kassarnar “maður” ella “kvinna” og vilja
+            heldur brúka meira neutralt mál.
         - >
             Hettar tólið loyvir tær at deila eitt leinki við tíni fornøvnum, og nakrar setningar sum dømi, so tú kanst
             vísa onnur hvørji fornøvn tú brúkar.
         - >
             Hví er tað týdningarmikið? Tí tað er einfald menniskjalig virðing. Tú hevði ikki kallað Mariu fyri “Rebekka”
-            bara tí tú dámar tað navnið betri. Ella tí at “hon sær út sum ein Rebekka”.
-            Eisini sjálvt um hon {#italics}hevur{/italics} navnið “Rebekka” á hennara dópsváttan,
-            men hon absolutt hatar tað og vil heldur brúka “Maria”.
-            Tað er akkurát tað sama við fornøvnum - um tú ikki vilt verða ófólkaligur ímóti onkrum,
-            so kallar tú tey fyri tað tey ynskja.
-            Einasti munurin er at vanliga vita vit nøvnini hjá fólki, men ikki fornøvnini, tí tá vit
-            fortelja onnur um okkum sjálvi, so byrja vit við okkara navn, men siga ikki okkara fornøvn. Lat okkum broyta
-            tað!
+            bara tí tú dámar tað navnið betri. Ella tí at “hon sær út sum ein Rebekka”. Eisini sjálvt um hon
+            {#italics}hevur{/italics} navnið “Rebekka” á hennara dópsváttan, men hon absolutt hatar tað og vil heldur
+            brúka “Maria”. Tað er akkurát tað sama við fornøvnum - um tú ikki vilt verða ófólkaligur ímóti onkrum, so
+            kallar tú tey fyri tað tey ynskja. Einasti munurin er at vanliga vita vit nøvnini hjá fólki, men ikki
+            fornøvnini, tí tá vit fortelja onnur um okkum sjálvi, so byrja vit við okkara navn, men siga ikki okkara
+            fornøvn. Lat okkum broyta tað!
     pronouns: 'Listi av ofta brúktum fornøvnum'
     generator:
         header: 'Generator'
@@ -52,7 +49,7 @@ home:
     whatisit: 'Hvat er alt hettar við fornøvnum?'
     mission:
         header: 'Okkara endamál'
-        summary: 'Vit stríða fyri frælsi, virðing og inklusjón í máli.'
+        summary: 'Vit stríðast fyri frælsi, virðing og inklusjón í málinum.'
         freedom: '{#bold}Frælsi{/bold} – so at øll {#italics}sjálv kunnu gera av{/italics} hvørji fornøvn tey føla lýsir teimum best.'
         respect: '{#bold}Virðing{/bold} – so at fornøvnini hjá {#italics}øðrum{/italics} eru vird.'
         inclusivity: >
@@ -173,8 +170,8 @@ pronunciation:
 sources:
     header: 'Keldur'
     headerLong: 'Keldur frá mentanarligum tekstum'
-    headerLonger: 'Ikki-biner og kynsnevtralt mál í mentanarligum tekstum'
-    subheader: 'Tekstasavn av ikki-biner og kynsnevtralt mál'
+    headerLonger: 'Ikki-biner og kynsneutralt mál í mentanarligum tekstum'
+    subheader: 'Tekstasavn av ikki-biner og kynsneutralt mál'
     toc: 'Vís innihaldsyvirlit'
     type:
         Book: 'Bøkur'
@@ -217,26 +214,25 @@ sources:
 
 nouns:
     header: 'Orðabók'
-    headerLong: 'Orðabók við nevtralum máli'
-    headerLonger: 'Orðabók við kynsnevtralum máli'
-    description: 'Tað er ikki bara fornøvn! Hygg í okkara orðabók við kynsnevtralt mál.'
+    headerLong: 'Orðabók við neutralum máli'
+    headerLonger: 'Orðabók við kynsneutralum máli'
+    description: 'Tað er ikki bara fornøvn! Hygg í okkara orðabók við kynsneutralt mál.'
     intro:
         - >
-            At vera umfevnandi og at brúka kynsnevtralt mál er ikki bara at virða fornøvnini hjá onkrum.
-            Tað handlar eisini um at lýsa teirra arbeiði, starv, viðurskifti o.s.v. á ein hátt ið ikki gitar teirra kyn.
-            Ikki øll sløkkiliðsfólk eru “sløkkiliðsmenn”. Ikki øll hjúnafeløg eru ein “maður” ella ein “kona”.
+            At vera umfevnandi og at brúka kynsneutralt mál er ikki bara at virða fornøvnini hjá onkrum. Tað handlar
+            eisini um at lýsa teirra arbeiði, starv, viðurskifti o.s.v. á ein hátt ið ikki gitar teirra kyn. Ikki øll
+            sløkkiliðsfólk eru “sløkkiliðsmenn”. Ikki øll hjúnafeløg eru ein “maður” ella ein “kona”.
         - >
-            Tá tú tosar um ella til onkran hvar tú ikki veitst teirra kyn, til ein bólk av fólkið við ymiskum kynum,
-            og serliga til ikki-biner fólk ið betur dáma tey/teirra, brúk so nevtralu formarnar.
+            Tá tú tosar um ella til onkran hvar tú ikki veitst teirra kyn, til ein bólk av fólkið við ymiskum kynum, og
+            serliga til ikki-biner fólk ið betur dáma tey/teirra, brúk so neutralu formarnar.
         - >
-            Omanfyri bera vit fram eina orðabók yvir orðum at halda eyga við.
-            Tú kanst geva títt íkast og koma við tínum uppskotum.
+            Omanfyri bera vit fram eina orðabók yvir orðum at halda eyga við. Tú kanst geva títt íkast og koma við tínum
+            uppskotum.
         - >
-            Minst til at tað er ein orðabók við {#italics}hugskotum, uppskotum{/italics}.
-            Ikki øll siterað formarnar geva meining í øllum kontekstum, ikki øll eru {#italics}heilt{/italics} kynsnevtral
-            (men tey eru brúkt av onkrum ikki-binerum fólki sum málbera seg uttan fyri kyns-tvískipanina),
-            og ikki øll orð her kunnu brúkast fyri øll ikki-biner fólk - spyr tey hvat tey vilja brúka.
-
+            Minst til at tað er ein orðabók við {#italics}hugskotum, uppskotum{/italics}. Ikki øll siterað formarnar geva
+            meining í øllum kontekstum, ikki øll eru {#italics}heilt{/italics} kynsneutral (men tey eru brúkt av onkrum
+            ikki-binerum fólki sum málbera seg uttan fyri kyns-tvískipanina), og ikki øll orð her kunnu brúkast fyri øll
+            ikki-biner fólk - spyr tey hvat tey vilja brúka.
     approved: 'góðkendar skrásetingar'
     pending: 'bíða eftir góðkenning'
     edit: 'Kom við einum broytingaruppskotið'
@@ -261,8 +257,8 @@ nouns:
     masculineShort: 'mask.'
     feminine: 'feminint'
     feminineShort: 'fem.'
-    neuter: 'nevtralt'
-    neuterShort: 'nevtr.'
+    neuter: 'neutralt'
+    neuterShort: 'neutr.'
     nonbinary: 'ikki-binert'
 
     singular: 'eintal'
@@ -361,31 +357,28 @@ faq:
             question: 'Hvat er ikki-biner?'
             answer:
                 - >
-                    Kyn er nógv meira fløkt enn ein einføld skilnað millum kallkyn/kvennkyn.
-                    Sjálvt frá einum púra lívfrøðiligum sjónarmiðið skila vit ímillum
-                    kromosomkyn, ílegukyn, hormonkyn, framkomuskapskyn…
-                    Tey eru ikki neyðturviliga samsvarandi við hvørt annað, tey noyðast ikki at vera tvískipa.
-                    {#link to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(nærri frágreiðing her){/link}.
-                    Tá vit koma til mentanarliga aspektið er “kyn” eitt sosialt hugtak.
-                    Alt eftir tíð og stað kann tað at vera “ein kvinna” ella “ein maður”
-                    merkja at tú hevur heilt grundleggjandi ymiskt rættindi, ábyrgd, normar…
-                    Í Evropa brúktu menn høghælaðarskógvar og høgar sokkar, og upprunafólk
-                    frá Norðuramerika hava viðurkent eitt triðja kyn í fleiri øldir
-                    {#link to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, o.s.v. o.s.v..
+                    Kyn er nógv meira fløkt enn ein einføld skilnað millum kallkyn/kvennkyn. Sjálvt frá einum púra
+                    lívfrøðiligum sjónarmiðið skila vit ímillum kromosomkyn, ílegukyn, hormonkyn, framkomuskapskyn… Tey
+                    eru ikki neyðturviliga samsvarandi við hvørt annað, tey noyðast ikki at vera tvískipa. {#link
+                    to=|https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328|}(nærri
+                    frágreiðing her){/link}. Tá vit koma til mentanarliga aspektið er “kyn” eitt sosialt hugtak. Alt
+                    eftir tíð og stað kann tað at vera “ein kvinna” ella “ein maður” merkja at tú hevur heilt
+                    grundleggjandi ymiskt rættindi, ábyrgd, normar… Í Evropa brúktu menn høghælaðarskógvar og høgar
+                    sokkar, og upprunafólk frá Norðuramerika hava viðurkent eitt triðja kyn í fleiri øldir {#link
+                    to=|https://gender.wikia.org/wiki/Two-Spirit|}(two-spirit){/link}, o.s.v. o.s.v..
                 - >
-                    Ikki-biner er eitt felagsheiti ið lýsir samleikan hjá fólkum ið ikki passa inn í kallkyn/kvennkyn tvískipanina.
-                    Tað fevnir til dømis um fólk sum eru
-                    {#link to=|https://gender.wikia.org/wiki/Agender|}ókynjða{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Gender_Fluid|}kynsflótandi{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Demigirl|}demigenta{/link},
-                    {#link to=|https://gender.wikia.org/wiki/Demiboy|}demidrongur{/link},
-                    og {#link to=|https://gender.wikia.org/wiki/Non-binary|}fleiri, fleiri onnur{/link}.
+                    Ikki-biner er eitt felagsheiti ið lýsir samleikan hjá fólkum ið ikki passa inn í kallkyn/kvennkyn
+                    tvískipanina. Tað fevnir til dømis um fólk sum eru {#link
+                    to=|https://gender.wikia.org/wiki/Agender|}ókynjða{/link}, {#link
+                    to=|https://gender.wikia.org/wiki/Gender_Fluid|}kynsflótandi{/link}, {#link
+                    to=|https://gender.wikia.org/wiki/Demigirl|}demigenta{/link}, {#link
+                    to=|https://gender.wikia.org/wiki/Demiboy|}demidrongur{/link}, og {#link
+                    to=|https://gender.wikia.org/wiki/Non-binary|}fleiri, fleiri onnur{/link}.
                 - >
-                    Ikki-biner er ikki neyðturviliga okkurt “ímillum” maskulin og feminin.
-                    Tað er heldur okkurt “uttan fyri”.
-                    Ikki-biner fólk noyðast ikki at hava bæði maskulin og feminin eyðkenni,
-                    og noyðast heldur ikki at brúka nevtral fornøvn, o.s.v..
-                    Tað handlar um at vera leys frá kynsrollur, ikki um at skapað nýggjar.
+                    Ikki-biner er ikki neyðturviliga okkurt “ímillum” maskulin og feminin. Tað er heldur okkurt “uttan
+                    fyri”. Ikki-biner fólk noyðast ikki at hava bæði maskulin og feminin eyðkenni, og noyðast heldur ikki
+                    at brúka neutral fornøvn, o.s.v.. Tað handlar um at vera leys frá kynsrollur, ikki um at skapað
+                    nýggjar.
         why-respect:
             question: 'Hví skal eg hava virðing fyri nøkrum {#italics}løgnum{/italics} fornøvnum?'
             answer:
@@ -752,11 +745,11 @@ contact:
         eru møguliga ikki tey somu sum fara at lesa tíni boð.
         So um møguligt, vilja vit fegin hava at tú setur teg í samband við okkum á {#bold}enskum ella pólskum{/bold}.
     team:
-        name: '"Ráðið fyri nevtralt mál" kollektivið'
+        name: '"Ráðið fyri neutralt mál" kollektivið'
         nameShort: 'Kollektivið'
         description: >
-            Vit eru eitt kvir kollektiv, við endamálinum at seta saman, granska, mynda og
-            stuðla kynsnevtralt og ikki-binert mál. Vit stuðla eisini átøk fyri javnstøðu og sosialum rættvísi.
+            Vit eru eitt kvir kollektiv, við endamálinum at seta saman, granska, mynda og stuðla kynsneutralt og
+            ikki-binert mál. Vit stuðla eisini átøk fyri javnstøðu og sosialum rættvísi.
         extra: []
         logo: >
             Búmerkið hjá kollektivinum er ein samanblanding av íkonið fyri tvørkynd og eina talubløðru sum ímyndar mál.
@@ -766,8 +759,7 @@ contact:
         join:
             header: 'Kom við!'
             encouragement: >
-                Brennur tú fyri ikki-binert og kynsnevtralt mál?
-                Vilt tú hjálpa okkara kollektiv við at stuðla tí? Sjúkt!
+                Brennur tú fyri ikki-binert og kynsneutralt mál? Vilt tú hjálpa okkara kollektiv við at stuðla tí? Sjúkt!
                 Eyka hjálp er sera kærkomin!
             areasIntro: 'Økir, har tú kanska kanst hjálpa til, eru til dømis:'
             areas:
@@ -822,10 +814,23 @@ contact:
             header: 'Send ein “pull request”'
             description: >
                 Tekniskar uppgávur eru samskipaðar á
-                {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}hesari kanban talvuni{/link}.
+                {#link to=|/kanban|}hesari kanban talvuni{/link}.
                 Vel bara eina ótillutað uppgávu frá “To Do” súluni,
                 tillutað tað til tínsjálvs og byrja at arbeiða uppá uppgávuna. Ikki ver bangin fyri at spyrja spurningar.
             footer: 'Tekniskar uppgávur'
+        extend:
+            description: >
+                Hygg eftir {#link to=|https://pronouns.page/completeness|}hendan yvirlitsskíggjan{/link} fyri at finna
+                útav hvørji modulir mangla í málunum tú tosar, sum hava óavgreidd ting, o.s.fr.. Um tú vilt hjálpa til
+                við nøkrum av hesum, {#link to=|/samband|}sig okkum frá{/link}.
+            header: 'Gera eina málútgávu betri'
+        content:
+            header: 'Framleið læru- og lýsingartilfar'
+            description: >
+                Um tú hevur eitt hugskot, viljan og evnini til at framleiða okkurt ið samsvarar við okkara endamál,
+                hettar kann vera alt frá eitt meme til sosialir miðlar og heilt til ein bókling um eitt serstakt evni,
+                hygg so eftir {#link to=|/brand|}okkara sniðgevingarleiðreglur{/link} og {#link to=|/samband|}set teg í
+                samband við okkum{/link}.
         design:
             header: 'Sniðgevingarleiðreglur og fílar'
 
@@ -904,8 +909,13 @@ user:
         social: >
             Tú kanst eisini kopiera eina vangamynd frá tínum tilknýttu sosialu miðlakontum
             - trýst bara á vangamyndina í listanum niðanfyri.'
+        alt: 'Vangamyndin hjá @{$username}'
     deleteAccount: 'Sletta @{$username} brúkaran'
     deleteAccountConfirm: 'Ert tú sikkur í at tú vilt sletta tín brúkara? Hettar kann ikki takast aftur!'
+    deleteAccountSubscriptionConfirm: >
+        Tú hevur eitt virkið stuðulshald. Tað verður IKKI strika sjálvvirkandi – fyri at strika haldið, far inn á
+        "Stuðul" spjaldrið ella trýst á leinkið frá teldupostinum við gjáldsváttanini. Ert tú sikkur í at tú vilt strika
+        tín Fornøvn.fo brúkara uttan at títt hald strikast?
     socialConnection:
         header: 'Innritingarháttir'
         list: 'Tilknýttar sosialir miðlar'
@@ -1072,7 +1082,7 @@ profile:
             spoiler: 'Fjalt (spoylari, innihaldsávaring)'
         sentiment: 'Hugburður'
         sentiments:
-            0: 'Nevtralt'
+            0: 'Neutralt'
             1: 'Jaligt'
             2: 'Ynskt'
             -1: 'Neiligt'
@@ -1116,7 +1126,7 @@ profile:
         description: 'Bert tú kanst síggja hendan partin'
     language:
         header: 'Mál'
-        description: 'Kortið hja @{$username} er eisini á fylgjandi málunum'
+        description: 'Kortið hjá @{$username} er eisini á fylgjandi málunum'
     circles:
         header: 'Mín skari'
         info: >
@@ -1601,8 +1611,6 @@ table:
 
 api:
     header: 'Almenn API'
-    example: 'Dømi'
-    query: 'Fyrispurningsstreingjaparametrar'
 
 quotation:
     # Taken from the Language Council: https://malrad.fo/stavsetingarreglur-teknseting
@@ -1778,7 +1786,7 @@ flags:
     Transfeminine: 'Transfeminin'
     Transgender: 'Tvørkynd'
     Transmasculine: 'Transmaskulin'
-    Transneutral: 'Transnevtral'
+    Transneutral: 'Transneutral'
     Trigender: 'Trigender'
     Trixic: 'Trixic'
     Two_Spirit: 'Two Spirit'
@@ -2270,7 +2278,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Sjónligheitsdagur fyri aromantisk{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Sjónligheitsdagur fyri aromantiska spektrum{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Sjónligheitsdagur fyri non-monogami{/link}'
-    banner: 'Vit hátíðarhalda/minnast'
+    banner: 'Vit hátíðarhalda/​minnast'
     celebrating_custom: 'er hátíðarhildið'
     celebrating_day: 'er hátíðarhildið tann'
     celebrating_week: 'er hátíðarhilið í'
@@ -2284,6 +2292,112 @@ calendar:
     full: 'Heilur kalendari'
     onlyFirstDays: 'útgáva hvar bert tey fyrstu dagarnar av lang tiltøk eru markeraði'
     start: 'byrja'
+
+supporter:
+    badge: 'Stuðul'
+    header: 'Stuðulshald'
+    cta:
+        button: 'Tekna tær eitt hald'
+        user: 'Tað verður bundi til {#bold}@{$username}{/bold}'
+        anonymous: 'Haldið má vera bundi til ein brúkara. Vinaliga {#link to=|/brúkari|}rita in{/link}.'
+    benefits:
+        header: 'Hvat fært tú? '
+        badgeBefore: 'Eitt pent'
+        badgeAfter: 'frámerki á tínum vanga'
+        noAds: 'Ongar lýsingar fyri teg á allari heimasíðuni'
+        noAdsVisitors: 'Ongar lýsingar fyri vitjandi av tínum korti'
+        adsDisclaimer: '(á ensku útgávuni – tí hinar hava ikki lýsingar)'
+    cost:
+        header: 'Hvat kostar tað? '
+        monthly: '{$price}/mánaðan'
+        yearly: '{$price}/árið'
+        price:
+            - '{$monthly}/mánaðan ella {$yearly}/árið. Blívur ikki einfaldari!'
+            - >
+                Men um tú vilt stuðla verkætlanina {#italics}enn meira{/italics}, kanst tú tekna fleiri hald til ein
+                (ella fleiri) brúkarar.
+            - 'Tú kanst sjálvandi strika haldini nær sum helst.'
+    manage:
+        createdAt: 'Byrjaði {$date}'
+        endsAt: 'Endar {$date}'
+        header: 'Umsit títt hald'
+    faq:
+        multiple:
+            question: 'Kann eg keypa fleiri hald? '
+            answer:
+                - >
+                    Já! Tú kanst keypa so nógv sum tú vilt. Trýst á + knøttin við síðuna av haldinum og vel tann nøgdin tú
+                    vilt. Hvørt eyka hald stuðlar beinleiðis okkara undirvísingar og aktivismu arbeiði.
+                - >
+                    Í løtuni eru øll haldini knýtt at tínum brúkara. Vit arbeiða við einari gávufunku so tú kanst geva
+                    hald til onnur.
+        gift:
+            question: 'Kann eg geva eitt hald til onkran annan? '
+            answer:
+                - >
+                    Skjótt™️. Íverksetanin av hesum er á okkara TODO-listað. Um tað hevur týdning fyri teg, set teg í
+                    samband við okkum og lat okkum vita! Um eftirspurningur er eftir tí, flyta vit tað longur upp á
+                    raðfestingarlistan.
+        cancel:
+            question: 'Hvussu uppsigi eg mítt hald? '
+        why:
+            question: 'Hvat er eitt Fornøvn.fo stuðulshald? '
+            answer:
+                - >
+                    Tað er ein máti at stuðla okkara endamáli og at hjálpa okkum at fáa fíggjarligan tryggleika og at
+                    blíva óheft av stórum tøknifyritøkum og lýsarum. Tað er ein máti hjá qveer felagsskapin at
+                    {#italics}beinleiðis{/italics} fíggja qveer átøk. Tað loyvir okkum at brúka okkara áralangar royndir
+                    og at blíva við at stríðast fyri ein meira umfevnandi heim.
+                - >
+                    Títt hald gevur tær eitt {#bold}flott merki á tín vanga{/bold} og eitt {#bold}lýsingafría uppliving{/bold} (á
+                    ensku útgávuni), samstundis loyvir tú okkum at{#break/} • {#bold}Halda verkætlanina
+                    koyrandi{/bold}{#break/} • {#bold}Menna okkara frálærutilboð{/bold} fyri at fremja fatan ig
+                    inklusjón.{#break/} • {#bold}Fremja aktivismu fyri qveer rættindi.{/bold}{#break/} • {#bold}Veita
+                    samhjálp{/bold} til qveer felagsskapin ígjøgnum málrættað átøk.{#break/} • {#bold}Arbeiða fyri
+                    progressiva lóggávu{/bold}, við at gagnnýta okkara fyrstahondsroyndir úr Póllandi og arðastaðni.
+        proration:
+            question: 'Kann eg fáa endurgjald fyri tann partin av haldinum, ið ikki er brúktur?'
+            answer:
+                - >
+                    Aftaná tú hevur strikað títt hald, er tað framvegis virkið fram til endan av gjaldstíðarskeiðnum. Vit
+                    veita ikki endurgjald fyri óbrúkta tíð. Við atliti til lága kostnaðurin á haldinum, hevði
+                    umsitingarliga arbeiði fyri partvísum endurgjaldingum verið størri enn fyrimunin, bæði hjá okkum og
+                    tær.
+                - 'Um tú ert í einari truplari støðu, kunnu vit gera undantøk; set teg í samband við okkum beinleiðis.'
+        privacy:
+            question: 'Hvussu viðgera tit mínar persónligu- og gjaldsupplýsingar?'
+            answer:
+                - >
+                    Vit brúka {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link}, sum er átt av álítandi
+                    gjaldstænastuna {#link to=|https://stripe.com/|}Stripe{/link}.
+                - 'Tú kanst lesa {#link to=|https://www.lemonsqueezy.com/privacy|}teirra dátuverndarkunning her{/link}.'
+        pause:
+            question: 'Kann eg seta haldið í bíðistøðu ístaðin fyri at strika?'
+            answer:
+                - >
+                    Nei, tað ber ikki til at seta haldið í bíðistøðu. Tú kanst tó altíð dagføra títt hald (t.d skifta
+                    millum mánaðarligt/árligt ella tillaga mongdin av haldum) við at brúka somu mannagongd sum at strika.
+                    Fyrimunirnir eru ikki serliga tíðarbundnir, so tú kanst altíð endurstovna eitt hald tá tú ert til
+                    reiðar.
+    description:
+        - >
+            Vit eru ein sjálvstøðug qveer heimasíða sum roynir at vera hjálpsom, men síðan hongur saman við gaffatape og
+            kærleika…
+        - >
+            Tú kanst hjálpa okkum at blíva óheft av stórum tøknifyritøkum og lýsarar: við einum haldi kanst tú sløkkja
+            fyri lýsingar (á ensku útgávuni) og fáa aðrar fyrimunir!
+        - >
+            Tað krevur pengar at reka Fornøvn.fo: til ambætarar, økisnøvn, tænastur, amboð, samsýning fyri tíðina,
+            orkuna, og evnini hjá teimum, ið geva sítt íkast, ferðaútreiðslur og meira. Og lýsingar eru keðiligar, bæði
+            fyri teg {#link to=|https://avris.it/blog/ads-suck|}og okkum{/link}, serliga tí at lýsarar ikki virðismeta
+            LGBT+ felagsskapin serliga høgt… ({#link to=|https://en.pronouns.page/blog/happy-little-accident|}Meira um
+            tað her{/link})
+        - >
+            Men, nú er tað møguligt at stuðla verkætlina á aðrar mátar enn at hyggja eftir lýsingum! Við einum bíligum
+            haldi (eitt sindur sum Patreon), kanst tú stuðla verkætlanina og fáa nakrar fyrimunir afturfyri stuðulin.
+    thanks:
+        - 'Túsund takk fyri at stuðla verkætlanina!'
+        - 'Tú hjálpir okkum at gerast óheft av stórum tøknifyritøkum og lýsarum.'
 
 supportBanner:
     statement: 'Vit fordøma krígsbrotsverk.'

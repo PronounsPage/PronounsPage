@@ -26,9 +26,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: false
 
@@ -56,4 +53,5 @@ profile:
 census:
     enabled: false
 
-redirects: []
+redirects:
+    - { from: '^/supporter$', to: 'https://en.pronouns.page/supporter' }

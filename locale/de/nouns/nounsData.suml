@@ -59,11 +59,11 @@ examples:
         - 'Nach Meinung {#morpheme name=article_g /} {#noun stems=|Expert,flucht:Expertise| class=|e,en,in| case=g numerus=singular /} ist Gemüse gesund.'
         - 'Ich helfe {#morpheme name=article_d /} {#noun stems=|Paketbot,flucht:Paket| class=|e,en,in| case=d numerus=singular /} mit dem schweren Paket.'
         - 'Der Regen hat {#morpheme name=article_a /} {#noun stems=|Kurierfahr,flucht:Kurier,partizip:Kurierfahrend| class=|er,er,erin| case=a numerus=singular /} völlig durchnässt.'
-        - 'Die {#noun stems=|Moderator,flucht:Moderations,partizip:Moderierend| class=|∅,en,in| case=n numerus=plural /} führen souverän durch die Sendung.'
+        - 'Die {#noun stems=|Moderat,flucht:Moderations,partizip:Moderierend| class=|or,oren,orin| case=n numerus=plural /} führen souverän durch die Sendung.'
         - 'Gestern war {#morpheme name=article_n /} berühmt{#morpheme name=adjective_weak_n /} {#noun stems=|Schauspiel,flucht:Schauspiel,partizip:Schauspielend| class=|er,er,erin| case=n numerus=singular /} auf der Bühne.'
         - 'Die Lektion {#morpheme name=article_g /} streng{#morpheme name=adjective_weak_g /} {#noun stems=|Ausbild,flucht:Ausbildungs,partizip:Ausbildend| class=|er,er,erin| case=g numerus=singular /} verlief störungsfrei.'
         - '{#morpheme name=article_d capitalise=true /} neu{#morpheme name=adjective_weak_d /} {#noun stems=|Miet,flucht:Miets,partizip:Mietend| class=|er,er,erin| case=d numerus=singular /} fehlt noch der Internetanschluss.'
-        - 'Siehst du {#morpheme name=article_a /} trainiert{#morpheme name=adjective_weak_a /} {#noun stems=|Sportl,flucht:Sports| class=|er,er,erin| case=a numerus=singular /} da drüben?'
+        - 'Siehst du {#morpheme name=article_a /} trainiert{#morpheme name=adjective_weak_a /} {#noun stems=|Sport,flucht:Sports| class=|ler,ler,lerin| case=a numerus=singular /} da drüben?'
         - 'Zu viele {#noun stems=|Koch,flucht:Koch,partizip:Kochend,umlaut:Köch| class=|∅,¨e,¨in| case=n numerus=plural /} verderben den Brei.'
         - '{#morpheme name=indefinite_article_n capitalise=true /} gut{#morpheme name=adjective_mixed_n /} {#noun stems=|Freund| class=|∅,e,in| case=n numerus=singular /} hilft in der Not.'
         - 'Ein Akkuschrauber ist ein wichtiges Werkzeug {#morpheme name=indefinite_article_g /} professionell{#morpheme name=adjective_mixed_g /} {#noun stems=|Monteur,flucht:Montage| class=|∅,e,in| case=g numerus=singular /}.'
@@ -106,20 +106,20 @@ declensions:
             g: ['']
             d: ['']
             a: ['']
-    ∅,∅:
-        name: '–∅, –∅'
+    ∅,e:
+        name: '–∅, –e'
         singular:
             n: ['']
             g: ['']
             d: ['']
             a: ['']
         plural:
-            n: ['']
-            g: ['']
-            d: ['']
-            a: ['']
-    ∅,¨∅:
-        name: '–∅, –¨∅'
+            n: ['e']
+            g: ['e']
+            d: ['e']
+            a: ['e']
+    ∅,¨e:
+        name: '–∅, –¨e'
         singular:
             n: ['']
             g: ['']
@@ -128,16 +128,16 @@ declensions:
         plural:
             n:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
             g:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
             d:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
             a:
                 stem: 'umlaut'
-                suffixes: ['']
+                suffixes: ['e']
     (e)s,e:
         name: '–(e)s, –e'
         singular:
@@ -430,7 +430,7 @@ classGroups:
             Dies ist mit dem Zeichen ¨ notiert.
     seltenere:
         name: 'seltenere Klassen'
-        classes: ['erer,erer,erin', 'ier,ier,ierin', 'yer,yer,yerin', '∅,s,in', '∅,∅,in', 'er,er,e', 'i,is,in', 'o,os,a']
+        classes: ['erer,erer,erin', 'ler,ler,lerin', 'ier,ier,ierin', 'yer,yer,yerin', 'ist,isten,istin', 'or,oren,orin', 'är,äre,ärin', '∅,s,in', '∅,n,in', '∅,∅,in', 'er,er,e', 'i,is,in', 'o,os,a']
         description: >
             In einigen Substantivkonventionen führen einzelne Buchstaben vor einer häufigen Endung dazu,
             dass diese nicht dem Schema einer häufigen Klasse folgen, sondern eine eigene Form bilden.
@@ -483,6 +483,11 @@ classes:
             default: 'Wand'
             flucht: 'Wander'
             partizip: 'Wandernd'
+    ler,ler,lerin:
+        name: '–ler, –ler, –lerin'
+        exampleStems:
+            default: 'Künst'
+            flucht: 'Kunst'
     ier,ier,ierin:
         name: '–ier, –ier, –ierin'
         exampleStems:
@@ -491,10 +496,32 @@ classes:
         name: '–yer, –yer, –yerin'
         exampleStems:
             default: 'Ba'
+    t,ten,tin:
+        name: '–t, –ten, –tin'
+        exampleStems:
+            default: 'Patien'
+    ist,isten,istin:
+        name: '–ist, –isten, –istin'
+        exampleStems:
+            default: 'Aktiv'
+    or,oren,orin:
+        name: '–or, –oren, –orin'
+        exampleStems:
+            default: 'Organisat'
+            flucht: 'Organisations'
+            partizip: 'Organisierend'
+    är,äre,ärin:
+        name: '–är, –äre, –ärin'
+        exampleStems:
+            default: 'Vison'
     ∅,s,in:
         name: '–∅, –s, –in'
         exampleStems:
             default: 'Chef'
+    ∅,n,in:
+        name: '–∅, –n, –in'
+        exampleStems:
+            default: 'Nachbar'
     ∅,∅,in:
         name: '–∅, –∅, –in'
         exampleStems:
@@ -569,7 +596,7 @@ conventionGroups:
             sodass diese keine „vollständigen“ Neogenera bilden.
     sonderzeichen:
         name: 'Formen mit Sonderzeichen'
-        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'gendermediopunkt', 'binnen-i']
+        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'gendersternchen-stamm', 'gendermediopunkt', 'binnen-i']
         description: >
             Diese Formen benutzen Sonderzeichen, die der Trennung der Bestandteile dienen
             und vor einem Vokal als {#link to=|https://de.wikipedia.org/wiki/Glottaler_Plosiv|}Glottisschlag{/link} ausgesprochen werden.
@@ -627,15 +654,33 @@ conventions:
             erer,erer,erin:
                 suffix: 'erer'
                 declension: 's,(n)'
+            ler,ler,lerin:
+                suffix: 'ler'
+                declension: 's,(n)'
             ier,ier,ierin:
                 suffix: 'ier'
                 declension: 's,(n)'
             yer,yer,yerin:
                 suffix: 'yer'
                 declension: 's,(n)'
+            t,ten,tin:
+                suffix: 't'
+                declension: 'en,en'
+            ist,isten,istin:
+                suffix: 'ist'
+                declension: 'en,en'
+            or,oren,orin:
+                suffix: 'or'
+                declension: 'en,en'
+            är,äre,ärin:
+                suffix: 'är'
+                declension: '(e)s,e'
             ∅,s,in:
                 suffix: ''
                 declension: 's,s'
+            ∅,n,in:
+                suffix: ''
+                declension: 's,n'
             ∅,∅,in:
                 suffix: ''
                 declension: 's,∅'
@@ -716,13 +761,31 @@ conventions:
                     Endet der maskuline Singular auf –erer, wird ein –er getilgt
                 suffix: 'erin'
                 declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: 'lerin'
+                declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ierin'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yerin'
                 declension: '∅,nen'
+            t,ten,tin:
+                suffix: 'tin'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: 'istin'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: 'orin'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: 'ärin'
+                declension: '∅,nen'
             ∅,s,in:
+                suffix: 'in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: 'in'
                 declension: '∅,nen'
             ∅,∅,in:
@@ -774,6 +837,10 @@ conventions:
                 suffix: ''
                 declension: '/,en'
             er,er,e:
+                stem: 'partizip'
+                suffix: ''
+                declension: '/,en'
+            or,oren,orin:
                 stem: 'partizip'
                 suffix: ''
                 declension: '/,en'
@@ -831,7 +898,19 @@ conventions:
                 stem: 'flucht'
                 suffix: 'person'
                 declension: '∅,en'
+            ler,ler,lerin:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: '∅,en'
+            or,oren,orin:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: '∅,en'
             ∅,s,in:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: '∅,en'
+            ∅,n,in:
                 stem: 'flucht'
                 suffix: 'person'
                 declension: '∅,en'
@@ -889,7 +968,19 @@ conventions:
                 stem: 'flucht'
                 suffix: 'mensch'
                 declension: 'en,en'
+            ler,ler,lerin:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'en,en'
+            or,oren,orin:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'en,en'
             ∅,s,in:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'en,en'
+            ∅,n,in:
                 stem: 'flucht'
                 suffix: 'mensch'
                 declension: 'en,en'
@@ -960,13 +1051,31 @@ conventions:
                     Endet der maskuline Singular auf –erer, wird ein –er getilgt
                 suffix: 'erchen'
                 declension: 's,∅'
+            ler,ler,lerin:
+                suffix: 'lerchen'
+                declension: 's,∅'
             ier,ier,ierin:
                 suffix: 'ierchen'
                 declension: 's,∅'
             yer,yer,yerin:
                 suffix: 'yerchen'
                 declension: 's,∅'
+            t,ten,tin:
+                suffix: 'tchen'
+                declension: 's,∅'
+            ist,isten,istin:
+                suffix: 'istchen'
+                declension: 's,∅'
+            or,oren,orin:
+                suffix: 'orchen'
+                declension: 's,∅'
+            är,äre,ärin:
+                suffix: 'ärchen'
+                declension: 's,∅'
             ∅,s,in:
+                suffix: 'chen'
+                declension: 's,∅'
+            ∅,n,in:
                 suffix: 'chen'
                 declension: 's,∅'
             ∅,∅,in:
@@ -1043,6 +1152,9 @@ conventions:
             erer,erer,erin:
                 suffix: 'ery'
                 declension: 's,s'
+            ler,ler,lerin:
+                suffix: 'ly'
+                declension: 's,s'
             ier,ier,ierin:
                 note: >
                     Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird ein –i vor dem Suffix getilgt
@@ -1053,7 +1165,22 @@ conventions:
                     Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird nach einem –y vor dem Suffix ein –r– eingeschoben
                 suffix: 'yry'
                 declension: 's,s'
+            t,ten,tin:
+                suffix: 'ty'
+                declension: 's,s'
+            ist,isten,istin:
+                suffix: 'tisty'
+                declension: 's,s'
+            or,oren,orin:
+                suffix: 'ory'
+                declension: 's,s'
+            är,äre,ärin:
+                suffix: 'äry'
+                declension: 's,s'
             ∅,s,in:
+                suffix: 'y'
+                declension: 's,s'
+            ∅,n,in:
                 suffix: 'y'
                 declension: 's,s'
             ∅,∅,in:
@@ -1132,6 +1259,9 @@ conventions:
             ∅,¨e,¨in:
                 suffix: 'i'
                 declension: 's,s'
+            ler,ler,lerin:
+                suffix: 'li'
+                declension: 's,s'
             erer,erer,erin:
                 suffix: 'eri'
                 declension: 's,s'
@@ -1145,6 +1275,18 @@ conventions:
                     Zur Vermeidung aufeinanderfolgender, ähnlicher Vokale wird nach einem –y vor dem Suffix ein –r– eingeschoben
                 suffix: 'yri'
                 declension: 's,s'
+            t,ten,tin:
+                suffix: 'ti'
+                declension: 's,s'
+            ist,isten,istin:
+                suffix: 'isti'
+                declension: 's,s'
+            or,oren,orin:
+                suffix: 'ori'
+                declension: 's,s'
+            är,äre,ärin:
+                suffix: 'äri'
+                declension: 's,s'
             ∅,∅,in:
                 suffix: 'i'
                 declension: 's,s'
@@ -1152,6 +1294,9 @@ conventions:
                 suffix: 'i'
                 declension: 's,s'
             ∅,s,in:
+                suffix: 'i'
+                declension: 's,s'
+            ∅,n,in:
                 suffix: 'i'
                 declension: 's,s'
             er,ern,¨erin:
@@ -1221,6 +1366,9 @@ conventions:
             ∅,¨e,¨in:
                 suffix: ''
                 declension: 'es,¨ne'
+            ler,ler,lerin:
+                suffix: 'ler'
+                declension: 'es,ne'
             erer,erer,erin:
                 note: >
                     Endet der maskuline Singular auf –erer, lässt sich ein –er– tilgen
@@ -1232,6 +1380,18 @@ conventions:
             yer,yer,yerin:
                 suffix: 'yer'
                 declension: 'es,ne'
+            t,ten,tin:
+                suffix: 'te'
+                declension: 's,rne'
+            ist,isten,istin:
+                suffix: 'iste'
+                declension: 's,rne'
+            or,oren,orin:
+                suffix: 'ore'
+                declension: 's,rne'
+            är,äre,ärin:
+                suffix: 'äre'
+                declension: 's,rne'
             ∅,∅,in:
                 suffix: 'e'
                 declension: 's,rne'
@@ -1241,6 +1401,9 @@ conventions:
             ∅,s,in:
                 suffix: 'e'
                 declension: 's,rne'
+            ∅,n,in:
+                suffix: ''
+                declension: 'es,ne'
             er,ern,¨erin:
                 suffix: 'er'
                 declension: 'es,ne'
@@ -1302,6 +1465,9 @@ conventions:
                 stem: 'umlaut'
                 suffix: 'nin'
                 declension: 's,nen'
+            ler,ler,lerin:
+                suffix: 'lernin'
+                declension: 's,nen'
             erer,erer,erin:
                 suffix: 'ernin'
                 declension: 's,nen'
@@ -1311,6 +1477,18 @@ conventions:
             yer,yer,yerin:
                 suffix: 'yernin'
                 declension: 's,nen'
+            t,ten,tin:
+                suffix: 'tnin'
+                declension: 's,nen'
+            ist,isten,istin:
+                suffix: 'istnin'
+                declension: 's,nen'
+            or,oren,orin:
+                suffix: 'ornin'
+                declension: 's,nen'
+            är,äre,ärin:
+                suffix: 'ärnin'
+                declension: 's,nen'
             ∅,∅,in:
                 suffix: 'nin'
                 declension: 's,nen'
@@ -1318,6 +1496,9 @@ conventions:
                 suffix: 'nin'
                 declension: 's,nen'
             ∅,s,in:
+                suffix: 'nin'
+                declension: 's,nen'
+            ∅,n,in:
                 suffix: 'nin'
                 declension: 's,nen'
             er,ern,¨erin:
@@ -1341,6 +1522,10 @@ conventions:
             article_g: 'dens'
             article_d: 'dens'
             article_a: 'dens'
+            indefinite_article_n: 'ens'
+            indefinite_article_g: 'ens'
+            indefinite_article_d: 'ens'
+            indefinite_article_a: 'ens'
             adjective_weak_n: 'e'
             adjective_weak_g: 'e'
             adjective_weak_d: 'e'
@@ -1351,52 +1536,70 @@ conventions:
                     Im Regelfall werden ens-Formen durch das Suffix –ens direkt nach dem Stamm gebildet,
                     d.h. mögliche maskuline Endungen fallen weg
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,en,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,en,¨in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             e,en,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             e,en,¨in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,e,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,¨e,¨in:
                 suffix: 'ens'
-                declension: '∅,¨∅'
+                declension: '∅,¨e'
+            ler,ler,lerin:
+                suffix: 'lens'
+                declension: '∅,e'
             erer,erer,erin:
                 suffix: 'erens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ier,ier,ierin:
                 suffix: 'iens'
-                declension: '∅,∅'
+                declension: '∅,e'
             yer,yer,yerin:
                 suffix: 'yens'
-                declension: '∅,∅'
+                declension: '∅,e'
+            t,ten,tin:
+                suffix: 'tens'
+                declension: '∅,e'
+            ist,isten,istin:
+                suffix: 'istens'
+                declension: '∅,e'
+            or,oren,orin:
+                suffix: 'ens'
+                declension: '∅,e'
+            är,äre,ärin:
+                suffix: 'ärens'
+                declension: '∅,e'
             ∅,∅,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             er,er,e:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             ∅,s,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
+            ∅,n,in:
+                suffix: 'ens'
+                declension: '∅,e'
             er,ern,¨erin:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             i,is,in:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
             o,os,a:
                 suffix: 'ens'
-                declension: '∅,∅'
+                declension: '∅,e'
     ex-formen:
         name: 'ex-Formen'
         normative: false
@@ -1408,7 +1611,19 @@ conventions:
             - >
                 „ex“ steht für Exit Gender und soll in Abgrenzung zu anderen Formen explizit beschreiben,
                 dass sich eine Person nicht über Gender versteht.
-        morphemes: {}
+        morphemes:
+            article_n: 'dex'
+            article_g: 'dex'
+            article_d: 'dex'
+            article_a: 'dex'
+            indefinite_article_n: 'ex'
+            indefinite_article_g: 'ex'
+            indefinite_article_d: 'ex'
+            indefinite_article_a: 'ex'
+            adjective_strong_n: 'ex'
+            adjective_strong_g: 'ex'
+            adjective_strong_d: 'ex'
+            adjective_strong_a: 'ex'
         templates:
             er,er,erin:
                 note: >
@@ -1437,11 +1652,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'erex'
                 declension: '∅,/'
+            ler,ler,lerin:
+                suffix: 'lex'
+                declension: '∅,/'
             ier,ier,ierin:
                 suffix: 'iex'
                 declension: '∅,/'
             yer,yer,yerin:
                 suffix: 'yex'
+                declension: '∅,/'
+            t,ten,tin:
+                suffix: 'tex'
+                declension: '∅,/'
+            ist,isten,istin:
+                suffix: 'istex'
+                declension: '∅,/'
+            or,oren,orin:
+                suffix: 'ex'
+                declension: '∅,/'
+            är,äre,ärin:
+                suffix: 'ärex'
                 declension: '∅,/'
             ∅,∅,in:
                 suffix: 'ex'
@@ -1450,6 +1680,9 @@ conventions:
                 suffix: 'ex'
                 declension: '∅,/'
             ∅,s,in:
+                suffix: 'ex'
+                declension: '∅,/'
+            ∅,n,in:
                 suffix: 'ex'
                 declension: '∅,/'
             er,ern,¨erin:
@@ -1506,11 +1739,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'er'
                 declension: 'us,oj'
+            ler,ler,lerin:
+                suffix: 'ler'
+                declension: 'us,oj'
             ier,ier,ierin:
                 suffix: 'i'
                 declension: 'us,oj'
             yer,yer,yerin:
                 suffix: 'y'
+                declension: 'us,oj'
+            t,ten,tin:
+                suffix: 't'
+                declension: 'us,oj'
+            ist,isten,istin:
+                suffix: 'ist'
+                declension: 'us,oj'
+            or,oren,orin:
+                suffix: 'or'
+                declension: 'us,oj'
+            är,äre,ärin:
+                suffix: 'är'
                 declension: 'us,oj'
             ∅,∅,in:
                 suffix: ''
@@ -1519,6 +1767,9 @@ conventions:
                 suffix: ''
                 declension: 'us,oj'
             ∅,s,in:
+                suffix: ''
+                declension: 'us,oj' # auch ∅
+            ∅,n,in:
                 suffix: ''
                 declension: 'us,oj' # auch ∅
             er,ern,¨erin:
@@ -1582,11 +1833,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'er*in'
                 declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: 'ler*in'
+                declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier*in'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yer*in'
+                declension: '∅,nen'
+            t,ten,tin:
+                suffix: 't*in'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: 'ist*in'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: 'or*in'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: 'är*in'
                 declension: '∅,nen'
             ∅,∅,in:
                 suffix: '*in'
@@ -1595,6 +1861,9 @@ conventions:
                 suffix: 'e*r'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: '*in'
                 declension: '∅,nen'
             er,ern,¨erin:
@@ -1638,7 +1907,7 @@ conventions:
         templates:
             er,er,erin:
                 note: >
-                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
                     wobei vor dem –in Suffix ein Doppelpunkt eingeschoben wird
                 suffix: 'er:in'
                 declension: '∅,nen'
@@ -1666,11 +1935,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'er:in'
                 declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: 'ler:in'
+                declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier:in'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yer:in'
+                declension: '∅,nen'
+            t,ten,tin:
+                suffix: 't:in'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: 'ist:in'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: 'or:in'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: 'är:in'
                 declension: '∅,nen'
             ∅,∅,in:
                 suffix: ':in'
@@ -1681,6 +1965,9 @@ conventions:
                 suffix: 'e:r'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: ':in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: ':in'
                 declension: '∅,nen'
             er,ern,¨erin:
@@ -1726,7 +2013,7 @@ conventions:
         templates:
             er,er,erin:
                 note: >
-                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
                     wobei vor dem –in Suffix ein Unterstrich eingeschoben wird
                 suffix: 'er_in'
                 declension: '∅,nen'
@@ -1754,11 +2041,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'er_in'
                 declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: 'ler_in'
+                declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier_in'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yer_in'
+                declension: '∅,nen'
+            t,ten,tin:
+                suffix: 't_in'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: 'ist_in'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: 'or_in'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: 'är_in'
                 declension: '∅,nen'
             ∅,∅,in:
                 suffix: '_in'
@@ -1769,6 +2071,9 @@ conventions:
                 suffix: 'e_r'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: '_in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: '_in'
                 declension: '∅,nen'
             er,ern,¨erin:
@@ -1812,7 +2117,7 @@ conventions:
         templates:
             er,er,erin:
                 note: >
-                    Im Regelfall wird die Formen wie die feminine Form gebildet,
+                    Im Regelfall werden die Formen wie die feminine Form gebildet,
                     wobei vor dem –in Suffix ein Sternchen eingeschoben wird
                 suffix: 'er*in'
                 declension: '∅,nen'
@@ -1840,11 +2145,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'er*in'
                 declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: 'ler*in'
+                declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier*in'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yer*in'
+                declension: '∅,nen'
+            t,ten,tin:
+                suffix: 't*in'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: 'ist*in'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: 'or*in'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: 'är*in'
                 declension: '∅,nen'
             ∅,∅,in:
                 suffix: '*in'
@@ -1857,6 +2177,9 @@ conventions:
             ∅,s,in:
                 suffix: '*in'
                 declension: '∅,nen'
+            ∅,n,in:
+                suffix: '*in'
+                declension: '∅,nen'
             er,ern,¨erin:
                 stem: 'umlaut'
                 suffix: 'er*in'
@@ -1867,6 +2190,108 @@ conventions:
             o,os,a:
                 suffix: 'o*a'
                 declension: '∅,s'
+    gendersternchen-stamm:
+        name: 'Gendersternchen am Wortstamm'
+        normative: false
+        gender: 'neutr'
+        collapsible: true
+        description:
+            - 'Für zugehörige Pronomen siehe {#link to=|/er*sie|}„er*sie/ihm*ihr“{/link}'
+            - 'Formen vorgestellt von Lann Hornscheidt und Ja’n Sammla'
+        morphemes:
+            article_n: 'der*die'
+            article_g: 'des*der'
+            article_d: 'dem*der'
+            article_a: 'den*die'
+            indefinite_article_n: 'ein*e'
+            indefinite_article_g: 'einer*s'
+            indefinite_article_d: 'einer*m'
+            indefinite_article_a: 'eine*n'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e*r'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e*n'
+            adjective_strong_n: 'e*r'
+            adjective_strong_g: 'er*n'
+            adjective_strong_d: 'er*m'
+            adjective_strong_a: 'e*n'
+        templates:
+            er,er,erin:
+                note: >
+                    Im Regelfall wird direkt an dem Stamm ein Sternchen angefügt,
+                    anschließend die Endung wie im Femininum.
+                    Dadurch wird der Wortstamm besonders betont
+                suffix: '*erin'
+                declension: '∅,nen'
+            ∅,en,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            ∅,en,¨in:
+                stem: 'umlaut'
+                suffix: '*in'
+                declension: '∅,nen'
+            e,en,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            e,en,¨in:
+                stem: 'umlaut'
+                suffix: '*in'
+                declension: '∅,nen'
+            ∅,e,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            ∅,¨e,¨in:
+                stem: 'umlaut'
+                suffix: '*in'
+                declension: '∅,nen'
+            erer,erer,erin:
+                note: >
+                    Endet der maskuline Singular auf –erer, bleibt das Sternchen hinter dem ersten –er–, damit der Stamm sichtbar bleibt
+                suffix: 'er*in'
+                declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: '*lerin'
+                declension: '∅,nen'
+            ier,ier,ierin:
+                suffix: '*ierin'
+                declension: '∅,nen'
+            yer,yer,yerin:
+                suffix: 'yer*in'
+                declension: '∅,nen'
+            t,ten,tin:
+                suffix: '*tin'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: '*istin'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: '*orin'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: '*ärin'
+                declension: '∅,nen'
+            ∅,∅,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            er,er,e:
+                note: >
+                    Im Ausnahmefall wird das maskulinisierende Suffix mit dem Sonderzeichen abgetrennt
+                suffix: 'e*r'
+                declension: '∅,nen'
+            ∅,s,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            ∅,n,in:
+                suffix: '*in'
+                declension: '∅,nen'
+            er,ern,¨erin:
+                stem: 'umlaut'
+                suffix: '*erin'
+                declension: '∅,nen'
     gendermediopunkt:
         name: 'Gendermediopunkt'
         normative: false
@@ -1926,11 +2351,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'er·in'
                 declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: 'ler·in'
+                declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ier·in'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yer·in'
+                declension: '∅,nen'
+            t,ten,tin:
+                suffix: 't·in'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: 'ist·in'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: 'or·in'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: 'är·in'
                 declension: '∅,nen'
             ∅,∅,in:
                 suffix: '·in'
@@ -1941,6 +2381,9 @@ conventions:
                 suffix: 'e·r'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: '·in'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: '·in'
                 declension: '∅,nen'
             er,ern,¨erin:
@@ -2014,11 +2457,26 @@ conventions:
             erer,erer,erin:
                 suffix: 'erIn'
                 declension: '∅,nen'
+            ler,ler,lerin:
+                suffix: 'lerIn'
+                declension: '∅,nen'
             ier,ier,ierin:
                 suffix: 'ierIn'
                 declension: '∅,nen'
             yer,yer,yerin:
                 suffix: 'yerIn'
+                declension: '∅,nen'
+            t,ten,tin:
+                suffix: 'tIn'
+                declension: '∅,nen'
+            ist,isten,istin:
+                suffix: 'istIn'
+                declension: '∅,nen'
+            or,oren,orin:
+                suffix: 'orIn'
+                declension: '∅,nen'
+            är,äre,ärin:
+                suffix: 'ärIn'
                 declension: '∅,nen'
             ∅,∅,in:
                 suffix: 'In'
@@ -2029,6 +2487,9 @@ conventions:
                 suffix: 'eR'
                 declension: '∅,nen'
             ∅,s,in:
+                suffix: 'In'
+                declension: '∅,nen'
+            ∅,n,in:
                 suffix: 'In'
                 declension: '∅,nen'
             er,ern,¨erin:

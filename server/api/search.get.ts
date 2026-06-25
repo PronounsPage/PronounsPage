@@ -219,6 +219,14 @@ const kinds: SearchKind[] = [
                 });
             }
 
+            if (config.exercise?.enabled) {
+                addDocument({
+                    url: `/${encodeURIComponent(config.exercise.route)}`,
+                    title: translator.translate('exercise.header'),
+                    content: translator.translateList('exercise.intro').join(' '),
+                });
+            }
+
             if (config.sources.enabled) {
                 addDocument({
                     url: `/${encodeURIComponent(config.sources.route)}`,
@@ -336,17 +344,6 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.people.enabled) {
-                addDocument({
-                    url: `/${encodeURIComponent(config.people.route)}`,
-                    title: translator.translate('people.headerLonger'),
-                    content: [
-                        translator.translate('people.description'),
-                        ...translator.translateList('people.info'),
-                    ].join(' '),
-                });
-            }
-
             if (config.contact.enabled && config.contact.team.enabled) {
                 addDocument({
                     url: `/${encodeURIComponent(config.contact.team.route)}`,
@@ -360,7 +357,7 @@ const kinds: SearchKind[] = [
                         translator.translate('home.mission.respect'),
                         translator.translate('home.mission.inclusivity'),
                         `${translator.translate('contact.contribute.intro')}:`,
-                        ...['entries', 'translations', 'version', 'technical'].map((area) => {
+                        ...['entries', 'translations', 'version', 'technical', 'extend', 'content'].map((area) => {
                             const header = translator.translate(`contact.contribute.${area}.header`);
                             const description = translator.translate(`contact.contribute.${area}.description`);
                             return `${header}: ${clearMF2(description)}`;
@@ -453,12 +450,10 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.api?.enabled) {
-                addDocument({
-                    url: `/${encodeURIComponent(config.api.route)}`,
-                    title: translator.translate('api.header'),
-                });
-            }
+            addDocument({
+                url: 'https://docs.api.pronouns.page',
+                title: translator.translate('api.header'),
+            });
 
             {
                 const dom = new JSDOM(await $fetch('/license'));
@@ -498,8 +493,8 @@ const kinds: SearchKind[] = [
                     : pronoun.description;
                 const history = clearMF2(pronoun.history.replaceAll('@', ' '));
                 const morphemes = Object.values(pronoun.morphemes)
-                    .filter((value) => value !== null)
-                    .flatMap((value) => value.split('&'))
+                    .map((values) => values[0]?.spelling)
+                    .filter((value) => value !== undefined)
                     .join(', ');
 
                 return {
@@ -507,7 +502,7 @@ const kinds: SearchKind[] = [
                     kind: this.kind,
                     url: `/${encodeURIComponent(pronoun.canonicalName)}`,
                     title: pronoun.name(),
-                    titleSmall: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm] ?? undefined : undefined,
+                    titleSmall: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm][0].spelling : undefined,
                     content: `${description}: ${history} ${morphemes}`,
                 };
             });
@@ -741,7 +736,7 @@ const kinds: SearchKind[] = [
                     id,
                     kind: this.kind,
                     url: `/${config.faq.route}#${key}`,
-                    title: question,
+                    title: clearMF2(question),
                     content: answer.map((text) => clearMF2(text)).join(' '),
                 };
             });

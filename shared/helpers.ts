@@ -355,10 +355,11 @@ export const clearQuotes = (text: string): string => {
 export const sortClearedEntryKeys = <T extends Record<K, string>, K extends string>(
     items: T[],
     key: K,
-): T[] => items.sort(
-    (a, b) => clearQuotes(clearMD(a[key].toLowerCase()))
-        .localeCompare(clearQuotes(clearMD(b[key].toLowerCase()))),
-);
+    locale: LocaleCode,
+): T[] => {
+    const collator = Intl.Collator(locale, { sensitivity: 'accent' });
+    return items.sort((a, b) => collator.compare(clearQuotes(clearMD(a[key])), clearQuotes(clearMD(b[key]))));
+};
 
 export const clearKey = (key: string | null): string | null => key
     ? key.replace(/'/g, '_').toLowerCase()
@@ -368,7 +369,7 @@ export const sleep = (milliseconds: number): Promise<void> => new Promise(
     (resolve) => setTimeout(resolve, milliseconds),
 );
 
-export const splitSlashes = (path: string): string[] => {
+export const splitByEscapableSeparator = (path: string, separator: string): string[] => {
     const chunks = [];
     let escape = false;
     let currentChunk = '';
@@ -382,7 +383,7 @@ export const splitSlashes = (path: string): string[] => {
             case '`':
                 escape = true;
                 break;
-            case '/':
+            case separator:
                 chunks.push(currentChunk);
                 currentChunk = '';
                 break;
@@ -410,14 +411,21 @@ export const escapeHtml = (text: string): string => {
 };
 
 export const escapeControlSymbols = (text: string | null): string | null => {
+    if (text === null) {
+        return null;
+    }
+    text = text.replaceAll(/[#?%]/g, encodeURIComponent);
     // a backtick is used because browsers replace backslashes
     // with forward slashes if they are not url-encoded
-    return text ? text.replaceAll(/[`&/|,:]/g, '`$&') : null;
+    return text.replaceAll(/[`&/|,:]/g, '`$&');
 };
 
-export const unescapeControlSymbols = (
-    text: string | null,
-): string | null => text ? text.replaceAll(/`(.)/g, '$1') : null;
+export const unescapeControlSymbols = (text: string | null): string | null => {
+    if (text === null) {
+        return null;
+    }
+    return text.replaceAll(/`(.)/g, '$1');
+};
 
 export const escapePronunciationString = (text: string): string => {
     return text.replaceAll('\\', '\\\\')

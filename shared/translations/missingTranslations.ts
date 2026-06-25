@@ -172,6 +172,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.exercise?.enabled && keyMatches('exercise.')) {
+            return false;
+        }
+
         if (!config.terminology.enabled && keyMatches('terminology.')) {
             return false;
         }
@@ -180,11 +184,11 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (!config.blog?.enabled && keyMatches('links.blogLatest', 'links.blogFeed', 'links.blogReact', 'links.blogReactAuthRequired')) {
+        if (!config.supporter?.badgeOptions && keyMatches('supporter.card.')) {
             return false;
         }
 
-        if (!config.api?.enabled && keyMatches('profile.header', 'api.example', 'api.query')) {
+        if (!config.blog?.enabled && keyMatches('links.blogLatest', 'links.blogFeed', 'links.blogReact', 'links.blogReactAuthRequired')) {
             return false;
         }
 

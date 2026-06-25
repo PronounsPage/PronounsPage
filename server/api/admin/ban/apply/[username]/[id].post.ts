@@ -53,7 +53,7 @@ export default defineEventHandler(async (event) => {
                 SET bannedReason = ${proposal.bannedReason},
                     bannedTerms = ${proposal.bannedTerms},
                     bannedBy = ${authenticatedUser!.id},
-                    banSnapshot = ${await profilesSnapshot(db, locale, Normalise.username(username))}
+                    banSnapshot = ${await profilesSnapshot(db, Normalise.username(username))}
                 WHERE id = ${user.id}
             `);
         await archiveBan(db, user);

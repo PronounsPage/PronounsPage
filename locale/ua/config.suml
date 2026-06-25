@@ -211,9 +211,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: true
     route: 'english'
@@ -297,7 +294,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            url: 'https://pronoun.is'
             headline: 'Pronoun.is'
             extra: '– натхнення для сайту.'
     recommended:

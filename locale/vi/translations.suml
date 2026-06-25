@@ -556,7 +556,7 @@ contact:
         technical:
             header: 'Gửi pull request'
             description: >
-                Các nhiệm vụ kỹ thuật được quản lý trên {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}bảng kanban này{/link}.
+                Các nhiệm vụ kỹ thuật được quản lý trên {#link to=|/kanban|}bảng kanban này{/link}.
                 Bạn chỉ cần chọn một nhiệm vụ chưa được giao từ cột “Việc cần làm”, giao nhiệm vụ đó cho chính bạn và bắt đầu làm.
                 Đừng ngần ngại đặt câu hỏi nhé.
             footer: 'Nhiệm vụ kỹ thuật'
@@ -1060,8 +1060,6 @@ table:
 
 api:
     header: 'API công khai'
-    example: 'Ví dụ'
-    query: 'Query string parameters (Các tham số chuỗi truy vấn URL)'
 
 quotation:
     start: '“'

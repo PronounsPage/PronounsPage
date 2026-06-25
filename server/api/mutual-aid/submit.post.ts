@@ -44,7 +44,7 @@ export default defineEventHandler(async (event) => {
         !title || title.length > 256 ||
         !content || content.length > 500 ||
         !link || link.length > 512 || !isLinkValid ||
-        !expiresAt.isValid || expiresAt < today.plus({ weeks: 1 }) || expiresAt > today.plus({ months: 3 })
+        !expiresAt.isValid || expiresAt < today.plus({ weeks: 1 }) || expiresAt > today.plus({ months: 3, days: 1 })
     ) {
         await auditLog(event, 'mutual-aid/submit_form_validation_failed', body);
         throw createError({ statusCode: 400, statusText: 'crud.validation.genericForm' });

@@ -1,6 +1,7 @@
 import type { CustomEvent } from './calendar/helpers.ts';
 import type { OpinionWithDescription } from './opinions.ts';
-import type { User } from './user.ts';
+import type { SubscriptionData } from './supporter.ts';
+import type { ProfileUser, User, V3User } from './user.ts';
 
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
@@ -14,9 +15,17 @@ export interface UserWithProfiles {
     bannedTerms: string | null;
     bannedBy: string | null;
     team: string;
-    profiles: Record<string, Profile>;
+    profiles: Record<LocaleCode, Profile>;
     personally: string | null;
+    subscriptionData?: Record<string, SubscriptionData> | null;
 }
+
+export type V3Profile = Omit<Partial<Profile>, 'opinions' | 'linksMetadata' | 'verifiedLinks'> & {
+    locale: LocaleCode;
+    opinions: OpinionWithDescription[];
+    linksMetadata: (LinkMetadata & { url: string })[];
+    verifiedLinks: Record<'url' | 'method', string>[];
+};
 
 export interface Profile {
     id: string;
@@ -50,6 +59,8 @@ export interface Profile {
     events: string[];
     customEvents: CustomEvent[];
     visibility: ProfileVisibility;
+    supporterBadge: string | null;
+    supporter: boolean;
     access: boolean;
     /**
      * @format ulid
@@ -100,7 +111,7 @@ export interface RelatedPerson {
     username: string;
 }
 
-export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags'> {
+export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags' | 'supporter'> {
     names: Record<string, number>;
     pronouns: Record<string, number>;
     words: Record<string, number>[];
@@ -108,7 +119,7 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
 }
 
 export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks'
-    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+    | 'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access' | 'supporter'> {
     username: string;
     propagate: string[];
 }
@@ -148,4 +159,32 @@ export const applyProfileVisibilityRules = (visitor: User | null, profile: Parti
         default:
             throw new Error(`Unknown visibility value: ${profile.visibility}`);
     }
+};
+
+export interface ProfileRouteReturn extends ProfileUser {
+    profiles: Partial<Record<LocaleCode, Partial<Profile>>>;
+}
+
+export const parseV3Profile = (
+    profile: Partial<ProfileRouteReturn>,
+): V3User => {
+    const subProfiles: V3Profile[] = [];
+    for (const [locale, originalProfile] of Object.entries(profile.profiles || {})) {
+        subProfiles.push({
+            ...originalProfile,
+            opinions: Object.values(originalProfile.opinions ?? {}),
+            linksMetadata: Object
+                .entries(originalProfile.linksMetadata ?? {})
+                .map(([url, data]) => ({ ...data, url })),
+            verifiedLinks: Object
+                .entries(originalProfile.verifiedLinks ?? {})
+                .map(([url, method]) => ({ url, method })),
+            locale: locale as LocaleCode,
+        });
+    }
+
+    return {
+        ...profile,
+        profiles: subProfiles,
+    };
 };

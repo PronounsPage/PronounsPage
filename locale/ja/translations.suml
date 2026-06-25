@@ -440,7 +440,7 @@ contact:
         technical:
             header: 'プルリクエストを提出'
             description: >
-                テクニカルなタスクは{#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}この「看板」{/link}で管理します。「To
+                テクニカルなタスクは{#link to=|/kanban|}この「看板」{/link}で管理します。「To
                 Do」の欄から割り当てられていないタスクを選んでください。質問がある場合はお気軽に！
             footer: 'テクニカルなタスク'
 
@@ -765,8 +765,6 @@ table:
 
 api:
     header: '公開API'
-    example: '例'
-    query: 'クエリー文字列のパラメーター'
 
 quotation:
     start: '「'

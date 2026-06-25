@@ -761,7 +761,7 @@ contact:
         technical:
             header: 'Send inn en endringsforespørsel'
             description: >
-                Tekniske oppgaver er behandlet på {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}dette
+                Tekniske oppgaver er behandlet på {#link to=|/kanban|}dette
                 kanban-brettet{/link}. Bare velg en oppgave som ikke er tilordnet, tildel den til deg selv og begynn å jobb.
                 Ikke nøl med å stille spørsmål.
             footer: 'Tekniske oppgaver'
@@ -1412,8 +1412,6 @@ table:
 
 api:
     header: 'Offentlig API'
-    example: 'Eksempel'
-    query: 'Paramtre for spørrestreng'
 
 quotation:
     start: '«'
@@ -2103,7 +2101,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|/terminologi#aromantic|}Aromantisk{/link}-{#link to=|https://aromanticvisibilityday.org/|}synlighetsdagen{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Synlighetsdagen for det aromantiske spekteret{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Dag for synlighet rundt ikkemonogami{/link}'
-    banner: 'Vi markerer/feirer'
+    banner: 'Vi markerer/​feirer'
     celebrating_custom: 'markeres'
     celebrating_day: 'markeres den'
     celebrating_week: 'markeres i løpet av'

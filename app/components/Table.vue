@@ -56,12 +56,11 @@ defineExpose({
     reset() {
         navigateToPage(0);
     },
-    focus,
 });
 </script>
 
 <template>
-    <section ref="section" class="table-responsive scroll-mt-7">
+    <section ref="section" class="table-responsive scroll-mt">
         <div class="container" role="table">
             <nav v-if="pages > 1" class="d-flex justify-content-center p-2">
                 <ul class="pagination pagination-sm justify-content-center mb-0">

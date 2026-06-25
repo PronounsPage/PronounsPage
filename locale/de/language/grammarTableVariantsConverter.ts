@@ -101,7 +101,7 @@ export default {
             const morphemeBase = `${sectionVariants.base}_${adjectiveDeclension.abbreviation}`;
             return {
                 name: adjectiveDeclension.name,
-                cells: morphemesByCase(morphemeBase, { prefix: { spelling: '-' } }),
+                cells: morphemesByCase(morphemeBase, { prefix: { spelling: '–' } }),
             };
         });
     },

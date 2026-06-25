@@ -3,7 +3,9 @@
 :imprint{published='2023-02-15' :authors='["@andrea"]'}
 
 ![A picture of a person wearing a face mask and sunglasses, participating in a protest, and holding a sign that says: My favourite season is the FALL of the patriarchy](/img/pl/blog/fall-of-the-patriarchy.png)
-<p style="margin-top: -.75rem"><small class="text-muted">Photo by <a href="https://unsplash.com/fr/@gmalhotra?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Gayatri Malhotra</a> on <a href="https://unsplash.com/photos/ft3ndjrS2TI?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></small></p>
+::image-caption
+Photo by [Gayatri Malhotra](https://unsplash.com/fr/@gmalhotra?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/ft3ndjrS2TI?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+::
 
 Przeglądając odpowiedzi we (wciąż trwającym!) [Niebinarnym Spisie Powszechnym 2023](/spis),
 natrafiłom na jedną, w której osoba respondencka na większość pytań odmówiła odpowiedzi,

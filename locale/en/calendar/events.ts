@@ -21,7 +21,6 @@ export default [
         EventLevel.Month,
         [],
         null,
-        null,
         (year) => year === 2024,
     ),
 
@@ -36,7 +35,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2015,
     ),
     new Event(
@@ -46,7 +44,6 @@ export default [
         day(13),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2014,
     ),
@@ -58,7 +55,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2014,
     ),
     new Event(
@@ -68,7 +64,6 @@ export default [
         day(13),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2020,
     ),
@@ -81,7 +76,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2017,
     ),
     new Event(
@@ -91,7 +85,6 @@ export default [
         day(19),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2013,
     ),
@@ -145,7 +138,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2010,
     ),
     new Event('Marriage Equality Day (Austria/Luxembourg/Norway)', '_hrc', 1, day(1), EventLevel.Day),
@@ -156,7 +148,6 @@ export default [
         day(1),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2003,
     ),
@@ -169,7 +160,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2005,
     ),
     new Event(
@@ -179,7 +169,6 @@ export default [
         day(22),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2010,
     ),
@@ -191,7 +180,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2013,
     ),
     new Event(
@@ -201,7 +189,6 @@ export default [
         day(28),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2016,
     ),
@@ -213,7 +200,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2019,
     ),
     new Event(
@@ -223,7 +209,6 @@ export default [
         day(26),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2020,
     ),
@@ -235,7 +220,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2010,
     ),
     new Event(
@@ -245,7 +229,6 @@ export default [
         day(16),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2013,
     ),
@@ -257,7 +240,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2001,
     ),
     new Event(
@@ -267,7 +249,6 @@ export default [
         day(18),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2013,
     ),
@@ -279,7 +260,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2009,
     ),
     new Event(
@@ -289,7 +269,6 @@ export default [
         day(1),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2017,
     ),
@@ -301,7 +280,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2006,
     ),
     new Event(
@@ -311,7 +289,6 @@ export default [
         day(27),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2010,
     ),
@@ -323,7 +300,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2012,
     ),
     new Event(
@@ -333,7 +309,6 @@ export default [
         day(1),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2016,
     ),
@@ -345,7 +320,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2017,
     ),
     new Event(
@@ -356,7 +330,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2019,
     ),
     new Event(
@@ -366,7 +339,6 @@ export default [
         day(10),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2022,
     ),
@@ -385,7 +357,6 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2022,
     ),
     new Event(
@@ -395,7 +366,6 @@ export default [
         day(17),
         EventLevel.Day,
         [],
-        null,
         null,
         (year) => year >= 2023,
     ),
@@ -408,11 +378,13 @@ export default [
         EventLevel.Day,
         [],
         null,
-        null,
         (year) => year >= 2024,
     ),
     new Event('Dissociative Identity Disorder Awareness Day', '_plurality', 3, day(5), EventLevel.Day),
     new Event('{#link to=|https://worldngoday.org/|}World NGO Day{/link}', { type: 'flag', name: '_law', class: 'invertible' }, 2, day(27), EventLevel.Day),
+    new Event('{#link to=|/terminology#abrosexual|}Abrosexuality{/link} Awareness Day', 'Abrosexual', 7, day(2), EventLevel.Day),
+    new Event('{#link to=|https://en.wikipedia.org/wiki/International_Women%27s_Day|}International Women\'s Day{/link}', null, 3, day(8), EventLevel.Day),
+    new Event('{#link to=|https://www.womenshistory.org/womens-history/womens-history-month|}Women’s History Month{/link}', null, 3, month, EventLevel.Month),
 
     // --- dynamic date ---
 
@@ -548,7 +520,7 @@ export default [
                 yield d;
             }
         }
-    }, EventLevel.Day, [], null, 'Paush 6 / पौष ६'),
+    }, EventLevel.Day, [], 'Paush 6 / पौष ६'),
 
     // Wednesday in Ace Week (last full week of October (starting on Sunday))
     // https://aceweek.org/stories/ace-week-dates

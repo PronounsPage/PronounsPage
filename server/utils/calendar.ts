@@ -72,12 +72,12 @@ export const buildMessage = (
 
 export const eventsSummary = async (config: Config, day: Day, locale: LocaleDescription) => {
     const [translator, calendar] = await Promise.all([loadTranslator(config.locale), loadCalendar(config.locale)]);
-    const eventsRaw = calendar.getCurrentYear()!.eventsByDate[day.toString()];
+    const eventsRaw = calendar.getYear(day.year)?.eventsByDate[day.toString()] ?? [];
 
     const link = `${locale.url}/${encodeURIComponent(config.calendar!.route!)}/${day}`;
     const image = `${locale.url}/calendar/${locale.code}/${day}.png`;
 
-    let message = null;
+    let message;
     const events = [];
     if (eventsRaw !== undefined && eventsRaw.length > 0) {
         for (const event of eventsRaw) {

@@ -7,7 +7,11 @@ describe('timezone info', () => {
     const { getTimezoneInfo } = useTimezone();
 
     beforeAll(() => {
-        vi.spyOn(DateTime, 'local').mockReturnValue(DateTime.fromISO('2024-01-01T10:00:00'));
+        const dt = DateTime.fromISO('2024-01-01T10:00:00');
+        if (!dt.isValid) {
+            throw new Error('invalid datetime');
+        }
+        vi.spyOn(DateTime, 'local').mockReturnValue(dt);
     });
 
     test('for known timezone displays offset', () => {

@@ -1,3 +1,5 @@
+import type { LocaleCode } from '~~/locale/locales.ts';
+
 export const ENABLED_ADS_PROVIDERS = {
     'Publift': 'publift',
     // 'Geniee': 'geniee',
@@ -8,7 +10,7 @@ export const ENABLED_ADS_PROVIDERS = {
 
 interface Ad {
     enabled: boolean;
-    locale?: string | null;
+    locale?: LocaleCode | null;
     countries?: string[];
     image: string;
     placeholders: string[];
@@ -36,7 +38,7 @@ export const adPlaceholders = {
     'footer': { slotId: '22990470037', name: '71161633/PRNNSPG_pronounspage/footer' },
 };
 
-export const prepareAdsInternal = (locale: string, adsInternal: Ad[], userCountry?: string | null): AdsInternal => {
+export const prepareAdsInternal = (locale: LocaleCode, adsInternal: Ad[], userCountry?: string | null): AdsInternal => {
     const adsInternalPerPlaceholder: Record<string, (Ad & { chance: number })[]> = {};
     for (const ad of adsInternal) {
         const rightLocale = ad.locale === null || ad.locale === locale;

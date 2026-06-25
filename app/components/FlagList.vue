@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { buildPronoun } from '#shared/buildPronoun.ts';
-import type { Pronoun } from '#shared/classes.ts';
 import { buildFlags, translateFlag } from '#shared/flags.ts';
 import type { Flag } from '#shared/flags.ts';
+import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
+import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronouns } from '~/src/data.ts';
 
 const props = defineProps<{
-    mainPronoun?: Pronoun | null;
+    mainPronoun?: PronounOrInterchangeablePronoun | null;
 }>();
 
 const modelValue = defineModel<string[]>({ required: true });

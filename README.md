@@ -262,11 +262,21 @@ you need to specify `MAILER_TRANSPORT` to use any provider you want (on producti
 Remember to also set `MAILER_OVERWRITE` to your own address
 – this way you won't accidentally send anything out to random addresses.
 
-### Sentry
+#### Sentry
 
 To enable sentry, you have to set the corresponding environment variables.
 Remember that releases will not be published for development builds,
 so to test them, you have to build a production build (`make deploy` and `nuxt start`, both with `NODE_ENV=development`).
+
+#### Lemonsqueezy
+
+You can test Lemonsqueezy webhooks using [webhook.site](https://webhook.site).
+Put your token/callback link in https://app.lemonsqueezy.com/settings/webhooks (test mode!)
+and start a forwarding process:
+
+```
+whcli forward --token=<token> --target=http://en.localhost:3000/api/supporter/webhook
+```
 
 ### Troubleshooting
 
@@ -324,8 +334,8 @@ new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã'
 
 Save approved translations to a local file (e.g. `proposals.suml`). Then run:
 
-```
-pnpm run-file helpers/translations/index.ts merge --locale ‹locale› --file ‹filename›
+```bash
+pnpm cli translation merge -l ‹locale› -f ‹filename›
 ```
 
 ### Current translations being worked on

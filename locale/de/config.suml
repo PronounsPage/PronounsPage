@@ -521,6 +521,37 @@ nouns:
     conventions:
         enabled: true
 
+exercise:
+    enabled: true
+    route: 'üben'
+    pronouns:
+        excludedMorphemes:
+            - 'pronoun_g'
+            - 'possessive_determiner_f_g'
+            - 'possessive_determiner_m_g'
+            - 'possessive_determiner_n_g'
+            - 'possessive_determiner_x_g'
+            - 'possessive_determiner_pl_g'
+            - 'possessive_pronoun_f_g'
+            - 'possessive_pronoun_m_g'
+            - 'possessive_pronoun_n_g'
+            - 'possessive_pronoun_x_g'
+            - 'possessive_pronoun_pl_g'
+            - 'relative_n'
+            - 'relative_d'
+            - 'relative_a'
+            - 'relative_g'
+            - 'demonstrative_n'
+            - 'demonstrative_d'
+            - 'demonstrative_a'
+            - 'demonstrative_g'
+            - 'pronoun_equal'
+            - 'possessive_pronoun_substantivized'
+            - 'adverb_because'
+            - 'adverb_back_then'
+            - 'adverb_by'
+            - 'adjective_back_then'
+
 inclusive:
     enabled: false
 
@@ -561,9 +592,6 @@ terminology:
     route: 'terminologie'
 
 names:
-    enabled: false
-
-people:
     enabled: false
 
 english:
@@ -648,7 +676,7 @@ english:
                     and adding neutral plural forms, a neutral pronoun set can be constructed.
                 - >
                     However, it has some shortcomings with some lesser used forms which might need to be replaced
-                    with our syntax constructs or resorting to a different pronoun set.
+                    with other syntax constructs or resorting to a different pronoun set.
             table:
                 - { pronoun: 'they', description: 'English version' }
                 - { pronoun: 'dey', description: 'Germanized version (A)' }
@@ -733,6 +761,11 @@ links:
             icon: 'atlas'
             url: 'https://nibi.space/pronomen'
             headline: 'Nichtbinär-Wiki: Pronomen'
+        -
+            icon: 'gamepad-alt'
+            url: 'https://neopronomen.nrw/'
+            headline: 'Dreo – Deutsche Grammatik mit Neopronomen'
+            extra: 'Spielerisches Üben von Neopronomen mit Lückentexten'
         -
             icon: 'newspaper'
             url: 'https://www.luebeck.de/de/presse/pressemeldungen/view/134698'
@@ -889,6 +922,17 @@ calendar:
 
 census:
     enabled: false
+
+supporter:
+    badgeOptions:
+        - 'Unterstützer*in'
+        - 'Ich unterstütze das Projekt'
+        - 'Ich unterstütze Pronomen.net'
+        - 'Unterstützer'
+        - 'Unterstützerin'
+        - 'Unterstützer:in'
+        - 'Unterstützery'
+        - 'Unterstützere'
 
 redirects:
     - { from: '^/substantive/terminologie', to: '/terminologie' }

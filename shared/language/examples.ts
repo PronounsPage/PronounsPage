@@ -1,35 +1,57 @@
 import { MessageFormat } from 'messageformat';
 
 import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
-import type { MorphemeValues } from '#shared/language/morphemes.ts';
+import { getPronunciationStringFromMorphemeValue } from '#shared/language/morphemes.ts';
+import type { MorphemeValue, MorphemeValues } from '#shared/language/morphemes.ts';
 import { decline, normaliseDeclensionByCase } from '#shared/nouns.ts';
 import type { NounStemKey, NounCaseKey, NounClassKey, NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
+import type { PronounKind } from '#shared/pronouns/pronoun.ts';
 import type { Config } from '~~/locale/config.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
 
-interface ExamplePartMorpheme {
-    type: 'morpheme';
-    morpheme: string;
-    capitalise?: boolean;
+class ExamplePartMorpheme {
+    type = 'morpheme' as const;
+
+    constructor(
+        public morpheme: string,
+        public capitalise?: boolean,
+    ) {}
+
+    getSpelling(morphemeValue: MorphemeValue | undefined) {
+        const spelling = morphemeValue?.spelling;
+        return spelling !== undefined && this.capitalise ? capitalise(spelling) : spelling;
+    }
 }
 
-interface ExamplePartNoun {
-    type: 'noun';
-    stems: Record<string, string>;
-    nounClass: NounClassKey;
-    caseAbbreviation: NounCaseKey;
-    numerus?: Numerus;
+class ExamplePartNoun {
+    type = 'noun' as const;
+
+    constructor(
+        public stems: Record<string, string>,
+        public nounClass: NounClassKey,
+        public caseAbbreviation: NounCaseKey,
+        public numerus?: Numerus,
+    ) {}
 }
 
 export interface ExampleValues {
     morphemeValues: MorphemeValues;
-    kind?: | 'null';
+    kind?: PronounKind;
     plural?: boolean;
     pluralHonorific?: boolean;
     nounConvention?: NounConvention;
     nounDeclensions?: Record<string, NounDeclension>;
+    /**
+     * specifies which morpheme should be selected when interchangeable morphemes are defined
+     */
+    counter: number;
 }
+
+const getMorphemeValue = (exampleValues: ExampleValues, morpheme: string): MorphemeValue | undefined => {
+    const morphemeValues = exampleValues.morphemeValues[morpheme] ?? [];
+    return morphemeValues[exampleValues.counter % morphemeValues.length];
+};
 
 export interface ExamplesDefinition {
     categories?: ExampleCategoryDefinition[];
@@ -84,19 +106,17 @@ export class Example {
             }
             if (part.type === 'markup' && part.kind === 'standalone') {
                 if (part.name === 'morpheme') {
-                    return {
-                        type: 'morpheme',
-                        morpheme: part.options!.name as string,
-                        capitalise: part.options!.capitalise as boolean | undefined,
-                    };
+                    return new ExamplePartMorpheme(
+                        part.options!.name as string,
+                        part.options!.capitalise as boolean | undefined,
+                    );
                 } else if (part.name === 'noun') {
-                    return {
-                        type: 'noun',
-                        stems: parseStems(part.options!.stems as string),
-                        nounClass: part.options!.class as NounClassKey,
-                        caseAbbreviation: part.options!.case as NounCaseKey,
-                        numerus: part.options!.numerus as Numerus | undefined,
-                    };
+                    return new ExamplePartNoun(
+                        parseStems(part.options!.stems as string),
+                        part.options!.class as NounClassKey,
+                        part.options!.case as NounCaseKey,
+                        part.options!.numerus as Numerus | undefined,
+                    );
                 }
             }
         }).filter((part) => part !== undefined);
@@ -116,10 +136,8 @@ export class Example {
             return part;
         }
         switch (part.type) {
-            case 'morpheme': {
-                const spelling = exampleValues.morphemeValues[part.morpheme]?.spelling;
-                return spelling !== undefined && part.capitalise ? capitalise(spelling) : spelling;
-            }
+            case 'morpheme':
+                return part.getSpelling(getMorphemeValue(exampleValues, part.morpheme));
             case 'noun': {
                 if (exampleValues.nounConvention === undefined || exampleValues.nounDeclensions === undefined) {
                     return undefined;
@@ -148,31 +166,13 @@ export class Example {
         config: Config,
         exampleValues: ExampleValues,
     ): string | undefined {
-        const buildPronunciation = (morpheme: string): string | false | undefined => {
-            const pronunciation = exampleValues.morphemeValues[morpheme]?.pronunciation;
-            if (pronunciation === false) {
-                return false;
-            }
-            if (pronunciation !== undefined) {
-                return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
-            }
-
-            const spelling = exampleValues.morphemeValues[morpheme]?.spelling;
-            if (config.pronunciation?.ipa && spelling) {
-                return spelling.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c) ? c : `/${c}/`)
-                    .join('');
-            }
-
-            return spelling;
-        };
-
         const pronunciationParts = this.parts(exampleValues).map((part) => {
             if (typeof part === 'string') {
                 return escapePronunciationString(part);
             }
             switch (part.type) {
                 case 'morpheme':
-                    return buildPronunciation(part.morpheme);
+                    return getPronunciationStringFromMorphemeValue(config, getMorphemeValue(exampleValues, part.morpheme));
                 case 'noun':
                     return this.getSpelling(part, exampleValues);
             }
@@ -218,7 +218,7 @@ export class ExampleCategory {
             return examples.map((example) => new ExampleCategory(undefined, [example]));
         }
         return exampleCategoryDefinitions.map((exampleCategoryDefinition) => {
-            const exampleValues = { morphemeValues: {} };
+            const exampleValues = { morphemeValues: {}, counter: 0 };
             const matchingExamples = examples.filter((example) => {
                 return exampleCategoryDefinition.morphemes?.some((morpheme) => example.hasMorpheme(exampleValues, morpheme)) ||
                     example.categories?.includes(exampleCategoryDefinition.name);

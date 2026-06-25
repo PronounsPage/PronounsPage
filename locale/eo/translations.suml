@@ -6,6 +6,10 @@ home:
     link: 'Hejmpaĝo'
     header: 'Pronomoj'
     headerLong: 'Listo de pronomoj'
+    welcome: 'Bonvenon al Pronomejo.net!'
+    intro: >
+        Jen esperanta versio de Pronouns.page. Ĉi tie ni kreas fonton de informoj pri genre neŭtrala kaj inkluziva
+        lingvo.
     skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
@@ -36,6 +40,9 @@ home:
         header2: 'Generi ligilon'
         base: 'Surbaze de'
         alt: 'Vi povas ankaŭ enigi interŝanĝeblajn formojn en ĉiun kampo aparte, ekz. {#code}li&ŝi{/code} = «li» aŭ «ŝi».'
+        pronunciation: >
+            Vi povas ankaŭ provizi elparolon post vertikala linio uzante IFA, ekz {#code}ĵi|ʒi{/code} = «ĵi» elparolata
+            kiel /ʒi/.
         compressedAlternative: 'Uzi kompaktigitan format-alternativon'
     whatisit: 'Pri kio temas ĉiuj ĉi pronomoj?'
     mission:
@@ -60,7 +67,7 @@ pronouns:
     intro: 'Miaj pronomoj estas'
     normative: 'Norma'
     alt:
-        button: 'Generu ligilon al interŝanĝeblaj formoj'
+        button: 'Generi ligilon al interŝanĝeblaj formoj'
         header: 'Interŝanĝeblaj formoj'
         raw: 'interŝanĝeblaj'
     generated: 'Ĉi tiuj pronomoj estas kreitaj per generilo. La teamo de Pronomejo.net ne respondecas pri ili.'
@@ -249,8 +256,8 @@ terminology:
             to=|/terminologio?filter=iĉismo|}sufikson «-iĉ»{/link} kaj distingas inter {#link
             to=|/terminologio?filter=genro|}genro{/link} kaj {#link to=|/terminologio?filter=sekso|}sekso{/link}. Multaj
             terminoj kaj la maniero esperantigi anglalingvajn terminojn venas el la «{#link
-            to=|https://tersiso.net/|}Terminaro pri Seksa Identeco kaj Seksa Orientiĝo{/link}» de Markos KRAMER kaj Robin
-            VAN DER VLIET (kiu mem unuavice uzas la radikon «seks» celante genron).
+            to=|https://tersiso.net/|}Terminaro pri Seksa Identeco kaj Seksa Orientiĝo{/link}» de Markos Malke KRAMER kaj
+            Robin VAN DER VLIET (kiu mem unuavice uzas la radikon «seks» celante genron).
         - >
             La difinoj estas bazitaj ĉefe sur la anglalingva terminaro de {#link
             to=|https://en.pronouns.page/terminology|}Pronouns.page{/link}. Memoru, ke pro sia naturo identecoj estas
@@ -474,7 +481,9 @@ contact:
         description: >
             Ni estas kvira kolektivo dediĉanta sin al kolektado, pristudado, formado kaj propagado de genre neŭtrala kaj
             neduuma lingvo. Ni ankaŭ subtenas agadojn por egaleco kaj socia justo.
-        extra: []
+        extra:
+            - '{#link to=|/blogo/historio-de-pronomejo|}Historio de Pronomejo.net{/link}'
+            - '{#link to=|/blogo/nomo-de-la-kolektivo|}Kial la nomo «Konsilio pri Neŭtrala Lingvo»?{/link}'
         logo: >
             La logotipo de la kolektivo estas kombinaĵo de la simbolo de transgenreco kaj parola veziko,
             kiu reprezentas lingvon.
@@ -508,10 +517,22 @@ contact:
         technical:
             header: 'Sendu tirpeton'
             description: >
-                Ni mastrumas teknikajn taskojn per {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ĉi tiu tabulo{/link}.
+                Ni mastrumas teknikajn taskojn per {#link to=|/kanban|}ĉi tiu tabulo{/link}.
                 Simple elektu farendan taskon el la kolumno «To Do» kaj komencu prilabori ĝin. Se vi havas dubojn,
                 demandu.
             footer: 'Teknikaj taskoj'
+        extend:
+            header: 'Pliriĉigu ekzistantan lingvoversion'
+            description: >
+                Rigardu {#link to=|https://pronouns.page/completeness|}ĉi tiun tabelon{/link} por vidi, kiuj moduloj
+                mankas en lingvoj, kiujn vi parolas, en kiuj versioj okazas prokrastado je moderigado ktp. Se vi volas
+                prilabori ion el tio, {#link to=|/kontakto|}sciigu nin {/link} (en la angla aŭ la pola).
+        content:
+            header: 'Kreu edukantan kaj propagantan enhavon'
+            description: >
+                Se vi havas iun ideon, emon kaj scipovon, por krei ion kongruantan al nia misio, ion ajn el memeo por
+                sociretejoj al flugfolio pri malmulte konata temo – rigardu {#link to=|/brand|}nian gvidilon por projektado{/link} (en
+                la angla) kaj {#link to=|/kontakto|}kontaktu nin{/link} (en la angla aŭ la pola).
         design:
             header: 'Objektoj kaj gvidilo por projektado'
 
@@ -579,8 +600,13 @@ user:
         failed: 'Por ripari la mankon de profilbildo, bonvolu rekonekti al viaj sociaj retejoj.'
         social: >
             Vi povas ankaŭ kopii profilbildon el via konektita socireteja konto – simple alklaku ĝin en la listo sube.
+        alt: 'Profilbildo de de @{$username}'
     deleteAccount: 'Forigi la konton @{$username}'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
+    deleteAccountSubscriptionConfirm: >
+        Vi havas aktivan subtenan abonon. Ĝi NE nuliĝos aŭtomate – por nuligi ĝin, iru al la langeto «Subtena abono» aŭ
+        alklaku la ligilon en la pag-konfirma retpoŝtmesaĝo. Ĉu vi certas, ke vi volas forigi vian
+        Pronomejo.net/Pronouns.page-konton ne eksvalidigante vian abonon?
     socialConnection:
         header: 'Ensalutmetodoj'
         list: 'Konekto al sociaj retejoj'
@@ -785,7 +811,7 @@ profile:
             ke vi enlistigis onin. Se vi enskribos ion negativan pri iu, ri povos raporti vin pro ĉikanado. Se konekto en
             via ĉirkaŭularo estas reciproka, ĝi estos markita per la signo {#icon name=|s:shield-check|/}.
     blocks:
-        header: 'Baritaj uzantoj'
+        header: 'Blokitaj uzantoj'
         action: 'Bari ĉi tiun uzanton'
         unblock:
             action: 'Malbloki ĉi tiun personon'
@@ -795,8 +821,8 @@ profile:
         confirm: >
             Ĉu vi certas, ke vi volas bloki la uzanton @{$username}? Vi ne povos vidi viajn kartojn nek aldoni unu la
             alian al viaj ĉirkaŭularoj. Vi povos malbari rin ĉe via konto-paĝo.
-        empty: 'Vi havas neniujn blokitajn kontojn.'
-        instruction: 'Vi povas bloki onin vizitante ties profilon.'
+        empty: 'Nuntempe mankas kontoj blokitaj de vi.'
+        instruction: 'Vi povas bloki personon vizitante ties profilon.'
     sensitive:
         header: 'Averto pri enhavo'
         hide: 'Svagigi la karton'
@@ -894,9 +920,8 @@ profile:
         {#link to=|/pronomoj#generator|}la generilo{/link}.
     banner: >
         Vi povas uzi ĉi tiun retejon por krei personan multlingvan karton kun viaj nomoj, pronomoj, identeco, fierflagoj
-        ktp. Vi povos ligi al la karto en viaj sociretejaj priskriboj aŭ en piedlionioj de viaj retpoŝtmesaĝoj. Jen
-        facila maniero por igi onin scii, kiel priparoli vin!
-
+        ktp. Vi povos ligi al la karto en viaj sociretejaj priskriboj aŭ en piedlinioj de viaj retpoŝtmesaĝoj. Jen facila
+        maniero por igi onin scii, kiel priparoli vin!
 share: 'Diskonigi'
 
 crud:
@@ -1190,12 +1215,13 @@ table:
 
 api:
     header: 'Publika API'
-    example: 'Ekzemplo'
 
 quotation:
     start: '«'
     end: '»'
     colon: ':'
+
+alphabet: 'abcĉdefgĝhĥijĵklmnoprsŝtuŭvz'
 
 localise:
     shorter: 'Aldoni pli'
@@ -1266,16 +1292,16 @@ translationMode:
 flags:
     Abroromantic: 'Abroromantikema'
     Abrosexual: 'Abroseksema'
-    Achillean: 'Aĥila'
-    Alloromantic_Asexual: 'Neseksem-romantikema'
+    Achillean: 'Akila'
+    Alloromantic_Asexual: 'Romantikem-neseksema'
     Agender: 'Sengenra'
-    Ambiamorous: 'Ambaŭamorema'
+    Ambiamorous: 'Ambaŭamema'
     Anarcha-Queer: 'Anarki-kvira'
     Androgyne: 'Androgina'
     Androsexual: 'Androseksema'
     Aporagender: 'Aporagenra'
-    Archaeopronouns: 'Arkaikpronomoj'
-    Aroace: 'Tutneema'
+    Archaeopronouns: 'Arkaikpronomoj (archaeopronouns)'
+    Aroace: 'Tutneema (neromantikem-neseksema)'
     Aromantic: 'Neromantikema'
     Aromantic_Allosexual: 'Neromantikem-seksema'
     Asexual: 'Neseksema'
@@ -1285,23 +1311,23 @@ flags:
     Bigender: 'Ambaŭgenra'
     Biromantic: 'Ambaŭromantikema'
     Bisexual: 'Ambaŭseksema'
-    Butch: 'Iĉeca lesbo'
+    Butch: 'Iĉuma (butch)'
     Ceteroromantic: 'Ceteroromantikema'
     Ceterosexual: 'Ceteroseksema'
     Cis_Ally: 'Cisgenra aliancano'
-    Demiboy: 'Duon-uliĉo'
-    Demigender: 'Duon-genra'
-    Demigirl: 'Duon-ulino'
-    Demiromantic: 'Duon-romantikema'
+    Demiboy: 'Duonuliĉo'
+    Demigender: 'Duongenrulo'
+    Demigirl: 'Duonulino'
+    Demiromantic: 'Duonromantikema'
     Demisexual: 'Duonseksema'
-    Diamoric: 'Duamorema'
-    Enbian: 'Ipema ulipo (Enbian)'
+    Diamoric: 'Traamema'
+    Enbian: 'Ipema ulipo (enbian)'
     Fa*afafine: 'Faʻafafine'
     Femme: 'Inuma'
     Gay: 'Gejo'
     Gender_Questioning: 'Esploranta sian genron'
-    Genderfae: 'Faegenra'
-    Genderfaun: 'Faŭngenra'
+    Genderfae: 'Genrofea'
+    Genderfaun: 'Genrofaŭna'
     Genderfluid: 'Genroflua'
     Genderflux: 'Genrofluksa'
     Genderqueer: 'Genrokvira'
@@ -1311,21 +1337,21 @@ flags:
     Heteroromantic: 'Aliromantikema'
     Heterosexual: 'Aliseksema'
     Homoromantic: 'Samromantikema'
-    Heteroflexible: 'Alifleksebla'
+    Heteroflexible: 'Aliseksem-fleksebla'
     Hijra: 'Hiĝro'
-    Homoflexible: 'Samfleksebla'
+    Homoflexible: 'Samseksem-fleksebla'
     Intersex: 'Interseksa'
     LGBTQ: 'GLAT-a'
     Leather_Pride: 'Led-fiero'
     Lesbian: 'Lesbo'
     Lesbiromantic: 'Lesboromantikema'
-    Maverique: 'Maverique'
+    Maverique: 'Maverika'
     Monoamorous: 'Unuamema'
     Monogamous: 'Monogamia'
     Muxe: 'Muŝeo'
     Nebularomantic: 'Nebul-neromantikema'
     Neopronouns: 'Novpronomoj'
-    Neutrois: 'Neŭtrua (Neutrois)'
+    Neutrois: 'Neŭtria (neutrois)'
     Nonbinary: 'Neduuma'
     Omniromantic: 'Omniromantikema'
     Omnisexual: 'Omniseksema'
@@ -1336,44 +1362,142 @@ flags:
     Polyamorous: 'Pluramema'
     Polyromantic: 'Plurromantikema'
     Polysexual: 'Plurseksema'
-    Pomoromantic: 'Postmodernromantikema'
-    Pomosexual: 'Postmodernseksema'
+    Pomoromantic: 'Postmodern-romantikema'
+    Pomosexual: 'Postmodern-seksema'
     Progress_Pride: 'Fier-progresema'
     Queer: 'Kviro'
-    Queerian: 'Kvirema kviro'
+    Queerian: 'Kvirema kviro (queerian)'
     Queerplatonic: 'Kvirplatona'
     Quoiromantic: 'Kjoromantikema'
     Sapphic: 'Sapfa'
-    Sexuality_Questioning: 'Esploranta sian seksemon'
+    Sexuality_Questioning: 'Esploranta sian orientiĝon'
     Straight_Ally: 'Aliseksema aliancano'
-    Toric: 'Iĉema ulipo (Toric)'
+    Toric: 'Iĉema ulipo (toric)'
     Transfeminine: 'Transineca'
     Transgender: 'Transgenra'
     Transmasculine: 'Transiĉeca'
-    Transneutral: 'Transneŭtra'
+    Transneutral: 'Transneŭtrala'
     Trigender: 'Trigenra'
-    Trixic: 'Inema ulipo (Trixic)'
+    Trixic: 'Inema ulipo (trixic)'
     Two_Spirit: 'Duspirita'
     Unlabeled: 'Sen etikedo'
     Xenogender: 'Ksenogenra'
 
 flags_alt:
+    -Drag: >
+        Rektangula flago kun tri samlarĝaj vertikalaj strioj: helviola, blanka kaj blua; emblemo sur la blanka kampo:
+        roza krono kun tri pintoj.
     _black-ribbon: 'Nigra rubando'
+    _Butch: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el malhelgriz-blua supre tra
+        blanka meze al viola malsupre.
+    _hrc: 'Kvadrata logotipo kun ruĝa fono kaj roza egalsigno «=»'
     _law: 'Simbolo de paragrafo: «§»'
+    _mspec_lesbians: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: helroza, fuksina, viola, blua, turkisa'
     _red-ribbon: 'Ruĝa rubando'
     _sex-work: 'Malfermita ruĝa ombrelo'
+    Unlabeled: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: helverda, blanka, helblua, heloranĝa'
     _yellow-ribbon: 'Flava rubando'
-    Aromantic: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, griza, nigra'
-    Aromantic_Allosexual: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, flava kaj oranĝa'
-    Asexual: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: nigra, griza, blanka, viola'
-    Sapphic: 'Rektangula flago kun tri egale larĝaj horizontalaj strioj: roza, blanka, roza. En la centro estas viola floro.'
-    Sapphic_: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: viola, roza, flava, verda'
+    _zaimki: 'La logotipo de Pronomejo.net/Pronouns.page: du stiligitaj literoj «P», la unua turnita 180 gradojn'
+    Abroromantic: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: turkiseca verda, pipromenta verda, blanka, roza kaj
+        rozeca ruĝa; videblas kor-formo, ekster kiu ĉiu koloro estas malpli brila.
+    Abrosexual: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: turkiseca verda, pipromenta verda, blanka, roza kaj
+        rozeca ruĝa
+    Achillean: >
+        Rektangula flago kun tri samlarĝaj horizontalaj strioj. La supra kaj la malsupra estas helbluaj kaj la meza estas
+        blanka. En la centro estas helverda floro kun unu verda folio apud ĝi ambaŭflanke
+    Agender: 'Rektangula flago kun sep samlarĝaj horizontalaj strioj: nigra, griza, blanka, citronverda, blanka, griza, nigra'
+    Alloromantic_Asexual: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: ruĝa, helruĝa, blanka, malhelfuksina'
+    Ambiamorous: >
+        Rektangula flago kun tri samlarĝaj horizontalaj strioj formantaj kolortransiron el blua supre tra nigra meze al
+        reuĝa malsupre. En la centro troviĝas la greka simbolo «alfa».
+    Ambiamorous_: >
+        Rektangula flago kun tri samlarĝaj horizontalaj strioj: helblua, nigra, helruĝa. La plej supra kaj malsupraj
+        strioj estas pli brilaj pli proksime al la meza strio. En la centro troviĝas la greka simbolo «alfa».
+    Anarcha-Queer: >
+        Rektangula flago disigita diagonale el la supra-dekstra angulo al la malsupra-maldekstra; la supra-maldekstra
+        parto estas roza kaj la malsupra-dekstra estas nigra
+    Androgyne: 'Rektangula flago kun tri samlarĝaj vertikalaj strioj: roza, viola, blua'
+    Aromantic: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: verda, helverda, blanka, griza, nigra'
+    Aromantic_Allosexual: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: verda, helverda, blanka, flava kaj oranĝa'
+    Asexual: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: nigra, griza, blanka, viola'
+    Biromantic: >
+        Rektangula flago kun jenaj horizontalaj strioj: larĝa roza strio, mallarĝa viola strio kaj larĝa blua strio;
+        videblas kor-formo, ekster kiu ĉiu koloro estas malpli brila.
+    Bisexual: 'Rektangula flago kun jenaj horizontalaj strioj: larĝa roza strio, mallarĝa viola strio kaj larĝa blua strio'
+    Cis_Ally: >
+        Rektangula flago kun kvin samlarĝaj horizontaj strioj: blua, roza, blanka, roza, blua; sur ili estas nigra supren
+        direktita ĉevrono
+    Demiboy: 'Rektangula flago kun sep samlarĝaj horizontalaj strioj: malhelgriza, helgriza, cejana, helgriza, malhelgriza'
+    Demigender: 'Rektangula flago kun sep samlarĝaj horizontalaj strioj: griza, helgriza, helflava, blanka, helgriza, griza'
+    Demigirl: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj: malhelgriza, helgriza, roza, blanka, roza, helgriza,
+        malhelgriza
+    Gay: 'Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola'
+    Greyaromantic: 'Rektangula horizontala flago kun kvin samlarĝaj horizontalaj strioj: verda, griza, blanka, griza, verda'
+    Gynesexual: 'Rektangula flago kun tri samlarĝaj horizontalaj strioj: roza, bruna, verda'
+    LGBTQ: 'Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola'
+    Progress_Pride: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; ĉevrono
+        (triangulo) maldekstre konsistas el de jenaj strioj (el maldekstro): blanka, roza, helblua, bruna nigra
+    Progress_Pride_: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; ĉevrono
+        (triangulo) maldekstre konsistas el malpligranda flava triangulo kun viola malplena cirklo kaj el jenaj strioj
+        (el maldekstro): blanka, roza, helblua, bruna nigra
+    Queer: 'Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola'
+    Queer_: 'Rektangula flago kun ebur-blanka fono kaj du malsupren direktitaj ĉevronoj: helroza kaj iom senkolorigita viola'
+    Queerian: >
+        Rektangula flago kun nigra fono kaj kvar malsupren direktitaj ĉevronoj: ebur-blanka, helroza, blueca viola kaj
+        viola
+    Queerplatonic: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: flava, roza, blanka, griza, nigra'
+    Sapphic: 'Rektangula flago kun tri egale samhorizontalaj strioj: roza, blanka, roza. En la centro estas viola floro.'
+    Sapphic_: 'Rektangula flago kun kvar samlarĝaj horizontalaj strioj: viola, roza, flava, verda'
     Sexuality_Questioning: >
         Rektangula flago kun horizontalaj strioj: mallarĝaj ruĝa, oranĝa kaj flava, larĝa blanka, mallarĝa turkisa,
         helroza kaj roza
 
+    Straight_Ally: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; sur ili estas
+        supren direktita blanka ĉevrono
+    Toric: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: roza, helroza, helblua, helverda, verda; sur ili estas
+        la Mars-simbolo (♂) kune kun ties neduuma versio (cirklo kaj asterisko)
+    Transfeminine: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el blua supre tra roza meze al
+        blua malsupre
+    Transgender: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: blua, roza, blanka, roza, blua'
+    Transmasculine: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el roza supre tra blua meze al
+        roza malsupre
+    Transneutral: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj formantaj kolortransiron el blua supre tra flava meze al
+        roza malsupre
+    Trigender: 'Rektangula flago kun kvin samlarĝaj horizontalaj strioj: roza, viola, verda, viola, roza'
+    Trixic: >
+        Rektangula flago kun kvin samlarĝaj horizontalaj strioj: roza, helroza, roz-oranĝa, heloranĝa, oranĝa; sur ili
+        estas la Venus-simbolo (♀) kune kun ties neduuma versio (cirklo kaj asterisko)
+    Two_Spirit: >
+        Rektangula flago kun ses samlarĝaj strioj: nigra, blanka, flava, ruĝa, blua, verda. En la centro troviĝas nigraj
+        simboloj de suno kaj duonluno.
+    Two_Spirit_: >
+        Rektangula flago kun ses samlarĝaj horizontalaj strioj: ruĝa, oranĝa, flava, verda, blua kaj viola; sur ili du plumoj
+        kaj cirklo
+    Xenogender: >
+        Rektangula flago kun sep samlarĝaj horizontalaj strioj: ruĝa, helruĝa, oranĝa, flava, blua, helviola, viola. En
+        la centro troviĝas simbolo el nigraj linioj simila al kvar-stria ĉielarko, ties malsupraj flankoj estas
+        konektitaj per nigra horizontala linio. Centre de la simbolo troviĝas samstila invresita kvin-pinta stelo.
 calendar:
     header: 'Kalendaro'
+    weekdays:
+        1: 'lundo'
+        2: 'mardo'
+        3: 'merkredo'
+        4: 'ĵaŭdo'
+        5: 'vendredo'
+        6: 'sabato'
+        7: 'dimanĉo'
     months:
         1: 'Januaro'
         2: 'Februaro'
@@ -1500,7 +1624,7 @@ calendar:
         xenogender_day: 'Tago de Videbleco de Ksenogenruloj'
         hate_crime_awareness_week: 'Semajno de Scio pri Malam-Krimo'
         deaf_awareness_week: 'Semajno de Scio pri Surdaj GLAT-uloj'
-        stonewall_day: 'Datreveno de la {#link to=|https://eo.wikipedia.org/wiki/Ribelo_de_Stonewall|}Ribelo de Stonewall{/link}'
+        stonewall_day: 'La datreveno de la {#link to=|https://eo.wikipedia.org/wiki/Ribelo_de_Stonewall|}ribelo de Stonewall{/link}'
         bi_creators_day: 'Tago de Ambaŭseksemaj Aŭtoroj'
         genderfluid_day: 'Tago de Videbleco de Genrofluuloj'
         mena_lesbian_day: 'Fiertago de Okcident-Aziaj kaj Nord-Afrikaj Lesboj kaj Kvirulinoj'
@@ -1521,7 +1645,7 @@ calendar:
     image:
         header: 'Elŝutu bildon'
     headerLong: 'Kvirkalendaro'
-    banner: 'Hodiaŭ estas jenaj celebrindaj aŭ memorindaj okazaĵoj'
+    banner: 'Hodiaŭ estas jenaj festindaj aŭ memorindaj okazaĵoj'
     celebrating_custom: 'okazas'
     celebrating_day: 'okazas je la'
     celebrating_week: 'okazas inter la'
@@ -1530,7 +1654,122 @@ calendar:
     full: 'Plena kalendaro'
     onlyFirstDays: 'versio kun markitaj nur la unuaj tagoj de longdaŭraj eventoj'
     start: 'komenco'
-
+supporter:
+    cta:
+        button: 'Ekabonu'
+        user: 'La abono estos konektita al la konto {#bold}@{$username}{/bold}'
+        anonymous: 'Abonoj estas ligitaj al kontoj. Bonvolu {#link to=|/konto|}ensaluti{/link} por kontinui.'
+    benefits:
+        header: 'Kion donas abono?'
+        noAds: 'Forigon de ĉiuj reklamoj el la angla versio'
+        satisfaction: 'Ĝojon pro subtenado de aliaj kviroj!'
+        noAdsVisitors: 'Forigon de reklamoj el via angla karto por ĉiuj vizitantaj ĝin'
+        adsDisclaimer: '(aliaj lingvoversioj ne havas reklamojn, tamen abonado helpas al ĉiu versio)'
+        badgeAfter: 'ĉe via profilo'
+        badgeBefore: 'Belan insignon de'
+    cost:
+        header: 'Kiom tio kostas?'
+        monthly: '{$price} monate'
+        yearly: '{$price} jare'
+        price:
+            - 'Simple {$monthly} monate aŭ {$yearly} jare!'
+            - 'Kaj se vi volas subteni la projekton {#bold}eĉ pli{/bold}, vi povas ekhavi plurajn abonojn ĉe unu konto.'
+            - 'Kompreneble vi povos nuligi ilin iam ajn.'
+    badge: 'Subtenanto'
+    header: 'Subtena abono'
+    manage:
+        header: 'Priagordu viajn abonojn'
+        createdAt: 'Komenciĝis je la {$date}'
+        renewsAt: 'Rekomenciĝos je la {$date}'
+        endsAt: 'Finiĝos je la {$date}'
+    faq:
+        why:
+            question: 'Kio estas la subtena abono de Pronomejo.net/Pronouns.Page?'
+            answer:
+                - >
+                    Al vi ĝi estas eblo subteni nian agadon kaj helpi al ni akiri financan stabilecon kaj sendepenecon
+                    disde teknologiaj firmaegoj kaj komercaj reklamistoj. Al la kvira komunumo ĝi estas eblo
+                    {#bold}direkte{/bold} financi kvirajn iniciatojn. Al ni ĝi donas la povon uzi nian plurjaran sperton
+                    kaj daŭre batali por pli inkluziva mondo.
+                - >
+                    Abonantoj {#bold}ricevas belan insignon{/bold} ĉe siaj profiloj kaj {#bold}ne vidas reklamojn{/bold}
+                    ĉe la angla versio de la retejo. Samtempe ili ebligas al ni:{#break/} • {#bold}daŭrigi la
+                    projekton{/bold}{#break/} • {#bold}plivastigi niajn edukajn materialojn{/bold}, por subteni
+                    interkromprenon kaj inkluzivecon{#break/} • {#bold}antaŭenigi aktivismon por kviraj
+                    rajtoj{/bold}{#break/} • {#bold}provizi reciprokan subtenon{/bold} al nia komunumo per diligentaj
+                    iniciatoj{#break/} • {#bold}puŝi leĝdonantoj al enkonduko de progresemaj leĝoj{/bold} utiligante nian
+                    propran sperton el Pollando kaj aliaj lokoj.
+        gift:
+            question: 'Ĉu mi povas donaci abonon al iu alia?'
+            answer:
+                - >
+                    Baldaŭ™️. Ebligo de tio estas ĉe nia listo de farendaĵoj. Se tio gravas al vi, kontaktu nin por
+                    sciigi nin pri tio! Se estos multaj petoj, ni donos al ĉi tiu tasko plian prioritaton.
+        currency:
+            question: 'Kiel tio funkcias por monunuoj malsamaj ol EUR?'
+            answer:
+                - >
+                    Ni devis elekti unu ĉefan monunuon por la vendejo, sed plej probable vi povas pagi per via loka mono
+                    – dum aĉeto ĝi simple konvertiĝos laŭ realtempa kurzo.
+                - 'Memoru, ke kurzoj ŝanĝiĝas kun tempo!'
+        multiple:
+            question: 'Ĉu mi povas aĉeti plurajn abonojn?'
+            answer:
+                - >
+                    Jes! Vi povas aĉeti tiom, kiom vi volas. Simple alklaku la plus-butonon apud la abonoplano kaj elektu
+                    deziratan kvanton. Ĉiu aldona abono direkte kreskigas nian aktivisman kaj edukan agadon.
+                - >
+                    Nuntempe oni povas pagi nur por abono por sia propra konto, tamen ni prilaboras la eblecon donaci
+                    abonon, do baldaŭ oni povos kunhavigi abonojn kun aliaj.
+        cancel:
+            question: 'Kiel nuligi abonon?'
+            answer:
+                - >
+                    Aĉetinte abonon vi vidos la butonon «{#bold}Priagordu viajn abonojn{/bold}» tie, kie vi elektis vian
+                    abonplanon. Ĝi irigos vin al la paĝo de via LemonSqueezy-konto, kie vi povas vidi ĉiujn detalojn de
+                    viaj abonoj. Supre ĉe la langeto «{#bold}Subscription{/bold}» («Abonoj»), alklaku la {#bold}tripunkton
+                    (…){/bold}, kiu estas desktre. Tie vi povas ŝanĝi aŭ nuligi vian abonon.
+        pause:
+            question: 'Ĉu mi povas paŭzigi mian abonon anstataŭ nuligi ĝin?'
+            answer:
+                - >
+                    Ne, paŭzigo ne eblas. Tamen vi ĉiam povas redakti vian abonon (ekz. ŝanĝi inter «monate» kaj «jare»,
+                    aŭ ŝanĝi la kvanton de abonoj) same, kiel vi povas nuligi ĝin. La profitoj ne estas tre influataj de
+                    tempo, do vi povas reaboni iam ajn, kiam vi sentos vin preta.
+        proration:
+            question: 'Ĉu vi repagas por neuzita abon-tempo?'
+            answer:
+                - >
+                    Nuligita abono restas aktiva ĝis la fino de la aktuala pag-periodo. Ni ne repagas por neuzita tempo.
+                    Konsiderante la malaltan koston de la abono la administracia peno de parta repago superprezus siajn
+                    utilojn por ambaŭ flankoj.
+                - 'Se vi troviĝas en malbona situacio, ni povus fari escepton; ne hezitu kontakti nin direkte.'
+        privacy:
+            question: 'Kiel estas pritraktataj miaj personaj kaj pagaj datumoj?'
+            answer:
+                - >
+                    Ni uzas {#link to=|https://www.lemonsqueezy.com/|}Lemon Squeezy{/link} posedatan de la fidinda
+                    pag-provizanto {#link to=|https://stripe.com/|}Stripe{/link}.
+                - >
+                    Eblas legi ties politikon pri privateco {#link to=|https://www.lemonsqueezy.com/privacy|}ĉi
+                    tie{/link} (angle).
+    thanks:
+        - 'Dankegon por subtenado de nia projekto!'
+        - 'Vi helpas al ni sendependiĝi disde teknologiaj firmaegoj kaj komercaj reklamistoj.'
+    description:
+        - 'Ni estas nur kvira retejeto, kiu provas esti helpa, tamen estas kuntenata per glubendo kaj amo…'
+        - >
+            Vi povas helpi nin sendependiĝi disde teknologiaj firmaegoj kaj komercaj reklamistoj: per simpla abono vi
+            povas forigi reklamojn el la angla versio kaj pli!
+        - >
+            Funkciigado de Pronomejo.net/Pronouns.page konstas monon: por serviloj, domajnaj nomoj, servoj, iloj,
+            kompensoj por la tempo, peno kaj talento de kontribuantoj, veturkostoj kaj pli. Kaj reklamoj aĉegas – kaj por
+            vi {#link to=|https://avris.it/blog/ads-suck|}kaj por ni{/link} – percipe, ke al la reklamistoj nia komunumo
+            ne tre valoras… (pli pri tio {#link to=|https://en.pronouns.page/blog/happy-little-accident|}ĉi tie{/link}
+            angle)
+        - >
+            Tamen nun estas pliaj eblecoj financi la projekton! Per malmultekosta Patreon-eca abono vi povas subteni la
+            projekton kaj ricevi kelkajn mojosajn profitojn.
 supportBanner:
     statement: 'Ni kondamnas militkrimojn.'
     links: >

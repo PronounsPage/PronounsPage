@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { PronounGroup, Pronoun } from '#shared/classes.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
+import type { PronounGroup } from '#shared/pronouns/pronounGroup.ts';
 
 defineProps<{
     pronounGroup?: PronounGroup;

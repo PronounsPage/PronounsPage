@@ -104,6 +104,13 @@ export default defineNuxtConfig({
     },
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
+    routeRules: {
+        '/kanban': { redirect: { to: 'https://gitlab.com/PronounsPage/PronounsPage/-/boards', statusCode: 301 } },
+        '/issues': { redirect: { to: 'https://gitlab.com/PronounsPage/PronounsPage/-/boards', statusCode: 301 } },
+        '/design': { redirect: { to: '/brand', statusCode: 301 } },
+        '/ulotki': { redirect: { to: 'https://drive.proton.me/urls/FDZ3VD7BJW#FHwMTpTEljhT', statusCode: 301 } },
+        '/flyers': { redirect: { to: 'https://drive.proton.me/urls/FDZ3VD7BJW#FHwMTpTEljhT', statusCode: 301 } },
+    },
     sourcemap: {
         client: 'hidden',
     },
@@ -111,8 +118,16 @@ export default defineNuxtConfig({
     nitro: {
         typescript: {
             tsConfig: {
-                compilerOptions,
-                include: ['../sentry.server.config.ts'],
+                compilerOptions: {
+                    ...compilerOptions,
+                    paths: {
+                        '#bin/*': ['../bin/*'],
+                    },
+                },
+                include: [
+                    '../sentry.server.config.ts',
+                    '../bin/**/*',
+                ],
             },
         },
         rollupConfig: {
@@ -181,6 +196,7 @@ export default defineNuxtConfig({
                 '@vue/devtools-kit',
                 '@vuepic/vue-datepicker',
                 '@vueuse/core',
+                '@vueuse/router',
                 'avris-columnist', // CJS
                 'avris-futurus',
                 'avris-sorter',
@@ -214,8 +230,7 @@ export default defineNuxtConfig({
         },
     },
     typescript: {
-        typeCheck: !process.env.RUN_SNAPSHOT_TESTS &&
-            (process.env.APP_ENV || process.env.NODE_ENV) !== 'production',
+        typeCheck: !!process.env.TYPE_CHECK,
         tsConfig: {
             compilerOptions,
             include: ['../locale/**/*.vue', '../test/**/*'],
@@ -233,7 +248,6 @@ export default defineNuxtConfig({
                 '../sentry.scripts.config.ts',
                 '../vitest.config.ts',
                 '../shared/types/*.d.ts',
-                '../helpers/**/*',
             ],
         },
         sharedTsConfig: {

@@ -2,16 +2,15 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { getLocale, loadConfig } from '#server/data.ts';
-import { upgradeToV2 } from '#server/profileV2.ts';
 import { isValidLink } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
 import { ProfileVisibility } from '#shared/profile.ts';
-import type { SaveProfilePayload } from '#shared/profile.ts';
+import type { CustomFlag, NameOpinion, SaveProfilePayload } from '#shared/profile.ts';
 
 export default defineEventHandler(async (event) => {
     const { user, isGranted } = await useAuthentication(event);
     const db = useDatabase(event);
-    let body = await readBody(event);
+    const body = await readBody(event);
 
     if (!user) {
         throw createError({
@@ -35,8 +34,31 @@ export default defineEventHandler(async (event) => {
     const config = await loadConfig(locale);
 
     if (!Array.isArray(body.names)) {
-        // service worker cache sends v1 requests
-        body = upgradeToV2(body);
+        const opinions: Record<string, number> = {
+            yes: 1,
+            jokingly: 2,
+            close: 3,
+            meh: 0,
+            no: -1,
+        };
+        const names = Object.entries(body.names).map(([value, opinion]) => {
+            return { value, opinion: Object.keys(opinions).find((key) => opinions[key] === opinion)! };
+        }) as NameOpinion[];
+        const pronouns = Object.entries(body.pronouns).map(([value, opinion]) => {
+            return { value, opinion: Object.keys(opinions).find((key) => opinions[key] === opinion)! };
+        });
+        const words = body.words && body.words.map((column: Record<string, number>) => {
+            return {
+                header: null,
+                values: Object.entries(column).map(([value, opinion]) => {
+                    return { value, opinion: Object.keys(opinions).find((key) => opinions[key] === opinion)! };
+                })!,
+            };
+        });
+        const customFlags = Object.entries(body.customFlags).map(([value, name]) => {
+            return { value, name } as CustomFlag;
+        });
+        Object.assign(body, { names, pronouns, words, customFlags });
     }
 
     if (!Array.isArray(body.customFlags)) {
@@ -140,6 +162,9 @@ export default defineEventHandler(async (event) => {
             credentialsLevel: profile.credentialsLevel,
             credentialsName: profile.credentialsName,
             visibility: profile.visibility,
+            supporterBadge: user.activeSubscription && config.supporter?.badgeOptions?.includes(profile.supporterBadge!)
+                ? profile.supporterBadge
+                : null,
         },
     );
 
@@ -269,7 +294,6 @@ export default defineEventHandler(async (event) => {
     if (sus.length && !(await hasAutomatedReports(db, user.id))) {
         const snapshot = await profilesSnapshot(
             db,
-            locale,
             Normalise.username(user.username),
             new ProfileOptions({}),
         );
@@ -293,5 +317,5 @@ export default defineEventHandler(async (event) => {
 
     await auditLog(event, 'profile/updated', { ...body, locale });
 
-    return await fetchProfiles(db, locale, user.username, true);
+    return await fetchProfiles(db, user.username, true);
 });

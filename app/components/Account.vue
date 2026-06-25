@@ -9,6 +9,7 @@ import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
+import type { V3User } from '#shared/user.ts';
 import { usernameRegex } from '#shared/username.ts';
 import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -30,7 +31,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator');
 const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-const profilesAsyncData = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
+const profilesAsyncData = useFetch<V3User>(`/api/public/v3/profile/get/${user.value.username}?props=hide`, {
     lazy: true,
 });
 const { data: socialConnections } = useFetch('/api/user/social-connections', {
@@ -222,6 +223,10 @@ const doLogout = async () => {
 const deleteAccount = async () => {
     await dialogue.confirm(translator.translate('user.deleteAccountConfirm'), 'danger');
 
+    if (user.value?.activeSubscription) {
+        await dialogue.confirm(translator.translate('user.deleteAccountSubscriptionConfirm'), 'danger');
+    }
+
     await dialogue.postWithAlertOnError('/api/user/delete');
 
     if (impersonationActive.value) {
@@ -295,7 +300,7 @@ const addBrackets = (str: string): string => {
         </div>
 
         <TabsNav
-            :tabs="['general', 'cards', 'socials', 'circles', 'blocks', 'backup']"
+            :tabs="['general', 'cards', 'socials', 'supporter', 'circles', 'blocks', 'backup']"
             pills
             showheaders
             navclass="mb-3 border-bottom-0"
@@ -510,7 +515,7 @@ const addBrackets = (str: string): string => {
                             :key="locale.code"
                             :class="['list-group-item', locale.code === config.locale ? 'profile-current' : '']"
                         >
-                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @updated="profilesAsyncData.refresh()" />
+                            <ProfileOverview :username :profile="profiles.find((p) => p.locale === locale.code)" :locale @updated="profilesAsyncData.refresh()" />
                         </li>
                     </ul>
                 </Loading>
@@ -591,6 +596,14 @@ const addBrackets = (str: string): string => {
                         </li>
                     </ul>
                 </Loading>
+            </template>
+
+            <template #supporter-header>
+                <Icon v="gem" />
+                <T>supporter.header</T>
+            </template>
+            <template #supporter>
+                <SupporterWidget />
             </template>
 
             <template #circles-header>

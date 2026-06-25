@@ -11,26 +11,25 @@ home:
     why: 'A cosa servono i pronomi?'
     about:
         - >
-            I pronomi sono quelle parole che usiamo per riferirci ad una persona, senza ripeterne il nome tutte le volte che ne parliamo.
-            La maggior parte delle persone usano {#link to=|/lui|}lui/lo/gli{/link} o {#link to=|/lei|}lei/la/le{/link},
-            dunque di solito diamo per scontato quale dei due usare basandoci sull'aspetto esteriore. Ma in realtà non è così semplice…
+            Il genere grammaticale comprende tutte quelle parole che cambiano in base al genere della persona di cui si
+            parla. Per la maggior parte della gente, va bene usare i pronomi {#link to=|/lui|}lui/lo/gli{/link} con gli
+            aggettivi al maschile o i pronomi {#link to=|/lei|}lei/la/le{/link} con gli aggettivi al femminile, dunque di
+            solito si da per scontato quale dei due generi grammaticali bisogna usare basandoci sull'aspetto esteriore.
+            Ma in realtà non è così semplice…
         - >
-            Il genere è complicato. Alcune persone non "somigliano" al loro genere.
-            Alcune preferiscono essere chiamate in un modo diverso da quello che ci si aspetterebbe.
-            Alcune persone non fanno parte delle categorie "maschio" o "femmina" e preferiscono un linguaggio più neutro.
+            Il genere è complicato. Alcune persone hanno un aspetto "inusuale" per il loro genere. Alcune preferiscono
+            essere chiamate in un modo diverso da quello che ti aspetti tu. Alcune non fanno parte delle categorie
+            "maschio" o "femmina" e preferiscono un linguaggio più neutro.
         - >
-            Questo strumento ti permette di condividere un link con i tuoi pronomi ed appellativi di genere, con frasi esempio,
-            così potrai spiegare alle persone come vorresti che ti chiamassero!
+            Questo strumento ti permette di condividere un link con i tuoi pronomi ed appellativi di genere, con frasi
+            esempio, così potrai spiegare alla gente il modo in cui bisogna parlare di te!
         - >
-            Ma perché è importante? Si tratta semplicemente di decenza umana.
-            Non chiameresti Anna "Martina" solo perché ti piace di più quel nome
-            o perché "ha la faccia da Martina";
-            E nemmeno se avesse il nome "Martina" nel suo certificato di nascita
-            ma odiasse essere chiamata così, e volesse usare "Anna".
-            Ed è la stessa identica cosa con i pronomi -
-            se non vuoi essere scortese verso una persona, riferisciti a lei nel modo corretto.
-            L'unica differenza è che di solito conosciamo i nomi, ma non i pronomi.
-            Ci presentiamo con un nome, ma non con i pronomi. Meglio sistemare questa cosa!
+            Ma perché è importante? Si tratta semplicemente di decenza umana. Se una persona si presenta come Anna, mica
+            la chiameresti "Martina" solo perché ti piace di più quel nome, o perché "ha la faccia da Martina"; E nemmeno
+            se avesse quel nome nel certificato di nascita ma odiasse essere chiamata così. Ed è la stessa identica cosa
+            con i pronomi - se non vuoi essere scortese verso una persona, riferisciti a lei nel modo corretto. L'unica
+            differenza è che di solito conosciamo i nomi, ma non i pronomi. Ci presentiamo col nome, ma non con i
+            pronomi. Ma possiamo iniziare!
     pronouns: 'Lista di pronomi comuni'
     generator:
         header: 'Generatore'
@@ -747,6 +746,14 @@ contact:
                 Scegli un'attività non assegnata nella colonna "To Do", assegnala a te stessə e inizia a lavorarci.
                 Non esitare a fare domande!
             footer: 'Attività tecniche'
+        extend:
+            header: 'Estendi una traduzione già esistente'
+            description: >
+                Clicca sulla {#link to=|https://pronouns.page/completeness|}dashboard delle traduzioni{/link} per
+                scoprire quali moduli mancano nelle lingue che parli, quali hanno bisogno di moderazione, eccetera. Se
+                vuoi aiutarci con qualcuna di queste cose, {#link to=|/contatti|}contattaci{/link}.
+        content:
+            header: 'Crea contenuti educativi e promozionali'
         design:
             header: 'Linee guida e risorse di progettazione'
     groups:
@@ -958,6 +965,7 @@ profile:
     opinions:
         colour: 'Colore del font'
         colours:
+            _: 'Automatico'
             pink: 'Rosa'
             red: 'Rosso'
             orange: 'Arancione'
@@ -970,6 +978,7 @@ profile:
             teal: 'Verde acqua'
         style: 'Stile'
         styles:
+            _: 'Normale'
             bold: 'Grassetto'
             italics: 'Corsivo'
             small: 'Piccolo'
@@ -983,6 +992,7 @@ profile:
         custom: 'custom, aggiunta dall''utente:'
         description: 'Descrizione'
         header: 'Legenda/opinioni'
+        icon: 'Icona'
     circles:
         header: 'La mia cerchia'
         info: >
@@ -1132,6 +1142,7 @@ crud:
     add: 'Aggiungi'
     filter: 'Filtra'
     filterLong: 'Filtra la lista…'
+    select: 'Seleziona…'
     search: 'Cerca…'
     all: 'Tutto'
     author: 'Aggiunta da'
@@ -1359,8 +1370,6 @@ table:
 
 api:
     header: 'API pubblico'
-    example: 'Esempio'
-    query: 'Parametri della stringa Query'
 
 quotation:
     start: '“'
@@ -1435,6 +1444,8 @@ translationMode:
         Ricordati di cliccare il pulsante “applica i cambiamenti” quando hai finito. # “commit changes” sounded awkward when translated in Italian so I changed it to “apply changes”.
     logIn: 'Devi fare il login per proporre traduzioni'
     translate: 'Traduci {$key}'
+    base: 'Testo originale'
+    translation: 'Traduzione'
     preview: 'Anteprima'
     changes: 'Cambiamenti'
     commit: 'Applica i cambiamenti'
@@ -1549,6 +1560,7 @@ flags_alt:
     _zaimki: 'pronouns.page. logo: due "p" ruotate.'
     Abrosexual: 'Bandiera abrosessuale'
     Agender: 'Bandiera agenere'
+    Ambiamorous_: 'Bandiera ambiamorosa con la lettera greca alfa'
     Aroace: 'Bandiera aroace, arancione bianca e blu'
     Aromantic: 'Bandiera aromantica'
     Asexual: 'Bandiera asessuale'
@@ -1556,17 +1568,23 @@ flags_alt:
     Bigender: 'Bandiera bigenere, rosa e blu'
     Bigender_: 'Bandiera bigenere, rosa, gialla, bianca, viola e blu'
     Bisexual: 'Bandiera bisessuale'
+    Butch: 'Bandiera butch, gradiente dal blu al bianco al viola'
     Demigender: 'Bandiera demigenere'
     Demisexual: 'Bandiera demisessuale'
     Gay: 'Bandiera gay arcobaleno'
     Gay_: 'Bandiera gay blu'
     Genderfluid: 'Bandiera genderfluid'
     Genderqueer: 'Bandiera genderqueer'
+    Gynesexual: 'Bandiera ginesessuale rosa, marrone e verde'
+    Hijra: 'Bandiera hijira, rosa, bianca, rossa, e azzurra'
     Intersex: 'Bandiera intersex'
     Lesbian: 'Bandiera lesbica'
     Lesbian_: 'Bandiera lesbica con ascia bipenne'
     LGBTQ: 'Bandiera arcobaleno'
     Maverique: 'Bandiera Maverique, gialla, bianca e arancio'
+    Monoamorous: 'Bandiera monogama con la lettera greca μ'
+    Monogamous: 'Bandiera monogama con la lettera greca μ'
+    Neutrois: 'Bandiera neutrois bianca, verde e nera'
     Nonbinary: 'Bandiera nonbinarie'
     Pansexual: 'Bandiera pansessuale'
     Polyamorous_: 'Bandiera poliamorosa con pi greco'

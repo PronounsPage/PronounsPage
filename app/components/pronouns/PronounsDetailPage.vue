@@ -2,14 +2,14 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import { SourceLibrary } from '#shared/classes.ts';
-import type { Pronoun } from '#shared/classes.ts';
 import { ExampleCategory } from '#shared/language/examples.ts';
+import type { PronounOrInterchangeablePronoun } from '#shared/pronouns/pronoun.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const props = defineProps<{
-    pronoun: Pronoun;
+    pronoun: PronounOrInterchangeablePronoun;
     showSources?: boolean;
 }>();
 
@@ -33,7 +33,6 @@ useSimpleHead({
 const { data: sources } = useFetch('/api/sources', { lazy: true });
 
 const exampleCategories = ExampleCategory.from(pronounExamples, config.pronouns.exampleCategories);
-const nameOptions = props.pronoun.nameOptions();
 const pronounGroup = pronounLibrary.find(props.pronoun);
 
 const comprehensive = useComprehensive();
@@ -55,10 +54,6 @@ const groupedSources = computed(() => {
     }
     return sourceLibrary.value.getForPronounExtended(key);
 });
-
-const addSlash = (link: string) => {
-    return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
-};
 
 const counter = ref(0);
 const counterHandle = ref<number | undefined>();
@@ -86,6 +81,13 @@ const counterSlow = () => {
 const counterFast = () => {
     counterSpeed.value = 1000;
 };
+
+const activePronoun = computed(() => {
+    if (props.pronoun.kind === 'interchangeable') {
+        return props.pronoun.getMemberPronounForCounter(counter.value);
+    }
+    return props.pronoun;
+});
 </script>
 
 <template>
@@ -98,7 +100,7 @@ const counterFast = () => {
             <T>pronouns.intro</T><T>quotation.colon</T>
         </div>
         <ComprehensiveSwitch v-model="comprehensive" />
-        <div v-if="nameOptions.length > 1" class="btn-group" role="group">
+        <div v-if="pronoun.kind === 'interchangeable'" class="btn-group" role="group">
             <button
                 type="button"
                 :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']"
@@ -124,32 +126,7 @@ const counterFast = () => {
     </h2>
 
     <section>
-        <div class="alert alert-primary">
-            <h2 class="text-center mb-0">
-                <template v-if="nameOptions.length === 1">
-                    <strong><Spelling escape :text="pronoun.name(glue)" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.morphemes[pronoun.smallForm] ?? ''" /></small>
-                </template>
-                <template v-else>
-                    <template v-for="(nameOption, i) in nameOptions" :key="i">
-                        <nuxt-link :to="`/${addSlash(nameOption)}`">
-                            <strong>
-                                <Spelling :text="nameOption" escape />
-                            </strong>
-                        </nuxt-link>
-                        <span v-if="i < nameOptions.length - 1"><Spelling :text="glue" /></span>
-                    </template>
-                </template>
-            </h2>
-            <p v-if="pronoun.description" class="h6 small text-center mb-0 mt-2">
-                <em>
-                    (<RenderMF2
-                        :text="Array.isArray(pronoun.description)
-                            ? `${$t('pronouns.alt.header')}: ${pronoun.description.join(glue)}`
-                            : pronoun.description"
-                    />)
-                </em>
-            </p>
-        </div>
+        <PronounsShortBanner :pronoun />
     </section>
 
     <section>
@@ -163,7 +140,7 @@ const counterFast = () => {
                 <PronounsExampleCategoryListItem
                     v-if="!exampleCategory.comprehensive || comprehensive"
                     :example-category="exampleCategory"
-                    :pronouns-choice="[pronoun]"
+                    :pronouns-choice="[activePronoun]"
                     :counter="counter"
                     show-pronunciation
                 />
@@ -173,7 +150,7 @@ const counterFast = () => {
 
     <CensusStat :types="['pronouns']" :items="[pronoun.name(glue)]" colour="info" />
 
-    <section v-if="pronoun.history">
+    <section v-if="pronoun.kind !== 'interchangeable' && pronoun.history">
         <template v-for="(part, index) in pronoun.history.split(/{#break\s*\/}/)" :key="index">
             <template v-if="part === '__generator__'">
                 <div v-if="config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
@@ -190,21 +167,29 @@ const counterFast = () => {
 
     <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-    <PronounsGrammarTables :pronoun :counter :comprehensive :examples="pronounExamples" />
+    <PronounsGrammarTables :pronoun="activePronoun" :counter :comprehensive :examples="pronounExamples" />
 
     <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
+
+    <Avoiding v-if="pronoun.kind === 'null'" />
+
+    <section class="d-md-flex justify-content-between align-items-center">
+        <Share :title="`${$t('pronouns.intro')}: ${pronoun.name(glue)}`" />
+        <NuxtLink
+            v-if="config.exercise?.enabled && pronoun.kind !== 'interchangeable'"
+            :to="{ name: 'exercise', query: { pronoun: pronoun.canonicalName } }"
+            class="btn btn-primary"
+        >
+            <Icon v="dumbbell" />
+            <T>exercise.action.exercisePronoun</T>
+        </NuxtLink>
+    </section>
 
     <PronounGroup
         v-if="pronounGroup"
         :pronoun-group="pronounGroup.group"
         :pronouns="pronounGroup.groupPronouns"
     />
-
-    <Avoiding v-if="pronoun.nullPronoun" />
-
-    <section>
-        <Share :title="`${$t('pronouns.intro')}: ${pronoun.name(glue)}`" />
-    </section>
 
     <section v-if="Object.values(groupedSources).filter(x => !!x).length">
         <Literature :pronoun="pronoun" :sources="groupedSources" />

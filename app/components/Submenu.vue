@@ -26,7 +26,7 @@ const isActiveRoute = (name: string, namesExtra?: string[]): boolean => {
 </script>
 
 <template>
-    <section v-if="visibleLinks.length" class="mt-4 mt-lg-0 d-print-none">
+    <section v-if="visibleLinks.length" class="mt-4 mt-lg-0 d-print-none" data-submenu>
         <div class="d-none d-md-inline-flex btn-group btn-block mb-2 w-100">
             <nuxt-link
                 v-for="{ header, name, icon, iconInverse, namesExtra } in visibleLinks"

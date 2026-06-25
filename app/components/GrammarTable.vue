@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Example, ExampleValues } from '#shared/language/examples.ts';
 import { expandVariantsForSection } from '#shared/language/grammarTables.ts';
-import type { GrammarTableDefinition, Variant, SectionDefinition } from '#shared/language/grammarTables.ts';
+import type { Cell, GrammarTableDefinition, Variant, SectionDefinition } from '#shared/language/grammarTables.ts';
 import { symbolsByNumeri } from '#shared/nouns.ts';
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 
@@ -19,7 +19,7 @@ const buildVariantsForSection = (
     return expandVariantsForSection(sectionVariants, variantsFromBaseConverter, props.exampleValues)
         .filter((variant) => {
             return variant.cells.flatMap((cell) => cell).some((cellPart) => {
-                return props.exampleValues.morphemeValues[cellPart.morpheme] !== undefined;
+                return (props.exampleValues.morphemeValues[cellPart.morpheme] ?? []).length > 0;
             });
         });
 };
@@ -32,6 +32,10 @@ const sections = computed(() => {
         return section.variants.length > 0;
     });
 });
+
+const maxMorphemeValueCount = (cell: Cell) => {
+    return Math.max(...cell.map((cp) => props.exampleValues.morphemeValues[cp.morpheme].length));
+};
 
 const rowHeaderCount = computed(() => {
     return Math.max(...sections.value.map((section) => {
@@ -104,18 +108,34 @@ const rowHeaderCount = computed(() => {
                             </template>
                         </template>
                         <td v-for="(cell, index) in variant.cells" :key="index">
-                            <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
-                                <template v-if="cellPartIndex > 0">
-                                    /
-                                </template>
-                                <MorphemeWithPronunciation
-                                    :morpheme="cellPart.morpheme"
+                            <template v-if="cell.length === 1">
+                                <MorphemeVariantsWithPronunciation
+                                    :morpheme="cell[0].morpheme"
                                     :example-values
-                                    :prefix="cellPart.prefix"
-                                    :suffix="cellPart.suffix"
-                                    :highlights-morphemes="cellPart.highlightsMorphemes"
+                                    :prefix="cell[0].prefix"
+                                    :suffix="cell[0].suffix"
+                                    :highlights-morphemes="cell[0].highlightsMorphemes"
                                     :examples
                                 />
+                            </template>
+                            <template v-else>
+                                <template v-for="valueIndex in maxMorphemeValueCount(cell)" :key="valueIndex">
+                                    <br v-if="valueIndex > 1">
+                                    <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
+                                        <template v-if="cellPartIndex > 0">
+                                            /
+                                        </template>
+                                        <MorphemeVariantsWithPronunciation
+                                            :morpheme="cellPart.morpheme"
+                                            :example-values
+                                            :prefix="cellPart.prefix"
+                                            :suffix="cellPart.suffix"
+                                            :highlights-morphemes="cellPart.highlightsMorphemes"
+                                            :examples
+                                            :fixed-index="valueIndex - 1"
+                                        />
+                                    </template>
+                                </template>
                             </template>
                         </td>
                         <td

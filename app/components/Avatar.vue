@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computedAsync } from '@vueuse/core';
-
 import { fallbackAvatar, gravatar } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 
@@ -23,8 +21,9 @@ const props = withDefaults(defineProps<{
 
 const failedToLoad = ref(false);
 
-const resolvedSrc = computedAsync(async () => {
-    return props.src ||
+const resolvedSrc = ref<string | undefined>();
+watchEffect(async () => {
+    resolvedSrc.value = props.src ||
         props.user.avatar ||
         (props.user.avatarSource === 'gravatar' && props.user.email !== undefined
             ? await gravatar(props.user as AvatarUser & Required<Pick<AvatarUser, 'email'>>, props.size)
@@ -36,8 +35,8 @@ const resolvedSrc = computedAsync(async () => {
     <span>
         <img
             :src="resolvedSrc"
-            alt=""
-            class="rounded-circle"
+            :alt="$t('user.avatar.alt', { username: props.user.username })"
+            class="rounded-circle d-inline-block"
             :style="`width: ${dsize};height: ${dsize};`"
             @error="failedToLoad = true"
         >

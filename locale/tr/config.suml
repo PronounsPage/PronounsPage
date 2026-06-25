@@ -99,9 +99,6 @@ terminology:
 names:
     enabled: false
 
-people:
-    enabled: false
-
 english:
     enabled: false
 
@@ -117,7 +114,7 @@ links:
         -
             icon: 'globe-europe'
             lang: ['en']
-            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            url: 'https://pronoun.is'
             headline: 'Pronoun.is'
             extra: '– bu websitenin ilhamı.'
 
@@ -179,25 +176,3 @@ ads:
     enabled: false
 
 redirects: []
-
-api:
-    enabled: true
-    route: 'api'
-    examples:
-        sources_all: ['/api/sources']
-        sources_one: ['/api/sources/01ERQRCV0V4QVMNKCENF724A08']
-
-        nouns_all: ['/api/nouns']
-        nouns_search: ['/api/nouns/search/kişi']
-
-        inclusive_all: ['/api/inclusive']
-        inclusive_search: ['/api/inclusive/search/gerizekalı']
-
-        terms_all: ['/api/terms?version=2']
-        terms_search: ['/api/terms/search/cinsiyetsiz']
-
-        profile_get: ['/api/profile/get/andrea?version=2']
-        user_socialLookup: ['/api/user/social-lookup/twitter/neutratywy']
-
-        calendar_today: ['/api/calendar/today']
-        calendar_day: ['/api/calendar/2022-11-23']

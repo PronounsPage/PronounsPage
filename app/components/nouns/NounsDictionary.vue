@@ -5,6 +5,7 @@ import { PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
 import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '#shared/nouns.ts';
 import type { NounConvention } from '#shared/nouns.ts';
+import { buildComparator } from '#shared/translations/intl.ts';
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { loadNounsData } from '~/src/data.ts';
 
@@ -16,37 +17,38 @@ const props = defineProps<{
 provide(collapseNounWordsInjectionKey, props.nounConvention === undefined);
 
 const config = useConfig();
+const { $translator: translator } = useNuxtApp();
 const filter = useFilterWithCategory();
 
 const showSubmitForm = computed(() => props.nounConvention === undefined);
 
 const dictionarytable = useTemplateRef('dictionarytable');
 watch(filter, () => {
-    if (dictionarytable.value) {
-        dictionarytable.value.reset();
-        dictionarytable.value.focus();
-    }
+    dictionarytable.value?.reset();
 });
 
 const nounsAsyncData = useAsyncData(
     () => props.nounConvention ? `nouns-${props.nounConvention.key}` : 'nouns',
     async () => {
         const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
-        const collator = Intl.Collator(config.locale);
-        return Object.fromEntries((await $fetch('/api/nouns', { query: { version: 2 } }))
-            .map((nounRaw) => loadWords(nounRaw as NounRaw, config, declensionsByFirstCase))
-            .map((nounRaw) => {
-                if (!nounRaw.classInstance) {
-                    return nounRaw;
-                }
-                const words = addWordsFromClassInstance(nounRaw.words, nounRaw.classInstance, nounsData);
-                return { ...nounRaw, words };
-            })
-            .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
-            .filter((nounRaw) => nounRaw !== undefined)
-            .map((nounRaw) => new Noun(config, nounRaw))
-            .toSorted((a, b) => a.compare(b, collator))
-            .map((noun) => [noun.id, noun]));
+        const comparator = buildComparator(config.locale, translator);
+        const response = await $fetch('/api/public/v2/nouns') ?? [];
+        return Object.fromEntries(
+            response
+                .map((nounRaw) => loadWords(nounRaw as NounRaw, config, declensionsByFirstCase))
+                .map((nounRaw) => {
+                    if (!nounRaw.classInstance) {
+                        return nounRaw;
+                    }
+                    const words = addWordsFromClassInstance(nounRaw.words, nounRaw.classInstance, nounsData);
+                    return { ...nounRaw, words };
+                })
+                .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
+                .filter((nounRaw) => nounRaw !== undefined)
+                .map((nounRaw) => new Noun(config, nounRaw))
+                .toSorted((a, b) => a.compare(b, comparator))
+                .map((noun) => [noun.id, noun]),
+        );
     },
     {
         immediate: false,
@@ -138,7 +140,9 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                                         @click="approve(noun)"
                                     >
                                         <Icon v="check" />
-                                        <span class="btn-label"><T>crud.approve</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.approve</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li v-else>
@@ -148,7 +152,9 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                                         @click="hide(noun)"
                                     >
                                         <Icon v="times" />
-                                        <span class="btn-label"><T>crud.hide</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.hide</T>
+                                        </span>
                                     </button>
                                 </li>
                                 <li>
@@ -158,7 +164,9 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                                         @click="remove(noun)"
                                     >
                                         <Icon v="trash" />
-                                        <span class="btn-label"><T>crud.remove</T></span>
+                                        <span class="btn-label">
+                                            <T>crud.remove</T>
+                                        </span>
                                     </button>
                                 </li>
                             </template>
@@ -177,7 +185,7 @@ const moderationFilters = computed((): Filter['moderation'][] => {
                             </li>
                             <li>
                                 <a
-                                    :href="`/api/nouns/${noun.id}.png`"
+                                    :href="`/api/nouns/${noun.id}`"
                                     target="_blank"
                                     rel="noopener"
                                     class="btn btn-concise btn-outline-primary btn-sm m-1"

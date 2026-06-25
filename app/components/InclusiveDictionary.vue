@@ -3,6 +3,7 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { InclusiveEntry } from '#shared/classes.ts';
 import { buildDict, clearUrl, clearMD, clearQuotes, PermissionAreas } from '#shared/helpers.ts';
+import { buildComparator } from '#shared/translations/intl.ts';
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
 
@@ -11,17 +12,16 @@ const props = defineProps<{
 }>();
 
 const config = useConfig();
+const { $translator: translator } = useNuxtApp();
 const filter = useFilterWithCategory();
 
 const dictionarytable = useTemplateRef<ComponentExposed<typeof Table>>('dictionarytable');
 watch(filter, () => {
-    if (dictionarytable.value) {
-        dictionarytable.value.reset();
-        dictionarytable.value.focus();
-    }
+    dictionarytable.value?.reset();
 });
 
 const entriesAsyncData = useAsyncData('inclusive', async () => {
+    const comparator = buildComparator(config.locale, translator);
     const entriesRaw = await $fetch('/api/inclusive');
 
     return buildDict(function* () {
@@ -32,8 +32,7 @@ const entriesAsyncData = useAsyncData('inclusive', async () => {
             if (!a.approved && b.approved) {
                 return -1;
             }
-            return clearQuotes(clearMD(a.insteadOf.toLowerCase()))
-                .localeCompare(clearQuotes(clearMD(b.insteadOf.toLowerCase())));
+            return comparator(clearQuotes(clearMD(a.insteadOf)), clearQuotes(clearMD(b.insteadOf)));
         });
         for (const w of sorted) {
             yield [w.id, new InclusiveEntry(w)];

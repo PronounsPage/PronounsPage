@@ -574,6 +574,7 @@ contact:
         version:
             header: 'Cruthaigh leagan nua de theanga'
         technical:
+            header: 'Seol iarratas ar tharraingt'
             footer: 'Tascanna Teicniúla'
         design:
             header: 'Treoirlínte & tairbhí dearúcháin'
@@ -642,8 +643,26 @@ profile:
     words: 'Focail'
     pronouns: 'Forainmeacha'
     names: 'Ainmfhocail'
+    pronunciation:
+        ipa: 'Foghraíocht IPA'
+        voice:
+            without: '(gan guth)'
     opinions:
         header: 'Eochar/Tuairimí'
+        colours:
+            grey: 'Liath'
+            brown: 'Donn'
+            purple: 'Corcra'
+            blue: 'Gorm'
+            green: 'Glas'
+            teal: 'Téal'
+            yellow: 'Buí'
+            orange: 'Oráiste'
+            red: 'Dearg'
+            pink: 'Bándhearg'
+        style: 'Stíl'
+        styles:
+            _: 'Gnáth'
     links: 'Nascanna'
     calendar:
         header: 'Féilire'
@@ -654,9 +673,13 @@ search:
     header: 'Cuardaigh'
     tooShort: 'Tosnaigh ag cuardú trí ar a laghad 3 charactar a chlóscríobh'
 footer:
+    using: >
+        Úsáid {#link to=|https://www.gradientmagic.com/|}gradientmagic.com{/link} agus {#link
+        to=|https://fonts.google.com/noto/specimen/Noto+Color+Emoji|}Noto Color Emoji{/link}
     links: 'Dul i dteagmháil, meáin shóisialta'
     legal: 'Dlí'
     technical: 'Teicniúil'
+    sibling: 'Tionscadail cheangailte'
     version: 'Leagan:'
     stats:
         header: 'Staitisticí'
@@ -671,8 +694,12 @@ footer:
         current: 'an leagan seo amháin'
 admin:
     header: 'Painéal foirne'
+api:
+    header: 'Public API'
+
 localise:
     shorter: 'Cuir leo'
+    short: 'Leaganacha teanga a chruthú'
 images:
     upload:
         instruction: 'Brú air seo nó tarraing d''íomhánna anseo'
@@ -682,6 +709,7 @@ mode:
     dark: 'Mód dorcha'
     automatic: 'Uathoibríoch'
 translationMode:
+    action: 'Iarratais Aistriúcháin'
     changes: 'Athruithe'
 calendar:
     header: 'Féilire'
@@ -759,6 +787,7 @@ calendar:
         domestic_violence: 'Lá Féiceáilachas Foréigean Baile LADTA+'
         polysexual_day: 'Lá Féiceáilachas Ilghnéas & Ilrómánsacht'
         orlando_day: 'Oíche Cuimhneacháin de Pulse'
+        lesbian_visibility_week: 'Seachtain Infheictheacht Leispiaigh'
     banner: 'Táimid ag ceilúiradh'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'

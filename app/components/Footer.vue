@@ -84,13 +84,13 @@ const translationMode = async () => {
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a href="https://gitlab.com/PronounsPage/PronounsPage/-/boards">
+                            <a href="/kanban">
                                 <Icon v="code-merge" />
                                 <T>contact.contribute.technical.footer</T>
                             </a>
                         </li>
                         <li class="mb-2">
-                            <nuxt-link to="/design">
+                            <nuxt-link to="/brand">
                                 <Icon v="palette" />
                                 <T>contact.contribute.design.header</T>
                             </nuxt-link>
@@ -186,14 +186,10 @@ const translationMode = async () => {
                     </p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2">
-                            <nuxt-link v-if="config.api?.enabled" to="/api">
+                            <nuxt-link to="https://docs.api.pronouns.page">
                                 <Icon v="laptop-code" />
                                 <T>api.header</T>
                             </nuxt-link>
-                            <LocaleLink v-else locale="en" link="/api">
-                                <Icon v="laptop-code" />
-                                <T>api.header</T>
-                            </LocaleLink>
                         </li>
                         <li class="mb-2">
                             <a href="https://gitlab.com/PronounsPage/PronounsPage" target="_blank" rel="noopener">

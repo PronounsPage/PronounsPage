@@ -38,7 +38,7 @@ const today = newDate();
 
 const communityRoutes = useCommunityRoutes();
 
-const { user } = storeToRefs(useMainStore());
+const { user, adsVisible } = storeToRefs(useMainStore());
 const links = computed((): HeaderLink[] => {
     // remember to modify ~~/server/api/search.get.ts, page kind too
     const links: HeaderLink[] = [];
@@ -118,9 +118,9 @@ const links = computed((): HeaderLink[] => {
         const blogIntegratedIntoLinks = config.blog?.enabled && config.blog.integrateIntoLinks;
         links.push({
             name: 'links',
-            icon: 'bookmark',
-            text: translator.translate('links.header'),
-            textLong: translator.translate('links.headerLong'),
+            icon: 'sitemap',
+            text: translator.has('resources.header') ? translator.translate('resources.header') : translator.translate('links.header'),
+            textLong: translator.has('resources.header') ? undefined : translator.translate('links.headerLong'),
             extra: [
                 config.links.academicRoute ? `/${config.links.academicRoute}` : '',
                 config.links.translinguisticsRoute ? `/${config.links.translinguisticsRoute}` : '',
@@ -129,6 +129,7 @@ const links = computed((): HeaderLink[] => {
                 blogIntegratedIntoLinks ? 'blogEntryShortcut' : '',
                 config.links.mediaRoute ? `/${config.links.mediaRoute}` : '',
                 config.links.split ? 'faq' : '',
+                config.exercise?.enabled ? 'exercise' : '',
                 config.english && config.english.enabled ? 'english' : '',
                 config.links.zine && config.links.zine.enabled ? `/${config.links.zine.route}` : '',
             ],
@@ -380,59 +381,7 @@ const dismissCensus = (): void => {
                 :minimum-count="1"
             />
         </header>
-        <div
-            v-if="config.locale === 'zh' &&
-                today < new Date(2022, 0, 1, 0, 0, 0) &&
-                $route.path === '/'"
-            class="container"
-        >
-            <div class="alert alert-info my-3">
-                <p class="h4">
-                    <Icon v="people-carry" />
-                    Help needed!
-                </p>
-                <p class="mb-0">
-                    If you speak Mandarin
-                    (preferably traditional spelling, since simplified can be generated out of it, but not the other way around)
-                    and you'd like to help us with translating new features of zh.pronouns.page,
-                    please send us an email to <a href="mailto:contact@pronouns.page" target="_blank" rel="noopener">contact@pronouns.page</a>
-                    or DM us on Twitter <a href="https://twitter.com/PronounsPage" target="_blank" rel="noopener">@PronounsPage</a>
-                    😉
-                </p>
-            </div>
-        </div>
-        <div
-            v-if="config.locale === 'pl' &&
-                today < new Date(2022, 3, 12, 19, 0, 0) &&
-                $route.path === '/'"
-            class="container"
-        >
-            <div class="alert alert-info my-3">
-                <p>
-                    <Icon v="calendar" />
-                    We <strong>wtorek, 12 kwietnia, o 18:00</strong>
-                    Sybil i Andrea będą gościć w Katedrze Performatyki Uniwersytetu Jagiellońskiego
-                    w rozmowie „W stronę niebinarności. Nowe relacje w języku”.
-                    Zapraszamy do oglądania lajwa!
-                </p>
-                <p class="mb-0 text-center">
-                    <a href="https://www.facebook.com/events/711884409825918" target="_blank" rel="noopener" class="btn btn-primary">
-                        <Icon v="play" />
-                        Live/event
-                    </a>
-                </p>
-            </div>
-        </div>
-        <div
-            v-if="config.locale === 'en' &&
-                today < new Date(2024, 8, 1, 0, 0, 0) &&
-                $route.path === '/'"
-            class="container"
-        >
-            <a href="https://discord.pronouns.page" target="_blank" rel="noopener">
-                <img :src="`/img/${config.locale}/blog/community-discord-banner.png`" class="w-100 shadow" alt="We've launched a community server! discord.pronouns.page">
-            </a>
-        </div>
+        <SupporterAdbBanner v-if="config.locale === 'en' && adsVisible" />
         <div v-if="$locales[config.locale].published === false" class="alert alert-warning mb-0 mx-5 text-center">
             <Icon v="exclamation-triangle" />
             This language version is still under construction!

@@ -1,6 +1,7 @@
 import type { Category } from '#shared/classes.ts';
 import type { ExampleCategoryDefinition } from '#shared/language/examples.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
+import type { MutualAidCategory } from '#shared/mutualAid.ts';
 import type { VoiceKey } from '#shared/pronunciation/voices.ts';
 import type { LocaleCode } from '~~/locale/locales.ts';
 
@@ -33,10 +34,10 @@ export interface Config {
     pronunciation?: Toggable<PronunciationConfig>;
     sources: Toggable<SourcesConfig>;
     nouns: Toggable<NounsConfig>;
+    exercise?: Toggable<ExerciseConfig>;
     inclusive: Toggable<InclusiveConfig>;
     terminology: Toggable<TerminologyConfig>;
     names: Toggable<NamesConfig>;
-    people: Toggable<PeopleConfig>;
     english: Toggable<EnglishConfig>;
     faq: Toggable<FaqConfig>;
     links: Toggable<LinksConfig>;
@@ -50,8 +51,8 @@ export interface Config {
     blog?: Toggable<BlogConfig>;
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
-    api?: Toggable<ApiConfig>;
     mutualAid?: Toggable<MutualAidConfig>;
+    supporter?: SupporterConfig;
     /**
      * Configuration to be set if this locale represents a macrolanguage. A
      * macrolanguage is a language that has multiple individual languages that
@@ -116,7 +117,7 @@ export interface IndividualLanguageConfig {
 }
 
 export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'
-    | 'people' | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
+    | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar' | 'blog'
     | 'census' | 'ads' | 'mutualAid';
 
 export type ConfigWithEnabled<M extends ConfigModule> = Config & {
@@ -448,6 +449,22 @@ interface NounsConfig {
     conventions?: { enabled: boolean };
 }
 
+interface ExerciseConfig {
+    /**
+     * route path for practise (translated)
+     */
+    route: string;
+    pronouns?: ExercisePronounsConfig;
+}
+
+interface ExercisePronounsConfig {
+    /**
+     * filters example sentences to only exclude declared morphemes
+     * when empty, all morphemes are available
+     */
+    excludedMorphemes?: string[];
+}
+
 interface NounsDeclensionConfig {
     /**
      * whether to automatically detect used declension
@@ -525,13 +542,6 @@ interface NamesConfig {
      * whether namedays can be defined for a submitted name
      */
     namedays: boolean;
-}
-
-interface PeopleConfig {
-    /**
-     * route path for people page (translated)
-     */
-    route: string;
 }
 
 interface EnglishConfig {
@@ -784,6 +794,11 @@ interface ContactTeamConfig {
      * route path for team (translated)
      */
     route: string;
+    /**
+     * blog slugs for awards received by the collective
+     * @items.format blog-slug
+     */
+    awards?: string[];
 }
 
 interface WorkshopsConfig {
@@ -799,6 +814,10 @@ interface WorkshopsConfig {
 
 interface SupportConfig {
     enabled: boolean;
+}
+
+interface SupporterConfig {
+    badgeOptions?: string[];
 }
 
 interface UserConfig {
@@ -1025,17 +1044,7 @@ interface RedirectConfig {
     to: string;
 }
 
-interface ApiConfig {
-    /**
-     * route path for api documentation (translated)
-     */
-    route: string;
-    /**
-     * example routes for the api
-     * (key is a predefined endpoint descriptor, value are several route paths with concrete examples)
-     */
-    examples: Record<string, string[]>;
-}
+type MutualAidStaticItem = { title: string; link: string };
 
 interface MutualAidConfig {
     enabled: boolean;
@@ -1043,4 +1052,8 @@ interface MutualAidConfig {
      * route path for the mutual aid page (translated)
      */
     route: string;
+    /**
+     * static content blocks displayed per category (header labels or external links)
+     */
+    static?: Partial<Record<MutualAidCategory, MutualAidStaticItem[]>>;
 }

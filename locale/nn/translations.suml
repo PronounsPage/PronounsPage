@@ -762,7 +762,7 @@ contact:
         technical:
             header: 'Send inn ein endringsførespurnad'
             description: >
-                Tekniske oppgåver er handterte på {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}dette
+                Tekniske oppgåver er handterte på {#link to=|/kanban|}dette
                 kanban-brettet{/link}. Berre vel ei oppgåve som ikkje er tilordna, tildel den til deg sjølv og byrj å jobb.
                 Ikkje nøl med å stille spørsmål.
             footer: 'Tekniske oppgåver'
@@ -1414,8 +1414,6 @@ table:
 
 api:
     header: 'Offentleg API'
-    example: 'Døme'
-    query: 'Parametrar for spørjingsstreng'
 
 quotation:
     start: '«'
@@ -2105,7 +2103,7 @@ calendar:
         aromantic_visibility_day: '{#link to=|/terminologi#aromantic|}Aromantisk{/link}-{#link to=|https://aromanticvisibilityday.org/|}synlegheitsdagen{/link}'
         aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Synlegheitsdagen for det aromantiske spekteret{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Dagen for synlegheit rundt ikkje-monogami{/link}'
-    banner: 'Vi markerer/feirar'
+    banner: 'Vi markerer/​feirar'
     celebrating_custom: 'vert markert'
     celebrating_day: 'vert markert den'
     celebrating_week: 'vert markert i løpet av'

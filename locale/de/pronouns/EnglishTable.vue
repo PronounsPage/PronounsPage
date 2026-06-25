@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { buildPronoun } from '#shared/buildPronoun.ts';
 import { capitalise } from '#shared/helpers.ts';
+import { buildPronoun } from '#shared/pronouns/buildPronoun.ts';
+import type { Pronoun } from '#shared/pronouns/pronoun.ts';
 import { loadPronouns } from '~/src/data.ts';
 
 interface TableRow {
@@ -19,7 +20,7 @@ const pronouns = await loadPronouns(config);
 const rows = computed(() => {
     return props.table.map((row) => ({
         ...row,
-        pronoun: buildPronoun(pronouns, row.pronoun, config, translator)!,
+        pronoun: buildPronoun(pronouns, row.pronoun, config, translator) as Pronoun,
     }));
 });
 </script>
@@ -45,8 +46,8 @@ const rows = computed(() => {
                         </nuxt-link>
                     </th>
                     <td>
-                        <strong>{{ capitalise(pronoun.morphemes.pronoun_n ?? '') }}</strong>
-                        <template v-if="pronoun.plural[0]">
+                        <strong>{{ capitalise(pronoun.morphemes.pronoun_n[0].spelling) }}</strong>
+                        <template v-if="pronoun.plural">
                             lesen
                         </template>
                         <template v-else>
@@ -54,13 +55,13 @@ const rows = computed(() => {
                         </template>
                     </td>
                     <td>
-                        Das ist <strong>{{ pronoun.morphemes.possessive_determiner_f_n }}</strong> Katze
+                        Das ist <strong>{{ pronoun.morphemes.possessive_determiner_f_n[0].spelling }}</strong> Katze
                     </td>
                     <td>
-                        Ich spreche mit <strong>{{ pronoun.morphemes.pronoun_d }}</strong>
+                        Ich spreche mit <strong>{{ pronoun.morphemes.pronoun_d[0].spelling }}</strong>
                     </td>
                     <td>
-                        Ich mag <strong>{{ pronoun.morphemes.pronoun_a }}</strong>
+                        Ich mag <strong>{{ pronoun.morphemes.pronoun_a[0].spelling }}</strong>
                     </td>
                 </tr>
             </tbody>

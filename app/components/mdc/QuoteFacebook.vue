@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
 onMounted(async () => {

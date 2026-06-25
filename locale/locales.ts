@@ -116,7 +116,7 @@ const localeData = [
         name: 'Magyar',
         nameEnglish: 'Hungarian',
         url: 'https://hu.pronouns.page',
-        published: false,
+        published: true,
         family: 'uralic',
     },
     {

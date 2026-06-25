@@ -45,6 +45,7 @@ export default defineEventHandler(async (event) => {
             events: JSON.parse(profile.events || '[]'),
             customEvents: JSON.parse(profile.customEvents || '[]'),
             visibility: profile.visibility,
+            supporterBadge: profile.supporterBadge,
         };
 
         for (const customFlag of exportProfile.customFlags) {

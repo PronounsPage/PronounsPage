@@ -1,34 +1,35 @@
 title: 'Pronoms.fr'
 domain: 'pronoms.fr'
-description: 'Exemples d’usage de pronoms personnels et de langage neutre.'
+description: 'Exemples d’utilisation des pronoms personnels et du langage neutre et inclusif.'
 
 home:
     link: 'Page d’accueil'
     header: 'Des pronoms personnels'
-    headerLong: 'Liste de pronoms personnels'
-    why: 'Pourquoi est-ce que les pronoms sont importants ?'
+    headerLong: 'Liste des pronoms personnels'
+    welcome: 'Bienvenue sur Pronoms.fr !'
+    intro: 'Nous créons une source d''informations sur le langage neutre et inclusif.'
+    why: 'Pourquoi les pronoms sont-ils importants ?'
     about:
         - >
-            Tout le monde utilise des pronoms personnels. Ce sont les mots qui remplacent le nom d’une personne pour qu'on n'utilise pas son nom chaque fois qu’iel est mentionné·e.
-            La plupart des gens utilise {#link to=|/il|}« il/lui »{/link} et {#link to=|/elle|}« elle/elle »{/link}, donc on détermine automatiquement lequel utiliser en se basant sur l'apparence.
-            Mais ce n’est pas si simple...
+            Tout le monde utilise des pronoms personnels. Ce sont ces mots qui remplacent le nom d’une personne pour
+            éviter d'employer son prénom à chaque fois qu’on la mentionne. La plupart des gens utilise {#link to=|/il|}«
+            il/lui »{/link} et {#link to=|/elle|}« elle/elle »{/link}, ce qui fait qu'on a souvent tendance à déterminer
+            lesquels utiliser en se basant sur l'apparence physique des gens. Mais ce n’est en réalité pas si simple...
         - >
-            Le genre est compliqué. Il y a des gens qui « ne ressemblent pas » à leur genre.
-            Certaines personnes préfèrent être genrées d’une façon différente de celle qu’on suppose.
-            Certaines personnes ne rentrent pas dans les cases « homme » et « femme » et préfèrent un langage plus neutre.
+            Le genre est un concept assez complexe. Il y a des gens qui ne « ressemblent » pas à leur genre. Certaines
+            personnes préfèrent être genrées d’une façon différente de celle que l’on s'imagine. Certaines personnes ne
+            rentrent pas dans les cases traditionnelles « homme » et « femme » et préfèrent un langage plus neutre.
         - >
-            Vous pouvez utiliser cet outil pour partager un lien vers les pronoms que vous utilisez, avec des exemples,
-            pour que vous puissiez montrer comment vous préférez être genré·e.
+            Ce site propose à ses utilisateur·ices un outil pour partager des liens vers les pronoms qu'iels utilisent,
+            accompagnés d'exemples, dans le but de partager leurs préférences de pronoms et termes genrés.
         - >
-            Pourquoi est-ce important ? Par simple décence humaine.
-            Vous n’appelleriez pas Louise « Annette » simplement parce que vous préférez ce prénom,
-            ou parce qu’elle a « l’air d’une Annette selon vous ».
-            Ou même si le prénom « Annette » est {#italics}bien{/italics} inscrit sur son certificat de naissance,
-            mais qu’elle le déteste et préfère utiliser « Louise ».
-            Et c’est la même chose avec les pronoms -
-            si vous ne voulez pas pas être impoli·e envers quelqu’un, adressez-vous à ellui correctement.
-            La seule différence est qu’on connaît généralement le nom des gens, mais pas leurs pronoms.
-            On se présente avec un nom, mais pas des pronoms. Changeons ça !
+            Pourquoi est-ce important ? Tout simplement pour des raisons de décence humaine. Vous n’appelleriez pas
+            Louise « Annette » simplement parce que vous préférez ce prénom, ou parce qu’elle a « l’air d’une Annette
+            selon vous ». Ou même si le prénom « Annette » est {#italics}bien{/italics} inscrit sur son certificat de
+            naissance, mais qu’elle le déteste et préfère utiliser « Louise ». C’est la même chose avec les pronoms – si
+            vous ne voulez pas paraître impoli·e envers quelqu’un, adressez-vous à cette personne correctement. La seule
+            différence est qu’on connaît généralement les noms des gens, mais pas leurs pronoms. On a l'habitude de se
+            présenter avec notre nom, mais pas nos pronoms. Changeons ça !
     pronouns: 'Liste de pronoms personnels populaires'
     generator:
         header: 'Générateur'
@@ -38,23 +39,21 @@ home:
         button: 'Voir le générateur'
         header2: 'Générer un lien'
         base: 'Basé sur'
-        alt: 'Vous pouvez aussi entrer des formes interchangeables dans chaque champ séparément, par exemple {#code}lui&elle{/code} = « lui » or « elle »'
+        alt: >
+            Vous pouvez aussi entrer des formes interchangeables dans chaque champ séparément, par exemple
+            {#code}lui&elle{/code} = « lui » ou « elle »
         pronunciation: 'Vous pouvez aussi spécifier la prononciation après une barre verticale en utilisant l’alphabet phonétique, par ex. {#code}ille|ij{/code} = « ille » prononcé /ij/.'
     whatisit: 'C''est quoi, ces histoires de pronoms ?'
     mission:
         header: 'Notre mission'
-        summary: 'Nous luttons pour la liberté, le respect et l’inclusion dans notre langage.'
-        freedom: >
-            {#bold}Liberté{/bold}
-            – pour que tout le monde puisse utiliser le pronom qui leur convient.
+        summary: 'Nous luttons pour la liberté, le respect et l’inclusion dans le langage.'
+        freedom: '{#bold}Liberté{/bold} – pour que chacun·e puisse utiliser le pronom qui lui convient.'
         respect: >
             {#bold}Respect{/bold}
             – pour que les pronoms {#italics}des autres{/italics} soient respectés.
         inclusivity: >
-            {#bold}Inclusion{/bold}
-            – pour qu'en parlant d'une personne ou d'un groupe de personnes,
-            nous ne devinions pas et n'excluons pas leurs genres.
-
+            {#bold}Inclusion{/bold} – pour que, lorsque l'on parle d'une personne ou d'un groupe de personnes, nous ne
+            devinions ni n'excluions leurs genres pour quelque raison que ce soit.
 pronouns:
     header: 'Pronoms'
     headerLong: 'Pronoms'
@@ -67,31 +66,30 @@ pronouns:
         button: 'Générer un lien vers des formes interchangeables'
         header: 'Formes interchangeables'
         raw: 'interchangeable'
-    generated: 'Ces pronoms ont été crées en utilisant un générateur. L’équipe de pronouns.page n’en est pas responsable.'
+    generated: 'Ces pronoms ont été créés grâce à un générateur. L’équipe de pronoms.fr n’en est pas responsable.'
     any:
         header: 'N''importe quels pronoms'
         short: 'n’importe'
         group:
             short: 'n’importe {$group}'
         description: >
-            Même si pour beaucoup de gens, c'est extrêmement important qu'on utilise des pronoms spécifiques pour parler d'eux,
-            d'autres ne voient pas de problème à ce qu'on s'adresse à eux de n'importe quelle façon –
-            du moment que c'est évident de qui on parle dans le contexte.
+            Bien qu'il soit très important pour la plupart des gens qu'on utilise des pronoms spécifiques pour parler
+            d'elleux, certaines personnes ne voient pas de problème à ce qu'on s'adresse à elles de n'importe quelle
+            façon – à condition que le contexte permette clairement de savoir de qui on parle.
         options: 'voir les options {#icon name=share/}{#link to=|/pronoms|}ici{/link}.'
     others: 'Autres formes'
     othersRaw: 'autre'
     or: 'ou'
     grammarTable: 'Tableau'
-    sentence: >
-        Vous pouvez modifier le lien par défaut pour que l'URL se lise comme une phrase, par exemple:
+    sentence: 'Vous pouvez modifier le lien par défaut pour que l''URL se lise comme une phrase, par exemple :'
     domainThanks: >
         Un grand merci à {#link to=|https://social.eutychia.org/@k|}@k@social.eutychia.org{/link} pour le domaine !
 
 sources:
     header: 'Sources'
-    headerLong: 'Exemples dans des textes culturels'
+    headerLong: 'Exemples tirés de textes culturels'
     headerLonger: 'Langage neutre dans des textes culturels'
-    subheader: 'Corpus de textes en langage neutre'
+    subheader: 'Corpus de textes en langage neutre et inclusif'
     toc: 'Voir la table des matières'
     type:
         Book: 'Livres'
@@ -100,25 +98,27 @@ sources:
         Series: 'Séries'
         Song: 'Chansons'
         Poetry: 'Poésie'
-        Comics: 'Bédé'
+        Comics: 'Bandes dessinées'
         Game: 'Jeux'
         Other: 'Autre'
     submit:
         header: 'Soumettre un exemple à ajouter'
         action: 'Soumettre'
-        pronouns: 'Quels pronoms ont-ils été utilisés ?'
-        pronounsInfo: 'Entrer la forme la plus simple des pronoms, comme dans le lien, c’est à dire « ael », « il/ellui », « il&elle »'
+        pronouns: 'Quels pronoms ont été utilisés ?'
+        pronounsInfo: >
+            Entrez la forme la plus simple du pronom, comme montré dans le lien. Par ex. : « ael », « il/ellui », «
+            il&elle »
         type: 'Type de source'
-        author: 'Auteur'
+        author: 'Auteur·ice'
         title: 'Titre'
-        extra: 'Infos supplémentaires (traducteur, nom du journal, etc)'
+        extra: 'Informations supplémentaires (traducteur·ice, nom du journal, etc.)'
         year: 'Année de publication (de la version française)'
         fragments: 'Extraits'
         comment: 'Commentaire'
         link: 'Lien vers le contenu'
         thanks: 'Merci de votre contribution !'
         another: 'Soumettre un autre exemple'
-        moderation: 'Les soumissions devront être approuvées avant d’être publiées.'
+        moderation: 'Les contributions devront être approuvées avant d’être publiées.'
         keyInfo: 'Identifiant pour relier les sources entre les versions linguistiques et établir des liens avec le dictionnaire.'
         images: 'Images'
         spoiler: 'Spoiler'
@@ -128,28 +128,32 @@ sources:
 nouns:
     header: 'Dictionnaire'
     headerLong: 'Dictionnaire de noms communs neutres'
-    headerLonger: 'Dictionnaire du langage neutre'
-    description: 'Il n’y a pas que les pronoms ! Regardez notre dictionnaire de noms communs neutres.'
+    headerLonger: 'Dictionnaire du langage neutre et inclusif'
+    description: 'Il n’y a pas que les pronoms ! Allez jeter un œil à notre dictionnaire des noms communs neutres et inclusifs.'
     intro:
         - >
-            L'inclusif et le neutre ne s'arrête pas à respecter les pronoms des gens.
-            C'est aussi décrire leur métier, leur position, leurs relations, etc.
-            d'une façon qui ne détermine pas leur genre.
-            Tous les policiers ne sont pas des « hommes de loi ». Toutes les personnes mariées ne sont pas un « mari » ou une « femme ».
+            L'emploi de l'inclusif et du neutre ne s'arrête pas au respect des pronoms. Il passe aussi par la description
+            des métiers, des statuts sociaux, des relations, etc., d'une façon qui ne présuppose pas le genre. Tous les
+            policiers ne sont pas des « hommes de loi ». Toutes les personnes mariées ne sont pas un « mari » ou une «
+            femme ».
         - >
-            Quand vous vous adressez à quelqu'un dont vous ne connaissez pas le genre,
-            ou à un groupe de personnes de genres différents,
-            et plus particulièrement à une personne non-binaire qui préfère iel ou un autre pronom neutre,
-            utilisez les formes neutres ou inclusives.
+            Quand vous vous adressez à quelqu'un dont vous ne connaissez pas le genre, à un groupe de personnes aux
+            genres variés, ou plus particulièrement à une personne non-binaire qui préfère être appelée par iel ou un
+            autre pronom neutre, il en convient d'employer des termes neutres et inclusifs.
         - >
-            Ci-dessous, nous présentons un dictionnaire de mots auxquels faire attention.
-            Vous pouvez y contribuer et ajouter vos suggestions.
-
+            Ci-dessous, vous trouverez un dictionnaire de mots auxquels faire attention. Vous pouvez y contribuer et
+            ajouter vos suggestions.
+        - >
+            Veuillez noter que c'est un dictionnaire {#italics}d'idées et de suggestions{/italics}. Toutes les formes
+            citées ne feront pas sens dans tous les contextes, toutes ne sont pas {#italics}entièrement{/italics} neutres
+            (mais peuvent être utilisées par certaines personnes non-binaires pour se décrire en-dehors de la binarité de
+            genre), et tous les termes présentés ici ne sont pas forcément utilisés pour décrire n'importe quelle
+            personne non-binaire. Demandez simplement à chacun·e ses termes préférés.
     approved: 'entrées approuvées'
     pending: 'en attente de modération'
-    edit: 'Changement proposé'
+    edit: 'Proposer un changement'
     edited: 'Changement proposé de'
-    editing: 'Vous êtes en train d''éditer une entrée existante'
+    editing: 'Vous modifiez une entrée existante'
     empty: 'Aucun mot correspondant à vos critères n''a été trouvé'
 
     submit:
@@ -160,12 +164,12 @@ nouns:
         moderation: 'Les soumissions devront être approuvées avant d’être publiées.'
 
     template:
-        header: 'Utiliser un template'
+        header: 'Utiliser un modèle'
 
     masculine: 'masculin'
     masculineShort: 'masc.'
     feminine: 'féminin'
-    feminineShort: 'fem.'
+    feminineShort: 'fém.'
     neuter: 'neutre'
     neuterShort: 'neutr.'
 
@@ -364,9 +368,8 @@ contact:
         name: 'Le collectif du « Conseil du Langage Neutre »'
         nameShort: 'Le collectif'
         description: >
-            Nous sommes un collectif dédié au rassemblement, à la recherche, à la mise en forme et visé à promouvoir
-            le langage non-genré et non binaire.
-            Nous supportons également les actions pour l'égalité et la justice sociale.
+            Nous sommes un collectif dédié au rassemblement, à la recherche, à la mise en forme et visé à promouvoir le
+            langage non-genré et non binaire. Nous soutenons également les actions pour l'égalité et la justice sociale.
         logo: 'Le logo du collectif est une combinaison du symbole transgenre et une bulle de parole symbolisant le langage.'
         members: 'Membres actuels'
         member: 'Membre du collectif'
@@ -426,7 +429,7 @@ contact:
         technical:
             header: 'Soumettre une demande de modification'
             description: >
-                Les tâches techniques sont gérées sur {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ce tableau
+                Les tâches techniques sont gérées sur {#link to=|/kanban|}ce tableau
                 kanban{/link}. Tout simplement choisissez une tâche non assignée dans la colonne "À faire", assignez-la à
                 vous-même et commencez à travailler dessus. N'hésitez pas à poser des questions.
             footer: 'Tâches techniques'
@@ -613,17 +616,17 @@ profile:
 
     bannerButton: 'Créer une carte'
     card:
-        link: 'Photo de la carte'
+        link: 'Image de la carte'
         generate: 'Générer'
         generating: 'En cours de création...'
     empty: 'Cette personne n''a pas encore créé de carte'
 
     personal:
         header: 'Personnel'
-        description: 'Seulement vous voyez cette section'
+        description: 'Seulement vous pouvez voir cette section'
     language:
-        header: 'Langage'
-        description: 'La carte de @{$username} est aussi disponible dans ces langages'
+        header: 'Langue'
+        description: 'La carte de @{$username} est aussi disponible dans ces langues'
     timezone:
         approximate: 'C’est juste un emplacement approximatif'
         time: 'Il est {$time} un {$weekday} dans mon fuseau horaire'
@@ -648,6 +651,10 @@ profile:
         atAlternative: 'Utiliser l''annotation /u/'
         pronouns: 'Inclure les pronoms'
         customise: 'Personaliser le lien'
+    creation: 'Carte créée le'
+    lastUpdate: 'Dernière modification le'
+    embed:
+        header: 'Intégrer un code'
 
 share: 'Partager'
 
@@ -669,6 +676,8 @@ crud:
     copy: 'Copier'
     download: 'Télécharger {$name}'
     alt: 'Texte alternatif'
+search:
+    header: 'Barre de recherche'
 
 footer:
     license: >
@@ -685,8 +694,8 @@ footer:
         keys:
             users: 'Utilisateurs enregistrés'
             realTimeVisitors: 'Actuellement en ligne'
-            pageviews: 'Pages vues'
-            visitors: 'Visiteurs unique'
+            pageviews: 'Pages visionnées'
+            visitors: 'Visiteurs uniques'
             cards: 'Cartes'
         month: 'mois'
         current: 'seulement cette version'
@@ -739,8 +748,6 @@ table:
 
 api:
     header: 'API publique'
-    example: 'Exemple'
-    query: 'Paramètres chaîne de requête'
 
 quotation:
     start: '« '
@@ -1045,6 +1052,12 @@ calendar:
         list: 'Liste des événements'
     link: 'Liens'
     full: 'Calendrier complet'
+supportBanner:
+    statement: 'Nous condamnons les crimes de guerre.'
+    links: >
+        Voici comment venir en aide aux innocent·e·s {#link to=|https://supportukrainenow.org|}en Ukraine{/link}, {#link
+        to=|https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/|}à Gaza{/link} et {#link
+        to=|https://donate.unhcr.org/int/en/general|}dans d'autres zones de conflits militaires{/link}.
 
 translationMode:
     action: 'Proposer des traductions'

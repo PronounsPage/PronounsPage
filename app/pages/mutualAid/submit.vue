@@ -3,7 +3,8 @@ import { DateTime } from 'luxon';
 import { useFetch, useNuxtApp, useRoute } from 'nuxt/app';
 
 import { MUTUAL_AID_CATEGORIES } from '#shared/mutualAid.ts';
-import type { UserWithProfiles } from '#shared/profile.ts';
+import type { V3Profile } from '#shared/profile.ts';
+import type { V3User } from '#shared/user.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -30,13 +31,13 @@ useSimpleHead({
 const { user, token } = storeToRefs(useMainStore());
 
 const { data: profileData } = user.value
-    ? await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(user.value.username)}`, {
-            params: { version: 2, props: '' },
+    ? await useFetch<V3User>(`/api/public/v3/profile/get/${encodeURIComponent(user.value.username)}`, {
+            params: { props: '' },
             headers: { authorization: `Bearer ${token.value}` },
         })
-    : { data: ref<UserWithProfiles | null>(null) };
+    : { data: ref<V3User | null>(null) };
 
-const hasProfile = computed(() => !!profileData.value?.profiles[config.locale]);
+const hasProfile = computed(() => profileData.value?.profiles?.some((p: V3Profile) => p.locale === config.locale) ?? false);
 
 const today = DateTime.now().startOf('day');
 const minExpiresAt = today.plus({ weeks: 1 }).toISODate()!;

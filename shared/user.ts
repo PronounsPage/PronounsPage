@@ -1,3 +1,5 @@
+import type { V3Profile } from './profile';
+
 import type { LocaleCode } from '~~/locale/locales.ts';
 
 export interface User {
@@ -8,16 +10,16 @@ export interface User {
     emailObfuscated?: string;
     roles: string;
     avatarSource: string | null;
-    bannedReason: string;
+    bannedReason: string | null;
     usernameNorm: string;
-    bannedTerms?: string;
-    bannedBy: string;
+    bannedTerms?: string | null;
+    bannedBy: string | null;
     lastActive: number;
-    banSnapshot: string;
-    inactiveWarning: number;
+    banSnapshot: string | null;
+    inactiveWarning: number | null;
     adminNotifications: number;
-    loginAttempts: string;
-    timesheets: string;
+    loginAttempts: string | null;
+    timesheets: string | null;
     socialLookup: number;
     payload?: string;
     mfa?: boolean;
@@ -25,7 +27,19 @@ export interface User {
     authenticated?: boolean;
     code?: null;
     codeKey?: string | null;
+    subscriptionData?: string | null;
+    activeSubscription?: number;
 }
+
+export interface ProfileUser extends Omit<User, 'bannedTerms' | 'email'> {
+    email?: User['email'];
+    avatar: string;
+    bannedTerms: string[];
+}
+
+export type V3User = Partial<ProfileUser> & {
+    profiles?: V3Profile[];
+};
 
 export interface Account {
     token: string;

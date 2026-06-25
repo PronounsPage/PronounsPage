@@ -22,7 +22,7 @@ home:
             Hogy miért is fontos ez? Egyszerű emberi tiszteletből. Nem hívnád Katit "Julcsinak" csak azért, mert neked az a név jobban tetszik, vagy mert "szerinted úgy néz ki, mint egy Julcsi". Még ha a születési anyakönyvében valóban "Julcsi" szerepel, de ő nem szereti, és inkább Katinak szeretné, hogy szólítsuk. Pont ugyanígy van ez a névmásokkal is. Ha nem akarsz tiszteletlen lenni, kérlek, használd a neki megfelelő névmásokat. A különbség csupán az, hogy általában a neveket ismerjük, míg a névmásokat nem. Nevekkel mutatkozunk be, nem névmásokkal — változtassunk ezen!
     pronouns: 'népszerű kifejezések listája'
     generator:
-        header: 'Generator'
+        header: 'Generátor'
         description: >
             Ezt az eszközt arra is használhatod, hogy kitöltsd a mondatok üres részeit, és létrehozz egy linket, amelyet megoszthatsz másokkal.
         button: 'Mutasd a generátort'
@@ -363,7 +363,7 @@ links:
     mediaShort: 'Media'
     media: 'Pronouns.page a médiaban'
 
-    social: 'Kozösségi Média'
+    social: 'Közösségi Média'
 
     languageVersions: 'Más nyelvi változatok'
 
@@ -458,7 +458,7 @@ contact:
                     Ne habozz kérdéseket feltenni.
                 footer: 'Technikai feladatok'
     contribute:
-        header: 'Közreműködik'
+        header: 'Közreműködés'
         intro: >
             A Pronouns.page egy közösségi, nyílt forráskódú projekt, amelyet önkéntesek hoztak létre. Te is
             hozzájárulhatsz! Íme néhány terület, ahol szívesen fogadjuk a segítségedet. Az aktív közreműködőket meghívjuk
@@ -483,9 +483,21 @@ contact:
         technical:
             header: 'Pull request beküldése'
             description: >
-                A technikai feladatokat {#link to=|https://gitlab.com/PronounsPage/PronounsPage/-/boards|}ezen a kanban táblán kezelheted{/link}. Csak válassz ki egy hozzá nem rendelt feladatot a
+                A technikai feladatokat {#link to=|/kanban|}ezen a kanban táblán kezelheted{/link}. Csak válassz ki egy hozzá nem rendelt feladatot a
                 „Teendők” oszlopból, rendeld hozzá magadhoz, és kezdj el dolgozni rajta. Ne habozz kérdéseket feltenni.
             footer: 'Technikai feladatok'
+        extend:
+            header: 'Meglévő nyelvi verzió bővítése'
+            description: >
+                Nézd meg {#link to=|https://pronouns.page/completeness|}ezt a kezelőfelületet {/link} hogy megtudd milyen
+                modulok hiányoznak az általad beszélt nyelvekből, melynek vannak moderálási elmaradásai, stb. Ha
+                szeretnél dolgozni ezek közül bármélyik területen, {#link to=|/érintkezés|}tudassa velünk{/link}.
+        content:
+            description: >
+                Ha van egy ötleted, hajlandóságod és készséged létrehozni valamit összhangban a küldetésünkkel, bármi egy
+                mémből közösségi média számára egy réspiaci témát lefedő szórólapra – Nézd meg {#link to=|/brand|}
+                márkaépítési irányelveinket {/link} és {#link to=|/érintkezés|}lépjen kapcsolatba velünk{/link}.
+            header: 'Oktatási és promóciós tartalmak készítése'
         design:
             header: 'Tervezési irányelvek és eszközök'
 
@@ -554,6 +566,7 @@ user:
         failed: 'Kérlek, csatlakozz újra a közösségi oldalaidhoz, hogy kijavíthasd a hiányzó avatárt.'
         social: >
             Az összekapcsolt közösségi média fiókjaidból is másolhatsz egy avatárt – csak kattints rá az alábbi listában.
+        alt: '@{$username}nek az Avatar-ja'
     deleteAccount: 'Fiók törlése {$username}'
     deleteAccountConfirm: 'Biztosan eltávolítja a fiókját? Ez visszafordíthatatlan!'
     socialConnection:
@@ -660,9 +673,17 @@ profile:
     column: 'Oszlop'
     opinions:
         header: 'Legend/opinions'
+        info: >
+            Kategorizálhatsz többféle dolgot a profilodon (mint {#icon name=signature /} Neveket, {#icon name=tags /}
+            Névmásokat és {#icon name=scroll /} Szavakat) az itt felsorolt vélemények használatával. Öt alapértelmezett
+            vélemény van, de hozzáadhatsz egyedieket is. {#break /} A hangulat segít az alkalmazásnak megérteni, hogyan kell a
+            felhasználóbarát leírást a számítógépek által használható értékekhez rendelni. Például a hangulat szerint
+            legmagasabb rangú első három névmáshasználat jelenik meg a profil előnézete mellett.
+        icon: 'Ikon'
         description: 'Leírás'
         colour: 'Betűtípus színe'
         colours:
+            _: 'Alapértelmezett'
             pink: 'Rózsaszín'
             red: 'Piros'
             orange: 'Narancssárga'
@@ -675,11 +696,18 @@ profile:
             grey: 'Szürke'
         style: 'Stílus'
         styles:
+            _: 'Normális'
             bold-italics: 'Félkövér és dőlt'
             bold: 'Félkövér'
             italics: 'Dőlt'
             small: 'Kicsi'
             spoiler: 'Rejtett (spoiler, tartalmi figyelmeztetés)'
+        sentiment: 'Érzéseileg'
+        sentiments:
+            0: 'Semleges'
+            1: 'Pozitív'
+            2: 'Preferált'
+            -1: 'Negatív'
         validation:
             missingIcon: 'Az ikon kötelező'
             missingDescription: 'A leírás kötelező'
@@ -799,6 +827,8 @@ profile:
             - 'valamilyen ^felső index^'
             - 'valamilyen ~alsó index~'
             - 'Használjon fordított perjelet a szintaxis \\_kihagyásához\\_'
+        examplesLinks:
+            - '[link](https://example.com)'
         features: 'Kattintson a támogatott Markdown-funkciók megjelenítéséhez'
         enable: 'Engedélyezze a Markdown szintaxist a kártyáján.'
     calendar:
@@ -855,6 +885,7 @@ crud:
     filter: 'Keresés…'
     filterLong: 'Keresés…'
     resetFilter: 'Szűrő visszaállítása'
+    select: 'Választás...'
     search: 'Keresés…'
     all: 'Minden'
     author: 'által hozzáadott'
@@ -1058,6 +1089,9 @@ privacy:
         reject: 'Elutasít'
         revoke: 'Személyre szabott hirdetésekhez való hozzájárulás visszavonása'
 
+ai-policy:
+    header: 'AI irányelv'
+
 admin:
     header: 'Admin panel'
     user:
@@ -1077,8 +1111,6 @@ table:
 
 api:
     header: 'Nyilvános API'
-    example: 'Példa'
-    query: 'Lekérdezési karakterlánc-paraméterek'
 
 quotation:
     start: '“'
@@ -1687,9 +1719,9 @@ calendar:
         lesbian_aunts_day: 'Leszbikus Nénik Napja'
         aplatonic_visibility_day: 'Aplatonikus Láthatóság Nap'
         aromantic_visibility_day: '{#link to=|https://aromanticvisibilityday.org/|}Aromantikus Láthatóság Nap{/link}'
-        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantikus Spectrum Láthatoság Napja{/link}'
+        aromantic_spectrum_visibility_day: '{#link to=|https://aromanticspectrumday.net/en/home-english|}Aromantikus Spektrum Láthatoság Napja{/link}'
         nonmonogamy_visibility_day: '{#link to=|https://www.dayofvisibility.com/|}Nap a Nem-monogámia számára{/link}'
-    banner: 'Megemlékezünk/ünnepelünk'
+    banner: 'Megemlékezünk/​ünnepelünk'
     celebrating_custom: 'ünneplik'
     celebrating_day: ' ünneplik'
     celebrating_week: ' ünneplik'
@@ -1703,6 +1735,13 @@ calendar:
     full: 'Teljes naptár'
     onlyFirstDays: 'csak a hosszú események első napjait jelölő verzió'
     start: 'kezd'
+
+supporter:
+    benefits:
+        header: 'Mit kap Ön?'
+        badgeBefore: 'Egy szép'
+    cost:
+        header: 'Mennyiben kerül?'
 
 supportBanner:
     links: >

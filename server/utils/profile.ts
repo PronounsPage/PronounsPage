@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import type { H3Event } from 'h3';
-import type { ParsedQs } from 'qs';
 import SQL from 'sql-template-strings';
+import type { QueryObject, QueryValue } from 'ufo';
 import { ulid } from 'ulid';
 
 import avatar from '#server/avatar.ts';
@@ -11,15 +11,16 @@ import { newDate, now, sha256 } from '#shared/helpers.ts';
 import { normaliseUrl } from '#shared/links.ts';
 import { colours, sentiments, styles } from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
-import type { LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
+import type { ProfileRouteReturn, LinkMetadata, Profile, ProfileVisibility, RelatedPerson, ValueOpinion } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
-import type { User } from '#shared/user.ts';
+import type { User, ProfileUser as ProfileRouteUserParam } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 
 export interface LinkRow {
-    url: string | null;
+    // this field is in the database schema actually nullable, but in practice it is always set
+    url: string;
     expiresAt: number | null;
     favicon: string | null;
     faviconCache: string | null;
@@ -56,6 +57,7 @@ export interface ProfileRow {
     customEvents: string | null;
     lastUpdate: string | null;
     visibility: ProfileVisibility;
+    supporterBadge: string | null;
 }
 
 export interface UserConnectionRow {
@@ -153,34 +155,24 @@ export class ProfileOptions {
 
     locale_specific_props: Partial<Record<LocaleCode, ProfileProps>> = {};
 
-    constructor(query_obj: ParsedQs, locales?: LocaleDescription[]) {
-        if (query_obj === undefined) {
+    constructor(query: QueryObject, locales?: LocaleDescription[]) {
+        if (query === undefined) {
             return;
         }
 
-        this.default_props = ProfileOptions._parse_props(query_obj.props);
+        this.default_props = ProfileOptions._parse_props(query.props);
 
         if (locales) {
             for (const locale of locales) {
-                const props = query_obj[`lprops[${locale.code}]`];
+                const props = query[`lprops[${locale.code}]`];
                 if (props !== undefined) {
-                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(
-                        props as string | string[] | ParsedQs | ParsedQs[],
-                    );
+                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(props);
                 }
             }
         }
     }
 
-    static _parse_props(
-        raw_param:
-            | string
-            | string[]
-            | ParsedQs
-            | ParsedQs[]
-            | (string | ParsedQs)[]
-            | undefined,
-    ) {
+    static _parse_props(raw_param: QueryValue) {
         if (raw_param === undefined) {
             return {
                 enabled: true,
@@ -267,14 +259,15 @@ export class ProfileOptions {
 
 export const fetchProfiles = async (
     db: Database,
-    locale: LocaleCode,
     username: string,
     self: boolean,
     optsArg: ProfileOptions | undefined = undefined,
 ): Promise<Record<string, Partial<Profile>>> => {
     const opts = optsArg ?? new ProfileOptions({});
-    const user = await db.get<Pick<UserRow, 'id'>>(SQL`
-        SELECT id FROM users WHERE usernameNorm = ${Normalise.profile(username)}
+    const user = await db.get<Pick<UserRow, 'id' | 'activeSubscription'>>(SQL`
+        SELECT id, activeSubscription
+        FROM users
+        WHERE usernameNorm = ${Normalise.profile(username)}
     `);
     if (!user) {
         return {};
@@ -368,7 +361,7 @@ export const fetchProfiles = async (
             credentialsName: propv('credentials', () => profile.credentialsName),
             card: propv('card_image', () => profile.card),
             cardDark: propv('card_image', () => profile.cardDark),
-            circle: await propv('circle', () => fetchCircles(db, locale, profile.id, user.id)),
+            circle: await propv('circle', () => fetchCircles(db, profile.locale, profile.id, user.id)),
             sensitive: propv('sensitive', () => JSON.parse(profile.sensitive)),
             markdown: propv('markdown', () => !!profile.markdown),
             events: propv('sensitive', () => JSON.parse(profile.events || '[]')),
@@ -380,6 +373,8 @@ export const fetchProfiles = async (
                 );
             }),
             visibility: profile.visibility,
+            supporterBadge: propv('activeSubscription', () => profile.supporterBadge),
+            supporter: propv('activeSubscription', () => !!user.activeSubscription),
             access: true,
             lastUpdate: propv('lastUpdate', () => profile.lastUpdate),
         };
@@ -390,12 +385,11 @@ export const fetchProfiles = async (
 
 export const profilesSnapshot = async (
     db: Database,
-    locale: LocaleCode,
     username: string,
     opts: ProfileOptions | undefined = undefined,
 ): Promise<string> => {
     return JSON.stringify(
-        await fetchProfiles(db, locale, username, true, opts),
+        await fetchProfiles(db, username, true, opts),
         null,
         4,
     );
@@ -521,32 +515,18 @@ export const isUserBlocked = async (
     return row!.c > 0;
 };
 
-export type ProfileRouteUserParam = Partial<Omit<User, 'bannedTerms'>> & {
-    avatar?: string;
-    bannedTerms?: string | string[];
-};
-
-export interface ProfileRouteReturn extends ProfileRouteUserParam {
-    profiles: Record<string, Profile>;
-}
-
 export const fetchProfilesRoute = async (
-    req: {
-        user?: User;
-        username: string;
-        isGranted: IsGrantedFn;
-        query: ParsedQs;
-        db: Database;
-    },
-    locale: LocaleCode,
-    user: ProfileRouteUserParam,
+    event: H3Event,
+    user: User,
 ): Promise<Partial<ProfileRouteReturn>> => {
-    const isSelf = !!req.user && req.user.username === req.username;
-    const isAdmin =
-        req.isGranted(PermissionAreas.Users) ||
-        req.isGranted(PermissionAreas.Community);
-    const opts = new ProfileOptions(req.query, allLocales);
-    const isBlocked = await isUserBlocked(req.db, req.user, user as User);
+    const { user: authUser, isGranted } = await useAuthentication(event);
+    const query = getQuery(event);
+    const db = useDatabase(event);
+
+    const isSelf = !!authUser && authUser.username === user.username;
+    const isAdmin = isGranted([PermissionAreas.Users, PermissionAreas.Community]);
+    const opts = new ProfileOptions(query, allLocales);
+    const isBlocked = await isUserBlocked(db, authUser, user);
 
     if (
         (!user || isBlocked || user.bannedReason !== null) &&
@@ -556,38 +536,35 @@ export const fetchProfilesRoute = async (
         return { profiles: {} };
     }
 
-    user.emailHash = await sha256(user.email!);
-    user.avatar = await avatar(req.db, user as User);
-    user.bannedTerms = user.bannedTerms
-        ? (user.bannedTerms as string).split(',')
-        : [];
-
-    delete user.email;
+    user.emailHash = await sha256(user.email);
+    const profileUser: ProfileRouteUserParam = {
+        ...user,
+        avatar: await avatar(db, user),
+        bannedTerms: user.bannedTerms
+            ? user.bannedTerms.split(',')
+            : [],
+    };
+    delete profileUser.email;
 
     const profiles = (await fetchProfiles(
-        req.db,
-        locale,
-        user.username!,
+        db,
+        user.username,
         isSelf,
         opts,
-    )) as Record<string, Profile>;
-
-    // Depreciating v1 profiles
-    // if (req.query.version !== '2') {
-    //     for (const [locale, profile] of Object.entries(profiles)) {
-    //         profiles[locale] = downgradeToV1(profile as Partial<Profile>);
-    //     }
-    // }
+    ));
 
     for (const [locale, profile] of Object.entries(profiles)) {
-        profiles[locale] = applyProfileVisibilityRules(
-            req.user!,
-            profile as Partial<Profile>,
-            true,
-        ) as Profile;
+        profiles[locale] = applyProfileVisibilityRules(authUser, profile, true);
     }
 
-    return { ...user, profiles };
+    if (isAdmin) {
+        const row = await db.get<{ subscriptionData: string | null }>(SQL`
+            SELECT subscriptionData FROM users WHERE id = ${user.id}
+        `);
+        profileUser.subscriptionData = row?.subscriptionData ? JSON.parse(row.subscriptionData) : null;
+    }
+
+    return { ...profileUser, profiles };
 };
 
 export const findCircleMentions = async (db: Database, userId: string) => {
@@ -668,6 +645,7 @@ export type SaveProfile = Omit<
     | 'lastUpdate'
     | 'id'
     | 'access'
+    | 'supporter'
 >
 & Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
@@ -680,7 +658,7 @@ export interface SaveProfileRequest {
 
 export const saveProfile = async (
     event: H3Event,
-    locale: string,
+    locale: LocaleCode,
     {
         opinions,
         names,
@@ -700,6 +678,7 @@ export const saveProfile = async (
         credentialsLevel,
         credentialsName,
         visibility,
+        supporterBadge = null,
         markdown = false,
         events = [],
         customEvents = [],
@@ -739,6 +718,7 @@ export const saveProfile = async (
                 credentialsLevel = ${isGranted() ? credentialsLevel || null : null},
                 credentialsName = ${isGranted() ? credentialsName || null : null},
                 visibility = ${visibility},
+                supporterBadge = ${supporterBadge},
                 card = NULL,
                 cardDark = NULL,
                 lastUpdate = ${ulid()}
@@ -781,7 +761,7 @@ export const saveProfile = async (
 
 export interface ProfileExportData {
     version: 1;
-    profiles: Record<string, ProfileExportProfile>;
+    profiles: Partial<Record<LocaleCode, ProfileExportProfile>>;
     images: Record<string, { flag: string }>;
 }
 
@@ -797,5 +777,6 @@ export type ProfileExportProfile = Omit<
     | 'lastUpdate'
     | 'id'
     | 'access'
+    | 'supporter'
 >
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;

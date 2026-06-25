@@ -1,5 +1,6 @@
 import type { MorphemeValues } from '#shared/language/morphemes.ts';
 import type { Translator } from '#shared/translations/translator.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export interface Flag {
     display: string;
@@ -123,7 +124,7 @@ export const flags: Record<string, Flag> = {
     'Xenogender': { display: 'Xenogender' },
 };
 
-export const buildFlags = (locale: string): Record<string, Flag> => {
+export const buildFlags = (locale: LocaleCode): Record<string, Flag> => {
     const entries = Object.entries(flags).filter(([flagName, _]) => {
         return !flagName.startsWith('-') || flagName.startsWith(`-${locale}-`);
     });
@@ -143,7 +144,7 @@ export const translateFlag = (
         if (part.type === 'text' || part.type === 'string') {
             result += part.value;
         } else if (part.type === 'markup' && part.kind === 'standalone' && part.name === 'morpheme') {
-            result += morphemeValues?.[part.options!.name as string]?.spelling ?? '';
+            result += morphemeValues?.[part.options!.name as string][0]?.spelling ?? '';
         }
     }
     return result;

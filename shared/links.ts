@@ -1,4 +1,3 @@
-import AbortController from 'abort-controller';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
 export const normaliseUrl = (url: string): string | null => {
@@ -9,19 +8,28 @@ export const normaliseUrl = (url: string): string | null => {
     }
 };
 
+export type LinkAnalyserResult = {
+    url: string;
+    relMe: string[];
+    favicon: string | null;
+    nodeinfo: unknown;
+} | {
+    url: string;
+    error: unknown;
+};
+
 export class LinkAnalyser {
-    async analyse(urlString: string) {
+    async analyse(urlString: string): Promise<LinkAnalyserResult> {
         const url = new URL(urlString);
         let $document;
         try {
             const controller = new AbortController();
             setTimeout(() => controller.abort(), 10000);
-            // @ts-expect-error: signal does not validate
             const htmlString = await (await fetch(url, { signal: controller.signal })).text();
             $document = new JSDOM(htmlString, { virtualConsole: new VirtualConsole() });
         } catch (e) {
             return {
-                url: url.toString(),
+                url: urlString,
                 error: e,
             };
         }
@@ -29,7 +37,7 @@ export class LinkAnalyser {
         const favicon = await this._findFavicon(url, $document);
 
         return {
-            url: url.toString(),
+            url: urlString,
             relMe: await this._findRelMe($document),
             favicon: favicon ? favicon.toString() : null,
             nodeinfo: await this._fetchNodeInfo(url),
@@ -37,7 +45,7 @@ export class LinkAnalyser {
     }
 
     async _findRelMe($document: JSDOM) {
-        const links = new Set();
+        const links = new Set<string>();
         for (const $el of $document.window.document.querySelectorAll('[rel=me]')) {
             if (!['A', 'LINK'].includes($el.tagName)) {
                 continue;
@@ -69,7 +77,6 @@ export class LinkAnalyser {
             const fallback = new URL('/favicon.ico', url);
             const controller = new AbortController();
             setTimeout(() => controller.abort(), 1000);
-            // @ts-expect-error: signal does not validate
             const res = await fetch(fallback, { signal: controller.signal });
             if (res.ok) {
                 return fallback;

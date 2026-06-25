@@ -35,7 +35,7 @@ const togglePronoun = (name: string): void => {
                             :class="['btn', multiple.includes(pronounName) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
                             @click="togglePronoun(pronounName)"
                         >
-                            <Spelling :text="pronoun.name('')" />
+                            <Spelling :text="pronoun.name()" />
                         </button>
                     </li>
                 </template>

@@ -1,6 +1,6 @@
 <template>
     <div
-        v-if="adConfig?.active"
+        v-if="adConfig?.active && adsVisible"
         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']"
         :style="adConfig?.sticky ? 'height: 100%' : null"
         :data-phkey="currentKey"
@@ -113,6 +113,7 @@ export default {
             return possibilities;
         },
         ...mapState(useMainStore, [
+            'adsVisible',
             'adPlaceholdersVisible',
             'adsInternal',
         ]),
@@ -145,6 +146,7 @@ export default {
 <style lang="scss">
 .ad-placeholder-preview {
     background-color: #b2caec;
+    color: #000;
     width: 100%;
     height: 200px;
     padding: 1em;
