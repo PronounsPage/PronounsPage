@@ -16,3 +16,5 @@ allowBuilds:
   sqlite3: true
   unrs-resolver: true
   vue-demi: true
+patchedDependencies:
+  nuxt-auth-utils: patches/nuxt-auth-utils.patch
