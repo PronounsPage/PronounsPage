@@ -130,17 +130,14 @@ index 0000000000000000000000000000000000000000..97347978ba6311484e3ee66955ffd7ae
 +}
 diff --git a/dist/runtime/server/lib/oauth/mastodon.d.ts b/dist/runtime/server/lib/oauth/mastodon.d.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..83ddb0145a3b18f50e336f40805b69e0df7aeca2
+index 0000000000000000000000000000000000000000..4c0b2eae39275d6fe1fcd22d121405b73ae200af
 --- /dev/null
 +++ b/dist/runtime/server/lib/oauth/mastodon.d.ts
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,37 @@
 +import type { OAuthConfig } from '#auth-utils';
 +export interface OAuthMastodonConfig {
 +    /**
 +     * Mastodon OAuth Scope
-+     * @required [ 'business_basic' ]
-+     * @see https://developers.facebook.com/docs/instagram-basic-display-api/overview#permissions
-+     * @example [ 'business_basic', 'business_manage_messages' ],
 +     */
 +    scope?: string[];
 +    /**
