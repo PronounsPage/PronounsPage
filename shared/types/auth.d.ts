@@ -18,5 +18,3 @@ export interface WebAuthn {
     transports: AuthenticationTransportFuture[];
     [k: string]: string;
 }
-
-export { };
