@@ -1,0 +1,264 @@
+diff --git a/dist/module.mjs b/dist/module.mjs
+index e43d9070c46a4816c3e8c617072735054b397225..c8ec5d4bd3d213e6937d6ea96151c7623e990f7e 100644
+--- a/dist/module.mjs
++++ b/dist/module.mjs
+@@ -418,6 +418,18 @@ const module$1 = defineNuxtModule({
+       redirectURL: "",
+       scope: []
+     });
++    runtimeConfig.oauth.mastodon = defu(runtimeConfig.oauth.mastodon, {
++      clientId: "",
++      clientSecret: "",
++      redirectURL: "",
++      instanceURL: ""
++    });
++    runtimeConfig.oauth.indieauth = defu(runtimeConfig.oauth.indieauth, {
++      clientId: "",
++      clientSecret: "",
++      redirectURL: "",
++      serverURL: ""
++    });
+   }
+ });
+ 
+diff --git a/dist/runtime/server/lib/oauth/indieauth.d.ts b/dist/runtime/server/lib/oauth/indieauth.d.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bd7d3dde330a024024b248a5194ed41fe223e6d
+--- /dev/null
++++ b/dist/runtime/server/lib/oauth/indieauth.d.ts
+@@ -0,0 +1,31 @@
++import type { OAuthConfig } from '#auth-utils';
++export interface OAuthIndieAuthConfig {
++    /**
++     * IndieAuth OAuth Authorization URL
++     * @default 'https://indieauth.com/auth'
++     */
++    authorizationURL?: string;
++    /**
++     * IndieAuth User Info URL
++     * @default 'https://indieauth.com/auth'
++     */
++    userURL?: string;
++    /** 
++     * IndieAuth Client ID, defaults to current URL. Only needed if your server doesn't support dynamic client registration
++    */
++    serverURL?: string;
++    /**
++     * IndieAuth Client ID
++     */
++    clientId?: string;
++    /**
++     * Extra authorization parameters to provide to the authorization URL
++     */
++    authorizationParams?: Record<string, string>;
++    /**
++     * Redirect URL to to allow overriding for situations like prod failing to determine public hostname
++     * @default process.env.NUXT_OAUTH_INDEAUTH_REDIRECT_URL or current URL
++     */
++    redirectURL?: string;
++}
++export declare function defineOAuthIndieAuthEventHandler({ config, onSuccess, onError, }: OAuthConfig<OAuthIndieAuthConfig>): import("h3").EventHandler<import("h3").EventHandlerRequest, Promise<any>>;
+diff --git a/dist/runtime/server/lib/oauth/indieauth.js b/dist/runtime/server/lib/oauth/indieauth.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..97347978ba6311484e3ee66955ffd7ae718db57a
+--- /dev/null
++++ b/dist/runtime/server/lib/oauth/indieauth.js
+@@ -0,0 +1,64 @@
++import { eventHandler, getQuery, sendRedirect } from "h3";
++import { defu } from "defu";
++import { withQuery } from "ufo";
++import { randomUUID } from "uncrypto";
++import {
++  getOAuthRedirectURL,
++  handleAccessTokenErrorResponse,
++  handleMissingConfiguration,
++  requestAccessToken
++} from "../utils.js";
++import { useRuntimeConfig } from "#imports";
++export function defineOAuthIndieAuthEventHandler({
++  config,
++  onSuccess,
++  onError
++}) {
++  return eventHandler(async (event) => {
++    const query = getQuery(event);
++    const instance = query.instance;
++    config = defu(config, useRuntimeConfig(event).oauth?.indieauth, {
++      authorizationURL: config.serverURL,
++      userURL: `https://indieauth.com/auth`,
++    });
++    if (!config.client_id) {
++      return handleMissingConfiguration(
++        event,
++        "indieauth",
++        ["client_id"],
++        onError
++      );
++    }
++    const redirectURL = config.redirectURL || getOAuthRedirectURL(event);
++    if (!query.code) {
++      return sendRedirect(
++        event,
++        withQuery(config.authorizationURL, {
++          client_id: config.clientId,
++          redirect_uri: redirectURL,
++          response_type: "code",
++          scope: config.scope?.length ? config.scope.join(" ") : void 0,
++          ...config.authorizationParams
++        })
++      );
++    }
++    const user = await $fetch(config.userURL, {
++      method: "POST",
++      headers: {
++        Authorization: `Bearer ${tokens.access_token}`,
++        'User-Agent': 'pronouns.page',
++      },
++      body: new URLSearchParams({
++        code: query.code,
++        client_id: config.clientId,
++        redirect_uri: redirectURL,
++      }).toString(),
++    });
++
++    user.domain = `https://${user.me.replaceAll(/(^https?:\/\/)|(\/.*$)/, "")}`;
++    return onSuccess(event, {
++      tokens: {},
++      user
++    });
++  });
++}
+diff --git a/dist/runtime/server/lib/oauth/mastodon.d.ts b/dist/runtime/server/lib/oauth/mastodon.d.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4c0b2eae39275d6fe1fcd22d121405b73ae200af
+--- /dev/null
++++ b/dist/runtime/server/lib/oauth/mastodon.d.ts
+@@ -0,0 +1,37 @@
++import type { OAuthConfig } from '#auth-utils';
++export interface OAuthMastodonConfig {
++    /**
++     * Mastodon OAuth Scope
++     */
++    scope?: string[];
++    /**
++     * Mastodon OAuth Client Name
++     * @required
++     */
++    app_name?: string;
++    /**
++     * Mastodon OAuth Client Token URL
++     * @default 'https://www.mastodon.com/api/v1/apps'
++     */
++    clientTokenURL?: string;
++    /**
++     * Mastodon OAuth Authorization URL
++     * @default 'https://www.mastodon.com/oauth/authorize'
++     */
++    authorizationURL?: string;
++    /**
++     * Mastodon OAuth Token URL
++     * @default 'https://www.mastodon.com/oauth/token'
++     */
++    tokenURL?: string;
++    /**
++     * Extra authorization parameters to provide to the authorization URL
++     */
++    authorizationParams?: Record<string, string>;
++    /**
++     * Redirect URL to to allow overriding for situations like prod failing to determine public hostname
++     * @default process.env.NUXT_OAUTH_MASTODON_REDIRECT_URL or current URL
++     */
++    redirectURL?: string;
++}
++export declare function defineOAuthMastodonEventHandler({ config, onSuccess, onError, }: OAuthConfig<OAuthMastodonConfig>): import("h3").EventHandler<import("h3").EventHandlerRequest, Promise<any>>;
+diff --git a/dist/runtime/server/lib/oauth/mastodon.js b/dist/runtime/server/lib/oauth/mastodon.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..a54fc42c14a57fb1c92e2099627b384346dd4fa1
+--- /dev/null
++++ b/dist/runtime/server/lib/oauth/mastodon.js
+@@ -0,0 +1,85 @@
++import { eventHandler, getQuery, sendRedirect } from "h3";
++import { defu } from "defu";
++import { withQuery } from "ufo";
++import {
++  getOAuthRedirectURL,
++  handleAccessTokenErrorResponse,
++  handleMissingConfiguration,
++  requestAccessToken
++} from "../utils.js";
++import { useRuntimeConfig } from "#imports";
++export function defineOAuthMastodonEventHandler({
++  config,
++  onSuccess,
++  onError
++}) {
++  return eventHandler(async (event) => {
++    const query = getQuery(event);
++    const instance = query.instance;
++    config = defu(config, useRuntimeConfig(event).oauth?.mastodon, {
++      clientTokenURL: `https://${instance}/api/v1/apps`,
++      authorizationURL: `https://${instance}/oauth/authorize`,
++      tokenURL: `https://${instance}/oauth/token`,
++      userURL: `https://${instance}/api/v1/accounts/verify_credentials`,
++    });
++    const keys = await $fetch(config.clientTokenURL, {
++        method: 'POST',
++        body: new URLSearchParams({
++            client_name: config.app_name,
++            redirect_uris: config.mastodon.redirect_uri,
++            scopes: config.mastodon.scopes.join(' '),
++            website: getUrlForLocale('_'),
++        }).toString(),
++        headers: {
++            'Content-Type': 'application/x-www-form-urlencoded',
++            'User-Agent': 'pronouns.page',
++        },
++    }).then((res) => res.json());
++    if (!keys.client_id || !keys.client_secret) {
++      return handleMissingConfiguration(
++        event,
++        "mastodon",
++        ["client_id", "client_secret"],
++        onError
++      );
++    }
++    const redirectURL = config.redirectURL || getOAuthRedirectURL(event);
++    if (!query.code) {
++      return sendRedirect(
++        event,
++        withQuery(config.authorizationURL, {
++          client_id: keys.client_id,
++          redirect_uri: redirectURL,
++          response_type: "code",
++          scope: config.scope?.length ? config.scope.join(" ") : void 0,
++          ...config.authorizationParams
++        })
++      );
++    }
++    const tokens = await requestAccessToken(config.tokenURL, {
++      params: {
++        grant_type: "authorization_code",
++        code: query.code,
++        client_id: keys.client_id,
++        client_secret: keys.client_secret,
++        redirect_uri: redirectURL,
++        scope: config.scope?.length ? config.scope.join(" ") : void 0,
++      }
++    }).catch((error) => {
++      return { error };
++    });
++    if (tokens.error) {
++      return handleAccessTokenErrorResponse(event, "mastodon", tokens, onError);
++    }
++    const user = await $fetch(config.userURL, {
++      headers: {
++        Authorization: `Bearer ${tokens.access_token}`,
++        'User-Agent': 'pronouns.page',
++      }
++    });
++    return onSuccess(event, {
++      tokens,
++      user
++    });
++  });
++}

@@ -55,6 +55,8 @@ export default defineNuxtConfig({
         '@nuxt/test-utils/module',
         '@nuxt/eslint',
         '@sentry/nuxt/module',
+        'nuxt-auth-utils',
+        'nuxt-authorization',
     ],
     devtools: {
         enabled: true,
@@ -285,6 +287,9 @@ export default defineNuxtConfig({
                 maxAge: 0,
             }]))).flat());
         },
+    },
+    auth: {
+        webAuthn: true,
     },
     eslint: {
         config: {
